@@ -5,6 +5,7 @@ from uuid import UUID
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     CheckConstraint,
     DateTime,
     Enum,
@@ -79,6 +80,11 @@ class ApplicationDraftRow(Base):
     # JSON keeps this bounded preview data together without a shared catalogue.
     fees: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
     scholarships: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
+    requirements_complete: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    application_kind: Mapped[str] = mapped_column(
+        String, default="admission", server_default="admission"
+    )
+    scholarship_target_id: Mapped[UUID | None] = mapped_column(Uuid, nullable=True)
     target: Mapped["ProgrammeTargetRow"] = relationship(cascade="all, delete-orphan")
     next_action: Mapped["NextActionRow"] = relationship(cascade="all, delete-orphan")
     requirements: Mapped[list["RequirementRow"]] = relationship(
@@ -87,6 +93,39 @@ class ApplicationDraftRow(Base):
     evidence: Mapped[list["SourceEvidenceRow"]] = relationship(
         cascade="all, delete-orphan", order_by="SourceEvidenceRow.position"
     )
+
+
+class ApplicationRow(Base):
+    __tablename__ = "applications"
+    __table_args__ = (
+        CheckConstraint("version >= 1", name="positive_version"),
+        CheckConstraint("updated_at >= created_at", name="ordered_timestamps"),
+    )
+
+    application_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    version: Mapped[int]
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("application_drafts.draft_id"), unique=True)
+    draft: Mapped[ApplicationDraftRow] = relationship()
+    current_draft: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
+
+class WorkflowRecordRow(Base):
+    __tablename__ = "workflow_records"
+    __table_args__ = (
+        CheckConstraint(
+            "kind IN ('bookmark', 'document', 'preparation', 'package', 'approval', 'submission')",
+            name="record_kind",
+        ),
+    )
+
+    kind: Mapped[str] = mapped_column(String, primary_key=True)
+    record_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    application_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("applications.application_id"), nullable=True, index=True
+    )
+    payload: Mapped[dict] = mapped_column(JSON)
 
 
 class ProgrammeTargetRow(Base):
@@ -143,6 +182,10 @@ class RequirementRow(Base):
     evidence_state: Mapped[EvidenceState] = mapped_column(
         enum_column(EvidenceState, "evidence_state")
     )
+    fulfilment: Mapped[str] = mapped_column(
+        String, default="unassessed", server_default="unassessed"
+    )
+    document_kind: Mapped[str | None] = mapped_column(String, nullable=True)
     evidence_links: Mapped[list["RequirementEvidenceRow"]] = relationship(
         cascade="all, delete-orphan",
         foreign_keys="[RequirementEvidenceRow.draft_id, RequirementEvidenceRow.requirement_id]",

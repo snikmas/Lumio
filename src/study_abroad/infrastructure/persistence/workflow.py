@@ -1,0 +1,113 @@
+"""Short serial transactions for typed workflow records and version checks."""
+
+from contextlib import contextmanager
+from uuid import UUID
+
+from pydantic import BaseModel
+from sqlalchemy import Engine, select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from study_abroad.application.errors import (
+    ApplicationNotFound,
+    ApplicationStorageError,
+    RecordNotFound,
+    WorkflowConflict,
+)
+from study_abroad.domain.models import Application, ApplicationDraft
+from study_abroad.domain.workflow import PreparationRecord, utcnow
+from study_abroad.infrastructure.persistence.applications import _to_application
+from study_abroad.infrastructure.persistence.models import ApplicationRow, WorkflowRecordRow
+
+
+class WorkflowTransaction:
+    def __init__(self, session: Session):
+        self.session = session
+
+    def application(self, application_id: UUID) -> Application:
+        row = self.session.get(ApplicationRow, application_id)
+        if row is None:
+            raise ApplicationNotFound(f"Application {application_id} was not found.")
+        return _to_application(row)
+
+    def get(self, kind: str, record_id: UUID, model):
+        row = self.session.get(WorkflowRecordRow, (kind, record_id))
+        if row is None:
+            raise RecordNotFound(f"{kind} record {record_id} was not found.")
+        return model.model_validate(row.payload)
+
+    def maybe(self, kind: str, record_id: UUID, model):
+        row = self.session.get(WorkflowRecordRow, (kind, record_id))
+        return model.model_validate(row.payload) if row else None
+
+    def list(self, kind: str, model, application_id: UUID | None = None):
+        query = select(WorkflowRecordRow).where(WorkflowRecordRow.kind == kind)
+        if application_id is not None:
+            query = query.where(WorkflowRecordRow.application_id == application_id)
+        return [model.model_validate(row.payload) for row in self.session.scalars(query)]
+
+    def put(
+        self, kind: str, record_id: UUID, value: BaseModel, application_id: UUID | None = None
+    ) -> None:
+        payload = type(value).model_validate(value.model_dump()).model_dump(mode="json")
+        row = self.session.get(WorkflowRecordRow, (kind, record_id))
+        if row is None:
+            self.session.add(
+                WorkflowRecordRow(
+                    kind=kind, record_id=record_id, application_id=application_id, payload=payload
+                )
+            )
+        else:
+            if row.application_id != application_id:
+                raise WorkflowConflict("A record cannot change application ownership.")
+            row.payload = payload
+
+    def remove_bookmark(self, record_id: UUID) -> None:
+        row = self.session.get(WorkflowRecordRow, ("bookmark", record_id))
+        if row:
+            self.session.delete(row)
+
+    def preparation(self, application_id: UUID) -> PreparationRecord:
+        self.application(application_id)
+        return self.maybe("preparation", application_id, PreparationRecord) or PreparationRecord(
+            application_id=application_id
+        )
+
+    def save_preparation(
+        self,
+        state: PreparationRecord,
+        expected_version: int,
+        draft: ApplicationDraft | None = None,
+    ) -> int:
+        row = self.session.get(ApplicationRow, state.application_id)
+        if row is None:
+            raise ApplicationNotFound("Application was not found.")
+        if row.version != expected_version:
+            raise WorkflowConflict("The application changed; reload it before editing.")
+        row.version += 1
+        row.updated_at = utcnow()
+        if draft is not None:
+            row.current_draft = draft.model_dump(mode="json")
+        self.put("preparation", state.application_id, state, state.application_id)
+        return row.version
+
+
+class SQLiteWorkflowRepository:
+    def __init__(self, engine: Engine):
+        self.engine = engine
+
+    @contextmanager
+    def transaction(self, *, write: bool = True):
+        # Acquire the write reservation before reading approval/state, preventing
+        # two workers from both claiming the same package or overwriting edits.
+        try:
+            with Session(self.engine.execution_options(sqlite_immediate=write)) as session:
+                with session.begin():
+                    yield WorkflowTransaction(session)
+        except SQLAlchemyError:
+            message = (
+                "Workflow transaction failed; no success recorded."
+                if write
+                else "Could not read workflow records."
+            )
+            raise ApplicationStorageError(message) from None

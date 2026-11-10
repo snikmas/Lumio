@@ -30,6 +30,9 @@ def draft_to_row(draft: ApplicationDraft) -> ApplicationDraftRow:
         draft_id=draft.draft_id,
         created_at=draft.created_at,
         preparation_state=draft.preparation_state,
+        requirements_complete=draft.requirements_complete,
+        application_kind=draft.application_kind,
+        scholarship_target_id=draft.scholarship_target_id,
         fees=[item.model_dump(mode="json") for item in draft.fees],
         scholarships=[item.model_dump(mode="json") for item in draft.scholarships],
         target=ProgrammeTargetRow(
@@ -58,6 +61,9 @@ def row_to_draft(row: ApplicationDraftRow) -> ApplicationDraft:
         draft_id=row.draft_id,
         created_at=row.created_at,
         preparation_state=row.preparation_state,
+        requirements_complete=row.requirements_complete,
+        application_kind=row.application_kind,
+        scholarship_target_id=row.scholarship_target_id,
         fees=row.fees,
         scholarships=row.scholarships,
         target=ProgrammeTarget.model_validate(row.target, from_attributes=True),
@@ -71,6 +77,8 @@ def row_to_draft(row: ApplicationDraftRow) -> ApplicationDraft:
                 text=item.text,
                 applicable_scope=item.applicable_scope,
                 evidence_state=item.evidence_state,
+                fulfilment=item.fulfilment,
+                document_kind=item.document_kind,
                 evidence_ids=[link.evidence_id for link in item.evidence_links],
             )
             for item in row.requirements

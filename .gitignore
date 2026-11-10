@@ -1,0 +1,54 @@
+# Local planning, reference attachments and work coordination
+/docs/
+/.scratch/
+/.project-workflow/
+
+# Secrets and local machine settings
+.env
+.env.*
+!.env.example
+/secrets/
+/private/
+/keys/
+*.pem
+*.key
+/.aws/
+/.codex/
+/.agents/
+
+# Internal planning stays local, including notes outside docs/
+*.local.*
+
+# Python environments, generated files, and tool caches
+/.venv/
+/.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime state and applicant material
+/data/
+/logs/
+/backups/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Editor and OS files
+/.idea/
+/.vscode/
+.DS_Store
+*.swp

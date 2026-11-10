@@ -1,0 +1,1 @@
+"""Shared FastAPI transport boundary."""

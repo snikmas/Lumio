@@ -1,0 +1,75 @@
+{
+  "draft_id": "10000000-0000-4000-8000-000000000014",
+  "created_at": "2026-11-10T03:31:54Z",
+  "target": {
+    "target_id": "10000000-0000-4000-8000-000000000015",
+    "qualification": "bachelor",
+    "study_mode": "full_time",
+    "institution": "The University of Manchester",
+    "programme": "BSc Computer Science and Mathematics",
+    "intake": "September 2027",
+    "candidate_url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/",
+    "country": "United Kingdom",
+    "official_programme_id": "00558"
+  },
+  "evidence": [
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000010",
+      "url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/",
+      "excerpt": "IELTS 6.5 overall, with no subskill below 6.5",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "BSc Computer Science and Mathematics; September 2027; international fee category; IELTS route only; accepted alternatives exist",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    },
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000011",
+      "url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/",
+      "excerpt": "£39,700 for the 2027/28 academic year",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "BSc Computer Science and Mathematics; September 2027; international fee category",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "10000000-0000-4000-8000-000000000012",
+      "text": "If using IELTS, meet 6.5 overall and at least 6.5 in every subskill; other accepted evidence routes exist.",
+      "applicable_scope": "BSc Computer Science and Mathematics; September 2027; international fee category; IELTS route only; accepted alternatives exist",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000010"
+      ],
+      "evidence_state": "supported"
+    }
+  ],
+  "fees": [
+    {
+      "fee_id": "10000000-0000-4000-8000-000000000013",
+      "description": "International annual tuition",
+      "money": {
+        "amount": "39700",
+        "currency": "GBP"
+      },
+      "period": "academic_year",
+      "academic_year": "2027/28",
+      "student_category": "international",
+      "fee_category": null,
+      "applicable_scope": "BSc Computer Science and Mathematics; September 2027; international fee category",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000011"
+      ],
+      "evidence_state": "supported",
+      "note": "Fixture first-year price, not a fixed degree total. Later yearly fees may rise by up to 7%; living costs are additional."
+    }
+  ],
+  "scholarships": [],
+  "preparation_state": "initial_requirements_available",
+  "next_action": {
+    "action_id": "10000000-0000-4000-8000-000000000016",
+    "description": "Choose the academic qualification route and review its remaining requirements before preparing a UCAS application.",
+    "owner": "applicant",
+    "reason": "Partial initial checklist only; no scholarship is assumed and eligibility is unassessed.",
+    "blocker": null
+  }
+}

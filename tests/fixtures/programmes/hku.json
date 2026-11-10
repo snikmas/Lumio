@@ -1,0 +1,115 @@
+{
+  "draft_id": "10000000-0000-4000-8000-000000000007",
+  "created_at": "2026-11-10T03:31:54Z",
+  "target": {
+    "target_id": "10000000-0000-4000-8000-000000000008",
+    "qualification": "bachelor",
+    "study_mode": "full_time",
+    "institution": "The University of Hong Kong",
+    "programme": "Computing and Data Science",
+    "intake": "2027/28",
+    "candidate_url": "https://www.admissions.hku.hk/programmes/undergraduate-programmes/computing-and-data-science",
+    "country": "Hong Kong SAR, China"
+  },
+  "evidence": [
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000001",
+      "url": "https://admissions.hku.hk/fees-and-scholarships/fees",
+      "excerpt": "For STEM Faculties and Schools | HK$ 280,000",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "HKU Computing and Data Science candidate; 2027/28; non-local; School of Computing and Data Science STEM fee category",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    },
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000002",
+      "url": "https://www.jcscholarships.hk/en-US/Scholarship-Schemes/Chairmans-Scholarship/",
+      "excerpt": "Full tuition fees, academic and living allowances",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "Chairman's entrance scholarship; first undergraduate degree; conditional 2027 entry",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    },
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000003",
+      "url": "https://www.jcscholarships.hk/en-US/Scholarship-Schemes/Chairmans-Scholarship/",
+      "excerpt": "Early April 2027 … Closed",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "Donor page schedule and status disagree; exact deadline also carries a 2026/27 label",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "10000000-0000-4000-8000-000000000004",
+      "text": "Confirm the applicant's qualification route and the current programme-specific 2027 entry thresholds.",
+      "applicable_scope": "HKU Computing and Data Science candidate; 2027/28; non-local; School of Computing and Data Science STEM fee category",
+      "evidence_ids": [],
+      "evidence_state": "unavailable"
+    }
+  ],
+  "fees": [
+    {
+      "fee_id": "10000000-0000-4000-8000-000000000005",
+      "description": "Annual tuition",
+      "money": {
+        "amount": "280000",
+        "currency": "HKD"
+      },
+      "period": "academic_year",
+      "academic_year": "2027/28",
+      "student_category": "non_local",
+      "fee_category": "STEM",
+      "applicable_scope": "HKU Computing and Data Science candidate; 2027/28; non-local; School of Computing and Data Science STEM fee category",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000001"
+      ],
+      "evidence_state": "supported",
+      "note": "Fixture fee includes the STEM fee; housing and living costs are additional. No currency conversion."
+    }
+  ],
+  "scholarships": [
+    {
+      "scholarship_id": "10000000-0000-4000-8000-000000000006",
+      "name": "Hong Kong Jockey Club Chairman's Scholarship",
+      "qualification": "bachelor",
+      "applicable_scope": "Prospective first-degree applicants, including Mainland applicants, subject to donor conditions",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000002",
+        "10000000-0000-4000-8000-000000000003"
+      ],
+      "evidence_state": "conflicting",
+      "benefits": [
+        {
+          "description": "Full tuition for the normal degree duration, if awarded",
+          "period": "programme",
+          "money": null,
+          "tuition_percent": "100"
+        },
+        {
+          "description": "Academic/living allowances and overseas learning support; amounts not established here",
+          "period": "programme",
+          "money": null,
+          "tuition_percent": null
+        }
+      ],
+      "conditions": [
+        "First undergraduate degree; entrance examination first sitting in the applicable year",
+        "Exceptional academic achievement, leadership and service are assessed",
+        "School location determines nomination versus direct application; check the full donor call"
+      ],
+      "application_method": "Separate donor application; Hong Kong secondary-school students use school nomination",
+      "consideration_state": "needs_review",
+      "note": "Candidate only. Tentative December 2026–early April 2027 schedule conflicts with Closed status and an exact deadline labelled 2026/27; recheck before action."
+    }
+  ],
+  "preparation_state": "needs_evidence_review",
+  "next_action": {
+    "action_id": "10000000-0000-4000-8000-000000000009",
+    "description": "Specify the qualification used to apply, then review the 2027 programme and scholarship call.",
+    "owner": "applicant",
+    "reason": "No applicant eligibility or award has been established.",
+    "blocker": "Entry thresholds and scholarship call status remain unresolved."
+  }
+}

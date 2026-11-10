@@ -1,0 +1,181 @@
+{
+  "draft_id": "10000000-0000-4000-8000-000000000034",
+  "created_at": "2026-11-10T03:31:54Z",
+  "target": {
+    "target_id": "10000000-0000-4000-8000-000000000035",
+    "qualification": "bachelor",
+    "study_mode": "full_time",
+    "institution": "National University of Singapore",
+    "programme": "Bachelor of Computing in Computer Science (with Honours)",
+    "intake": "AY2027/28",
+    "candidate_url": "https://www.comp.nus.edu.sg/programmes/ug/cs/",
+    "country": "Singapore"
+  },
+  "evidence": [
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000026",
+      "url": "https://www.nus.edu.sg/registrar/docs/default-source/administrative-policies-procedures/ugtuitioncurrent.pdf",
+      "excerpt": "Computing 8,300 11,600 18,050 21,400 39,700",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "PDF page 2; AY2026/27 new entrants; columns: citizen, PR, ASEAN, other international, no grant",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    },
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000037",
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship",
+      "excerpt": "100% coverage of subsidised undergraduate tuition fees (after MOE Tuition Grant - scholarship recipients must take up the MOE Tuition Grant)",
+      "checked_at": "2026-11-10T03:46:12Z",
+      "applicable_scope": "NUS International Undergraduate Scholarship; subsidised tuition after the mandatory MOE Tuition Grant; 2027 applicability still needs review",
+      "source_version": "fixture-excerpts-2026-11-10-v2",
+      "mode": "fixture"
+    },
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000027",
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship",
+      "excerpt": "S$5,800 annual living allowance; S$1,750 one-time computer allowance; S$5,000 annual accommodation allowance",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "NUS International Undergraduate Scholarship; allowances; not a guaranteed award",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    },
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000028",
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship",
+      "excerpt": "three years immediately after graduation",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "MOE Tuition Grant required by scholarship; international recipients' employment obligation",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "10000000-0000-4000-8000-000000000029",
+      "text": "Recheck the 2027 qualification-specific admission requirements before using older Gaokao dates or subject prerequisites.",
+      "applicable_scope": "NUS Bachelor of Computing in Computer Science; candidate AY2027/28; international non-ASEAN student",
+      "evidence_ids": [],
+      "evidence_state": "unavailable"
+    }
+  ],
+  "fees": [
+    {
+      "fee_id": "10000000-0000-4000-8000-000000000030",
+      "description": "Historical tuition with MOE Tuition Grant",
+      "money": {
+        "amount": "21400",
+        "currency": "SGD"
+      },
+      "period": "academic_year",
+      "academic_year": "2026/27",
+      "student_category": "international_non_ASEAN_with_MOE_Tuition_Grant",
+      "fee_category": null,
+      "applicable_scope": "PDF page 2; AY2026/27 new entrants; columns: citizen, PR, ASEAN, other international, no grant",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000026"
+      ],
+      "evidence_state": "uncertain",
+      "note": "Historical reference only; not a verified 2027/28 fee. Grant conditions must be reviewed."
+    },
+    {
+      "fee_id": "10000000-0000-4000-8000-000000000031",
+      "description": "Historical tuition without MOE Tuition Grant",
+      "money": {
+        "amount": "39700",
+        "currency": "SGD"
+      },
+      "period": "academic_year",
+      "academic_year": "2026/27",
+      "student_category": "without_MOE_Tuition_Grant",
+      "fee_category": null,
+      "applicable_scope": "PDF page 2; AY2026/27 new entrants; columns: citizen, PR, ASEAN, other international, no grant",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000026"
+      ],
+      "evidence_state": "uncertain",
+      "note": "Historical reference only; GST included. Not a verified 2027/28 fee."
+    },
+    {
+      "fee_id": "10000000-0000-4000-8000-000000000032",
+      "description": "Current target intake tuition",
+      "money": {
+        "amount": null,
+        "currency": "SGD"
+      },
+      "period": "academic_year",
+      "academic_year": "2027/28",
+      "student_category": "international_non_ASEAN",
+      "fee_category": null,
+      "applicable_scope": "NUS Bachelor of Computing in Computer Science; candidate AY2027/28; international non-ASEAN student",
+      "evidence_ids": [],
+      "evidence_state": "unavailable",
+      "note": "2027/28 fees are unknown; select the applicable grant category and retrieve the correct cohort table."
+    }
+  ],
+  "scholarships": [
+    {
+      "scholarship_id": "10000000-0000-4000-8000-000000000033",
+      "name": "NUS International Undergraduate Scholarship",
+      "qualification": "bachelor",
+      "applicable_scope": "International freshmen in a full-time undergraduate degree; 2027 applicability to be reviewed",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000037",
+        "10000000-0000-4000-8000-000000000027",
+        "10000000-0000-4000-8000-000000000028"
+      ],
+      "evidence_state": "supported",
+      "benefits": [
+        {
+          "description": "Subsidised tuition after the mandatory MOE Tuition Grant",
+          "period": "programme",
+          "money": null,
+          "tuition_percent": "100"
+        },
+        {
+          "description": "Living allowance",
+          "period": "academic_year",
+          "money": {
+            "amount": "5800",
+            "currency": "SGD"
+          },
+          "tuition_percent": null
+        },
+        {
+          "description": "Accommodation allowance",
+          "period": "academic_year",
+          "money": {
+            "amount": "5000",
+            "currency": "SGD"
+          },
+          "tuition_percent": null
+        },
+        {
+          "description": "Computer allowance",
+          "period": "once",
+          "money": {
+            "amount": "1750",
+            "currency": "SGD"
+          },
+          "tuition_percent": null
+        }
+      ],
+      "conditions": [
+        "Non-Singapore citizenship, strong academic and co-curricular record, and leadership are assessed",
+        "Transfer applicants are excluded",
+        "MOE Tuition Grant required; international recipients must work for a Singapore-registered company for three years after graduation",
+        "Renewal requires the applicable academic and conduct standard; concurrent awards need university approval"
+      ],
+      "application_method": "Consideration and shortlisting through undergraduate admission",
+      "consideration_state": "needs_review",
+      "note": "Candidate only. A scholarship described as having no separate bond still requires a grant carrying an employment obligation; exact 2027 terms need review."
+    }
+  ],
+  "preparation_state": "needs_evidence_review",
+  "next_action": {
+    "action_id": "10000000-0000-4000-8000-000000000036",
+    "description": "Review refreshed 2027 admission and fee evidence and the Tuition Grant obligation before selecting a funding route.",
+    "owner": "applicant",
+    "reason": "Historical fee references are retained separately from the unknown target-intake fee.",
+    "blocker": "2027 fees and admission requirements are not verified."
+  }
+}

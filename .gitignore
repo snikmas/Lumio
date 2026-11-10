@@ -1,7 +1,37 @@
-# Local planning, reference attachments and work coordination
-/docs/
-/.scratch/
-/.project-workflow/
+# Documentation, development notes, plans, and work coordination stay local.
+# Unanchored directories also cover documentation nested inside packages.
+docs/
+documentation/
+development/
+plans/
+planning/
+notes/
+research/
+reports/
+.scratch/
+.project-workflow/
+*.md
+*.markdown
+*.mdx
+*.rst
+*.adoc
+*.org
+README
+README.*
+readme
+readme.*
+TODO
+TODO.*
+todo
+todo.*
+PLAN
+PLAN.*
+plan
+plan.*
+ROADMAP
+ROADMAP.*
+roadmap
+roadmap.*
 
 # Secrets and local machine settings
 .env
@@ -18,6 +48,7 @@
 
 # Internal planning stays local, including notes outside docs/
 *.local.*
+*.local
 
 # Python environments, generated files, and tool caches
 /.venv/

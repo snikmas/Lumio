@@ -1,0 +1,186 @@
+"""SQLAlchemy mappings for draft-owned preparation records."""
+
+from datetime import UTC, datetime
+from uuid import UUID
+
+from sqlalchemy import (
+    JSON,
+    CheckConstraint,
+    DateTime,
+    Enum,
+    ForeignKey,
+    ForeignKeyConstraint,
+    MetaData,
+    String,
+    UniqueConstraint,
+    Uuid,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.types import TypeDecorator
+
+from study_abroad.domain.models import (
+    ActionOwner,
+    EvidenceState,
+    PreparationState,
+    Qualification,
+    SourceMode,
+)
+
+
+class UTCDateTime(TypeDecorator[datetime]):
+    """Store aware timestamps in UTC and restore UTC after SQLite drops tzinfo."""
+
+    impl = DateTime
+    cache_ok = True
+
+    def process_bind_param(self, value: datetime | None, dialect) -> datetime | None:
+        if value is None:
+            return None
+        if value.utcoffset() is None:
+            raise ValueError("Timezone-aware datetime required")
+        return value.astimezone(UTC).replace(tzinfo=None)
+
+    def process_result_value(self, value: datetime | None, dialect) -> datetime | None:
+        return value.replace(tzinfo=UTC) if value is not None else None
+
+
+def enum_column(enum_type: type, name: str) -> Enum:
+    return Enum(
+        enum_type,
+        name=name,
+        native_enum=False,
+        create_constraint=True,
+        validate_strings=True,
+        values_callable=lambda items: [item.value for item in items],
+    )
+
+
+class Base(DeclarativeBase):
+    metadata = MetaData(
+        naming_convention={
+            "ix": "ix_%(table_name)s_%(column_0_name)s",
+            "uq": "uq_%(table_name)s_%(column_0_N_name)s",
+            "ck": "ck_%(table_name)s_%(constraint_name)s",
+            "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+            "pk": "pk_%(table_name)s",
+        }
+    )
+
+
+class ApplicationDraftRow(Base):
+    __tablename__ = "application_drafts"
+
+    draft_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False)
+    preparation_state: Mapped[PreparationState] = mapped_column(
+        enum_column(PreparationState, "preparation_state")
+    )
+    # Draft-owned value objects are validated by the domain mapping seam.
+    # JSON keeps this bounded preview data together without a shared catalogue.
+    fees: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
+    scholarships: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
+    target: Mapped["ProgrammeTargetRow"] = relationship(cascade="all, delete-orphan")
+    next_action: Mapped["NextActionRow"] = relationship(cascade="all, delete-orphan")
+    requirements: Mapped[list["RequirementRow"]] = relationship(
+        cascade="all, delete-orphan", order_by="RequirementRow.position"
+    )
+    evidence: Mapped[list["SourceEvidenceRow"]] = relationship(
+        cascade="all, delete-orphan", order_by="SourceEvidenceRow.position"
+    )
+
+
+class ProgrammeTargetRow(Base):
+    __tablename__ = "programme_targets"
+
+    target_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("application_drafts.draft_id"), unique=True)
+    institution: Mapped[str | None] = mapped_column(String)
+    programme: Mapped[str | None] = mapped_column(String)
+    major: Mapped[str | None] = mapped_column(String)
+    qualification: Mapped[Qualification | None] = mapped_column(
+        enum_column(Qualification, "qualification")
+    )
+    intake: Mapped[str | None] = mapped_column(String)
+    candidate_url: Mapped[str] = mapped_column(String)
+    country: Mapped[str | None] = mapped_column(String)
+    campus: Mapped[str | None] = mapped_column(String)
+    study_mode: Mapped[str | None] = mapped_column(String)
+    official_programme_id: Mapped[str | None] = mapped_column(String)
+
+
+class SourceEvidenceRow(Base):
+    __tablename__ = "source_evidence"
+    __table_args__ = (
+        UniqueConstraint("draft_id", "evidence_id"),
+        UniqueConstraint("draft_id", "position"),
+        CheckConstraint("position >= 0", name="nonnegative_position"),
+    )
+
+    evidence_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("application_drafts.draft_id"))
+    position: Mapped[int]
+    url: Mapped[str] = mapped_column(String)
+    excerpt: Mapped[str] = mapped_column(String)
+    checked_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    applicable_scope: Mapped[str] = mapped_column(String)
+    source_version: Mapped[str] = mapped_column(String)
+    mode: Mapped[SourceMode] = mapped_column(enum_column(SourceMode, "source_mode"))
+
+
+class RequirementRow(Base):
+    __tablename__ = "requirements"
+    __table_args__ = (
+        UniqueConstraint("draft_id", "requirement_id"),
+        UniqueConstraint("draft_id", "position"),
+        CheckConstraint("position >= 0", name="nonnegative_position"),
+    )
+
+    requirement_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("application_drafts.draft_id"))
+    position: Mapped[int]
+    text: Mapped[str] = mapped_column(String)
+    applicable_scope: Mapped[str] = mapped_column(String)
+    evidence_state: Mapped[EvidenceState] = mapped_column(
+        enum_column(EvidenceState, "evidence_state")
+    )
+    evidence_links: Mapped[list["RequirementEvidenceRow"]] = relationship(
+        cascade="all, delete-orphan",
+        foreign_keys="[RequirementEvidenceRow.draft_id, RequirementEvidenceRow.requirement_id]",
+        order_by="RequirementEvidenceRow.position",
+    )
+
+
+class RequirementEvidenceRow(Base):
+    __tablename__ = "requirement_evidence"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["draft_id", "requirement_id"], ["requirements.draft_id", "requirements.requirement_id"]
+        ),
+        ForeignKeyConstraint(
+            ["draft_id", "evidence_id"], ["source_evidence.draft_id", "source_evidence.evidence_id"]
+        ),
+        UniqueConstraint("requirement_id", "position"),
+        CheckConstraint("position >= 0", name="nonnegative_position"),
+    )
+
+    requirement_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    evidence_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    draft_id: Mapped[UUID] = mapped_column(Uuid)
+    position: Mapped[int]
+    # The requirement relationship supplies draft_id. This relationship supplies
+    # evidence_id; the composite database FK enforces that both share a draft.
+    evidence: Mapped[SourceEvidenceRow] = relationship(
+        primaryjoin="SourceEvidenceRow.evidence_id == RequirementEvidenceRow.evidence_id",
+        foreign_keys=[evidence_id],
+    )
+
+
+class NextActionRow(Base):
+    __tablename__ = "next_actions"
+
+    action_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("application_drafts.draft_id"), unique=True)
+    description: Mapped[str] = mapped_column(String)
+    owner: Mapped[ActionOwner] = mapped_column(enum_column(ActionOwner, "action_owner"))
+    reason: Mapped[str] = mapped_column(String)
+    blocker: Mapped[str | None] = mapped_column(String)

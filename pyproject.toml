@@ -6,16 +6,18 @@ build-backend = "hatchling.build"
 name = "study-abroad-cn"
 version = "0.1.0"
 description = "A local study-abroad application agent for Chinese applicants."
-readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.14,<2",
     "chromadb>=1,<2",
     "fastapi>=0.115,<1",
     "langchain>=1,<2",
     "langgraph>=1,<2",
     "langgraph-checkpoint-sqlite>=3,<4",
     "langsmith>=0.4,<1",
+    "pydantic>=2.10,<3",
     "pydantic-settings>=2.6,<3",
+    "sqlalchemy>=2.0,<2.1",
     "uvicorn>=0.30,<1",
 ]
 

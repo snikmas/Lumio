@@ -1,0 +1,108 @@
+{
+  "draft_id": "10000000-0000-4000-8000-000000000023",
+  "created_at": "2026-11-10T03:31:54Z",
+  "target": {
+    "target_id": "10000000-0000-4000-8000-000000000024",
+    "qualification": "bachelor",
+    "study_mode": "full_time",
+    "institution": "The University of Melbourne",
+    "programme": "Bachelor of Science",
+    "major": "Computing and Software Systems",
+    "intake": null,
+    "candidate_url": "https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-science/",
+    "country": "Australia",
+    "campus": "Parkville"
+  },
+  "evidence": [
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000017",
+      "url": "https://study.unimelb.edu.au/connect-with-us/international/china",
+      "excerpt": "The University of Melbourne does not currently accept Gaokao results for direct entry.",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "Bachelor of Science; Computing and Software Systems major; prospective international applicant; 2027 intake not yet selected; Gaokao-only direct entry",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    },
+    {
+      "evidence_id": "10000000-0000-4000-8000-000000000018",
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-excellence-scholarship-undergraduate",
+      "excerpt": "20% fee remission",
+      "checked_at": "2026-11-10T03:31:54Z",
+      "applicable_scope": "2027 Melbourne International Excellence Scholarship (Undergraduate), overseas-fee bachelor's offer",
+      "source_version": "fixture-excerpts-2026-11-10-v1",
+      "mode": "fixture"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "10000000-0000-4000-8000-000000000019",
+      "text": "Gaokao alone does not provide direct entry; assess a recognised qualification or foundation route.",
+      "applicable_scope": "Bachelor of Science; Computing and Software Systems major; prospective international applicant; 2027 intake not yet selected; Gaokao-only direct entry",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000017"
+      ],
+      "evidence_state": "supported"
+    },
+    {
+      "requirement_id": "10000000-0000-4000-8000-000000000020",
+      "text": "Confirm the qualification-specific subject prerequisites and English evidence thresholds for the selected intake.",
+      "applicable_scope": "Bachelor of Science; Computing and Software Systems major; prospective international applicant; 2027 intake not yet selected",
+      "evidence_ids": [],
+      "evidence_state": "unavailable"
+    }
+  ],
+  "fees": [
+    {
+      "fee_id": "10000000-0000-4000-8000-000000000021",
+      "description": "International annual tuition estimate",
+      "money": {
+        "amount": null,
+        "currency": "AUD"
+      },
+      "period": "academic_year",
+      "academic_year": "2027",
+      "student_category": "international",
+      "fee_category": null,
+      "applicable_scope": "Bachelor of Science; Computing and Software Systems major; prospective international applicant; 2027 intake not yet selected",
+      "evidence_ids": [],
+      "evidence_state": "unavailable",
+      "note": "Exact 2027 subject-based tuition is unknown. Do not use a domestic fee or multiply a 2026 subject price into a 2027 annual total."
+    }
+  ],
+  "scholarships": [
+    {
+      "scholarship_id": "10000000-0000-4000-8000-000000000022",
+      "name": "Melbourne International Excellence Scholarship (Undergraduate)",
+      "qualification": "bachelor",
+      "applicable_scope": "2027 overseas-fee bachelor's entrants; eligibility unassessed",
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000018"
+      ],
+      "evidence_state": "supported",
+      "benefits": [
+        {
+          "description": "Tuition sponsorship; living costs excluded",
+          "period": "programme",
+          "money": null,
+          "tuition_percent": "20"
+        }
+      ],
+      "conditions": [
+        "Offer for an overseas-fee bachelor's place commencing in 2027",
+        "No previous tertiary studies except extension study within a year-12 programme",
+        "Selection by entry score; cannot combine with another fee sponsorship or discount"
+      ],
+      "application_method": "Automatic consideration through the course application",
+      "consideration_state": "unassessed",
+      "note": "Candidate only, not an award. This is distinct from the country-restricted Melbourne International Undergraduate Scholarship."
+    }
+  ],
+  "preparation_state": "needs_target_clarification",
+  "next_action": {
+    "action_id": "10000000-0000-4000-8000-000000000025",
+    "description": "Choose February or July 2027 and specify the academic qualification route.",
+    "owner": "applicant",
+    "reason": "The missing intake stays null; exact tuition and detailed entry thresholds remain unknown.",
+    "blocker": "Intake and qualification route need clarification."
+  }
+}

@@ -266,6 +266,9 @@ def main() -> None:
     for command in (save, inspect, get, listing, status):
         command.add_argument("--database", type=Path, default=Path("data/applications.sqlite3"))
         command.add_argument("--json", action="store_true", help="Output structured data")
+    from study_abroad.clients.terminal.chat import add_chat_commands
+
+    add_chat_commands(commands)
     args = parser.parse_args()
     if args.command == "serve":
         uvicorn.run(
@@ -277,7 +280,15 @@ def main() -> None:
         )
         return
     try:
-        if args.command == "agent-tool":
+        if args.command in {"chat", "sessions"}:
+            from study_abroad.agent.chat import ChatError
+            from study_abroad.clients.terminal.chat import run_chat
+
+            try:
+                run_chat(args)
+            except ChatError as error:
+                parser.error(f"{error.code}: {error}")
+        elif args.command == "agent-tool":
             _run_agent_tool(args)
         elif args.command == "workflow":
             _run_workflow(args)

@@ -1,0 +1,269 @@
+"""Resumable chats with explicit continuation and separate application storage."""
+
+import sqlite3
+from contextlib import contextmanager
+from pathlib import Path
+from uuid import UUID
+
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage, messages_to_dict
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.errors import GraphRecursionError
+from langsmith import tracing_context
+
+from study_abroad.agent.chat import ChatError, build_chat_graph
+from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
+from study_abroad.infrastructure.persistence.sessions import SessionStore, session_id
+from study_abroad.infrastructure.private_files import private_file, private_sidecars
+from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
+
+
+class ChatSessions:
+    def __init__(
+        self,
+        *,
+        directory: Path,
+        model,
+        tools,
+        applications,
+        route: str,
+        policy: dict,
+        interrupt_after: list[str] | None = None,
+    ):
+        self.store = SessionStore(directory)
+        self.model = model
+        self.tools = tools
+        self.applications = applications
+        self.route = route
+        self.policy = policy
+        self.interrupt_after = interrupt_after
+
+    def create(self, title="New chat", *, cloud_consent=False):
+        return self.store.create(
+            title=title, route=self.route, policy=self.policy, cloud_consent=cloud_consent
+        )
+
+    def list(self):
+        return self.store.list()
+
+    def _session(self, identifier: str):
+        info = self.store.get(identifier)
+        if info["route"] != self.route or info["policy"] != self.policy:
+            raise ChatError(
+                "session_mode_mismatch",
+                "Resume this chat with its original model and source configuration.",
+            )
+        return info
+
+    def _stop_requested(self, identifier: str) -> bool:
+        info = self.store.get(identifier)
+        if self.route != "fixture" and not info["cloud_consent"]:
+            raise ChatError(
+                "cloud_consent_required", "Cloud context consent is not active for this chat."
+            )
+        return bool(info["stop_requested"])
+
+    @contextmanager
+    def _graph(self, identifier: str):
+        identifier = session_id(identifier)
+        self._session(identifier)
+        path = self.store.checkpoints
+        try:
+            private_file(path)
+            private_sidecars(path)
+            connection = sqlite3.connect(path, check_same_thread=False, timeout=5)
+            try:
+                serde = JsonPlusSerializer(pickle_fallback=False, allowed_msgpack_modules=None)
+                saver = SqliteSaver(connection, serde=serde)
+                saver.setup()
+                private_sidecars(path)
+                graph = build_chat_graph(
+                    model=self.model,
+                    tools=self.tools,
+                    checkpointer=saver,
+                    stop_requested=lambda: self._stop_requested(identifier),
+                    interrupt_after=self.interrupt_after,
+                )
+                # Suppress environmental LangSmith tracing for chat data, including
+                # nested tool/model runs. No trace export is authorized by this UI.
+                with tracing_context(enabled=False):
+                    yield graph, {"configurable": {"thread_id": identifier}, "recursion_limit": 24}
+            finally:
+                connection.close()
+                private_sidecars(path)
+        except (OSError, sqlite3.Error, ValueError):
+            raise ChatError(
+                "session_storage_error", "Chat checkpoints could not be accessed."
+            ) from None
+
+    def view(self, identifier: str):
+        identifier = session_id(identifier)
+        info = self._session(identifier)
+        with self._graph(identifier) as (graph, config):
+            snapshot = graph.get_state(config)
+        messages = snapshot.values.get("messages", [])
+        status = info["status"]
+        if status == "running":
+            # No replay merely to inspect an interrupted chat.
+            status = "pending" if snapshot.next else "idle"
+        return {
+            "session_id": identifier,
+            "title": info["title"],
+            "route": info["route"],
+            "status": status,
+            "error_code": info["error_code"],
+            "pending": list(snapshot.next),
+            "selected_application_id": snapshot.values.get("selected_application_id"),
+            "messages": messages_to_dict(messages),
+        }
+
+    def consent(self, identifier: str, *, granted: bool):
+        identifier = session_id(identifier)
+        self._session(identifier)
+        # Consent is metadata, not graph state. Revocation can block the next
+        # dispatch even while a different process owns the current turn.
+        with self.store.connection() as connection:
+            connection.execute(
+                "UPDATE chat_sessions SET cloud_consent=? WHERE session_id=?",
+                (int(granted), identifier),
+            )
+
+    def send(self, identifier: str, message: str):
+        if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
+            raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
+        return self._run(identifier, message=message)
+
+    def continue_pending(self, identifier: str):
+        return self._run(identifier, message=None)
+
+    def _run(self, identifier: str, *, message: str | None):
+        identifier = session_id(identifier)
+        with self.store.claim(identifier):
+            info = self._session(identifier)
+            if self.route != "fixture" and not info["cloud_consent"]:
+                raise ChatError(
+                    "cloud_consent_required",
+                    "Confirm sending this chat's messages and tool results to Luna via ChatGPT.",
+                )
+            with self._graph(identifier) as (graph, config):
+                snapshot = graph.get_state(config)
+                if message is not None and snapshot.next:
+                    raise ChatError(
+                        "pending_turn", "Continue or stop pending work before a new message."
+                    )
+                if message is None and not snapshot.next:
+                    raise ChatError("no_pending_turn", "This chat has no pending work to continue.")
+                if (
+                    message is None
+                    and not info["stop_requested"]
+                    and info["error_code"] in {"turn_limit", "context_limit"}
+                ):
+                    raise ChatError(
+                        info["error_code"], "Stop this turn before a new request or chat."
+                    )
+                # Do not erase a concurrent stop request received after ownership
+                # was acquired but before model/tool dispatch begins.
+                self.store.update(identifier, status="running", stop_requested=None)
+                try:
+                    graph.invoke(
+                        {"messages": [HumanMessage(content=message)], "model_steps": 0}
+                        if message is not None
+                        else None,
+                        config,
+                        durability="sync",
+                    )
+                except (ChatError, SubscriptionError) as error:
+                    self.store.update(
+                        identifier, status="error", error_code=error.code, stop_requested=None
+                    )
+                    raise ChatError(error.code, str(error)) from None
+                except GraphRecursionError:
+                    self.store.update(
+                        identifier, status="error", error_code="turn_limit", stop_requested=None
+                    )
+                    raise ChatError("turn_limit", "Turn reached its execution limit.") from None
+                except KeyboardInterrupt:
+                    self.store.update(
+                        identifier, status="pending", error_code="interrupted", stop_requested=None
+                    )
+                    raise
+                except (sqlite3.Error, OSError):
+                    self.store.update(
+                        identifier,
+                        status="error",
+                        error_code="session_storage_error",
+                        stop_requested=None,
+                    )
+                    raise ChatError(
+                        "session_storage_error",
+                        "Chat persistence failed; inspect saved history before retrying.",
+                    ) from None
+                except Exception:
+                    # Retain the pending checkpoint, never claim a reply or save.
+                    self.store.update(
+                        identifier, status="error", error_code="turn_failed", stop_requested=None
+                    )
+                    raise ChatError(
+                        "turn_failed", "Turn failed; inspect saved history before retrying."
+                    ) from None
+                pending = graph.get_state(config).next
+                stopped = bool(self.store.get(identifier)["stop_requested"])
+                self.store.update(
+                    identifier, status="pending" if pending else "stopped" if stopped else "idle"
+                )
+        return self.view(identifier)
+
+    def select(self, identifier: str, application_id: str):
+        identifier = session_id(identifier)
+        with self.store.claim(identifier), self._graph(identifier) as (graph, config):
+            if graph.get_state(config).next:
+                raise ChatError("pending_turn", "Resolve pending work before changing selection.")
+            try:
+                application = self.applications.get(UUID(application_id))
+            except (ValueError, ApplicationNotFound, ApplicationStorageError):
+                raise ChatError(
+                    "application_unavailable", "The selected saved application could not be loaded."
+                ) from None
+            graph.update_state(
+                config,
+                {"selected_application_id": str(application.application_id)},
+                as_node="model",
+            )
+        return self.view(identifier)
+
+    def stop(self, identifier: str):
+        identifier = session_id(identifier)
+        self._session(identifier)
+        try:
+            with self.store.claim(identifier), self._graph(identifier) as (graph, config):
+                self.store.update(identifier, status="stopping", stop_requested=True)
+                messages = graph.get_state(config).values.get("messages", [])
+                completed = {m.tool_call_id for m in messages if isinstance(m, ToolMessage)}
+                cancelled = [
+                    ToolMessage(
+                        content='{"ok":false,"error":{"code":"cancelled"}}',
+                        tool_call_id=call["id"],
+                        name=call["name"],
+                        status="error",
+                    )
+                    for message in messages
+                    if isinstance(message, AIMessage)
+                    for call in message.tool_calls
+                    if call["id"] not in completed
+                ]
+                graph.update_state(
+                    config,
+                    {
+                        "messages": [*cancelled, AIMessage(content="Pending work stopped.")],
+                        "model_steps": 0,
+                    },
+                    as_node="model",
+                )
+                self.store.update(identifier, status="stopped")
+        except ChatError as error:
+            if error.code != "session_busy":
+                raise
+            # An active owner observes this flag before the next model/tool node.
+            self.store.update(identifier, status="stopping", stop_requested=True)
+            return {"session_id": identifier, "status": "stopping", "pending": True}
+        return self.view(identifier)

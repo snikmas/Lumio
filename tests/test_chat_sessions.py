@@ -1,0 +1,408 @@
+import json
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from langchain_core.messages import AIMessage
+
+from study_abroad.agent.chat import ChatError
+from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
+from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
+
+FIXTURES = Path(__file__).parent / "fixtures" / "programmes"
+URL = "https://www.comp.nus.edu.sg/programmes/ug/cs/"
+
+
+def runtime(path):
+    return create_chat_runtime(workspace=path, provider="fixture", fixtures=FIXTURES)
+
+
+def test_chat_messages_selection_and_tool_results_survive_reopen(tmp_path):
+    first = runtime(tmp_path)
+    identifier = first.create("My preparation")["session_id"]
+    inspected = first.send(identifier, f"inspect {URL}")
+    assert [m["type"] for m in inspected["messages"]] == ["human", "ai", "tool", "ai"]
+    assert inspected["selected_application_id"] is None
+    assert not (tmp_path / "applications.sqlite3").exists()
+    first.send(identifier, "preview")
+    saved = first.send(identifier, "save")
+    application_id = saved["selected_application_id"]
+    assert application_id
+    reopened = runtime(tmp_path)
+    assert reopened.view(identifier)["messages"] == saved["messages"]
+    status = reopened.send(identifier, "status")
+    tool = status["messages"][-2]["data"]
+    assert tool["name"] == "get_application_status"
+    assert json.loads(tool["content"])["data"]["application_id"] == application_id
+    listed = reopened.send(identifier, "list")
+    assert json.loads(listed["messages"][-2]["data"]["content"])["data"]["total_count"] == 1
+    loaded = reopened.send(identifier, f"get {application_id}")
+    assert loaded["messages"][-2]["data"]["name"] == "get_application"
+
+
+def test_new_chat_has_no_messages_selection_or_inherited_draft(tmp_path):
+    service = runtime(tmp_path)
+    old = service.create()["session_id"]
+    service.send(old, f"inspect {URL}")
+    saved = service.send(old, "save")
+    fresh = service.create()["session_id"]
+    assert fresh != old
+    assert service.view(fresh)["messages"] == []
+    assert service.view(fresh)["selected_application_id"] is None
+    response = service.send(fresh, "save")
+    assert "Inspect a programme" in response["messages"][-1]["data"]["content"]
+    assert len(service.applications.list()) == 1
+    assert service.view(old)["selected_application_id"] == saved["selected_application_id"]
+    selected = service.select(fresh, saved["selected_application_id"])
+    assert selected["selected_application_id"] == saved["selected_application_id"]
+
+
+def test_equivalent_session_ids_share_checkpoint_selection_and_consent(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    alias = identifier.replace("-", "").upper()
+    service.send(alias, f"inspect {URL}")
+    saved = service.send(alias, "save")
+    application_id = saved["selected_application_id"]
+    assert service.select(alias, application_id)["selected_application_id"] == application_id
+    service.consent(alias, granted=True)
+    assert service.store.get(identifier)["cloud_consent"] == 1
+    service.consent(alias, granted=False)
+    assert service.store.get(identifier)["cloud_consent"] == 0
+    assert service.stop(alias)["session_id"] == identifier
+    assert service.store.get(identifier)["status"] == "stopped"
+    assert service.view(alias) == service.view(identifier)
+
+
+def test_pending_tool_is_not_replayed_by_view_or_new_message(tmp_path):
+    service = runtime(tmp_path)
+    service.interrupt_after = ["model"]
+    identifier = service.create()["session_id"]
+    pending = service.send(identifier, f"inspect {URL}")
+    assert pending["pending"] == ["tools"]
+    reopened = runtime(tmp_path)
+    assert reopened.view(identifier)["messages"] == pending["messages"]
+    with pytest.raises(ChatError) as error:
+        reopened.send(identifier, "save")
+    assert error.value.code == "pending_turn"
+    assert len(reopened.view(identifier)["messages"]) == 2
+    done = reopened.continue_pending(identifier)
+    assert done["pending"] == []
+    assert done["messages"][-2]["data"]["name"] == "inspect_programme"
+
+
+def test_stop_discards_pending_call_and_allows_next_turn(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    service.send(identifier, f"inspect {URL}")
+    service.interrupt_after = ["model"]
+    assert service.send(identifier, "save")["pending"] == ["tools"]
+    stopped = runtime(tmp_path).stop(identifier)
+    assert stopped["pending"] == []
+    assert stopped["status"] == "stopped"
+    assert stopped["selected_application_id"] is None
+    assert not (tmp_path / "applications.sqlite3").exists()
+    assert runtime(tmp_path).send(identifier, "help")["status"] == "idle"
+
+
+def test_provider_failure_preserves_input_for_explicit_retry(tmp_path):
+    class Unavailable(FixtureChatModel):
+        def _generate(self, *args, **kwargs):
+            raise SubscriptionError("subscription_model_unavailable", "Selected model unavailable.")
+
+    service = runtime(tmp_path)
+    service.model = Unavailable()
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, f"inspect {URL}")
+    assert error.value.code == "subscription_model_unavailable"
+    pending = runtime(tmp_path).view(identifier)
+    assert pending["pending"] == ["model"]
+    assert len(pending["messages"]) == 1
+    assert pending["messages"][0]["data"]["content"] == f"inspect {URL}"
+    done = runtime(tmp_path).continue_pending(identifier)
+    assert done["pending"] == []
+    assert len([m for m in done["messages"] if m["type"] == "human"]) == 1
+
+
+def test_immutable_session_route_and_policy(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    changed = runtime(tmp_path)
+    changed.route = "codex-subscription:gpt-6-luna:high"
+    with pytest.raises(ChatError, match="original model"):
+        changed.view(identifier)
+    changed.route = "fixture"
+    changed.policy = {"different": True}
+    with pytest.raises(ChatError, match="original model"):
+        changed.send(identifier, "help")
+
+
+def test_cloud_context_consent_is_session_scoped_and_rechecked_before_tools(tmp_path):
+    class Revoke(FixtureChatModel):
+        def _generate(self, *args, **kwargs):
+            result = super()._generate(*args, **kwargs)
+            service.consent(identifier, granted=False)
+            return result
+
+    service = runtime(tmp_path)
+    service.route = "codex-subscription:gpt-6-luna:high"
+    service.model = Revoke()
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, f"inspect {URL}")
+    assert error.value.code == "cloud_consent_required"
+    assert service.view(identifier)["messages"] == []
+    service.consent(identifier, granted=True)
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, f"inspect {URL}")
+    assert error.value.code == "cloud_consent_required"
+    assert service.view(identifier)["pending"] == ["tools"]
+    assert not any(m["type"] == "tool" for m in service.view(identifier)["messages"])
+    fresh = service.create()["session_id"]
+    assert not service.store.get(fresh)["cloud_consent"]
+
+
+def test_session_lock_prevents_concurrent_turns_without_appending_messages(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    with service.store.claim(identifier), pytest.raises(ChatError) as error:
+        runtime(tmp_path).send(identifier, "help")
+    assert error.value.code == "session_busy"
+    assert service.view(identifier)["messages"] == []
+
+
+def test_checkpoint_files_and_sidecars_are_private(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    service.send(identifier, f"inspect {URL}")
+    for path in (tmp_path / "chats").rglob("*"):
+        expected = 0o700 if path.is_dir() else 0o600
+        assert stat.S_IMODE(path.stat().st_mode) == expected, path
+
+
+def test_missing_and_invalid_sessions_and_symlink_storage_fail_safely(tmp_path):
+    service = runtime(tmp_path)
+    with pytest.raises(ChatError) as error:
+        service.view("../../escape")
+    assert error.value.code == "invalid_session"
+    assert service.list() == []
+    other = tmp_path / "other"
+    other.mkdir()
+    (tmp_path / "chats").symlink_to(other, target_is_directory=True)
+    with pytest.raises(ChatError) as error:
+        service.create()
+    assert error.value.code == "session_storage_error"
+    assert list(other.iterdir()) == []
+
+
+def test_invalid_model_tool_never_dispatches(tmp_path):
+    class Bad(FixtureChatModel):
+        def _generate(self, *args, **kwargs):
+            from langchain_core.outputs import ChatGeneration, ChatResult
+
+            return ChatResult(
+                generations=[
+                    ChatGeneration(
+                        message=AIMessage(
+                            content="", tool_calls=[{"name": "send_email", "args": {}, "id": "bad"}]
+                        )
+                    )
+                ]
+            )
+
+    service = runtime(tmp_path)
+    service.model = Bad()
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "do something")
+    assert error.value.code == "invalid_model_response"
+    assert len(service.view(identifier)["messages"]) == 1
+
+
+def test_commit_before_checkpoint_crash_replays_save_without_duplicate(tmp_path):
+    script = r"""
+import os, sys
+from pathlib import Path
+from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.application import preparation
+service=create_chat_runtime(
+    workspace=Path(sys.argv[1]), provider='fixture', fixtures=Path(sys.argv[2]))
+identifier=service.create()['session_id']
+service.send(identifier, 'inspect https://www.comp.nus.edu.sg/programmes/ug/cs/')
+print(identifier, flush=True)
+original=preparation.save_application
+def save_then_die(*args, **kwargs):
+    original(*args, **kwargs)
+    os._exit(17)
+preparation.save_application=save_then_die
+service.send(identifier, 'save')
+"""
+    child = subprocess.run(
+        [sys.executable, "-c", script, str(tmp_path), str(FIXTURES)],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert child.returncode == 17, child.stderr
+    identifier = child.stdout.strip()
+    reopened = runtime(tmp_path)
+    assert len(reopened.applications.list()) == 1
+    assert reopened.view(identifier)["pending"] == ["tools"]
+    done = reopened.continue_pending(identifier)
+    records = reopened.applications.list()
+    assert len(records) == 1
+    assert done["selected_application_id"] == str(records[0].application_id)
+    assert done["pending"] == []
+
+
+def test_subscription_chat_decisions_use_bound_tools_without_native_tool_execution(tmp_path):
+    class Client:
+        def __init__(self):
+            self.calls = []
+
+        def complete(self, **kwargs):
+            self.calls.append(kwargs)
+            if kwargs["payload"]["messages"][-1]["role"] == "human":
+                return {
+                    "message": "",
+                    "tool_call": {
+                        "name": "inspect_programme",
+                        "arguments_json": json.dumps({"source_url": URL}),
+                    },
+                }
+            return {"message": "Initial requirements retrieved; not saved.", "tool_call": None}
+
+    client = Client()
+    service = runtime(tmp_path)
+    service.model = SubscriptionChatModel(client=client)
+    identifier = service.create()["session_id"]
+    done = service.send(identifier, "Please inspect this programme")
+    assert len(client.calls) == 2
+    assert len(client.calls[0]["payload"]["tools"]) == 6
+    assert client.calls[1]["payload"]["messages"][-1]["role"] == "tool"
+    assert done["messages"][-1]["data"]["content"] == "Initial requirements retrieved; not saved."
+
+
+def test_stop_request_during_turn_setup_is_not_lost(tmp_path, monkeypatch):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    update = service.store.update
+
+    def race(identifier, **kwargs):
+        if kwargs["status"] == "running":
+            # Another client stopped this chat after the owner acquired its lock.
+            update(identifier, status="stopping", stop_requested=True)
+        return update(identifier, **kwargs)
+
+    monkeypatch.setattr(service.store, "update", race)
+    result = service.send(identifier, f"inspect {URL}")
+    assert result["status"] == "stopped"
+    assert not any(m["type"] == "tool" for m in result["messages"])
+
+
+def test_chat_context_tracing_disabled_even_if_environment_requests_it(tmp_path, monkeypatch):
+    from langsmith import Client
+
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")
+    monkeypatch.setenv("LANGCHAIN_TRACING_V2", "true")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Chat attempted to export a trace")
+
+    monkeypatch.setattr(Client, "create_run", forbidden)
+    monkeypatch.setattr(Client, "update_run", forbidden)
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    assert service.send(identifier, f"inspect {URL}")["status"] == "idle"
+
+
+def test_failed_checkpoint_prevents_model_dispatch_and_does_not_claim_saved_input(
+    tmp_path, monkeypatch
+):
+    import sqlite3
+
+    from langgraph.checkpoint.sqlite import SqliteSaver
+
+    class Never(FixtureChatModel):
+        def _generate(self, *args, **kwargs):
+            pytest.fail("Model ran before the input checkpoint was saved")
+
+    def disk_failure(*args, **kwargs):
+        raise sqlite3.OperationalError("synthetic disk failure")
+
+    service = runtime(tmp_path)
+    service.model = Never()
+    identifier = service.create()["session_id"]
+    monkeypatch.setattr(SqliteSaver, "put", disk_failure)
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "help")
+    assert error.value.code == "session_storage_error"
+    assert "inspect saved history" in str(error.value)
+    assert service.view(identifier)["messages"] == []
+
+
+def test_repeated_model_tool_requests_stop_at_turn_limit(tmp_path):
+    from uuid import uuid4
+
+    from langchain_core.outputs import ChatGeneration, ChatResult
+
+    class Loop(FixtureChatModel):
+        def _generate(self, *args, **kwargs):
+            return ChatResult(
+                generations=[
+                    ChatGeneration(
+                        message=AIMessage(
+                            content="",
+                            tool_calls=[
+                                {"name": "list_applications", "args": {}, "id": str(uuid4())}
+                            ],
+                        )
+                    )
+                ]
+            )
+
+    service = runtime(tmp_path)
+    service.model = Loop()
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "list")
+    assert error.value.code == "turn_limit"
+    snapshot = service.view(identifier)
+    assert len([m for m in snapshot["messages"] if m["type"] == "tool"]) == 8
+    with pytest.raises(ChatError) as error:
+        service.continue_pending(identifier)
+    assert error.value.code == "turn_limit"
+    assert service.stop(identifier)["pending"] == []
+
+
+def test_failed_inspection_does_not_reuse_an_older_fixture_draft(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    service.send(identifier, f"inspect {URL}")
+    failed = service.send(identifier, "inspect https://example.edu/missing")
+    assert "source_not_found" in failed["messages"][-1]["data"]["content"]
+    for request in ("preview", "save"):
+        result = runtime(tmp_path).send(identifier, request)
+        assert "Inspect a programme" in result["messages"][-1]["data"]["content"]
+    assert not (tmp_path / "applications.sqlite3").exists()
+
+
+def test_stop_request_survives_a_failing_model_call_and_restart(tmp_path):
+    class StopThenFail(FixtureChatModel):
+        def _generate(self, *args, **kwargs):
+            assert runtime(tmp_path).stop(identifier)["status"] == "stopping"
+            raise SubscriptionError("provider_network_error", "Synthetic failure.")
+
+    service = runtime(tmp_path)
+    service.model = StopThenFail()
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError):
+        service.send(identifier, f"inspect {URL}")
+    resumed = runtime(tmp_path).continue_pending(identifier)
+    assert resumed["status"] == "stopped"
+    assert resumed["pending"] == []
+    assert not any(message["type"] == "tool" for message in resumed["messages"])

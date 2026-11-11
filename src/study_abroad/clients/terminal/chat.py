@@ -1,0 +1,178 @@
+"""Terminal chats over the shared persistent session service."""
+
+import json
+from pathlib import Path
+
+from study_abroad.agent.chat import ChatError
+from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.infrastructure.persistence.sessions import SessionStore
+
+HELP = (
+    "/new [title], /sessions, /resume ID, /history, /select APPLICATION_ID, "
+    "/status [APPLICATION_ID], /continue, /stop, /local-only, /quit"
+)
+
+
+def add_chat_commands(commands):
+    chat = commands.add_parser("chat", help="Start or resume a persistent agent chat")
+    chat.add_argument("--workspace", type=Path, default=Path("data"))
+    chat.add_argument("--provider", choices=("fixture", "codex-subscription"), required=True)
+    chat.add_argument("--fixtures-dir", type=Path)
+    chat.add_argument("--source-host", action="append")
+    chat.add_argument("--session", help="Explicit saved chat ID to resume")
+    chat.add_argument("--title", default="New chat")
+    chat.add_argument(
+        "--allow-cloud-context",
+        action="store_true",
+        help="Consent for this chat's messages and six-tool results to be sent to Luna via ChatGPT",
+    )
+    action = chat.add_mutually_exclusive_group()
+    action.add_argument("--message", help="Send one message, persist the result, then exit")
+    action.add_argument("--continue", dest="continue_pending", action="store_true")
+    action.add_argument("--history", action="store_true")
+    chat.add_argument("--json", action="store_true", help="JSON for a one-shot action")
+    sessions = commands.add_parser("sessions", help="List saved chat metadata without model calls")
+    sessions.add_argument("--workspace", type=Path, default=Path("data"))
+    sessions.add_argument("--json", action="store_true")
+
+
+def _list(sessions):
+    for item in sessions:
+        print(
+            f"{item['session_id']}  {item['title']}  [{item['route']}; recorded {item['status']}]"
+        )
+    if not sessions:
+        print("No saved chats.")
+
+
+def _show(view, *, history=False):
+    print(f"Chat: {view['session_id']} [{view['route']}]")
+    if view["pending"]:
+        print(
+            "Pending work retained. Use /continue to retry it or /stop to discard pending actions."
+        )
+    messages = view["messages"] if history else view["messages"][-1:]
+    for message in messages:
+        data = message["data"]
+        if message["type"] in {"human", "ai"} and data["content"]:
+            print(f"{message['type']}: {data['content']}")
+        elif history and message["type"] == "tool":
+            print(f"tool: {data.get('name')} (result retained)")
+
+
+def run_chat(args):
+    if args.command == "sessions":
+        rows = SessionStore(args.workspace / "chats").list()
+        print(json.dumps({"sessions": rows, "limit": 50})) if args.json else _list(rows)
+        return
+    one_shot = args.message is not None or args.continue_pending or args.history
+    if args.json and not one_shot:
+        raise ChatError("invalid_command", "--json requires --message, --continue or --history.")
+    if (args.continue_pending or args.history) and not args.session:
+        raise ChatError("invalid_command", "Select --session when continuing or reading history.")
+    runtime = create_chat_runtime(
+        workspace=args.workspace,
+        provider=args.provider,
+        fixtures=args.fixtures_dir,
+        source_hosts=args.source_host,
+    )
+    identifier = args.session
+    if identifier is None:
+        identifier = runtime.create(args.title, cloud_consent=args.allow_cloud_context)[
+            "session_id"
+        ]
+    else:
+        runtime.view(identifier)  # Validate identity/mode without replaying anything.
+        if args.allow_cloud_context:
+            runtime.consent(identifier, granted=True)
+    if one_shot:
+        try:
+            view = (
+                runtime.send(identifier, args.message)
+                if args.message is not None
+                else runtime.continue_pending(identifier)
+                if args.continue_pending
+                else runtime.view(identifier)
+            )
+        except ChatError as error:
+            if args.json:
+                print(
+                    json.dumps(
+                        {
+                            "ok": False,
+                            "session_id": identifier,
+                            "error": {"code": error.code, "message": str(error)},
+                        }
+                    )
+                )
+                raise SystemExit(1) from None
+            print(f"Chat retained: {identifier}")
+            raise
+        print(json.dumps({"ok": True, **view}, ensure_ascii=False)) if args.json else _show(
+            view, history=args.history
+        )
+        return
+    _show(runtime.view(identifier))
+    print(HELP)
+    if args.provider == "fixture":
+        print("Offline fixture model: inspect URL, preview, save, list, get ID, status [ID].")
+    else:
+        print("Luna via ChatGPT. Live model availability remains unverified; no fallback is used.")
+        if not args.allow_cloud_context:
+            print("Cloud context requires --allow-cloud-context for this chat before sending.")
+    while True:
+        try:
+            text = input("> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print(f"\nChat retained: {identifier}")
+            return
+        if not text:
+            continue
+        command, _, argument = text.partition(" ")
+        try:
+            if command in {"/quit", "/exit"}:
+                print(f"Chat retained: {identifier}")
+                return
+            if command == "/help":
+                print(HELP)
+                continue
+            if command == "/sessions":
+                _list(runtime.list())
+                continue
+            if command == "/new":
+                identifier = runtime.create(argument or "New chat")["session_id"]
+                view = runtime.view(identifier)
+            elif command == "/resume":
+                view = runtime.view(argument.strip())
+                identifier = view["session_id"]
+                # Selecting another chat never transfers the current chat's consent.
+            elif command == "/history":
+                _show(runtime.view(identifier), history=True)
+                continue
+            elif command == "/select":
+                view = runtime.select(identifier, argument.strip())
+            elif command == "/continue":
+                view = runtime.continue_pending(identifier)
+            elif command == "/stop":
+                view = runtime.stop(identifier)
+                if view["status"] == "stopping":
+                    print("Stop requested; the active worker stops at the next safe boundary.")
+                    continue
+            elif command == "/local-only":
+                runtime.consent(identifier, granted=False)
+                print("Cloud context consent revoked for this chat.")
+                continue
+            elif command == "/status":
+                view = runtime.send(
+                    identifier, f"status {argument.strip()}" if argument.strip() else "list"
+                )
+            elif command.startswith("/"):
+                print(HELP)
+                continue
+            else:
+                view = runtime.send(identifier, text)
+            _show(view)
+        except ChatError as error:
+            print(f"{error.code}: {error}")
+        except KeyboardInterrupt:
+            print("Interrupted. Checkpoint retained; use /continue or /stop.")

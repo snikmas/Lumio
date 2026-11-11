@@ -182,6 +182,9 @@ class Approval(DomainModel):
 
 class Submission(DomainModel):
     submission_id: UUID = Field(default_factory=uuid4)
+    # Application-specific dispatch order. Legacy records without it read as 0
+    # until the additive migration backfills their insertion order.
+    attempt: int = Field(default=0, ge=0)
     application_id: UUID
     package_id: UUID
     application_version: int

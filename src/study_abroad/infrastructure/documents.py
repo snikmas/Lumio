@@ -1,10 +1,12 @@
 """Immutable local originals selected from a workspace inbox; no cloud processing."""
 
 import hashlib
+import os
 from pathlib import Path
 from uuid import uuid4
 
 from study_abroad.domain.workflow import Document
+from study_abroad.infrastructure.private_files import private_directory
 
 ALLOWED_SUFFIXES = {".pdf", ".docx", ".jpg", ".jpeg", ".png"}
 MAX_BYTES = 20 * 1024 * 1024
@@ -32,6 +34,7 @@ class LocalDocumentStore:
         return resolved
 
     def register(self, source: Path, *, kind: str, mode: str) -> Document:
+        private_directory(self.workspace)
         if self.originals.is_symlink():
             raise ValueError("Symlink original directories are not accepted.")
         source = self._safe(source, self.inbox)
@@ -54,11 +57,61 @@ class LocalDocumentStore:
             kind=kind,
             mode=mode,
         )
-        self.originals.mkdir(parents=True, exist_ok=True)
+        private_directory(self.originals)
         destination = self._safe(self.workspace / relative, self.originals)
-        with destination.open("xb") as stream:
-            stream.write(content)
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        descriptor = os.open(destination, flags, 0o600)
+        try:
+            os.fchmod(descriptor, 0o600)
+            with os.fdopen(descriptor, "wb") as stream:
+                descriptor = -1
+                stream.write(content)
+        except BaseException:
+            if descriptor != -1:
+                os.close(descriptor)
+            destination.unlink(missing_ok=True)
+            raise
         return document
+
+    def discard(self, document: Document) -> None:
+        """Remove only the copy created by this store for an unsaved document."""
+        destination = self._safe(self.workspace / document.relative_path, self.originals)
+        expected = self.originals / f"{document.document_id}{destination.suffix}"
+        if destination != expected:
+            raise ValueError("Refusing to remove a document outside its registered copy.")
+        destination.unlink(missing_ok=True)
+
+    def keep_registration_for_recovery(self, document: Document) -> None:
+        """Keep metadata when the database cannot confirm a registration outcome."""
+        directory = private_directory(self.workspace / ".registration-recovery")
+        target = self._safe(directory / f"{document.document_id}.json", directory)
+        descriptor = os.open(
+            target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600
+        )
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            os.fchmod(stream.fileno(), 0o600)
+            stream.write(document.model_dump_json())
+
+    def registrations_to_recover(self) -> list[Document]:
+        directory = self.workspace / ".registration-recovery"
+        if not directory.exists():
+            return []
+        private_directory(directory)
+        documents = []
+        for path in sorted(directory.glob("*.json")):
+            path = self._safe(path, directory)
+            document = Document.model_validate_json(path.read_text(encoding="utf-8"))
+            if path.stem != str(document.document_id):
+                raise ValueError("Recovery metadata does not match its document ID.")
+            documents.append(document)
+        return documents
+
+    def clear_registration_recovery(self, document: Document) -> None:
+        directory = self.workspace / ".registration-recovery"
+        path = self._safe(directory / f"{document.document_id}.json", directory)
+        path.unlink(missing_ok=True)
 
     def verify(self, document: Document) -> None:
         path = self._safe(self.workspace / document.relative_path, self.originals)

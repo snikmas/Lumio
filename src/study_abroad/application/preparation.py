@@ -65,11 +65,8 @@ def inspect_programme(
     return draft
 
 
-def get_application_status(
-    application_id: UUID | str, *, repository: ApplicationRepository
-) -> ApplicationStatus:
-    """Summarize recorded preparation and evidence gaps, not applicant eligibility."""
-    application = get_application(application_id, repository=repository)
+def build_application_status(application: Application) -> ApplicationStatus:
+    """Summarize one preparation snapshot without loading or writing records."""
     draft = application.draft
     unknowns = []
     blockers = [draft.next_action.blocker] if draft.next_action.blocker else []
@@ -113,3 +110,10 @@ def get_application_status(
         next_action=draft.next_action,
         source_modes=sorted({item.mode for item in draft.evidence}),
     )
+
+
+def get_application_status(
+    application_id: UUID | str, *, repository: ApplicationRepository
+) -> ApplicationStatus:
+    """Summarize recorded preparation and evidence gaps, not applicant eligibility."""
+    return build_application_status(get_application(application_id, repository=repository))

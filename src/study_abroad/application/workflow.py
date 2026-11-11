@@ -13,7 +13,7 @@ from pathlib import Path
 from uuid import UUID
 
 from study_abroad.application import preparation
-from study_abroad.application.errors import WorkflowConflict
+from study_abroad.application.errors import ApplicationStorageError, WorkflowConflict
 from study_abroad.domain.models import EvidenceState, SourceMode
 from study_abroad.domain.workflow import (
     AdministrativeAnswer,
@@ -137,17 +137,55 @@ class WorkflowService:
         return preparation.list_applications(repository=self.applications)
 
     def get_application_status(self, application_id):
-        status = preparation.get_application_status(application_id, repository=self.applications)
-        readiness = self.check_application_readiness(application_id)
+        # Load preparation and readiness in one read transaction so an intervening
+        # edit cannot pair old version metadata with newer blockers.
+        with self.records.transaction(write=False) as tx:
+            app = tx.application(UUID(str(application_id)))
+            status = preparation.build_application_status(app)
+            readiness = self._readiness(tx, app, tx.preparation(app.application_id))
         status.blockers = list(dict.fromkeys([*status.blockers, *readiness.blockers]))
         status.unknowns = list(dict.fromkeys([*status.unknowns, *readiness.unknowns]))
         return status
 
     def register_document(self, path: Path, *, kind: str, mode: str = "local") -> Document:
         """Register an explicitly selected original without parsing or cloud processing."""
+        # Resolve earlier uncertain registrations before creating another copy.
+        for pending in self.documents.registrations_to_recover():
+            with self.records.transaction(write=False) as tx:
+                saved = tx.maybe("document", pending.document_id, Document)
+            if saved is None:
+                self.documents.discard(pending)
+            elif saved != pending:
+                raise WorkflowConflict("Stored document and recovery metadata do not match.")
+            self.documents.clear_registration_recovery(pending)
         document = self.documents.register(Path(path), kind=kind, mode=mode)
-        with self.records.transaction() as tx:
-            tx.put("document", document.document_id, document)
+        try:
+            with self.records.transaction() as tx:
+                tx.put("document", document.document_id, document)
+        except BaseException:
+            persisted = None
+            try:
+                with self.records.transaction(write=False) as tx:
+                    persisted = tx.maybe("document", document.document_id, Document) is not None
+            except Exception:
+                # Keep a completed read even if closing that read transaction
+                # fails. If the read itself failed, the outcome remains unknown.
+                pass
+            needs_recovery = persisted is None
+            if persisted is False:
+                try:
+                    self.documents.discard(document)
+                except (OSError, ValueError):
+                    needs_recovery = True
+            if needs_recovery:
+                try:
+                    self.documents.keep_registration_for_recovery(document)
+                except (OSError, ValueError):
+                    raise ApplicationStorageError(
+                        "Document outcome could not be checked. Its copy was kept for recovery "
+                        f"with ID {document.document_id}; no new save was confirmed."
+                    ) from None
+            raise
         return document
 
     def _editable(self, tx, application_id, expected_version):
@@ -499,6 +537,7 @@ class WorkflowService:
                 raise WorkflowConflict("Simulated submission requires synthetic fixture originals.")
             approval.consumed_at = now
             submission = Submission(
+                attempt=max((a.attempt for a in attempts), default=0) + 1,
                 application_id=package.application_id,
                 package_id=package.package_id,
                 application_version=package.application_version,
@@ -565,7 +604,7 @@ class WorkflowService:
             app = tx.application(UUID(str(application_id)))
             submissions = sorted(
                 tx.list("submission", Submission, app.application_id),
-                key=lambda a: (a.created_at, str(a.submission_id)),
+                key=lambda a: a.attempt,
             )
             state = submissions[-1].state if submissions else "not_submitted"
             if state == "dispatching":

@@ -153,7 +153,11 @@ class ChatSessions:
                     )
                 if message is None and not snapshot.next:
                     raise ChatError("no_pending_turn", "This chat has no pending work to continue.")
-                if message is None and info["error_code"] in {"turn_limit", "context_limit"}:
+                if (
+                    message is None
+                    and not info["stop_requested"]
+                    and info["error_code"] in {"turn_limit", "context_limit"}
+                ):
                     raise ChatError(
                         info["error_code"], "Stop this turn before a new request or chat."
                     )
@@ -169,17 +173,26 @@ class ChatSessions:
                         durability="sync",
                     )
                 except (ChatError, SubscriptionError) as error:
-                    self.store.update(identifier, status="error", error_code=error.code)
+                    self.store.update(
+                        identifier, status="error", error_code=error.code, stop_requested=None
+                    )
                     raise ChatError(error.code, str(error)) from None
                 except GraphRecursionError:
-                    self.store.update(identifier, status="error", error_code="turn_limit")
+                    self.store.update(
+                        identifier, status="error", error_code="turn_limit", stop_requested=None
+                    )
                     raise ChatError("turn_limit", "Turn reached its execution limit.") from None
                 except KeyboardInterrupt:
-                    self.store.update(identifier, status="pending", error_code="interrupted")
+                    self.store.update(
+                        identifier, status="pending", error_code="interrupted", stop_requested=None
+                    )
                     raise
                 except (sqlite3.Error, OSError):
                     self.store.update(
-                        identifier, status="error", error_code="session_storage_error"
+                        identifier,
+                        status="error",
+                        error_code="session_storage_error",
+                        stop_requested=None,
                     )
                     raise ChatError(
                         "session_storage_error",
@@ -187,7 +200,9 @@ class ChatSessions:
                     ) from None
                 except Exception:
                     # Retain the pending checkpoint, never claim a reply or save.
-                    self.store.update(identifier, status="error", error_code="turn_failed")
+                    self.store.update(
+                        identifier, status="error", error_code="turn_failed", stop_requested=None
+                    )
                     raise ChatError(
                         "turn_failed", "Turn failed; inspect saved history before retrying."
                     ) from None

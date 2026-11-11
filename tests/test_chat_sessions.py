@@ -377,3 +377,32 @@ def test_repeated_model_tool_requests_stop_at_turn_limit(tmp_path):
         service.continue_pending(identifier)
     assert error.value.code == "turn_limit"
     assert service.stop(identifier)["pending"] == []
+
+
+def test_failed_inspection_does_not_reuse_an_older_fixture_draft(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    service.send(identifier, f"inspect {URL}")
+    failed = service.send(identifier, "inspect https://example.edu/missing")
+    assert "source_not_found" in failed["messages"][-1]["data"]["content"]
+    for request in ("preview", "save"):
+        result = runtime(tmp_path).send(identifier, request)
+        assert "Inspect a programme" in result["messages"][-1]["data"]["content"]
+    assert not (tmp_path / "applications.sqlite3").exists()
+
+
+def test_stop_request_survives_a_failing_model_call_and_restart(tmp_path):
+    class StopThenFail(FixtureChatModel):
+        def _generate(self, *args, **kwargs):
+            assert runtime(tmp_path).stop(identifier)["status"] == "stopping"
+            raise SubscriptionError("provider_network_error", "Synthetic failure.")
+
+    service = runtime(tmp_path)
+    service.model = StopThenFail()
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError):
+        service.send(identifier, f"inspect {URL}")
+    resumed = runtime(tmp_path).continue_pending(identifier)
+    assert resumed["status"] == "stopped"
+    assert resumed["pending"] == []
+    assert not any(message["type"] == "tool" for message in resumed["messages"])

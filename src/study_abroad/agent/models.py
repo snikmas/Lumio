@@ -149,6 +149,11 @@ class FixtureChatModel(BaseChatModel):
             elif verb in {"preview", "save"}:
                 draft = None
                 for message in reversed(messages[:-1]):
+                    if isinstance(message, HumanMessage) and (
+                        message.content.strip().partition(" ")[0].casefold() == "inspect"
+                    ):
+                        # An interrupted inspection has no successful result to reuse.
+                        break
                     if isinstance(message, ToolMessage) and message.name in {
                         "inspect_programme",
                         "preview_preparation",
@@ -156,7 +161,8 @@ class FixtureChatModel(BaseChatModel):
                         result = json.loads(message.content)
                         if result.get("ok"):
                             draft = result["data"]["draft"]
-                            break
+                        # Failure/cancellation must not select an older programme.
+                        break
                 if draft is None:
                     answer = "[fixture] Inspect a programme in this chat first."
                 else:

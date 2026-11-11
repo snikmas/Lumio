@@ -126,3 +126,12 @@ def test_interactive_new_does_not_inherit_cloud_consent(tmp_path):
     sessions = {row["title"]: store.get(row["session_id"]) for row in store.list()}
     assert sessions["New chat"]["cloud_consent"] == 1
     assert sessions["Fresh chat"]["cloud_consent"] == 0
+
+
+def test_slash_status_lists_applications_even_with_a_selected_record(tmp_path):
+    first = json.loads(command(tmp_path, "--message", f"inspect {URL}", "--json"))
+    identifier = first["session_id"]
+    saved = json.loads(command(tmp_path, "--session", identifier, "--message", "save", "--json"))
+    output = command(tmp_path, "--session", identifier, stdin="/status\n/quit\n")
+    assert "Saved applications:" in output
+    assert saved["selected_application_id"] in output

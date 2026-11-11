@@ -163,7 +163,9 @@ def run_chat(args):
                 print("Cloud context consent revoked for this chat.")
                 continue
             elif command == "/status":
-                view = runtime.send(identifier, f"status {argument}".strip())
+                view = runtime.send(
+                    identifier, f"status {argument.strip()}" if argument.strip() else "list"
+                )
             elif command.startswith("/"):
                 print(HELP)
                 continue

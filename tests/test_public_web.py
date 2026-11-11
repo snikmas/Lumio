@@ -108,6 +108,33 @@ def test_relative_redirect_and_html_parsing_strip_hidden_content(monkeypatch):
     assert len(calls) == 2
 
 
+def test_malformed_optional_link_preserves_source_and_valid_links(monkeypatch):
+    fake_requests(
+        monkeypatch,
+        [
+            (
+                200,
+                {"content-type": "text/html"},
+                (
+                    b'<h1>Master programme</h1><a href="https://[">Entry</a>'
+                    b'<a href="/requirements">Requirements</a>'
+                ),
+            )
+        ],
+    )
+    page = web.PublicWebFetcher(allowed_hosts=HOSTS).fetch(URL)
+    assert "Master programme" in page.text
+    assert page.links == (("https://university.example/requirements", "Requirements"),)
+
+
+def test_malformed_redirect_returns_sanitized_source_error(monkeypatch):
+    calls = fake_requests(monkeypatch, [(302, {"location": "https://[private-body"}, b"")])
+    with pytest.raises(web.PublicWebError, match="invalid redirect") as error:
+        web.PublicWebFetcher(allowed_hosts=HOSTS).fetch(URL)
+    assert "private-body" not in str(error.value)
+    assert len(calls) == 1
+
+
 @pytest.mark.parametrize(
     "response",
     [

@@ -188,7 +188,12 @@ class PublicWebFetcher:
                 location = headers.get("location")
                 if not location:
                     raise PublicWebError("Source returned a redirect without a destination.")
-                url = urljoin(url, location)
+                try:
+                    url = urljoin(url, location)
+                except ValueError:
+                    raise PublicWebError(
+                        "Source returned an invalid redirect destination."
+                    ) from None
                 continue
             if status != 200:
                 raise PublicWebError("Public source returned an unsuccessful response.")
@@ -205,7 +210,15 @@ class PublicWebFetcher:
             else:
                 parser.feed(decoded)
                 text = "\n".join(parser.parts)
-                links = tuple((urljoin(url, href), label) for href, label in parser.links)
+                resolved_links = []
+                for href, label in parser.links:
+                    try:
+                        resolved_links.append((urljoin(url, href), label))
+                    except ValueError:
+                        # A malformed optional link must not discard readable
+                        # source evidence or prevent collecting valid links.
+                        continue
+                links = tuple(resolved_links)
             if not text:
                 raise PublicWebError("Source contains no readable text.")
             return PublicPage(

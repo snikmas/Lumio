@@ -165,6 +165,26 @@ def test_provider_failure_is_not_a_fallback():
     assert len(client.calls) == 1
 
 
+def test_malformed_source_redirect_returns_safe_tool_failure(monkeypatch):
+    from study_abroad.agent.preparation_tools import build_preparation_tools
+    from study_abroad.infrastructure.sources.public_web import PublicWebFetcher
+
+    fetcher = PublicWebFetcher(allowed_hosts=frozenset({"example.edu"}))
+    monkeypatch.setattr(
+        fetcher, "_request", lambda *args: (302, {"location": "https://[private-body"}, b"")
+    )
+    client = Client()
+    service = LiveProgrammeInspectionService(
+        LiveProgrammeResearch(fetcher=fetcher, client=client, allow_search=False)
+    )
+    tool = build_preparation_tools(repository=object(), inspection_service=service)[0]
+    result = tool.invoke({"source_url": URL})
+    assert result["ok"] is False
+    assert result["error"]["code"] == "source_unavailable"
+    assert "private-body" not in str(result)
+    assert client.calls == []
+
+
 def test_extraction_has_stable_prefix_and_only_public_pages_in_payload():
     client = Client()
     LiveProgrammeResearch(fetcher=Fetcher(), client=client, allow_search=False).research(URL, None)

@@ -66,6 +66,42 @@ WORKFLOW_OPERATIONS = (
 )
 
 
+def _run_agent_tool(args: argparse.Namespace) -> None:
+    from study_abroad.application.tool_runtime import fixture_tools, subscription_tools
+
+    arguments = {}
+    if args.input_file:
+        if args.input_file.stat().st_size > 500_000:
+            raise ValueError("Tool arguments exceed the input limit.")
+        arguments = json.loads(args.input_file.read_text(encoding="utf-8"))
+    if not isinstance(arguments, dict):
+        raise ValueError("Tool arguments must be a JSON object.")
+    if args.provider == "fixture":
+        if args.fixtures_dir is None:
+            raise ValueError("Fixture tools require --fixtures-dir.")
+        tools = fixture_tools(database=args.database, fixtures=args.fixtures_dir)
+    else:
+        if not args.source_host:
+            raise ValueError("Live tools require explicit --source-host values.")
+        if args.fixtures_dir is not None:
+            raise ValueError("Live tools cannot also select a fixture directory.")
+        tools = subscription_tools(
+            database=args.database, cache=args.evidence_cache, source_hosts=args.source_host
+        )
+    tool = next(tool for tool in tools if tool.name == args.operation)
+    if args.show_schema:
+        print(json.dumps(tool.get_input_schema().model_json_schema(), indent=2))
+        return
+    result = tool.invoke(arguments)
+    # LangChain's argument-validation handler returns JSON text; successful calls
+    # and expected operation errors return objects. Emit one consistent CLI shape.
+    if isinstance(result, str):
+        result = json.loads(result)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["ok"]:
+        raise SystemExit(1)
+
+
 def _run_workflow(args: argparse.Namespace) -> None:
     import inspect
 
@@ -210,6 +246,23 @@ def main() -> None:
         choices=("success", "rejection", "timeout", "handoff"),
         default="handoff",
     )
+    from study_abroad.agent.tools import TOOL_NAMES
+
+    agent_tool = commands.add_parser("agent-tool", help="Invoke a validated agent tool directly")
+    agent_tool.add_argument("operation", choices=TOOL_NAMES)
+    agent_tool.add_argument(
+        "--provider", choices=("fixture", "codex-subscription"), default="fixture"
+    )
+    agent_tool.add_argument("--fixtures-dir", type=Path)
+    agent_tool.add_argument(
+        "--source-host", action="append", help="Exact allowed public HTTPS host"
+    )
+    agent_tool.add_argument("--database", type=Path, default=Path("data/applications.sqlite3"))
+    agent_tool.add_argument("--evidence-cache", type=Path, default=Path("data/programme-evidence"))
+    agent_tool.add_argument("--input-file", type=Path, help="JSON object matching the tool schema")
+    agent_tool.add_argument(
+        "--show-schema", action="store_true", help="Print schema without calling"
+    )
     for command in (save, inspect, get, listing, status):
         command.add_argument("--database", type=Path, default=Path("data/applications.sqlite3"))
         command.add_argument("--json", action="store_true", help="Output structured data")
@@ -224,7 +277,9 @@ def main() -> None:
         )
         return
     try:
-        if args.command == "workflow":
+        if args.command == "agent-tool":
+            _run_agent_tool(args)
+        elif args.command == "workflow":
             _run_workflow(args)
         else:
             _run_preparation(args)

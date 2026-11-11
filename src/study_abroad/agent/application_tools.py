@@ -1,0 +1,125 @@
+"""Read-only tools over authoritative saved application operations."""
+
+from typing import Any
+from uuid import UUID
+
+from langchain_core.tools import BaseTool
+from pydantic import BaseModel, ConfigDict, Field
+
+from study_abroad.agent.tool_support import make_tool
+from study_abroad.application import preparation
+from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
+from study_abroad.application.ports import ApplicationRepository
+from study_abroad.domain.models import Application
+
+
+class ApplicationIdInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+    application_id: UUID = Field(description="Identifier of an existing saved application.")
+
+
+class ListApplicationsInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+    limit: int = Field(default=20, ge=1, le=100, strict=True)
+    offset: int = Field(default=0, ge=0, strict=True)
+
+
+def _failure(code: str, message: str) -> dict[str, Any]:
+    return {"ok": False, "error": {"code": code, "message": message}}
+
+
+def _summary(application: Application) -> dict[str, Any]:
+    draft = application.draft
+    return {
+        "application_id": str(application.application_id),
+        "version": application.version,
+        "target": draft.target.model_dump(mode="json"),
+        "application_kind": draft.application_kind,
+        "preparation_state": draft.preparation_state.value,
+        "next_action": draft.next_action.model_dump(mode="json"),
+        "source_modes": sorted({item.mode.value for item in draft.evidence}),
+        "updated_at": application.updated_at.isoformat(),
+    }
+
+
+def build_application_tools(*, repository: ApplicationRepository) -> list[BaseTool]:
+    """Bind trusted storage once; model inputs cannot choose a workspace or repository.
+
+    Listing bounds the tool response, but the current repository still loads all
+    applications before slicing. This is not database-level pagination.
+    """
+
+    def get_application(application_id: UUID) -> dict[str, Any]:
+        try:
+            application = preparation.get_application(application_id, repository=repository)
+        except ApplicationNotFound:
+            return _failure("application_not_found", "The saved application was not found.")
+        except ApplicationStorageError:
+            return _failure("application_storage_error", "Could not load the saved application.")
+        return {"ok": True, "data": application.model_dump(mode="json")}
+
+    def list_applications(limit: int = 20, offset: int = 0) -> dict[str, Any]:
+        try:
+            applications = preparation.list_applications(repository=repository)
+        except ApplicationStorageError:
+            return _failure("application_storage_error", "Could not list saved applications.")
+        selected = applications[offset : offset + limit]
+        next_offset = offset + len(selected)
+        truncated = next_offset < len(applications)
+        return {
+            "ok": True,
+            "data": {
+                "applications": [_summary(application) for application in selected],
+                "total_count": len(applications),
+                "returned_count": len(selected),
+                "offset": offset,
+                "limit": limit,
+                "truncated": truncated,
+                "next_offset": next_offset if truncated else None,
+            },
+        }
+
+    def get_application_status(application_id: UUID) -> dict[str, Any]:
+        try:
+            status = preparation.get_application_status(application_id, repository=repository)
+        except ApplicationNotFound:
+            return _failure("application_not_found", "The saved application was not found.")
+        except ApplicationStorageError:
+            return _failure("application_storage_error", "Could not load saved preparation status.")
+        return {"ok": True, "data": status.model_dump(mode="json")}
+
+    return [
+        make_tool(
+            name="get_application",
+            description=(
+                "Load the authoritative saved application by ID, including stored requirements, "
+                "evidence, source labels and next action. Does not research, refresh, or create "
+                "a record; missing records and storage failures are errors."
+            ),
+            args_schema=ApplicationIdInput,
+            func=get_application,
+        ),
+        make_tool(
+            name="list_applications",
+            description=(
+                "List compact saved application summaries in stable creation order. Returns "
+                "bounded results with counts, truncation and next_offset; default limit 20, "
+                "maximum 100. The repository currently loads all records before slicing. "
+                "Does not research or infer live admission outcomes."
+            ),
+            args_schema=ListApplicationsInput,
+            func=list_applications,
+        ),
+        make_tool(
+            name="get_application_status",
+            description=(
+                "Summarize persisted preparation, evidence gaps, unknowns and next action "
+                "for a saved application ID. This is stored preparation status, not live "
+                "admission status, eligibility or submission readiness. Does not refresh sources."
+            ),
+            args_schema=ApplicationIdInput,
+            func=get_application_status,
+        ),
+    ]

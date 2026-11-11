@@ -93,9 +93,15 @@ class Requirement(DomainModel):
     evidence_ids: list[UUID] = Field(default_factory=list)
     applicable_scope: NonEmptyText
     evidence_state: EvidenceState
+    fulfilment: Literal["unassessed", "fact", "document", "human"] = "unassessed"
+    document_kind: (
+        Literal["transcript", "language_test", "identity", "statement", "cv", "other"] | None
+    ) = None
 
     @model_validator(mode="after")
     def validate_evidence_ids(self) -> Self:
+        if self.fulfilment == "document" and self.document_kind is None:
+            raise ValueError("A document requirement needs a sourced document kind")
         if len(self.evidence_ids) != len(set(self.evidence_ids)):
             raise ValueError("Requirement evidence references must be unique")
         if self.evidence_state == EvidenceState.SUPPORTED and not self.evidence_ids:
@@ -173,7 +179,8 @@ class ScholarshipOpportunity(SourcedDetail):
     benefits: list[ScholarshipBenefit] = Field(min_length=1)
     conditions: list[NonEmptyText] = Field(min_length=1)
     application_method: NonEmptyText
-    consideration_state: Literal["unassessed", "needs_review", "not_applicable"]
+    application_url: HttpUrl | None = None
+    consideration_state: Literal["unassessed", "needs_review", "not_applicable", "applicable"]
     note: NonEmptyText
 
 
@@ -185,11 +192,19 @@ class ApplicationDraft(DomainModel):
     evidence: list[SourceEvidence] = Field(default_factory=list)
     fees: list[FeeEstimate] = Field(default_factory=list)
     scholarships: list[ScholarshipOpportunity] = Field(default_factory=list)
+    requirements_complete: bool = False
+    application_kind: Literal["admission", "scholarship"] = "admission"
+    scholarship_target_id: UUID | None = None
     preparation_state: PreparationState
     next_action: NextAction
 
     @model_validator(mode="after")
     def validate_preparation(self) -> Self:
+        if self.application_kind == "scholarship":
+            if self.scholarship_target_id not in {s.scholarship_id for s in self.scholarships}:
+                raise ValueError("A scholarship application needs its selected award record")
+        elif self.scholarship_target_id is not None:
+            raise ValueError("An admission draft cannot select a scholarship application target")
         evidence_ids = [item.evidence_id for item in self.evidence]
         requirement_ids = [item.requirement_id for item in self.requirements]
         if len(evidence_ids) != len(set(evidence_ids)):
@@ -218,3 +233,33 @@ class ApplicationDraft(DomainModel):
             ):
                 raise ValueError("Initial requirements need supported evidence")
         return self
+
+
+class Application(DomainModel):
+    """Durable preparation record, distinct from a draft or submission package."""
+
+    application_id: UUID = Field(default_factory=uuid4)
+    version: int = Field(default=1, ge=1, strict=True)
+    created_at: AwareDatetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: AwareDatetime = Field(default_factory=lambda: datetime.now(UTC))
+    draft: ApplicationDraft
+
+    @model_validator(mode="after")
+    def validate_timestamps(self) -> Self:
+        if self.updated_at < self.created_at:
+            raise ValueError("Application update time cannot precede creation")
+        return self
+
+
+class ApplicationStatus(DomainModel):
+    """Derived view of a saved record, not an applicant-readiness assessment."""
+
+    application_id: UUID
+    version: int
+    target: ProgrammeTarget
+    preparation_state: PreparationState
+    progress: NonEmptyText
+    blockers: list[NonEmptyText]
+    unknowns: list[NonEmptyText]
+    next_action: NextAction
+    source_modes: list[SourceMode]

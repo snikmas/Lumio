@@ -1,0 +1,215 @@
+"""Typed catalogue, preparation and immutable review records."""
+
+from datetime import UTC, datetime
+from typing import Literal
+from uuid import UUID, uuid4
+
+from pydantic import AwareDatetime, Field, model_validator
+
+from study_abroad.domain.models import (
+    ApplicationDraft,
+    DomainModel,
+    FeeEstimate,
+    Money,
+    NonEmptyText,
+    ProgrammeTarget,
+    Qualification,
+    Requirement,
+    ScholarshipOpportunity,
+    SourceEvidence,
+)
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC)
+
+
+class SearchFilters(DomainModel):
+    country: NonEmptyText | None = None
+    subject: NonEmptyText | None = None
+    qualification: Qualification | None = None
+    intake: NonEmptyText | None = None
+    budget: Money | None = None
+    funding: Literal["required", "preferred", "not_sought", "undecided"] = "undecided"
+
+
+class Opportunity(DomainModel):
+    opportunity_id: UUID
+    university_id: UUID
+    kind: Literal["programme", "scholarship"]
+    name: NonEmptyText
+    target: ProgrammeTarget
+    fees: list[FeeEstimate]
+    scholarship: ScholarshipOpportunity | None = None
+    evidence: list[SourceEvidence]
+    unknowns: list[str]
+    mode: Literal["fixture"] = "fixture"
+
+
+class University(DomainModel):
+    university_id: UUID
+    name: NonEmptyText
+    country: str | None
+    programme_ids: list[UUID]
+    evidence: list[SourceEvidence]
+    unknowns: list[str]
+
+
+class RequirementsView(DomainModel):
+    opportunity_id: UUID
+    intake: str | None
+    requirements: list[Requirement]
+    evidence: list[SourceEvidence]
+    complete: bool = False
+    unknowns: list[str]
+
+
+class Comparison(DomainModel):
+    opportunities: list[Opportunity]
+    notes: list[str]
+
+
+class Document(DomainModel):
+    document_id: UUID = Field(default_factory=uuid4)
+    version: int = Field(default=1, ge=1, strict=True)
+    filename: NonEmptyText
+    relative_path: NonEmptyText
+    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    size: int = Field(gt=0, le=20 * 1024 * 1024)
+    kind: Literal["transcript", "language_test", "identity", "statement", "cv", "other"]
+    mode: Literal["fixture", "local"]
+
+
+class FactConfirmation(DomainModel):
+    key: NonEmptyText
+    value: NonEmptyText
+    applicant_confirmed: Literal[True]
+    document_id: UUID | None = None
+    replace_existing: bool = False
+
+
+class ConfirmedFact(DomainModel):
+    key: NonEmptyText
+    value: NonEmptyText
+    version: int = Field(ge=1)
+    confirmed_at: AwareDatetime
+    document_id: UUID | None = None
+
+
+class RequirementConfirmation(DomainModel):
+    requirement_id: UUID
+    fact_keys: list[NonEmptyText] = Field(default_factory=list)
+    document_ids: list[UUID] = Field(default_factory=list)
+    applicant_confirmed_suitable: Literal[True]
+
+    @model_validator(mode="after")
+    def needs_support(self):
+        if not self.fact_keys and not self.document_ids:
+            raise ValueError("A requirement confirmation needs facts or document references")
+        return self
+
+
+class Confirmations(DomainModel):
+    facts: list[FactConfirmation] = Field(default_factory=list)
+    requirements: list[RequirementConfirmation] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def unique_keys(self):
+        if len({f.key for f in self.facts}) != len(self.facts):
+            raise ValueError("Fact keys must be unique within a confirmation")
+        if len({r.requirement_id for r in self.requirements}) != len(self.requirements):
+            raise ValueError("Requirement confirmations must be unique")
+        return self
+
+
+class AdministrativeAnswer(DomainModel):
+    field: NonEmptyText
+    value: NonEmptyText
+    fact_key: NonEmptyText
+    fact_version: int = Field(ge=1)
+
+
+class PreparationRecord(DomainModel):
+    application_id: UUID
+    document_ids: list[UUID] = Field(default_factory=list)
+    facts: dict[str, ConfirmedFact] = Field(default_factory=dict)
+    confirmations: dict[str, RequirementConfirmation] = Field(default_factory=dict)
+    answers: list[AdministrativeAnswer] = Field(default_factory=list)
+    conflicts: dict[str, list[str]] = Field(default_factory=dict)
+    history: list[dict] = Field(default_factory=list)
+
+
+class Readiness(DomainModel):
+    application_id: UUID
+    application_version: int
+    ready_for_review: bool
+    ready_for_live_submission: Literal[False] = False
+    blockers: list[str]
+    unknowns: list[str]
+    verification: Literal["applicant_confirmed", "unassessed"]
+
+
+class ReviewPackage(DomainModel):
+    package_id: UUID = Field(default_factory=uuid4)
+    package_version: int = Field(ge=1)
+    application_id: UUID
+    application_version: int
+    created_at: AwareDatetime
+    destination: NonEmptyText
+    route: Literal["fixture", "human_handoff"]
+    draft: ApplicationDraft
+    documents: list[Document]
+    facts: list[ConfirmedFact]
+    answers: list[AdministrativeAnswer]
+    readiness: Readiness
+    human_steps: list[str]
+    deadline: AwareDatetime | None = None
+    digest: str = Field(default="", pattern=r"^(|[a-f0-9]{64})$")
+
+
+class Approval(DomainModel):
+    approval_id: UUID = Field(default_factory=uuid4)
+    package_id: UUID
+    package_version: int
+    package_digest: NonEmptyText
+    application_version: int
+    actor: NonEmptyText
+    created_at: AwareDatetime
+    expires_at: AwareDatetime
+    consumed_at: AwareDatetime | None = None
+    revoked_at: AwareDatetime | None = None
+
+
+class Submission(DomainModel):
+    submission_id: UUID = Field(default_factory=uuid4)
+    # Application-specific dispatch order. Legacy records without it read as 0
+    # until the additive migration backfills their insertion order.
+    attempt: int = Field(default=0, ge=0)
+    application_id: UUID
+    package_id: UUID
+    application_version: int
+    approval_id: UUID
+    created_at: AwareDatetime
+    state: Literal["dispatching", "simulated_success", "failed", "outcome_unknown", "human_handoff"]
+    mode: Literal["fixture"] = "fixture"
+    receipt: str | None = None
+    detail: NonEmptyText
+
+
+class SubmissionHandoff(DomainModel):
+    application_id: UUID
+    destination: NonEmptyText
+    documents: list[Document]
+    answers: list[AdministrativeAnswer]
+    steps: list[str]
+    return_instructions: NonEmptyText
+    verified_submitted: Literal[False] = False
+
+
+class SubmissionStatus(DomainModel):
+    application_id: UUID
+    submissions: list[Submission]
+    state: Literal[
+        "not_submitted", "simulated_success", "failed", "outcome_unknown", "human_handoff"
+    ]
+    verified_live_submission: Literal[False] = False

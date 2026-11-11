@@ -1,0 +1,36 @@
+"""Compose shared local operations without reading provider settings or secrets."""
+
+from contextlib import contextmanager
+from pathlib import Path
+
+from study_abroad.application.workflow import WorkflowService
+from study_abroad.infrastructure.documents import LocalDocumentStore
+from study_abroad.infrastructure.persistence.applications import SQLiteApplicationRepository
+from study_abroad.infrastructure.persistence.database import (
+    create_sqlite_engine,
+    initialize_database,
+)
+from study_abroad.infrastructure.persistence.workflow import SQLiteWorkflowRepository
+from study_abroad.infrastructure.sources.catalogue import FixtureCatalogue
+from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
+from study_abroad.infrastructure.submissions import FixtureSubmissionAdapter
+
+
+@contextmanager
+def open_workflow(workspace: Path, fixtures: Path, *, fixture_outcome: str = "handoff"):
+    catalogue = FixtureCatalogue(fixtures)
+    source = FixtureProgrammeSource(fixtures)
+    path = workspace / "applications.sqlite3"
+    initialize_database(path)
+    engine = create_sqlite_engine(path)
+    try:
+        yield WorkflowService(
+            applications=SQLiteApplicationRepository(engine),
+            workflow_repository=SQLiteWorkflowRepository(engine),
+            catalogue=catalogue,
+            source_adapter=source,
+            document_store=LocalDocumentStore(workspace),
+            submission_adapter=FixtureSubmissionAdapter(fixture_outcome),
+        )
+    finally:
+        engine.dispose()

@@ -1,0 +1,151 @@
+"""Model-callable preparation adapters over the shared domain operations."""
+
+from uuid import UUID
+
+from langchain_core.tools import BaseTool
+from pydantic import BaseModel, ConfigDict, HttpUrl, model_validator
+
+from study_abroad.agent.tool_support import make_tool
+from study_abroad.application import preparation
+from study_abroad.application.errors import (
+    ApplicationStorageError,
+    DraftConflict,
+    SourceIntakeMismatch,
+    SourceNotFound,
+)
+from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
+from study_abroad.application.programme_inspection import (
+    LiveProgrammeInspectionService,
+    ResearchFailure,
+)
+from study_abroad.domain.models import ApplicationDraft, NonEmptyText
+
+
+class ToolArguments(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True, strict=True)
+
+
+class InspectProgrammeArguments(ToolArguments):
+    source_url: HttpUrl
+    intake: NonEmptyText | None = None
+    refresh: bool = False
+
+
+class DraftArguments(ToolArguments):
+    draft: ApplicationDraft
+
+
+class SaveApplicationDraft(ApplicationDraft):
+    """Saving needs the explicit identity allocated during inspection/preview."""
+
+    draft_id: UUID
+
+    @model_validator(mode="before")
+    @classmethod
+    def accept_domain_draft(cls, value):
+        return value.model_dump() if isinstance(value, ApplicationDraft) else value
+
+
+class SaveDraftArguments(ToolArguments):
+    draft: SaveApplicationDraft
+
+
+def build_preparation_tools(
+    *,
+    repository: ApplicationRepository,
+    source_adapter: ProgrammeSource | None = None,
+    inspection_service: LiveProgrammeInspectionService | None = None,
+) -> list[BaseTool]:
+    """Bind storage/source dependencies outside the model-visible schemas."""
+    if source_adapter is None and inspection_service is None:
+        raise ValueError("Inspection needs an explicitly selected source service.")
+
+    def inspect_programme(source_url: HttpUrl, intake=None, refresh=False):
+        try:
+            if inspection_service is not None:
+                result = inspection_service.inspect(str(source_url), intake, refresh=refresh)
+                data = result.model_dump(mode="json")
+            else:
+                draft = preparation.inspect_programme(
+                    str(source_url), intake, source_adapter=source_adapter
+                )
+                data = {
+                    "draft": draft.model_dump(mode="json"),
+                    "provenance": {
+                        "mode": "fixture",
+                        "reused": False,
+                        "requested_intake": intake,
+                        "checked_at": min(
+                            (e.checked_at.isoformat() for e in draft.evidence), default=None
+                        ),
+                        "warnings": ["Fixture inspection does not fetch current web evidence."],
+                        "requirements_exhaustive": False,
+                    },
+                }
+            return {"ok": True, "data": {**data, "saved": False}}
+        except SourceNotFound:
+            return _failure("source_not_found", "No source supports this programme URL.")
+        except SourceIntakeMismatch:
+            return _failure(
+                "source_intake_mismatch", "Source does not establish the requested intake."
+            )
+        except ResearchFailure as error:
+            return {
+                "ok": False,
+                "error": {"code": error.code, "message": str(error), **error.metadata},
+            }
+
+    def preview_preparation(draft: ApplicationDraft):
+        validated = preparation.preview_preparation(draft)
+        return {"ok": True, "data": {"draft": validated.model_dump(mode="json"), "saved": False}}
+
+    def save_application(draft: ApplicationDraft):
+        try:
+            application_id = preparation.save_application(draft, repository=repository)
+        except ApplicationStorageError:
+            return _failure("application_storage_error", "Application could not be saved.")
+        except DraftConflict:
+            return _failure("draft_conflict", "This draft ID already has different saved content.")
+        return {
+            "ok": True,
+            "data": {
+                "application_id": str(application_id),
+                "draft_id": str(draft.draft_id),
+                "saved": True,
+            },
+        }
+
+    return [
+        make_tool(
+            name="inspect_programme",
+            description=(
+                "Inspect one selected programme URL and optional intake; return an unsaved "
+                "sourced draft. Fixture mode never fetches the web. Live mode can reuse "
+                "fresh evidence; use refresh=true for preparation/review rechecks."
+            ),
+            args_schema=InspectProgrammeArguments,
+            func=inspect_programme,
+        ),
+        make_tool(
+            name="preview_preparation",
+            description=(
+                "Validate a preparation draft without saving or web research. Preserve its "
+                "draft ID; structural validation does not prove source truth or readiness."
+            ),
+            args_schema=DraftArguments,
+            func=preview_preparation,
+        ),
+        make_tool(
+            name="save_application",
+            description=(
+                "Save a validated draft durably without web research. Reuse the identical "
+                "draft ID/content on retries; success follows a committed write."
+            ),
+            args_schema=SaveDraftArguments,
+            func=save_application,
+        ),
+    ]
+
+
+def _failure(code: str, message: str) -> dict:
+    return {"ok": False, "error": {"code": code, "message": message}}

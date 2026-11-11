@@ -1,8 +1,217 @@
-"""Bootstrap commands. Interactive application work is implemented separately."""
+"""Local API startup and fixture-backed preparation commands."""
 
 import argparse
+import json
+from contextlib import contextmanager
+from pathlib import Path
+from uuid import UUID
 
 import uvicorn
+from alembic.util.exc import CommandError
+from pydantic import ValidationError
+from sqlalchemy.exc import SQLAlchemyError
+
+from study_abroad.application.errors import ApplicationStorageError
+from study_abroad.application.preparation import (
+    get_application,
+    get_application_status,
+    inspect_programme,
+    list_applications,
+    preview_preparation,
+    save_application,
+)
+from study_abroad.clients.terminal.preparation import (
+    render_application,
+    render_application_list,
+    render_application_status,
+    render_fixture_preview,
+)
+from study_abroad.domain.models import ApplicationDraft, SourceMode
+from study_abroad.infrastructure.persistence.applications import SQLiteApplicationRepository
+from study_abroad.infrastructure.persistence.database import (
+    create_sqlite_engine,
+    initialize_database,
+)
+from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
+
+WORKFLOW_OPERATIONS = (
+    "search_programmes",
+    "search_scholarships",
+    "get_university",
+    "get_programme",
+    "get_scholarship",
+    "get_requirements",
+    "save_opportunity",
+    "remove_saved_opportunity",
+    "list_saved_opportunities",
+    "compare_opportunities",
+    "inspect_programme",
+    "preview_preparation",
+    "save_application",
+    "get_application",
+    "list_applications",
+    "get_application_status",
+    "register_document",
+    "attach_document",
+    "confirm_applicant_facts",
+    "prepare_administrative_answers",
+    "refresh_requirements",
+    "check_application_readiness",
+    "prepare_submission_review",
+    "approve_submission",
+    "revoke_submission_approval",
+    "submit_application",
+    "create_submission_handoff",
+    "get_submission_status",
+)
+
+
+def _run_agent_tool(args: argparse.Namespace) -> None:
+    from study_abroad.application.tool_runtime import fixture_tools, subscription_tools
+
+    arguments = {}
+    if args.input_file:
+        if args.input_file.stat().st_size > 500_000:
+            raise ValueError("Tool arguments exceed the input limit.")
+        arguments = json.loads(args.input_file.read_text(encoding="utf-8"))
+    if not isinstance(arguments, dict):
+        raise ValueError("Tool arguments must be a JSON object.")
+    if args.provider == "fixture":
+        if args.fixtures_dir is None:
+            raise ValueError("Fixture tools require --fixtures-dir.")
+        tools = fixture_tools(database=args.database, fixtures=args.fixtures_dir)
+    else:
+        if not args.source_host:
+            raise ValueError("Live tools require explicit --source-host values.")
+        if args.fixtures_dir is not None:
+            raise ValueError("Live tools cannot also select a fixture directory.")
+        tools = subscription_tools(
+            database=args.database, cache=args.evidence_cache, source_hosts=args.source_host
+        )
+    tool = next(tool for tool in tools if tool.name == args.operation)
+    if args.show_schema:
+        print(json.dumps(tool.get_input_schema().model_json_schema(), indent=2))
+        return
+    result = tool.invoke(arguments)
+    # LangChain's argument-validation handler returns JSON text; successful calls
+    # and expected operation errors return objects. Emit one consistent CLI shape.
+    if isinstance(result, str):
+        result = json.loads(result)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["ok"]:
+        raise SystemExit(1)
+
+
+def _run_workflow(args: argparse.Namespace) -> None:
+    import inspect
+
+    from pydantic import TypeAdapter
+
+    from study_abroad.application.runtime import open_workflow
+
+    arguments = json.loads(args.input_file.read_text(encoding="utf-8")) if args.input_file else {}
+    if not isinstance(arguments, dict):
+        raise ValueError("Operation arguments must be a JSON object.")
+    with open_workflow(
+        args.workspace, args.fixtures, fixture_outcome=args.fixture_outcome
+    ) as service:
+        operation = getattr(service, args.operation)
+        inspect.signature(operation).bind(**arguments)
+        result = operation(**arguments)
+        print(TypeAdapter(object).dump_json(result).decode())
+
+
+def _load_fixture(path: Path) -> ApplicationDraft:
+    draft = preview_preparation(json.loads(path.read_text(encoding="utf-8")))
+    if any(item.mode != SourceMode.FIXTURE for item in draft.evidence):
+        raise ValueError("The fixture preview requires every source to have mode 'fixture'.")
+    return draft
+
+
+@contextmanager
+def _repository(path: Path, *, initialize: bool = False):
+    if initialize:
+        initialize_database(path)
+    elif not path.is_file():
+        raise ApplicationStorageError("No workspace database exists at the selected path.")
+    engine = create_sqlite_engine(path)
+    try:
+        yield SQLiteApplicationRepository(engine)
+    finally:
+        engine.dispose()
+
+
+def _save(draft: ApplicationDraft, args: argparse.Namespace) -> None:
+    with _repository(args.database, initialize=True) as repository:
+        application_id = save_application(draft, repository=repository)
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "application_id": str(application_id),
+                    "saved": True,
+                    "source_modes": sorted({item.mode for item in draft.evidence}),
+                }
+            )
+        )
+    else:
+        modes = ", ".join(sorted({item.mode for item in draft.evidence})) or "source unknown"
+        print(
+            f"{modes} / saved\nApplication: {application_id}\n"
+            f"Next action: {draft.next_action.description}"
+        )
+
+
+def _preview(draft: ApplicationDraft, *, json_output: bool) -> None:
+    if json_output:
+        print(
+            json.dumps({"saved": False, "mode": "fixture", "draft": draft.model_dump(mode="json")})
+        )
+    else:
+        print(render_fixture_preview(draft))
+
+
+def _run_preparation(args: argparse.Namespace) -> None:
+    if args.command in {"preview", "save"}:
+        draft = _load_fixture(args.fixture)
+        if args.command == "preview":
+            _preview(draft, json_output=args.json)
+        else:
+            _save(draft, args)
+        return
+    if args.command == "inspect":
+        draft = inspect_programme(
+            args.source_url,
+            args.intake,
+            source_adapter=FixtureProgrammeSource(args.fixtures_dir),
+        )
+        if args.save:
+            _save(draft, args)
+        else:
+            _preview(draft, json_output=args.json)
+        return
+    # Validate selectors before opening storage. Reads never initialize a workspace.
+    application_id = UUID(args.application_id) if getattr(args, "application_id", None) else None
+    with _repository(args.database) as repository:
+        if args.command == "get":
+            application = get_application(application_id, repository=repository)
+            print(
+                application.model_dump_json(indent=2)
+                if args.json
+                else render_application(application)
+            )
+        elif args.command == "list" or application_id is None:
+            applications = list_applications(repository=repository)
+            print(
+                json.dumps([item.model_dump(mode="json") for item in applications], indent=2)
+                if args.json
+                else render_application_list(applications)
+            )
+        else:
+            status = get_application_status(application_id, repository=repository)
+            print(
+                status.model_dump_json(indent=2) if args.json else render_application_status(status)
+            )
 
 
 def main() -> None:
@@ -12,8 +221,52 @@ def main() -> None:
     serve = commands.add_parser("serve", help="Start the local API")
     serve.add_argument("--port", type=int, default=8000)
     serve.add_argument("--reload", action="store_true", help="Reload code during development")
-    args = parser.parse_args()
+    preview = commands.add_parser("preview", help="Validate and display an unsaved fixture draft")
+    preview.add_argument("--fixture", type=Path, required=True, help="Programme fixture JSON file")
+    preview.add_argument("--json", action="store_true", help="Output structured data")
+    save = commands.add_parser("save", help="Save a fixture draft as a durable application")
+    save.add_argument("--fixture", type=Path, required=True)
+    inspect = commands.add_parser("inspect", help="Inspect a known fixture programme URL")
+    inspect.add_argument("source_url")
+    inspect.add_argument("--intake")
+    inspect.add_argument("--fixtures-dir", type=Path, required=True)
+    inspect.add_argument("--save", action="store_true", help="Save the resulting preparation draft")
+    get = commands.add_parser("get", help="Reopen a saved application")
+    get.add_argument("application_id")
+    listing = commands.add_parser("list", help="List saved applications")
+    status = commands.add_parser("status", help="Show one application's status or list all")
+    status.add_argument("application_id", nargs="?")
+    workflow = commands.add_parser("workflow", help="Run an explicit fixture-backed operation")
+    workflow.add_argument("operation", choices=WORKFLOW_OPERATIONS)
+    workflow.add_argument("--workspace", type=Path, required=True)
+    workflow.add_argument("--fixtures", type=Path, required=True)
+    workflow.add_argument("--input-file", type=Path, help="JSON object of operation arguments")
+    workflow.add_argument(
+        "--fixture-outcome",
+        choices=("success", "rejection", "timeout", "handoff"),
+        default="handoff",
+    )
+    from study_abroad.agent.tools import TOOL_NAMES
 
+    agent_tool = commands.add_parser("agent-tool", help="Invoke a validated agent tool directly")
+    agent_tool.add_argument("operation", choices=TOOL_NAMES)
+    agent_tool.add_argument(
+        "--provider", choices=("fixture", "codex-subscription"), default="fixture"
+    )
+    agent_tool.add_argument("--fixtures-dir", type=Path)
+    agent_tool.add_argument(
+        "--source-host", action="append", help="Exact allowed public HTTPS host"
+    )
+    agent_tool.add_argument("--database", type=Path, default=Path("data/applications.sqlite3"))
+    agent_tool.add_argument("--evidence-cache", type=Path, default=Path("data/programme-evidence"))
+    agent_tool.add_argument("--input-file", type=Path, help="JSON object matching the tool schema")
+    agent_tool.add_argument(
+        "--show-schema", action="store_true", help="Print schema without calling"
+    )
+    for command in (save, inspect, get, listing, status):
+        command.add_argument("--database", type=Path, default=Path("data/applications.sqlite3"))
+        command.add_argument("--json", action="store_true", help="Output structured data")
+    args = parser.parse_args()
     if args.command == "serve":
         uvicorn.run(
             "study_abroad.api.app:create_app",
@@ -22,3 +275,28 @@ def main() -> None:
             port=args.port,
             reload=args.reload,
         )
+        return
+    try:
+        if args.command == "agent-tool":
+            _run_agent_tool(args)
+        elif args.command == "workflow":
+            _run_workflow(args)
+        else:
+            _run_preparation(args)
+    except ValidationError as exc:
+        errors = "; ".join(
+            f"{'.'.join(map(str, error['loc'])) or 'draft'}: {error['msg']}"
+            for error in exc.errors(include_input=False, include_context=False)
+        )
+        parser.error(f"Invalid preparation data: {errors}")
+    except (SQLAlchemyError, CommandError):
+        parser.error("Database operation failed; no save was confirmed.")
+    except (
+        OSError,
+        UnicodeError,
+        ValueError,
+        TypeError,
+        LookupError,
+        ApplicationStorageError,
+    ) as exc:
+        parser.error(str(exc))

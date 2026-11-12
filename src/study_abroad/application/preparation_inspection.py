@@ -1,0 +1,210 @@
+"""Unsaved preparation previews with explicit applicant and evidence scope."""
+
+import json
+from collections.abc import Mapping
+from typing import Any
+from uuid import UUID, uuid5
+
+from pydantic import TypeAdapter, ValidationError
+
+from study_abroad.application.errors import (
+    ApplicationNotFound,
+    ApplicationStorageError,
+    SourceIntakeMismatch,
+    SourceNotFound,
+)
+from study_abroad.application.preparation import inspect_programme, preview_preparation
+from study_abroad.application.preparation_contracts import (
+    InspectProgrammeRequest,
+    PreparationClarification,
+    PreparationClarificationData,
+    PreparationContext,
+    PreparationError,
+    PreparationFailure,
+    PreparationPreview,
+    PreparationPreviewData,
+    PreparationProvenance,
+    PreparationResult,
+)
+from study_abroad.application.programme_inspection import ResearchFailure
+from study_abroad.application.target_resolution import (
+    IDENTITY_FIELDS,
+    independently_owned_draft,
+    normalized,
+)
+from study_abroad.domain.models import NextAction, PreparationState
+
+
+def prepare_programme(
+    request: InspectProgrammeRequest | Mapping[str, Any],
+    *,
+    source_adapter=None,
+    inspection_service=None,
+    repository=None,
+    selected_application_id: UUID | None = None,
+) -> PreparationResult:
+    """Inspect an explicit scope without changing applications or selected context."""
+    try:
+        request = InspectProgrammeRequest.model_validate(
+            request.model_dump(warnings=False)
+            if isinstance(request, InspectProgrammeRequest)
+            else request
+        )
+        selected_application_id = TypeAdapter(UUID | None).validate_python(selected_application_id)
+    except ValidationError:
+        return _failure("invalid_arguments", "Arguments do not match the input schema.")
+
+    def clarify(fields, question, *, reason="missing_scope"):
+        return PreparationClarification(
+            data=PreparationClarificationData(
+                fields=fields,
+                reason=reason,
+                question=question,
+                application_id=request.application_id,
+                selected_application_id=selected_application_id,
+            ),
+            error=PreparationError(code="clarification_required", message=question),
+        )
+
+    url, intake = request.source_url, request.intake
+    saved_target = None
+    if request.application_id is not None:
+        if repository is None:
+            return _failure("application_unavailable", "Saved application access is unavailable.")
+        try:
+            target = repository.get(request.application_id).draft.target
+            saved_target = target
+        except ApplicationNotFound:
+            return _failure("application_not_found", "The selected application was not found.")
+        except ApplicationStorageError:
+            return _failure("storage_unavailable", "Saved application access is unavailable.")
+        conflicts = []
+        if url is not None and str(url) != str(target.candidate_url):
+            conflicts.append("source_url")
+        if intake is not None and target.intake is not None and intake != target.intake:
+            conflicts.append("intake")
+        if conflicts:
+            return clarify(
+                conflicts,
+                "The supplied scope differs from the saved application. Should this be a "
+                "separate inspection or a recheck of the saved scope? URL relation is unverified.",
+                reason="scope_conflict",
+            )
+        url = url or target.candidate_url
+        intake = intake or target.intake
+    missing = []
+    if url is None:
+        missing.append("source_url")
+    if intake is None and not request.allow_provisional:
+        missing.append("intake")
+    if missing:
+        questions = []
+        if "source_url" in missing:
+            questions.append("Which official programme URL should I inspect?")
+        if "intake" in missing:
+            questions.append(
+                "Which intake are you targeting (for example, September 2027)? "
+                "If you are not sure yet, choose a provisional inspection with intake undecided."
+            )
+        return clarify(missing, " ".join(questions))
+    try:
+        if inspection_service is not None:
+            result = inspection_service.inspect(str(url), intake, refresh=request.refresh)
+            draft = preview_preparation(result.draft)
+            provenance = PreparationProvenance.model_validate(result.provenance)
+        elif source_adapter is not None:
+            # Read evidence in its own declared scope; do not relabel fixture evidence.
+            draft = inspect_programme(str(url), source_adapter=source_adapter)
+            provenance = PreparationProvenance(
+                mode="fixture",
+                warnings=["Controlled fixture evidence; no current web fetch was performed."],
+                requested_intake=intake,
+                checked_at=min((e.checked_at for e in draft.evidence), default=None),
+            )
+        else:
+            return _failure("inspection_unavailable", "No inspection provider is configured.")
+    except ResearchFailure as error:
+        return _failure(
+            error.code,
+            str(error),
+            **{
+                key: value
+                for key, value in error.metadata.items()
+                if key in {"previous_evidence_available", "cached_evidence_stale"}
+                and (value is None or isinstance(value, bool))
+            },
+        )
+    except SourceIntakeMismatch:
+        return _failure("source_intake_mismatch", "The source evidence establishes another intake.")
+    except OSError:
+        return _failure("inspection_failed", "Programme inspection could not be completed.")
+    except SourceNotFound:
+        return _failure("source_not_found", "The selected source is unavailable.")
+    except ValidationError:
+        return _failure("invalid_research", "Research returned invalid structured records.")
+    source_intake = draft.target.intake
+    if intake is not None and source_intake not in (None, intake):
+        return _failure("source_intake_mismatch", "The source evidence establishes another intake.")
+    if saved_target is not None and any(
+        getattr(saved_target, field) is not None
+        and getattr(draft.target, field) is not None
+        and normalized(getattr(saved_target, field)) != normalized(getattr(draft.target, field))
+        for field in IDENTITY_FIELDS
+    ):
+        return clarify(
+            ["application_id"],
+            "The source identifies a target that differs from the saved application. "
+            "The saved record is unchanged. Inspect this source separately or verify "
+            "the saved target before continuing.",
+            reason="scope_conflict",
+        )
+    provisional = intake is None or source_intake != intake
+    if provisional:
+        # Source snapshots can serve multiple applicant scopes. Give each transformed
+        # draft a stable identity while preserving idempotent repeated inspections.
+        draft = independently_owned_draft(
+            draft,
+            namespace=uuid5(draft.draft_id, json.dumps(["preparation-provisional-v1", intake])),
+        )
+        gap = (
+            "Applicant intake is undecided; source dates do not select an applicant intake."
+            if intake is None
+            else f"Requested intake {intake} is not established by the source evidence."
+        )
+        draft.target.intake = None
+        draft.preparation_state = PreparationState.NEEDS_TARGET_CLARIFICATION
+        draft.next_action = NextAction(
+            action_id=draft.next_action.action_id,
+            description=(
+                "Choose your intended intake, or continue exploring provisionally."
+                if intake is None
+                else "Find official evidence establishing the requested intake."
+            ),
+            owner="applicant" if intake is None else "agent",
+            reason=gap,
+            blocker=gap,
+        )
+        draft.source_gaps = list(dict.fromkeys([*draft.source_gaps, gap]))
+        provenance.warnings = list(dict.fromkeys([*provenance.warnings, gap]))
+    provenance.requested_intake = intake
+    return PreparationPreview(
+        data=PreparationPreviewData(
+            draft=preview_preparation(draft),
+            provenance=provenance,
+            context=PreparationContext(
+                application_id=request.application_id,
+                selected_application_id=selected_application_id,
+                source_url=url,
+                requested_intake=intake,
+                source_established_intake=source_intake,
+                provisional=(
+                    provisional
+                    or draft.preparation_state == PreparationState.NEEDS_TARGET_CLARIFICATION
+                ),
+            ),
+        )
+    )
+
+
+def _failure(code, message, **metadata):
+    return PreparationFailure(error=PreparationError(code=code, message=message, **metadata))

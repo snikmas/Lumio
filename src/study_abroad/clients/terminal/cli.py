@@ -15,11 +15,11 @@ from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.preparation import (
     get_application,
     get_application_status,
-    inspect_programme,
     list_applications,
     preview_preparation,
     save_application,
 )
+from study_abroad.application.preparation_inspection import prepare_programme
 from study_abroad.application.programme_inspection import ResearchFailure
 from study_abroad.clients.terminal.preparation import (
     render_application,
@@ -208,15 +208,25 @@ def _run_preparation(args: argparse.Namespace) -> None:
             _save(draft, args)
         return
     if args.command == "inspect":
-        draft = inspect_programme(
-            args.source_url,
-            args.intake,
+        result = prepare_programme(
+            {
+                "source_url": args.source_url,
+                "intake": args.intake,
+                "allow_provisional": args.provisional,
+            },
             source_adapter=FixtureProgrammeSource(args.fixtures_dir),
         )
+        if not result.ok:
+            if args.json:
+                print(result.model_dump_json())
+                raise SystemExit(1)
+            raise ValueError(result.error.message)
         if args.save:
-            _save(draft, args)
+            _save(result.data.draft, args)
+        elif args.json:
+            print(result.model_dump_json())
         else:
-            _preview(draft, json_output=args.json)
+            _preview(result.data.draft, json_output=False)
         return
     # Validate selectors before storage. Reads upgrade existing workspaces, never create them.
     application_id = UUID(args.application_id) if getattr(args, "application_id", None) else None
@@ -255,8 +265,13 @@ def main() -> None:
     save = commands.add_parser("save", help="Save a fixture draft as a durable application")
     save.add_argument("--fixture", type=Path, required=True)
     inspect = commands.add_parser("inspect", help="Inspect a known fixture programme URL")
-    inspect.add_argument("source_url")
+    inspect.add_argument("source_url", nargs="?")
     inspect.add_argument("--intake")
+    inspect.add_argument(
+        "--provisional",
+        action="store_true",
+        help="Explicitly explore without choosing an intake; source dates remain provisional",
+    )
     inspect.add_argument("--fixtures-dir", type=Path, required=True)
     inspect.add_argument("--save", action="store_true", help="Save the resulting preparation draft")
     get = commands.add_parser("get", help="Reopen a saved application")

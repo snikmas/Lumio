@@ -72,7 +72,9 @@ def test_specific_research_gaps_survive_save_refresh_failure_and_process_restart
     inspection = LiveProgrammeInspectionService(backend, clock=lambda: NOW)
     with open_workflow(tmp_path, inspection_service=inspection) as workflow:
         workflow.clock = lambda: NOW
-        draft = workflow.inspect_programme(str(research.draft.target.candidate_url))
+        draft = workflow.inspect_programme(
+            str(research.draft.target.candidate_url), research.draft.target.intake
+        ).data.draft
         identifier = workflow.safe_save_application(draft)
         assert gap in workflow.get_application_status(identifier).unknowns
         added = "A linked language-requirements page was inaccessible."
@@ -203,7 +205,10 @@ def test_live_invoke_reuses_inspection_only_and_returns_failure_metadata(researc
     tool = build_preparation_tools(
         repository=NoIO(), source_adapter=NoIO(), inspection_service=service
     )[0]
-    arguments = {"source_url": str(research.draft.target.candidate_url)}
+    arguments = {
+        "source_url": str(research.draft.target.candidate_url),
+        "intake": research.draft.target.intake,
+    }
     first = tool.invoke(arguments)
     assert first["ok"] is True
     assert first["data"]["saved"] is False
@@ -212,6 +217,8 @@ def test_live_invoke_reuses_inspection_only_and_returns_failure_metadata(researc
     backend.failure = ResearchFailure("provider_unavailable", "Selected provider is unavailable.")
     failure = tool.invoke({**arguments, "refresh": True})
     assert failure == {
+        "kind": "failure",
+        "data": None,
         "ok": False,
         "error": {
             "code": "provider_unavailable",

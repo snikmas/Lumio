@@ -18,7 +18,7 @@ from pydantic import ValidationError
 from sqlalchemy import event
 from sqlalchemy.exc import OperationalError
 
-from study_abroad.application.errors import ApplicationStorageError, SourceIntakeMismatch
+from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.runtime import open_workflow
 from study_abroad.domain.workflow import ReviewPackage
 from study_abroad.infrastructure.persistence.models import WorkflowRecordRow
@@ -138,11 +138,17 @@ def test_favourites_and_comparison_are_independent_of_applications(service):
 
 def test_inspect_save_reopen_status_and_missing_intake(service):
     programme = service.search_programmes({"country": "Australia"})[0]
-    draft = service.inspect_programme(str(programme.target.candidate_url))
+    result = service.inspect_programme(str(programme.target.candidate_url))
+    assert result.kind == "clarification"
+    draft = service.inspect_programme(
+        str(programme.target.candidate_url), allow_provisional=True
+    ).data.draft
     assert draft.target.intake is None
     assert service.list_applications() == []
-    with pytest.raises(SourceIntakeMismatch):
-        service.inspect_programme(str(programme.target.candidate_url), "2027")
+    unestablished = service.inspect_programme(str(programme.target.candidate_url), "2027")
+    assert unestablished.kind == "preview"
+    assert unestablished.data.context.provisional
+    assert unestablished.data.context.requested_intake == "2027"
     application_id = service.save_application(draft)
     assert service.save_application(draft) == application_id
     assert service.get_application(application_id).draft == draft
@@ -538,7 +544,11 @@ def test_migrations_match_metadata_and_preserve_previous_draft(tmp_path, draft):
 def test_favourites_and_application_reopen_in_new_process(service, tmp_path):
     opportunity = service.search_programmes()[0]
     service.save_opportunity(opportunity.opportunity_id)
-    draft = service.inspect_programme(str(opportunity.target.candidate_url))
+    draft = service.inspect_programme(
+        str(opportunity.target.candidate_url),
+        intake=opportunity.target.intake,
+        allow_provisional=opportunity.target.intake is None,
+    ).data.draft
     application_id = service.save_application(draft)
     workspace = service.documents.workspace
     script = """
@@ -590,7 +600,11 @@ def test_unverified_live_adapter_cannot_dispatch(ready):
 
 def test_scholarship_target_is_saved_as_a_distinct_record(service):
     scholarship = service.search_scholarships()[0]
-    draft = service.inspect_programme(str(scholarship.target.candidate_url))
+    draft = service.inspect_programme(
+        str(scholarship.target.candidate_url),
+        intake=scholarship.target.intake,
+        allow_provisional=scholarship.target.intake is None,
+    ).data.draft
     admission_id = service.save_application(draft)
     data = draft.model_dump()
     data.update(
@@ -727,7 +741,11 @@ def test_readiness_and_status_do_not_claim_sqlite_write_reservation(ready):
 )
 def test_scholarship_readiness_requires_positive_applicability(service, state, message):
     opportunity = service.search_scholarships()[0]
-    draft = service.inspect_programme(str(opportunity.target.candidate_url))
+    draft = service.inspect_programme(
+        str(opportunity.target.candidate_url),
+        intake=opportunity.target.intake,
+        allow_provisional=opportunity.target.intake is None,
+    ).data.draft
     draft.application_kind = "scholarship"
     draft.scholarship_target_id = opportunity.opportunity_id
     selected = next(s for s in draft.scholarships if s.scholarship_id == opportunity.opportunity_id)

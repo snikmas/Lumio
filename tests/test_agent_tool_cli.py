@@ -50,7 +50,9 @@ def test_all_six_tool_names_and_hidden_runtime_dependencies(tmp_path):
 def test_actual_tool_boundary_survives_independent_cli_processes(tmp_path):
     fixture = json.loads((FIXTURES / "manchester.json").read_text())
     inspect = run_tool(
-        tmp_path, "inspect_programme", {"source_url": fixture["target"]["candidate_url"]}
+        tmp_path,
+        "inspect_programme",
+        {"source_url": fixture["target"]["candidate_url"], "allow_provisional": True},
     )
     assert inspect["ok"] and inspect["data"]["saved"] is False
     assert not (tmp_path / "applications.sqlite3").exists()

@@ -47,7 +47,9 @@ def test_concurrent_workspace_reads_upgrade_once(tmp_path, revision, mode):
     from study_abroad.application.tool_runtime import WorkspaceApplications
 
     with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
-        draft = service.inspect_programme("https://www.comp.nus.edu.sg/programmes/ug/cs/")
+        draft = service.inspect_programme(
+            "https://www.comp.nus.edu.sg/programmes/ug/cs/", intake="AY2027/28"
+        ).data.draft
         identifier = service.save_application(draft)
     database = tmp_path / "applications.sqlite3"
     if revision != "head":
@@ -92,7 +94,9 @@ def test_existing_workspace_reads_upgrade_legacy_schema(tmp_path, entry):
     from study_abroad.application.tool_runtime import WorkspaceApplications
 
     with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
-        draft = service.inspect_programme("https://www.comp.nus.edu.sg/programmes/ug/cs/")
+        draft = service.inspect_programme(
+            "https://www.comp.nus.edu.sg/programmes/ug/cs/", intake="AY2027/28"
+        ).data.draft
         identifier = service.save_application(draft)
     database = tmp_path / "applications.sqlite3"
     config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
@@ -133,7 +137,9 @@ def test_existing_workspace_reads_upgrade_legacy_schema(tmp_path, entry):
 
 def test_chat_preparation_controls_survive_process_restart(tmp_path):
     with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
-        draft = service.inspect_programme("https://www.comp.nus.edu.sg/programmes/ug/cs/")
+        draft = service.inspect_programme(
+            "https://www.comp.nus.edu.sg/programmes/ug/cs/", intake="AY2027/28"
+        ).data.draft
         identifier = str(service.save_application(draft))
     result = subprocess.run(
         [
@@ -273,7 +279,9 @@ def test_chat_explicit_target_choice_resumes_without_duplicate(tmp_path):
     from study_abroad.application.tool_runtime import fixture_tools
 
     with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
-        draft = service.inspect_programme("https://www.comp.nus.edu.sg/programmes/ug/cs/")
+        draft = service.inspect_programme(
+            "https://www.comp.nus.edu.sg/programmes/ug/cs/", intake="AY2027/28"
+        ).data.draft
         identifier = str(service.save_application(draft))
     fresh_inspection = draft.model_copy(deep=True, update={"draft_id": uuid4()})
     tools = {

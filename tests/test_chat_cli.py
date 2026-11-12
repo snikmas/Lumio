@@ -33,7 +33,7 @@ def command(workspace, *options, expected=0, stdin=None):
 
 
 def test_terminal_agent_restart_and_fresh_chat(tmp_path):
-    first = json.loads(command(tmp_path, "--message", f"inspect {URL}", "--json"))
+    first = json.loads(command(tmp_path, "--message", f"inspect {URL} --provisional", "--json"))
     identifier = first["session_id"]
     saved = json.loads(command(tmp_path, "--session", identifier, "--message", "save", "--json"))
     application_id = saved["selected_application_id"]
@@ -57,7 +57,7 @@ def test_terminal_agent_restart_and_fresh_chat(tmp_path):
 
 
 def test_interactive_new_resume_history_and_session_list(tmp_path):
-    first = json.loads(command(tmp_path, "--message", f"inspect {URL}", "--json"))
+    first = json.loads(command(tmp_path, "--message", f"inspect {URL} --provisional", "--json"))
     identifier = first["session_id"]
     output = command(
         tmp_path,
@@ -129,7 +129,7 @@ def test_interactive_new_does_not_inherit_cloud_consent(tmp_path):
 
 
 def test_slash_status_lists_applications_even_with_a_selected_record(tmp_path):
-    first = json.loads(command(tmp_path, "--message", f"inspect {URL}", "--json"))
+    first = json.loads(command(tmp_path, "--message", f"inspect {URL} --provisional", "--json"))
     identifier = first["session_id"]
     saved = json.loads(command(tmp_path, "--session", identifier, "--message", "save", "--json"))
     output = command(tmp_path, "--session", identifier, stdin="/status\n/quit\n")

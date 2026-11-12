@@ -33,7 +33,7 @@ def test_invoke_inspect_preview_save_retries_preserve_ids_without_research(tools
     registry, repository, _ = tools
     data = json.loads((FIXTURES / "manchester.json").read_text())
     inspected = registry["inspect_programme"].invoke(
-        {"source_url": data["target"]["candidate_url"], "refresh": True}
+        {"source_url": data["target"]["candidate_url"], "refresh": True, "allow_provisional": True}
     )
     assert inspected["ok"] is True
     assert inspected["data"]["provenance"]["mode"] == "fixture"
@@ -80,6 +80,15 @@ def test_failed_commit_does_not_claim_saved(tools, draft):
         ("inspect_programme", {"source_url": "file:///secret"}),
         ("inspect_programme", {"source_url": "https://example.invalid", "intake": "  "}),
         ("inspect_programme", {"source_url": "https://example.invalid", "refresh": "yes"}),
+        (
+            "inspect_programme",
+            {"source_url": "https://example.invalid", "allow_provisional": "yes"},
+        ),
+        ("inspect_programme", {"source_url": "https://example.invalid", "provider": "live"}),
+        (
+            "inspect_programme",
+            {"source_url": "https://example.invalid", "selected_application_id": "private"},
+        ),
         ("inspect_programme", {"source_url": "https://example.invalid", "repository": "private"}),
         ("preview_preparation", {"draft": {"private": "secret-marker"}}),
         ("save_application", {"draft": {"private": "secret-marker"}}),
@@ -87,7 +96,7 @@ def test_failed_commit_does_not_claim_saved(tools, draft):
 )
 def test_invalid_inputs_are_sanitized_and_do_not_write(tools, name, arguments):
     registry, repository, _ = tools
-    result = json.loads(registry[name].invoke(arguments))
+    result = registry[name].invoke(arguments)
     assert result["error"]["code"] == "invalid_arguments"
     assert "secret-marker" not in json.dumps(result)
     assert repository.list() == []
@@ -95,7 +104,9 @@ def test_invalid_inputs_are_sanitized_and_do_not_write(tools, name, arguments):
 
 def test_unknown_fixture_and_wrong_intake_return_domain_failures(tools):
     registry, _, _ = tools
-    unknown = registry["inspect_programme"].invoke({"source_url": "https://example.invalid"})
+    unknown = registry["inspect_programme"].invoke(
+        {"source_url": "https://example.invalid", "allow_provisional": True}
+    )
     assert unknown["error"]["code"] == "source_not_found"
     data = json.loads((FIXTURES / "manchester.json").read_text())
     mismatch = registry["inspect_programme"].invoke(
@@ -118,7 +129,7 @@ def test_tool_schemas_only_expose_domain_arguments(tools):
 def test_save_requires_explicit_draft_identity_before_repository_write(tools, draft):
     registry, repository, _ = tools
     payload = draft.model_dump(mode="json", exclude={"draft_id"})
-    error = json.loads(registry["save_application"].invoke({"draft": payload}))
+    error = registry["save_application"].invoke({"draft": payload})
     assert error["error"]["code"] == "invalid_arguments"
     assert repository.list() == []
     schema = registry["save_application"].args_schema.model_json_schema()

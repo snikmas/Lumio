@@ -1,6 +1,6 @@
 """Conservative target matching and ownership for explicit applicant choices."""
 
-from uuid import uuid4
+from uuid import UUID, uuid4, uuid5
 
 from study_abroad.domain.workflow import TargetMatch
 
@@ -67,25 +67,29 @@ def target_matches(draft, applications):
     return matches
 
 
-def independently_owned_draft(draft):
-    """A new application must not share uniquely owned persistence children."""
+def independently_owned_draft(draft, *, namespace: UUID | None = None):
+    """Detach persistence children, optionally retaining stable scope-owned IDs."""
+
+    def owned_id(previous):
+        return uuid4() if namespace is None else uuid5(namespace, str(previous))
+
     draft = draft.model_copy(deep=True)
-    draft.draft_id = uuid4()
-    draft.target.target_id = uuid4()
-    draft.next_action.action_id = uuid4()
-    evidence_ids = {e.evidence_id: uuid4() for e in draft.evidence}
+    draft.draft_id = owned_id(draft.draft_id)
+    draft.target.target_id = owned_id(draft.target.target_id)
+    draft.next_action.action_id = owned_id(draft.next_action.action_id)
+    evidence_ids = {e.evidence_id: owned_id(e.evidence_id) for e in draft.evidence}
     scholarship_target = draft.scholarship_target_id
     for evidence in draft.evidence:
         evidence.evidence_id = evidence_ids[evidence.evidence_id]
     for requirement in draft.requirements:
-        requirement.requirement_id = uuid4()
+        requirement.requirement_id = owned_id(requirement.requirement_id)
         requirement.evidence_ids = [evidence_ids[i] for i in requirement.evidence_ids]
     for item in draft.fees:
-        item.fee_id = uuid4()
+        item.fee_id = owned_id(item.fee_id)
         item.evidence_ids = [evidence_ids[i] for i in item.evidence_ids]
     for item in draft.scholarships:
         previous_id = item.scholarship_id
-        item.scholarship_id = uuid4()
+        item.scholarship_id = owned_id(item.scholarship_id)
         item.evidence_ids = [evidence_ids[i] for i in item.evidence_ids]
         if scholarship_target == previous_id:
             draft.scholarship_target_id = item.scholarship_id

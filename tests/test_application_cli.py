@@ -44,11 +44,21 @@ def test_url_to_save_reopen_list_and_status_in_separate_terminal_processes(tmp_p
     data = fixture_data("melbourne")
     url = data["target"]["candidate_url"]
     preview = successful_json(
-        cli(tmp_path, "inspect", url, "--fixtures-dir", FIXTURES, "--database", database, "--json")
+        cli(
+            tmp_path,
+            "inspect",
+            url,
+            "--fixtures-dir",
+            FIXTURES,
+            "--database",
+            database,
+            "--json",
+            "--provisional",
+        )
     )
-    assert preview["saved"] is False
-    assert preview["mode"] == "fixture"
-    assert preview["draft"]["target"]["intake"] is None
+    assert preview["data"]["saved"] is False
+    assert preview["data"]["provenance"]["mode"] == "fixture"
+    assert preview["data"]["draft"]["target"]["intake"] is None
     assert not database.parent.exists()
 
     saved = successful_json(
@@ -58,6 +68,7 @@ def test_url_to_save_reopen_list_and_status_in_separate_terminal_processes(tmp_p
             url,
             "--fixtures-dir",
             FIXTURES,
+            "--provisional",
             "--database",
             database,
             "--save",
@@ -69,7 +80,7 @@ def test_url_to_save_reopen_list_and_status_in_separate_terminal_processes(tmp_p
     assert saved["source_modes"] == ["fixture"]
     loaded = successful_json(cli(tmp_path, "get", application_id, "--database", database, "--json"))
     assert loaded["application_id"] == application_id
-    assert loaded["draft"] == preview["draft"]
+    assert loaded["draft"] == preview["data"]["draft"]
     assert loaded["version"] == 1
     listed = successful_json(cli(tmp_path, "list", "--database", database, "--json"))
     assert listed == [loaded]
@@ -85,9 +96,12 @@ def test_url_to_save_reopen_list_and_status_in_separate_terminal_processes(tmp_p
     repeated = successful_json(
         cli(
             tmp_path,
-            "save",
-            "--fixture",
-            FIXTURES / "melbourne.json",
+            "inspect",
+            url,
+            "--fixtures-dir",
+            FIXTURES,
+            "--provisional",
+            "--save",
             "--database",
             database,
             "--json",
@@ -126,7 +140,7 @@ def test_reads_do_not_create_missing_workspace(command, tmp_path):
 @pytest.mark.parametrize("failure", ["unknown_url", "wrong_intake", "invalid_input"])
 def test_invalid_inspection_never_saves(failure, tmp_path):
     url = fixture_data("manchester")["target"]["candidate_url"]
-    extra = []
+    extra = ["--intake", "September 2027"]
     if failure == "unknown_url":
         url = "https://example.invalid/unknown"
     elif failure == "wrong_intake":

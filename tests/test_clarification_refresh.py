@@ -431,7 +431,9 @@ def test_upgrade_preserves_legacy_preparation_and_downgrade_refuses_choice_loss(
 def test_same_programme_admission_to_scholarship_is_separate_not_provisional_relabel(tmp_path):
     with open_workflow(tmp_path, FIXTURES) as service:
         scholarship = service.search_scholarships()[0]
-        draft = service.inspect_programme(str(scholarship.target.candidate_url))
+        draft = service.inspect_programme(
+            str(scholarship.target.candidate_url), intake=scholarship.target.intake
+        ).data.draft
         draft.target.intake = None
         draft.preparation_state = PreparationState.NEEDS_TARGET_CLARIFICATION
         app_id = service.save_application(draft)

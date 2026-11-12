@@ -68,8 +68,11 @@ def test_actual_tool_boundary_survives_independent_cli_processes(tmp_path):
     listing = run_tool(tmp_path, "list_applications", {})
     assert listing["data"]["total_count"] == 1
     status = run_tool(tmp_path, "get_application_status", {"application_id": identifier})
-    assert status["data"]["next_action"] == draft["next_action"]
+    assert status["data"]["next_action"]["action_id"] == draft["next_action"]["action_id"]
+    assert status["data"]["next_action"]["blocker"] in status["data"]["blockers"]
+    assert status["data"]["sources"] == draft["evidence"]
     assert status["data"]["source_modes"] == ["fixture"]
+    assert run_tool(tmp_path, "get_application_status", {"application_id": identifier}) == status
 
 
 def test_read_and_validation_failures_do_not_create_database(tmp_path):

@@ -115,7 +115,8 @@ class WorkflowRecordRow(Base):
     __tablename__ = "workflow_records"
     __table_args__ = (
         CheckConstraint(
-            "kind IN ('bookmark', 'document', 'preparation', 'package', 'approval', 'submission')",
+            "kind IN ('bookmark', 'document', 'preparation', 'package', 'approval', "
+            "'submission', 'target_resolution')",
             name="record_kind",
         ),
     )

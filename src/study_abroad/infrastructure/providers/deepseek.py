@@ -1,0 +1,388 @@
+"""Bounded DeepSeek Flash/high through OMP's existing native authentication.
+
+No credential/configuration file is opened by this adapter. The native OMP
+process resolves authentication normally; an exact trusted module replaces the
+wire payload and allows one reserved request to the official DeepSeek endpoint.
+"""
+
+import json
+import math
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+import time
+from contextlib import closing
+from datetime import datetime
+from pathlib import Path
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+
+from study_abroad.infrastructure.private_files import private_directory, private_file
+from study_abroad.infrastructure.providers.codex_subscription import (
+    _CHAT_PREFIX,
+    _PREFIX,
+    MAX_INPUT_BYTES,
+    MAX_OUTPUT_BYTES,
+    _environment,
+    _terminate,
+)
+from study_abroad.infrastructure.providers.errors import ProviderError
+
+MODEL = "deepseek-flash"  # Official API alias for DeepSeek-V4.1-Flash-1017.
+ROUTE = "deepseek:deepseek-flash:high"
+MAX_TOKENS = 32768  # Includes reasoning and final output; reserved before every call.
+MAX_DIAGNOSTIC_BYTES = 65_536
+DAILY_LIMIT_MICROCNY = 5_000_000
+# Official peak CNY prices checked 2026-11-12; no off-peak/cache discount assumed.
+INPUT_MICROCNY_PER_TOKEN = 2
+OUTPUT_MICROCNY_PER_TOKEN = 8
+
+
+class DevelopmentBudget:
+    """One shared ledger, atomic pre-dispatch reservations, no failed-call refunds."""
+
+    def __init__(self, path: Path):
+        self.path = Path(path)
+
+    def _open(self):
+        private_directory(self.path.parent)
+        private_file(self.path)
+        connection = sqlite3.connect(self.path, timeout=5)
+        try:
+            connection.execute(
+                "CREATE TABLE IF NOT EXISTS deepseek_costs ("
+                "id TEXT PRIMARY KEY, day TEXT NOT NULL, reserved INTEGER NOT NULL, "
+                "charged INTEGER, state TEXT NOT NULL)"
+            )
+            connection.commit()
+        except BaseException:
+            connection.close()
+            raise
+        return connection
+
+    def reserve(self, maximum: int) -> str:
+        if not 0 < maximum <= DAILY_LIMIT_MICROCNY:
+            raise ProviderError(
+                "development_budget_exceeded", "The request exceeds the ¥5 daily cap."
+            )
+        try:
+            with closing(self._open()) as connection, connection:
+                connection.execute("BEGIN IMMEDIATE")
+                day = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
+                spent = connection.execute(
+                    "SELECT COALESCE(SUM(COALESCE(charged, reserved)), 0) "
+                    "FROM deepseek_costs WHERE day=?",
+                    (day,),
+                ).fetchone()[0]
+                if spent + maximum > DAILY_LIMIT_MICROCNY:
+                    raise ProviderError(
+                        "development_budget_exceeded",
+                        "The DeepSeek ¥5 daily development allowance cannot cover this request.",
+                    )
+                identifier = str(uuid4())
+                connection.execute(
+                    "INSERT INTO deepseek_costs VALUES (?, ?, ?, NULL, 'reserved')",
+                    (identifier, day, maximum),
+                )
+                return identifier
+        except (OSError, sqlite3.Error, ValueError):
+            raise ProviderError(
+                "development_budget_unavailable", "Cost reservation failed."
+            ) from None
+
+    def settle(self, identifier: str, usage: dict) -> None:
+        # OMP normalizes uncached/cached input into disjoint input/cacheRead/cacheWrite.
+        names = ("input", "output", "cacheRead", "cacheWrite")
+        if not isinstance(usage, dict) or any(
+            type(usage.get(name)) is not int or usage[name] < 0 for name in names
+        ):
+            return  # Unknown metadata retains the full conservative reservation.
+        cost = (usage["input"] + usage["cacheRead"] + usage["cacheWrite"]) * 2 + usage["output"] * 8
+        if cost <= 0:
+            return
+        try:
+            with closing(self._open()) as connection, connection:
+                connection.execute(
+                    "UPDATE deepseek_costs SET charged=?, state='reported' "
+                    "WHERE id=? AND state='reserved'",
+                    (cost, identifier),
+                )
+        except (OSError, sqlite3.Error, ValueError):
+            raise ProviderError(
+                "development_budget_unavailable",
+                "Usage could not be recorded; reservation retained.",
+            ) from None
+
+
+def _failure(diagnostic: bytes) -> ProviderError:
+    text = diagnostic.lower()
+    if any(
+        marker in text
+        for marker in (
+            b"insufficient balance",
+            b"insufficient_balance",
+            b"insufficient funds",
+            b"402 insufficient",
+            b"status 402",
+            b"http 402",
+            b"credit balance",
+        )
+    ):
+        return ProviderError(
+            "provider_insufficient_funds",
+            "DeepSeek reports insufficient funds; no fallback was used.",
+        )
+    if any(
+        marker in text
+        for marker in (
+            b"no api key",
+            b"no credentials",
+            b"authentication",
+            b"401 unauthorized",
+            b"status 401",
+            b"http 401",
+        )
+    ):
+        return ProviderError(
+            "provider_auth_unavailable",
+            "DeepSeek authentication is unavailable; no fallback was used.",
+        )
+    if any(marker in text for marker in (b"model not found", b"model_not_found", b"unknown model")):
+        return ProviderError(
+            "provider_model_unavailable",
+            "The selected DeepSeek model is unavailable; no fallback was used.",
+        )
+    return ProviderError(
+        "provider_failure", "The selected DeepSeek provider failed; no fallback was used."
+    )
+
+
+class DeepSeekClient:
+    """Same structured-object contract as subscription extraction/chat clients."""
+
+    def __init__(
+        self, *, ledger_path: Path, timeout_seconds: float = 90, context_scope="public_sources"
+    ):
+        if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
+            raise ValueError("Provider timeout must be positive.")
+        if context_scope not in {"public_sources", "chat"}:
+            raise ValueError("Unsupported provider context scope.")
+        self.budget = DevelopmentBudget(ledger_path)
+        self.timeout_seconds = timeout_seconds
+        self.context_scope = context_scope
+        self.last_usage = None
+        self.last_stop_reason = None
+
+    def complete(
+        self, *, system_prompt: str, payload: dict, schema: dict, web_search=False
+    ) -> dict:
+        self.last_usage = None
+        self.last_stop_reason = None
+        if web_search:
+            raise ProviderError(
+                "provider_search_unavailable", "DeepSeek web search is not enabled for this route."
+            )
+        if (
+            not isinstance(system_prompt, str)
+            or not isinstance(payload, dict)
+            or not isinstance(schema, dict)
+        ):
+            raise ProviderError(
+                "invalid_provider_request", "Expected instructions, JSON data and schema."
+            )
+        try:
+            prefix = _CHAT_PREFIX if self.context_scope == "chat" else _PREFIX
+            instructions = (
+                prefix
+                + "\n\n"
+                + system_prompt
+                + "\nJSON SCHEMA\n"
+                + json.dumps(schema, allow_nan=False)
+            )
+            data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            request = {
+                "model": MODEL,
+                "messages": [
+                    {"role": "system", "content": instructions},
+                    {"role": "user", "content": data},
+                ],
+                "max_tokens": MAX_TOKENS,
+                "thinking": {"type": "enabled"},
+                "reasoning_effort": "high",
+                "response_format": {"type": "json_object"},
+                "stream": True,
+                "stream_options": {"include_usage": True},
+            }
+            serialized = json.dumps(request, ensure_ascii=False, allow_nan=False)
+            size = len(serialized.encode())
+            if size > MAX_INPUT_BYTES:
+                raise ValueError
+        except (TypeError, ValueError, UnicodeError):
+            raise ProviderError(
+                "invalid_provider_request", "Provider input is invalid or too large."
+            ) from None
+        binary = shutil.which("omp")
+        if binary is None:
+            raise ProviderError(
+                "provider_unavailable", "OMP is required for the DeepSeek authentication route."
+            )
+        try:
+            with tempfile.TemporaryDirectory(prefix="study-abroad-deepseek-") as root:
+                directory = Path(root)
+                (directory / "request.json").write_text(serialized)
+                shutil.copyfile(
+                    Path(__file__).with_name("deepseek_bridge.js"), directory / "bridge.mjs"
+                )
+                overlay = {
+                    "retry": {
+                        "enabled": False,
+                        "modelFallback": False,
+                        "maxRetries": 0,
+                        "usageAwareFallback": False,
+                    },
+                    "memory": {"backend": "off"},
+                    "memories": {"enabled": False},
+                    "advisor": {"enabled": False},
+                    "compaction": {"enabled": False, "idleEnabled": False},
+                    "prewalk": {"enabled": False, "auto": False},
+                    "providers": {"cacheWarming": "off"},
+                    "telemetry": {"otlpExportEnabled": False},
+                }
+                (directory / "overlay.json").write_text(json.dumps(overlay))
+                raw = self._dispatch(binary, directory, size)
+                if raw.get("provider") != "deepseek" or raw.get("model") != MODEL:
+                    raise ProviderError(
+                        "invalid_provider_output", "Provider returned an unexpected model route."
+                    )
+                usage = raw.get("usage")
+                self.last_usage = usage if isinstance(usage, dict) else None
+                stop_reason = raw.get("stop_reason")
+                self.last_stop_reason = (
+                    stop_reason
+                    if stop_reason in {"stop", "length", "error", "aborted", "toolUse"}
+                    else None
+                )
+                if stop_reason != "stop":
+                    if raw.get("error"):
+                        raise _failure(str(raw["error"]).encode())
+                    if stop_reason == "length":
+                        raise ProviderError(
+                            "provider_output_limit",
+                            "DeepSeek reached its output-token limit before completing JSON.",
+                        )
+                    raise ProviderError(
+                        "invalid_provider_output", "DeepSeek did not complete its JSON response."
+                    )
+                result = json.loads(
+                    raw["content"], parse_constant=lambda value: (_ for _ in ()).throw(ValueError())
+                )
+                if not isinstance(result, dict):
+                    raise ValueError
+                return result
+        except ProviderError:
+            raise
+        except (OSError, ValueError, KeyError, TypeError, UnicodeError):
+            raise ProviderError(
+                "invalid_provider_output", "DeepSeek did not return a valid JSON object."
+            ) from None
+
+    def _dispatch(self, binary: str, directory: Path, size: int) -> dict:
+        argv = [
+            binary,
+            "--mode",
+            "rpc",
+            "--no-ui",
+            "--no-session",
+            "--no-title",
+            "--model",
+            "deepseek/deepseek-flash",
+            "--thinking",
+            "high",
+            "--cwd",
+            str(directory),
+            "--no-tools",
+            "--no-lsp",
+            "--no-pty",
+            "--no-skills",
+            "--no-rules",
+            "--no-context-files",
+            "--no-extensions",
+            "--trusted-extension",
+            str(directory / "bridge.mjs"),
+            "--config",
+            str(directory / "overlay.json"),
+            "--system-prompt",
+            "Return the supplied JSON object only.",
+        ]
+        # RPC emits incremental reasoning/status events; the trusted bridge writes
+        # only the completed text and usage to a separate bounded response file.
+        # Discard unused events instead of persisting a growing debug transcript.
+        with tempfile.TemporaryFile() as diagnostics:
+            process = subprocess.Popen(
+                argv,
+                cwd=directory,
+                env=_environment(),
+                stdin=subprocess.PIPE,
+                stdout=subprocess.DEVNULL,
+                stderr=diagnostics,
+                shell=False,
+                start_new_session=True,
+            )
+            reservation = None
+            started = time.monotonic()
+            try:
+                while time.monotonic() - started < self.timeout_seconds:
+                    if diagnostics.tell() > MAX_DIAGNOSTIC_BYTES:
+                        raise ProviderError(
+                            "provider_failure", "DeepSeek diagnostic output exceeded its limit."
+                        )
+                    if process.poll() is not None:
+                        guard = directory / "guard.json"
+                        if guard.exists():
+                            reason = json.loads(guard.read_text()).get("reason")
+                            if reason in {
+                                "unexpected_post_origin",
+                                "unexpected_post_path",
+                                "unreserved_request",
+                                "second_request",
+                                "unexpected_payload_model",
+                                "unexpected_context_model",
+                            }:
+                                raise ProviderError(
+                                    "provider_route_guard", f"DeepSeek guard stopped {reason}."
+                                )
+                        diagnostics.seek(0)
+                        raise _failure(diagnostics.read(MAX_DIAGNOSTIC_BYTES))
+                    if reservation is None and (directory / "ready").exists():
+                        # Bound input tokens by bytes, with room for framing metadata.
+                        maximum = (
+                            size + 8192
+                        ) * INPUT_MICROCNY_PER_TOKEN + MAX_TOKENS * OUTPUT_MICROCNY_PER_TOKEN
+                        reservation = self.budget.reserve(maximum)
+                        (directory / "armed").write_text("1")
+                        command = {"type": "prompt", "message": "Return the requested JSON object."}
+                        process.stdin.write((json.dumps(command) + "\n").encode())
+                        process.stdin.flush()
+                    output = directory / "response.json"
+                    if output.exists():
+                        if output.stat().st_size > MAX_OUTPUT_BYTES:
+                            raise ProviderError(
+                                "invalid_provider_output", "DeepSeek response exceeded its limit."
+                            )
+                        raw = json.loads(output.read_text())
+                        if reservation is None or not (directory / "dispatched").exists():
+                            raise _failure(str(raw.get("error", "")).encode())
+                        if (
+                            raw.get("provider") == "deepseek"
+                            and raw.get("model") == MODEL
+                            and raw.get("stop_reason") in {"stop", "length"}
+                        ):
+                            self.budget.settle(reservation, raw.get("usage"))
+                        return raw
+                    time.sleep(0.02)
+                raise ProviderError("provider_timeout", "The selected DeepSeek provider timed out.")
+            finally:
+                _terminate(process)
+                if process.stdin is not None:
+                    process.stdin.close()

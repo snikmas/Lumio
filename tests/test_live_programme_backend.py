@@ -7,7 +7,10 @@ from study_abroad.application.programme_inspection import (
     ResearchFailure,
 )
 from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
-from study_abroad.infrastructure.sources.live_programme import LiveProgrammeResearch
+from study_abroad.infrastructure.sources.live_programme import (
+    LiveProgrammeResearch,
+    ProgrammeExtraction,
+)
 from study_abroad.infrastructure.sources.public_web import PublicPage, PublicWebError
 
 URL = "https://example.edu/msc"
@@ -96,6 +99,16 @@ def test_full_backend_provenance_survives_cache_and_explicit_refresh(tmp_path):
     assert len(client.calls) == 2
 
 
+def test_initial_extraction_checklist_is_bounded_and_excess_output_rejected():
+    assert ProgrammeExtraction.model_json_schema()["properties"]["requirements"]["maxItems"] == 12
+    data = extraction()
+    data["requirements"] *= 13
+    backend = LiveProgrammeResearch(fetcher=Fetcher(), client=Client(data), allow_search=False)
+    with pytest.raises(ResearchFailure) as error:
+        backend.research(URL, None)
+    assert error.value.code == "invalid_research"
+
+
 def test_discovered_urls_are_fetched_independently_and_hosts_filtered():
     fetcher = Fetcher()
     client = Client(urls=["https://evil.invalid/entry", "https://example.edu/entry"])
@@ -116,6 +129,25 @@ def test_relevant_links_avoid_search_and_failures_have_an_attempt_bound():
     assert len(fetcher.calls) == 5
     assert len(client.calls) == 1
     assert any("inaccessible" in warning for warning in result.warnings)
+
+
+def test_bounded_related_pages_prefer_requirements_and_selected_study_route():
+    selected = "https://example.edu/study/masters/courses/msc"
+    undergraduate = "https://example.edu/study/undergraduate/applying/"
+    masters = "https://example.edu/study/masters/admissions/"
+    language = "https://example.edu/study/international/language-requirements/"
+    fetcher = Fetcher(
+        links=(
+            (undergraduate, "Apply"),
+            ("https://[invalid/entry", "Entry"),
+            (masters, "Admissions"),
+            (language, "Language"),
+        )
+    )
+    LiveProgrammeResearch(fetcher=fetcher, client=Client(), allow_search=False).research(
+        selected, None
+    )
+    assert fetcher.calls == [selected, language, masters]
 
 
 def test_redirect_evidence_cites_final_url_and_retains_requested_alias():

@@ -105,6 +105,14 @@ class SubscriptionChatModel(BaseChatModel):
         )
 
 
+class DeepSeekChatModel(SubscriptionChatModel):
+    """Same host-executed tool decisions through the explicitly selected DeepSeek route."""
+
+    @property
+    def _llm_type(self):
+        return "deepseek-flash-high"
+
+
 class FixtureChatModel(BaseChatModel):
     """Deterministic test/demo model, not a live conversational-model claim.
 
@@ -128,6 +136,8 @@ class FixtureChatModel(BaseChatModel):
             result = json.loads(latest.content)
             if not result.get("ok"):
                 answer = f"[fixture] Tool failed: {result['error']['code']}."
+                if result["error"]["code"] == "target_choice_required":
+                    answer += " " + result["error"]["message"]
             elif latest.name == "save_application":
                 answer = f"[fixture] Saved application {result['data']['application_id']}."
             elif latest.name == "list_applications":

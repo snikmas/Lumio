@@ -1,0 +1,59 @@
+"""Explicit preparation controls inside terminal chat; no model decision required."""
+
+from pydantic import TypeAdapter
+
+from study_abroad.agent.chat import ChatError
+from study_abroad.application.preparation_runtime import open_preparation_workflow
+
+CONTROLS = {
+    "/application-status": "get_application_status",
+    "/clarify": "get_target_clarifications",
+    "/pause": "pause_application",
+    "/resume-application": "resume_application",
+    "/prepare": "start_preparation",
+    "/refresh": "refresh_requirements",
+}
+
+
+def run_preparation_control(command, argument, *, args, runtime, session_id):
+    if command not in CONTROLS and command != "/choose":
+        return False
+    view = runtime.view(session_id)
+    if command == "/choose":
+        parts = argument.split()
+        if len(parts) not in {2, 3}:
+            raise ChatError(
+                "invalid_target_choice", "/choose RESOLUTION_ID CHOICE [APPLICATION_ID]"
+            )
+        if view["pending"]:
+            raise ChatError(
+                "pending_turn", "Continue or stop pending work before choosing a target."
+            )
+        with open_preparation_workflow(
+            args.workspace,
+            provider=args.provider,
+            fixtures=args.fixtures_dir,
+            source_hosts=args.source_host,
+        ) as service:
+            result = service.confirm_target_choice(
+                parts[0], parts[1], application_id=parts[2] if len(parts) == 3 else None
+            )
+        runtime.select(session_id, str(result.application_id))
+        print(TypeAdapter(object).dump_json(result).decode())
+        return True
+    application_id = argument.strip() or view["selected_application_id"]
+    if not application_id:
+        raise ChatError("application_required", "Select an application or supply its ID.")
+    if view["pending"] and command not in {"/application-status", "/clarify", "/pause"}:
+        raise ChatError("pending_turn", "Continue or stop pending work before preparing.")
+    with open_preparation_workflow(
+        args.workspace,
+        provider=args.provider,
+        fixtures=args.fixtures_dir,
+        source_hosts=args.source_host,
+    ) as service:
+        result = getattr(service, CONTROLS[command])(application_id)
+    if command == "/pause" and view["pending"]:
+        runtime.stop(session_id)
+    print(TypeAdapter(object).dump_json(result).decode())
+    return True

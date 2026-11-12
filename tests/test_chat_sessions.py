@@ -228,17 +228,17 @@ def test_commit_before_checkpoint_crash_replays_save_without_duplicate(tmp_path)
 import os, sys
 from pathlib import Path
 from study_abroad.application.chat_runtime import create_chat_runtime
-from study_abroad.application import preparation
+from study_abroad.application.workflow import WorkflowService
 service=create_chat_runtime(
     workspace=Path(sys.argv[1]), provider='fixture', fixtures=Path(sys.argv[2]))
 identifier=service.create()['session_id']
 service.send(identifier, 'inspect https://www.comp.nus.edu.sg/programmes/ug/cs/')
 print(identifier, flush=True)
-original=preparation.save_application
+original=WorkflowService.safe_save_application
 def save_then_die(*args, **kwargs):
     original(*args, **kwargs)
     os._exit(17)
-preparation.save_application=save_then_die
+WorkflowService.safe_save_application=save_then_die
 service.send(identifier, 'save')
 """
     child = subprocess.run(

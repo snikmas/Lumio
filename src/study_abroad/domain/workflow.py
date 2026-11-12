@@ -8,6 +8,7 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from study_abroad.domain.models import (
     ApplicationDraft,
+    ApplicationStatus,
     DomainModel,
     FeeEstimate,
     Money,
@@ -137,6 +138,54 @@ class PreparationRecord(DomainModel):
     answers: list[AdministrativeAnswer] = Field(default_factory=list)
     conflicts: dict[str, list[str]] = Field(default_factory=dict)
     history: list[dict] = Field(default_factory=list)
+    # Additive JSON fields: pre-existing workflow records use these defaults.
+    paused: bool = False
+    pause_reason: NonEmptyText | None = None
+    preparation_started: bool = False
+    last_refresh_attempt_at: AwareDatetime | None = None
+    last_refresh_succeeded_at: AwareDatetime | None = None
+    refresh_error: NonEmptyText | None = None
+    deadline: AwareDatetime | None = None
+    deadline_evidence_id: UUID | None = None
+    deadline_needs_review: bool = False
+
+
+class TargetMatch(DomainModel):
+    application_id: UUID
+    target: ProgrammeTarget
+    match: Literal["exact", "possible"]
+
+
+class TargetResolution(DomainModel):
+    resolution_id: UUID = Field(default_factory=uuid4)
+    created_at: AwareDatetime
+    actor: NonEmptyText = "local-applicant"
+    draft: ApplicationDraft
+    originating_application_id: UUID | None = None
+    matches: list[TargetMatch] = Field(default_factory=list)
+    state: Literal["pending", "resolved"] = "pending"
+    question: NonEmptyText
+    choice: Literal["create", "resume", "correct_provisional", "different_target"] | None = None
+    application_id: UUID | None = None
+
+
+class TargetClarifications(DomainModel):
+    application_id: UUID
+    missing_fields: list[str]
+    questions: list[str]
+    pending_choices: list[TargetResolution]
+
+
+class WorkflowStatus(ApplicationStatus):
+    paused: bool = False
+    pause_reason: str | None = None
+    sources: list[SourceEvidence] = Field(default_factory=list)
+    changes: list[dict] = Field(default_factory=list)
+    pending_target_choices: list[TargetResolution] = Field(default_factory=list)
+    last_refresh_attempt_at: AwareDatetime | None = None
+    last_refresh_succeeded_at: AwareDatetime | None = None
+    refresh_error: str | None = None
+    deadline: AwareDatetime | None = None
 
 
 class Readiness(DomainModel):

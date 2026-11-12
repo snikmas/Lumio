@@ -18,9 +18,13 @@ from study_abroad.infrastructure.persistence.database import (
 )
 from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 
+# One development allowance across chat sessions and temporary application
+# workspaces. Tests can inject their own ledger without contacting a provider.
+DEFAULT_DEVELOPMENT_LEDGER = Path(__file__).resolve().parents[3] / "data/development-costs.sqlite3"
+
 
 class WorkspaceApplications:
-    """Open storage only when a tool needs it; reads never initialize a database."""
+    """Open storage on demand; reads migrate existing databases but never create them."""
 
     def __init__(self, path: Path):
         self.path = path
@@ -28,10 +32,9 @@ class WorkspaceApplications:
     @contextmanager
     def _open(self, *, initialize: bool = False):
         try:
-            if initialize:
-                initialize_database(self.path)
-            elif not self.path.is_file():
+            if not initialize and not self.path.is_file():
                 raise ApplicationStorageError("No workspace database exists at the selected path.")
+            initialize_database(self.path, require_existing=not initialize)
             engine = create_sqlite_engine(self.path)
         except (OSError, SQLAlchemyError, CommandError, ValueError):
             raise ApplicationStorageError("Application storage could not be opened.") from None
@@ -52,27 +55,91 @@ class WorkspaceApplications:
         with self._open() as repository:
             return repository.list()
 
+    def _workflow(self, repository):
+        from study_abroad.application.workflow import WorkflowService
+        from study_abroad.infrastructure.documents import LocalDocumentStore
+        from study_abroad.infrastructure.persistence.workflow import SQLiteWorkflowRepository
+
+        return WorkflowService(
+            applications=repository,
+            workflow_repository=SQLiteWorkflowRepository(repository.engine),
+            catalogue=None,
+            source_adapter=None,
+            document_store=LocalDocumentStore(self.path.parent),
+            submission_adapter=None,
+        )
+
+    def safe_save(self, draft: ApplicationDraft):
+        with self._open(initialize=True) as repository:
+            return self._workflow(repository).safe_save_application(draft)
+
+    def status(self, application_id: UUID):
+        with self._open() as repository:
+            return self._workflow(repository).get_application_status(application_id)
+
 
 def fixture_tools(*, database: Path, fixtures: Path):
+    repository = WorkspaceApplications(database)
     return build_tools(
-        repository=WorkspaceApplications(database),
+        repository=repository,
         source_adapter=FixtureProgrammeSource(fixtures),
+        save_handler=repository.safe_save,
+        status_reader=repository.status,
     )
 
 
 def subscription_tools(*, database: Path, cache: Path, source_hosts: list[str]):
+    return live_tools(
+        database=database, cache=cache, source_hosts=source_hosts, provider="codex-subscription"
+    )
+
+
+def live_inspection_service(
+    *, provider: str, cache: Path, source_hosts: list[str], budget_ledger: Path | None = None
+):
     from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
     from study_abroad.infrastructure.sources.live_programme import LiveProgrammeResearch
     from study_abroad.infrastructure.sources.public_web import PublicWebFetcher
 
     hosts = frozenset(host.lower() for host in source_hosts)
-    service = LiveProgrammeInspectionService(
+    if not hosts:
+        raise ValueError("Live inspection requires explicit source hosts.")
+    if provider == "codex-subscription":
+        client = CodexSubscriptionClient()
+        route = "codex-subscription:gpt-6-luna:high"
+    elif provider == "deepseek":
+        from study_abroad.infrastructure.providers.deepseek import DeepSeekClient
+
+        client = DeepSeekClient(ledger_path=budget_ledger or DEFAULT_DEVELOPMENT_LEDGER)
+        route = "deepseek:deepseek-flash:high"
+    else:
+        raise ValueError("Select codex-subscription or deepseek explicitly.")
+    return LiveProgrammeInspectionService(
         LiveProgrammeResearch(
             fetcher=PublicWebFetcher(allowed_hosts=hosts),
-            client=CodexSubscriptionClient(),
+            client=client,
+            allow_search=provider == "codex-subscription",
         ),
         cache_path=cache,
-        cache_namespace="codex-subscription:gpt-6-luna:high:requirements-v1:"
-        + ",".join(sorted(hosts)),
+        cache_namespace=route + ":requirements-v2:" + ",".join(sorted(hosts)),
     )
-    return build_tools(repository=WorkspaceApplications(database), inspection_service=service)
+
+
+def live_tools(
+    *,
+    database: Path,
+    cache: Path,
+    source_hosts: list[str],
+    provider: str,
+    budget_ledger: Path | None = None,
+):
+    service = live_inspection_service(
+        provider=provider, cache=cache, source_hosts=source_hosts, budget_ledger=budget_ledger
+    )
+    repository = WorkspaceApplications(database)
+    return build_tools(
+        repository=repository,
+        inspection_service=service,
+        save_handler=repository.safe_save,
+        status_reader=repository.status,
+    )

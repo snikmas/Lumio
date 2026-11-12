@@ -68,7 +68,7 @@ def inspect_programme(
 def build_application_status(application: Application) -> ApplicationStatus:
     """Summarize one preparation snapshot without loading or writing records."""
     draft = application.draft
-    unknowns = []
+    unknowns = list(draft.source_gaps)
     blockers = [draft.next_action.blocker] if draft.next_action.blocker else []
     for field in ("institution", "programme", "qualification", "intake"):
         if getattr(draft.target, field) is None:

@@ -20,6 +20,7 @@ from study_abroad.application.preparation import (
     preview_preparation,
     save_application,
 )
+from study_abroad.application.programme_inspection import ResearchFailure
 from study_abroad.clients.terminal.preparation import (
     render_application,
     render_application_list,
@@ -32,6 +33,7 @@ from study_abroad.infrastructure.persistence.database import (
     create_sqlite_engine,
     initialize_database,
 )
+from study_abroad.infrastructure.providers.errors import ProviderError
 from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 
 WORKFLOW_OPERATIONS = (
@@ -51,6 +53,15 @@ WORKFLOW_OPERATIONS = (
     "get_application",
     "list_applications",
     "get_application_status",
+    "find_matching_applications",
+    "resolve_target",
+    "confirm_target_choice",
+    "list_target_choices",
+    "get_target_clarifications",
+    "start_preparation",
+    "pause_application",
+    "resume_application",
+    "confirm_application_deadline",
     "register_document",
     "attach_document",
     "confirm_applicant_facts",
@@ -67,7 +78,7 @@ WORKFLOW_OPERATIONS = (
 
 
 def _run_agent_tool(args: argparse.Namespace) -> None:
-    from study_abroad.application.tool_runtime import fixture_tools, subscription_tools
+    from study_abroad.application.tool_runtime import fixture_tools, live_tools
 
     arguments = {}
     if args.input_file:
@@ -85,8 +96,11 @@ def _run_agent_tool(args: argparse.Namespace) -> None:
             raise ValueError("Live tools require explicit --source-host values.")
         if args.fixtures_dir is not None:
             raise ValueError("Live tools cannot also select a fixture directory.")
-        tools = subscription_tools(
-            database=args.database, cache=args.evidence_cache, source_hosts=args.source_host
+        tools = live_tools(
+            database=args.database,
+            cache=args.evidence_cache,
+            source_hosts=args.source_host,
+            provider=args.provider,
         )
     tool = next(tool for tool in tools if tool.name == args.operation)
     if args.show_schema:
@@ -107,13 +121,28 @@ def _run_workflow(args: argparse.Namespace) -> None:
 
     from pydantic import TypeAdapter
 
-    from study_abroad.application.runtime import open_workflow
+    from study_abroad.application.preparation_runtime import open_preparation_workflow
 
     arguments = json.loads(args.input_file.read_text(encoding="utf-8")) if args.input_file else {}
     if not isinstance(arguments, dict):
         raise ValueError("Operation arguments must be a JSON object.")
-    with open_workflow(
-        args.workspace, args.fixtures, fixture_outcome=args.fixture_outcome
+    if args.provider != "fixture" and args.operation in {
+        "search_programmes",
+        "search_scholarships",
+        "get_university",
+        "get_programme",
+        "get_scholarship",
+        "get_requirements",
+        "save_opportunity",
+        "compare_opportunities",
+    }:
+        raise ValueError("Catalogue discovery is fixture-only; live mode inspects selected URLs.")
+    with open_preparation_workflow(
+        args.workspace,
+        fixtures=args.fixtures,
+        fixture_outcome=args.fixture_outcome,
+        provider=args.provider,
+        source_hosts=args.source_host,
     ) as service:
         operation = getattr(service, args.operation)
         inspect.signature(operation).bind(**arguments)
@@ -130,10 +159,9 @@ def _load_fixture(path: Path) -> ApplicationDraft:
 
 @contextmanager
 def _repository(path: Path, *, initialize: bool = False):
-    if initialize:
-        initialize_database(path)
-    elif not path.is_file():
+    if not initialize and not path.is_file():
         raise ApplicationStorageError("No workspace database exists at the selected path.")
+    initialize_database(path, require_existing=not initialize)
     engine = create_sqlite_engine(path)
     try:
         yield SQLiteApplicationRepository(engine)
@@ -190,7 +218,7 @@ def _run_preparation(args: argparse.Namespace) -> None:
         else:
             _preview(draft, json_output=args.json)
         return
-    # Validate selectors before opening storage. Reads never initialize a workspace.
+    # Validate selectors before storage. Reads upgrade existing workspaces, never create them.
     application_id = UUID(args.application_id) if getattr(args, "application_id", None) else None
     with _repository(args.database) as repository:
         if args.command == "get":
@@ -236,10 +264,16 @@ def main() -> None:
     listing = commands.add_parser("list", help="List saved applications")
     status = commands.add_parser("status", help="Show one application's status or list all")
     status.add_argument("application_id", nargs="?")
-    workflow = commands.add_parser("workflow", help="Run an explicit fixture-backed operation")
+    workflow = commands.add_parser(
+        "workflow", help="Run an explicit preparation/workflow operation"
+    )
     workflow.add_argument("operation", choices=WORKFLOW_OPERATIONS)
     workflow.add_argument("--workspace", type=Path, required=True)
-    workflow.add_argument("--fixtures", type=Path, required=True)
+    workflow.add_argument("--fixtures", type=Path)
+    workflow.add_argument(
+        "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
+    )
+    workflow.add_argument("--source-host", action="append", help="Exact allowed public HTTPS host")
     workflow.add_argument("--input-file", type=Path, help="JSON object of operation arguments")
     workflow.add_argument(
         "--fixture-outcome",
@@ -251,7 +285,7 @@ def main() -> None:
     agent_tool = commands.add_parser("agent-tool", help="Invoke a validated agent tool directly")
     agent_tool.add_argument("operation", choices=TOOL_NAMES)
     agent_tool.add_argument(
-        "--provider", choices=("fixture", "codex-subscription"), default="fixture"
+        "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
     )
     agent_tool.add_argument("--fixtures-dir", type=Path)
     agent_tool.add_argument(
@@ -302,6 +336,8 @@ def main() -> None:
         parser.error(f"Invalid preparation data: {errors}")
     except (SQLAlchemyError, CommandError):
         parser.error("Database operation failed; no save was confirmed.")
+    except (ProviderError, ResearchFailure) as exc:
+        parser.error(f"{exc.code}: {exc}")
     except (
         OSError,
         UnicodeError,

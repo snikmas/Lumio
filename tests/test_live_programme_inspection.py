@@ -1,3 +1,6 @@
+import json
+import subprocess
+import sys
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -56,6 +59,48 @@ def test_cache_reuse_exact_scope_restart_and_explicit_refresh(tmp_path, research
     # An omitted intake is its own lookup scope, even for the same URL.
     service.inspect(url)
     assert len(backend.calls) == 3
+
+
+def test_specific_research_gaps_survive_save_refresh_failure_and_process_restart(
+    tmp_path, research
+):
+    from study_abroad.application.runtime import open_workflow
+
+    gap = "Reference-letter instructions are portal-only; ask the applicant to check the portal."
+    backend = Backend(research)
+    backend.result.warnings = [gap]
+    inspection = LiveProgrammeInspectionService(backend, clock=lambda: NOW)
+    with open_workflow(tmp_path, inspection_service=inspection) as workflow:
+        workflow.clock = lambda: NOW
+        draft = workflow.inspect_programme(str(research.draft.target.candidate_url))
+        identifier = workflow.safe_save_application(draft)
+        assert gap in workflow.get_application_status(identifier).unknowns
+        added = "A linked language-requirements page was inaccessible."
+        backend.result.warnings.append(added)
+        workflow.refresh_requirements(identifier)
+        assert added in workflow.get_application_status(identifier).unknowns
+        backend.failure = ResearchFailure("source_unavailable", "Controlled refresh failure.")
+        with pytest.raises(ResearchFailure):
+            workflow.refresh_requirements(identifier)
+        assert workflow.get_application(identifier).draft.source_gaps == [gap, added]
+    command = """
+import json, sys
+from pathlib import Path
+from uuid import UUID
+from study_abroad.application.tool_runtime import WorkspaceApplications
+repository = WorkspaceApplications(Path(sys.argv[1]))
+print(repository.status(UUID(sys.argv[2])).model_dump_json())
+"""
+    child = subprocess.run(
+        [sys.executable, "-c", command, str(tmp_path / "applications.sqlite3"), str(identifier)],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert child.returncode == 0, child.stderr
+    status = json.loads(child.stdout)
+    assert gap in status["unknowns"] and added in status["unknowns"]
+    assert status["refresh_error"].startswith("source_unavailable")
 
 
 def test_stale_cache_failure_is_explicit_and_original_evidence_is_preserved(tmp_path, research):

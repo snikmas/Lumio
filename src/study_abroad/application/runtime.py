@@ -17,9 +17,18 @@ from study_abroad.infrastructure.submissions import FixtureSubmissionAdapter
 
 
 @contextmanager
-def open_workflow(workspace: Path, fixtures: Path, *, fixture_outcome: str = "handoff"):
-    catalogue = FixtureCatalogue(fixtures)
-    source = FixtureProgrammeSource(fixtures)
+def open_workflow(
+    workspace: Path,
+    fixtures: Path | None = None,
+    *,
+    fixture_outcome: str = "handoff",
+    source_adapter=None,
+    inspection_service=None,
+):
+    if fixtures is None and source_adapter is None and inspection_service is None:
+        raise ValueError("Supply explicit fixture sources or a configured inspection service.")
+    catalogue = FixtureCatalogue(fixtures) if fixtures is not None else None
+    source = source_adapter or (FixtureProgrammeSource(fixtures) if fixtures is not None else None)
     path = workspace / "applications.sqlite3"
     initialize_database(path)
     engine = create_sqlite_engine(path)
@@ -31,6 +40,7 @@ def open_workflow(workspace: Path, fixtures: Path, *, fixture_outcome: str = "ha
             source_adapter=source,
             document_store=LocalDocumentStore(workspace),
             submission_adapter=FixtureSubmissionAdapter(fixture_outcome),
+            inspection_service=inspection_service,
         )
     finally:
         engine.dispose()

@@ -29,6 +29,7 @@ def migrated_database(tmp_path):
 
 def test_migrated_database_round_trip_after_engine_restart(migrated_database, draft):
     path, config = migrated_database
+    draft.source_gaps = ["Portal-only reference instructions remain unverified."]
     engine = create_sqlite_engine(path)
     try:
         with Session(engine) as session, session.begin():
@@ -46,6 +47,8 @@ def test_migrated_database_round_trip_after_engine_restart(migrated_database, dr
         reopened.dispose()
     command.upgrade(config, "head")
     command.check(config)
+    with pytest.raises(RuntimeError, match="discard.*refused"):
+        command.downgrade(config, "0006")
 
 
 def test_provisional_draft_with_no_requirements_can_be_stored(migrated_database, draft):

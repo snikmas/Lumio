@@ -17,6 +17,7 @@ from study_abroad.application.errors import (
 from study_abroad.domain.models import Application, ApplicationDraft
 from study_abroad.domain.workflow import PreparationRecord, utcnow
 from study_abroad.infrastructure.persistence.applications import _to_application
+from study_abroad.infrastructure.persistence.mapping import draft_to_row
 from study_abroad.infrastructure.persistence.models import ApplicationRow, WorkflowRecordRow
 
 
@@ -29,6 +30,24 @@ class WorkflowTransaction:
         if row is None:
             raise ApplicationNotFound(f"Application {application_id} was not found.")
         return _to_application(row)
+
+    def applications(self) -> list[Application]:
+        return [_to_application(row) for row in self.session.scalars(select(ApplicationRow))]
+
+    def create_application(self, draft: ApplicationDraft) -> Application:
+        """Create an independently owned draft under the existing write reservation."""
+        app = Application(draft=draft)
+        self.session.add(
+            ApplicationRow(
+                application_id=app.application_id,
+                version=app.version,
+                created_at=app.created_at,
+                updated_at=app.updated_at,
+                draft=draft_to_row(draft),
+            )
+        )
+        self.session.flush()
+        return app
 
     def get(self, kind: str, record_id: UUID, model):
         row = self.session.get(WorkflowRecordRow, (kind, record_id))

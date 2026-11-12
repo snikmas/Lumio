@@ -1,5 +1,6 @@
 """Model-callable preparation adapters over the shared domain operations."""
 
+from collections.abc import Callable
 from uuid import UUID
 
 from langchain_core.tools import BaseTool
@@ -12,6 +13,7 @@ from study_abroad.application.errors import (
     DraftConflict,
     SourceIntakeMismatch,
     SourceNotFound,
+    WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
 from study_abroad.application.programme_inspection import (
@@ -19,6 +21,7 @@ from study_abroad.application.programme_inspection import (
     ResearchFailure,
 )
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText
+from study_abroad.domain.workflow import TargetResolution
 
 
 class ToolArguments(BaseModel):
@@ -55,6 +58,7 @@ def build_preparation_tools(
     repository: ApplicationRepository,
     source_adapter: ProgrammeSource | None = None,
     inspection_service: LiveProgrammeInspectionService | None = None,
+    save_handler: Callable[[ApplicationDraft], UUID | TargetResolution] | None = None,
 ) -> list[BaseTool]:
     """Bind storage/source dependencies outside the model-visible schemas."""
     if source_adapter is None and inspection_service is None:
@@ -101,11 +105,51 @@ def build_preparation_tools(
 
     def save_application(draft: ApplicationDraft):
         try:
-            application_id = preparation.save_application(draft, repository=repository)
+            application_id = (
+                save_handler(draft)
+                if save_handler is not None
+                else preparation.save_application(draft, repository=repository)
+            )
         except ApplicationStorageError:
             return _failure("application_storage_error", "Application could not be saved.")
         except DraftConflict:
             return _failure("draft_conflict", "This draft ID already has different saved content.")
+        except WorkflowConflict:
+            return _failure(
+                "target_choice_conflict", "Reload and explicitly select the saved target."
+            )
+        if isinstance(application_id, TargetResolution):
+            if application_id.state == "resolved":
+                return {
+                    "ok": True,
+                    "data": {
+                        "application_id": str(application_id.application_id),
+                        "resolution_id": str(application_id.resolution_id),
+                        "saved": True,
+                        "reused_confirmed_choice": True,
+                        "new_draft_saved": False,
+                        "message": "Reused the confirmed target choice; no new draft was merged.",
+                    },
+                }
+            commands = [
+                f"/choose {application_id.resolution_id} resume {match.application_id}"
+                for match in application_id.matches
+            ]
+            return {
+                "ok": False,
+                "data": {"saved": False},
+                "error": {
+                    "code": "target_choice_required",
+                    "message": application_id.question
+                    + " The applicant can choose: "
+                    + "; ".join(commands)
+                    + ". A mistaken provisional identity needs an explicit "
+                    "correct_provisional choice; a genuinely different target "
+                    "needs a separate record.",
+                    "resolution_id": str(application_id.resolution_id),
+                    "matches": [m.model_dump(mode="json") for m in application_id.matches],
+                },
+            }
         return {
             "ok": True,
             "data": {
@@ -139,7 +183,8 @@ def build_preparation_tools(
             name="save_application",
             description=(
                 "Save a validated draft durably without web research. Reuse the identical "
-                "draft ID/content on retries; success follows a committed write."
+                "draft ID/content on retries; success follows a committed write. A possible "
+                "saved target match requires an explicit applicant choice; never infer it."
             ),
             args_schema=SaveDraftArguments,
             func=save_application,

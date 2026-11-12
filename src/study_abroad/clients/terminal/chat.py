@@ -5,18 +5,27 @@ from pathlib import Path
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.application.errors import ApplicationStorageError
+from study_abroad.application.programme_inspection import ResearchFailure
+from study_abroad.clients.terminal.preparation_controls import run_preparation_control
 from study_abroad.infrastructure.persistence.sessions import SessionStore
+from study_abroad.infrastructure.providers.errors import ProviderError
 
 HELP = (
     "/new [title], /sessions, /resume ID, /history, /select APPLICATION_ID, "
     "/status [APPLICATION_ID], /continue, /stop, /local-only, /quit"
+    "; /application-status, /clarify, /pause, /resume-application, "
+    "/prepare, /refresh [APPLICATION_ID]"
+    "; /choose RESOLUTION_ID CHOICE [APPLICATION_ID]"
 )
 
 
 def add_chat_commands(commands):
     chat = commands.add_parser("chat", help="Start or resume a persistent agent chat")
     chat.add_argument("--workspace", type=Path, default=Path("data"))
-    chat.add_argument("--provider", choices=("fixture", "codex-subscription"), required=True)
+    chat.add_argument(
+        "--provider", choices=("fixture", "codex-subscription", "deepseek"), required=True
+    )
     chat.add_argument("--fixtures-dir", type=Path)
     chat.add_argument("--source-host", action="append")
     chat.add_argument("--session", help="Explicit saved chat ID to resume")
@@ -24,7 +33,7 @@ def add_chat_commands(commands):
     chat.add_argument(
         "--allow-cloud-context",
         action="store_true",
-        help="Consent for this chat's messages and six-tool results to be sent to Luna via ChatGPT",
+        help="Consent to send this chat's messages and tool results to its selected provider/model",
     )
     action = chat.add_mutually_exclusive_group()
     action.add_argument("--message", help="Send one message, persist the result, then exit")
@@ -117,7 +126,7 @@ def run_chat(args):
     if args.provider == "fixture":
         print("Offline fixture model: inspect URL, preview, save, list, get ID, status [ID].")
     else:
-        print("Luna via ChatGPT. Live model availability remains unverified; no fallback is used.")
+        print(f"Selected route: {runtime.route}. No provider/model fallback is used.")
         if not args.allow_cloud_context:
             print("Cloud context requires --allow-cloud-context for this chat before sending.")
     while True:
@@ -166,6 +175,10 @@ def run_chat(args):
                 view = runtime.send(
                     identifier, f"status {argument.strip()}" if argument.strip() else "list"
                 )
+            elif run_preparation_control(
+                command, argument, args=args, runtime=runtime, session_id=identifier
+            ):
+                continue
             elif command.startswith("/"):
                 print(HELP)
                 continue
@@ -174,5 +187,9 @@ def run_chat(args):
             _show(view)
         except ChatError as error:
             print(f"{error.code}: {error}")
+        except (ProviderError, ResearchFailure) as error:
+            print(f"{error.code}: {error}")
+        except (ApplicationStorageError, LookupError, ValueError) as error:
+            print(f"Preparation failed: {error}")
         except KeyboardInterrupt:
             print("Interrupted. Checkpoint retained; use /continue or /stop.")

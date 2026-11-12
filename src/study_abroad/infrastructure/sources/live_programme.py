@@ -1,8 +1,9 @@
-"""Research a selected public programme using bounded sources and Luna extraction."""
+"""Research a selected public programme using bounded sources and selected extraction."""
 
 import re
 import unicodedata
 from typing import Literal, Protocol
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -62,7 +63,7 @@ class ExtractedRequirement(Citation):
 class ProgrammeExtraction(ExtractedModel):
     target: ExtractedTarget
     identity_evidence: list[IdentityCitation] = Field(max_length=30)
-    requirements: list[ExtractedRequirement] = Field(max_length=40)
+    requirements: list[ExtractedRequirement] = Field(max_length=12)
     gaps: list[str] = Field(max_length=20)
 
 
@@ -75,6 +76,18 @@ and an exact, contiguous excerpt copied from that page's text. Requirements also
 need exact excerpts. Do not invent facts, intake, fees, dates, eligibility, or
 requirements. If the requested intake is not established by source text, set
 target.intake to null. Do not turn an old intake into the requested intake.
+Keep this initial checklist bounded to at most 12 concise requirement records.
+Prioritize academic, language, supporting-document and application-deadline rules
+when present. Group closely related rules only when the same excerpt supports
+each rule, preserving every condition. Use the shortest sufficient exact quotes
+and identity citations; do not duplicate records. State omitted categories and
+unverified conditions as gaps. Do not attempt an exhaustive page transcription.
+Indicative successful-applicant profiles, examples and preferences are not binding
+eligibility cutoffs. Preserve words such as "typically" and "a typical successful
+offer-holder" explicitly in requirement text and scope. Quote the introductory
+qualifying context together with any numeric benchmark; if that context or its
+applicability is unclear, mark the record uncertain rather than making it mandatory.
+When the record limit leaves out published rules, list their categories as gaps.
 Copy textual target field values verbatim from their cited excerpts. Programme
 identity must be evidenced on page_index 0, the selected programme page. Only
 qualification is normalized to bachelor/master/phd from explicit degree wording.
@@ -140,7 +153,7 @@ class LiveProgrammeResearch:
 
     def research(self, source_url: str, intake: str | None) -> ResearchResult:
         # Imported here to keep dependency injection usable without the CLI adapter.
-        from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
+        from study_abroad.infrastructure.providers.errors import ProviderError
 
         warnings = [
             "Initial requirements only; fees, funding and applicant eligibility are unassessed.",
@@ -161,6 +174,26 @@ class LiveProgrammeResearch:
                 for term in ("admission", "requirement", "entry", "apply", "eligib", "language")
             )
         ]
+        # Navigation often lists undergraduate application links before the
+        # selected postgraduate route. Spend the small page allowance on direct
+        # requirements first, then on links closest to the selected route.
+        source_path = urlsplit(initial.url).path.split("/")
+
+        def priority(url: str) -> tuple[int, int]:
+            content = url.casefold()
+            specificity = int(any(term in content for term in ("requirement", "entry", "language")))
+            try:
+                linked_path = urlsplit(url).path.split("/")
+            except ValueError:
+                return 0, 0
+            shared = 0
+            for selected, linked in zip(source_path, linked_path, strict=False):
+                if selected != linked:
+                    break
+                shared += 1
+            return specificity, shared
+
+        candidates.sort(key=priority, reverse=True)
         seen = {initial.url, source_url}
         attempts = 1
 
@@ -209,7 +242,7 @@ class LiveProgrammeResearch:
                 },
                 schema=ProgrammeExtraction.model_json_schema(),
             )
-        except SubscriptionError as error:
+        except ProviderError as error:
             raise ResearchFailure(error.code, str(error)) from None
         try:
             extraction = ProgrammeExtraction.model_validate(raw)

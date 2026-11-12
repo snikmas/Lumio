@@ -15,7 +15,7 @@ from study_abroad.agent.chat import ChatError, build_chat_graph
 from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
 from study_abroad.infrastructure.persistence.sessions import SessionStore, session_id
 from study_abroad.infrastructure.private_files import private_file, private_sidecars
-from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
+from study_abroad.infrastructure.providers.errors import ProviderError
 
 
 class ChatSessions:
@@ -143,7 +143,7 @@ class ChatSessions:
             if self.route != "fixture" and not info["cloud_consent"]:
                 raise ChatError(
                     "cloud_consent_required",
-                    "Confirm sending this chat's messages and tool results to Luna via ChatGPT.",
+                    f"Confirm sending this chat's messages and tool results to {self.route}.",
                 )
             with self._graph(identifier) as (graph, config):
                 snapshot = graph.get_state(config)
@@ -172,7 +172,7 @@ class ChatSessions:
                         config,
                         durability="sync",
                     )
-                except (ChatError, SubscriptionError) as error:
+                except (ChatError, ProviderError) as error:
                     self.store.update(
                         identifier, status="error", error_code=error.code, stop_requested=None
                     )

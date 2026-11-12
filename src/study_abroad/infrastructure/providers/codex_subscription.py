@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import BinaryIO
 from urllib.parse import urlsplit
 
+from study_abroad.infrastructure.providers.errors import ProviderError
+
 MODEL = "gpt-6-luna"
 REASONING_EFFORT = "high"
 MAX_INPUT_BYTES = 512_000
@@ -68,13 +70,11 @@ _DISABLED_FEATURES = (
 )
 
 
-class SubscriptionError(RuntimeError):
+class SubscriptionError(ProviderError):
     """Safe public failure; never include provider stderr, prompts or local paths."""
 
     def __init__(self, code: str, message: str) -> None:
-        self.code = code
-        self.message = message
-        super().__init__(message)
+        super().__init__(code, message)
 
 
 def _environment() -> dict[str, str]:

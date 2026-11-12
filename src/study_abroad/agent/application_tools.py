@@ -1,5 +1,6 @@
 """Read-only tools over authoritative saved application operations."""
 
+from collections.abc import Callable
 from typing import Any
 from uuid import UUID
 
@@ -10,7 +11,7 @@ from study_abroad.agent.tool_support import make_tool
 from study_abroad.application import preparation
 from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
 from study_abroad.application.ports import ApplicationRepository
-from study_abroad.domain.models import Application
+from study_abroad.domain.models import Application, ApplicationStatus
 
 
 class ApplicationIdInput(BaseModel):
@@ -44,7 +45,11 @@ def _summary(application: Application) -> dict[str, Any]:
     }
 
 
-def build_application_tools(*, repository: ApplicationRepository) -> list[BaseTool]:
+def build_application_tools(
+    *,
+    repository: ApplicationRepository,
+    status_reader: Callable[[UUID], ApplicationStatus] | None = None,
+) -> list[BaseTool]:
     """Bind trusted storage once; model inputs cannot choose a workspace or repository.
 
     Listing bounds the tool response, but the current repository still loads all
@@ -83,7 +88,11 @@ def build_application_tools(*, repository: ApplicationRepository) -> list[BaseTo
 
     def get_application_status(application_id: UUID) -> dict[str, Any]:
         try:
-            status = preparation.get_application_status(application_id, repository=repository)
+            status = (
+                status_reader(application_id)
+                if status_reader is not None
+                else preparation.get_application_status(application_id, repository=repository)
+            )
         except ApplicationNotFound:
             return _failure("application_not_found", "The saved application was not found.")
         except ApplicationStorageError:

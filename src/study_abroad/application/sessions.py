@@ -1,7 +1,7 @@
 """Resumable chats with explicit continuation and separate application storage."""
 
 import sqlite3
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from uuid import UUID
 
@@ -29,6 +29,7 @@ class ChatSessions:
         route: str,
         policy: dict,
         interrupt_after: list[str] | None = None,
+        tracing=None,
     ):
         self.store = SessionStore(directory)
         self.model = model
@@ -37,6 +38,7 @@ class ChatSessions:
         self.route = route
         self.policy = policy
         self.interrupt_after = interrupt_after
+        self.tracing = tracing
 
     def create(self, title="New chat", *, cloud_consent=False):
         return self.store.create(
@@ -84,8 +86,8 @@ class ChatSessions:
                     stop_requested=lambda: self._stop_requested(identifier),
                     interrupt_after=self.interrupt_after,
                 )
-                # Suppress environmental LangSmith tracing for chat data, including
-                # nested tool/model runs. No trace export is authorized by this UI.
+                # Keep automatic payload export off. Explicit operational tracing
+                # sends only selected names/counts through its own client.
                 with tracing_context(enabled=False):
                     yield graph, {"configurable": {"thread_id": identifier}, "recursion_limit": 24}
             finally:
@@ -131,10 +133,12 @@ class ChatSessions:
     def send(self, identifier: str, message: str):
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
             raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
-        return self._run(identifier, message=message)
+        with self.tracing.turn(identifier) if self.tracing else nullcontext():
+            return self._run(identifier, message=message)
 
     def continue_pending(self, identifier: str):
-        return self._run(identifier, message=None)
+        with self.tracing.turn(identifier) if self.tracing else nullcontext():
+            return self._run(identifier, message=None)
 
     def _run(self, identifier: str, *, message: str | None):
         identifier = session_id(identifier)

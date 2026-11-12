@@ -10,6 +10,7 @@ from study_abroad.application.programme_inspection import ResearchFailure
 from study_abroad.clients.terminal.preparation_controls import run_preparation_control
 from study_abroad.infrastructure.persistence.sessions import SessionStore
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.tracing import LangSmithTracing
 
 HELP = (
     "/new [title], /sessions, /resume ID, /history, /select APPLICATION_ID, "
@@ -30,6 +31,13 @@ def add_chat_commands(commands):
     chat.add_argument("--source-host", action="append")
     chat.add_argument("--session", help="Explicit saved chat ID to resume")
     chat.add_argument("--title", default="New chat")
+    chat.add_argument(
+        "--trace-langsmith",
+        action="store_true",
+        help="Export operational traces to LangSmith; message and application contents are omitted",
+    )
+    chat.add_argument("--langsmith-project")
+    chat.add_argument("--langsmith-region", choices=("us", "eu"))
     chat.add_argument(
         "--allow-cloud-context",
         action="store_true",
@@ -79,11 +87,19 @@ def run_chat(args):
         raise ChatError("invalid_command", "--json requires --message, --continue or --history.")
     if (args.continue_pending or args.history) and not args.session:
         raise ChatError("invalid_command", "Select --session when continuing or reading history.")
+    tracing = None
+    if args.trace_langsmith:
+        tracing = LangSmithTracing.configured(
+            project=args.langsmith_project, region=args.langsmith_region
+        )
+    elif args.langsmith_project or args.langsmith_region:
+        raise ValueError("LangSmith settings require --trace-langsmith.")
     runtime = create_chat_runtime(
         workspace=args.workspace,
         provider=args.provider,
         fixtures=args.fixtures_dir,
         source_hosts=args.source_host,
+        tracing=tracing,
     )
     identifier = args.session
     if identifier is None:

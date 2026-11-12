@@ -17,6 +17,7 @@ from typing import BinaryIO
 from urllib.parse import urlsplit
 
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.tracing import traced
 
 MODEL = "gpt-6-luna"
 REASONING_EFFORT = "high"
@@ -318,6 +319,7 @@ class CodexSubscriptionClient:
                 _terminate(process)
                 raise
 
+    @traced("codex.complete", "llm", provider="openai", model="gpt-6-luna")
     def complete(
         self,
         *,

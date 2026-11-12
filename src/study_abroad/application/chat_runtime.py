@@ -24,6 +24,7 @@ def create_chat_runtime(
     fixtures: Path | None = None,
     source_hosts: list[str] | None = None,
     budget_ledger: Path | None = None,
+    tracing=None,
 ) -> ChatSessions:
     workspace = Path(workspace).absolute()
     database = workspace / "applications.sqlite3"
@@ -86,6 +87,7 @@ def create_chat_runtime(
     else:
         raise ChatError("unknown_provider", "Select fixture, codex-subscription or deepseek.")
     return ChatSessions(
+        tracing=tracing,
         directory=workspace / "chats",
         model=model,
         tools=tools,

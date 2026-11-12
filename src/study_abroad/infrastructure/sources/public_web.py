@@ -10,6 +10,8 @@ from datetime import UTC, datetime
 from html.parser import HTMLParser
 from urllib.parse import urldefrag, urljoin, urlsplit
 
+from study_abroad.infrastructure.tracing import traced
+
 
 class PublicWebError(RuntimeError):
     """A safe error without response bodies, query strings or credentials."""
@@ -176,6 +178,7 @@ class PublicWebFetcher:
         finally:
             connection.close()
 
+    @traced("source.fetch", "retriever")
     def fetch(self, url: str) -> PublicPage:
         deadline = time.monotonic() + self.timeout
         for _ in range(self.max_redirects + 1):

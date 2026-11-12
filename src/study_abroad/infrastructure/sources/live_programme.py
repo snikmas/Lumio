@@ -24,6 +24,7 @@ from study_abroad.infrastructure.sources.public_web import (
     PublicWebFetcher,
     public_url,
 )
+from study_abroad.infrastructure.tracing import traced
 
 
 class StructuredResearchClient(Protocol):
@@ -151,6 +152,7 @@ class LiveProgrammeResearch:
             raise ResearchFailure("invalid_research", "Source discovery returned invalid URLs.")
         return urls
 
+    @traced("source.research")
     def research(self, source_url: str, intake: str | None) -> ResearchResult:
         # Imported here to keep dependency injection usable without the CLI adapter.
         from study_abroad.infrastructure.providers.errors import ProviderError

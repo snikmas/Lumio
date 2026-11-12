@@ -28,6 +28,7 @@ from study_abroad.infrastructure.providers.codex_subscription import (
     _terminate,
 )
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.tracing import traced
 
 MODEL = "deepseek-flash"  # Official API alias for DeepSeek-V4.1-Flash-1017.
 ROUTE = "deepseek:deepseek-flash:high"
@@ -174,6 +175,7 @@ class DeepSeekClient:
         self.last_usage = None
         self.last_stop_reason = None
 
+    @traced("deepseek.complete", "llm", provider="deepseek", model=MODEL)
     def complete(
         self, *, system_prompt: str, payload: dict, schema: dict, web_search=False
     ) -> dict:

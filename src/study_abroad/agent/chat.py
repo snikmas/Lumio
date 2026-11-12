@@ -9,6 +9,8 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, MessagesState, StateGraph
 
+from study_abroad.infrastructure.tracing import trace_step, traced
+
 SYSTEM_PROMPT = """You help an applicant inspect programmes and manage saved preparation.
 Use the six supplied tools when facts or saved records are needed. Call at most
 one tool at a time. Preserve the full draft and its IDs between inspect, preview
@@ -55,6 +57,7 @@ def build_chat_graph(
     by_name = {tool.name: tool for tool in tools}
     bound_model = model.bind_tools(list(tools))
 
+    @traced("agent.decision")
     def call_model(state: ChatState):
         if stop_requested():
             return {"messages": [AIMessage(content="Stopped before the next model call.")]}
@@ -97,7 +100,9 @@ def build_chat_graph(
                 status="error",
             )
         else:
-            response = by_name[call["name"]].invoke({**call, "type": "tool_call"})
+            with trace_step(call["name"], "tool") as trace:
+                response = by_name[call["name"]].invoke({**call, "type": "tool_call"})
+                trace.outcome(json.loads(response.content).get("ok") is True)
         update = {"messages": [response]}
         # Only committed/loaded authoritative records establish selection.
         if call["name"] in {"save_application", "get_application"}:

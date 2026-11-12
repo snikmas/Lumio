@@ -122,9 +122,15 @@ def test_delayed_root_and_child_visibility_retries_without_reupload(check):
     check.state.respond = respond
     assert check.tracing.verify() == URL
     assert len(root_reads) == 3
-    assert check.sleeps == [1, 1]
+    assert check.sleeps == [1, 2]
     assert len(check.projects) == 1
     assert all(request.method == "GET" for request in check.requests)
+
+
+def test_lowercase_success_status_is_accepted(check):
+    check.state.root["status"] = "success"
+    check.state.children[0]["status"] = "success"
+    assert check.tracing.verify() == URL
 
 
 @pytest.mark.parametrize(
@@ -133,6 +139,9 @@ def test_delayed_root_and_child_visibility_retries_without_reupload(check):
         {"end_time": None},
         {"status": "PENDING"},
         {"status": "ERROR"},
+        {"status": "error"},
+        {"status": None},
+        {"id": None},
         {"parent_run_ids": [str(uuid4())]},
         {"parent_run_ids": []},
         {"parent_run_ids": None},
@@ -142,7 +151,7 @@ def test_incomplete_failed_or_unrelated_child_never_confirms_success(check, chan
     check.state.children[0].update(change)
     with pytest.raises(ValueError, match="not yet complete and successful") as error:
         check.tracing.verify()
-    assert check.sleeps == [1] * 4
+    assert check.sleeps == [1, 2, 4, 8]
     assert len(check.requests) == 10
     assert PRIVATE not in str(error.value) + caplog.text
     assert all(client.is_closed() for client in check.clients)
@@ -166,7 +175,7 @@ def test_transient_http_failure_exhausts_bounded_attempts(check, status, caplog)
     with pytest.raises(ValueError, match="read-back failed") as error:
         check.tracing.verify()
     assert len(check.requests) == 5
-    assert check.sleeps == [1] * 4
+    assert check.sleeps == [1, 2, 4, 8]
     assert PRIVATE not in str(error.value) + caplog.text
 
 
@@ -206,6 +215,40 @@ def test_root_must_be_the_completed_successful_requested_run(check):
     check.state.root.update(status="PENDING")
     with pytest.raises(ValueError, match="not yet complete"):
         check.tracing.verify()
+
+
+def test_completion_details_report_safe_counts_and_hide_unknown_statuses(check, caplog):
+    check.state.root.update(status=PRIVATE, end_time=None)
+    check.state.children[0]["status"] = PRIVATE
+    with pytest.raises(ValueError) as error:
+        check.tracing.verify()
+    message = str(error.value)
+    assert "root_status=unknown, root_finished=False, root_matches=True" in message
+    assert "direct_children=1, finished_children=1, child_statuses=unknown" in message
+    assert PRIVATE not in message + caplog.text
+
+
+def test_unrelated_root_is_never_accepted_and_is_identified_safely(check):
+    check.state.root["id"] = str(uuid4())
+    with pytest.raises(ValueError, match="root_matches=False"):
+        check.tracing.verify()
+
+
+def test_missing_trace_url_is_identified_safely(check):
+    def respond(request):
+        if request.url.path.endswith("/url"):
+            return httpx.Response(200, json={"url": None})
+
+    check.state.respond = respond
+    with pytest.raises(ValueError, match="trace URL is not yet available"):
+        check.tracing.verify()
+
+
+def test_verification_without_a_synthetic_turn_is_rejected(check):
+    check.tracing.last_run_id = None
+    with pytest.raises(ValueError, match="Create a synthetic trace"):
+        check.tracing.verify()
+    assert not check.requests
 
 
 def test_socks_proxy_dependency_supports_sdk_initialization(monkeypatch):

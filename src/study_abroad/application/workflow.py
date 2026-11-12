@@ -75,6 +75,10 @@ SOURCE_MAX_AGE = timedelta(hours=24)
 
 def package_digest(package: ReviewPackage) -> str:
     content = package.model_dump(mode="json", exclude={"digest"})
+    # Preserve hashes of stored packages from before source-gap metadata existed.
+    # Nonempty gaps remain bound to the reviewed content.
+    if not content["draft"]["source_gaps"]:
+        content["draft"].pop("source_gaps")
     return hashlib.sha256(
         json.dumps(content, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -162,6 +166,19 @@ class WorkflowService:
         """Model-facing save: preserve retries and ask before any possible duplicate."""
         draft = preparation.preview_preparation(draft)
         with self.records.transaction() as tx:
+            decisions = [
+                item
+                for item in tx.list("target_resolution", TargetResolution)
+                if item.draft == draft and item.actor == self.actor and item.state == "resolved"
+            ]
+            if decisions:
+                if len({item.application_id for item in decisions}) != 1:
+                    raise WorkflowConflict(
+                        "This draft has conflicting target choices; select a record."
+                    )
+                decision = decisions[-1]
+                tx.application(decision.application_id)
+                return decision
             applications = tx.applications()
             existing = next((a for a in applications if a.draft.draft_id == draft.draft_id), None)
             if existing:
@@ -246,6 +263,36 @@ class WorkflowService:
                 ):
                     raise WorkflowConflict("This target choice was already resolved differently.")
                 return resolution
+            previous = [
+                item
+                for item in tx.list("target_resolution", TargetResolution)
+                if item.state == "resolved"
+                and item.actor == resolution.actor
+                and item.draft == resolution.draft
+                and item.originating_application_id == resolution.originating_application_id
+            ]
+            if previous:
+                if (
+                    len({item.application_id for item in previous}) != 1
+                    or any(item.choice != choice for item in previous)
+                    or (selected is not None and selected != previous[-1].application_id)
+                ):
+                    raise WorkflowConflict(
+                        "This proposed draft already has another confirmed choice."
+                    )
+                resolved = previous[-1]
+                tx.application(resolved.application_id)
+                resolution.state = "resolved"
+                resolution.choice = choice
+                resolution.application_id = resolved.application_id
+                resolution.matches = resolved.matches
+                tx.put(
+                    "target_resolution",
+                    resolution.resolution_id,
+                    resolution,
+                    resolution.originating_application_id,
+                )
+                return resolution
             # Match again inside the creation transaction, closing concurrent re-entry races.
             matches = target_matches(resolution.draft, tx.applications())
             if choice == "resume":
@@ -291,7 +338,9 @@ class WorkflowService:
                 state.deadline_needs_review = False
                 tx.save_preparation(state, app.version, replacement)
             else:
-                if matches:
+                if any(match.match == "exact" for match in matches) or (
+                    matches and choice != "different_target"
+                ):
                     raise WorkflowConflict("A saved target may match; choose it to resume first.")
                 if choice == "different_target":
                     origin_id = resolution.originating_application_id
@@ -835,7 +884,7 @@ class WorkflowService:
 
     def _readiness(self, tx, app, state):
         blockers = []
-        unknowns = ["No verified live submission route is configured."]
+        unknowns = [*app.draft.source_gaps, "No verified live submission route is configured."]
         if state.paused:
             blockers.append("Application preparation is paused; explicitly resume it to continue.")
         if state.refresh_error:

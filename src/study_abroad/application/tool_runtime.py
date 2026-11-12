@@ -24,7 +24,7 @@ DEFAULT_DEVELOPMENT_LEDGER = Path(__file__).resolve().parents[3] / "data/develop
 
 
 class WorkspaceApplications:
-    """Open storage only when a tool needs it; reads never initialize a database."""
+    """Open storage on demand; reads migrate existing databases but never create them."""
 
     def __init__(self, path: Path):
         self.path = path
@@ -32,10 +32,9 @@ class WorkspaceApplications:
     @contextmanager
     def _open(self, *, initialize: bool = False):
         try:
-            if initialize:
-                initialize_database(self.path)
-            elif not self.path.is_file():
+            if not initialize and not self.path.is_file():
                 raise ApplicationStorageError("No workspace database exists at the selected path.")
+            initialize_database(self.path, require_existing=not initialize)
             engine = create_sqlite_engine(self.path)
         except (OSError, SQLAlchemyError, CommandError, ValueError):
             raise ApplicationStorageError("Application storage could not be opened.") from None

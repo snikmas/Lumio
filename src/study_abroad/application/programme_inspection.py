@@ -196,19 +196,23 @@ class LiveProgrammeInspectionService:
             raise ResearchFailure("stale_evidence", "Retrieved evidence is stale or future-dated.")
 
     def _result(self, result: ResearchResult, intake: str | None, *, reused: bool):
+        warnings = result.warnings + (
+            ["Requested intake remains unestablished; this draft is provisional."]
+            if intake is not None and result.draft.target.intake is None
+            else []
+        )
+        draft = result.draft.model_copy(deep=True)
+        draft.source_gaps = list(
+            dict.fromkeys(gap.strip() for gap in [*draft.source_gaps, *warnings] if gap.strip())
+        )
         return InspectionResult(
-            draft=preview_preparation(result.draft),
+            draft=preview_preparation(draft),
             provenance={
                 "mode": "live",
                 "reused": reused,
                 "requested_intake": intake,
                 "checked_at": min(p.checked_at for p in result.pages).isoformat(),
-                "warnings": result.warnings
-                + (
-                    ["Requested intake remains unestablished; this draft is provisional."]
-                    if intake is not None and result.draft.target.intake is None
-                    else []
-                ),
+                "warnings": warnings,
                 "requirements_exhaustive": False,
                 "validation_limit": "Provenance and structure checks do not prove semantic truth.",
             },

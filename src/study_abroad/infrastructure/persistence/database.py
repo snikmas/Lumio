@@ -1,7 +1,9 @@
 """Explicit SQLite engine creation; importing this module creates no files."""
 
 import sqlite3
+from contextlib import closing
 from pathlib import Path
+from threading import Lock
 
 from sqlalchemy import URL, Connection, Engine, create_engine, event
 
@@ -11,6 +13,9 @@ from study_abroad.infrastructure.private_files import (
     private_file,
     private_sidecars,
 )
+
+# Alembic installs process-global context proxies even for a no-op upgrade.
+_migration_lock = Lock()
 
 
 def _secure_database(path: Path) -> Path:
@@ -27,17 +32,30 @@ def _secure_database(path: Path) -> Path:
     return path
 
 
-def initialize_database(path: Path) -> None:
+def initialize_database(path: Path, *, require_existing: bool = False) -> None:
     """Explicitly apply packaged additive migrations; never load runtime secrets."""
     from alembic import command
     from alembic.config import Config
 
+    if require_existing and not path.is_file():
+        raise ValueError("No existing workspace database is available.")
     _secure_database(path)
+    if require_existing:
+        # A read may upgrade a known workspace, but must not initialize an empty
+        # or unrelated file and misreport lost application data as an empty list.
+        try:
+            with closing(sqlite3.connect(path.absolute().as_uri() + "?mode=ro", uri=True)) as db:
+                revision = db.execute("SELECT version_num FROM alembic_version").fetchone()
+            if revision is None:
+                raise ValueError("Existing workspace has no schema revision.")
+        except sqlite3.DatabaseError:
+            raise ValueError("Existing workspace has no valid schema revision.") from None
     config = Config()
     config.set_main_option("script_location", str(Path(__file__).with_name("migrations")))
     url = URL.create("sqlite", database=str(path)).render_as_string(hide_password=False)
     config.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
-    command.upgrade(config, "head")
+    with _migration_lock:
+        command.upgrade(config, "head")
 
 
 def create_sqlite_engine(path: Path) -> Engine:

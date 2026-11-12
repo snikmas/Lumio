@@ -87,7 +87,7 @@ def test_read_and_validation_failures_do_not_create_database(tmp_path):
 def test_save_storage_setup_failure_is_sanitized(tmp_path, draft, monkeypatch, failure):
     from study_abroad.application import tool_runtime
 
-    def broken(_path):
+    def broken(_path, *, require_existing=False):
         raise failure
 
     monkeypatch.setattr(tool_runtime, "initialize_database", broken)

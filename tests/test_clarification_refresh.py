@@ -345,14 +345,12 @@ def test_concurrent_target_creation_is_serial_and_never_duplicates(prepared):
     second = service.resolve_target(other)
 
     def create(resolution):
-        try:
-            return service.confirm_target_choice(resolution.resolution_id, "create")
-        except WorkflowConflict:
-            return None
+        return service.confirm_target_choice(resolution.resolution_id, "create")
 
     with ThreadPoolExecutor(max_workers=2) as worker:
         results = list(worker.map(create, (first, second)))
-    assert sum(result is not None for result in results) == 1
+    assert results[0].application_id == results[1].application_id
+    assert all(result.state == "resolved" for result in results)
     assert len(service.list_applications()) == 2
 
 
@@ -509,10 +507,61 @@ def test_safe_model_save_preserves_exact_retry_and_requires_explicit_duplicate_c
     service.confirm_target_choice(
         pending["error"]["resolution_id"], "resume", application_id=app_id
     )
+    resolved_retry = tools["save_application"].invoke({"draft": duplicate.model_dump(mode="json")})
+    assert resolved_retry["ok"] and resolved_retry["data"]["application_id"] == str(app_id)
+    assert resolved_retry["data"]["reused_confirmed_choice"]
+    assert resolved_retry["data"]["new_draft_saved"] is False
+    assert len(service.list_target_choices()) == 1
+    assert service.check_application_readiness(app_id).ready_for_review
     service.pause_application(app_id)
     status = tools["get_application_status"].invoke({"application_id": str(app_id)})
     assert status["data"]["paused"] and status["data"]["sources"]
     assert status["data"]["changes"][-1]["kind"] == "paused"
+
+
+def test_explicit_different_target_can_reject_a_possible_match(tmp_path, draft):
+    original = draft.model_copy(deep=True)
+    original.target.intake = None
+    original.preparation_state = PreparationState.NEEDS_TARGET_CLARIFICATION
+    with open_workflow(tmp_path, source_adapter=ChangingSource(draft)) as service:
+        old_id = service.save_application(original)
+        proposal = independently_owned_draft(draft)
+        resolution = service.resolve_target(proposal, application_id=old_id)
+        assert [match.match for match in resolution.matches] == ["possible"]
+        confirmed = service.confirm_target_choice(resolution.resolution_id, "different_target")
+        assert confirmed.application_id != old_id
+        assert service.get_application(old_id).draft == original
+        assert (
+            service.get_application(confirmed.application_id).draft.target.intake
+            == draft.target.intake
+        )
+        assert service.safe_save_application(proposal).application_id == confirmed.application_id
+        assert len(service.list_applications()) == 2
+        assert all(choice.state == "resolved" for choice in service.list_target_choices())
+
+
+def test_repeated_incomplete_different_target_choices_create_one_record(tmp_path, draft):
+    original = draft.model_copy(deep=True)
+    original.target.intake = None
+    original.preparation_state = PreparationState.NEEDS_TARGET_CLARIFICATION
+    proposal = independently_owned_draft(draft)
+    proposal.target.qualification = None
+    proposal.preparation_state = PreparationState.NEEDS_TARGET_CLARIFICATION
+    with open_workflow(tmp_path, source_adapter=ChangingSource(draft)) as service:
+        old_id = service.save_application(original)
+        choices = [service.resolve_target(proposal, application_id=old_id) for _ in range(2)]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(
+                pool.map(
+                    lambda choice: service.confirm_target_choice(
+                        choice.resolution_id, "different_target"
+                    ),
+                    choices,
+                )
+            )
+        assert results[0].application_id == results[1].application_id != old_id
+        assert len(service.list_applications()) == 2
+        assert service.safe_save_application(proposal).application_id == results[0].application_id
 
 
 def test_safe_model_save_no_match_is_atomic_and_retains_draft_identity(tmp_path, draft):

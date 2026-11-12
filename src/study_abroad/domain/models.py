@@ -190,6 +190,7 @@ class ApplicationDraft(DomainModel):
     target: ProgrammeTarget
     requirements: list[Requirement] = Field(default_factory=list)
     evidence: list[SourceEvidence] = Field(default_factory=list)
+    source_gaps: list[NonEmptyText] = Field(default_factory=list)
     fees: list[FeeEstimate] = Field(default_factory=list)
     scholarships: list[ScholarshipOpportunity] = Field(default_factory=list)
     requirements_complete: bool = False

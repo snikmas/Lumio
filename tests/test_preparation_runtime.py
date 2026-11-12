@@ -1,7 +1,10 @@
 import json
+import sqlite3
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 
@@ -9,6 +12,123 @@ from study_abroad.application.preparation_runtime import open_preparation_workfl
 
 FIXTURES = Path(__file__).parent / "fixtures" / "programmes"
 ENTRY = "from study_abroad.clients.terminal.cli import main; main()"
+
+
+@pytest.mark.parametrize("kind", ["empty", "unrelated"])
+def test_reads_never_initialize_unrecognized_database_files(tmp_path, kind):
+    from study_abroad.application.errors import ApplicationStorageError
+    from study_abroad.application.tool_runtime import WorkspaceApplications
+
+    database = tmp_path / "applications.sqlite3"
+    database.touch()
+    if kind == "unrelated":
+        db = sqlite3.connect(database)
+        db.execute("CREATE TABLE unrelated (value TEXT)")
+        db.close()
+    before = database.read_bytes()
+    with pytest.raises(ApplicationStorageError):
+        WorkspaceApplications(database).list()
+    child = subprocess.run(
+        [sys.executable, "-c", ENTRY, "list", "--database", str(database), "--json"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert child.returncode != 0
+    assert database.read_bytes() == before
+
+
+@pytest.mark.parametrize("revision", ["0006", "head"])
+@pytest.mark.parametrize("mode", ["threads", "processes"])
+def test_concurrent_workspace_reads_upgrade_once(tmp_path, revision, mode):
+    from alembic import command
+    from alembic.config import Config
+
+    from study_abroad.application.tool_runtime import WorkspaceApplications
+
+    with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
+        draft = service.inspect_programme("https://www.comp.nus.edu.sg/programmes/ug/cs/")
+        identifier = service.save_application(draft)
+    database = tmp_path / "applications.sqlite3"
+    if revision != "head":
+        config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+        config.set_main_option("sqlalchemy.url", f"sqlite:///{database}")
+        command.downgrade(config, revision)
+    barrier = Barrier(2)
+
+    def read(_):
+        barrier.wait(timeout=10)
+        if mode == "threads":
+            return str(WorkspaceApplications(database).get(identifier).application_id)
+        child = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                ENTRY,
+                "get",
+                str(identifier),
+                "--database",
+                str(database),
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert child.returncode == 0, child.stderr
+        return json.loads(child.stdout)["application_id"]
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        assert list(workers.map(read, range(2))) == [str(identifier), str(identifier)]
+    assert WorkspaceApplications(database).get(identifier).draft == draft
+
+
+@pytest.mark.parametrize("entry", ["get", "list", "status", "chat", "terminal"])
+def test_existing_workspace_reads_upgrade_legacy_schema(tmp_path, entry):
+    from alembic import command
+    from alembic.config import Config
+
+    from study_abroad.application.chat_runtime import create_chat_runtime
+    from study_abroad.application.tool_runtime import WorkspaceApplications
+
+    with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
+        draft = service.inspect_programme("https://www.comp.nus.edu.sg/programmes/ug/cs/")
+        identifier = service.save_application(draft)
+    database = tmp_path / "applications.sqlite3"
+    config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+    config.set_main_option("sqlalchemy.url", f"sqlite:///{database}")
+    command.downgrade(config, "0006")
+    repository = WorkspaceApplications(database)
+    if entry == "get":
+        assert repository.get(identifier).draft == draft
+    elif entry == "list":
+        assert [app.application_id for app in repository.list()] == [identifier]
+    elif entry == "status":
+        assert repository.status(identifier).application_id == identifier
+    elif entry == "chat":
+        runtime = create_chat_runtime(workspace=tmp_path, provider="fixture", fixtures=FIXTURES)
+        session_id = runtime.create()["session_id"]
+        runtime.select(session_id, str(identifier))
+        assert runtime.view(session_id)["selected_application_id"] == str(identifier)
+    else:
+        child = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                ENTRY,
+                "get",
+                str(identifier),
+                "--database",
+                str(database),
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert child.returncode == 0, child.stderr
+        assert json.loads(child.stdout)["application_id"] == str(identifier)
+    assert repository.get(identifier).draft.source_gaps == []
 
 
 def test_chat_preparation_controls_survive_process_restart(tmp_path):
@@ -188,3 +308,26 @@ def test_chat_explicit_target_choice_resumes_without_duplicate(tmp_path):
     with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
         assert [str(app.application_id) for app in service.list_applications()] == [identifier]
         assert service.list_target_choices()[0].state == "resolved"
+
+
+def test_invalid_pause_preserves_pending_chat_work(tmp_path):
+    from types import SimpleNamespace
+    from uuid import uuid4
+
+    from study_abroad.application.chat_runtime import create_chat_runtime
+    from study_abroad.application.errors import ApplicationNotFound
+    from study_abroad.clients.terminal.preparation_controls import run_preparation_control
+
+    runtime = create_chat_runtime(workspace=tmp_path, provider="fixture", fixtures=FIXTURES)
+    runtime.interrupt_after = ["model"]
+    session_id = runtime.create()["session_id"]
+    before = runtime.send(session_id, "inspect https://www.comp.nus.edu.sg/programmes/ug/cs/")
+    assert before["pending"] == ["tools"]
+    args = SimpleNamespace(
+        workspace=tmp_path, provider="fixture", fixtures_dir=FIXTURES, source_host=None
+    )
+    with pytest.raises(ApplicationNotFound):
+        run_preparation_control(
+            "/pause", str(uuid4()), args=args, runtime=runtime, session_id=session_id
+        )
+    assert runtime.view(session_id) == before

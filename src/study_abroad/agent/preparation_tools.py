@@ -13,6 +13,7 @@ from study_abroad.application.errors import (
     DraftConflict,
     SourceIntakeMismatch,
     SourceNotFound,
+    WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
 from study_abroad.application.programme_inspection import (
@@ -113,7 +114,23 @@ def build_preparation_tools(
             return _failure("application_storage_error", "Application could not be saved.")
         except DraftConflict:
             return _failure("draft_conflict", "This draft ID already has different saved content.")
+        except WorkflowConflict:
+            return _failure(
+                "target_choice_conflict", "Reload and explicitly select the saved target."
+            )
         if isinstance(application_id, TargetResolution):
+            if application_id.state == "resolved":
+                return {
+                    "ok": True,
+                    "data": {
+                        "application_id": str(application_id.application_id),
+                        "resolution_id": str(application_id.resolution_id),
+                        "saved": True,
+                        "reused_confirmed_choice": True,
+                        "new_draft_saved": False,
+                        "message": "Reused the confirmed target choice; no new draft was merged.",
+                    },
+                }
             commands = [
                 f"/choose {application_id.resolution_id} resume {match.application_id}"
                 for match in application_id.matches

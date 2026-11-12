@@ -1,5 +1,6 @@
 """Public-operation journeys using only synthetic originals and controlled adapters."""
 
+import hashlib
 import json
 import sqlite3
 import subprocess
@@ -20,6 +21,7 @@ from sqlalchemy.exc import OperationalError
 from study_abroad.application.errors import ApplicationStorageError, SourceIntakeMismatch
 from study_abroad.application.runtime import open_workflow
 from study_abroad.domain.workflow import ReviewPackage
+from study_abroad.infrastructure.persistence.models import WorkflowRecordRow
 from study_abroad.infrastructure.persistence.workflow import RecordNotFound, WorkflowConflict
 from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 from study_abroad.infrastructure.submissions import FixtureSubmissionAdapter
@@ -405,12 +407,31 @@ def test_local_real_document_is_never_dispatched_to_simulation(ready):
     assert service.submissions.calls == 0
 
 
-def test_package_integrity_is_rechecked(ready):
+def test_legacy_review_package_without_source_gaps_remains_approvable(ready):
+    service, application_id, _ = ready
+    package = service.prepare_submission_review(application_id)
+    payload = package.model_dump(mode="json", exclude={"digest"})
+    payload["draft"].pop("source_gaps")
+    payload["digest"] = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    with service.records.transaction() as tx:
+        row = tx.session.get(WorkflowRecordRow, ("package", package.package_id))
+        row.payload = payload
+    approval = service.approve_submission(package.package_id, package.package_version)
+    assert approval.package_digest == payload["digest"]
+
+
+@pytest.mark.parametrize("change", ["answer", "source_gap"])
+def test_package_integrity_is_rechecked(ready, change):
     service, application_id, _ = ready
     package = service.prepare_submission_review(application_id)
     with service.records.transaction() as tx:
         stored = tx.get("package", package.package_id, ReviewPackage)
-        stored.answers[0].value = "tampered"
+        if change == "answer":
+            stored.answers[0].value = "tampered"
+        else:
+            stored.draft.source_gaps.append("A new research gap was added after review.")
         tx.put("package", stored.package_id, stored, application_id)
     with pytest.raises(WorkflowConflict, match="integrity"):
         service.approve_submission(package.package_id, package.package_version)

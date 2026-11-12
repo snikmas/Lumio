@@ -37,7 +37,9 @@ def run_migrations() -> None:
     else:
         engine = create_sqlite_engine(Path(parsed.database))
         try:
-            with engine.connect() as connection:
+            # Reserve the writer before reading the revision, so separate processes
+            # cannot both plan the same additive migration from an old revision.
+            with engine.connect().execution_options(sqlite_immediate=True) as connection:
                 context.configure(
                     connection=connection,
                     target_metadata=target_metadata,

@@ -159,10 +159,9 @@ def _load_fixture(path: Path) -> ApplicationDraft:
 
 @contextmanager
 def _repository(path: Path, *, initialize: bool = False):
-    if initialize:
-        initialize_database(path)
-    elif not path.is_file():
+    if not initialize and not path.is_file():
         raise ApplicationStorageError("No workspace database exists at the selected path.")
+    initialize_database(path, require_existing=not initialize)
     engine = create_sqlite_engine(path)
     try:
         yield SQLiteApplicationRepository(engine)
@@ -219,7 +218,7 @@ def _run_preparation(args: argparse.Namespace) -> None:
         else:
             _preview(draft, json_output=args.json)
         return
-    # Validate selectors before opening storage. Reads never initialize a workspace.
+    # Validate selectors before storage. Reads upgrade existing workspaces, never create them.
     application_id = UUID(args.application_id) if getattr(args, "application_id", None) else None
     with _repository(args.database) as repository:
         if args.command == "get":

@@ -46,8 +46,6 @@ def run_preparation_control(command, argument, *, args, runtime, session_id):
         raise ChatError("application_required", "Select an application or supply its ID.")
     if view["pending"] and command not in {"/application-status", "/clarify", "/pause"}:
         raise ChatError("pending_turn", "Continue or stop pending work before preparing.")
-    if command == "/pause" and view["pending"]:
-        runtime.stop(session_id)
     with open_preparation_workflow(
         args.workspace,
         provider=args.provider,
@@ -55,5 +53,7 @@ def run_preparation_control(command, argument, *, args, runtime, session_id):
         source_hosts=args.source_host,
     ) as service:
         result = getattr(service, CONTROLS[command])(application_id)
+    if command == "/pause" and view["pending"]:
+        runtime.stop(session_id)
     print(TypeAdapter(object).dump_json(result).decode())
     return True

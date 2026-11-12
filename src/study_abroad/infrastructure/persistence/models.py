@@ -80,6 +80,7 @@ class ApplicationDraftRow(Base):
     # JSON keeps this bounded preview data together without a shared catalogue.
     fees: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
     scholarships: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
+    source_gaps: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
     requirements_complete: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     application_kind: Mapped[str] = mapped_column(
         String, default="admission", server_default="admission"

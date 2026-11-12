@@ -35,6 +35,7 @@ def draft_to_row(draft: ApplicationDraft) -> ApplicationDraftRow:
         scholarship_target_id=draft.scholarship_target_id,
         fees=[item.model_dump(mode="json") for item in draft.fees],
         scholarships=[item.model_dump(mode="json") for item in draft.scholarships],
+        source_gaps=list(draft.source_gaps),
         target=ProgrammeTargetRow(
             **draft.target.model_dump(exclude={"candidate_url"}),
             candidate_url=str(draft.target.candidate_url),
@@ -66,6 +67,7 @@ def row_to_draft(row: ApplicationDraftRow) -> ApplicationDraft:
         scholarship_target_id=row.scholarship_target_id,
         fees=row.fees,
         scholarships=row.scholarships,
+        source_gaps=row.source_gaps,
         target=ProgrammeTarget.model_validate(row.target, from_attributes=True),
         next_action=NextAction.model_validate(row.next_action, from_attributes=True),
         evidence=[

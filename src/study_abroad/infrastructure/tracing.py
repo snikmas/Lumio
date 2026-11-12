@@ -12,6 +12,8 @@ from uuid import UUID, uuid4
 from langsmith import Client
 from urllib3.util.retry import Retry
 
+from study_abroad.infrastructure.tracing_check import verify_trace
+
 ENDPOINTS = {
     "us": "https://api.smith.langchain.com",
     "eu": "https://eu.api.smith.langchain.com",
@@ -35,6 +37,7 @@ _safe_sdk_logs = _SafeSDKLogs()
 @dataclass
 class Step:
     identifier: UUID = field(default_factory=uuid4)
+    started_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     outputs: dict = field(default_factory=dict)
     metadata: dict = field(default_factory=dict)
     failed: bool = False
@@ -62,6 +65,7 @@ class LangSmithTracing:
         self.client = client
         self.project = project
         self.last_run_id = None
+        self.last_run_start = None
         self.failed = False
 
     @classmethod
@@ -128,6 +132,7 @@ class LangSmithTracing:
         try:
             with trace_step("chat.turn") as step:
                 self.last_run_id = step.identifier
+                self.last_run_start = step.started_at
                 yield step
         finally:
             _parent.reset(parent)
@@ -136,17 +141,9 @@ class LangSmithTracing:
 
     def verify(self):
         """Read back a synthetic run; enqueueing alone is not connection evidence."""
-        if self.last_run_id is None:
+        if self.last_run_id is None or self.last_run_start is None:
             raise ValueError("Create a synthetic trace before checking the connection.")
-        try:
-            run = self.client.read_run(self.last_run_id, load_child_runs=True)
-            if run.end_time is None or not run.child_runs:
-                raise ValueError("Trace is incomplete.")
-            return self.client.get_run_url(run=run, project_name=self.project)
-        except Exception:
-            raise ValueError(
-                "LangSmith trace read-back failed; check the key, project and region."
-            ) from None
+        return verify_trace(self.client, self.project, self.last_run_id, self.last_run_start)
 
 
 @contextmanager
@@ -158,7 +155,7 @@ def trace_step(name: str, run_type="chain", *, provider=None, model=None):
         return
     recorder, thread_id = active
     parent = _parent.get()
-    start = datetime.now(UTC)
+    start = step.started_at
     order = start.strftime("%Y%m%dT%H%M%S%fZ") + str(step.identifier)
     trace_id = parent[0] if parent else step.identifier
     dotted_order = parent[2] + "." + order if parent else order

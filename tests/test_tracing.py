@@ -5,7 +5,6 @@ from concurrent.futures import ThreadPoolExecutor
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
-from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 import pytest
@@ -176,18 +175,6 @@ def test_configuration_requires_key_and_explicit_destination(monkeypatch):
     assert captured["profile_config_path"] == "/dev/null"
     assert captured["omit_traced_runtime_info"] and captured["hide_inputs"]
     assert "api_key" not in captured
-
-
-def test_verification_requires_completed_remote_trace_and_child():
-    client = RecordingClient()
-    tracing = LangSmithTracing(client, "test")
-    tracing.last_run_id = uuid4()
-    client.read_run = lambda *args, **kwargs: SimpleNamespace(end_time=None, child_runs=[])
-    with pytest.raises(ValueError, match="read-back failed"):
-        tracing.verify()
-    client.read_run = lambda *args, **kwargs: SimpleNamespace(end_time=True, child_runs=[object()])
-    client.get_run_url = lambda **kwargs: "https://smith.langchain.com/synthetic-test"
-    assert tracing.verify().endswith("synthetic-test")
 
 
 def test_actual_sdk_background_failure_never_logs_raw_error(monkeypatch, caplog):

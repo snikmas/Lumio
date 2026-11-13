@@ -88,6 +88,8 @@ def _run_agent_tool(args: argparse.Namespace) -> None:
     if not isinstance(arguments, dict):
         raise ValueError("Tool arguments must be a JSON object.")
     if args.provider == "fixture":
+        if args.search_provider != "none":
+            raise ValueError("Fixture mode cannot enable live search.")
         if args.fixtures_dir is None:
             raise ValueError("Fixture tools require --fixtures-dir.")
         tools = fixture_tools(database=args.database, fixtures=args.fixtures_dir)
@@ -100,6 +102,7 @@ def _run_agent_tool(args: argparse.Namespace) -> None:
             database=args.database,
             cache=args.evidence_cache,
             source_hosts=args.source_host,
+            search_provider=args.search_provider,
             provider=args.provider,
         )
     tool = next(tool for tool in tools if tool.name == args.operation)
@@ -150,6 +153,7 @@ def _run_workflow(args: argparse.Namespace) -> None:
         fixture_outcome=args.fixture_outcome,
         provider=args.provider,
         source_hosts=args.source_host,
+        search_provider=args.search_provider,
     ) as service:
         operation = getattr(service, args.operation)
         inspect.signature(operation).bind(**arguments)
@@ -295,6 +299,7 @@ def main() -> None:
     workflow.add_argument(
         "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
     )
+    workflow.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
     workflow.add_argument("--source-host", action="append", help="Exact allowed public HTTPS host")
     workflow.add_argument("--input-file", type=Path, help="JSON object of operation arguments")
     workflow.add_argument(
@@ -310,6 +315,7 @@ def main() -> None:
     agent_tool.add_argument(
         "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
     )
+    agent_tool.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
     agent_tool.add_argument("--fixtures-dir", type=Path)
     agent_tool.add_argument(
         "--source-host", action="append", help="Exact allowed public HTTPS host"

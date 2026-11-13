@@ -133,6 +133,7 @@ def rule_for(code):
         "unsupported_identity",
         "invalid_research",
         "invalid_provider_output",
+        "invalid_search_output",
         "provider_output_limit",
     }:
         return RecoveryRule(

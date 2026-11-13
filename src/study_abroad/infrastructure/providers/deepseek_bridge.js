@@ -11,6 +11,7 @@ export default function bridge(pi) {
     fs.writeFileSync(marker("guard.json"), JSON.stringify({reason, ...evidence}), {mode: 0o600});
     process.exit(76);
   };
+  const searchMode = fs.existsSync(marker("search-mode"));
   let requests = 0;
   const nativeFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
@@ -37,13 +38,47 @@ export default function bridge(pi) {
     const body = JSON.parse(init.body);
     if (body.model !== "deepseek-flash") refuse("unexpected_payload_model");
     fs.writeFileSync(marker("dispatched"), "1", {mode: 0o600});
-    return nativeFetch(input, {...init, body: JSON.stringify(request)});
+    if (!searchMode) return nativeFetch(input, {...init, body: JSON.stringify(request)});
+    // Reuse native authentication opaquely. This sends no completion/model call.
+    // Never follow redirects with the native authorization header.
+    const response = await nativeFetch("https://api.deepseek.com/v1/tools/search", {
+      ...init, redirect: "error", body: JSON.stringify(request),
+    });
+    const reader = response.body?.getReader();
+    const chunks = [];
+    let size = 0;
+    if (reader) {
+      while (true) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 200000) {
+          await reader.cancel();
+          refuse("search_response_limit");
+        }
+        chunks.push(value);
+      }
+    }
+    let data;
+    try { data = JSON.parse(Buffer.concat(chunks).toString("utf8")); }
+    catch { data = null; }
+    // Omit raw errors and all snippets/summaries at the bridge boundary.
+    const results = data?.results;
+    const candidates = Array.isArray(results) && results.length <= request.count
+      ? results.map(item => ({url: item?.url, title: item?.title})) : null;
+    const result = {
+      search_status: response.status,
+      search: response.ok ? candidates : null,
+    };
+    fs.writeFileSync(marker("response.tmp"), JSON.stringify(result), {mode: 0o600});
+    fs.renameSync(marker("response.tmp"), marker("response.json"));
+    return new Response("Search completed; native model dispatch suppressed.", {status: 400});
   };
   pi.on("before_provider_request", (_event, ctx) => {
     if (ctx.model?.provider !== "deepseek" || ctx.model?.id !== "deepseek-flash") {
       refuse("unexpected_context_model");
     }
-    return request;
+    return searchMode ? undefined : request;
   });
   pi.on("session_start", () => {
     fs.writeFileSync(marker("ready"), "1", {mode: 0o600});
@@ -51,6 +86,7 @@ export default function bridge(pi) {
   pi.on("message_end", event => {
     const message = event.message;
     if (message.role !== "assistant") return;
+    if (searchMode && fs.existsSync(marker("response.json"))) return;
     const result = {
       provider: message.provider,
       model: message.model,

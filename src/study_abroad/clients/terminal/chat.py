@@ -35,6 +35,7 @@ def add_chat_commands(commands):
         "--provider", choices=("fixture", "codex-subscription", "deepseek"), required=True
     )
     chat.add_argument("--fixtures-dir", type=Path)
+    chat.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
     chat.add_argument("--source-host", action="append")
     chat.add_argument("--session", help="Explicit saved chat ID to resume")
     chat.add_argument("--title", default="New chat")
@@ -142,6 +143,7 @@ def run_chat(args):
         provider=args.provider,
         fixtures=args.fixtures_dir,
         source_hosts=args.source_host,
+        search_provider=args.search_provider,
         tracing=tracing,
     )
     identifier = args.session

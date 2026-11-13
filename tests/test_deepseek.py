@@ -314,3 +314,56 @@ def test_incomplete_response_exposes_safe_reason_and_usage(tmp_path, monkeypatch
     assert client.last_stop_reason == "length"
     assert client.last_usage == usage
     assert "truncated response" not in str(error.value)
+
+
+@pytest.mark.parametrize("status", [200, 401, 402, 429])
+def test_search_bridge_includes_native_payload_hook_and_never_sends_model_call(tmp_path, status):
+    # This exercises the actual hook→native-payload→wrapped-fetch sequence.
+    (tmp_path / "search-mode").write_text("1")
+    result = run_bridge(
+        tmp_path,
+        f"""
+import fs from 'node:fs';
+import bridge from './bridge.mjs';
+fs.writeFileSync(new URL('./request.json', import.meta.url), JSON.stringify({{
+  query: 'public programme site:example.edu', count: 3, need_content: false
+}}));
+const handlers = {{}};
+let calls = 0;
+const headers = {{'authorization': 'Bearer SYNTHETIC'}};
+globalThis.fetch = async (url, init) => {{
+  calls++;
+  if (url !== 'https://api.deepseek.com/v1/tools/search' || init.headers !== headers ||
+      init.redirect !== 'error') process.exit(9);
+  const body = JSON.parse(init.body);
+  if ('model' in body || body.count !== 3 || body.need_content !== false) process.exit(10);
+  return new Response(JSON.stringify({{results: [{{url:'https://example.edu/entry',
+    title:'Admission', snippet:'UNTRUSTED SNIPPET', summary:'SECRET'}}]}}), {{status:{status}}});
+}};
+bridge({{on: (name, handler) => {{handlers[name] = handler;}}}});
+handlers.session_start();
+fs.writeFileSync(new URL('./armed', import.meta.url), '1');
+const context = {{model:{{provider:'deepseek',id:'deepseek-flash'}}}};
+const replaced = handlers.before_provider_request({{}}, context);
+await fetch('https://api.deepseek.com/chat/completions', {{
+  method:'POST', headers, body:JSON.stringify(replaced ?? {{model:'deepseek-flash'}})
+}});
+if (calls !== 1) process.exit(11);
+handlers.message_end({{message:{{role:'assistant'}}}});
+const output = JSON.parse(fs.readFileSync(new URL('./response.json', import.meta.url)));
+if (output.search_status !== {status} || JSON.stringify(output).includes('SECRET') ||
+    JSON.stringify(output).includes('SNIPPET')) process.exit(12);
+await fetch('https://api.deepseek.com/chat/completions', {{
+  method:'POST', body:'{{"model":"deepseek-flash"}}'
+}});
+process.exit(13);
+""",
+    )
+    assert result.returncode == 76, result.stderr
+    assert json.loads((tmp_path / "guard.json").read_text())["reason"] == "second_request"
+    response = json.loads((tmp_path / "response.json").read_text())
+    assert response["search_status"] == status
+    if status == 200:
+        assert response["search"] == [{"url": "https://example.edu/entry", "title": "Admission"}]
+    else:
+        assert response["search"] is None

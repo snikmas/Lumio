@@ -109,19 +109,38 @@ def fixture_tools(*, database: Path, fixtures: Path):
     )
 
 
-def subscription_tools(*, database: Path, cache: Path, source_hosts: list[str]):
+def subscription_tools(
+    *, database: Path, cache: Path, source_hosts: list[str], search_provider="none"
+):
     return live_tools(
-        database=database, cache=cache, source_hosts=source_hosts, provider="codex-subscription"
+        database=database,
+        cache=cache,
+        source_hosts=source_hosts,
+        provider="codex-subscription",
+        search_provider=search_provider,
     )
 
 
 def live_inspection_service(
-    *, provider: str, cache: Path, source_hosts: list[str], budget_ledger: Path | None = None
+    *,
+    provider: str,
+    cache: Path,
+    source_hosts: list[str],
+    budget_ledger: Path | None = None,
+    search_provider: str = "none",
 ):
     from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
+    from study_abroad.infrastructure.sources.deepseek_search import DeepSeekSearch
     from study_abroad.infrastructure.sources.live_programme import LiveProgrammeResearch
     from study_abroad.infrastructure.sources.public_web import PublicWebFetcher
 
+    if search_provider not in {"none", "deepseek"}:
+        raise ValueError("Select none or deepseek search explicitly.")
+    search = (
+        DeepSeekSearch(ledger_path=budget_ledger or DEFAULT_DEVELOPMENT_LEDGER, timeout_seconds=30)
+        if search_provider == "deepseek"
+        else None
+    )
     hosts = frozenset(host.lower() for host in source_hosts)
     if not hosts:
         raise ValueError("Live inspection requires explicit source hosts.")
@@ -139,10 +158,15 @@ def live_inspection_service(
         LiveProgrammeResearch(
             fetcher=PublicWebFetcher(allowed_hosts=hosts),
             client=client,
-            allow_search=provider == "codex-subscription",
+            allow_search=search is not None,
+            search=search,
         ),
         cache_path=cache,
-        cache_namespace=route + ":requirements-v2:" + ",".join(sorted(hosts)),
+        cache_namespace=route
+        + ":requirements-v3:"
+        + search_provider
+        + ":"
+        + ",".join(sorted(hosts)),
     )
 
 
@@ -153,9 +177,14 @@ def live_tools(
     source_hosts: list[str],
     provider: str,
     budget_ledger: Path | None = None,
+    search_provider: str = "none",
 ):
     service = live_inspection_service(
-        provider=provider, cache=cache, source_hosts=source_hosts, budget_ledger=budget_ledger
+        provider=provider,
+        cache=cache,
+        source_hosts=source_hosts,
+        budget_ledger=budget_ledger,
+        search_provider=search_provider,
     )
     repository = WorkspaceApplications(database, inspection_service=service)
     return build_tools(

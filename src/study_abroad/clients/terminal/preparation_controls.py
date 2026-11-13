@@ -83,6 +83,7 @@ def run_preparation_control(command, argument, *, args, runtime, session_id):
             provider=args.provider,
             fixtures=args.fixtures_dir,
             source_hosts=args.source_host,
+            search_provider=getattr(args, "search_provider", "none"),
         ) as service:
             result = service.confirm_target_choice(
                 parts[0], parts[1], application_id=parts[2] if len(parts) == 3 else None
@@ -100,6 +101,7 @@ def run_preparation_control(command, argument, *, args, runtime, session_id):
         provider=args.provider,
         fixtures=args.fixtures_dir,
         source_hosts=args.source_host,
+        search_provider=getattr(args, "search_provider", "none"),
     ) as service:
         result = getattr(service, CONTROLS[command])(application_id)
     if command == "/pause" and view["pending"]:

@@ -229,3 +229,34 @@ class NextActionRow(Base):
     owner: Mapped[ActionOwner] = mapped_column(enum_column(ActionOwner, "action_owner"))
     reason: Mapped[str] = mapped_column(String)
     blocker: Mapped[str | None] = mapped_column(String)
+
+
+class PreparationWorkflowRow(Base):
+    __tablename__ = "preparation_workflows"
+    workflow_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    chat_id: Mapped[UUID] = mapped_column(Uuid, index=True)
+    revision: Mapped[int]
+    payload: Mapped[dict] = mapped_column(JSON)
+
+
+class PreparationArtifactRow(Base):
+    __tablename__ = "preparation_artifacts"
+    artifact_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
+    payload: Mapped[dict] = mapped_column(JSON)
+
+
+class PreparationBindingRow(Base):
+    __tablename__ = "preparation_bindings"
+    chat_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
+    revision: Mapped[int]
+
+
+class PreparationActionRow(Base):
+    __tablename__ = "preparation_actions"
+    chat_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    action_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(16))

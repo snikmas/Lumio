@@ -26,7 +26,7 @@ def test_chat_messages_selection_and_tool_results_survive_reopen(tmp_path):
     inspected = first.send(identifier, f"inspect {URL} --provisional")
     assert [m["type"] for m in inspected["messages"]] == ["human", "ai", "tool", "ai"]
     assert inspected["selected_application_id"] is None
-    assert not (tmp_path / "applications.sqlite3").exists()
+    assert runtime(tmp_path).applications.list() == []
     first.send(identifier, "preview")
     saved = first.send(identifier, "save")
     application_id = saved["selected_application_id"]
@@ -104,7 +104,7 @@ def test_stop_discards_pending_call_and_allows_next_turn(tmp_path):
     assert stopped["pending"] == []
     assert stopped["status"] == "stopped"
     assert stopped["selected_application_id"] is None
-    assert not (tmp_path / "applications.sqlite3").exists()
+    assert runtime(tmp_path).applications.list() == []
     assert runtime(tmp_path).send(identifier, "help")["status"] == "idle"
 
 
@@ -228,17 +228,19 @@ def test_commit_before_checkpoint_crash_replays_save_without_duplicate(tmp_path)
 import os, sys
 from pathlib import Path
 from study_abroad.application.chat_runtime import create_chat_runtime
-from study_abroad.application.workflow import WorkflowService
+from study_abroad.application.preparation_tasks import PreparationTasks
 service=create_chat_runtime(
     workspace=Path(sys.argv[1]), provider='fixture', fixtures=Path(sys.argv[2]))
 identifier=service.create()['session_id']
 service.send(identifier, 'inspect https://www.comp.nus.edu.sg/programmes/ug/cs/ --provisional')
 print(identifier, flush=True)
-original=WorkflowService.safe_save_application
+original=PreparationTasks.perform
 def save_then_die(*args, **kwargs):
-    original(*args, **kwargs)
-    os._exit(17)
-WorkflowService.safe_save_application=save_then_die
+    result=original(*args, **kwargs)
+    if args[2] == "save":
+        os._exit(17)
+    return result
+PreparationTasks.perform=save_then_die
 service.send(identifier, 'save')
 """
     child = subprocess.run(
@@ -282,7 +284,7 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
     identifier = service.create()["session_id"]
     done = service.send(identifier, "Please inspect this programme")
     assert len(client.calls) == 2
-    assert len(client.calls[0]["payload"]["tools"]) == 6
+    assert len(client.calls[0]["payload"]["tools"]) == 7
     assert client.calls[1]["payload"]["messages"][-1]["role"] == "tool"
     assert done["messages"][-1]["data"]["content"] == "Initial requirements retrieved; not saved."
 
@@ -388,7 +390,7 @@ def test_failed_inspection_does_not_reuse_an_older_fixture_draft(tmp_path):
     for request in ("preview", "save"):
         result = runtime(tmp_path).send(identifier, request)
         assert "Inspect a programme" in result["messages"][-1]["data"]["content"]
-    assert not (tmp_path / "applications.sqlite3").exists()
+    assert runtime(tmp_path).applications.list() == []
 
 
 def test_stop_request_survives_a_failing_model_call_and_restart(tmp_path):

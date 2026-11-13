@@ -21,7 +21,7 @@ def test_missing_intake_clarifies_then_explicit_uncertainty_allows_preview(tmp_p
     clarification = result(runtime.send(session, f"inspect {URL}"))
     assert clarification["kind"] == "clarification"
     assert clarification["data"]["fields"] == ["intake"]
-    assert not (tmp_path / "applications.sqlite3").exists()
+    assert runtime.applications.list() == []
     preview = result(runtime.send(session, "not sure"))
     assert preview["kind"] == "preview"
     assert preview["data"]["context"]["requested_intake"] is None
@@ -36,7 +36,7 @@ def test_new_missing_intake_prevents_old_draft_save(tmp_path):
     runtime.send(session, f"inspect {URL}")
     response = runtime.send(session, "save")
     assert "Inspect a programme" in response["messages"][-1]["data"]["content"]
-    assert not (tmp_path / "applications.sqlite3").exists()
+    assert runtime.applications.list() == []
 
 
 def test_independent_inspection_preserves_saved_selection(tmp_path):

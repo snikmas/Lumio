@@ -8,6 +8,7 @@ from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.programme_inspection import ResearchFailure
 from study_abroad.clients.terminal.preparation_controls import run_preparation_control
+from study_abroad.clients.terminal.preparation_tasks import control, run_task_control
 from study_abroad.infrastructure.persistence.sessions import SessionStore
 from study_abroad.infrastructure.providers.errors import ProviderError
 from study_abroad.infrastructure.tracing import LangSmithTracing
@@ -18,6 +19,8 @@ HELP = (
     "; /application-status, /clarify, /pause, /resume-application, "
     "/prepare, /refresh [APPLICATION_ID]"
     "; /choose RESOLUTION_ID CHOICE [APPLICATION_ID]"
+    "; /workflows, /workflow [ID], /start-workflow JSON, /activate-workflow ID_OR_LABEL,"
+    " /answer-workflow TEXT, /retry-workflow, /save-workflow, /revise-workflow JSON"
 )
 
 
@@ -48,6 +51,12 @@ def add_chat_commands(commands):
     action.add_argument("--message", help="Send one message, persist the result, then exit")
     action.add_argument("--continue", dest="continue_pending", action="store_true")
     action.add_argument("--history", action="store_true")
+    action.add_argument(
+        "--workflow",
+        choices=("list", "show", "start", "activate", "answer", "retry", "save", "revise"),
+    )
+    chat.add_argument("--workflow-args", default="{}", help="JSON arguments for --workflow")
+    chat.add_argument("--workflow-action-id", help="Stable ID when replaying a direct task action")
     chat.add_argument("--json", action="store_true", help="JSON for a one-shot action")
     sessions = commands.add_parser("sessions", help="List saved chat metadata without model calls")
     sessions.add_argument("--workspace", type=Path, default=Path("data"))
@@ -83,11 +92,16 @@ def run_chat(args):
         rows = SessionStore(args.workspace / "chats").list()
         print(json.dumps({"sessions": rows, "limit": 50})) if args.json else _list(rows)
         return
-    one_shot = args.message is not None or args.continue_pending or args.history
+    one_shot = args.message is not None or args.continue_pending or args.history or args.workflow
     if args.json and not one_shot:
-        raise ChatError("invalid_command", "--json requires --message, --continue or --history.")
-    if (args.continue_pending or args.history) and not args.session:
-        raise ChatError("invalid_command", "Select --session when continuing or reading history.")
+        raise ChatError(
+            "invalid_command", "--json requires --message, --continue, --history or --workflow."
+        )
+    if (args.continue_pending or args.history or args.workflow) and not args.session:
+        raise ChatError(
+            "invalid_command",
+            "Select --session when continuing, reading history or controlling preparation tasks.",
+        )
     tracing = None
     if args.trace_langsmith:
         tracing = LangSmithTracing.configured(
@@ -112,6 +126,22 @@ def run_chat(args):
         if args.allow_cloud_context:
             runtime.consent(identifier, granted=True)
     if one_shot:
+        if args.workflow:
+            try:
+                arguments = json.loads(args.workflow_args)
+            except ValueError:
+                raise ChatError(
+                    "invalid_arguments", "--workflow-args must be a JSON object."
+                ) from None
+            if not isinstance(arguments, dict):
+                raise ChatError("invalid_arguments", "--workflow-args must be a JSON object.")
+            result = control(
+                runtime, identifier, args.workflow, arguments, action_id=args.workflow_action_id
+            )
+            print(json.dumps({"session_id": identifier, **result}, ensure_ascii=False))
+            if not result.get("ok") and result.get("kind") != "clarification":
+                raise SystemExit(1)
+            return
         try:
             view = (
                 runtime.send(identifier, args.message)
@@ -199,6 +229,8 @@ def run_chat(args):
                 view = runtime.send(
                     identifier, f"status {argument.strip()}" if argument.strip() else "list"
                 )
+            elif run_task_control(command, argument, runtime=runtime, session_id=identifier):
+                continue
             elif run_preparation_control(
                 command, argument, args=args, runtime=runtime, session_id=identifier
             ):

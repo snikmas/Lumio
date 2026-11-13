@@ -1,0 +1,187 @@
+"""Short preparation transactions share the application database and write reservation."""
+
+from contextlib import contextmanager
+from uuid import UUID
+
+from pydantic import ValidationError
+from sqlalchemy import select
+
+from study_abroad.application.preparation_workflows import (
+    PreparationArtifact,
+    PreparationWorkflow,
+    PreparationWorkflowError,
+)
+from study_abroad.infrastructure.persistence.models import (
+    PreparationActionRow,
+    PreparationArtifactRow,
+    PreparationBindingRow,
+    PreparationWorkflowRow,
+)
+from study_abroad.infrastructure.persistence.workflow import (
+    SQLiteWorkflowRepository,
+    WorkflowTransaction,
+)
+
+
+class PreparationTransaction(WorkflowTransaction):
+    def load(self, chat_id: UUID, workflow_id: UUID) -> PreparationWorkflow:
+        row = self.session.get(PreparationWorkflowRow, workflow_id)
+        if row is None or row.chat_id != chat_id:
+            raise PreparationWorkflowError(
+                "workflow_not_found", "No task with that ID belongs to this chat."
+            )
+        workflow = PreparationWorkflow.model_validate(row.payload)
+        if (workflow.workflow_id, workflow.chat_id, workflow.workflow_revision) != (
+            row.workflow_id,
+            row.chat_id,
+            row.revision,
+        ):
+            raise PreparationWorkflowError(
+                "workflow_corrupt", "Task identity or revision is inconsistent."
+            )
+        return workflow
+
+    def workflows(self, chat_id: UUID, *, limit=51):
+        identifiers = self.session.scalars(
+            select(PreparationWorkflowRow.workflow_id)
+            .where(PreparationWorkflowRow.chat_id == chat_id)
+            .order_by(PreparationWorkflowRow.workflow_id)
+            .limit(limit)
+        ).all()
+        return [self.load(chat_id, identifier) for identifier in identifiers]
+
+    def put_workflow(self, workflow: PreparationWorkflow, *, expected_revision: int | None):
+        workflow = PreparationWorkflow.model_validate(workflow.model_dump())
+        row = self.session.get(PreparationWorkflowRow, workflow.workflow_id)
+        if row is None:
+            if expected_revision is not None:
+                raise PreparationWorkflowError("workflow_conflict", "The task no longer exists.")
+            row = PreparationWorkflowRow(workflow_id=workflow.workflow_id, chat_id=workflow.chat_id)
+            self.session.add(row)
+        elif row.chat_id != workflow.chat_id or row.revision != expected_revision:
+            raise PreparationWorkflowError(
+                "workflow_conflict", "The task changed; reload before acting."
+            )
+        row.revision = workflow.workflow_revision
+        row.payload = workflow.model_dump(mode="json")
+        self.session.flush()
+
+    def binding(self, chat_id: UUID):
+        row = self.session.get(PreparationBindingRow, chat_id)
+        if row is None:
+            return None, 0
+        return self.load(chat_id, row.workflow_id), row.revision
+
+    def activate(self, chat_id: UUID, workflow_id: UUID, expected_revision: int):
+        self.load(chat_id, workflow_id)
+        row = self.session.get(PreparationBindingRow, chat_id)
+        if (row.revision if row else 0) != expected_revision:
+            raise PreparationWorkflowError(
+                "active_workflow_conflict", "The active task changed; reload it."
+            )
+        if row is None:
+            self.session.add(
+                PreparationBindingRow(
+                    chat_id=chat_id,
+                    workflow_id=workflow_id,
+                    revision=1,
+                )
+            )
+        else:
+            row.workflow_id = workflow_id
+            row.revision += 1
+        self.session.flush()
+
+    def artifact(self, workflow: PreparationWorkflow) -> PreparationArtifact:
+        row = self.session.get(PreparationArtifactRow, workflow.artifact_ref)
+        if row is None or row.workflow_id != workflow.workflow_id:
+            raise PreparationWorkflowError(
+                "artifact_unavailable",
+                "The retained artifact is missing; retry research deliberately.",
+            )
+        try:
+            artifact = PreparationArtifact.model_validate(row.payload)
+        except ValidationError:
+            raise PreparationWorkflowError(
+                "artifact_unavailable", "The retained artifact is invalid; retry deliberately."
+            ) from None
+        if (
+            (artifact.artifact_id, artifact.workflow_id, artifact.chat_id)
+            != (
+                row.artifact_id,
+                workflow.workflow_id,
+                workflow.chat_id,
+            )
+            or artifact.preview.provenance.mode != workflow.source_mode
+            or any(
+                evidence.mode != workflow.source_mode
+                for evidence in artifact.preview.draft.evidence
+            )
+        ):
+            raise PreparationWorkflowError(
+                "artifact_unavailable", "The artifact failed its ownership or mode check."
+            )
+        if workflow.phase == "preview_ready" and (
+            artifact.request_revision != workflow.request_revision
+            or artifact.workflow_revision != workflow.workflow_revision
+            or artifact.request != workflow.request
+        ):
+            raise PreparationWorkflowError(
+                "artifact_unavailable",
+                "The retained preview belongs to an older request; retry deliberately.",
+            )
+        return artifact
+
+    def put_artifact(self, artifact: PreparationArtifact):
+        artifact = PreparationArtifact.model_validate(artifact.model_dump())
+        self.load(artifact.chat_id, artifact.workflow_id)
+        self.session.add(
+            PreparationArtifactRow(
+                artifact_id=artifact.artifact_id,
+                workflow_id=artifact.workflow_id,
+                payload=artifact.model_dump(mode="json"),
+            )
+        )
+        self.session.flush()
+
+    def action(self, chat_id: UUID, action_id: str, fingerprint: str):
+        row = self.session.get(PreparationActionRow, (chat_id, action_id))
+        if row is not None:
+            if row.fingerprint != fingerprint:
+                raise PreparationWorkflowError(
+                    "action_conflict", "An action ID cannot be reused for a different request."
+                )
+            self.load(chat_id, row.workflow_id)
+        return row
+
+    def put_action(self, chat_id, action_id, fingerprint, workflow_id, *, status="done"):
+        row = PreparationActionRow(
+            chat_id=chat_id,
+            action_id=action_id,
+            fingerprint=fingerprint,
+            workflow_id=workflow_id,
+            status=status,
+        )
+        self.session.add(row)
+        self.session.flush()
+        return row
+
+
+class WorkspacePreparationRepository:
+    def __init__(self, applications):
+        self.applications = applications
+
+    @property
+    def exists(self):
+        return self.applications.path.is_file()
+
+    @contextmanager
+    def transaction(self, *, write=True):
+        with self.applications._open(initialize=write) as applications:
+            with SQLiteWorkflowRepository(applications.engine).transaction(write=write) as tx:
+                try:
+                    yield PreparationTransaction(tx.session)
+                except ValidationError:
+                    raise PreparationWorkflowError(
+                        "workflow_corrupt", "Stored task data is invalid; no action was performed."
+                    ) from None

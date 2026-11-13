@@ -1,0 +1,151 @@
+"""Narrow chat adapters resolve durable tasks and drafts in trusted application code."""
+
+from typing import Literal
+
+from langchain_core.runnables import RunnableConfig
+
+from study_abroad.agent.preparation_tools import ToolArguments
+from study_abroad.agent.tool_support import make_tool
+from study_abroad.application.preparation_contracts import InspectProgrammeRequest
+from study_abroad.application.preparation_tasks import failure
+from study_abroad.application.preparation_workflows import (
+    PreparationControlRequest,
+    StartPreparationRequest,
+)
+
+
+class ActiveDraftArguments(ToolArguments):
+    # Compatibility for checkpointed B1 calls. This content never supplies the draft
+    # to save: a mismatched old call is rejected, and current calls pass no draft.
+    draft: dict | None = None
+
+
+class PreparationControlArguments(PreparationControlRequest):
+    action: Literal["list", "show", "activate", "answer", "retry", "revise"]
+
+
+def build_preparation_task_tools(tasks):
+    def perform(config, action, arguments):
+        context = config.get("configurable", {})
+        if not context.get("thread_id") or not context.get("preparation_action_id"):
+            return failure(
+                "session_required", "Use preparation controls through the chat session service."
+            )
+        return tasks.perform(
+            context["thread_id"],
+            action,
+            arguments,
+            action_id=context["preparation_action_id"],
+            expected_binding_revision=context.get("workflow_binding_revision"),
+            selected_application_id=context.get("selected_application_id"),
+        )
+
+    def inspect_programme(
+        config: RunnableConfig,
+        source_url=None,
+        intake=None,
+        refresh=False,
+        allow_provisional=False,
+        application_id=None,
+        label=None,
+    ):
+        return perform(
+            config,
+            "start",
+            StartPreparationRequest(
+                source_url=source_url,
+                intake=intake,
+                refresh=refresh,
+                allow_provisional=allow_provisional,
+                application_id=application_id,
+                label=label,
+            ).model_dump(mode="json"),
+        )
+
+    def active_action(config, action, draft=None):
+        context = config.get("configurable", {})
+        summary = context.get("workflow_summary") or {}
+        if draft is not None:
+            current = tasks.perform(context.get("thread_id"), "show")
+            if current.get("data", {}).get("draft") != draft:
+                return failure(
+                    "legacy_pending_action",
+                    (
+                        "This checkpointed draft is not the active preview. Stop the old turn, "
+                        "inspect the intended task and request saving explicitly again."
+                    ),
+                )
+        return perform(
+            config,
+            action,
+            {
+                "workflow_id": summary.get("workflow_id"),
+                "workflow_revision": summary.get("workflow_revision"),
+            }
+            if action == "save"
+            else {},
+        )
+
+    def preview_preparation(config: RunnableConfig, draft=None):
+        return active_action(config, "show", draft)
+
+    def save_application(config: RunnableConfig, draft=None):
+        return active_action(config, "save", draft)
+
+    def preparation_workflow(config: RunnableConfig, action, **kwargs):
+        values = {key: value for key, value in kwargs.items() if value is not None}
+        if values.get("request") is not None:
+            values["request"] = InspectProgrammeRequest.model_validate(
+                values["request"]
+            ).model_dump(mode="json")
+        if values.get("workflow_id"):
+            values["workflow_id"] = str(values["workflow_id"])
+        return perform(config, action, values)
+
+    return [
+        make_tool(
+            name="inspect_programme",
+            args_schema=StartPreparationRequest,
+            description=(
+                "Start and activate a distinct durable preparation task. Missing "
+                "URL/intake asks a question. Earlier tasks remain preserved. "
+                "Independent scope never inherits selection; provisional exploration "
+                "requires explicit uncertainty."
+            ),
+            func=inspect_programme,
+        ),
+        make_tool(
+            name="preview_preparation",
+            args_schema=ActiveDraftArguments,
+            description=(
+                "Show the exact active retained preview/question or current saved "
+                "application without research. Pass no draft."
+            ),
+            func=preview_preparation,
+        ),
+        make_tool(
+            name="save_application",
+            args_schema=ActiveDraftArguments,
+            description=(
+                "Save the active durable preview only when the applicant requests "
+                "saving. Pass no draft: code resolves the active artifact and checks "
+                "versions. Never save after an error/question or merely switching "
+                "tasks."
+            ),
+            func=save_application,
+        ),
+        make_tool(
+            name="preparation_workflow",
+            args_schema=PreparationControlArguments,
+            description=(
+                "List/show preserved tasks, activate by exact ID or unambiguous label, "
+                "answer the active question, deliberately retry a retryable failed task "
+                "(two additional attempts), or revise its request. Answer/retry/revise "
+                "require the active workflow_id and workflow_revision from current "
+                "context; answer also requires question_revision. Switching/show/list "
+                "never research or save. Ambiguous labels require the applicant to "
+                "choose."
+            ),
+            func=preparation_workflow,
+        ),
+    ]

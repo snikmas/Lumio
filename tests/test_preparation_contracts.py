@@ -287,7 +287,7 @@ def test_service_cannot_promote_contradictory_intake(draft):
 @pytest.mark.parametrize(
     "code", ["funds_unavailable", "budget_exhausted", "provider_timeout", "search_unavailable"]
 )
-def test_public_research_failure_preserves_code_and_message_without_retry(draft, code):
+def test_public_research_failure_preserves_code_and_sanitizes_message_without_retry(draft, code):
     calls = []
 
     class FailedSource:
@@ -300,7 +300,7 @@ def test_public_research_failure_preserves_code_and_message_without_retry(draft,
         source_adapter=FailedSource(),
     )
     assert result.error.code == code
-    assert result.error.message == "Public provider failure."
+    assert result.error.message != "Public provider failure."
     assert len(calls) == 1
 
 

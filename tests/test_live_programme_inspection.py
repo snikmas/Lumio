@@ -222,7 +222,9 @@ def test_live_invoke_reuses_inspection_only_and_returns_failure_metadata(researc
         "ok": False,
         "error": {
             "code": "provider_unavailable",
-            "message": "Selected provider is unavailable.",
+            "message": "The selected research route or source access is unavailable.",
+            "next_action": "Correct configuration, access or source before a new inspection. "
+            "No fallback was used.",
             "previous_evidence_available": True,
             "cached_evidence_stale": False,
         },

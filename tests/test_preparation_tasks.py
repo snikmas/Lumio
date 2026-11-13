@@ -206,7 +206,7 @@ def test_retries_survive_restart_replay_and_refresh_flag_cannot_reset_budget(tmp
     class Fail:
         def inspect(self, *args, **kwargs):
             calls.append(1)
-            raise ResearchFailure("source_unavailable", "Synthetic unavailable source.")
+            raise ResearchFailure("provider_timeout", "Synthetic provider timeout.")
 
     rt = runtime(tmp_path)
     rt.preparation_tasks.inspection_service = Fail()
@@ -489,7 +489,7 @@ def test_corrupt_preview_can_be_researched_again_using_persisted_retry_budget(tm
     assert failed["error"]["code"] == "artifact_unavailable"
     assert failed["data"]["workflow"]["phase"] == "failed"
     assert failed["data"]["historical_artifact_unavailable"] is True
-    retried = control(rt, chat, "retry", identity(failed))
+    retried = control(rt, chat, "refresh", identity(failed))
     assert retried["ok"]
     assert retried["data"]["workflow"]["retry_count"] == 1
     assert retried["data"]["draft"] == preview["data"]["draft"]
@@ -545,7 +545,7 @@ def test_old_artifact_in_same_workflow_cannot_be_saved_for_a_new_request(tmp_pat
     assert bad["data"]["workflow"]["phase"] == "failed"
     assert control(rt, chat, "save", identity(bad))["error"]["code"] == "preview_required"
     assert rt.applications.list() == []
-    repaired = control(rt, chat, "retry", identity(bad))
+    repaired = control(rt, chat, "refresh", identity(bad))
     assert repaired["ok"]
     assert repaired["data"]["context"]["source_url"] == B["candidate_url"]
     saved = control(rt, chat, "save", identity(repaired))
@@ -562,7 +562,7 @@ def test_redundant_saved_scope_fields_cannot_reset_research_budget(tmp_path):
     class Fail:
         def inspect(self, *args, **kwargs):
             calls.append(1)
-            raise ResearchFailure("source_unavailable", "Synthetic failure.")
+            raise ResearchFailure("provider_timeout", "Synthetic failure.")
 
     rt.preparation_tasks.inspection_service = Fail()
     failed = control(rt, chat, "start", {"application_id": app_id})

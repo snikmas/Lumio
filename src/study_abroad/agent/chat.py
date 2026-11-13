@@ -169,6 +169,32 @@ def build_chat_graph(
                 update["selected_application_id"] = result["data"]["application_id"]
         return update
 
+    def after_tool(state: ChatState):
+        response = state["messages"][-1]
+        result = json.loads(response.content)
+        if response.name in {
+            "inspect_programme",
+            "preview_preparation",
+            "preparation_workflow",
+        } and not result.get("ok"):
+            return "report_failure"
+        return "model"
+
+    def report_failure(state: ChatState):
+        # A failed/clarifying preparation attempt ends this turn in trusted code.
+        # The model cannot immediately retry, choose a target or invent completion.
+        result = json.loads(state["messages"][-1].content)
+        error = result.get("error", {})
+        message = error.get("message", "Preparation did not complete.")
+        if error.get("next_action"):
+            message += " " + error["next_action"]
+        summary = (result.get("data") or {}).get("workflow", {})
+        if summary.get("progress"):
+            message += (
+                " Permitted actions: " + ", ".join(summary["progress"]["allowed_actions"]) + "."
+            )
+        return {"messages": [AIMessage(content=message)]}
+
     def next_node(state: ChatState):
         messages = state.get("messages", [])
         return "tools" if messages and getattr(messages[-1], "tool_calls", []) else END
@@ -176,7 +202,11 @@ def build_chat_graph(
     graph = StateGraph(ChatState)
     graph.add_node("model", call_model)
     graph.add_node("tools", call_tool)
+    graph.add_node("report_failure", report_failure)
     graph.add_edge(START, "model")
     graph.add_conditional_edges("model", next_node, {"tools": "tools", END: END})
-    graph.add_edge("tools", "model")
+    graph.add_conditional_edges(
+        "tools", after_tool, {"model": "model", "report_failure": "report_failure"}
+    )
+    graph.add_edge("report_failure", END)
     return graph.compile(checkpointer=checkpointer, interrupt_after=interrupt_after)

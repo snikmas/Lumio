@@ -205,9 +205,9 @@ class LiveProgrammeResearch:
         try:
             guard()
             initial = self.fetcher.fetch(source_url)
-        except PublicWebError:
+        except PublicWebError as error:
             raise ResearchFailure(
-                "source_unavailable", "The selected public programme page could not be read."
+                error.code, "The selected public programme page could not be read."
             ) from None
         fetched = [initial]
         candidates = [

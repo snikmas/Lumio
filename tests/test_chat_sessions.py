@@ -273,7 +273,7 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
                     "message": "",
                     "tool_call": {
                         "name": "inspect_programme",
-                        "arguments_json": json.dumps({"source_url": URL}),
+                        "arguments_json": json.dumps({"source_url": URL, "intake": "AY2027/28"}),
                     },
                 }
             return {"message": "Initial requirements retrieved; not saved.", "tool_call": None}
@@ -282,7 +282,7 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
     service = runtime(tmp_path)
     service.model = SubscriptionChatModel(client=client)
     identifier = service.create()["session_id"]
-    done = service.send(identifier, "Please inspect this programme")
+    done = service.send(identifier, "Please inspect this programme for AY2027/28")
     assert len(client.calls) == 2
     assert len(client.calls[0]["payload"]["tools"]) == 7
     assert client.calls[1]["payload"]["messages"][-1]["role"] == "tool"
@@ -386,7 +386,7 @@ def test_failed_inspection_does_not_reuse_an_older_fixture_draft(tmp_path):
     identifier = service.create()["session_id"]
     service.send(identifier, f"inspect {URL} --provisional")
     failed = service.send(identifier, "inspect https://example.edu/missing --provisional")
-    assert "source_not_found" in failed["messages"][-1]["data"]["content"]
+    assert "source or request could not be used" in failed["messages"][-1]["data"]["content"]
     for request in ("preview", "save"):
         result = runtime(tmp_path).send(identifier, request)
         assert "Inspect a programme" in result["messages"][-1]["data"]["content"]

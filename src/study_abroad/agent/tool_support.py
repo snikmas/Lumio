@@ -7,18 +7,14 @@ from typing import Any
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel
 
-from study_abroad.application.preparation_contracts import PreparationError, PreparationFailure
+from study_abroad.application.preparation_contracts import PreparationFailure
+from study_abroad.application.preparation_recovery import safe_error
 
 
 def _invalid_arguments(_error: Exception) -> str:
     # LangChain's validation-error hook returns text, including for direct invoke.
     # Do not stringify ValidationError: it may contain applicant data or secrets.
-    return PreparationFailure(
-        error=PreparationError(
-            code="invalid_arguments",
-            message="Arguments do not match the input schema.",
-        )
-    ).model_dump_json()
+    return PreparationFailure(error=safe_error("invalid_arguments")).model_dump_json()
 
 
 class NormalizedStructuredTool(StructuredTool):

@@ -345,17 +345,19 @@ print(json.dumps({'session_id': identifier}))
         complete_fixture,
         chat_header
         + """
-from study_abroad.application.workflow import WorkflowService
+from study_abroad.application.preparation_tasks import PreparationTasks
 identifier = data['session_id']
 assert service.view(identifier)['pending'] == ['model']
 done = service.continue_pending(identifier)
 assert done['pending'] == []
 assert len([m for m in done['messages'] if m['type'] == 'human']) == 1
-original = WorkflowService.safe_save_application
+original = PreparationTasks.perform
 def save_then_die(*args, **kwargs):
-    original(*args, **kwargs)
-    os._exit(29)
-WorkflowService.safe_save_application = save_then_die
+    result = original(*args, **kwargs)
+    if args[2] == "save":
+        os._exit(29)
+    return result
+PreparationTasks.perform = save_then_die
 service.send(identifier, 'save')
 """,
         data,

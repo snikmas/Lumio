@@ -1,6 +1,7 @@
 """Chat model adapters: an explicit offline fixture and the selected subscription."""
 
 import json
+import re
 import shlex
 from typing import Any
 from uuid import uuid4
@@ -58,6 +59,21 @@ class SubscriptionChatModel(BaseChatModel):
                     if isinstance(m, SystemMessage)
                 ),
                 None,
+            ),
+            "preparation_context": next(
+                (
+                    {
+                        key: m.additional_kwargs.get(key)
+                        for key in (
+                            "active_workflow_id",
+                            "workflow_binding_revision",
+                            "workflow_summary",
+                        )
+                    }
+                    for m in messages
+                    if isinstance(m, SystemMessage)
+                ),
+                {},
             ),
             "messages": [
                 {
@@ -123,13 +139,76 @@ class FixtureChatModel(BaseChatModel):
     """
 
     cache: bool = False
+    durable_preparation: bool = False
 
     @property
     def _llm_type(self):
         return "offline-preparation-fixture"
 
     def bind_tools(self, tools, **kwargs):
-        return self
+        return self.model_copy(
+            update={
+                "durable_preparation": any(tool.name == "preparation_workflow" for tool in tools)
+            }
+        )
+
+    def _task_decision(self, messages, text):
+        summary = messages[0].additional_kwargs.get("workflow_summary") or {}
+        verb, _, rest = text.partition(" ")
+        verb = verb.casefold()
+        identity = {key: summary.get(key) for key in ("workflow_id", "workflow_revision")}
+        if verb in {"preview", "save"}:
+            if not summary or summary.get("phase") not in {"preview_ready", "completed"}:
+                return (
+                    None,
+                    "[fixture] Inspect a programme in this chat first; "
+                    "resolve its question or error.",
+                )
+            return ("save_application" if verb == "save" else "preview_preparation", {}), None
+        if verb == "workflows":
+            return ("preparation_workflow", {"action": "list"}), None
+        if verb in {"return", "continue", "activate"} and rest.strip():
+            selector = rest.removeprefix("to ").strip()
+            return ("preparation_workflow", {"action": "activate", "selector": selector}), None
+        if verb == "retry":
+            return ("preparation_workflow", {"action": "retry", **identity}), None
+        pending = summary.get("pending_clarification")
+        if (
+            pending
+            and not verb.startswith("/")
+            and verb
+            not in {"inspect", "prepare", "look", "list", "status", "get", "help", "stop", "quit"}
+        ):
+            if pending["clarification"]["reason"] == "scope_conflict" and text.casefold() not in {
+                "recheck saved scope",
+                "separate inspection",
+            }:
+                return None, "[fixture] Choose 'recheck saved scope' or 'separate inspection'."
+            return (
+                "preparation_workflow",
+                {
+                    "action": "answer",
+                    **identity,
+                    "question_revision": pending["question_revision"],
+                    "answer": text,
+                },
+            ), None
+        # The fixture supports a few ordinary wordings without claiming live model quality.
+        if verb in {"prepare", "look"}:
+            url = re.search(r"https?://\S+", text)
+            if url:
+                intake = re.search(r"(?:for|intake)\s+([A-Za-z]+ \d{4})", text)
+                label = re.search(r"(?:another|this) ([A-Za-z][A-Za-z ]{0,80}?) programme", text)
+                return (
+                    "inspect_programme",
+                    {
+                        "source_url": url.group(),
+                        **({"intake": intake.group(1)} if intake else {}),
+                        **({"label": label.group(1)} if label else {}),
+                    },
+                ), None
+            return ("inspect_programme", {}), None
+        return None
 
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):
         latest = messages[-1]
@@ -149,9 +228,12 @@ class FixtureChatModel(BaseChatModel):
                 answer = "[fixture] Saved applications: " + (
                     ", ".join(r["application_id"] for r in rows) or "none"
                 )
-            elif latest.name in {"inspect_programme", "preview_preparation"}:
+            elif result.get("kind") == "preview" or latest.name in {
+                "inspect_programme",
+                "preview_preparation",
+            }:
                 answer = "[fixture] Unsaved preparation available. Use 'save' to store it."
-                if latest.name == "inspect_programme":
+                if "draft" in result["data"] and "context" in result["data"]:
                     target = result["data"]["draft"]["target"]
                     context = result["data"]["context"]
                     answer += f" Programme: {target['programme'] or 'unestablished'}."
@@ -173,7 +255,14 @@ class FixtureChatModel(BaseChatModel):
                 "[fixture] Commands: inspect URL --intake 'September 2027' "
                 "(or --provisional), preview, save, list, get ID, status [ID]."
             )
-            if verb == "inspect":
+            task_decision = (
+                self._task_decision(messages, text) if self.durable_preparation else None
+            )
+            if task_decision is not None:
+                call, task_answer = task_decision
+                if task_answer:
+                    answer = task_answer
+            elif verb == "inspect":
                 try:
                     tokens = shlex.split(rest)
                     arguments = {}
@@ -229,22 +318,27 @@ class FixtureChatModel(BaseChatModel):
                     )
                 elif verb == "status":
                     call = ("list_applications", {})
-            elif verb not in {
-                "preview",
-                "save",
-                "get",
-                "status",
-                "list",
-                "help",
-                "quit",
-                "exit",
-                "stop",
-                "cancel",
-                "continue",
-                "new",
-                "rename",
-                "history",
-            } and not verb.startswith("/"):
+            elif (
+                verb
+                not in {
+                    "preview",
+                    "save",
+                    "get",
+                    "status",
+                    "list",
+                    "help",
+                    "quit",
+                    "exit",
+                    "stop",
+                    "cancel",
+                    "continue",
+                    "new",
+                    "rename",
+                    "history",
+                }
+                and not verb.startswith("/")
+                and not self.durable_preparation
+            ):
                 # Only a most-recent clarification permits a bounded scope answer.
                 for previous in reversed(messages[:-1]):
                     if isinstance(previous, ToolMessage) and previous.name == "inspect_programme":

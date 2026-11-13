@@ -30,6 +30,7 @@ class ChatSessions:
         policy: dict,
         interrupt_after: list[str] | None = None,
         tracing=None,
+        preparation_tasks=None,
     ):
         self.store = SessionStore(directory)
         self.model = model
@@ -39,6 +40,7 @@ class ChatSessions:
         self.policy = policy
         self.interrupt_after = interrupt_after
         self.tracing = tracing
+        self.preparation_tasks = preparation_tasks
 
     def create(self, title="New chat", *, cloud_consent=False):
         return self.store.create(
@@ -85,6 +87,9 @@ class ChatSessions:
                     checkpointer=saver,
                     stop_requested=lambda: self._stop_requested(identifier),
                     interrupt_after=self.interrupt_after,
+                    workflow_context=(
+                        self.preparation_tasks.context if self.preparation_tasks else None
+                    ),
                 )
                 # Only our explicit, redacted recorder may export chat content.
                 with tracing_context(enabled=False):
@@ -108,6 +113,7 @@ class ChatSessions:
             # No replay merely to inspect an interrupted chat.
             status = "pending" if snapshot.next else "idle"
         return {
+            **(self.preparation_tasks.context(identifier) if self.preparation_tasks else {}),
             "session_id": identifier,
             "title": info["title"],
             "route": info["route"],
@@ -187,6 +193,8 @@ class ChatSessions:
                     raise ChatError(
                         info["error_code"], "Stop this turn before a new request or chat."
                     )
+                if self.preparation_tasks:
+                    self.preparation_tasks.recover_interrupted(identifier)
                 # Do not erase a concurrent stop request received after ownership
                 # was acquired but before model/tool dispatch begins.
                 self.store.update(identifier, status="running", stop_requested=None)
@@ -238,6 +246,40 @@ class ChatSessions:
                     identifier, status="pending" if pending else "stopped" if stopped else "idle"
                 )
         return self.view(identifier)
+
+    def preparation_control(self, identifier, operation, arguments=None, *, action_id=None):
+        """Explicit local controls use the same lock and operations as chat tools."""
+        if self.preparation_tasks is None:
+            raise ChatError(
+                "workflow_unavailable", "This runtime has no preparation task controls."
+            )
+        identifier = session_id(identifier)
+        with self.store.claim(identifier), self._graph(identifier) as (graph, config):
+            snapshot = graph.get_state(config)
+            if snapshot.next and operation not in {"list", "show"}:
+                raise ChatError(
+                    "pending_turn", "Continue or stop the pending turn before changing tasks."
+                )
+            if operation in {"start", "answer", "retry", "revise"}:
+                if self._stop_requested(identifier):
+                    # A stopped turn does not prevent an explicit new local action.
+                    self.store.update(identifier, status="idle", stop_requested=False)
+            self.preparation_tasks.recover_interrupted(identifier)
+            context = self.preparation_tasks.context(identifier)
+            result = self.preparation_tasks.perform(
+                identifier,
+                operation,
+                arguments,
+                action_id=action_id,
+                expected_binding_revision=context["workflow_binding_revision"],
+                selected_application_id=snapshot.values.get("selected_application_id"),
+            )
+            if operation not in {"list", "show"}:
+                update = self.preparation_tasks.context(identifier)
+                if operation == "save" and result.get("ok"):
+                    update["selected_application_id"] = result["data"]["application_id"]
+                graph.update_state(config, update, as_node="model")
+            return result
 
     def select(self, identifier: str, application_id: str):
         identifier = session_id(identifier)

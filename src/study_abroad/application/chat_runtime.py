@@ -4,15 +4,19 @@ import hashlib
 import json
 from pathlib import Path
 
+from study_abroad.agent.application_tools import build_application_tools
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
+from study_abroad.agent.preparation_task_tools import build_preparation_task_tools
+from study_abroad.application.preparation_tasks import PreparationTasks
 from study_abroad.application.sessions import ChatSessions
 from study_abroad.application.tool_runtime import (
     DEFAULT_DEVELOPMENT_LEDGER,
     WorkspaceApplications,
-    fixture_tools,
-    live_tools,
-    subscription_tools,
+    live_inspection_service,
+)
+from study_abroad.infrastructure.persistence.preparation_workflows import (
+    WorkspacePreparationRepository,
 )
 from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
 
@@ -34,7 +38,6 @@ def create_chat_runtime(
             raise ChatError(
                 "invalid_source_mode", "Fixture chat requires only a fixture directory."
             )
-        tools = fixture_tools(database=database, fixtures=fixtures)
         fingerprint = hashlib.sha256(
             json.dumps(
                 [
@@ -51,9 +54,6 @@ def create_chat_runtime(
             raise ChatError(
                 "invalid_source_mode", "Live chat requires explicit source hosts, without fixtures."
             )
-        tools = subscription_tools(
-            database=database, cache=workspace / "programme-evidence", source_hosts=source_hosts
-        )
         model = SubscriptionChatModel(client=CodexSubscriptionClient(context_scope="chat"))
         route = "codex-subscription:gpt-6-luna:high"
         policy = {
@@ -70,13 +70,6 @@ def create_chat_runtime(
                 "invalid_source_mode", "Live chat requires explicit source hosts, without fixtures."
             )
         ledger = budget_ledger or DEFAULT_DEVELOPMENT_LEDGER
-        tools = live_tools(
-            database=database,
-            cache=workspace / "programme-evidence",
-            source_hosts=source_hosts,
-            provider="deepseek",
-            budget_ledger=ledger,
-        )
         model = DeepSeekChatModel(client=DeepSeekClient(ledger_path=ledger, context_scope="chat"))
         route = "deepseek:deepseek-flash:high"
         policy = {
@@ -86,7 +79,28 @@ def create_chat_runtime(
         }
     else:
         raise ChatError("unknown_provider", "Select fixture, codex-subscription or deepseek.")
+    from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
+
+    tasks = PreparationTasks(
+        repository=WorkspacePreparationRepository(applications),
+        applications=applications,
+        source_mode="fixture" if provider == "fixture" else "live",
+        source_adapter=FixtureProgrammeSource(fixtures) if provider == "fixture" else None,
+        inspection_service=None
+        if provider == "fixture"
+        else live_inspection_service(
+            provider=provider,
+            cache=workspace / "programme-evidence",
+            source_hosts=source_hosts,
+            budget_ledger=budget_ledger,
+        ),
+    )
+    tools = [
+        *build_preparation_task_tools(tasks),
+        *build_application_tools(repository=applications, status_reader=applications.status),
+    ]
     return ChatSessions(
+        preparation_tasks=tasks,
         tracing=tracing,
         directory=workspace / "chats",
         model=model,

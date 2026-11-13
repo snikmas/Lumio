@@ -21,3 +21,12 @@ class ProgrammeSource(Protocol):
     def read(self, source_url: str) -> Mapping[str, Any]:
         """Return controlled extraction input, never executable instructions."""
         ...
+
+
+class PreparationRepository(Protocol):
+    @property
+    def exists(self) -> bool: ...
+
+    def transaction(self, *, write: bool = True):
+        """Yield a serial transaction for tasks, artifacts, bindings and application writes."""
+        ...

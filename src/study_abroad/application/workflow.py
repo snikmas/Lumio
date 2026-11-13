@@ -198,49 +198,53 @@ class WorkflowService:
         """Model-facing save: preserve retries and ask before any possible duplicate."""
         draft = preparation.preview_preparation(draft)
         with self.records.transaction() as tx:
-            decisions = [
-                item
-                for item in tx.list("target_resolution", TargetResolution)
-                if item.draft == draft and item.actor == self.actor and item.state == "resolved"
-            ]
-            if decisions:
-                if len({item.application_id for item in decisions}) != 1:
-                    raise WorkflowConflict(
-                        "This draft has conflicting target choices; select a record."
-                    )
-                decision = decisions[-1]
-                tx.application(decision.application_id)
-                return decision
-            applications = tx.applications()
-            existing = next((a for a in applications if a.draft.draft_id == draft.draft_id), None)
-            if existing:
-                if existing.draft != draft:
-                    raise DraftConflict("This draft already has different saved content.")
-                return existing.application_id
-            matches = target_matches(draft, applications)
-            if matches:
-                # Repeated tool retries return the same unanswered choice.
-                pending = next(
-                    (
-                        r
-                        for r in tx.list("target_resolution", TargetResolution)
-                        if r.state == "pending" and r.draft == draft
-                    ),
-                    None,
+            return self.save_application_in_transaction(tx, draft)
+
+    def save_application_in_transaction(self, tx, draft):
+        """Reuse safe-save rules inside a caller-owned application transaction."""
+        decisions = [
+            item
+            for item in tx.list("target_resolution", TargetResolution)
+            if item.draft == draft and item.actor == self.actor and item.state == "resolved"
+        ]
+        if decisions:
+            if len({item.application_id for item in decisions}) != 1:
+                raise WorkflowConflict(
+                    "This draft has conflicting target choices; select a record."
                 )
-                if pending:
-                    return pending
-                resolution = TargetResolution(
-                    actor=self.actor,
-                    created_at=self.clock(),
-                    draft=draft,
-                    matches=matches,
-                    question="A saved application may match. Explicitly choose which record "
-                    "to resume before saving or combining this work.",
-                )
-                tx.put("target_resolution", resolution.resolution_id, resolution)
-                return resolution
-            return tx.create_application(draft).application_id
+            decision = decisions[-1]
+            tx.application(decision.application_id)
+            return decision
+        applications = tx.applications()
+        existing = next((a for a in applications if a.draft.draft_id == draft.draft_id), None)
+        if existing:
+            if existing.draft != draft:
+                raise DraftConflict("This draft already has different saved content.")
+            return existing.application_id
+        matches = target_matches(draft, applications)
+        if matches:
+            # Repeated tool retries return the same unanswered choice.
+            pending = next(
+                (
+                    r
+                    for r in tx.list("target_resolution", TargetResolution)
+                    if r.state == "pending" and r.draft == draft
+                ),
+                None,
+            )
+            if pending:
+                return pending
+            resolution = TargetResolution(
+                actor=self.actor,
+                created_at=self.clock(),
+                draft=draft,
+                matches=matches,
+                question="A saved application may match. Explicitly choose which record "
+                "to resume before saving or combining this work.",
+            )
+            tx.put("target_resolution", resolution.resolution_id, resolution)
+            return resolution
+        return tx.create_application(draft).application_id
 
     def get_application(self, application_id):
         return preparation.get_application(application_id, repository=self.applications)

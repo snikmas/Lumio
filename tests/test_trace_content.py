@@ -38,7 +38,9 @@ def test_content_workflow_has_questions_final_answers_and_all_six_tool_payloads(
     }
     assert tools["inspect_programme"]["inputs"]["source_url"] == URL
     assert tools["inspect_programme"]["outputs"]["data"]["draft"]["requirements"]
-    assert tools["save_application"]["inputs"]["draft"]
+    assert tools["save_application"]["inputs"] == {}
+    # Trusted code resolves the retained artifact; the model never recopies it.
+    assert tools["save_application"]["outputs"]["data"]["application"]["draft"]
     assert tools["save_application"]["outputs"]["data"]["application_id"] == selected
     assert tools["get_application"]["inputs"]["application_id"] == selected
     assert tools["list_applications"]["inputs"] == {}  # It has no arguments.

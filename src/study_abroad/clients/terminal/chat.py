@@ -34,7 +34,8 @@ def add_chat_commands(commands):
     chat.add_argument(
         "--trace-langsmith",
         action="store_true",
-        help="Export operational traces to LangSmith; message and application contents are omitted",
+        help="Export this chat's questions, answers and tool inputs/results to LangSmith; "
+        "common credentials are redacted",
     )
     chat.add_argument("--langsmith-project")
     chat.add_argument("--langsmith-region", choices=("us", "eu"))
@@ -90,7 +91,7 @@ def run_chat(args):
     tracing = None
     if args.trace_langsmith:
         tracing = LangSmithTracing.configured(
-            project=args.langsmith_project, region=args.langsmith_region
+            project=args.langsmith_project, region=args.langsmith_region, capture_content=True
         )
     elif args.langsmith_project or args.langsmith_region:
         raise ValueError("LangSmith settings require --trace-langsmith.")
@@ -138,6 +139,13 @@ def run_chat(args):
         )
         return
     _show(runtime.view(identifier))
+    print(
+        f"LangSmith tracing: on (project {tracing.project}; chat and tool content exported, "
+        "common credentials redacted)."
+        if tracing
+        else "LangSmith tracing: off. Tools remain in local /history; "
+        "use --trace-langsmith to export."
+    )
     print(HELP)
     if args.provider == "fixture":
         print("Offline fixture model: inspect URL, preview, save, list, get ID, status [ID].")

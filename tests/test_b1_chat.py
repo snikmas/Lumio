@@ -67,7 +67,7 @@ def test_follow_up_intake_is_used_and_saved_scope_recheck_is_explicit(tmp_path):
     assert rechecked["kind"] == "preview"
     assert rechecked["data"]["context"]["application_id"] == selected
     conflict = result(
-        runtime.send(session, f"inspect --application {selected} --intake 'Wrong intake'")
+        runtime.send(session, f"inspect --application {selected} --intake 'September 2028'")
     )
     assert conflict["kind"] == "clarification"
 
@@ -84,7 +84,7 @@ def saved_session(tmp_path):
 def test_conflicting_intake_requires_explicit_recheck_choice(tmp_path):
     runtime, session, selected, target = saved_session(tmp_path)
     conflict = result(
-        runtime.send(session, f"inspect --application {selected} --intake 'Wrong intake'")
+        runtime.send(session, f"inspect --application {selected} --intake 'September 2028'")
     )
     assert conflict["data"]["reason"] == "scope_conflict"
     unsure = runtime.send(session, "not sure")
@@ -99,7 +99,7 @@ def test_conflicting_intake_requires_explicit_recheck_choice(tmp_path):
 
 def test_conflicting_intake_separate_inspection_requires_url(tmp_path):
     runtime, session, selected, target = saved_session(tmp_path)
-    runtime.send(session, f"inspect --application {selected} --intake 'Wrong intake'")
+    runtime.send(session, f"inspect --application {selected} --intake 'September 2028'")
     separate = runtime.send(session, "separate inspection")
     assert result(separate)["kind"] == "clarification"
     assert result(separate)["data"]["reason"] == "missing_scope"

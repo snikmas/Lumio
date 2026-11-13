@@ -1,15 +1,18 @@
 """Durable preparation task contracts; activation is independent of progress."""
 
 from typing import Annotated, Literal
+from urllib.parse import urldefrag
 from uuid import UUID
 
-from pydantic import Field, StrictInt, model_validator
+from pydantic import Field, StrictBool, StrictInt, model_validator
 
 from study_abroad.application.preparation_contracts import (
     ContractModel,
     InspectProgrammeRequest,
     PreparationClarificationData,
+    PreparationError,
     PreparationPreviewData,
+    intake_identity,
 )
 from study_abroad.domain.models import SourceMode
 
@@ -25,20 +28,6 @@ Phase = Literal[
 ]
 # Initial dispatch is free; at most two additional explicit research dispatches.
 MAX_RESEARCH_RETRIES = 2
-RETRYABLE_ERRORS = frozenset(
-    {
-        "inspection_failed",
-        "provider_network_error",
-        "provider_timeout",
-        "subscription_unavailable",
-        "subscription_timeout",
-        "source_unavailable",
-        "fetch_failed",
-        "interrupted",
-        "stopped",
-        "artifact_unavailable",
-    }
-)
 
 
 def research_scope(request: InspectProgrammeRequest, saved_target=None):
@@ -46,10 +35,8 @@ def research_scope(request: InspectProgrammeRequest, saved_target=None):
     url = request.source_url or (saved_target.candidate_url if saved_target else None)
     intake = request.intake or (saved_target.intake if saved_target else None)
     return (
-        str(url) if url else None,
-        intake,
-        request.application_id,
-        request.allow_provisional if intake is None else False,
+        urldefrag(str(url))[0] if url else None,
+        intake_identity(intake),
     )
 
 
@@ -84,6 +71,10 @@ class PreparationWorkflow(ContractModel):
     retry_count: Annotated[StrictInt, Field(ge=0, le=MAX_RESEARCH_RETRIES)] = 0
     last_error_code: Annotated[str, Field(min_length=1, max_length=120)] | None = None
     result_application_id: UUID | None = None
+    # Additive JSON fields; absent in B2/B3 records. No relational schema change.
+    attempt_scope: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None
+    last_failure: PreparationError | None = None
+    attempt_started: StrictBool | None = None
 
     @model_validator(mode="after")
     def consistent(self):

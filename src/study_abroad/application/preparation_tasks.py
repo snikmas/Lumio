@@ -7,6 +7,7 @@ independent of LangGraph checkpoints. No task operation implies consent to save.
 
 import hashlib
 import json
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from pydantic import ValidationError
@@ -19,10 +20,20 @@ from study_abroad.application.errors import (
 )
 from study_abroad.application.ports import PreparationRepository
 from study_abroad.application.preparation_contracts import InspectProgrammeRequest
-from study_abroad.application.preparation_inspection import prepare_programme
+from study_abroad.application.preparation_inspection import (
+    ResolvedPreparation,
+    _failure,
+    prepare_programme,
+    resolve_preparation,
+)
+from study_abroad.application.preparation_recovery import (
+    allowed_actions,
+    next_action,
+    rule_for,
+    safe_error,
+)
 from study_abroad.application.preparation_workflows import (
     MAX_RESEARCH_RETRIES,
-    RETRYABLE_ERRORS,
     PendingQuestion,
     PreparationArtifact,
     PreparationControlRequest,
@@ -85,6 +96,14 @@ class PreparationTasks:
 
     def summary(self, workflow, active_id=None, tx=None, *, recovery_allowed=False):
         progress = self.progress(tx, workflow, recovery_allowed=recovery_allowed) if tx else None
+        historical = workflow.artifact_ref is not None and (
+            workflow.phase not in {"preview_ready", "completed"}
+            or (
+                workflow.phase == "preview_ready"
+                and progress
+                and "save" not in progress["allowed_actions"]
+            )
+        )
         if progress and workflow.workflow_id != active_id:
             progress["allowed_actions"] = ["show", "activate"]
         return {
@@ -94,9 +113,12 @@ class PreparationTasks:
             "label": workflow.label
             or str(workflow.request.source_url or "Programme URL undecided"),
             "retry_limit": MAX_RESEARCH_RETRIES,
+            "retries_remaining": MAX_RESEARCH_RETRIES - workflow.retry_count,
+            "failure": self._failure_details(workflow, progress)
+            if workflow.phase in {"failed", "interrupted", "researching"} or historical
+            else None,
             **({"progress": progress} if progress else {}),
-            "artifact_is_historical": workflow.artifact_ref is not None
-            and workflow.phase not in {"preview_ready", "completed"},
+            "artifact_is_historical": bool(historical),
         }
 
     def staged(self):
@@ -110,16 +132,23 @@ class PreparationTasks:
     def progress(self, tx, workflow, *, recovery_allowed=False):
         from study_abroad.application.preparation_stages import STAGES, PreparationProgress
 
-        try:
-            stages = tx.stages(workflow)
-        except PreparationWorkflowError:
+        def damaged_progress():
             return PreparationProgress(
                 workflow_id=workflow.workflow_id,
                 generation=workflow.request_revision,
                 execution_state="failed",
                 error_code="stage_artifact_unavailable",
-                allowed_actions=["show"] if workflow.phase == "completed" else ["show", "refresh"],
+                allowed_actions=allowed_actions(
+                    workflow,
+                    code="stage_artifact_unavailable",
+                    busy=workflow.phase == "researching" and not recovery_allowed,
+                ),
             ).model_dump(mode="json")
+
+        try:
+            stages = tx.stages(workflow)
+        except PreparationWorkflowError:
+            return damaged_progress()
         committed = [name for name in STAGES if name in stages and stages[name].status == "done"]
         unfinished = [name for name in STAGES if name in stages and stages[name].status != "done"]
         current = (
@@ -143,59 +172,98 @@ class PreparationTasks:
         abandoned = workflow.phase == "researching" and recovery_allowed
         if abandoned:
             state = "interrupted"
-        actions = ["show"]
-        if workflow.phase == "preview_ready":
-            actions.append("save")
-        if (
-            stages
-            and not unfinished
-            and (
-                abandoned
-                or (
-                    workflow.phase in {"failed", "interrupted"}
-                    and workflow.last_error_code in {"interrupted", "stopped"}
-                )
-            )
-        ):
-            actions.append("continue")
-        if (
-            (workflow.phase in {"failed", "interrupted"} or abandoned)
-            and (workflow.last_error_code in RETRYABLE_ERRORS or abandoned)
-            and workflow.retry_count < MAX_RESEARCH_RETRIES
-        ):
-            actions.append("retry")
-        if workflow.phase not in {"completed", "researching"} or abandoned:
-            actions.append("refresh")
         manifest = None
         stale = False
+        clock = getattr(self.inspection_service, "clock", lambda: datetime.now(UTC))
+        now = clock()
+        max_age = getattr(self.inspection_service, "max_age", timedelta(hours=24))
         if "gather_sources" in committed:
             from study_abroad.infrastructure.sources.live_programme import SourceManifest
 
-            manifest = SourceManifest.model_validate(stages["gather_sources"].payload["manifest"])
-            if self.inspection_service is not None:
-                from datetime import timedelta
-
-                stale = any(
-                    not timedelta(0)
-                    <= self.inspection_service.clock() - p.checked_at
-                    <= self.inspection_service.max_age
-                    for p in manifest.pages
+            try:
+                manifest = SourceManifest.model_validate(
+                    stages["gather_sources"].payload["manifest"]
                 )
-        if stale:
-            actions = [a for a in actions if a not in {"continue", "retry", "save"}]
+            except (ValidationError, KeyError, TypeError):
+                return damaged_progress()
+            stale = any(not timedelta(0) <= now - p.checked_at <= max_age for p in manifest.pages)
+        if not stages and workflow.phase == "preview_ready" and workflow.source_mode == "live":
+            artifact = tx.artifact(workflow)
+            dates = [e.checked_at for e in artifact.preview.draft.evidence]
+            if artifact.preview.provenance.checked_at:
+                dates.append(artifact.preview.provenance.checked_at)
+            stale = not dates or any(not timedelta(0) <= now - date <= max_age for date in dates)
+        code = "interrupted" if abandoned else workflow.last_error_code
+        # Validate the route/lineage before advertising actions that reuse artifacts.
+        previous = None
+        for name in STAGES:
+            stage = stages.get(name)
+            if stage is None:
+                if any(n in stages for n in STAGES[STAGES.index(name) + 1 :]):
+                    code = "stage_artifact_unavailable"
+                break
+            if (
+                self.staged()
+                and stage.policy
+                != self.inspection_service.cache_namespace
+                + ":"
+                + self.inspection_service.backend.policy_identity()
+            ):
+                code = "refresh_required"
+                break
+            if stage.input_ref != previous:
+                code = "stage_artifact_unavailable"
+                break
+            if stage.status == "done":
+                previous = stage.artifact_id
+            else:
+                break
+        if stale and workflow.phase == "preview_ready":
+            code = "refresh_required"
+        if stages and not self.staged():
+            code = "refresh_required"
+        if workflow.source_mode != self.source_mode:
+            code = "source_mode_conflict"
+        can_continue = bool(stages and not unfinished and code in {"interrupted", "stopped"})
+        actions = allowed_actions(
+            workflow,
+            code=code,
+            stale=stale,
+            can_continue=can_continue,
+            busy=workflow.phase == "researching" and not recovery_allowed,
+        )
         return PreparationProgress(
             workflow_id=workflow.workflow_id,
             generation=workflow.request_revision,
             current_stage=current if stages else None,
             last_committed_stage=committed[-1] if committed else None,
             execution_state=state,
-            error_code="interrupted" if abandoned else workflow.last_error_code,
+            error_code=code,
             artifact_refs={name: stages[name].artifact_id for name in committed},
             allowed_actions=actions,
             source_pages=len(manifest.pages) if manifest else 0,
             checked_at=min(p.checked_at for p in manifest.pages).isoformat() if manifest else None,
             stale=stale,
         ).model_dump(mode="json")
+
+    @staticmethod
+    def _failure_details(workflow, progress=None):
+        progress = progress or {}
+        stored = workflow.last_failure
+        code = progress.get("error_code") or workflow.last_error_code or "interrupted"
+        error = safe_error(
+            code,
+            previous_evidence_available=stored.previous_evidence_available if stored else None,
+            cached_evidence_stale=stored.cached_evidence_stale if stored else None,
+        ).model_dump(mode="json")
+        error["failed_stage"] = progress.get("current_stage")
+        error["next_action"] = next_action(
+            code,
+            progress.get("allowed_actions", []),
+            retry_count=workflow.retry_count,
+            historical=workflow.artifact_ref is not None,
+        )
+        return error
 
     def context(self, chat_id, *, recovery_allowed=False):
         if not self.repository.exists:
@@ -285,7 +353,10 @@ class PreparationTasks:
                     raise
                 data["historical_artifact_unavailable"] = True
             else:
-                if workflow.phase == "preview_ready":
+                if (
+                    workflow.phase == "preview_ready"
+                    and not data["workflow"]["artifact_is_historical"]
+                ):
                     data.update(artifact.preview.model_dump(mode="json"))
                 else:
                     data["historical_preview"] = artifact.preview.model_dump(mode="json")
@@ -305,13 +376,17 @@ class PreparationTasks:
             result.update(
                 kind="failure",
                 ok=False,
-                error={
-                    "code": workflow.last_error_code or "interrupted",
-                    "message": "No preview. Show the task and retry deliberately if permitted.",
-                },
+                error=self._failure_details(workflow, data["workflow"].get("progress")),
             )
         elif workflow.phase == "preview_ready":
-            result["kind"] = "preview"
+            if data["workflow"]["artifact_is_historical"]:
+                progress = data["workflow"]["progress"]
+                progress["error_code"] = progress["error_code"] or "refresh_required"
+                result.update(
+                    kind="failure", ok=False, error=self._failure_details(workflow, progress)
+                )
+            else:
+                result["kind"] = "preview"
         return result
 
     @staticmethod
@@ -471,10 +546,61 @@ class PreparationTasks:
                     raise PreparationWorkflowError(
                         "workflow_conflict", "Task or question changed; reload before acting."
                     )
+                if operation in {"retry", "refresh", "continue"}:
+                    progress = self.progress(tx, workflow, recovery_allowed=True)
+                    if operation not in progress["allowed_actions"]:
+                        if (
+                            progress["error_code"] == "stage_artifact_unavailable"
+                            and operation != "refresh"
+                        ):
+                            code, message = (
+                                "stage_artifact_unavailable",
+                                "Preserved work failed validation; "
+                                "explicitly refresh if permitted.",
+                            )
+                        elif progress["error_code"] == "source_mode_conflict":
+                            code, message = (
+                                "source_mode_conflict",
+                                "Restore this task's original source mode "
+                                "before research or saving.",
+                            )
+                        elif progress["stale"] or progress["error_code"] == "refresh_required":
+                            code, message = (
+                                "refresh_required",
+                                "Explicitly refresh before reusing this source snapshot.",
+                            )
+                        elif (
+                            workflow.retry_count >= MAX_RESEARCH_RETRIES
+                            and operation in {"retry", "refresh"}
+                            and workflow.phase in {"failed", "interrupted", "researching"}
+                        ):
+                            code, message = (
+                                "retry_limit",
+                                "Two additional attempts have been used; no dispatch occurred.",
+                            )
+                        elif operation == "continue":
+                            code, message = (
+                                "retry_required",
+                                "Unknown or failed work cannot be repeated by continue; "
+                                "inspect permitted actions.",
+                            )
+                        else:
+                            code, message = (
+                                operation + "_not_allowed",
+                                "Resolve the current question or error before this action.",
+                            )
+                        # Showing completed/ready/waiting work remains a read-only continue.
+                        if operation == "continue" and workflow.phase in {
+                            "preview_ready",
+                            "completed",
+                            "awaiting_clarification",
+                        }:
+                            return self._show(tx, workflow)
+                        raise PreparationWorkflowError(code, message)
                 if operation == "save":
                     return self._save(tx, workflow, chat_id, action_id, fingerprint)
                 if operation == "answer":
-                    request = self._answer(workflow, args)
+                    request = self._answer(tx, workflow, args)
                 elif operation == "continue":
                     stages = tx.stages(workflow)
                     if workflow.phase in {"preview_ready", "completed", "awaiting_clarification"}:
@@ -527,14 +653,6 @@ class PreparationTasks:
                             "retry_not_allowed",
                             "Only a failed or interrupted research attempt can be retried.",
                         )
-                    if (
-                        workflow.phase != "researching"
-                        and workflow.last_error_code not in RETRYABLE_ERRORS
-                    ):
-                        raise PreparationWorkflowError(
-                            "retry_not_allowed",
-                            "Resolve this error explicitly; it is not retryable.",
-                        )
                     if workflow.retry_count >= MAX_RESEARCH_RETRIES:
                         raise PreparationWorkflowError(
                             "retry_limit",
@@ -552,7 +670,6 @@ class PreparationTasks:
                             stage.status = "stopped"
                             stage.error_code = None
                             tx.put_stage(stage)
-                request_changed = self._scope(tx, request) != self._scope(tx, workflow.request)
                 version = workflow.expected_application_version if request.application_id else None
                 workflow = self._update_for_dispatch(
                     tx,
@@ -560,13 +677,17 @@ class PreparationTasks:
                     request,
                     version,
                     refresh=operation == "refresh",
+                    consume_equivalent=operation in {"answer", "revise"},
                     retries=(
-                        workflow.retry_count + 1
-                        if operation == "retry"
-                        else 0
-                        if request_changed
-                        else workflow.retry_count
+                        0
+                        if operation == "refresh" and workflow.phase == "preview_ready"
+                        else workflow.retry_count + int(operation in {"retry", "refresh"})
                     ),
+                )
+            if workflow.source_mode != self.source_mode:
+                raise PreparationWorkflowError(
+                    "source_mode_conflict",
+                    "Restore this task's original source mode before research.",
                 )
             if workflow.request.application_id:
                 current = tx.application(workflow.request.application_id)
@@ -590,20 +711,51 @@ class PreparationTasks:
             _, dispatch_binding_revision = tx.binding(chat_id)
         # No DB transaction is held during a provider call. KeyboardInterrupt or a
         # process death leaves intent durable and cannot silently dispatch twice.
-        if self.staged():
-            from study_abroad.application.preparation_graph import PreparationGraph
+        try:
+            if self.staged():
+                from study_abroad.application.preparation_graph import PreparationGraph
 
-            result = PreparationGraph(
-                self, workflow, dispatch_binding_revision, selected_application_id
-            ).run()
-        else:
-            result = prepare_programme(
-                workflow.request,
-                repository=self.applications,
-                source_adapter=self.source_adapter,
-                inspection_service=self.inspection_service,
-                selected_application_id=selected_application_id,
+                result = PreparationGraph(
+                    self, workflow, dispatch_binding_revision, selected_application_id
+                ).run()
+            else:
+                result = prepare_programme(
+                    workflow.request,
+                    repository=self.applications,
+                    source_adapter=self.source_adapter,
+                    inspection_service=self.inspection_service,
+                    selected_application_id=selected_application_id,
+                )
+        except PreparationWorkflowError as error:
+            if error.code in {"workflow_conflict", "application_conflict"}:
+                raise
+            result = _failure(error.code, "Preparation failed.")
+        except (ApplicationStorageError, OSError):
+            result = _failure("application_storage_error", "Preparation storage failed.")
+        try:
+            return self._publish_result(
+                chat_id, workflow, result, dispatch_binding_revision, action_id, fingerprint
             )
+        except (ApplicationStorageError, OSError):
+            # A failed transaction never replaces accepted content. If the commit
+            # actually succeeded before response loss, reconcile it before failing.
+            with self.repository.transaction(write=False) as tx:
+                current = tx.load(chat_id, workflow.workflow_id)
+                action = tx.action(chat_id, action_id, fingerprint)
+                if action and action.status == "done":
+                    return self._show(tx, current)
+            return self._publish_result(
+                chat_id,
+                workflow,
+                _failure("application_storage_error", "Preparation storage failed."),
+                dispatch_binding_revision,
+                action_id,
+                fingerprint,
+            )
+
+    def _publish_result(
+        self, chat_id, workflow, result, dispatch_binding_revision, action_id, fingerprint
+    ):
         with self.repository.transaction() as tx:
             current = tx.load(chat_id, workflow.workflow_id)
             active, revision = tx.binding(chat_id)
@@ -615,6 +767,15 @@ class PreparationTasks:
                 raise PreparationWorkflowError(
                     "workflow_conflict",
                     "The task changed during research; no current preview was replaced.",
+                )
+            if (
+                workflow.request.application_id
+                and tx.application(workflow.request.application_id).version
+                != workflow.expected_application_version
+            ):
+                raise PreparationWorkflowError(
+                    "application_conflict",
+                    "The saved application changed during research; no preview was published.",
                 )
             if result.kind == "preview":
                 if result.data.provenance.mode != workflow.source_mode:
@@ -648,6 +809,7 @@ class PreparationTasks:
                     or None,
                     pending_clarification=None,
                     last_error_code=None,
+                    last_failure=None,
                 )
             elif result.kind == "clarification":
                 updated = transition(
@@ -658,12 +820,18 @@ class PreparationTasks:
                         clarification=result.data,
                     ),
                     last_error_code=None,
+                    last_failure=workflow.last_failure,
                 )
             else:
                 updated = transition(
                     workflow,
                     "failed",
-                    last_error_code=result.error.code,
+                    last_error_code=safe_error(result.error.code).code,
+                    last_failure=safe_error(
+                        result.error.code,
+                        previous_evidence_available=result.error.previous_evidence_available,
+                        cached_evidence_stale=result.error.cached_evidence_stale,
+                    ),
                     pending_clarification=None,
                 )
             tx.put_workflow(updated, expected_revision=workflow.workflow_revision)
@@ -677,23 +845,68 @@ class PreparationTasks:
         )
         return research_scope(request, target)
 
-    def _update_for_dispatch(self, tx, workflow, request, version, *, retries, refresh=False):
+    @classmethod
+    def _scope_key(cls, tx, request):
+        return hashlib.sha256(json.dumps(cls._scope(tx, request)).encode()).hexdigest()
+
+    def _update_for_dispatch(
+        self, tx, workflow, request, version, *, retries, refresh=False, consume_equivalent=False
+    ):
+        resolved = resolve_preparation(request, repository=self.applications)
+        old_scope = workflow.attempt_scope or self._scope_key(tx, workflow.request)
+        attempt_scope = old_scope
+        started = workflow.attempt_started
+        if started is None:
+            # Legacy records have no cycle marker. Failed/running/preview work and
+            # post-research identity questions may already have dispatched.
+            started = (
+                workflow.phase not in {"started", "awaiting_clarification"}
+                or workflow.retry_count > 0
+                or bool(
+                    workflow.pending_clarification
+                    and workflow.pending_clarification.clarification.fields == ["application_id"]
+                )
+            )
+        prior_failure = workflow.last_failure
+        if isinstance(resolved, ResolvedPreparation):
+            attempt_scope = self._scope_key(tx, request)
+            if old_scope != attempt_scope:
+                retries = 0
+                prior_failure = None
+            elif consume_equivalent and started:
+                if prior_failure and not (
+                    rule_for(prior_failure.code).retry or rule_for(prior_failure.code).refresh
+                ):
+                    raise PreparationWorkflowError(
+                        "retry_not_allowed",
+                        "Correct the research failure before requesting this scope again.",
+                    )
+                if workflow.retry_count >= MAX_RESEARCH_RETRIES:
+                    raise PreparationWorkflowError(
+                        "retry_limit",
+                        "Two additional attempts have been used; no dispatch occurred.",
+                    )
+                retries = workflow.retry_count + 1
+            started = True
         updated = transition(
             workflow,
             "researching",
             request=request,
             request_revision=workflow.request_revision
-            + int(refresh or self._scope(tx, request) != self._scope(tx, workflow.request)),
+            + int(refresh or request != workflow.request),
             expected_application_version=version,
             pending_clarification=None,
             retry_count=retries,
+            attempt_scope=attempt_scope,
+            attempt_started=started,
             last_error_code=None,
+            last_failure=prior_failure,
         )
         tx.put_workflow(updated, expected_revision=workflow.workflow_revision)
         return updated
 
     @staticmethod
-    def _answer(workflow, args):
+    def _answer(tx, workflow, args):
         pending = workflow.pending_clarification
         if pending is None or args.get("question_revision") != pending.question_revision:
             raise PreparationWorkflowError(
@@ -707,9 +920,20 @@ class PreparationTasks:
         request = workflow.request.model_dump(mode="json")
         if pending.clarification.reason == "scope_conflict":
             if answer.casefold() == "recheck saved scope":
+                if pending.clarification.fields == ["application_id"]:
+                    raise PreparationWorkflowError(
+                        "scope_conflict",
+                        "The source identity conflicts with the saved target. "
+                        "Choose 'separate inspection' or verify/correct "
+                        "the saved target explicitly.",
+                    )
                 # Conflicting supplied fields are removed; B1 reloads saved scope.
                 request.update(source_url=None, intake=None, allow_provisional=False)
             elif answer.casefold() == "separate inspection":
+                if pending.clarification.fields == ["application_id"]:
+                    target = tx.application(workflow.request.application_id).draft.target
+                    request["source_url"] = request["source_url"] or str(target.candidate_url)
+                    request["intake"] = request["intake"] or target.intake
                 request["application_id"] = None
             else:
                 raise PreparationWorkflowError(
@@ -717,7 +941,13 @@ class PreparationTasks:
                     "Choose 'recheck saved scope' or 'separate inspection'.",
                 )
         elif pending.clarification.fields == ["intake"]:
-            if answer.casefold() in {"not sure", "unsure", "i don't know"}:
+            if answer.casefold() in {
+                "not sure",
+                "unsure",
+                "i don't know",
+                "undecided",
+                "not decided",
+            }:
                 request.update(intake=None, allow_provisional=True)
             else:
                 request.update(intake=answer, allow_provisional=False)
@@ -730,7 +960,13 @@ class PreparationTasks:
                 "clarification_required",
                 "Use revise with the explicit URL and intake to answer multiple missing fields.",
             )
-        return InspectProgrammeRequest.model_validate(request)
+        try:
+            return InspectProgrammeRequest.model_validate(request)
+        except ValidationError:
+            raise PreparationWorkflowError(
+                "invalid_answer",
+                "Supply a year, named intake or admissions round, or choose 'undecided'.",
+            ) from None
 
     def _save(self, tx, workflow, chat_id, action_id, fingerprint):
         if workflow.phase == "completed":
@@ -740,9 +976,11 @@ class PreparationTasks:
                 "preview_required",
                 "Inspect a programme and resolve its current question or error before saving.",
             )
-        if tx.stages(workflow) and self.progress(tx, workflow)["stale"]:
+        progress = self.progress(tx, workflow)
+        if "save" not in progress["allowed_actions"]:
             raise PreparationWorkflowError(
-                "refresh_required", "The source snapshot is old; explicitly refresh before saving."
+                progress["error_code"] or "refresh_required",
+                "The current source snapshot is stale or incompatible; resolve it before saving.",
             )
         artifact = tx.artifact(workflow)
         if workflow.request.application_id:

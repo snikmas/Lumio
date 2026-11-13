@@ -26,7 +26,9 @@ from study_abroad.application.preparation_contracts import (
     PreparationPreviewData,
     PreparationProvenance,
     PreparationResult,
+    intake_identity,
 )
+from study_abroad.application.preparation_recovery import safe_error
 from study_abroad.application.programme_inspection import ResearchFailure
 from study_abroad.application.target_resolution import (
     IDENTITY_FIELDS,
@@ -71,7 +73,11 @@ def resolve_preparation(request, *, repository=None, selected_application_id=Non
         conflicts = []
         if url is not None and str(url) != str(target.candidate_url):
             conflicts.append("source_url")
-        if intake is not None and target.intake is not None and intake != target.intake:
+        if (
+            intake is not None
+            and target.intake is not None
+            and intake_identity(intake) != intake_identity(target.intake)
+        ):
             conflicts.append("intake")
         if conflicts:
             return _clarify(
@@ -183,12 +189,22 @@ def assemble_preparation_preview(resolved, draft, provenance):
     saved_target = resolved.saved_target
     selected_application_id = resolved.selected_application_id
     source_intake = draft.target.intake
-    if intake is not None and source_intake not in (None, intake):
+    if (
+        intake is not None
+        and source_intake is not None
+        and intake_identity(source_intake) != intake_identity(intake)
+    ):
         return _failure("source_intake_mismatch", "The source evidence establishes another intake.")
     if saved_target is not None and any(
         getattr(saved_target, field) is not None
         and getattr(draft.target, field) is not None
-        and normalized(getattr(saved_target, field)) != normalized(getattr(draft.target, field))
+        and (
+            intake_identity(getattr(saved_target, field))
+            != intake_identity(getattr(draft.target, field))
+            if field == "intake"
+            else normalized(getattr(saved_target, field))
+            != normalized(getattr(draft.target, field))
+        )
         for field in IDENTITY_FIELDS
     ):
         return _clarify(
@@ -200,7 +216,7 @@ def assemble_preparation_preview(resolved, draft, provenance):
             "the saved target before continuing.",
             reason="scope_conflict",
         )
-    provisional = intake is None or source_intake != intake
+    provisional = intake is None or intake_identity(source_intake) != intake_identity(intake)
     if provisional:
         # Source snapshots can serve multiple applicant scopes. Give each transformed
         # draft a stable identity while preserving idempotent repeated inspections.
@@ -249,4 +265,4 @@ def assemble_preparation_preview(resolved, draft, provenance):
 
 
 def _failure(code, message, **metadata):
-    return PreparationFailure(error=PreparationError(code=code, message=message, **metadata))
+    return PreparationFailure(error=safe_error(code, **metadata))

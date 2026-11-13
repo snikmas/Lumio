@@ -26,6 +26,7 @@ from pydantic import (
 )
 
 from study_abroad.application.preparation import preview_preparation
+from study_abroad.application.preparation_contracts import intake_identity
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
 
 
@@ -151,7 +152,11 @@ class LiveProgrammeInspectionService:
             raise ResearchFailure(
                 "missing_source", "Research must include the selected source page."
             )
-        if intake is not None and draft.target.intake not in (None, intake):
+        if (
+            intake is not None
+            and draft.target.intake is not None
+            and intake_identity(draft.target.intake) != intake_identity(intake)
+        ):
             raise ResearchFailure(
                 "source_intake_mismatch", "Research does not establish the requested intake."
             )

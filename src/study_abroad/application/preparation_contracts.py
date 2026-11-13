@@ -1,9 +1,19 @@
 """Validated, client-independent programme preparation boundary."""
 
+import re
+import unicodedata
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, StrictBool
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    StrictBool,
+    field_validator,
+)
 
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
 
@@ -12,12 +22,93 @@ class ContractModel(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
 
 
+def normalize_intake(value):
+    """Accept a year/academic year or a bounded named season, term or admissions round.
+
+    Examples: 2027, 2027/28, September 2027, Fall 2027, Round 2, early admission.
+    Vague decisions and prose are not an applicant-confirmed intake.
+    """
+    value = " ".join(unicodedata.normalize("NFKC", value).split())
+    if not 1 <= len(value) <= 100:
+        raise ValueError("Supply a bounded year, season, term or admissions round.")
+    year = r"(?:19|20|21)\d{2}"
+    named = (
+        r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
+        r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|"
+        r"spring|summer|autumn|fall|winter)"
+    )
+    patterns = (
+        rf"(?:AY\s*)?{year}(?:\s*[-/]\s*(?:{year}|\d{{2}}))?",
+        rf"(?:{named}\s+{year}|{year}\s+{named})(?:\s+(?:intake|entry|admission))?",
+        rf"(?:round|term|semester|trimester)\s+[1-9](?:\s*[-,/]?\s*{year})?",
+        rf"(?:early|regular|rolling)\s+(?:admission|admissions|decision|action)(?:\s+{year})?",
+        rf"{year}年(?:[1-9]|1[0-2])月(?:入学)?",
+        rf"(?:春季|秋季)(?:\s*{year})?|{year}年?(?:春季|秋季)(?:入学)?",
+    )
+    if not any(re.fullmatch(pattern, value, re.IGNORECASE) for pattern in patterns):
+        raise ValueError(
+            "Supply a year, named intake or admissions round; choose provisional if undecided."
+        )
+    return value
+
+
+def intake_identity(value):
+    """Canonical identity for the supported grammar, without changing display text."""
+    if value is None:
+        return None
+    value = " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+    value = re.sub(r"^ay\s*(?=\d{4})", "", value)
+    value = re.sub(r"\s*[-/]\s*", "/", value)
+    academic = re.fullmatch(r"(\d{4})/(\d{2}|\d{4})", value)
+    if academic:
+        start, end = academic.groups()
+        if len(end) == 2:
+            expanded = int(start) // 100 * 100 + int(end)
+            end = str(expanded + 100 if expanded < int(start) else expanded)
+        return start + "/" + end
+    numbered = re.fullmatch(r"((?:round|term|semester|trimester) [1-9])\s*[/,]?\s*(\d{4})", value)
+    if numbered:
+        return " ".join(numbered.groups())
+    months = {
+        "jan": "january",
+        "feb": "february",
+        "mar": "march",
+        "apr": "april",
+        "jun": "june",
+        "jul": "july",
+        "aug": "august",
+        "sep": "september",
+        "sept": "september",
+        "oct": "october",
+        "nov": "november",
+        "dec": "december",
+    }
+    tokens = value.split()
+    if (
+        tokens
+        and tokens[-1] in {"intake", "entry", "admission"}
+        and any(t.isdigit() and len(t) == 4 for t in tokens)
+    ):
+        tokens.pop()
+    if len(tokens) == 2:
+        if tokens[0].isdigit() and len(tokens[0]) == 4:
+            tokens.reverse()
+        tokens[0] = months.get(tokens[0], tokens[0])
+        return " ".join(tokens)
+    return value
+
+
 class InspectProgrammeRequest(ContractModel):
     source_url: HttpUrl | None = None
     intake: NonEmptyText | None = None
     refresh: StrictBool = False
     allow_provisional: StrictBool = False
     application_id: UUID | None = None
+
+    @field_validator("intake")
+    @classmethod
+    def valid_intake(cls, value):
+        return normalize_intake(value) if value is not None else None
 
 
 class PreparationProvenance(ContractModel):
@@ -42,6 +133,7 @@ class PreparationContext(ContractModel):
 class PreparationError(ContractModel):
     code: NonEmptyText
     message: NonEmptyText
+    next_action: NonEmptyText | None = None
     previous_evidence_available: StrictBool | None = None
     cached_evidence_stale: StrictBool | None = None
 

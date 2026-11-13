@@ -110,7 +110,7 @@ def test_unknown_fixture_and_wrong_intake_return_domain_failures(tools):
     assert unknown["error"]["code"] == "source_not_found"
     data = json.loads((FIXTURES / "manchester.json").read_text())
     mismatch = registry["inspect_programme"].invoke(
-        {"source_url": data["target"]["candidate_url"], "intake": "Wrong intake"}
+        {"source_url": data["target"]["candidate_url"], "intake": "September 2028"}
     )
     assert mismatch["error"]["code"] == "source_intake_mismatch"
 

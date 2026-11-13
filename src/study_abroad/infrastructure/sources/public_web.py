@@ -16,6 +16,10 @@ from study_abroad.infrastructure.tracing import traced
 class PublicWebError(RuntimeError):
     """A safe error without response bodies, query strings or credentials."""
 
+    def __init__(self, message, *, code="source_unavailable"):
+        super().__init__(message)
+        self.code = code
+
 
 def public_url(url: str, allowed_hosts: frozenset[str]) -> tuple[str, str]:
     """Validate before DNS, including every redirect and discovered link."""
@@ -34,7 +38,9 @@ def public_url(url: str, allowed_hosts: frozenset[str]) -> tuple[str, str]:
         ):
             raise ValueError
     except (ValueError, UnicodeError):
-        raise PublicWebError("Source URL is outside the configured public HTTPS hosts.") from None
+        raise PublicWebError(
+            "Source URL is outside the configured public HTTPS hosts.", code="source_url_blocked"
+        ) from None
     return host, urldefrag(url)[0]
 
 
@@ -43,9 +49,13 @@ def _public_address(host: str) -> str:
         addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
         ips = [ipaddress.ip_address(item[4][0]) for item in addresses]
     except (OSError, ValueError):
-        raise PublicWebError("Source hostname could not be resolved.") from None
+        raise PublicWebError(
+            "Source hostname could not be resolved.", code="source_network_error"
+        ) from None
     if not ips or any(not ip.is_global for ip in ips):
-        raise PublicWebError("Source hostname resolves to a non-public address.")
+        raise PublicWebError(
+            "Source hostname resolves to a non-public address.", code="source_url_blocked"
+        )
     return str(ips[0])
 
 
@@ -140,7 +150,7 @@ class PublicWebFetcher:
         address = _public_address(host)
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise PublicWebError("Source request timed out.")
+            raise PublicWebError("Source request timed out.", code="source_timeout")
         connection = _PinnedHTTPSConnection(host, address, remaining)
         path = urlsplit(url)
         target = (path.path or "/") + (f"?{path.query}" if path.query else "")
@@ -152,7 +162,7 @@ class PublicWebFetcher:
             )
             left = deadline - time.monotonic()
             if left <= 0:
-                raise PublicWebError("Source request timed out.")
+                raise PublicWebError("Source request timed out.", code="source_timeout")
             if connection.sock is not None:
                 connection.sock.settimeout(left)
             response = connection.getresponse()
@@ -162,7 +172,7 @@ class PublicWebFetcher:
             while size <= self.max_bytes:
                 left = deadline - time.monotonic()
                 if left <= 0:
-                    raise PublicWebError("Source request timed out.")
+                    raise PublicWebError("Source request timed out.", code="source_timeout")
                 if connection.sock is not None:
                     connection.sock.settimeout(left)
                 chunk = response.read1(min(65536, self.max_bytes + 1 - size))
@@ -173,8 +183,12 @@ class PublicWebFetcher:
             if size > self.max_bytes:
                 raise PublicWebError("Source response exceeds the content limit.")
             return response.status, headers, b"".join(chunks)
+        except TimeoutError:
+            raise PublicWebError("Source request timed out.", code="source_timeout") from None
         except (OSError, http.client.HTTPException):
-            raise PublicWebError("Public source request failed.") from None
+            raise PublicWebError(
+                "Public source request failed.", code="source_network_error"
+            ) from None
         finally:
             connection.close()
 
@@ -185,7 +199,7 @@ class PublicWebFetcher:
             _, url = public_url(url, self.allowed_hosts)
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise PublicWebError("Source request timed out.")
+                raise PublicWebError("Source request timed out.", code="source_timeout")
             status, headers, body = self._request(url, remaining)
             if status in {301, 302, 303, 307, 308}:
                 location = headers.get("location")
@@ -199,7 +213,14 @@ class PublicWebFetcher:
                     ) from None
                 continue
             if status != 200:
-                raise PublicWebError("Public source returned an unsuccessful response.")
+                code = (
+                    "source_network_error"
+                    if 500 <= status <= 599
+                    else "source_access_denied"
+                    if status in {401, 403, 429}
+                    else "source_unavailable"
+                )
+                raise PublicWebError("Public source returned an unsuccessful response.", code=code)
             if headers.get("content-encoding", "identity").lower() != "identity":
                 raise PublicWebError("Compressed source responses are not supported.")
             content_type = headers.get("content-type", "").lower()

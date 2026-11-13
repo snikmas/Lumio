@@ -86,8 +86,7 @@ class ChatSessions:
                     stop_requested=lambda: self._stop_requested(identifier),
                     interrupt_after=self.interrupt_after,
                 )
-                # Keep automatic payload export off. Explicit operational tracing
-                # sends only selected names/counts through its own client.
+                # Only our explicit, redacted recorder may export chat content.
                 with tracing_context(enabled=False):
                     yield graph, {"configurable": {"thread_id": identifier}, "recursion_limit": 24}
             finally:
@@ -133,12 +132,35 @@ class ChatSessions:
     def send(self, identifier: str, message: str):
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
             raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
-        with self.tracing.turn(identifier) if self.tracing else nullcontext():
-            return self._run(identifier, message=message)
+        with (
+            self.tracing.turn(
+                identifier, inputs={"messages": [{"role": "user", "content": message}]}
+            )
+            if self.tracing
+            else nullcontext()
+        ) as trace:
+            view = self._run(identifier, message=message)
+            self._trace_reply(trace, view)
+            return view
 
     def continue_pending(self, identifier: str):
-        with self.tracing.turn(identifier) if self.tracing else nullcontext():
-            return self._run(identifier, message=None)
+        with (
+            self.tracing.turn(identifier, inputs={"action": "continue"})
+            if self.tracing
+            else nullcontext()
+        ) as trace:
+            view = self._run(identifier, message=None)
+            self._trace_reply(trace, view)
+            return view
+
+    @staticmethod
+    def _trace_reply(trace, view):
+        if trace and view["messages"]:
+            last = view["messages"][-1]
+            if last["type"] == "ai" and not last["data"].get("tool_calls"):
+                trace.output(
+                    {"messages": [{"role": "assistant", "content": last["data"]["content"]}]}
+                )
 
     def _run(self, identifier: str, *, message: str | None):
         identifier = session_id(identifier)

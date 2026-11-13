@@ -5,12 +5,17 @@ from collections.abc import Callable, Sequence
 from typing import NotRequired
 
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    SystemMessage,
+    ToolMessage,
+    convert_to_openai_messages,
+)
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from study_abroad.infrastructure.tracing import trace_step, traced
+from study_abroad.infrastructure.tracing import trace_step
 
 SYSTEM_PROMPT = """You help an applicant inspect programmes and manage saved preparation.
 Use the six supplied tools when facts or saved records are needed. Call at most
@@ -67,8 +72,7 @@ def build_chat_graph(
     by_name = {tool.name: tool for tool in tools}
     bound_model = model.bind_tools(list(tools))
 
-    @traced("agent.decision")
-    def call_model(state: ChatState):
+    def decide(state: ChatState):
         if stop_requested():
             return {"messages": [AIMessage(content="Stopped before the next model call.")]}
         steps = state.get("model_steps", 0)
@@ -100,6 +104,15 @@ def build_chat_graph(
             raise ChatError("invalid_model_response", "Model returned an invalid tool decision.")
         return {"messages": [reply], "model_steps": steps + 1}
 
+    def call_model(state: ChatState):
+        with trace_step("agent.decision") as trace:
+            if trace.capture_content:
+                trace.input({"messages": convert_to_openai_messages(state["messages"])})
+            result = decide(state)
+            if trace.capture_content:
+                trace.output({"messages": convert_to_openai_messages(result["messages"])})
+            return result
+
     def call_tool(state: ChatState, config: RunnableConfig):
         call = state["messages"][-1].tool_calls[0]
         if stop_requested():
@@ -110,7 +123,7 @@ def build_chat_graph(
                 status="error",
             )
         else:
-            with trace_step(call["name"], "tool") as trace:
+            with trace_step(call["name"], "tool", inputs=call["args"]) as trace:
                 tool_config = {
                     **config,
                     "configurable": {
@@ -121,7 +134,7 @@ def build_chat_graph(
                 response = by_name[call["name"]].invoke(
                     {**call, "type": "tool_call"}, config=tool_config
                 )
-                trace.outcome(json.loads(response.content).get("ok") is True)
+                trace.result(json.loads(response.content))
         update = {"messages": [response]}
         # Only committed/loaded authoritative records establish selection.
         if call["name"] in {"save_application", "get_application"}:

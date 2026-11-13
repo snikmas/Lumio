@@ -217,9 +217,7 @@ def test_socks_proxy_dependency_supports_sdk_initialization(monkeypatch):
 def test_turn_captures_exact_start_time_for_readback():
     created = []
     client = SimpleNamespace(
-        create_run=lambda **kwargs: created.append(kwargs),
-        update_run=lambda *args, **kwargs: None,
-        flush=lambda **kwargs: None,
+        batch_ingest_runs=lambda *, create: created.extend(create),
     )
     tracing = LangSmithTracing(client, "synthetic-tests")
     with tracing.turn(str(uuid4())):

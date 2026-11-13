@@ -2,8 +2,6 @@ import argparse
 import copy
 import json
 from concurrent.futures import ThreadPoolExecutor
-from email import policy
-from email.parser import BytesParser
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -22,25 +20,19 @@ PRIVATE = "private-applicant-identity-do-not-export"
 class RecordingClient:
     def __init__(self):
         self.created = []
-        self.updated = []
-        self.flushed = 0
+        self.batches = []
 
-    def create_run(self, **kwargs):
-        self.created.append(copy.deepcopy(kwargs))
-
-    def update_run(self, identifier, **kwargs):
-        self.updated.append(copy.deepcopy({"id": identifier, **kwargs}))
-
-    def flush(self, **kwargs):
-        self.flushed += 1
+    def batch_ingest_runs(self, *, create):
+        self.batches.append(copy.deepcopy(create))
+        self.created.extend(copy.deepcopy(create))
 
 
-def runtime(path, client):
+def runtime(path, client, *, capture_content=False):
     return create_chat_runtime(
         workspace=path,
         provider="fixture",
         fixtures=FIXTURES,
-        tracing=LangSmithTracing(client, "synthetic-tests"),
+        tracing=LangSmithTracing(client, "synthetic-tests", capture_content=capture_content),
     )
 
 
@@ -64,10 +56,14 @@ def test_real_chat_trace_groups_turns_and_tools_without_exporting_content(tmp_pa
     assert all(run["trace_id"] in roots for run in client.created)
     assert all(run["extra"]["metadata"]["thread_id"] == identifier for run in client.created)
     assert all(run["inputs"] == {} for run in client.created)
-    exported = json.dumps([client.created, client.updated], default=str)
+    exported = json.dumps(client.created, default=str)
     for private in (PRIVATE, URL, "National University", saved["selected_application_id"]):
         assert private not in exported
-    assert client.flushed == 3
+    assert len(client.batches) == 3
+    inspected = next(run for run in client.created if run["name"] == "inspect_programme")
+    outcome = inspected["outputs"]
+    assert outcome["source_mode"] == "fixture" and outcome["evidence_count"] == 4
+    assert outcome["requirements_count"] == 1 and outcome["saved"] is False
 
 
 def test_nested_provider_and_fetch_traces_include_reported_usage_only(tmp_path, monkeypatch):
@@ -106,32 +102,28 @@ def test_nested_provider_and_fetch_traces_include_reported_usage_only(tmp_path, 
             ) == {"answer": PRIVATE}
     llm = next(run for run in client.created if run["run_type"] == "llm")
     assert llm["extra"]["metadata"]["ls_model_name"] == "deepseek-flash"
-    usage = next(run for run in client.updated if run["id"] == llm["id"])["extra"]["metadata"][
-        "usage_metadata"
-    ]
+    usage = llm["extra"]["metadata"]["usage_metadata"]
     assert usage["input_tokens"] == 14 and usage["total_tokens"] == 19
     assert "source.fetch" in {run["name"] for run in client.created}
-    assert PRIVATE not in json.dumps([client.created, client.updated], default=str)
+    assert PRIVATE not in json.dumps(client.created, default=str)
 
 
 def test_tool_failure_and_exception_are_visible_without_raw_details(tmp_path):
     client = RecordingClient()
     service = runtime(tmp_path, client)
     identifier = service.create()["session_id"]
-    service.send(identifier, "inspect https://example.edu/" + PRIVATE)
+    service.send(identifier, "inspect https://example.edu/" + PRIVATE + " --provisional")
     tool = next(run for run in client.created if run["name"] == "inspect_programme")
-    assert (
-        next(run for run in client.updated if run["id"] == tool["id"])["error"]
-        == "operation_failed"
-    )
+    assert tool["error"] == "source_not_found"
+    assert tool["extra"]["metadata"]["error_code"] == "source_not_found"
     with pytest.raises(RuntimeError, match=PRIVATE), service.tracing.turn(identifier):
         raise RuntimeError(PRIVATE)
-    assert PRIVATE not in json.dumps(client.updated, default=str)
+    assert PRIVATE not in json.dumps(client.created, default=str)
 
 
 def test_trace_outage_does_not_repeat_or_discard_saved_application(tmp_path, caplog):
     class Broken(RecordingClient):
-        def create_run(self, **kwargs):
+        def batch_ingest_runs(self, **kwargs):
             raise RuntimeError(PRIVATE)
 
     service = runtime(tmp_path, Broken())
@@ -222,7 +214,7 @@ def test_template_environment_defaults_choose_project_and_region(monkeypatch):
     monkeypatch.setattr(LangSmithTracing, "verify", lambda self: "synthetic-test")
     run_tracing_check(arguments)
     assert options["api_url"] == "https://eu.api.smith.langchain.com"
-    assert client.created[0]["project_name"] == "configured-project"
+    assert client.created[0]["session_name"] == "configured-project"
 
 
 def test_actual_sdk_wire_payload_omits_ambient_and_private_content(monkeypatch):
@@ -249,10 +241,7 @@ def test_actual_sdk_wire_payload_omits_ambient_and_private_content(monkeypatch):
     for request in requests:
         payload = request["request_kwargs"]
         data = payload["data"]
-        data = data if isinstance(data, bytes) else data.to_bytes()
-        headers = ("Content-Type: " + payload["headers"]["Content-Type"] + "\r\n\r\n").encode()
-        message = BytesParser(policy=policy.default).parsebytes(headers + data)
-        parts.extend(json.loads(part.get_payload(decode=True)) for part in message.iter_parts())
+        parts.extend(json.loads(data)["post"])
     serialized = json.dumps(parts)
     assert parts and "deepseek.complete" in serialized and "usage_metadata" in serialized
     assert PRIVATE not in serialized and "synthetic-test-value" not in serialized

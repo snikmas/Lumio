@@ -15,6 +15,7 @@ from study_abroad.infrastructure.persistence.models import (
     PreparationActionRow,
     PreparationArtifactRow,
     PreparationBindingRow,
+    PreparationStageRow,
     PreparationWorkflowRow,
 )
 from study_abroad.infrastructure.persistence.workflow import (
@@ -142,6 +143,65 @@ class PreparationTransaction(WorkflowTransaction):
                 payload=artifact.model_dump(mode="json"),
             )
         )
+        self.session.flush()
+
+    def stages(self, workflow):
+        from study_abroad.application.preparation_stages import StageArtifact
+
+        rows = self.session.scalars(
+            select(PreparationStageRow).where(
+                PreparationStageRow.workflow_id == workflow.workflow_id,
+                PreparationStageRow.generation == workflow.request_revision,
+            )
+        ).all()
+        result = {}
+        for row in rows:
+            try:
+                artifact = StageArtifact.model_validate(row.payload)
+            except ValidationError:
+                raise PreparationWorkflowError(
+                    "stage_artifact_unavailable", "Preserved stage content is invalid."
+                ) from None
+            if (
+                artifact.artifact_id,
+                artifact.workflow_id,
+                artifact.chat_id,
+                artifact.generation,
+                artifact.stage,
+            ) != (
+                row.artifact_id,
+                workflow.workflow_id,
+                workflow.chat_id,
+                row.generation,
+                row.stage,
+            ):
+                raise PreparationWorkflowError(
+                    "stage_artifact_unavailable", "Stage ownership or generation is inconsistent."
+                )
+            result[artifact.stage] = artifact
+        return result
+
+    def put_stage(self, artifact):
+        from study_abroad.application.preparation_stages import StageArtifact
+
+        artifact = StageArtifact.model_validate(artifact.model_dump())
+        self.load(artifact.chat_id, artifact.workflow_id)
+        row = self.session.get(PreparationStageRow, artifact.artifact_id)
+        if row is None:
+            row = PreparationStageRow(
+                artifact_id=artifact.artifact_id,
+                workflow_id=artifact.workflow_id,
+                generation=artifact.generation,
+                stage=artifact.stage,
+            )
+            self.session.add(row)
+        elif (
+            row.workflow_id != artifact.workflow_id
+            or row.generation != artifact.generation
+            or row.stage != artifact.stage
+        ):
+            raise PreparationWorkflowError("stage_artifact_unavailable", "Stage identity mismatch.")
+        row.payload = artifact.model_dump(mode="json")
         self.session.flush()
 
     def action(self, chat_id: UUID, action_id: str, fingerprint: str):

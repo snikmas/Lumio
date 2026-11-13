@@ -170,8 +170,8 @@ class FixtureChatModel(BaseChatModel):
         if verb in {"return", "continue", "activate"} and rest.strip():
             selector = rest.removeprefix("to ").strip()
             return ("preparation_workflow", {"action": "activate", "selector": selector}), None
-        if verb == "retry":
-            return ("preparation_workflow", {"action": "retry", **identity}), None
+        if verb in {"retry", "refresh", "continue"}:
+            return ("preparation_workflow", {"action": verb, **identity}), None
         pending = summary.get("pending_clarification")
         if (
             pending

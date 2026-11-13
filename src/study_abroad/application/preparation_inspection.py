@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from typing import Any
 from uuid import UUID, uuid5
 
-from pydantic import TypeAdapter, ValidationError
+from pydantic import HttpUrl, TypeAdapter, ValidationError
 
 from study_abroad.application.errors import (
     ApplicationNotFound,
@@ -15,6 +15,7 @@ from study_abroad.application.errors import (
 )
 from study_abroad.application.preparation import inspect_programme, preview_preparation
 from study_abroad.application.preparation_contracts import (
+    ContractModel,
     InspectProgrammeRequest,
     PreparationClarification,
     PreparationClarificationData,
@@ -32,18 +33,19 @@ from study_abroad.application.target_resolution import (
     independently_owned_draft,
     normalized,
 )
-from study_abroad.domain.models import NextAction, PreparationState
+from study_abroad.domain.models import NextAction, PreparationState, ProgrammeTarget
 
 
-def prepare_programme(
-    request: InspectProgrammeRequest | Mapping[str, Any],
-    *,
-    source_adapter=None,
-    inspection_service=None,
-    repository=None,
-    selected_application_id: UUID | None = None,
-) -> PreparationResult:
-    """Inspect an explicit scope without changing applications or selected context."""
+class ResolvedPreparation(ContractModel):
+    request: InspectProgrammeRequest
+    source_url: HttpUrl
+    intake: str | None
+    saved_target: ProgrammeTarget | None = None
+    selected_application_id: UUID | None = None
+
+
+def resolve_preparation(request, *, repository=None, selected_application_id=None):
+    """Resolve requested scope before any source or provider dispatch."""
     try:
         request = InspectProgrammeRequest.model_validate(
             request.model_dump(warnings=False)
@@ -53,18 +55,6 @@ def prepare_programme(
         selected_application_id = TypeAdapter(UUID | None).validate_python(selected_application_id)
     except ValidationError:
         return _failure("invalid_arguments", "Arguments do not match the input schema.")
-
-    def clarify(fields, question, *, reason="missing_scope"):
-        return PreparationClarification(
-            data=PreparationClarificationData(
-                fields=fields,
-                reason=reason,
-                question=question,
-                application_id=request.application_id,
-                selected_application_id=selected_application_id,
-            ),
-            error=PreparationError(code="clarification_required", message=question),
-        )
 
     url, intake = request.source_url, request.intake
     saved_target = None
@@ -84,7 +74,9 @@ def prepare_programme(
         if intake is not None and target.intake is not None and intake != target.intake:
             conflicts.append("intake")
         if conflicts:
-            return clarify(
+            return _clarify(
+                request,
+                selected_application_id,
                 conflicts,
                 "The supplied scope differs from the saved application. Should this be a "
                 "separate inspection or a recheck of the saved scope? URL relation is unverified.",
@@ -106,7 +98,46 @@ def prepare_programme(
                 "Which intake are you targeting (for example, September 2027)? "
                 "If you are not sure yet, choose a provisional inspection with intake undecided."
             )
-        return clarify(missing, " ".join(questions))
+        return _clarify(request, selected_application_id, missing, " ".join(questions))
+    return ResolvedPreparation(
+        request=request,
+        source_url=url,
+        intake=intake,
+        saved_target=saved_target,
+        selected_application_id=selected_application_id,
+    )
+
+
+def _clarify(request, selected_application_id, fields, question, *, reason="missing_scope"):
+    return PreparationClarification(
+        data=PreparationClarificationData(
+            fields=fields,
+            reason=reason,
+            question=question,
+            application_id=request.application_id,
+            selected_application_id=selected_application_id,
+        ),
+        error=PreparationError(code="clarification_required", message=question),
+    )
+
+
+def prepare_programme(
+    request: InspectProgrammeRequest | Mapping[str, Any],
+    *,
+    source_adapter=None,
+    inspection_service=None,
+    repository=None,
+    selected_application_id: UUID | None = None,
+) -> PreparationResult:
+    """Compose the same reusable resolution and preview validation operations."""
+    resolved = resolve_preparation(
+        request,
+        repository=repository,
+        selected_application_id=selected_application_id,
+    )
+    if not isinstance(resolved, ResolvedPreparation):
+        return resolved
+    request, url, intake = resolved.request, resolved.source_url, resolved.intake
     try:
         if inspection_service is not None:
             result = inspection_service.inspect(str(url), intake, refresh=request.refresh)
@@ -142,6 +173,15 @@ def prepare_programme(
         return _failure("source_not_found", "The selected source is unavailable.")
     except ValidationError:
         return _failure("invalid_research", "Research returned invalid structured records.")
+    return assemble_preparation_preview(resolved, draft, provenance)
+
+
+def assemble_preparation_preview(resolved, draft, provenance):
+    """Apply B1 evidence scope rules to an already inspected, unsaved candidate."""
+    request = resolved.request
+    url, intake = resolved.source_url, resolved.intake
+    saved_target = resolved.saved_target
+    selected_application_id = resolved.selected_application_id
     source_intake = draft.target.intake
     if intake is not None and source_intake not in (None, intake):
         return _failure("source_intake_mismatch", "The source evidence establishes another intake.")
@@ -151,7 +191,9 @@ def prepare_programme(
         and normalized(getattr(saved_target, field)) != normalized(getattr(draft.target, field))
         for field in IDENTITY_FIELDS
     ):
-        return clarify(
+        return _clarify(
+            request,
+            selected_application_id,
             ["application_id"],
             "The source identifies a target that differs from the saved application. "
             "The saved record is unchanged. Inspect this source separately or verify "

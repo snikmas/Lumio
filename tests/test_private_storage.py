@@ -317,3 +317,45 @@ def test_uncertain_registration_keeps_copy_and_recovers_on_next_registration(
             saved = tx.list("document", Document)
         assert len(saved) == 1 + int(actually_committed)
         assert len(list(service.documents.originals.iterdir())) == len(saved)
+
+
+def test_permission_checks_preserve_live_sqlite_writer_lock(tmp_path):
+    import sqlite3
+    import subprocess
+    import sys
+
+    from study_abroad.infrastructure.private_files import private_existing_file
+
+    path = tmp_path / "locked.sqlite3"
+    owner = sqlite3.connect(path, isolation_level=None)
+    try:
+        owner.execute("CREATE TABLE lock_proof (value INTEGER)")
+        owner.execute("BEGIN IMMEDIATE")
+        private_existing_file(path)
+        assert owner.in_transaction
+        child = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                """
+import sqlite3, sys
+connection = sqlite3.connect(sys.argv[1], timeout=0)
+try:
+    connection.execute("BEGIN IMMEDIATE")
+except sqlite3.OperationalError as error:
+    assert "locked" in str(error)
+    print("writer remains locked")
+else:
+    raise SystemExit("permission check released another connection's lock")
+""",
+                str(path),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        assert child.returncode == 0, child.stderr
+        assert child.stdout.strip() == "writer remains locked"
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    finally:
+        owner.close()

@@ -45,6 +45,10 @@ def run_migrations() -> None:
                     target_metadata=target_metadata,
                     render_as_batch=True,
                     compare_type=True,
+                    # The engine explicitly begins SQLite transactions, including
+                    # DDL. Keep the revision read and the whole migration chain
+                    # under one writer reservation, not one transaction per step.
+                    transactional_ddl=True,
                     render_item=render_item,
                 )
                 with context.begin_transaction():

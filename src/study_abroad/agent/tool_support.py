@@ -7,19 +7,30 @@ from typing import Any
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel
 
+from study_abroad.application.preparation_contracts import PreparationError, PreparationFailure
+
 
 def _invalid_arguments(_error: Exception) -> str:
     # LangChain's validation-error hook returns text, including for direct invoke.
     # Do not stringify ValidationError: it may contain applicant data or secrets.
-    return json.dumps(
-        {
-            "ok": False,
-            "error": {
-                "code": "invalid_arguments",
-                "message": "Arguments do not match this tool's input schema.",
-            },
-        }
-    )
+    return PreparationFailure(
+        error=PreparationError(
+            code="invalid_arguments",
+            message="Arguments do not match the input schema.",
+        )
+    ).model_dump_json()
+
+
+class NormalizedStructuredTool(StructuredTool):
+    """Direct callers and graph callers receive the same structured error payload."""
+
+    def invoke(self, input, config=None, **kwargs):
+        result = super().invoke(input, config=config, **kwargs)
+        return json.loads(result) if isinstance(result, str) else result
+
+    async def ainvoke(self, input, config=None, **kwargs):
+        result = await super().ainvoke(input, config=config, **kwargs)
+        return json.loads(result) if isinstance(result, str) else result
 
 
 def make_tool(
@@ -30,7 +41,7 @@ def make_tool(
     func: Callable[..., Any],
 ) -> StructuredTool:
     """Keep infrastructure dependencies in closures, outside model arguments."""
-    return StructuredTool.from_function(
+    return NormalizedStructuredTool.from_function(
         func=func,
         name=name,
         description=description,

@@ -1,6 +1,7 @@
 """Chat model adapters: an explicit offline fixture and the selected subscription."""
 
 import json
+import shlex
 from typing import Any
 from uuid import uuid4
 
@@ -116,7 +117,8 @@ class DeepSeekChatModel(SubscriptionChatModel):
 class FixtureChatModel(BaseChatModel):
     """Deterministic test/demo model, not a live conversational-model claim.
 
-    Commands: inspect URL, preview, save, list, get ID, status [ID]. Every action
+    Commands: inspect URL --intake 'September 2027' (or --provisional),
+    preview, save, list, get ID, status [ID]. Every action
     goes through the same graph and StructuredTool calls as subscription mode.
     """
 
@@ -138,6 +140,8 @@ class FixtureChatModel(BaseChatModel):
                 answer = f"[fixture] Tool failed: {result['error']['code']}."
                 if result["error"]["code"] == "target_choice_required":
                     answer += " " + result["error"]["message"]
+                elif result.get("kind") == "clarification":
+                    answer = "[fixture] " + result["data"]["question"]
             elif latest.name == "save_application":
                 answer = f"[fixture] Saved application {result['data']['application_id']}."
             elif latest.name == "list_applications":
@@ -147,15 +151,47 @@ class FixtureChatModel(BaseChatModel):
                 )
             elif latest.name in {"inspect_programme", "preview_preparation"}:
                 answer = "[fixture] Unsaved preparation available. Use 'save' to store it."
+                if latest.name == "inspect_programme":
+                    target = result["data"]["draft"]["target"]
+                    context = result["data"]["context"]
+                    answer += f" Programme: {target['programme'] or 'unestablished'}."
+                    answer += f" Requested intake: {context['requested_intake'] or 'undecided'}."
+                    if context["provisional"]:
+                        answer += " This preview remains provisional."
+                    if context["selected_application_id"]:
+                        answer += (
+                            " Selected application remains "
+                            f"{context['selected_application_id']}; inspection has not changed it."
+                        )
             else:
                 answer = "[fixture] " + json.dumps(result["data"], ensure_ascii=False)
         elif isinstance(latest, HumanMessage):
             text = latest.content.strip()
             verb, _, rest = text.partition(" ")
             verb = verb.casefold()
-            answer = "[fixture] Commands: inspect URL, preview, save, list, get ID, status [ID]."
-            if verb == "inspect" and rest:
-                call = ("inspect_programme", {"source_url": rest.strip()})
+            answer = (
+                "[fixture] Commands: inspect URL --intake 'September 2027' "
+                "(or --provisional), preview, save, list, get ID, status [ID]."
+            )
+            if verb == "inspect":
+                try:
+                    tokens = shlex.split(rest)
+                    arguments = {}
+                    while tokens:
+                        token = tokens.pop(0)
+                        if token == "--intake":
+                            arguments["intake"] = tokens.pop(0)
+                        elif token == "--provisional":
+                            arguments["allow_provisional"] = True
+                        elif token == "--application":
+                            arguments["application_id"] = tokens.pop(0)
+                        elif token.startswith("--") or "source_url" in arguments:
+                            raise ValueError
+                        else:
+                            arguments["source_url"] = token
+                    call = ("inspect_programme", arguments)
+                except (ValueError, IndexError):
+                    answer = "[fixture] Use inspect URL --intake 'September 2027' or --provisional."
             elif verb in {"preview", "save"}:
                 draft = None
                 for message in reversed(messages[:-1]):
@@ -193,6 +229,76 @@ class FixtureChatModel(BaseChatModel):
                     )
                 elif verb == "status":
                     call = ("list_applications", {})
+            elif verb not in {
+                "preview",
+                "save",
+                "get",
+                "status",
+                "list",
+                "help",
+                "quit",
+                "exit",
+                "stop",
+                "cancel",
+                "continue",
+                "new",
+                "rename",
+                "history",
+            } and not verb.startswith("/"):
+                # Only a most-recent clarification permits a bounded scope answer.
+                for previous in reversed(messages[:-1]):
+                    if isinstance(previous, ToolMessage) and previous.name == "inspect_programme":
+                        outcome = json.loads(previous.content)
+                        if outcome.get("kind") != "clarification":
+                            break
+                        pending = next(
+                            (
+                                c["args"]
+                                for m in reversed(messages[:-1])
+                                if isinstance(m, AIMessage)
+                                for c in m.tool_calls
+                                if c["id"] == previous.tool_call_id
+                            ),
+                            None,
+                        )
+                        fields = outcome["data"]["fields"]
+                        reason = outcome["data"]["reason"]
+                        reply = text.casefold()
+                        if pending is not None and reason == "scope_conflict":
+                            if reply == "recheck saved scope":
+                                call = (
+                                    "inspect_programme",
+                                    {
+                                        "application_id": pending["application_id"],
+                                        "refresh": pending.get("refresh", False),
+                                    },
+                                )
+                            elif reply == "separate inspection":
+                                arguments = dict(pending)
+                                arguments.pop("application_id", None)
+                                call = ("inspect_programme", arguments)
+                            else:
+                                answer = (
+                                    "[fixture] Choose 'recheck saved scope' or "
+                                    "'separate inspection'."
+                                )
+                        elif pending is not None and fields == ["intake"]:
+                            arguments = dict(pending)
+                            if reply in {"not sure", "i don't know", "unsure"}:
+                                arguments.pop("intake", None)
+                                arguments["allow_provisional"] = True
+                            else:
+                                arguments["intake"] = text
+                            call = ("inspect_programme", arguments)
+                        elif (
+                            pending is not None
+                            and "source_url" in fields
+                            and text.startswith(("https://", "http://"))
+                        ):
+                            call = ("inspect_programme", {**pending, "source_url": text})
+                        break
+                    if isinstance(previous, ToolMessage):
+                        break
         else:
             answer = "[fixture] Waiting for a request."
         reply = (

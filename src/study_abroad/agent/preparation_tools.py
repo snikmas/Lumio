@@ -3,24 +3,24 @@
 from collections.abc import Callable
 from uuid import UUID
 
+from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
-from pydantic import BaseModel, ConfigDict, HttpUrl, model_validator
+from pydantic import BaseModel, ConfigDict, model_validator
 
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application import preparation
 from study_abroad.application.errors import (
     ApplicationStorageError,
     DraftConflict,
-    SourceIntakeMismatch,
-    SourceNotFound,
     WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
+from study_abroad.application.preparation_contracts import InspectProgrammeRequest
+from study_abroad.application.preparation_inspection import prepare_programme
 from study_abroad.application.programme_inspection import (
     LiveProgrammeInspectionService,
-    ResearchFailure,
 )
-from study_abroad.domain.models import ApplicationDraft, NonEmptyText
+from study_abroad.domain.models import ApplicationDraft
 from study_abroad.domain.workflow import TargetResolution
 
 
@@ -28,10 +28,8 @@ class ToolArguments(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True, strict=True)
 
 
-class InspectProgrammeArguments(ToolArguments):
-    source_url: HttpUrl
-    intake: NonEmptyText | None = None
-    refresh: bool = False
+class InspectProgrammeArguments(InspectProgrammeRequest):
+    """Use the same inspection schema for direct callers and the model tool."""
 
 
 class DraftArguments(ToolArguments):
@@ -64,40 +62,28 @@ def build_preparation_tools(
     if source_adapter is None and inspection_service is None:
         raise ValueError("Inspection needs an explicitly selected source service.")
 
-    def inspect_programme(source_url: HttpUrl, intake=None, refresh=False):
-        try:
-            if inspection_service is not None:
-                result = inspection_service.inspect(str(source_url), intake, refresh=refresh)
-                data = result.model_dump(mode="json")
-            else:
-                draft = preparation.inspect_programme(
-                    str(source_url), intake, source_adapter=source_adapter
-                )
-                data = {
-                    "draft": draft.model_dump(mode="json"),
-                    "provenance": {
-                        "mode": "fixture",
-                        "reused": False,
-                        "requested_intake": intake,
-                        "checked_at": min(
-                            (e.checked_at.isoformat() for e in draft.evidence), default=None
-                        ),
-                        "warnings": ["Fixture inspection does not fetch current web evidence."],
-                        "requirements_exhaustive": False,
-                    },
-                }
-            return {"ok": True, "data": {**data, "saved": False}}
-        except SourceNotFound:
-            return _failure("source_not_found", "No source supports this programme URL.")
-        except SourceIntakeMismatch:
-            return _failure(
-                "source_intake_mismatch", "Source does not establish the requested intake."
-            )
-        except ResearchFailure as error:
-            return {
-                "ok": False,
-                "error": {"code": error.code, "message": str(error), **error.metadata},
-            }
+    def inspect_programme(
+        config: RunnableConfig,
+        source_url=None,
+        intake=None,
+        refresh=False,
+        allow_provisional=False,
+        application_id=None,
+    ):
+        selected = config.get("configurable", {}).get("selected_application_id")
+        return prepare_programme(
+            InspectProgrammeRequest(
+                source_url=source_url,
+                intake=intake,
+                refresh=refresh,
+                allow_provisional=allow_provisional,
+                application_id=application_id,
+            ),
+            repository=repository,
+            source_adapter=source_adapter,
+            inspection_service=inspection_service,
+            selected_application_id=selected,
+        ).model_dump(mode="json")
 
     def preview_preparation(draft: ApplicationDraft):
         validated = preparation.preview_preparation(draft)
@@ -163,7 +149,11 @@ def build_preparation_tools(
         make_tool(
             name="inspect_programme",
             description=(
-                "Inspect one selected programme URL and optional intake; return an unsaved "
+                "Inspect an explicit programme URL and intake; missing scope asks for "
+                "clarification. "
+                "Use allow_provisional=true only after explicit applicant uncertainty. "
+                "Use application_id only for an explicitly requested saved-scope recheck. "
+                "Return an unsaved "
                 "sourced draft. Fixture mode never fetches the web. Live mode can reuse "
                 "fresh evidence; use refresh=true for preparation/review rechecks."
             ),

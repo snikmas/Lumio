@@ -210,7 +210,7 @@ def test_malformed_source_redirect_returns_safe_tool_failure(monkeypatch):
         LiveProgrammeResearch(fetcher=fetcher, client=client, allow_search=False)
     )
     tool = build_preparation_tools(repository=object(), inspection_service=service)[0]
-    result = tool.invoke({"source_url": URL})
+    result = tool.invoke({"source_url": URL, "allow_provisional": True})
     assert result["ok"] is False
     assert result["error"]["code"] == "source_unavailable"
     assert "private-body" not in str(result)

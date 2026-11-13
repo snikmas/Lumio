@@ -56,7 +56,9 @@ def complete_fixture(tmp_path, draft):
 
 
 CREATE = """
-draft = service.inspect_programme('https://example.invalid/msc', 'September 2027')
+draft = service.inspect_programme(
+    'https://example.invalid/msc', 'September 2027'
+).data.draft
 preview = service.preview_preparation(draft)
 assert preview == draft and preview is not draft
 assert service.list_applications() == []
@@ -208,7 +210,9 @@ def test_failed_save_rolls_back_and_fresh_process_retry_is_idempotent(tmp_path, 
         from sqlalchemy import event
         from sqlalchemy.exc import OperationalError
         from study_abroad.application.errors import ApplicationStorageError
-        draft = service.inspect_programme('https://example.invalid/msc')
+        draft = service.inspect_programme(
+            'https://example.invalid/msc', 'September 2027'
+        ).data.draft
         (workspace / 'retry-draft.json').write_text(draft.model_dump_json())
         def disk_full(connection):
             raise OperationalError('COMMIT', {}, sqlite3.OperationalError('synthetic disk full'))
@@ -325,7 +329,7 @@ class OfflineUnavailable(FixtureChatModel):
 service.model = OfflineUnavailable()
 identifier = service.create()['session_id']
 try:
-    service.send(identifier, 'inspect https://example.invalid/msc')
+    service.send(identifier, "inspect https://example.invalid/msc --intake 'September 2027'")
 except ChatError as error:
     assert error.code == 'subscription_model_unavailable'
 else:
@@ -372,7 +376,8 @@ application_id = done['selected_application_id']
 for command in ['preview', 'list', 'get ' + application_id, 'status ' + application_id]:
     assert service.send(identifier, command)['pending'] == []
 service.interrupt_after = ['model']
-assert service.send(identifier, 'inspect https://example.invalid/msc')['pending'] == ['tools']
+pending = service.send(identifier, "inspect https://example.invalid/msc --intake 'September 2027'")
+assert pending['pending'] == ['tools']
 print(json.dumps({'application_id': application_id}))
 """,
         data,

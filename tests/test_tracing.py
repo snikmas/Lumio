@@ -51,7 +51,7 @@ def test_real_chat_trace_groups_turns_and_tools_without_exporting_content(tmp_pa
     service = runtime(tmp_path, client)
     identifier = service.create(PRIVATE)["session_id"]
     service.send(identifier, PRIVATE)
-    service.send(identifier, f"inspect {URL}")
+    service.send(identifier, f"inspect {URL} --provisional")
     saved = service.send(identifier, "save")
     assert saved["selected_application_id"]
     names = [run["name"] for run in client.created]
@@ -136,7 +136,7 @@ def test_trace_outage_does_not_repeat_or_discard_saved_application(tmp_path, cap
 
     service = runtime(tmp_path, Broken())
     identifier = service.create()["session_id"]
-    service.send(identifier, f"inspect {URL}")
+    service.send(identifier, f"inspect {URL} --provisional")
     saved = service.send(identifier, "save")
     assert len(service.applications.list()) == 1
     assert service.applications.get(UUID(saved["selected_application_id"])).application_id

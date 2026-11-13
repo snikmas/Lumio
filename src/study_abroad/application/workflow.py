@@ -25,6 +25,8 @@ from uuid import UUID
 
 from study_abroad.application import preparation
 from study_abroad.application.errors import ApplicationStorageError, DraftConflict, WorkflowConflict
+from study_abroad.application.preparation_contracts import PreparationResult
+from study_abroad.application.preparation_inspection import prepare_programme
 from study_abroad.application.target_resolution import (
     CORE_FIELDS,
     IDENTITY_FIELDS,
@@ -151,7 +153,37 @@ class WorkflowService:
     def compare_opportunities(self, opportunity_ids):
         return self.catalogue.compare(opportunity_ids)
 
-    def inspect_programme(self, source_url, intake=None, *, refresh=False):
+    def inspect_programme(
+        self,
+        source_url=None,
+        intake=None,
+        *,
+        refresh=False,
+        allow_provisional=False,
+        application_id=None,
+        selected_application_id=None,
+    ) -> PreparationResult:
+        """Return an unsaved preview, targeted clarification, or structured failure.
+
+        application_id explicitly requests an existing application's scope. Selection
+        alone is context and never redirects an independent inspection to that record.
+        """
+        return prepare_programme(
+            {
+                "source_url": source_url,
+                "intake": intake,
+                "refresh": refresh,
+                "allow_provisional": allow_provisional,
+                "application_id": application_id,
+            },
+            source_adapter=self.source_adapter,
+            inspection_service=self.inspection_service,
+            repository=self.applications,
+            selected_application_id=selected_application_id,
+        )
+
+    def _inspect_programme_draft(self, source_url, intake=None, *, refresh=False):
+        """Strict source recheck for existing durable refresh operations."""
         if self.inspection_service is not None:
             return self.inspection_service.inspect(source_url, intake, refresh=refresh).draft
         return preparation.inspect_programme(source_url, intake, source_adapter=self.source_adapter)
@@ -730,7 +762,7 @@ class WorkflowService:
         attempted_at = self.clock()
         # Network/parse outside the write transaction; recheck pause/version before applying.
         try:
-            refreshed = self.inspect_programme(
+            refreshed = self._inspect_programme_draft(
                 str(before.draft.target.candidate_url), before.draft.target.intake, refresh=True
             )
         except Exception as error:

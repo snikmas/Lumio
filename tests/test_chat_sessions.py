@@ -23,7 +23,7 @@ def runtime(path):
 def test_chat_messages_selection_and_tool_results_survive_reopen(tmp_path):
     first = runtime(tmp_path)
     identifier = first.create("My preparation")["session_id"]
-    inspected = first.send(identifier, f"inspect {URL}")
+    inspected = first.send(identifier, f"inspect {URL} --provisional")
     assert [m["type"] for m in inspected["messages"]] == ["human", "ai", "tool", "ai"]
     assert inspected["selected_application_id"] is None
     assert not (tmp_path / "applications.sqlite3").exists()
@@ -46,7 +46,7 @@ def test_chat_messages_selection_and_tool_results_survive_reopen(tmp_path):
 def test_new_chat_has_no_messages_selection_or_inherited_draft(tmp_path):
     service = runtime(tmp_path)
     old = service.create()["session_id"]
-    service.send(old, f"inspect {URL}")
+    service.send(old, f"inspect {URL} --provisional")
     saved = service.send(old, "save")
     fresh = service.create()["session_id"]
     assert fresh != old
@@ -64,7 +64,7 @@ def test_equivalent_session_ids_share_checkpoint_selection_and_consent(tmp_path)
     service = runtime(tmp_path)
     identifier = service.create()["session_id"]
     alias = identifier.replace("-", "").upper()
-    service.send(alias, f"inspect {URL}")
+    service.send(alias, f"inspect {URL} --provisional")
     saved = service.send(alias, "save")
     application_id = saved["selected_application_id"]
     assert service.select(alias, application_id)["selected_application_id"] == application_id
@@ -81,7 +81,7 @@ def test_pending_tool_is_not_replayed_by_view_or_new_message(tmp_path):
     service = runtime(tmp_path)
     service.interrupt_after = ["model"]
     identifier = service.create()["session_id"]
-    pending = service.send(identifier, f"inspect {URL}")
+    pending = service.send(identifier, f"inspect {URL} --provisional")
     assert pending["pending"] == ["tools"]
     reopened = runtime(tmp_path)
     assert reopened.view(identifier)["messages"] == pending["messages"]
@@ -97,7 +97,7 @@ def test_pending_tool_is_not_replayed_by_view_or_new_message(tmp_path):
 def test_stop_discards_pending_call_and_allows_next_turn(tmp_path):
     service = runtime(tmp_path)
     identifier = service.create()["session_id"]
-    service.send(identifier, f"inspect {URL}")
+    service.send(identifier, f"inspect {URL} --provisional")
     service.interrupt_after = ["model"]
     assert service.send(identifier, "save")["pending"] == ["tools"]
     stopped = runtime(tmp_path).stop(identifier)
@@ -117,12 +117,12 @@ def test_provider_failure_preserves_input_for_explicit_retry(tmp_path):
     service.model = Unavailable()
     identifier = service.create()["session_id"]
     with pytest.raises(ChatError) as error:
-        service.send(identifier, f"inspect {URL}")
+        service.send(identifier, f"inspect {URL} --provisional")
     assert error.value.code == "subscription_model_unavailable"
     pending = runtime(tmp_path).view(identifier)
     assert pending["pending"] == ["model"]
     assert len(pending["messages"]) == 1
-    assert pending["messages"][0]["data"]["content"] == f"inspect {URL}"
+    assert pending["messages"][0]["data"]["content"] == f"inspect {URL} --provisional"
     done = runtime(tmp_path).continue_pending(identifier)
     assert done["pending"] == []
     assert len([m for m in done["messages"] if m["type"] == "human"]) == 1
@@ -153,12 +153,12 @@ def test_cloud_context_consent_is_session_scoped_and_rechecked_before_tools(tmp_
     service.model = Revoke()
     identifier = service.create()["session_id"]
     with pytest.raises(ChatError) as error:
-        service.send(identifier, f"inspect {URL}")
+        service.send(identifier, f"inspect {URL} --provisional")
     assert error.value.code == "cloud_consent_required"
     assert service.view(identifier)["messages"] == []
     service.consent(identifier, granted=True)
     with pytest.raises(ChatError) as error:
-        service.send(identifier, f"inspect {URL}")
+        service.send(identifier, f"inspect {URL} --provisional")
     assert error.value.code == "cloud_consent_required"
     assert service.view(identifier)["pending"] == ["tools"]
     assert not any(m["type"] == "tool" for m in service.view(identifier)["messages"])
@@ -178,7 +178,7 @@ def test_session_lock_prevents_concurrent_turns_without_appending_messages(tmp_p
 def test_checkpoint_files_and_sidecars_are_private(tmp_path):
     service = runtime(tmp_path)
     identifier = service.create()["session_id"]
-    service.send(identifier, f"inspect {URL}")
+    service.send(identifier, f"inspect {URL} --provisional")
     for path in (tmp_path / "chats").rglob("*"):
         expected = 0o700 if path.is_dir() else 0o600
         assert stat.S_IMODE(path.stat().st_mode) == expected, path
@@ -232,7 +232,7 @@ from study_abroad.application.workflow import WorkflowService
 service=create_chat_runtime(
     workspace=Path(sys.argv[1]), provider='fixture', fixtures=Path(sys.argv[2]))
 identifier=service.create()['session_id']
-service.send(identifier, 'inspect https://www.comp.nus.edu.sg/programmes/ug/cs/')
+service.send(identifier, 'inspect https://www.comp.nus.edu.sg/programmes/ug/cs/ --provisional')
 print(identifier, flush=True)
 original=WorkflowService.safe_save_application
 def save_then_die(*args, **kwargs):
@@ -299,7 +299,7 @@ def test_stop_request_during_turn_setup_is_not_lost(tmp_path, monkeypatch):
         return update(identifier, **kwargs)
 
     monkeypatch.setattr(service.store, "update", race)
-    result = service.send(identifier, f"inspect {URL}")
+    result = service.send(identifier, f"inspect {URL} --provisional")
     assert result["status"] == "stopped"
     assert not any(m["type"] == "tool" for m in result["messages"])
 
@@ -317,7 +317,7 @@ def test_chat_context_tracing_disabled_even_if_environment_requests_it(tmp_path,
     monkeypatch.setattr(Client, "update_run", forbidden)
     service = runtime(tmp_path)
     identifier = service.create()["session_id"]
-    assert service.send(identifier, f"inspect {URL}")["status"] == "idle"
+    assert service.send(identifier, f"inspect {URL} --provisional")["status"] == "idle"
 
 
 def test_failed_checkpoint_prevents_model_dispatch_and_does_not_claim_saved_input(
@@ -382,8 +382,8 @@ def test_repeated_model_tool_requests_stop_at_turn_limit(tmp_path):
 def test_failed_inspection_does_not_reuse_an_older_fixture_draft(tmp_path):
     service = runtime(tmp_path)
     identifier = service.create()["session_id"]
-    service.send(identifier, f"inspect {URL}")
-    failed = service.send(identifier, "inspect https://example.edu/missing")
+    service.send(identifier, f"inspect {URL} --provisional")
+    failed = service.send(identifier, "inspect https://example.edu/missing --provisional")
     assert "source_not_found" in failed["messages"][-1]["data"]["content"]
     for request in ("preview", "save"):
         result = runtime(tmp_path).send(identifier, request)
@@ -401,7 +401,7 @@ def test_stop_request_survives_a_failing_model_call_and_restart(tmp_path):
     service.model = StopThenFail()
     identifier = service.create()["session_id"]
     with pytest.raises(ChatError):
-        service.send(identifier, f"inspect {URL}")
+        service.send(identifier, f"inspect {URL} --provisional")
     resumed = runtime(tmp_path).continue_pending(identifier)
     assert resumed["status"] == "stopped"
     assert resumed["pending"] == []

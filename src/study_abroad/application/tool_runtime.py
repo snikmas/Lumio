@@ -26,8 +26,10 @@ DEFAULT_DEVELOPMENT_LEDGER = Path(__file__).resolve().parents[3] / "data/develop
 class WorkspaceApplications:
     """Open storage on demand; reads migrate existing databases but never create them."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, source_adapter=None, inspection_service=None):
         self.path = path
+        self.source_adapter = source_adapter
+        self.inspection_service = inspection_service
 
     @contextmanager
     def _open(self, *, initialize: bool = False):
@@ -64,7 +66,8 @@ class WorkspaceApplications:
             applications=repository,
             workflow_repository=SQLiteWorkflowRepository(repository.engine),
             catalogue=None,
-            source_adapter=None,
+            source_adapter=self.source_adapter,
+            inspection_service=self.inspection_service,
             document_store=LocalDocumentStore(self.path.parent),
             submission_adapter=None,
         )
@@ -77,14 +80,32 @@ class WorkspaceApplications:
         with self._open() as repository:
             return self._workflow(repository).get_application_status(application_id)
 
+    def saved_preparation(self, operation, arguments, **context):
+        from study_abroad.application.saved_preparation import SavedPreparationAccess, failure
+        from study_abroad.infrastructure.persistence.preparation_workflows import (
+            PreparationTransaction,
+        )
+
+        try:
+            with self._open() as repository:
+                return SavedPreparationAccess(
+                    self._workflow(repository),
+                    source_mode="fixture" if self.source_adapter is not None else "live",
+                    context_transaction=lambda tx: PreparationTransaction(tx.session),
+                ).perform(operation, arguments, **context)
+        except ApplicationStorageError:
+            return failure("application_storage_error").model_dump(mode="json")
+
 
 def fixture_tools(*, database: Path, fixtures: Path):
-    repository = WorkspaceApplications(database)
+    source = FixtureProgrammeSource(fixtures)
+    repository = WorkspaceApplications(database, source_adapter=source)
     return build_tools(
         repository=repository,
-        source_adapter=FixtureProgrammeSource(fixtures),
+        source_adapter=source,
         save_handler=repository.safe_save,
         status_reader=repository.status,
+        saved_preparation_access=repository.saved_preparation,
     )
 
 
@@ -136,10 +157,11 @@ def live_tools(
     service = live_inspection_service(
         provider=provider, cache=cache, source_hosts=source_hosts, budget_ledger=budget_ledger
     )
-    repository = WorkspaceApplications(database)
+    repository = WorkspaceApplications(database, inspection_service=service)
     return build_tools(
         repository=repository,
         inspection_service=service,
         save_handler=repository.safe_save,
         status_reader=repository.status,
+        saved_preparation_access=repository.saved_preparation,
     )

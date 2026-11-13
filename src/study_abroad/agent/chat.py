@@ -16,6 +16,7 @@ from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, MessagesState, StateGraph
 
+from study_abroad.application.saved_preparation import REQUESTS, render_result, safe_arguments
 from study_abroad.infrastructure.tracing import trace_step
 
 SYSTEM_PROMPT = """You help an applicant inspect programmes and manage saved preparation.
@@ -45,7 +46,14 @@ After a clarification or failure, do not save an older draft.
 Use the selected application only when it fits the request; ask when selection
 is ambiguous. A new chat has no selected application or inherited approvals.
 Do not write, rewrite, translate or critique applicant personal statements or
-cover letters. You have no account, submission, payment, email or file tools.
+cover letters. You may read safe registered-document metadata and associate an
+explicit registered document ID at an exact application version. Association
+does not confirm suitability, facts, eligibility or readiness. You cannot read
+file paths or contents, upload originals or authorize private cloud processing.
+For an explicit saved-record recheck use refresh_saved_requirements with the
+exact application ID and version; workflow refresh produces an unsaved candidate.
+Never use saved refresh to bypass a failed task's permitted recovery controls.
+You have no account, submission, payment or email tools.
 Use the user's language for ordinary replies. Never claim another model/provider
 was used, or that unavailable live research succeeded.
 """
@@ -115,6 +123,13 @@ def build_chat_graph(
             or any(call["name"] not in by_name for call in reply.tool_calls)
         ):
             raise ChatError("invalid_model_response", "Model returned an invalid tool decision.")
+        if reply.tool_calls and reply.tool_calls[0]["name"] in REQUESTS:
+            call = reply.tool_calls[0]
+            reply = reply.model_copy(
+                update={
+                    "tool_calls": [{**call, "args": safe_arguments(call["name"], call["args"])}]
+                }
+            )
         return {"messages": [reply], "model_steps": steps + 1, **context}
 
     def call_model(state: ChatState, config: RunnableConfig):
@@ -136,7 +151,9 @@ def build_chat_graph(
                 status="error",
             )
         else:
-            with trace_step(call["name"], "tool", inputs=call["args"]) as trace:
+            with trace_step(
+                call["name"], "tool", inputs=safe_arguments(call["name"], call["args"])
+            ) as trace:
                 tool_config = {
                     **config,
                     "configurable": {
@@ -172,6 +189,8 @@ def build_chat_graph(
     def after_tool(state: ChatState):
         response = state["messages"][-1]
         result = json.loads(response.content)
+        if response.name in REQUESTS:
+            return "report_saved_result"
         if response.name in {
             "inspect_programme",
             "preview_preparation",
@@ -179,6 +198,19 @@ def build_chat_graph(
         } and not result.get("ok"):
             return "report_failure"
         return "model"
+
+    def report_saved_result(state: ChatState):
+        # New document/refresh actions finish with the actual safe receipt. A
+        # second model cannot invent success or repeat a committed mutation.
+        return {
+            "messages": [
+                AIMessage(
+                    content=render_result(
+                        state["messages"][-1].name, json.loads(state["messages"][-1].content)
+                    )
+                )
+            ]
+        }
 
     def report_failure(state: ChatState):
         # A failed/clarifying preparation attempt ends this turn in trusted code.
@@ -203,10 +235,18 @@ def build_chat_graph(
     graph.add_node("model", call_model)
     graph.add_node("tools", call_tool)
     graph.add_node("report_failure", report_failure)
+    graph.add_node("report_saved_result", report_saved_result)
     graph.add_edge(START, "model")
     graph.add_conditional_edges("model", next_node, {"tools": "tools", END: END})
     graph.add_conditional_edges(
-        "tools", after_tool, {"model": "model", "report_failure": "report_failure"}
+        "tools",
+        after_tool,
+        {
+            "model": "model",
+            "report_failure": "report_failure",
+            "report_saved_result": "report_saved_result",
+        },
     )
     graph.add_edge("report_failure", END)
+    graph.add_edge("report_saved_result", END)
     return graph.compile(checkpointer=checkpointer, interrupt_after=interrupt_after)

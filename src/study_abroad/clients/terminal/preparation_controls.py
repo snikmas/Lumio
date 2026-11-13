@@ -16,6 +16,55 @@ CONTROLS = {
 
 
 def run_preparation_control(command, argument, *, args, runtime, session_id):
+    if command in {"/documents", "/document", "/attach-document", "/refresh-saved", "/refresh"}:
+        parts = argument.split()
+        view = runtime.view(session_id)
+        selected = view["selected_application_id"]
+        try:
+            if command == "/documents":
+                if len(parts) > 1:
+                    raise ValueError
+                operation = "list_application_documents"
+                values = {"application_id": parts[0] if parts else selected}
+            elif command == "/document":
+                if len(parts) not in {1, 2}:
+                    raise ValueError
+                operation = "get_document_metadata"
+                values = {
+                    "application_id": parts[1] if len(parts) == 2 else selected,
+                    "document_id": parts[0],
+                }
+            elif command == "/refresh":
+                if len(parts) > 1:
+                    raise ValueError
+                application_id = parts[0] if parts else selected
+                from uuid import UUID
+
+                app = runtime.applications.get(UUID(application_id))
+                operation = "refresh_saved_requirements"
+                values = {
+                    "application_id": application_id,
+                    "expected_application_version": app.version,
+                }
+            else:
+                count = 2 if command == "/attach-document" else 1
+                if len(parts) not in {count, count + 1}:
+                    raise ValueError
+                values = {
+                    "application_id": parts[count] if len(parts) > count else selected,
+                    "expected_application_version": int(parts[count - 1]),
+                }
+                operation = "refresh_saved_requirements"
+                if command == "/attach-document":
+                    values["document_id"] = parts[0]
+                    operation = "attach_application_document"
+        except (ValueError, TypeError):
+            raise ChatError(
+                "invalid_arguments", "Supply exact IDs and an integer version."
+            ) from None
+        result = runtime.saved_preparation_control(session_id, operation, values)
+        print(TypeAdapter(object).dump_json(result).decode())
+        return True
     if command not in CONTROLS and command != "/choose":
         return False
     view = runtime.view(session_id)

@@ -22,6 +22,9 @@ HELP = (
     "; /workflows, /workflow [ID], /start-workflow JSON, /activate-workflow ID_OR_LABEL,"
     " /answer-workflow TEXT, /retry-workflow, /continue-workflow, /refresh-workflow,"
     " /save-workflow, /revise-workflow JSON"
+    "; /documents [APPLICATION_ID], /document DOCUMENT_ID [APPLICATION_ID], "
+    "/attach-document DOCUMENT_ID VERSION [APPLICATION_ID], "
+    "/refresh-saved VERSION [APPLICATION_ID]"
 )
 
 
@@ -52,6 +55,11 @@ def add_chat_commands(commands):
     action.add_argument("--message", help="Send one message, persist the result, then exit")
     action.add_argument("--continue", dest="continue_pending", action="store_true")
     action.add_argument("--history", action="store_true")
+    from study_abroad.application.saved_preparation import REQUESTS
+
+    action.add_argument("--saved-operation", choices=tuple(REQUESTS))
+    chat.add_argument("--saved-args", default="{}", help="JSON arguments for --saved-operation")
+    chat.add_argument("--saved-action-id", help="Stable trusted ID for replaying a saved action")
     action.add_argument(
         "--workflow",
         choices=(
@@ -104,12 +112,20 @@ def run_chat(args):
         rows = SessionStore(args.workspace / "chats").list()
         print(json.dumps({"sessions": rows, "limit": 50})) if args.json else _list(rows)
         return
-    one_shot = args.message is not None or args.continue_pending or args.history or args.workflow
+    one_shot = (
+        args.message is not None
+        or args.continue_pending
+        or args.history
+        or args.workflow
+        or args.saved_operation
+    )
     if args.json and not one_shot:
         raise ChatError(
             "invalid_command", "--json requires --message, --continue, --history or --workflow."
         )
-    if (args.continue_pending or args.history or args.workflow) and not args.session:
+    if (
+        args.continue_pending or args.history or args.workflow or args.saved_operation
+    ) and not args.session:
         raise ChatError(
             "invalid_command",
             "Select --session when continuing, reading history or controlling preparation tasks.",
@@ -138,6 +154,20 @@ def run_chat(args):
         if args.allow_cloud_context:
             runtime.consent(identifier, granted=True)
     if one_shot:
+        if args.saved_operation:
+            try:
+                arguments = json.loads(args.saved_args)
+            except ValueError:
+                raise ChatError(
+                    "invalid_arguments", "--saved-args must be a JSON object."
+                ) from None
+            result = runtime.saved_preparation_control(
+                identifier, args.saved_operation, arguments, action_id=args.saved_action_id
+            )
+            print(json.dumps({"session_id": identifier, **result}, ensure_ascii=False))
+            if not result.get("ok"):
+                raise SystemExit(1)
+            return
         if args.workflow:
             try:
                 arguments = json.loads(args.workflow_args)

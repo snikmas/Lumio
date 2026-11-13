@@ -157,6 +157,46 @@ class FixtureChatModel(BaseChatModel):
         verb, _, rest = text.partition(" ")
         verb = verb.casefold()
         identity = {key: summary.get(key) for key in ("workflow_id", "workflow_revision")}
+        if verb in {"documents", "document", "attach", "refresh-saved"}:
+            tokens = rest.split()
+            selected = messages[0].additional_kwargs.get("selected_application_id")
+            try:
+                if verb == "documents":
+                    if len(tokens) > 1:
+                        raise ValueError
+                    application_id = tokens[0] if tokens else selected
+                    arguments = {"application_id": application_id}
+                    name = "list_application_documents"
+                elif verb == "document":
+                    if len(tokens) not in {1, 2}:
+                        raise ValueError
+                    arguments = {
+                        "application_id": tokens[1] if len(tokens) == 2 else selected,
+                        "document_id": tokens[0],
+                    }
+                    name = "get_document_metadata"
+                else:
+                    count = 2 if verb == "attach" else 1
+                    if len(tokens) not in {count, count + 1}:
+                        raise ValueError
+                    arguments = {
+                        "application_id": tokens[count] if len(tokens) > count else selected,
+                        "expected_application_version": int(tokens[count - 1]),
+                    }
+                    if verb == "attach":
+                        arguments["document_id"] = tokens[0]
+                    name = (
+                        "attach_application_document"
+                        if verb == "attach"
+                        else "refresh_saved_requirements"
+                    )
+                return (name, arguments), None
+            except ValueError:
+                return None, (
+                    "[fixture] Use documents [APPLICATION_ID], document DOCUMENT_ID "
+                    "[APPLICATION_ID], attach DOCUMENT_ID VERSION [APPLICATION_ID], "
+                    "or refresh-saved VERSION [APPLICATION_ID]."
+                )
         if verb in {"preview", "save"}:
             if not summary or summary.get("phase") not in {"preview_ready", "completed"}:
                 return (

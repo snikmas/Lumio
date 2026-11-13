@@ -3,7 +3,7 @@
 import sqlite3
 from contextlib import contextmanager, nullcontext
 from pathlib import Path
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage, messages_to_dict
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
@@ -104,7 +104,18 @@ class ChatSessions:
                     tracing_context(enabled=False),
                     preparation_execution(saver, lambda: self._stop_requested(identifier)),
                 ):
-                    yield graph, {"configurable": {"thread_id": identifier}, "recursion_limit": 24}
+                    yield (
+                        graph,
+                        {
+                            "configurable": {
+                                "thread_id": identifier,
+                                "saved_preparation_permission_check": lambda: (
+                                    self._saved_permission(identifier)
+                                ),
+                            },
+                            "recursion_limit": 24,
+                        },
+                    )
             finally:
                 connection.close()
                 private_sidecars(path)
@@ -303,6 +314,35 @@ class ChatSessions:
                     update["selected_application_id"] = result["data"]["application_id"]
                 graph.update_state(config, update, as_node="model")
             return result
+
+    def _saved_permission(self, identifier):
+        if self._stop_requested(identifier):
+            raise ChatError("session_stopped", "Research stopped before publishing a saved update.")
+
+    def saved_preparation_control(self, identifier, operation, arguments, *, action_id=None):
+        """Direct controls share the exact validated tools without calling a model."""
+        from study_abroad.application.saved_preparation import MUTATIONS, REQUESTS
+
+        if operation not in REQUESTS:
+            raise ChatError("invalid_command", "Unknown saved preparation operation.")
+        identifier = session_id(identifier)
+        with self.store.claim(identifier), self._graph(identifier) as (graph, config):
+            snapshot = graph.get_state(config)
+            if snapshot.next and operation in MUTATIONS:
+                raise ChatError("pending_turn", "Resolve pending work before editing preparation.")
+            tool = next(t for t in self.tools if t.name == operation)
+            context = self.preparation_tasks.context(identifier) if self.preparation_tasks else {}
+            return tool.invoke(
+                arguments,
+                config={
+                    "configurable": {
+                        **config["configurable"],
+                        **context,
+                        "selected_application_id": snapshot.values.get("selected_application_id"),
+                        "preparation_action_id": action_id or str(uuid4()),
+                    }
+                },
+            )
 
     def select(self, identifier: str, application_id: str):
         identifier = session_id(identifier)

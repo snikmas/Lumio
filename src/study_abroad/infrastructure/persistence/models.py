@@ -112,6 +112,18 @@ class ApplicationRow(Base):
     current_draft: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
+class SavedPreparationActionRow(Base):
+    __tablename__ = "saved_preparation_actions"
+
+    action_key: Mapped[str] = mapped_column(String, primary_key=True)
+    application_id: Mapped[UUID] = mapped_column(
+        ForeignKey("applications.application_id"), index=True
+    )
+    operation: Mapped[str] = mapped_column(String)
+    completed: Mapped[bool]
+    payload: Mapped[dict] = mapped_column(JSON)
+
+
 class WorkflowRecordRow(Base):
     __tablename__ = "workflow_records"
     __table_args__ = (

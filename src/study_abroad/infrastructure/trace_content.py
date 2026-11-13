@@ -23,6 +23,26 @@ _SECRET_TEXT = re.compile(
 def redact(value):
     """Keep JSON-compatible trace content; do not reflect arbitrary object reprs."""
     if isinstance(value, dict):
+        # A raw provider decision is traced before the host parses its tool
+        # arguments. Apply the same document projection at this export boundary.
+        from study_abroad.application.saved_preparation import REQUESTS, safe_arguments
+
+        if (
+            isinstance(value.get("name"), str)
+            and value["name"] in REQUESTS
+            and "arguments_json" in value
+        ):
+            try:
+                arguments = json.loads(value["arguments_json"])
+            except (ValueError, TypeError):
+                arguments = None
+            value = {
+                **value,
+                "arguments_json": json.dumps(
+                    safe_arguments(value["name"], arguments),
+                    ensure_ascii=False,
+                ),
+            }
         return {
             str(key): "[REDACTED]" if _SECRET_FIELD.search(str(key)) else redact(item)
             for key, item in value.items()

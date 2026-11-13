@@ -192,7 +192,11 @@ class LiveProgrammeResearch:
 
     @traced("source.research")
     def research(self, source_url: str, intake: str | None) -> ResearchResult:
-        return self.extract_requirements(self.gather_sources(source_url, intake)).result
+        return self.research_guarded(source_url, intake)
+
+    def research_guarded(self, source_url: str, intake: str | None, *, guard=lambda: None):
+        manifest = self.gather_sources(source_url, intake, guard=guard)
+        return self.extract_requirements(manifest, guard=guard).result
 
     @traced("source.gather")
     def gather_sources(self, source_url: str, intake: str | None, *, guard=lambda: None):

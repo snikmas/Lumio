@@ -8,6 +8,7 @@ from study_abroad.agent.application_tools import build_application_tools
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
 from study_abroad.agent.preparation_task_tools import build_preparation_task_tools
+from study_abroad.agent.saved_preparation_tools import build_saved_preparation_tools
 from study_abroad.application.preparation_tasks import PreparationTasks
 from study_abroad.application.sessions import ChatSessions
 from study_abroad.application.tool_runtime import (
@@ -95,9 +96,12 @@ def create_chat_runtime(
             budget_ledger=budget_ledger,
         ),
     )
+    applications.source_adapter = tasks.source_adapter
+    applications.inspection_service = tasks.inspection_service
     tools = [
         *build_preparation_task_tools(tasks),
         *build_application_tools(repository=applications, status_reader=applications.status),
+        *build_saved_preparation_tools(applications.saved_preparation),
     ]
     return ChatSessions(
         preparation_tasks=tasks,

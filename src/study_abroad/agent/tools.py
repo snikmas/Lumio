@@ -1,4 +1,4 @@
-"""The six preparation tools, assembled with trusted runtime dependencies."""
+"""Preparation tools assembled with trusted runtime dependencies."""
 
 from collections.abc import Callable
 from uuid import UUID
@@ -7,8 +7,10 @@ from langchain_core.tools import BaseTool
 
 from study_abroad.agent.application_tools import build_application_tools
 from study_abroad.agent.preparation_tools import build_preparation_tools
+from study_abroad.agent.saved_preparation_tools import build_saved_preparation_tools
 from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
 from study_abroad.application.programme_inspection import LiveProgrammeInspectionService
+from study_abroad.application.saved_preparation import REQUESTS
 from study_abroad.domain.models import ApplicationDraft, ApplicationStatus
 from study_abroad.domain.workflow import TargetResolution
 
@@ -19,6 +21,7 @@ TOOL_NAMES = (
     "get_application",
     "list_applications",
     "get_application_status",
+    *REQUESTS,
 )
 
 
@@ -29,6 +32,7 @@ def build_tools(
     inspection_service: LiveProgrammeInspectionService | None = None,
     save_handler: Callable[[ApplicationDraft], UUID | TargetResolution] | None = None,
     status_reader: Callable[[UUID], ApplicationStatus] | None = None,
+    saved_preparation_access: Callable | None = None,
 ) -> list[BaseTool]:
     """Select a source mode once; tool arguments cannot switch provider or storage."""
     if (source_adapter is None) == (inspection_service is None):
@@ -41,4 +45,9 @@ def build_tools(
             save_handler=save_handler,
         ),
         *build_application_tools(repository=repository, status_reader=status_reader),
+        *(
+            build_saved_preparation_tools(saved_preparation_access)
+            if saved_preparation_access is not None
+            else []
+        ),
     ]

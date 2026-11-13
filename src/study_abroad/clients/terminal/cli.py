@@ -106,7 +106,14 @@ def _run_agent_tool(args: argparse.Namespace) -> None:
     if args.show_schema:
         print(json.dumps(tool.get_input_schema().model_json_schema(), indent=2))
         return
-    result = tool.invoke(arguments)
+    result = tool.invoke(
+        arguments,
+        config={
+            "configurable": {
+                "preparation_action_id": args.action_id,
+            }
+        },
+    )
     # LangChain's argument-validation handler returns JSON text; successful calls
     # and expected operation errors return objects. Emit one consistent CLI shape.
     if isinstance(result, str):
@@ -299,6 +306,7 @@ def main() -> None:
 
     agent_tool = commands.add_parser("agent-tool", help="Invoke a validated agent tool directly")
     agent_tool.add_argument("operation", choices=TOOL_NAMES)
+    agent_tool.add_argument("--action-id", help="Stable trusted ID for mutation replay")
     agent_tool.add_argument(
         "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
     )

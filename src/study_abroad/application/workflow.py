@@ -182,10 +182,13 @@ class WorkflowService:
             selected_application_id=selected_application_id,
         )
 
-    def _inspect_programme_draft(self, source_url, intake=None, *, refresh=False):
+    def _inspect_programme_draft(self, source_url, intake=None, *, refresh=False, guard=None):
         """Strict source recheck for existing durable refresh operations."""
         if self.inspection_service is not None:
-            return self.inspection_service.inspect(source_url, intake, refresh=refresh).draft
+            options = {"guard": guard} if guard is not None else {}
+            return self.inspection_service.inspect(
+                source_url, intake, refresh=refresh, **options
+            ).draft
         return preparation.inspect_programme(source_url, intake, source_adapter=self.source_adapter)
 
     def preview_preparation(self, input_data):
@@ -659,14 +662,17 @@ class WorkflowService:
 
     def attach_document(self, application_id, document_id, *, expected_version=None):
         with self.records.transaction() as tx:
-            app, state = self._editable(tx, application_id, expected_version)
-            document = tx.get("document", UUID(str(document_id)), Document)
-            self.documents.verify(document)
-            if document.document_id not in state.document_ids:
-                state.document_ids.append(document.document_id)
-                state.answers = []
-                tx.save_preparation(state, app.version)
+            self._attach_document(tx, application_id, document_id, expected_version)
         return self.get_application(application_id)
+
+    def _attach_document(self, tx, application_id, document_id, expected_version):
+        app, state = self._editable(tx, application_id, expected_version)
+        document = tx.get("document", UUID(str(document_id)), Document)
+        self.documents.verify(document)
+        if document.document_id not in state.document_ids:
+            state.document_ids.append(document.document_id)
+            state.answers = []
+            tx.save_preparation(state, app.version)
 
     def confirm_applicant_facts(self, application_id, confirmations, *, expected_version=None):
         data = Confirmations.model_validate(
@@ -759,7 +765,9 @@ class WorkflowService:
     def _evidence_signature(evidence):
         return (str(evidence.url), evidence.excerpt, evidence.applicable_scope, evidence.mode)
 
-    def _refresh_requirements(self, before, *, allow_paused=False):
+    def _refresh_requirements(
+        self, before, *, allow_paused=False, action_callback=None, research_guard=None
+    ):
         application_id = before.application_id
         with self.records.transaction(write=False) as tx:
             self._editable(tx, application_id, before.version, allow_paused=allow_paused)
@@ -767,7 +775,10 @@ class WorkflowService:
         # Network/parse outside the write transaction; recheck pause/version before applying.
         try:
             refreshed = self._inspect_programme_draft(
-                str(before.draft.target.candidate_url), before.draft.target.intake, refresh=True
+                str(before.draft.target.candidate_url),
+                before.draft.target.intake,
+                refresh=True,
+                **({"guard": research_guard} if research_guard is not None else {}),
             )
         except Exception as error:
             from study_abroad.application.errors import SourceIntakeMismatch
@@ -780,7 +791,13 @@ class WorkflowService:
                 if isinstance(error, SourceIntakeMismatch)
                 else "source_unavailable"
             )
-            self._refresh_failure(before, attempted_at, code, allow_paused=allow_paused)
+            self._refresh_failure(
+                before,
+                attempted_at,
+                code,
+                allow_paused=allow_paused,
+                action_callback=action_callback,
+            )
             raise
         if before.draft.application_kind != refreshed.application_kind or award_identity(
             before.draft
@@ -791,6 +808,7 @@ class WorkflowService:
                 "target_kind_mismatch",
                 proposed=refreshed,
                 allow_paused=allow_paused,
+                action_callback=action_callback,
             )
             raise WorkflowConflict("Refresh must preserve the admission or scholarship target.")
         if any(
@@ -803,6 +821,7 @@ class WorkflowService:
                 "target_scope_mismatch",
                 proposed=refreshed,
                 allow_paused=allow_paused,
+                action_callback=action_callback,
             )
             raise WorkflowConflict(
                 "A different destination needs a separate application or an "
@@ -897,9 +916,13 @@ class WorkflowService:
                 tx.put("preparation", app.application_id, state, app.application_id)
             else:
                 tx.save_preparation(state, app.version, refreshed)
+            if action_callback:
+                action_callback(tx)
         return self.get_application(application_id)
 
-    def _refresh_failure(self, before, attempted_at, code, *, proposed=None, allow_paused=False):
+    def _refresh_failure(
+        self, before, attempted_at, code, *, proposed=None, allow_paused=False, action_callback=None
+    ):
         with self.records.transaction() as tx:
             app, state = self._editable(
                 tx, before.application_id, before.version, allow_paused=allow_paused
@@ -917,6 +940,8 @@ class WorkflowService:
                 }
             )
             tx.save_preparation(state, app.version)
+            if action_callback:
+                action_callback(tx, code)
 
     def _readiness(self, tx, app, state):
         blockers = []

@@ -18,7 +18,11 @@ from study_abroad.domain.models import Application, ApplicationDraft
 from study_abroad.domain.workflow import PreparationRecord, utcnow
 from study_abroad.infrastructure.persistence.applications import _to_application
 from study_abroad.infrastructure.persistence.mapping import draft_to_row
-from study_abroad.infrastructure.persistence.models import ApplicationRow, WorkflowRecordRow
+from study_abroad.infrastructure.persistence.models import (
+    ApplicationRow,
+    SavedPreparationActionRow,
+    WorkflowRecordRow,
+)
 
 
 class WorkflowTransaction:
@@ -30,6 +34,42 @@ class WorkflowTransaction:
         if row is None:
             raise ApplicationNotFound(f"Application {application_id} was not found.")
         return _to_application(row)
+
+    def saved_action(self, key, model):
+        row = self.session.get(SavedPreparationActionRow, key)
+        return model.model_validate(row.payload) if row else None
+
+    def put_saved_action(self, key, action):
+        row = self.session.get(SavedPreparationActionRow, key)
+        if row is None:
+            row = SavedPreparationActionRow(
+                action_key=key, application_id=action.application_id, operation=action.operation
+            )
+            self.session.add(row)
+        row.completed = action.result is not None
+        row.payload = action.model_dump(mode="json")
+        self.session.flush()
+
+    def pending_saved_refresh(self, application_id):
+        return (
+            self.session.scalar(
+                select(SavedPreparationActionRow.action_key)
+                .where(
+                    SavedPreparationActionRow.application_id == application_id,
+                    SavedPreparationActionRow.operation == "refresh_saved_requirements",
+                    SavedPreparationActionRow.completed.is_(False),
+                )
+                .limit(1)
+            )
+            is not None
+        )
+
+    def saved_refresh_actions(self, application_id, model):
+        query = select(SavedPreparationActionRow).where(
+            SavedPreparationActionRow.application_id == application_id,
+            SavedPreparationActionRow.operation == "refresh_saved_requirements",
+        )
+        return [model.model_validate(row.payload) for row in self.session.scalars(query)]
 
     def applications(self) -> list[Application]:
         return [_to_application(row) for row in self.session.scalars(select(ApplicationRow))]

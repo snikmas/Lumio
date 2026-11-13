@@ -95,7 +95,12 @@ class LiveProgrammeInspectionService:
         self._cache: dict[str, ResearchResult] = {}
 
     def inspect(
-        self, source_url: str, intake: str | None = None, *, refresh: bool = False
+        self,
+        source_url: str,
+        intake: str | None = None,
+        *,
+        refresh: bool = False,
+        guard: Callable[[], None] | None = None,
     ) -> InspectionResult:
         url = str(TypeAdapter(HttpUrl).validate_python(source_url))
         if intake is not None:
@@ -109,7 +114,17 @@ class LiveProgrammeInspectionService:
                 return self._result(previous, intake, reused=True)
         try:
             try:
-                result = ResearchResult.model_validate(self.backend.research(url, intake))
+                if guard:
+                    guard()
+                guarded = getattr(self.backend, "research_guarded", None)
+                candidate = (
+                    guarded(url, intake, guard=guard)
+                    if guard is not None and callable(guarded)
+                    else self.backend.research(url, intake)
+                )
+                if guard:
+                    guard()
+                result = ResearchResult.model_validate(candidate)
                 self._validate(result, url, intake, self.clock(), require_fresh=True)
             except ValidationError:
                 raise ResearchFailure(

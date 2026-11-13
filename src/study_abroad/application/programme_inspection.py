@@ -105,7 +105,10 @@ class LiveProgrammeInspectionService:
         url = str(TypeAdapter(HttpUrl).validate_python(source_url))
         if intake is not None:
             intake = TypeAdapter(NonEmptyText).validate_python(intake)
-        key = hashlib.sha256(json.dumps([self.cache_namespace, url, intake]).encode()).hexdigest()
+        policy = getattr(self.backend, "policy_identity", lambda: "legacy")()
+        key = hashlib.sha256(
+            json.dumps([self.cache_namespace, policy, url, intake]).encode()
+        ).hexdigest()
         previous = self._load(key)
         now = self.clock()
         if previous is not None:

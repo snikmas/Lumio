@@ -224,6 +224,47 @@ class DeepSeekClient:
             raise ProviderError(
                 "invalid_provider_request", "Provider input is invalid or too large."
             ) from None
+        try:
+            raw = self._invoke_request(serialized, size)
+            if raw.get("provider") != "deepseek" or raw.get("model") != MODEL:
+                raise ProviderError(
+                    "invalid_provider_output", "Provider returned an unexpected model route."
+                )
+            usage = raw.get("usage")
+            self.last_usage = usage if isinstance(usage, dict) else None
+            stop_reason = raw.get("stop_reason")
+            self.last_stop_reason = (
+                stop_reason
+                if stop_reason in {"stop", "length", "error", "aborted", "toolUse"}
+                else None
+            )
+            if stop_reason != "stop":
+                if raw.get("error"):
+                    raise _failure(str(raw["error"]).encode())
+                if stop_reason == "length":
+                    raise ProviderError(
+                        "provider_output_limit",
+                        "DeepSeek reached its output-token limit before completing JSON.",
+                    )
+                raise ProviderError(
+                    "invalid_provider_output", "DeepSeek did not complete its JSON response."
+                )
+            result = json.loads(
+                raw["content"], parse_constant=lambda value: (_ for _ in ()).throw(ValueError())
+            )
+            if not isinstance(result, dict):
+                raise ValueError
+            return result
+        except ProviderError:
+            raise
+        except (OSError, ValueError, KeyError, TypeError, UnicodeError):
+            raise ProviderError(
+                "invalid_provider_output", "DeepSeek did not return a valid JSON object."
+            ) from None
+
+    operation = "completion"
+
+    def _invoke_request(self, serialized: str, size: int) -> dict:
         binary = shutil.which("omp")
         if binary is None:
             raise ProviderError(
@@ -252,42 +293,14 @@ class DeepSeekClient:
                     "telemetry": {"otlpExportEnabled": False},
                 }
                 (directory / "overlay.json").write_text(json.dumps(overlay))
+                if self.operation == "search":
+                    (directory / "search-mode").write_text("1")
                 raw = self._dispatch(binary, directory, size)
-                if raw.get("provider") != "deepseek" or raw.get("model") != MODEL:
-                    raise ProviderError(
-                        "invalid_provider_output", "Provider returned an unexpected model route."
-                    )
-                usage = raw.get("usage")
-                self.last_usage = usage if isinstance(usage, dict) else None
-                stop_reason = raw.get("stop_reason")
-                self.last_stop_reason = (
-                    stop_reason
-                    if stop_reason in {"stop", "length", "error", "aborted", "toolUse"}
-                    else None
-                )
-                if stop_reason != "stop":
-                    if raw.get("error"):
-                        raise _failure(str(raw["error"]).encode())
-                    if stop_reason == "length":
-                        raise ProviderError(
-                            "provider_output_limit",
-                            "DeepSeek reached its output-token limit before completing JSON.",
-                        )
-                    raise ProviderError(
-                        "invalid_provider_output", "DeepSeek did not complete its JSON response."
-                    )
-                result = json.loads(
-                    raw["content"], parse_constant=lambda value: (_ for _ in ()).throw(ValueError())
-                )
-                if not isinstance(result, dict):
-                    raise ValueError
-                return result
+                return raw
         except ProviderError:
             raise
-        except (OSError, ValueError, KeyError, TypeError, UnicodeError):
-            raise ProviderError(
-                "invalid_provider_output", "DeepSeek did not return a valid JSON object."
-            ) from None
+        except (OSError, ValueError, TypeError):
+            raise ProviderError("provider_failure", "Native request setup failed.") from None
 
     def _dispatch(self, binary: str, directory: Path, size: int) -> dict:
         argv = [
@@ -343,6 +356,10 @@ class DeepSeekClient:
                         guard = directory / "guard.json"
                         if guard.exists():
                             reason = json.loads(guard.read_text()).get("reason")
+                            if reason == "search_response_limit":
+                                raise ProviderError(
+                                    "invalid_search_output", "Search response exceeded its limit."
+                                )
                             if reason in {
                                 "unexpected_post_origin",
                                 "unexpected_post_path",
@@ -359,8 +376,11 @@ class DeepSeekClient:
                     if reservation is None and (directory / "ready").exists():
                         # Bound input tokens by bytes, with room for framing metadata.
                         maximum = (
-                            size + 8192
-                        ) * INPUT_MICROCNY_PER_TOKEN + MAX_TOKENS * OUTPUT_MICROCNY_PER_TOKEN
+                            20_000  # Conservative ¥0.02 allowance; not reported actual cost.
+                            if self.operation == "search"
+                            else (size + 8192) * INPUT_MICROCNY_PER_TOKEN
+                            + MAX_TOKENS * OUTPUT_MICROCNY_PER_TOKEN
+                        )
                         reservation = self.budget.reserve(maximum)
                         (directory / "armed").write_text("1")
                         command = {"type": "prompt", "message": "Return the requested JSON object."}

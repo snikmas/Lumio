@@ -29,13 +29,14 @@ def create_chat_runtime(
     fixtures: Path | None = None,
     source_hosts: list[str] | None = None,
     budget_ledger: Path | None = None,
+    search_provider: str = "none",
     tracing=None,
 ) -> ChatSessions:
     workspace = Path(workspace).absolute()
     database = workspace / "applications.sqlite3"
     applications = WorkspaceApplications(database)
     if provider == "fixture":
-        if fixtures is None or source_hosts:
+        if fixtures is None or source_hosts or search_provider != "none":
             raise ChatError(
                 "invalid_source_mode", "Fixture chat requires only a fixture directory."
             )
@@ -94,8 +95,11 @@ def create_chat_runtime(
             cache=workspace / "programme-evidence",
             source_hosts=source_hosts,
             budget_ledger=budget_ledger,
+            search_provider=search_provider,
         ),
     )
+    if provider != "fixture" and search_provider != "none":
+        policy["search_provider"] = search_provider
     applications.source_adapter = tasks.source_adapter
     applications.inspection_service = tasks.inspection_service
     tools = [

@@ -71,3 +71,8 @@ class PreparationProgress(ContractModel):
     source_pages: int = 0
     checked_at: str | None = None
     stale: bool = False
+    search_integration: str = "none"
+    search_attempted: bool = False
+    search_outcome: str = "disabled"
+    search_candidates: int = 0
+    search_fetched_pages: int = 0

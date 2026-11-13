@@ -242,6 +242,11 @@ class PreparationTasks:
             artifact_refs={name: stages[name].artifact_id for name in committed},
             allowed_actions=actions,
             source_pages=len(manifest.pages) if manifest else 0,
+            search_integration=manifest.discovery.integration if manifest else "none",
+            search_attempted=manifest.discovery.attempted if manifest else False,
+            search_outcome=manifest.discovery.outcome if manifest else "disabled",
+            search_candidates=manifest.discovery.candidate_count if manifest else 0,
+            search_fetched_pages=manifest.discovery.fetched_count if manifest else 0,
             checked_at=min(p.checked_at for p in manifest.pages).isoformat() if manifest else None,
             stale=stale,
         ).model_dump(mode="json")

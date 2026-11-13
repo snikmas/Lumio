@@ -28,6 +28,9 @@ _export_error = ContextVar("study_abroad_trace_export_error", default=None)
 logger = logging.getLogger(__name__)
 ERROR_CODES = frozenset(
     {
+        "search_timeout",
+        "search_unavailable",
+        "invalid_search_output",
         "source_not_found",
         "source_unavailable",
         "source_intake_mismatch",

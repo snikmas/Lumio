@@ -16,10 +16,11 @@ def open_preparation_workflow(
     source_hosts: list[str] | None = None,
     fixture_outcome: str = "handoff",
     budget_ledger: Path | None = None,
+    search_provider: str = "none",
 ):
     inspection = None
     if provider == "fixture":
-        if fixtures is None or source_hosts:
+        if fixtures is None or source_hosts or search_provider != "none":
             raise ValueError("Fixture preparation requires only a fixture directory.")
     elif provider in {"codex-subscription", "deepseek"}:
         if fixtures is not None or not source_hosts:
@@ -29,6 +30,7 @@ def open_preparation_workflow(
             cache=workspace / "programme-evidence",
             source_hosts=source_hosts,
             budget_ledger=budget_ledger,
+            search_provider=search_provider,
         )
     else:
         raise ValueError("Select fixture, codex-subscription or deepseek explicitly.")

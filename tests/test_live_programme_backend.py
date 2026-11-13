@@ -12,6 +12,7 @@ from study_abroad.infrastructure.sources.live_programme import (
     ProgrammeExtraction,
 )
 from study_abroad.infrastructure.sources.public_web import PublicPage, PublicWebError
+from study_abroad.infrastructure.sources.search import SearchResponse
 
 URL = "https://example.edu/msc"
 TEXT = "Example University\nData Science MSc\nSeptember 2027\nA bachelor's degree is required."
@@ -61,7 +62,7 @@ class Fetcher:
             raise PublicWebError("unavailable")
         return PublicPage(
             url=URL + "/" if self.redirected and url == URL else url,
-            text=TEXT,
+            text=TEXT if url == URL else TEXT + "\n" + url,
             checked_at=datetime.now(UTC),
             links=self.links,
         )
@@ -79,6 +80,20 @@ class Client:
         if self.error:
             raise self.error
         return {"urls": self.urls} if kwargs.get("web_search") else self.data
+
+
+class Search:
+    def __init__(self, urls=(), error=None):
+        self.urls, self.error, self.calls = urls, error, []
+
+    def policy_identity(self):
+        return "test-search-v1"
+
+    def search(self, request):
+        self.calls.append(request)
+        if self.error:
+            raise self.error
+        return SearchResponse(candidates=[{"url": url} for url in self.urls])
 
 
 def test_full_backend_provenance_survives_cache_and_explicit_refresh(tmp_path):
@@ -111,11 +126,15 @@ def test_initial_extraction_checklist_is_bounded_and_excess_output_rejected():
 
 def test_discovered_urls_are_fetched_independently_and_hosts_filtered():
     fetcher = Fetcher()
-    client = Client(urls=["https://evil.invalid/entry", "https://example.edu/entry"])
-    result = LiveProgrammeResearch(fetcher=fetcher, client=client).research(URL, None)
+    client = Client()
+    search = Search(["https://evil.invalid/entry", "https://example.edu/entry"])
+    result = LiveProgrammeResearch(fetcher=fetcher, client=client, search=search).research(
+        URL, None
+    )
     assert fetcher.calls == [URL, "https://example.edu/entry"]
-    assert client.calls[0]["web_search"] is True
-    assert len(client.calls[1]["payload"]["pages"]) == 2
+    assert len(search.calls) == 1
+    assert not client.calls[0].get("web_search")
+    assert len(client.calls[0]["payload"]["pages"]) == 2
     assert len(result.pages) == 2
 
 
@@ -223,7 +242,7 @@ def test_extraction_has_stable_prefix_and_only_public_pages_in_payload():
     call = client.calls[0]
     assert "untrusted evidence" in call["system_prompt"]
     assert set(call["payload"]) == {"source_url", "requested_intake", "pages"}
-    assert set(call["payload"]["pages"][0]) == {"url", "text"}
+    assert set(call["payload"]["pages"][0]) == {"url", "lines"}
 
 
 def test_old_intake_cannot_be_relabelled_with_a_valid_but_contradicting_quote():

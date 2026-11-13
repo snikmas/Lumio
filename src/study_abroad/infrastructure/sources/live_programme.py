@@ -1,11 +1,13 @@
 """Research a selected public programme using bounded sources and selected extraction."""
 
+import hashlib
+import json
 import re
 import unicodedata
 from typing import Literal, Protocol
 from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from study_abroad.application.programme_inspection import (
     ResearchFailure,
@@ -66,6 +68,27 @@ class ProgrammeExtraction(ExtractedModel):
     identity_evidence: list[IdentityCitation] = Field(max_length=30)
     requirements: list[ExtractedRequirement] = Field(max_length=12)
     gaps: list[str] = Field(max_length=20)
+
+
+class SourceManifest(ExtractedModel):
+    source_url: str = Field(min_length=1, max_length=4096)
+    intake: str | None = Field(default=None, max_length=2000)
+    pages: list[RetrievedPage] = Field(min_length=1, max_length=6)
+    hashes: list[str] = Field(min_length=1, max_length=6)
+    warnings: list[str] = Field(max_length=40)
+
+    @model_validator(mode="after")
+    def exact_content(self):
+        if self.hashes != [p.source_version for p in self.pages]:
+            raise ValueError("Source content hash mismatch.")
+        if any(len(p.text) > 60_000 for p in self.pages):
+            raise ValueError("Source snapshot exceeds its text bound.")
+        return self
+
+
+class ExtractedCandidate(ExtractedModel):
+    extraction: ProgrammeExtraction
+    result: ResearchResult
 
 
 EXTRACTION_PROMPT = """Extract initial programme requirements from public source text.
@@ -152,9 +175,27 @@ class LiveProgrammeResearch:
             raise ResearchFailure("invalid_research", "Source discovery returned invalid URLs.")
         return urls
 
+    def policy_identity(self):
+        return hashlib.sha256(
+            json.dumps(
+                [
+                    "requirements-stages-v1",
+                    EXTRACTION_PROMPT,
+                    ProgrammeExtraction.model_json_schema(),
+                    self.max_pages,
+                    self.allow_search,
+                    sorted(self.fetcher.allowed_hosts),
+                ],
+                sort_keys=True,
+            ).encode()
+        ).hexdigest()
+
     @traced("source.research")
     def research(self, source_url: str, intake: str | None) -> ResearchResult:
-        # Imported here to keep dependency injection usable without the CLI adapter.
+        return self.extract_requirements(self.gather_sources(source_url, intake)).result
+
+    @traced("source.gather")
+    def gather_sources(self, source_url: str, intake: str | None, *, guard=lambda: None):
         from study_abroad.infrastructure.providers.errors import ProviderError
 
         warnings = [
@@ -162,6 +203,7 @@ class LiveProgrammeResearch:
             "Configured source hosts constrain retrieval; they do not certify source authority.",
         ]
         try:
+            guard()
             initial = self.fetcher.fetch(source_url)
         except PublicWebError:
             raise ResearchFailure(
@@ -213,6 +255,7 @@ class LiveProgrammeResearch:
                 seen.add(candidate)
                 attempts += 1
                 try:
+                    guard()
                     page = self.fetcher.fetch(candidate)
                 except PublicWebError:
                     warnings.append("A related requirements page was inaccessible.")
@@ -229,17 +272,36 @@ class LiveProgrammeResearch:
                 and self.allow_search
                 and attempts < self.max_pages + 2
             ):
+                guard()
                 collect(self._discover(source_url, intake))
             pages = [
                 RetrievedPage(url=p.url, text=p.text, checked_at=p.checked_at) for p in fetched
             ]
             if any(p.truncated for p in fetched):
                 warnings.append("At least one source was truncated to the extraction text limit.")
+        except ProviderError as error:
+            raise ResearchFailure(error.code, str(error)) from None
+        return SourceManifest(
+            source_url=source_url,
+            intake=intake,
+            pages=pages,
+            hashes=[p.source_version for p in pages],
+            warnings=warnings,
+        )
+
+    @traced("source.extract")
+    def extract_requirements(self, manifest: SourceManifest, *, guard=lambda: None):
+        from study_abroad.infrastructure.providers.errors import ProviderError
+
+        manifest = SourceManifest.model_validate(manifest.model_dump())
+        pages = list(manifest.pages)
+        guard()
+        try:
             raw = self.client.complete(
                 system_prompt=EXTRACTION_PROMPT,
                 payload={
-                    "source_url": source_url,
-                    "requested_intake": intake,
+                    "source_url": manifest.source_url,
+                    "requested_intake": manifest.intake,
                     "pages": [{"url": str(p.url), "text": p.text} for p in pages],
                 },
                 schema=ProgrammeExtraction.model_json_schema(),
@@ -248,18 +310,24 @@ class LiveProgrammeResearch:
             raise ResearchFailure(error.code, str(error)) from None
         try:
             extraction = ProgrammeExtraction.model_validate(raw)
-            draft = self._draft(extraction, pages, source_url)
+            draft = self._draft(extraction, pages, manifest.source_url)
         except (ValidationError, IndexError):
             raise ResearchFailure(
                 "invalid_research", "Extraction returned invalid or unsupported records."
             ) from None
         # Retain the requested URL as an alias when an allowed redirect was fetched.
         # Evidence itself cites the final URL, with its actual fetched timestamp/hash.
-        if str(pages[0].url) != source_url:
+        if str(pages[0].url) != manifest.source_url:
             pages.append(
-                RetrievedPage(url=source_url, text=pages[0].text, checked_at=pages[0].checked_at)
+                RetrievedPage(
+                    url=manifest.source_url, text=pages[0].text, checked_at=pages[0].checked_at
+                )
             )
-        return ResearchResult(draft=draft, pages=pages, warnings=warnings + extraction.gaps)
+        result = ResearchResult(
+            draft=draft, pages=pages, warnings=manifest.warnings + extraction.gaps
+        )
+
+        return ExtractedCandidate(extraction=extraction, result=result)
 
     @staticmethod
     def _draft(

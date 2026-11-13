@@ -21,7 +21,7 @@ class ActiveDraftArguments(ToolArguments):
 
 
 class PreparationControlArguments(PreparationControlRequest):
-    action: Literal["list", "show", "activate", "answer", "retry", "revise"]
+    action: Literal["list", "show", "activate", "answer", "retry", "revise", "continue", "refresh"]
 
 
 def build_preparation_task_tools(tasks):
@@ -140,7 +140,8 @@ def build_preparation_task_tools(tasks):
             description=(
                 "List/show preserved tasks, activate by exact ID or unambiguous label, "
                 "answer the active question, deliberately retry a retryable failed task "
-                "(two additional attempts), or revise its request. Answer/retry/revise "
+                "(two additional attempts), continue committed work without repeating research, "
+                "explicitly refresh sources, or revise its request. These actions "
                 "require the active workflow_id and workflow_revision from current "
                 "context; answer also requires question_revision. Switching/show/list "
                 "never research or save. Ambiguous labels require the applicant to "

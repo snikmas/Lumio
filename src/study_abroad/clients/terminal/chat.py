@@ -20,7 +20,8 @@ HELP = (
     "/prepare, /refresh [APPLICATION_ID]"
     "; /choose RESOLUTION_ID CHOICE [APPLICATION_ID]"
     "; /workflows, /workflow [ID], /start-workflow JSON, /activate-workflow ID_OR_LABEL,"
-    " /answer-workflow TEXT, /retry-workflow, /save-workflow, /revise-workflow JSON"
+    " /answer-workflow TEXT, /retry-workflow, /continue-workflow, /refresh-workflow,"
+    " /save-workflow, /revise-workflow JSON"
 )
 
 
@@ -53,7 +54,18 @@ def add_chat_commands(commands):
     action.add_argument("--history", action="store_true")
     action.add_argument(
         "--workflow",
-        choices=("list", "show", "start", "activate", "answer", "retry", "save", "revise"),
+        choices=(
+            "list",
+            "show",
+            "start",
+            "activate",
+            "answer",
+            "retry",
+            "save",
+            "revise",
+            "continue",
+            "refresh",
+        ),
     )
     chat.add_argument("--workflow-args", default="{}", help="JSON arguments for --workflow")
     chat.add_argument("--workflow-action-id", help="Stable ID when replaying a direct task action")

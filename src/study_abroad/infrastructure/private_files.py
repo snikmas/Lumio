@@ -79,17 +79,15 @@ def private_existing_file(path: Path) -> None:
     """Tighten an existing private file without following a symlink."""
     path = Path(path)
     _reject_symlink(path)
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    # Closing any ordinary descriptor for a database inode releases the
+    # process's POSIX locks, including locks owned by open SQLite connections.
+    # Tighten permissions without opening another descriptor for that inode.
     try:
-        descriptor = os.open(path, flags)
+        if not stat.S_ISREG(path.stat(follow_symlinks=False).st_mode):
+            raise ValueError("A private storage file path is not a regular file.")
+        os.chmod(path, FILE_MODE, follow_symlinks=False)
     except FileNotFoundError:
         return  # SQLite can remove a transient sidecar between observations.
-    try:
-        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
-            raise ValueError("A private storage file path is not a regular file.")
-        os.fchmod(descriptor, FILE_MODE)
-    finally:
-        os.close(descriptor)
 
 
 def private_sidecars(database: Path) -> None:

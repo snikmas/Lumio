@@ -339,3 +339,60 @@ def test_invalid_pause_preserves_pending_chat_work(tmp_path):
             "/pause", str(uuid4()), args=args, runtime=runtime, session_id=session_id
         )
     assert runtime.view(session_id) == before
+
+
+def test_upgrade_keeps_writer_reservation_between_migration_steps(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    from alembic import command
+    from alembic.config import Config
+    from alembic.runtime.migration import MigrationContext
+
+    with open_preparation_workflow(tmp_path, fixtures=FIXTURES) as service:
+        draft = service.inspect_programme(
+            "https://www.comp.nus.edu.sg/programmes/ug/cs/", intake="AY2027/28"
+        ).data.draft
+        identifier = service.save_application(draft)
+    database = tmp_path / "applications.sqlite3"
+    config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+    config.set_main_option("sqlalchemy.url", f"sqlite:///{database}")
+    command.downgrade(config, "0006")
+    begin = MigrationContext.begin_transaction
+    checked = []
+
+    @contextmanager
+    def transaction(context, _per_migration=False):
+        with begin(context, _per_migration=_per_migration):
+            yield
+        if _per_migration:
+            # A competitor must remain excluded after each revision, until the
+            # entire planned upgrade chain commits. A per-step commit is unsafe.
+            child = subprocess.run(
+                [
+                    sys.executable,
+                    "-c",
+                    """
+import sqlite3, sys
+connection = sqlite3.connect(sys.argv[1], timeout=0)
+try:
+    connection.execute("BEGIN IMMEDIATE")
+except sqlite3.OperationalError as error:
+    assert "locked" in str(error)
+else:
+    raise SystemExit("writer reservation released between migration steps")
+""",
+                    str(database),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            assert child.returncode == 0, child.stderr
+            checked.append(True)
+
+    monkeypatch.setattr(MigrationContext, "begin_transaction", transaction)
+    command.upgrade(config, "head")
+    assert len(checked) >= 3
+    from study_abroad.application.tool_runtime import WorkspaceApplications
+
+    assert WorkspaceApplications(database).get(identifier).draft == draft

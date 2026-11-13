@@ -35,6 +35,7 @@ RETRYABLE_ERRORS = frozenset(
         "source_unavailable",
         "fetch_failed",
         "interrupted",
+        "stopped",
         "artifact_unavailable",
     }
 )
@@ -138,7 +139,9 @@ def transition(workflow: PreparationWorkflow, phase: Phase, **changes) -> Prepar
 
 
 class PreparationControlRequest(ContractModel):
-    action: Literal["list", "show", "activate", "answer", "retry", "save", "revise"]
+    action: Literal[
+        "list", "show", "activate", "answer", "retry", "save", "revise", "continue", "refresh"
+    ]
     selector: Annotated[str, Field(min_length=1, max_length=2000)] | None = None
     workflow_id: UUID | None = None
     workflow_revision: Revision | None = None
@@ -157,6 +160,11 @@ class PreparationControlRequest(ContractModel):
                 {"workflow_id", "workflow_revision", "question_revision", "answer"},
             ),
             "retry": ({"workflow_id", "workflow_revision"}, {"workflow_id", "workflow_revision"}),
+            "continue": (
+                {"workflow_id", "workflow_revision"},
+                {"workflow_id", "workflow_revision"},
+            ),
+            "refresh": ({"workflow_id", "workflow_revision"}, {"workflow_id", "workflow_revision"}),
             "save": ({"workflow_id", "workflow_revision"}, {"workflow_id", "workflow_revision"}),
             "revise": (
                 {"workflow_id", "workflow_revision", "request"},

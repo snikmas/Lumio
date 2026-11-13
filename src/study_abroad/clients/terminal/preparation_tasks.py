@@ -11,6 +11,8 @@ COMMANDS = {
     "/activate-workflow": "activate",
     "/answer-workflow": "answer",
     "/retry-workflow": "retry",
+    "/continue-workflow": "continue",
+    "/refresh-workflow": "refresh",
     "/save-workflow": "save",
     "/revise-workflow": "revise",
 }
@@ -18,7 +20,7 @@ COMMANDS = {
 
 def control(runtime, session_id, operation, arguments=None, *, action_id=None):
     arguments = dict(arguments or {})
-    if operation in {"answer", "retry", "save", "revise"}:
+    if operation in {"answer", "retry", "save", "revise", "continue", "refresh"}:
         summary = runtime.view(session_id).get("workflow_summary") or {}
         for key in ("workflow_id", "workflow_revision"):
             arguments.setdefault(key, summary.get(key))

@@ -88,11 +88,22 @@ class ChatSessions:
                     stop_requested=lambda: self._stop_requested(identifier),
                     interrupt_after=self.interrupt_after,
                     workflow_context=(
-                        self.preparation_tasks.context if self.preparation_tasks else None
+                        (
+                            lambda chat_id: self.preparation_tasks.context(
+                                chat_id, recovery_allowed=True
+                            )
+                        )
+                        if self.preparation_tasks
+                        else None
                     ),
                 )
                 # Only our explicit, redacted recorder may export chat content.
-                with tracing_context(enabled=False):
+                from study_abroad.application.preparation_graph import preparation_execution
+
+                with (
+                    tracing_context(enabled=False),
+                    preparation_execution(saver, lambda: self._stop_requested(identifier)),
+                ):
                     yield graph, {"configurable": {"thread_id": identifier}, "recursion_limit": 24}
             finally:
                 connection.close()
@@ -112,8 +123,17 @@ class ChatSessions:
         if status == "running":
             # No replay merely to inspect an interrupted chat.
             status = "pending" if snapshot.next else "idle"
+        context = {}
+        if self.preparation_tasks:
+            try:
+                with self.store.claim(identifier):
+                    context = self.preparation_tasks.context(identifier, recovery_allowed=True)
+            except ChatError as error:
+                if error.code != "session_busy":
+                    raise
+                context = self.preparation_tasks.context(identifier)
         return {
-            **(self.preparation_tasks.context(identifier) if self.preparation_tasks else {}),
+            **context,
             "session_id": identifier,
             "title": info["title"],
             "route": info["route"],
@@ -260,11 +280,14 @@ class ChatSessions:
                 raise ChatError(
                     "pending_turn", "Continue or stop the pending turn before changing tasks."
                 )
-            if operation in {"start", "answer", "retry", "revise"}:
+            if operation in {"start", "answer", "retry", "revise", "continue", "refresh"}:
                 if self._stop_requested(identifier):
                     # A stopped turn does not prevent an explicit new local action.
                     self.store.update(identifier, status="idle", stop_requested=False)
-            self.preparation_tasks.recover_interrupted(identifier)
+            self.preparation_tasks.recover_interrupted(
+                identifier,
+                recover_running=operation not in {"list", "show", "continue", "retry", "refresh"},
+            )
             context = self.preparation_tasks.context(identifier)
             result = self.preparation_tasks.perform(
                 identifier,

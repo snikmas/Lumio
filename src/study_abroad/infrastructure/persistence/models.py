@@ -260,3 +260,13 @@ class PreparationActionRow(Base):
     workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
     fingerprint: Mapped[str] = mapped_column(String(64))
     status: Mapped[str] = mapped_column(String(16))
+
+
+class PreparationStageRow(Base):
+    __tablename__ = "preparation_stages"
+    __table_args__ = (UniqueConstraint("workflow_id", "generation", "stage"),)
+    artifact_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
+    generation: Mapped[int]
+    stage: Mapped[str] = mapped_column(String(40))
+    payload: Mapped[dict] = mapped_column(JSON)

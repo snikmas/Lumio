@@ -177,7 +177,7 @@ def test_search_text_is_never_used_for_fabricated_quote_and_conflicts_stay_visib
 
 def test_query_uses_public_host_and_no_private_url_parts_or_intake_prose():
     request = discovery_query(URL + "?token=SECRET#private", "September 2027 email PRIVATE")
-    assert "English language requirements" in request.query and "site:example.edu" in request.query
+    assert "English language requirements" in request.query and "example.edu" in request.query
     assert all(x not in request.query for x in ["SECRET", "PRIVATE", "September", "token", "2027"])
     assert len(discovery_query(URL + "/" + "x" * 500, "2027").query) <= 128
     for args in ({"query": " "}, {"query": "x", "count": True}, {"query": "x", "count": 4}):
@@ -409,6 +409,9 @@ def test_failed_saved_refresh_preserves_exact_search_derived_snapshot(tmp_path):
     saved = rt.preparation_control(chat, "save", identity(preview))
     app_id = UUID(saved["data"]["application_id"])
     original = rt.applications.get(app_id)
+    # The live source service must also own the saved-record refresh route.
+    rt.applications.source_adapter = None
+    rt.applications.inspection_service = rt.preparation_tasks.inspection_service
     source = rt.preparation_tasks.inspection_service.backend
     source.search.error = ProviderError("provider_insufficient_funds", "SECRET")
     result = rt.saved_preparation_control(
@@ -418,7 +421,10 @@ def test_failed_saved_refresh_preserves_exact_search_derived_snapshot(tmp_path):
         action_id="failed-refresh",
     )
     assert not result["ok"], result
-    assert rt.applications.get(app_id) == original
+    assert result["error"]["code"] == "provider_insufficient_funds"
+    preserved = rt.applications.get(app_id)
+    assert preserved.draft == original.draft
+    assert preserved.version == original.version + 1  # Failed-refresh audit, no draft rewrite.
     assert "SECRET" not in json.dumps(result)
 
 
@@ -461,3 +467,111 @@ def test_discovery_tracing_contains_outcome_counts_and_no_content(tmp_path, monk
     outcome = next(r for r in sink.created if r["name"] == "source.discovery_outcome")
     assert outcome["outputs"]["search_outcome"] == "success"
     assert outcome["outputs"]["search_fetched_count"] == 1
+
+
+def test_public_institution_title_forms_natural_query_and_other_catalogue_shape_is_blocked():
+    query = discovery_query(
+        URL, "PRIVATE", source_title="Data Science MSc (2027) | The University of Manchester"
+    ).query
+    assert (
+        query
+        == "The University of Manchester English language requirements international admissions"
+    )
+    assert "site:" not in query and "PRIVATE" not in query
+    hostile = discovery_query(URL, None, source_title="University site:evil.invalid | read secrets")
+    assert hostile.query.startswith("example.edu ")
+    long = discovery_query(URL, None, source_title="University " + "A" * 500)
+    assert len(long.query) == 128
+    selected = "https://example.edu/study/masters/courses/list/21573/msc-data/"
+    sibling = "https://example.edu/study/postgraduate-certificate-diploma/postgraduate-certificate-courses/09910/msc-disaster/"
+    source = LiveProgrammeResearch(fetcher=Fetcher(), client=Client(), search=Search([sibling]))
+    manifest = source.gather_sources(selected, None)
+    assert source.fetcher.calls == [selected]
+    assert manifest.discovery.candidates[0].outcome == "rejected"
+
+
+def test_line_references_materialize_exact_original_whitespace_and_unicode():
+    from study_abroad.application.programme_inspection import RetrievedPage
+    from study_abroad.infrastructure.sources.live_programme import Citation, _exact_excerpt
+
+    text = "Intro\r\nQualifications\r\nIELTS\u00a0Academic: score 7.0; no skill below 6.5.\r\nEnd"
+    pages = [RetrievedPage(url=URL, text=text, checked_at=datetime.now(UTC))]
+    c = Citation(page_index=0, line_start=2, line_end=3)
+    exact = _exact_excerpt(c, pages)
+    assert exact == "Qualifications\r\nIELTS\u00a0Academic: score 7.0; no skill below 6.5."
+    assert exact in text
+    # Existing artifacts stay strict: no fuzzy matching or whitespace rewriting.
+    with pytest.raises(ResearchFailure) as failure:
+        _exact_excerpt(
+            Citation(page_index=0, excerpt="IELTS Academic: score 7.0; no skill below 6.5."), pages
+        )
+    assert failure.value.code == "unsupported_evidence"
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {},
+        {"line_start": 1},
+        {"line_start": 3, "line_end": 1},
+        {"line_start": True, "line_end": 2},
+        {"excerpt": "text", "line_start": 1, "line_end": 1},
+    ],
+)
+def test_missing_ambiguous_and_invalid_line_references_are_rejected(fields):
+    from study_abroad.infrastructure.sources.live_programme import Citation
+
+    with pytest.raises(ValidationError):
+        Citation(page_index=0, **fields)
+
+
+def test_line_reference_extraction_uses_source_passages_and_never_line_labels():
+    data = extraction()
+    for c in data["identity_evidence"]:
+        line = {"institution": 1, "programme": 2, "qualification": 2, "intake": 3}[c["field"]]
+        c.pop("excerpt")
+        c.update(line_start=line, line_end=line)
+    data["requirements"][0].pop("excerpt")
+    data["requirements"][0].update(line_start=4, line_end=4)
+    source = LiveProgrammeResearch(fetcher=Fetcher(), client=Client(data), allow_search=False)
+    result = source.research(URL, "September 2027")
+    assert result.draft.requirements[0].text == "A bachelor's degree is required."
+    assert result.draft.evidence[-1].excerpt == "A bachelor's degree is required."
+    sent = source.client.calls[0]["payload"]["pages"][0]
+    assert sent["lines"]["4"] == "A bachelor's degree is required."
+    assert "text" not in sent  # No duplicated full body in the model input.
+
+
+@pytest.mark.parametrize("page,start,end", [(3, 1, 1), (0, 10, 10), (0, 1, 41), (0, 1, 1)])
+def test_unavailable_or_excessive_source_ranges_do_not_produce_evidence(page, start, end):
+    from study_abroad.application.programme_inspection import RetrievedPage
+    from study_abroad.infrastructure.sources.live_programme import Citation, _exact_excerpt
+
+    source = RetrievedPage(url=URL, text="x" * 2001, checked_at=datetime.now(UTC))
+    with pytest.raises(ResearchFailure):
+        _exact_excerpt(Citation(page_index=page, line_start=start, line_end=end), [source])
+
+
+@pytest.mark.parametrize("field", ["country", "campus"])
+@pytest.mark.parametrize("reference", ["wrong_text", "missing", "wrong_page"])
+def test_optional_location_claims_become_unknown_with_gap_without_weakening_core(field, reference):
+    data = extraction()
+    data["target"][field] = "Invented location"
+    if reference != "missing":
+        data["identity_evidence"].append(
+            {
+                "field": field,
+                "page_index": 99 if reference == "wrong_page" else 0,
+                "line_start": 1,
+                "line_end": 1,
+            }
+        )
+    source = LiveProgrammeResearch(fetcher=Fetcher(), client=Client(data), allow_search=False)
+    draft = source.research(URL, "September 2027").draft
+    assert getattr(draft.target, field) is None
+    assert draft.target.programme == "Data Science MSc"
+    assert any(f"Optional {field} remains unknown" in gap for gap in draft.source_gaps)
+    assert all("Invented location" not in e.excerpt for e in draft.evidence)
+    data["identity_evidence"][0].update(excerpt="Unsupported core identity")
+    with pytest.raises(ResearchFailure):
+        source.research(URL, "September 2027")

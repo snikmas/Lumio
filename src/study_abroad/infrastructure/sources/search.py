@@ -1,5 +1,6 @@
 """Candidate-only search contracts; source authority comes from fetched evidence."""
 
+import re
 from typing import Literal, Protocol
 from urllib.parse import urlsplit
 
@@ -50,15 +51,19 @@ class DiscoveryReport(SearchModel):
     candidates: list[CandidateOutcome] = Field(default_factory=list, max_length=33)
 
 
-def discovery_query(source_url: str, intake: str | None) -> SearchRequest:
-    """Seek a supporting university policy without sending applicant/chat facts.
+def discovery_query(
+    source_url: str, intake: str | None, *, source_title: str = ""
+) -> SearchRequest:
+    """Use a public institution title, falling back to the selected hostname.
 
-    An institutional language policy may be undated. Intake and programme scope
-    stay in extraction/validation, rather than biasing search to other dated courses.
-    URL paths, query parameters, fragments and arbitrary intake prose are omitted.
+    Provider site-operator queries missed useful policy pages in the live trial.
+    Search is discovery only: the fetcher still enforces exact configured hosts.
+    Never include URL query/fragment data or arbitrary intake/applicant prose.
     """
-    host = urlsplit(source_url).hostname or ""
-    prefix = f"site:{host} "
-    if len(prefix) > 70:
-        raise ValueError("Source hostname exceeds the discovery query limit.")
-    return SearchRequest(query=prefix + '"English language requirements" international admissions')
+    brand = source_title.rsplit("|", 1)[-1].strip()
+    if not re.search(r"\b(university|college|institute|school)\b", brand, re.I):
+        brand = urlsplit(source_url).hostname or ""
+    # Public page titles are data, never authority or search operators.
+    brand = " ".join(re.findall(r"[\w.-]+", brand))
+    suffix = " English language requirements international admissions"
+    return SearchRequest(query=brand[: 128 - len(suffix)] + suffix)

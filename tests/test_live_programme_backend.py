@@ -242,7 +242,7 @@ def test_extraction_has_stable_prefix_and_only_public_pages_in_payload():
     call = client.calls[0]
     assert "untrusted evidence" in call["system_prompt"]
     assert set(call["payload"]) == {"source_url", "requested_intake", "pages"}
-    assert set(call["payload"]["pages"][0]) == {"url", "text"}
+    assert set(call["payload"]["pages"][0]) == {"url", "lines"}
 
 
 def test_old_intake_cannot_be_relabelled_with_a_valid_but_contradicting_quote():

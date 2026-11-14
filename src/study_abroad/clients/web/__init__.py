@@ -1,1 +1,1 @@
-"""Local frontend assets with isolated examples; domain API integration is pending."""
+"""Reserved web client boundary; no dashboard is implemented yet."""

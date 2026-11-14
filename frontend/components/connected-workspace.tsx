@@ -1,7 +1,7 @@
 'use client'
 
-import {useEffect, useRef, useState} from 'react'
-import {ArrowRight, Check, FileText, Plus, Search, Send, Square, Upload, X} from 'lucide-react'
+import {useState} from 'react'
+import {ArrowRight, FileText, Plus, Search, Upload} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {Draft, Workflow} from '@/lib/workspace-api'
 
@@ -104,31 +104,4 @@ export function Plan({workspace: w, openApplication}: {workspace: Workspace; ope
 
 export function Unavailable({title}: {title: string}) {
   return <div className="page-content"><Heading title={title} description="此部分尚未连接后端服务。"/><div className="interview-card"><FileText size={30}/><h2>这部分功能正在准备</h2><p>你可以继续研究项目、查看已保存申请、管理文档，或与申请助手对话。这里不会显示虚构的个人记录或保存成功提示。</p></div></div>
-}
-
-export function Assistant({workspace: w, close}: {workspace: Workspace; close: () => void}) {
-  const [message, setMessage] = useState('')
-  const panel = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null
-    panel.current?.focus()
-    return () => previous?.focus()
-  }, [])
-  const selected = w.applications.find(app => app.application_id === w.chat?.selected_application_id)
-  return <div className="drawer-backdrop" onClick={close}><aside className="detail-drawer assistant-panel" ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label="启程申请助手" onClick={e => e.stopPropagation()} onKeyDown={e => {
-    if(e.key === 'Escape') close()
-    if(e.key === 'Tab') {const items = panel.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]'); if(items?.length) {const first=items[0],last=items[items.length-1]; if(e.shiftKey && (document.activeElement===first || document.activeElement===panel.current)){e.preventDefault();last.focus()} else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}}}
-  }}><div className="drawer-head"><div><span className="eyebrow">启程</span><h2>申请助手</h2></div><button className="icon-button" onClick={close} aria-label="关闭助手"><X size={18}/></button></div>
-    <div className="action-row"><select aria-label="选择对话" value={w.chatId || ''} disabled={w.busy || w.uncertain} onChange={e => w.selectChat(e.target.value || null)}><option value="">选择对话</option>{w.chats.map(c => <option value={c.session_id} key={c.session_id}>{c.title} · {c.session_id.slice(0,8)} · {c.route}</option>)}</select><button className="outline-button" disabled={w.busy || w.uncertain} onClick={() => void w.newChat()}><Plus size={14}/>新对话</button></div>
-    <p className="section-description">当前目标：{selected ? `${selected.draft.target.institution} · ${selected.draft.target.programme}` : '未选择已保存申请'}<br/>运行模式：{w.connection?.route || '连接中'}</p>
-    {w.chat && w.connection?.mode === 'live' && <label className="consent-notice"><input type="checkbox" checked={w.chat.cloud_consent} onChange={e => void w.consent(e.target.checked)}/>允许此对话的消息与工具结果发送至 {w.chat.route}。文档原件不会发送。新对话需要单独允许。</label>}
-    {w.connection?.mode === 'fixture' && <p className="section-description">离线命令模式：可输入 list、status、preview、save。它验证真实存储与工具流程，不代表在线模型能力。</p>}
-    <div className="assistant-messages" aria-live="polite">{w.chat?.messages.map((item,i) => item.role === 'tool' ? <details className="tool-receipt" key={item.id || i}><summary>工具结果 · {item.name}</summary><pre>{item.text}</pre></details> : <div className={`chat-message ${item.role}`} key={item.id || i}><small>{item.role==='human'?'你':'助手'}</small><p>{item.text}</p></div>)}
-      {w.chat?.actions.some(a=>a.state==='pending') && <p className="connection-notice">操作正在执行，或上次执行被中断。请检查保留的记录，不要重复发送。</p>}
-      {w.chat?.error_code && <p className="connection-notice">{w.chat.error_code} · 已保留成功的工具结果与未完成工作。</p>}
-    </div>
-    {w.error && <p className="connection-notice" role="alert">{w.error}</p>}
-    <div className="action-row"><button className="outline-button" onClick={() => void w.refresh()}>刷新记录</button><button className="outline-button" disabled={!w.chat} onClick={() => void w.stop()}><Square size={13}/>停止</button>{!!w.chat?.pending.length && <button className="outline-button" disabled={w.busy || w.uncertain} onClick={() => void w.action('continue')}>明确继续</button>}{w.uncertain && <button className="outline-button" disabled={w.busy} onClick={() => void w.retry()}>重试同一请求</button>}{w.uncertain && <button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>已检查记录，结束重试</button>}</div>
-    <form className="assistant-compose" onSubmit={async e => {e.preventDefault();if(await w.action('message',{message})) setMessage('')}}><label htmlFor="assistant-message" className="section-description">询问项目要求或当前申请</label><textarea id="assistant-message" value={message} onChange={e => setMessage(e.target.value)} rows={3} maxLength={20000} placeholder="输入你的问题…"/><button className="primary-button" disabled={!message.trim() || !w.chat || w.busy || w.uncertain || w.pendingTurn || (w.connection?.mode==='live' && !w.chat.cloud_consent)}><Send size={15}/>{w.busy?'正在处理…':'发送'}</button></form>
-  </aside></div>
 }

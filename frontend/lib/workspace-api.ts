@@ -1,0 +1,53 @@
+export type Target = { institution: string | null; programme: string | null; country: string | null; intake: string | null; candidate_url: string }
+export type Evidence = { evidence_id: string; url: string; excerpt: string; mode: string; checked_at: string }
+export type Requirement = { requirement_id: string; text: string; evidence_ids: string[]; evidence_state: string }
+export type Scholarship = { scholarship_id: string; name: string; note: string; application_url: string | null; evidence_state: string }
+export type Draft = { target: Target; requirements: Requirement[]; evidence: Evidence[]; source_gaps: string[]; requirements_complete: boolean; scholarships: Scholarship[]; next_action: { description: string; reason: string; blocker: string | null } }
+export type Application = { application_id: string; version: number; draft: Draft }
+export type Document = { document_id: string; filename: string; kind: string; size: number; application_ids?: string[] }
+export type Detail = { application: Application; documents: Document[]; status: { progress: string; blockers: string[]; unknowns: string[]; next_action: Draft['next_action']; source_modes: string[] } }
+export type Workflow = { workflow_id: string; workflow_revision: number; label: string; phase: string; result_application_id: string | null; pending_clarification: { question_revision: number; clarification: { question: string } } | null; progress?: { allowed_actions: string[]; current_stage: string; execution_state: string; error_code: string | null } }
+export type Preparation = { ok: boolean; kind?: string; error?: {code: string; message: string}; data?: { draft?: Draft; application?: Application; application_id?: string; historical_preview?: {draft: Draft}; workflow?: Workflow } }
+export type ActionReceipt = {id: string; operation: string; state: string; created_at: string; result: {ok: boolean; error?: {code: string; message: string}} | null}
+export type Chat = { session_id: string; title: string; route: string; status: string; error_code: string | null; pending: string[]; selected_application_id: string | null; context_revision: string; cloud_consent: boolean; workflow_summary: Workflow | null; messages: {id: string; role: string; text: string; name?: string}[]; workflows: Workflow[]; preparation: Preparation | null; actions: ActionReceipt[] }
+export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status'>
+export type Connection = {route: string; mode: string}
+
+export class ApiError extends Error {
+  constructor(public code: string, message: string) { super(message) }
+}
+let csrf: string | null = null
+let bootstrapPromise: Promise<Connection> | null = null
+
+export async function bootstrap(): Promise<Connection> {
+  if (!bootstrapPromise) bootstrapPromise = (async () => {
+    const response = await fetch('/api/bootstrap', {cache: 'no-store', credentials: 'same-origin'})
+    const envelope = await response.json()
+    if (!response.ok || !envelope.ok) throw new ApiError('connection_failed', '无法连接本地服务，请检查启动命令。')
+    csrf = envelope.data.csrf
+    return {route: envelope.data.route, mode: envelope.data.mode}
+  })().catch(error => {bootstrapPromise = null; throw error})
+  return bootstrapPromise
+}
+
+export async function api<T>(path: string, options: RequestInit = {}, reconnect = true): Promise<T> {
+  await bootstrap()
+  const headers = new Headers(options.headers)
+  if (options.body && typeof options.body === 'string') headers.set('Content-Type', 'application/json')
+  if (options.method && options.method !== 'GET') headers.set('X-CSRF-Token', csrf!)
+  let response: Response
+  try { response = await fetch(`/api${path}`, {...options, headers, credentials: 'same-origin', cache: 'no-store'}) }
+  catch { throw new ApiError('outcome_unknown', '连接中断。请查看已保存的记录；操作不会自动重发。') }
+  if (response.status === 401) {
+    bootstrapPromise = null; csrf = null
+    // Reconnect reads only. Mutations always keep their original action identity.
+    if (reconnect && (!options.method || options.method === 'GET')) return api(path, options, false)
+  }
+  let envelope
+  try { envelope = await response.json() }
+  catch { throw new ApiError('outcome_unknown', '服务响应中断。请检查记录后重试同一请求。') }
+  if (!response.ok || !envelope.ok) throw new ApiError(envelope.error?.code || 'request_failed', envelope.error?.message || '请求失败，请刷新检查。')
+  return envelope.data as T
+}
+
+export const json = (body: object, method = 'POST'): RequestInit => ({method, body: JSON.stringify(body)})

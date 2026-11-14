@@ -1,0 +1,296 @@
+"""Loopback browser API. Fixed routes, bounded requests, and explicit session/CSRF checks."""
+
+import secrets
+from functools import partial
+from typing import Literal
+from urllib.parse import unquote, urlsplit
+from uuid import UUID
+
+from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
+
+from study_abroad.agent.chat import ChatError
+from study_abroad.application.browser import BrowserWorkspace, safe_failure
+from study_abroad.application.errors import (
+    ApplicationNotFound,
+    ApplicationStorageError,
+    RecordNotFound,
+)
+from study_abroad.infrastructure.documents import MAX_BYTES
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+
+class CreateChat(Input):
+    action_id: UUID
+    title: str = Field(default="新对话", min_length=1, max_length=120)
+
+
+class ChatAction(Input):
+    action_id: UUID
+    expected_context: str = Field(pattern=r"^[a-f0-9]{64}$")
+    operation: Literal["message", "continue", "select", "preparation", "attach"]
+    message: str | None = Field(default=None, min_length=1, max_length=20000)
+    application_id: UUID | None = None
+    preparation_operation: (
+        Literal["start", "activate", "answer", "retry", "save", "revise", "continue", "refresh"]
+        | None
+    ) = None
+    arguments: dict = Field(default_factory=dict)
+
+
+class Consent(Input):
+    granted: bool = Field(strict=True)
+
+
+def response(result):
+    code = result.get("error", {}).get("code") if not result.get("ok") else None
+    status = (
+        404
+        if code in {"application_not_found", "document_not_found", "session_not_found"}
+        else 409
+        if code
+        else 200
+    )
+    return JSONResponse(jsonable_encoder(result), status_code=status)
+
+
+def create_browser_app(runtime, *, origins, api_port=8769):
+    if not origins or any(
+        urlsplit(origin).scheme != "http"
+        or urlsplit(origin).hostname not in {"127.0.0.1", "localhost"}
+        or urlsplit(origin).path
+        for origin in origins
+    ):
+        raise ValueError("Use exact loopback HTTP browser origins without a path.")
+    workspace = BrowserWorkspace(runtime)
+    app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None, openapi_url=None)
+    app.state.workspace = workspace
+    # Ephemeral browser authority is separate from persistent chat IDs. Restart
+    # requires a fresh same-origin bootstrap, never replay of a mutation.
+    browser_cookie, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+    hosts = {urlsplit(origin).netloc for origin in origins} | {
+        f"127.0.0.1:{api_port}",
+        f"localhost:{api_port}",
+    }
+
+    @app.middleware("http")
+    async def protect(request, call_next):
+        def deny(message, status=403):
+            return JSONResponse(
+                {"ok": False, "error": {"code": "browser_access_denied", "message": message}},
+                status_code=status,
+            )
+
+        if request.headers.get("host") not in hosts:
+            return deny("Unrecognized local host.")
+        forwarded = request.headers.get("x-forwarded-host")
+        if forwarded is not None and forwarded not in hosts:
+            return deny("Unrecognized original browser host.")
+        origin = request.headers.get("origin")
+        if origin is not None and origin not in origins:
+            return deny("Cross-origin access is not permitted.")
+        if request.headers.get("sec-fetch-site") not in {None, "same-origin", "none"}:
+            return deny("Use the local workspace page.")
+        bootstrap = request.url.path == "/api/bootstrap" and request.method == "GET"
+        if not bootstrap:
+            if not secrets.compare_digest(
+                request.cookies.get("study_abroad_browser", ""), browser_cookie
+            ):
+                return deny("Reload the local page to reconnect.", 401)
+            if request.method not in {"GET", "HEAD"}:
+                if origin not in origins or not secrets.compare_digest(
+                    request.headers.get("x-csrf-token", ""), csrf
+                ):
+                    return deny("A same-origin action and CSRF proof are required.")
+        if request.method in {"POST", "PUT"} and request.url.path != "/api/documents":
+            # Bound actual received bytes, not only the untrusted Content-Length.
+            body = bytearray()
+            async for chunk in request.stream():
+                body.extend(chunk)
+                if len(body) > 128_000:
+                    return deny("Request is too large.", 413)
+            request._body = bytes(body)
+        result = await call_next(request)
+        result.headers["Cache-Control"] = "no-store"
+        result.headers["X-Content-Type-Options"] = "nosniff"
+        result.headers["Referrer-Policy"] = "no-referrer"
+        return result
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(_request, _error):
+        return JSONResponse(
+            {
+                "ok": False,
+                "error": {
+                    "code": "invalid_request",
+                    "message": "Request fields failed validation.",
+                },
+            },
+            status_code=422,
+        )
+
+    async def known_error(_request, error):
+        return response(safe_failure(error))
+
+    for error_type in (
+        ChatError,
+        ApplicationNotFound,
+        ApplicationStorageError,
+        RecordNotFound,
+        ValueError,
+    ):
+        app.add_exception_handler(error_type, known_error)
+
+    @app.exception_handler(Exception)
+    async def unexpected(_request, _error):
+        return JSONResponse(
+            {
+                "ok": False,
+                "error": {
+                    "code": "outcome_unknown",
+                    "message": (
+                        "Connection failed. Inspect the saved state "
+                        "before attempting any new action."
+                    ),
+                },
+            },
+            status_code=500,
+        )
+
+    @app.get("/api/bootstrap")
+    def bootstrap():
+        result = JSONResponse(
+            {
+                "ok": True,
+                "data": {
+                    "csrf": csrf,
+                    "route": runtime.route,
+                    "mode": "fixture" if runtime.route == "fixture" else "live",
+                },
+            }
+        )
+        result.set_cookie(
+            "study_abroad_browser", browser_cookie, httponly=True, samesite="strict", path="/api"
+        )
+        return result
+
+    @app.get("/api/applications")
+    def applications():
+        return {"ok": True, "data": workspace.application_list()}
+
+    @app.get("/api/applications/{identifier}")
+    def application(identifier: UUID):
+        return {"ok": True, "data": workspace.application_detail(str(identifier))}
+
+    @app.get("/api/chats")
+    def chats():
+        # Old chats retain their route; opening with the wrong runtime fails explicitly.
+        return {"ok": True, "data": runtime.list()}
+
+    @app.post("/api/chats")
+    def create_chat(body: CreateChat):
+        return response(
+            workspace.mutate(
+                str(body.action_id),
+                "chats",
+                "create",
+                body.model_dump(mode="json"),
+                lambda: {"session_id": runtime.create(body.title)["session_id"]},
+            )
+        )
+
+    @app.get("/api/chats/{identifier}")
+    def chat(identifier: UUID):
+        return {"ok": True, "data": workspace.chat_view(str(identifier))}
+
+    @app.post("/api/chats/{identifier}/actions")
+    def act(identifier: UUID, body: ChatAction):
+        payload = body.model_dump(mode="json")
+        operation = payload.pop("operation")
+        if operation == "message" and body.message is None:
+            raise ChatError("invalid_message", "Supply a message.")
+        if operation == "select" and body.application_id is None:
+            raise ChatError("invalid_request", "Supply an application ID.")
+        if operation == "preparation":
+            if body.preparation_operation is None:
+                raise ChatError("invalid_request", "Supply a preparation operation.")
+            payload["operation"] = body.preparation_operation
+        return response(
+            workspace.mutate(
+                str(body.action_id),
+                str(identifier),
+                operation,
+                payload,
+                lambda: workspace.chat_action(str(identifier), operation, payload),
+            )
+        )
+
+    @app.post("/api/chats/{identifier}/stop")
+    def stop(identifier: UUID):
+        # Stopping is a repeatable control and must remain reachable during a turn.
+        stopped = runtime.stop(str(identifier))
+        if stopped["status"] != "stopping":
+            workspace.actions.interrupt_abandoned(str(identifier))
+        return {"ok": True, "data": {"session_id": str(identifier)}}
+
+    @app.put("/api/chats/{identifier}/consent")
+    def consent(identifier: UUID, body: Consent):
+        runtime.consent(str(identifier), granted=body.granted)
+        return {"ok": True, "data": {"granted": body.granted}}
+
+    @app.get("/api/documents")
+    def documents():
+        return {"ok": True, "data": workspace.document_list()}
+
+    @app.post("/api/documents")
+    async def upload(request: Request):
+        try:
+            action_id = str(UUID(request.headers.get("x-action-id", "")))
+        except ValueError:
+            raise ChatError("invalid_action", "Supply a stable upload action ID.") from None
+        kind = request.headers.get("x-document-kind", "other")
+        if kind not in {"transcript", "language_test", "identity", "statement", "cv", "other"}:
+            raise ChatError("invalid_document", "Select a supported document kind.")
+        content = bytearray()
+        async for chunk in request.stream():
+            content.extend(chunk)
+            if len(content) > MAX_BYTES:
+                return JSONResponse(
+                    {
+                        "ok": False,
+                        "error": {
+                            "code": "document_too_large",
+                            "message": "Document exceeds 20 MiB.",
+                        },
+                    },
+                    status_code=413,
+                )
+        result = await run_in_threadpool(
+            partial(
+                workspace.register_upload,
+                action_id,
+                bytes(content),
+                unquote(request.headers.get("x-document-name", "")),
+                kind,
+            )
+        )
+        return response(result)
+
+    @app.get("/api/documents/{identifier}/download")
+    def download(identifier: UUID):
+        path, filename = workspace.download(str(identifier))
+        return FileResponse(
+            path,
+            media_type="application/octet-stream",
+            filename=filename,
+            content_disposition_type="attachment",
+        )
+
+    return app

@@ -1,5 +1,7 @@
 """Resumable chats with explicit continuation and separate application storage."""
 
+import hashlib
+import json
 import sqlite3
 from contextlib import contextmanager, nullcontext
 from pathlib import Path
@@ -124,6 +126,25 @@ class ChatSessions:
                 "session_storage_error", "Chat checkpoints could not be accessed."
             ) from None
 
+    @staticmethod
+    def context_revision(snapshot, context):
+        messages = snapshot.values.get("messages", [])
+        summary = context.get("workflow_summary") or {}
+        value = [
+            snapshot.values.get("selected_application_id"),
+            context.get("active_workflow_id"),
+            context.get("workflow_binding_revision", 0),
+            summary.get("workflow_revision"),
+            messages[-1].id if messages else None,
+        ]
+        return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+    def _check_context(self, identifier, snapshot, expected):
+        context = self.preparation_tasks.context(identifier) if self.preparation_tasks else {}
+        if expected is not None and expected != self.context_revision(snapshot, context):
+            raise ChatError("context_conflict", "Chat context changed; reload before acting.")
+        return context
+
     def view(self, identifier: str):
         identifier = session_id(identifier)
         info = self._session(identifier)
@@ -145,6 +166,8 @@ class ChatSessions:
                 context = self.preparation_tasks.context(identifier)
         return {
             **context,
+            "context_revision": self.context_revision(snapshot, context),
+            "cloud_consent": bool(info["cloud_consent"]),
             "session_id": identifier,
             "title": info["title"],
             "route": info["route"],
@@ -175,7 +198,7 @@ class ChatSessions:
 
             ResearchJobs(self.applications.path.parent).cancel_origin(identifier, code=code)
 
-    def send(self, identifier: str, message: str):
+    def send(self, identifier: str, message: str, *, expected_context=None):
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
             raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
         with (
@@ -185,17 +208,17 @@ class ChatSessions:
             if self.tracing
             else nullcontext()
         ) as trace:
-            view = self._run(identifier, message=message)
+            view = self._run(identifier, message=message, expected_context=expected_context)
             self._trace_reply(trace, view)
             return view
 
-    def continue_pending(self, identifier: str):
+    def continue_pending(self, identifier: str, *, expected_context=None):
         with (
             self.tracing.turn(identifier, inputs={"action": "continue"})
             if self.tracing
             else nullcontext()
         ) as trace:
-            view = self._run(identifier, message=None)
+            view = self._run(identifier, message=None, expected_context=expected_context)
             self._trace_reply(trace, view)
             return view
 
@@ -208,7 +231,7 @@ class ChatSessions:
                     {"messages": [{"role": "assistant", "content": last["data"]["content"]}]}
                 )
 
-    def _run(self, identifier: str, *, message: str | None):
+    def _run(self, identifier: str, *, message: str | None, expected_context=None):
         identifier = session_id(identifier)
         with self.store.claim(identifier):
             info = self._session(identifier)
@@ -219,6 +242,7 @@ class ChatSessions:
                 )
             with self._graph(identifier) as (graph, config):
                 snapshot = graph.get_state(config)
+                self._check_context(identifier, snapshot, expected_context)
                 if message is not None and snapshot.next:
                     raise ChatError(
                         "pending_turn", "Continue or stop pending work before a new message."
@@ -287,7 +311,9 @@ class ChatSessions:
                 )
         return self.view(identifier)
 
-    def preparation_control(self, identifier, operation, arguments=None, *, action_id=None):
+    def preparation_control(
+        self, identifier, operation, arguments=None, *, action_id=None, expected_context=None
+    ):
         """Explicit local controls use the same lock and operations as chat tools."""
         if self.preparation_tasks is None:
             raise ChatError(
@@ -296,6 +322,7 @@ class ChatSessions:
         identifier = session_id(identifier)
         with self.store.claim(identifier), self._graph(identifier) as (graph, config):
             snapshot = graph.get_state(config)
+            self._check_context(identifier, snapshot, expected_context)
             if snapshot.next and operation not in {"list", "show"}:
                 raise ChatError(
                     "pending_turn", "Continue or stop the pending turn before changing tasks."
@@ -328,7 +355,9 @@ class ChatSessions:
         if self._stop_requested(identifier):
             raise ChatError("session_stopped", "Research stopped before publishing a saved update.")
 
-    def saved_preparation_control(self, identifier, operation, arguments, *, action_id=None):
+    def saved_preparation_control(
+        self, identifier, operation, arguments, *, action_id=None, expected_context=None
+    ):
         """Direct controls share the exact validated tools without calling a model."""
         from study_abroad.application.saved_preparation import MUTATIONS, REQUESTS
 
@@ -337,6 +366,7 @@ class ChatSessions:
         identifier = session_id(identifier)
         with self.store.claim(identifier), self._graph(identifier) as (graph, config):
             snapshot = graph.get_state(config)
+            self._check_context(identifier, snapshot, expected_context)
             if snapshot.next and operation in MUTATIONS:
                 raise ChatError("pending_turn", "Resolve pending work before editing preparation.")
             tool = next(t for t in self.tools if t.name == operation)
@@ -353,11 +383,22 @@ class ChatSessions:
                 },
             )
 
-    def select(self, identifier: str, application_id: str):
+    def select(self, identifier: str, application_id: str, *, expected_context=None):
         identifier = session_id(identifier)
         with self.store.claim(identifier), self._graph(identifier) as (graph, config):
-            if graph.get_state(config).next:
+            snapshot = graph.get_state(config)
+            context = self._check_context(identifier, snapshot, expected_context)
+            if snapshot.next:
                 raise ChatError("pending_turn", "Resolve pending work before changing selection.")
+            if expected_context is not None and context.get("active_workflow_id"):
+                shown = self.preparation_tasks.perform(identifier, "show")
+                bound = shown.get("data", {}).get("application_id")
+                if bound != application_id:
+                    raise ChatError(
+                        "workflow_context_conflict",
+                        "This chat owns another preparation task. Start a new chat "
+                        "to select this application; the old task stays preserved.",
+                    )
             try:
                 application = self.applications.get(UUID(application_id))
             except (ValueError, ApplicationNotFound, ApplicationStorageError):

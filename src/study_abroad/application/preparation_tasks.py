@@ -82,6 +82,8 @@ class PreparationTasks:
         with self.repository.transaction() as tx:
             # Recovery covers every task, including one made inactive by a committed switch.
             for workflow in tx.workflows(UUID(str(chat_id)), limit=None):
+                if tx.active_job(workflow.workflow_id):
+                    continue
                 if workflow.phase == "researching" and recover_running:
                     updated = transition(workflow, "interrupted", last_error_code="interrupted")
                     tx.put_workflow(updated, expected_revision=workflow.workflow_revision)
@@ -132,6 +134,8 @@ class PreparationTasks:
     def progress(self, tx, workflow, *, recovery_allowed=False):
         from study_abroad.application.preparation_stages import STAGES, PreparationProgress
 
+        job = tx.active_job(workflow.workflow_id)
+
         def damaged_progress():
             return PreparationProgress(
                 workflow_id=workflow.workflow_id,
@@ -141,7 +145,7 @@ class PreparationTasks:
                 allowed_actions=allowed_actions(
                     workflow,
                     code="stage_artifact_unavailable",
-                    busy=workflow.phase == "researching" and not recovery_allowed,
+                    busy=bool(job) or (workflow.phase == "researching" and not recovery_allowed),
                 ),
             ).model_dump(mode="json")
 
@@ -169,6 +173,9 @@ class PreparationTasks:
             if unfinished
             else "preserved"
         )
+        recovery_allowed = recovery_allowed and not job
+        if job:
+            state = "queued" if job.state == "queued" else "running"
         abandoned = workflow.phase == "researching" and recovery_allowed
         if abandoned:
             state = "interrupted"
@@ -224,16 +231,19 @@ class PreparationTasks:
             code = "refresh_required"
         if workflow.source_mode != self.source_mode:
             code = "source_mode_conflict"
+        if job:
+            code = "research_job_busy"
         can_continue = bool(stages and not unfinished and code in {"interrupted", "stopped"})
         actions = allowed_actions(
             workflow,
             code=code,
             stale=stale,
             can_continue=can_continue,
-            busy=workflow.phase == "researching" and not recovery_allowed,
+            busy=bool(job) or (workflow.phase == "researching" and not recovery_allowed),
         )
         return PreparationProgress(
             workflow_id=workflow.workflow_id,
+            research_job_id=job.job_id if job else None,
             generation=workflow.request_revision,
             current_stage=current if stages else None,
             last_committed_stage=committed[-1] if committed else None,
@@ -507,7 +517,7 @@ class PreparationTasks:
             action = tx.action(chat_id, action_id, fingerprint)
             if action is not None:
                 workflow = tx.load(chat_id, action.workflow_id)
-                if action.status == "running":
+                if action.status == "running" and not tx.active_job(workflow.workflow_id):
                     if workflow.phase == "researching":
                         updated = transition(workflow, "interrupted", last_error_code="interrupted")
                         tx.put_workflow(updated, expected_revision=workflow.workflow_revision)
@@ -544,6 +554,10 @@ class PreparationTasks:
                         "workflow_required", "Inspect a programme in this chat first."
                     )
                 workflow = active
+                if tx.active_job(workflow.workflow_id):
+                    raise PreparationWorkflowError(
+                        "research_job_busy", "A research job owns this task; use job controls."
+                    )
                 # Every delayed answer/save/retry carries the exact intended task revision.
                 if str(workflow.workflow_id) != str(args.get("workflow_id")) or (
                     workflow.workflow_revision != args.get("workflow_revision")
@@ -763,11 +777,17 @@ class PreparationTasks:
     ):
         with self.repository.transaction() as tx:
             current = tx.load(chat_id, workflow.workflow_id)
+            from study_abroad.application.research_ownership import background_owned
+
+            owned = background_owned(tx, workflow.workflow_id)
             active, revision = tx.binding(chat_id)
-            if (
-                current.workflow_revision != workflow.workflow_revision
-                or revision != dispatch_binding_revision
-                or active.workflow_id != workflow.workflow_id
+            if current.workflow_revision != workflow.workflow_revision or (
+                not owned
+                and (
+                    revision != dispatch_binding_revision
+                    or active is None
+                    or active.workflow_id != workflow.workflow_id
+                )
             ):
                 raise PreparationWorkflowError(
                     "workflow_conflict",

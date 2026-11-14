@@ -77,13 +77,21 @@ class PreparationGraph:
 
     def _owned(self, tx):
         current = tx.load(self.workflow.chat_id, self.workflow.workflow_id)
+        from study_abroad.application.research_ownership import background_owned
+
+        owned = background_owned(tx, current.workflow_id)
         active, revision = tx.binding(current.chat_id)
         if (
             current.workflow_revision != self.workflow.workflow_revision
             or current.request_revision != self.workflow.request_revision
-            or revision != self.binding_revision
-            or active is None
-            or active.workflow_id != current.workflow_id
+            or (
+                not owned
+                and (
+                    revision != self.binding_revision
+                    or active is None
+                    or active.workflow_id != current.workflow_id
+                )
+            )
         ):
             raise PreparationWorkflowError(
                 "workflow_conflict", "The task changed during preparation."
@@ -331,6 +339,14 @@ class PreparationGraph:
             )
             saver.setup()
             private_sidecars(path)
-            return self._run(saver, lambda: False)
+
+            def guard():
+                from study_abroad.application.research_ownership import background_owned
+
+                with self.tasks.repository.transaction(write=False) as tx:
+                    background_owned(tx, self.workflow.workflow_id)
+                return False
+
+            return self._run(saver, guard)
         finally:
             connection.close()

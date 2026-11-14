@@ -1,0 +1,102 @@
+"""Local research job controls and the single workspace worker."""
+
+import json
+import signal
+import threading
+from pathlib import Path
+
+from study_abroad.application.preparation_workflows import PreparationWorkflowError
+from study_abroad.application.research_jobs import ResearchConfiguration, ResearchJobs
+
+
+def add_research_job_commands(commands):
+    control = commands.add_parser("research-job", help="Durable local research controls")
+    control.add_argument(
+        "operation", choices=("enqueue", "list", "show", "cancel", "retry", "save")
+    )
+    control.add_argument("job_id", nargs="?")
+    control.add_argument("--workspace", type=Path, required=True)
+    control.add_argument("--chat-id", help="Origin chat/workflow namespace UUID")
+    control.add_argument("--action-id", help="Stable unique ID for safe mutation replay")
+    control.add_argument("--input-file", type=Path, help="JSON inspection request (enqueue only)")
+    control.add_argument("--workflow-id")
+    control.add_argument("--workflow-revision", type=int)
+    control.add_argument(
+        "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
+    )
+    control.add_argument("--fixtures", type=Path)
+    control.add_argument("--source-host", action="append")
+    control.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
+    worker = commands.add_parser(
+        "research-worker", help="Run the local research queue independently"
+    )
+    worker.add_argument("--workspace", type=Path, required=True)
+    worker.add_argument(
+        "--once", action="store_true", help="Reconcile recovery and execute at most one queued job"
+    )
+    worker.add_argument("--poll-seconds", type=float, default=2)
+
+
+def run_research_jobs(args):
+    jobs = ResearchJobs(args.workspace)
+    if args.command == "research-worker":
+        if not 0.1 <= args.poll_seconds <= 60:
+            raise ValueError("Worker poll interval must be between 0.1 and 60 seconds.")
+        if args.once:
+            try:
+                result = jobs.run_once()
+            except PreparationWorkflowError as error:
+                result = {"ok": False, "error": {"code": error.code, "message": str(error)}}
+            print(json.dumps(result, ensure_ascii=False))
+            if not result["ok"]:
+                raise SystemExit(1)
+            return
+        stop = threading.Event()
+
+        def shutdown(_signum, _frame):
+            stop.set()
+            # The current in-flight call may finish; later graph boundaries stop.
+            jobs.shutdown_requested = True
+
+        previous = {s: signal.signal(s, shutdown) for s in (signal.SIGINT, signal.SIGTERM)}
+        try:
+            # Hold one ownership lock across polling as well as execution.
+            with jobs.worker_lock():
+                jobs._recover()
+                while not stop.is_set():
+                    result = jobs._run_once_locked()
+                    print(json.dumps(result, ensure_ascii=False), flush=True)
+                    if result.get("data", {}).get("idle"):
+                        stop.wait(args.poll_seconds)
+        finally:
+            for sig, handler in previous.items():
+                signal.signal(sig, handler)
+        return
+    request = None
+    if args.operation == "enqueue":
+        jobs.configuration = ResearchConfiguration.capture(
+            args.workspace,
+            provider=args.provider,
+            fixtures=args.fixtures,
+            source_hosts=args.source_host,
+            search_provider=args.search_provider,
+        )
+        if args.input_file:
+            if args.input_file.stat().st_size > 500_000:
+                raise ValueError("Research request exceeds the input limit.")
+            request = json.loads(args.input_file.read_text(encoding="utf-8"))
+    if args.operation == "save":
+        result = jobs.save_preview(args.job_id, action_id=args.action_id)
+    else:
+        result = jobs.perform(
+            args.operation,
+            chat_id=args.chat_id,
+            job_id=args.job_id,
+            action_id=args.action_id,
+            request=request,
+            workflow_id=args.workflow_id,
+            workflow_revision=args.workflow_revision,
+        )
+    print(json.dumps(result, ensure_ascii=False))
+    if not result["ok"]:
+        raise SystemExit(1)

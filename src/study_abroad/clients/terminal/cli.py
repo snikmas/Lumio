@@ -330,8 +330,10 @@ def main() -> None:
         command.add_argument("--database", type=Path, default=Path("data/applications.sqlite3"))
         command.add_argument("--json", action="store_true", help="Output structured data")
     from study_abroad.clients.terminal.chat import add_chat_commands
+    from study_abroad.clients.terminal.research_jobs import add_research_job_commands
     from study_abroad.clients.terminal.tracing import add_tracing_commands
 
+    add_research_job_commands(commands)
     add_chat_commands(commands)
     add_tracing_commands(commands)
     args = parser.parse_args()
@@ -353,6 +355,10 @@ def main() -> None:
                 run_chat(args)
             except ChatError as error:
                 parser.error(f"{error.code}: {error}")
+        elif args.command in {"research-job", "research-worker"}:
+            from study_abroad.clients.terminal.research_jobs import run_research_jobs
+
+            run_research_jobs(args)
         elif args.command == "tracing-check":
             from study_abroad.clients.terminal.tracing import run_tracing_check
 

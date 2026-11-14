@@ -166,6 +166,15 @@ class ChatSessions:
                 (int(granted), identifier),
             )
 
+        if not granted:
+            self._cancel_research_jobs(identifier, code="cloud_consent_revoked")
+
+    def _cancel_research_jobs(self, identifier, *, code="stopped"):
+        if self.preparation_tasks:
+            from study_abroad.application.research_jobs import ResearchJobs
+
+            ResearchJobs(self.applications.path.parent).cancel_origin(identifier, code=code)
+
     def send(self, identifier: str, message: str):
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
             raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
@@ -365,6 +374,7 @@ class ChatSessions:
     def stop(self, identifier: str):
         identifier = session_id(identifier)
         self._session(identifier)
+        self._cancel_research_jobs(identifier)
         try:
             with self.store.claim(identifier), self._graph(identifier) as (graph, config):
                 self.store.update(identifier, status="stopping", stop_requested=True)

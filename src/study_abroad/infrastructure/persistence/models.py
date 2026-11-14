@@ -11,10 +11,12 @@ from sqlalchemy import (
     Enum,
     ForeignKey,
     ForeignKeyConstraint,
+    Index,
     MetaData,
     String,
     UniqueConstraint,
     Uuid,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy.types import TypeDecorator
@@ -282,3 +284,28 @@ class PreparationStageRow(Base):
     generation: Mapped[int]
     stage: Mapped[str] = mapped_column(String(40))
     payload: Mapped[dict] = mapped_column(JSON)
+
+
+class ResearchJobRow(Base):
+    __tablename__ = "research_jobs"
+    __table_args__ = (
+        Index(
+            "ix_research_jobs_active_workflow",
+            "workflow_id",
+            unique=True,
+            sqlite_where=text("state IN ('queued','running')"),
+        ),
+    )
+    job_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    chat_id: Mapped[UUID] = mapped_column(Uuid, index=True)
+    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
+    state: Mapped[str] = mapped_column(String(32), index=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+
+
+class ResearchJobActionRow(Base):
+    __tablename__ = "research_job_actions"
+    chat_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    action_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    job_id: Mapped[UUID] = mapped_column(ForeignKey("research_jobs.job_id"))

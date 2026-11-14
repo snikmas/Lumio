@@ -60,10 +60,18 @@ class StageArtifact(ContractModel):
 class PreparationProgress(ContractModel):
     workflow_id: UUID
     generation: int
+    research_job_id: UUID | None = None
     current_stage: StageName | None = None
     last_committed_stage: StageName | None = None
     execution_state: Literal[
-        "legacy", "running", "preserved", "failed", "interrupted", "stopped", "preview_ready"
+        "legacy",
+        "queued",
+        "running",
+        "preserved",
+        "failed",
+        "interrupted",
+        "stopped",
+        "preview_ready",
     ]
     artifact_refs: dict[StageName, UUID] = Field(default_factory=dict)
     error_code: str | None = None

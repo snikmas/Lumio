@@ -20,6 +20,12 @@ class RecoveryRule:
 
 
 def rule_for(code):
+    if code == "research_job_busy":
+        return RecoveryRule(
+            "pending",
+            "A background research job owns this task.",
+            "Inspect or cancel the job through research job controls.",
+        )
     if code in {"provider_timeout", "subscription_timeout", "source_timeout"}:
         return RecoveryRule(
             "transient",

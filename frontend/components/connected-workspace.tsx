@@ -1,6 +1,6 @@
 'use client'
 
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search, Upload} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {Draft, Workflow} from '@/lib/workspace-api'
@@ -82,9 +82,16 @@ export function Documents({workspace: w}: {workspace: Workspace}) {
   const [query, setQuery] = useState('')
   const [kind, setKind] = useState('other')
   const [file, setFile] = useState<File | null>(null)
+  const fileInput = useRef<HTMLInputElement>(null)
+  async function upload() {
+    if (file) await w.upload(file, kind, () => {
+      setFile(null)
+      if (fileInput.current) fileInput.current.value = ''
+    })
+  }
   const documents = w.documents.filter(doc => doc.filename.toLowerCase().includes(query.toLowerCase()))
   return <div className="page-content"><Heading title="文档库" description="原件保存在本地。上传和关联不会确认材料满足要求，也不会将内容发送给模型。"/>
-    <form className="preparation-form" onSubmit={e => {e.preventDefault(); if(file) void w.upload(file,kind)}}><label>选择文档（PDF / DOCX / JPEG / PNG，最多 20 MiB）<input type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" onChange={e => setFile(e.target.files?.[0] || null)}/></label><label>文档类型<select value={kind} onChange={e => setKind(e.target.value)}>{Object.entries({other:'其他',transcript:'成绩单',language_test:'语言成绩',identity:'身份证明',statement:'个人陈述',cv:'简历'}).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label><button className="primary-button" disabled={!file || w.busy || w.uncertain}><Upload size={16}/>保存本地原件</button></form>
+    <form className="preparation-form" onSubmit={e => {e.preventDefault(); void upload()}}><label>选择文档（PDF / DOCX / JPEG / PNG，最多 20 MiB）<input ref={fileInput} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={w.busy || w.uncertain} onChange={e => setFile(e.target.files?.[0] || null)}/></label><label>文档类型<select value={kind} onChange={e => setKind(e.target.value)}>{Object.entries({other:'其他',transcript:'成绩单',language_test:'语言成绩',identity:'身份证明',statement:'个人陈述',cv:'简历'}).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label><button className="primary-button" disabled={!file || w.busy || w.uncertain}><Upload size={16}/>保存本地原件</button></form>
     <div className="document-toolbar"><label className="search-box"><Search size={17}/><input aria-label="搜索文档" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索文档…"/></label><span>{w.documents.length} 份已注册原件</span></div>
     <div className="document-list">{documents.map(doc => <div className="document-row" key={doc.document_id}><span className="document-icon"><FileText size={18}/></span><span className="document-title"><strong>{doc.filename}</strong><small>{doc.kind} · {Math.ceil(doc.size/1024)} KB · {(doc.application_ids?.length || 0)} 个关联申请</small></span><a href={`/api/documents/${doc.document_id}/download`}>下载原件</a>
       {w.detail && !doc.application_ids?.includes(w.detail.application.application_id) && <button className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn || w.chat?.selected_application_id !== w.applicationId} onClick={() => void w.action('attach',{arguments:{application_id:w.applicationId, document_id:doc.document_id, expected_application_version:w.detail!.application.version}})}>关联到当前申请</button>}

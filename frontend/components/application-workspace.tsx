@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { ArrowRight, Award, BookOpen, CalendarDays, Check, ChevronDown, FileText, FolderCheck, GraduationCap, House, Library, List, Menu, Mic, PanelLeftClose, PenLine, Settings2, Sparkles, Trophy, UserRound } from 'lucide-react'
 import {UnconnectedSection} from './unconnected-sections'
+import AgentChatPanel, {useAssistantLayout} from './agent-chat-panel'
 import {useWorkspace} from '@/lib/use-workspace'
-import {Applications, Assistant, Documents, Plan, Scholarships, Universities} from './connected-workspace'
+import {Applications, Documents, Plan, Scholarships, Universities} from './connected-workspace'
 
 type Page = '首页' | '我的资料' | '大学' | '奖学金' | '申请' | '文档' | '写作' | '面试' | '我的计划' | '指南'
 
@@ -29,10 +30,12 @@ export default function ApplicationWorkspace() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [view, setView] = useState<'journey' | 'list'>('journey')
   const [assistantOpen, setAssistantOpen] = useState(false)
+  const assistantLayout = useAssistantLayout()
+  const modalOpen = assistantOpen && assistantLayout.compact
   const changePage = (next: Page) => {setPage(next);setMobileOpen(false)}
   const openAssistant = () => setAssistantOpen(true)
-  return <div className="workspace-shell">
-    <aside className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
+  return <div className={`workspace-shell ${assistantOpen ? 'assistant-docked' : ''} ${assistantOpen && assistantLayout.width >= 520 ? 'assistant-wide' : ''}`} style={{'--assistant-width': `${assistantLayout.width}px`} as CSSProperties}>
+    <aside inert={modalOpen} className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
       <button className="brand" onClick={() => changePage('首页')} aria-label="启程首页"><span className="brand-mark"><GraduationCap size={22}/></span>{!collapsed && <span><strong>启程</strong><small>APPLICATION WORKSPACE</small></span>}</button>
       <nav className="side-nav" aria-label="主导航"><p className="nav-label">{!collapsed && '主要'}</p>
         {mainNav.map(({label,icon:Icon}) => <button key={label} className={`nav-item ${page===label?'active':''}`} onClick={() => changePage(label)} title={label} aria-label={label} aria-current={page===label?'page':undefined}><Icon size={17}/><span>{!collapsed && label}</span>{!collapsed && label==='申请' && <b className="nav-badge">{w.applications.length}</b>}</button>)}
@@ -42,7 +45,7 @@ export default function ApplicationWorkspace() {
         {!collapsed && <div className="user-mini"><span className="user-avatar">启</span><span><strong>启程者</strong><small>本地申请工作台</small></span><ChevronDown size={14}/></div>}
       </div>
     </aside>
-    <main className="main-area"><div className="preview-notice">{w.connection ? w.connection.mode==='fixture'?'离线样例模式 · 已连接本地存储和工具流程':'已连接本地申请工作台 · 云端调用需对话授权' : '连接本地服务中…'}</div>
+    <main inert={modalOpen} className="main-area"><div className="preview-notice">{w.connection ? w.connection.mode==='fixture'?'离线样例模式 · 已连接本地存储和工具流程':'已连接本地申请工作台 · 云端调用需对话授权' : '连接本地服务中…'}</div>
       <header className="topbar"><div className="crumb"><span>工作台</span><span className="crumb-slash">/</span><strong>{page}</strong></div><button className="guide-link" onClick={() => changePage('指南')}>申请指南 <ArrowRight size={15}/></button><button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label="切换侧栏" aria-expanded={mobileOpen}><Menu size={19}/></button></header>
       {w.error && <div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={() => {w.clearError();void w.refresh()}}>重新读取记录</button>{w.uncertain && <button className="outline-button" disabled={w.busy} onClick={() => void w.retry()}>重试同一请求</button>}{w.uncertain && <button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>已检查记录，结束重试</button>}<button className="outline-button" onClick={() => {w.selectChat(null);w.selectApplication(null)}} disabled={w.busy || w.uncertain}>清除页面选择</button></div>}
       {w.busy && <p className="connection-notice" role="status">正在处理请求。请勿重复发送；成功的工作会保存在本地。<button className="outline-button" onClick={() => void w.stop()}>请求停止</button></p>}
@@ -54,8 +57,7 @@ export default function ApplicationWorkspace() {
        page==='我的计划' ? <Plan workspace={w} openApplication={() => changePage('申请')}/> :
        page==='指南' ? <GuidePage setPage={changePage}/> : <UnconnectedSection page={page}/>}
     </main>
-    {assistantOpen && <Assistant workspace={w} close={() => setAssistantOpen(false)}/>}
-    <button className="assistant-fab" onClick={openAssistant} aria-label="打开 AI 助手"><Sparkles size={19}/></button>
+    <AgentChatPanel workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen} layout={assistantLayout} page={page}/>
   </div>
 }
 

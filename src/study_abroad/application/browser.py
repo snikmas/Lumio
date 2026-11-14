@@ -1,0 +1,245 @@
+"""Browser projections and replay-safe adapters over the existing application services."""
+
+import hashlib
+from contextlib import contextmanager
+from pathlib import Path
+from uuid import UUID, uuid4
+
+from study_abroad.agent.chat import ChatError
+from study_abroad.application.errors import (
+    ApplicationNotFound,
+    ApplicationStorageError,
+    RecordNotFound,
+    WorkflowConflict,
+)
+from study_abroad.application.preparation_workflows import PreparationWorkflowError
+from study_abroad.domain.workflow import Document
+from study_abroad.infrastructure.browser_actions import BrowserActions
+from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
+from study_abroad.infrastructure.private_files import private_directory
+
+
+def safe_failure(error):
+    code = getattr(error, "code", None) or {
+        ApplicationNotFound: "application_not_found",
+        RecordNotFound: "document_not_found",
+        WorkflowConflict: "application_conflict",
+        ApplicationStorageError: "outcome_unknown",
+    }.get(type(error), "invalid_request")
+    # Never return SQL diagnostics, filesystem paths or validation input values.
+    return {
+        "ok": False,
+        "error": {
+            "code": code,
+            "message": (
+                str(error)
+                if isinstance(error, (ChatError, PreparationWorkflowError))
+                else (
+                    "The operation could not complete. "
+                    "Reload the saved state and check the request."
+                )
+            ),
+        },
+    }
+
+
+class BrowserWorkspace:
+    def __init__(self, runtime):
+        self.chat = runtime
+        self.applications = runtime.applications
+        self.workspace = runtime.applications.path.parent
+        self.actions = BrowserActions(self.workspace)
+
+    @contextmanager
+    def workflow(self, *, initialize=False):
+        with self.applications._open(initialize=initialize) as repository:
+            yield self.applications._workflow(repository)
+
+    def mutate(self, action_id, scope, operation, payload, execute):
+        def safe_execute():
+            try:
+                return {"ok": True, "data": execute()}
+            except (
+                ChatError,
+                PreparationWorkflowError,
+                ApplicationNotFound,
+                ApplicationStorageError,
+                RecordNotFound,
+                WorkflowConflict,
+                ValueError,
+            ) as error:
+                return safe_failure(error)
+
+        return self.actions.perform(action_id, scope, operation, payload, safe_execute)
+
+    def application_list(self):
+        if not self.applications.path.exists():
+            return []
+        return [app.model_dump(mode="json") for app in self.applications.list()]
+
+    @staticmethod
+    def document_view(document):
+        return document.model_dump(mode="json", exclude={"relative_path", "sha256"})
+
+    def document_list(self):
+        if not self.applications.path.exists():
+            return []
+        with self.workflow() as service, service.records.transaction(write=False) as tx:
+            docs = tx.list("document", Document)
+            associations = {}
+            for app in tx.applications():
+                for identifier in tx.preparation(app.application_id).document_ids:
+                    associations.setdefault(str(identifier), []).append(str(app.application_id))
+            return [
+                {
+                    **self.document_view(d),
+                    "application_ids": associations.get(str(d.document_id), []),
+                }
+                for d in docs
+            ]
+
+    def application_detail(self, identifier):
+        # Status owns the authoritative calculation. Verify its revision matches
+        # the detail/document snapshot rather than pairing different versions.
+        for _ in range(3):
+            with self.workflow() as service:
+                status = service.get_application_status(identifier)
+                with service.records.transaction(write=False) as tx:
+                    app = tx.application(UUID(identifier))
+                    state = tx.preparation(app.application_id)
+                    docs = [
+                        self.document_view(tx.get("document", d, Document))
+                        for d in state.document_ids
+                    ]
+                if app.version == status.version:
+                    return {
+                        "application": app.model_dump(mode="json"),
+                        "status": status.model_dump(mode="json"),
+                        "documents": docs,
+                    }
+        raise ChatError("application_conflict", "Application changed while loading; reload it.")
+
+    def chat_view(self, identifier):
+        view = self.chat.view(identifier)
+        messages = []
+        for entry in view["messages"]:
+            data = entry["data"]
+            if entry["type"] in {"human", "ai"} and isinstance(data.get("content"), str):
+                if data["content"]:
+                    messages.append(
+                        {"role": entry["type"], "text": data["content"], "id": data.get("id")}
+                    )
+            elif entry["type"] == "tool":
+                # The human-visible transcript gets the tool result, never the
+                # graph's raw checkpoint/configuration or model call metadata.
+                messages.append(
+                    {
+                        "role": "tool",
+                        "text": str(data.get("content", "")),
+                        "name": data.get("name"),
+                        "id": data.get("id"),
+                    }
+                )
+        keys = (
+            "session_id",
+            "title",
+            "route",
+            "status",
+            "error_code",
+            "pending",
+            "selected_application_id",
+            "context_revision",
+            "cloud_consent",
+            "active_workflow_id",
+            "workflow_binding_revision",
+            "workflow_summary",
+        )
+        result = {key: view.get(key) for key in keys}
+        result["messages"] = messages
+        result["actions"] = self.actions.list(identifier)
+        # Summaries and previews are domain projections, not checkpoint storage.
+        tasks = self.chat.preparation_tasks
+        result["workflows"] = tasks.perform(identifier, "list").get("data", {}).get("workflows", [])
+        result["preparation"] = (
+            tasks.perform(identifier, "show") if view.get("active_workflow_id") else None
+        )
+        return result
+
+    def chat_action(self, identifier, operation, payload):
+        expected = payload["expected_context"]
+        args = payload.get("arguments", {})
+        if operation == "message":
+            self.chat.send(identifier, payload["message"], expected_context=expected)
+        elif operation == "continue":
+            self.chat.continue_pending(identifier, expected_context=expected)
+        elif operation == "select":
+            self.chat.select(identifier, payload["application_id"], expected_context=expected)
+        elif operation == "preparation":
+            result = self.chat.preparation_control(
+                identifier,
+                payload["operation"],
+                args,
+                action_id=payload["action_id"],
+                expected_context=expected,
+            )
+            # Clarifications/errors carry preserved domain data and must be shown.
+            return {"result": result}
+        elif operation == "attach":
+            result = self.chat.saved_preparation_control(
+                identifier,
+                "attach_application_document",
+                args,
+                action_id=payload["action_id"],
+                expected_context=expected,
+            )
+            return {"result": result}
+        return {"session_id": identifier}
+
+    def register_upload(self, action_id, content, filename, kind):
+        suffix = Path(filename).suffix.lower()
+        if (
+            not filename
+            or filename != Path(filename).name
+            or "\\" in filename
+            or len(filename) > 200
+            or any(ord(c) < 32 for c in filename)
+            or suffix not in ALLOWED_SUFFIXES
+            or not 0 < len(content) <= MAX_BYTES
+        ):
+            raise ChatError(
+                "invalid_document", "Select a nonempty PDF, DOCX, JPEG or PNG up to 20 MiB."
+            )
+        payload = {
+            "filename": filename,
+            "kind": kind,
+            "digest": hashlib.sha256(content).hexdigest(),
+        }
+
+        def save():
+            inbox = private_directory(self.workspace / "inbox")
+            # Never use a client filename as a path; each registration gets its
+            # own directory, and only this temporary upload is removed afterward.
+            staging = private_directory(inbox / str(uuid4()))
+            path = staging / filename
+            try:
+                with path.open("xb") as stream:
+                    path.chmod(0o600)
+                    stream.write(content)
+                with self.workflow(initialize=True) as service:
+                    document = service.register_document(path, kind=kind, mode="local")
+                return self.document_view(document)
+            finally:
+                path.unlink(missing_ok=True)
+                staging.rmdir()
+
+        return self.mutate(action_id, "documents", "upload", payload, save)
+
+    def download(self, identifier):
+        with self.workflow() as service:
+            with service.records.transaction(write=False) as tx:
+                document = tx.get("document", UUID(identifier), Document)
+            service.documents.verify(document)
+            path = service.documents._safe(
+                self.workspace / document.relative_path, service.documents.originals
+            )
+            return path, document.filename

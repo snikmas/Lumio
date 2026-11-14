@@ -1,0 +1,29 @@
+.companion-art {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.companion-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.companion-art-portrait {
+  border-radius: 50%;
+  background: #f1e6dc;
+}
+.assistant-avatar.companion-art { width: 40px; height: 40px; }
+.assistant-message-avatar.companion-art { width: 30px; height: 30px; }
+.assistant-typing > .assistant-typing-avatar { width: 28px; height: 28px; }
+.assistant-launcher-avatar { width: 36px; height: 36px; background: #f8ede3; }
+.assistant-fab:has(.assistant-launcher-avatar) { padding-left: 6px; gap: 8px; }
+.assistant-welcome-art { width: 126px; height: 150px; margin: 0 0 16px; }
+.journey-character { width: 100%; max-width: 168px; height: 180px; }
+@media (max-height: 760px) {
+  .assistant-welcome-art { width: 96px; height: 112px; margin-bottom: 12px; }
+}

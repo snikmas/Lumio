@@ -13,6 +13,7 @@ export function useWorkspace() {
   const [chat, setChat] = useState<Chat | null>(null)
   const [detail, setDetail] = useState<Detail | null>(null)
   const [error, setError] = useState('')
+  const [readError, setReadError] = useState('')
   const [busy, setBusy] = useState(false)
   const [uncertain, setUncertain] = useState(false)
   const pending = useRef<(() => Promise<unknown>) | null>(null)
@@ -24,8 +25,14 @@ export function useWorkspace() {
 
   useEffect(() => {
     mounted.current = true
-    setChatId(sessionStorage.getItem('jingdong-chat-id'))
-    setApplicationId(sessionStorage.getItem('jingdong-application-id'))
+    function restoredSelection(key: string) {
+      const id = sessionStorage.getItem(key)
+      if (!id || /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id)) return id
+      sessionStorage.removeItem(key)
+      return null
+    }
+    setChatId(restoredSelection('jingdong-chat-id'))
+    setApplicationId(restoredSelection('jingdong-application-id'))
     return () => {mounted.current = false; generation.current++}
   }, [])
 
@@ -35,30 +42,47 @@ export function useWorkspace() {
     try {
       const link = await bootstrap()
       if (mounted.current && request === generation.current) setConnection(link)
-      const [apps, docs, conversations, currentChat, currentApp] = await Promise.all([
+      const results = await Promise.allSettled([
         api<Application[]>('/applications'), api<Document[]>('/documents'), api<ChatSummary[]>('/chats'),
         chatId ? api<Chat>(`/chats/${chatId}`) : Promise.resolve(null),
         applicationId ? api<Detail>(`/applications/${applicationId}`) : Promise.resolve(null),
-      ])
+      ] as const)
       if (!mounted.current || request !== generation.current) return
-      setConnection(link); setApplications(apps); setDocuments(docs); setChats(conversations)
-      setChat(currentChat); setDetail(currentApp)
+      const [apps, docs, conversations, currentChat, currentApp] = results
+      setConnection(link)
+      if (apps.status === 'fulfilled') setApplications(apps.value)
+      if (docs.status === 'fulfilled') setDocuments(docs.value)
+      if (conversations.status === 'fulfilled') setChats(conversations.value)
+      if (currentChat.status === 'fulfilled') setChat(currentChat.value)
+      else if (currentChat.reason instanceof ApiError && currentChat.reason.code === 'session_not_found') selectChat(null)
+      if (currentApp.status === 'fulfilled') setDetail(currentApp.value)
+      else if (currentApp.reason instanceof ApiError && currentApp.reason.code === 'application_not_found') selectApplication(null)
+      const failed = results.find(result => result.status === 'rejected' && !(result.reason instanceof ApiError && ['session_not_found', 'application_not_found'].includes(result.reason.code)))
+      if (failed?.status === 'rejected') throw failed.reason
+      setReadError('')
     } catch (failure) {
-      if (mounted.current && request === generation.current) setError((failure as Error).message)
+      if (mounted.current && request === generation.current) {
+        setReadError((failure as Error).message)
+      }
     }
   }, [chatId, applicationId])
 
   useEffect(() => {
-    void refresh()
-    const timer = window.setInterval(() => {if (document.visibilityState === 'visible') void refresh()}, 4000)
+    let disposed = false
+    let timer: number
+    const poll = async () => {
+      if (document.visibilityState === 'visible') await refresh()
+      if (!disposed) timer = window.setTimeout(poll, 4000)
+    }
+    void poll()
     const focused = () => void refresh()
     window.addEventListener('focus', focused)
-    return () => {window.clearInterval(timer); window.removeEventListener('focus', focused); generation.current++}
+    return () => {disposed = true; window.clearTimeout(timer); window.removeEventListener('focus', focused); generation.current++}
   }, [refresh])
 
   function selectChat(id: string | null) {
     identity.current = {...identity.current, chatId: id}
-    generation.current++; setChat(null); setChatId(id); setError('')
+    generation.current++; setChat(null); setChatId(id)
     if (id) sessionStorage.setItem('jingdong-chat-id', id)
     else sessionStorage.removeItem('jingdong-chat-id')
   }
@@ -124,19 +148,22 @@ export function useWorkspace() {
       if (identity.current.chatId === target) setError((failure as Error).message)
     }
   }
-  async function upload(file: File, kind: string) {
+  async function upload(file: File, kind: string, onStored?: () => void) {
     const actionId = crypto.randomUUID()
-    return execute(() => api('/documents', {method:'POST', body:file, headers: {
-      'Content-Type':'application/octet-stream', 'X-Document-Name':encodeURIComponent(file.name),
-      'X-Document-Kind':kind, 'X-Action-ID':actionId,
-    }}))
+    return execute(async () => {
+      await api('/documents', {method:'POST', body:file, headers: {
+        'Content-Type':'application/octet-stream', 'X-Document-Name':encodeURIComponent(file.name),
+        'X-Document-Kind':kind, 'X-Action-ID':actionId,
+      }})
+      onStored?.()
+    })
   }
   const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
-  return {connection, applications, documents, chats, chat, chatId, detail, applicationId, error, busy,
+  return {connection, applications, documents, chats, chat, chatId, detail, applicationId, error: error || readError, busy,
     uncertain, pendingTurn, refresh, selectChat, selectApplication, newChat, action, stop, consent, upload,
     retry: () => pending.current && execute(pending.current),
     acknowledge: () => {if (!running.current) {pending.current = null; setUncertain(false); setError('')}},
-    clearError: () => setError('')}
+    clearError: () => {if (!uncertain) setError(''); setReadError('')}}
 }
 
 export type Workspace = ReturnType<typeof useWorkspace>

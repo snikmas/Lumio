@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import './companion.css'
 
 export const metadata: Metadata = {
   title: '启程 · 留学申请工作台',

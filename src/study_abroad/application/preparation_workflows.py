@@ -133,10 +133,27 @@ class PreparationControlRequest(ContractModel):
     action: Literal[
         "list", "show", "activate", "answer", "retry", "save", "revise", "continue", "refresh"
     ]
-    selector: Annotated[str, Field(min_length=1, max_length=2000)] | None = None
-    workflow_id: UUID | None = None
-    workflow_revision: Revision | None = None
-    question_revision: Revision | None = None
+    selector: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=2000,
+        description="Required for activate; optional for show. Exact retained task ID or "
+        "unambiguous label. Do not pass workflow_id/revisions for these actions.",
+    )
+    workflow_id: UUID | None = Field(
+        default=None,
+        description="Only answer/retry/save/revise/continue/refresh: exact active "
+        "task ID. For activate, put the intended task ID in selector.",
+    )
+    workflow_revision: Revision | None = Field(
+        default=None,
+        description="Required with workflow_id for versioned task actions only. "
+        "Never pass it for list, show or activate.",
+    )
+    question_revision: Revision | None = Field(
+        default=None,
+        description="Required only for answer: current pending question revision.",
+    )
     answer: Annotated[str, Field(min_length=1, max_length=2000)] | None = None
     request: InspectProgrammeRequest | None = None
 
@@ -168,3 +185,18 @@ class PreparationControlRequest(ContractModel):
         if not required <= present or not present <= allowed:
             raise ValueError("Supply exactly the fields required for this control.")
         return self
+
+
+def control_arguments_error() -> PreparationError:
+    return PreparationError(
+        code="invalid_arguments",
+        message="Preparation task control arguments do not match the selected action.",
+        next_action=(
+            'List tasks with {"action":"list"}. To select one use '
+            '{"action":"activate","selector":"EXACT_TASK_ID_OR_UNAMBIGUOUS_LABEL"}; '
+            "do not pass workflow_id or revisions for list/show/activate. "
+            "Answer/retry/revise/continue/refresh require the active workflow_id and "
+            "workflow_revision; answer also requires question_revision and answer, "
+            "and revise requires request. List/show/activate never research or save."
+        ),
+    )

@@ -54,6 +54,14 @@ class WorkspaceApplications:
             return repository.get(application_id)
 
     def list(self):
+        # A new workspace has no applications yet. stat() distinguishes absence
+        # from inaccessible storage; existing invalid files still go through _open.
+        try:
+            self.path.stat()
+        except FileNotFoundError:
+            return []
+        except OSError:
+            raise ApplicationStorageError("Application storage could not be opened.") from None
         with self._open() as repository:
             return repository.list()
 

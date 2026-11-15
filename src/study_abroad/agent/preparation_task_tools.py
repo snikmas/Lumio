@@ -3,14 +3,19 @@
 from typing import Literal
 
 from langchain_core.runnables import RunnableConfig
+from pydantic import Field
 
 from study_abroad.agent.preparation_tools import ToolArguments
 from study_abroad.agent.tool_support import make_tool
-from study_abroad.application.preparation_contracts import InspectProgrammeRequest
+from study_abroad.application.preparation_contracts import (
+    InspectProgrammeRequest,
+    PreparationFailure,
+)
 from study_abroad.application.preparation_tasks import failure
 from study_abroad.application.preparation_workflows import (
     PreparationControlRequest,
     StartPreparationRequest,
+    control_arguments_error,
 )
 
 
@@ -21,7 +26,17 @@ class ActiveDraftArguments(ToolArguments):
 
 
 class PreparationControlArguments(PreparationControlRequest):
-    action: Literal["list", "show", "activate", "answer", "retry", "revise", "continue", "refresh"]
+    action: Literal[
+        "list", "show", "activate", "answer", "retry", "revise", "continue", "refresh"
+    ] = Field(
+        description="list needs no other arguments; show accepts optional selector; activate "
+        "requires selector. Only answer/retry/revise/continue/refresh use "
+        "workflow_id and workflow_revision. See tool description for exact fields."
+    )
+
+
+def _invalid_control_arguments(_error):
+    return PreparationFailure(error=control_arguments_error()).model_dump_json()
 
 
 def build_preparation_task_tools(tasks):
@@ -38,6 +53,7 @@ def build_preparation_task_tools(tasks):
             action_id=context["preparation_action_id"],
             expected_binding_revision=context.get("workflow_binding_revision"),
             selected_application_id=context.get("selected_application_id"),
+            workflow_selection_required=context.get("workflow_selection_required", False),
         )
 
     def inspect_programme(
@@ -138,15 +154,21 @@ def build_preparation_task_tools(tasks):
             name="preparation_workflow",
             args_schema=PreparationControlArguments,
             description=(
-                "List/show preserved tasks, activate by exact ID or unambiguous label, "
-                "answer the active question, deliberately retry a retryable failed task "
-                "(two additional attempts), continue committed work without repeating research, "
-                "explicitly refresh sources, or revise its request. These actions "
-                "require the active workflow_id and workflow_revision from current "
-                "context; answer also requires question_revision. Switching/show/list "
-                "never research or save. Ambiguous labels require the applicant to "
-                "choose."
+                'Action-specific arguments: list takes only {"action":"list"}. '
+                "show takes action plus optional selector. To return to a retained task use "
+                '{"action":"activate","selector":"EXACT_TASK_ID_OR_UNAMBIGUOUS_LABEL"}. '
+                "Never pass workflow_id or revisions for list/show/activate. These actions "
+                "do not research or save. Completed-task results include current status: use "
+                "status.next_action and status.blockers for current advice. "
+                "application.draft.next_action is the original stored suggestion. "
+                "Ambiguous labels require the applicant to choose. "
+                "Only answer/retry/revise/continue/refresh use the active workflow_id and "
+                "workflow_revision. Answer additionally requires question_revision and answer; "
+                "revise additionally requires request. Retry is explicit and limited to two "
+                "additional attempts. Continue reuses committed work; refresh explicitly "
+                "rechecks sources. Saving uses save_application instead."
             ),
             func=preparation_workflow,
+            validation_error_handler=_invalid_control_arguments,
         ),
     ]

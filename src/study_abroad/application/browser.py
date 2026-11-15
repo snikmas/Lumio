@@ -73,8 +73,6 @@ class BrowserWorkspace:
         return self.actions.perform(action_id, scope, operation, payload, safe_execute)
 
     def application_list(self):
-        if not self.applications.path.exists():
-            return []
         return [app.model_dump(mode="json") for app in self.applications.list()]
 
     @staticmethod
@@ -153,6 +151,7 @@ class BrowserWorkspace:
             "active_workflow_id",
             "workflow_binding_revision",
             "workflow_summary",
+            "workflow_selection_required",
         )
         result = {key: view.get(key) for key in keys}
         result["messages"] = messages

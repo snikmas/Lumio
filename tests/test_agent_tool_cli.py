@@ -80,8 +80,10 @@ def test_actual_tool_boundary_survives_independent_cli_processes(tmp_path):
 def test_read_and_validation_failures_do_not_create_database(tmp_path):
     result = run_tool(tmp_path, "get_application", {"application_id": "not-an-id"}, expected=1)
     assert result["error"]["code"] == "invalid_arguments"
-    result = run_tool(tmp_path, "list_applications", {}, expected=1)
-    assert result["error"]["code"] == "application_storage_error"
+    result = run_tool(tmp_path, "list_applications", {})
+    assert result["ok"]
+    assert result["data"]["applications"] == []
+    assert result["data"]["total_count"] == 0
     assert not (tmp_path / "applications.sqlite3").exists()
 
 

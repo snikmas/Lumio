@@ -89,6 +89,11 @@ class ChatSessions:
                     checkpointer=saver,
                     stop_requested=lambda: self._stop_requested(identifier),
                     interrupt_after=self.interrupt_after,
+                    select_application=(
+                        self.preparation_tasks.select_application
+                        if self.preparation_tasks
+                        else None
+                    ),
                     workflow_context=(
                         (
                             lambda chat_id: self.preparation_tasks.context(
@@ -132,6 +137,7 @@ class ChatSessions:
         summary = context.get("workflow_summary") or {}
         value = [
             snapshot.values.get("selected_application_id"),
+            snapshot.values.get("workflow_selection_required", False),
             context.get("active_workflow_id"),
             context.get("workflow_binding_revision", 0),
             summary.get("workflow_revision"),
@@ -175,6 +181,9 @@ class ChatSessions:
             "error_code": info["error_code"],
             "pending": list(snapshot.next),
             "selected_application_id": snapshot.values.get("selected_application_id"),
+            "workflow_selection_required": snapshot.values.get(
+                "workflow_selection_required", False
+            ),
             "messages": messages_to_dict(messages),
         }
 
@@ -343,9 +352,14 @@ class ChatSessions:
                 action_id=action_id,
                 expected_binding_revision=context["workflow_binding_revision"],
                 selected_application_id=snapshot.values.get("selected_application_id"),
+                workflow_selection_required=snapshot.values.get(
+                    "workflow_selection_required", False
+                ),
             )
             if operation not in {"list", "show"}:
                 update = self.preparation_tasks.context(identifier)
+                if result.get("activated"):
+                    update["workflow_selection_required"] = False
                 if operation == "save" and result.get("ok"):
                     update["selected_application_id"] = result["data"]["application_id"]
                 graph.update_state(config, update, as_node="model")
@@ -390,26 +404,23 @@ class ChatSessions:
             context = self._check_context(identifier, snapshot, expected_context)
             if snapshot.next:
                 raise ChatError("pending_turn", "Resolve pending work before changing selection.")
-            if expected_context is not None and context.get("active_workflow_id"):
-                shown = self.preparation_tasks.perform(identifier, "show")
-                bound = shown.get("data", {}).get("application_id")
-                if bound != application_id:
-                    raise ChatError(
-                        "workflow_context_conflict",
-                        "This chat owns another preparation task. Start a new chat "
-                        "to select this application; the old task stays preserved.",
-                    )
             try:
                 application = self.applications.get(UUID(application_id))
             except (ValueError, ApplicationNotFound, ApplicationStorageError):
                 raise ChatError(
                     "application_unavailable", "The selected saved application could not be loaded."
                 ) from None
-            graph.update_state(
-                config,
-                {"selected_application_id": str(application.application_id)},
-                as_node="model",
-            )
+            update = {"selected_application_id": str(application.application_id)}
+            if self.preparation_tasks:
+                update.update(
+                    self.preparation_tasks.select_application(
+                        identifier,
+                        application.application_id,
+                        expected_binding_revision=context["workflow_binding_revision"],
+                    )
+                )
+                update.update(self.preparation_tasks.context(identifier))
+            graph.update_state(config, update, as_node="model")
         return self.view(identifier)
 
     def stop(self, identifier: str):

@@ -461,25 +461,29 @@ class WorkflowService:
             )
 
     def get_application_status(self, application_id):
-        # Load preparation and readiness in one read transaction so an intervening
-        # edit cannot pair old version metadata with newer blockers.
+        # Preparation and readiness share one snapshot; read projections reuse
+        # the same calculation inside their existing transaction.
         with self.records.transaction(write=False) as tx:
             app = tx.application(UUID(str(application_id)))
-            state = tx.preparation(app.application_id)
-            readiness = self._readiness(tx, app, state)
-            unresolved_target = bool(self._blocking_target_choices(tx, app))
-            status = WorkflowStatus(
-                **preparation.build_application_status(app).model_dump(),
-                paused=state.paused,
-                pause_reason=state.pause_reason,
-                sources=app.draft.evidence,
-                changes=state.history,
-                pending_target_choices=self._pending_choices(tx, app.application_id),
-                last_refresh_attempt_at=state.last_refresh_attempt_at,
-                last_refresh_succeeded_at=state.last_refresh_succeeded_at,
-                refresh_error=state.refresh_error,
-                deadline=state.deadline,
-            )
+            return self.application_status(tx, app)
+
+    def application_status(self, tx, app):
+        """Derive current status for an application loaded in the caller's transaction."""
+        state = tx.preparation(app.application_id)
+        readiness = self._readiness(tx, app, state)
+        unresolved_target = bool(self._blocking_target_choices(tx, app))
+        status = WorkflowStatus(
+            **preparation.build_application_status(app).model_dump(),
+            paused=state.paused,
+            pause_reason=state.pause_reason,
+            sources=app.draft.evidence,
+            changes=state.history,
+            pending_target_choices=self._pending_choices(tx, app.application_id),
+            last_refresh_attempt_at=state.last_refresh_attempt_at,
+            last_refresh_succeeded_at=state.last_refresh_succeeded_at,
+            refresh_error=state.refresh_error,
+            deadline=state.deadline,
+        )
         status.blockers = list(dict.fromkeys([*status.blockers, *readiness.blockers]))
         status.unknowns = list(dict.fromkeys([*status.unknowns, *readiness.unknowns]))
         if state.paused:

@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 
 from pydantic import ValidationError
 
+from study_abroad.application import preparation
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
@@ -40,10 +41,12 @@ from study_abroad.application.preparation_workflows import (
     PreparationWorkflow,
     PreparationWorkflowError,
     StartPreparationRequest,
+    control_arguments_error,
     research_scope,
     transition,
 )
 from study_abroad.application.workflow import WorkflowService
+from study_abroad.infrastructure.documents import LocalDocumentStore
 
 
 def failure(code, message):
@@ -71,7 +74,7 @@ class PreparationTasks:
             catalogue=None,
             source_adapter=source_adapter,
             inspection_service=inspection_service,
-            document_store=None,
+            document_store=LocalDocumentStore(applications.path.parent),
             submission_adapter=None,
         )
 
@@ -299,6 +302,30 @@ class PreparationTasks:
                 else None,
             }
 
+    def select_application(self, chat_id, application_id, *, expected_binding_revision=None):
+        """Align a saved-record read with its unique retained task, without research.
+
+        Multiple recheck tasks can refer to the same saved record. Never choose
+        one arbitrarily; callers must then require an explicit task selection.
+        """
+        if not self.repository.exists:
+            return {"workflow_selection_required": True}
+        chat_id, application_id = UUID(str(chat_id)), UUID(str(application_id))
+        with self.repository.transaction() as tx:
+            active, revision = tx.binding(chat_id)
+            matches = [
+                task
+                for task in tx.workflows(chat_id, limit=None)
+                if application_id in {task.request.application_id, task.result_application_id}
+            ]
+            if len(matches) != 1:
+                return {"workflow_selection_required": True}
+            task = matches[0]
+            if active is None or active.workflow_id != task.workflow_id:
+                self._check_binding(tx, chat_id, expected_binding_revision)
+                tx.activate(chat_id, task.workflow_id, revision)
+        return {"workflow_selection_required": False}
+
     def perform(
         self,
         chat_id,
@@ -308,14 +335,27 @@ class PreparationTasks:
         action_id=None,
         expected_binding_revision=None,
         selected_application_id=None,
+        workflow_selection_required=False,
     ):
         """Return safe results for both terminal controls and host-executed tools."""
         try:
+            if workflow_selection_required and operation not in {
+                "list",
+                "show",
+                "start",
+                "activate",
+            }:
+                return failure(
+                    "workflow_selection_required",
+                    "Preparation task selection is unresolved. Saved-record status and explicit "
+                    "document association remain available. Select an exact retained task or "
+                    "explicitly start a new task before changing preparation.",
+                )
             if arguments is not None and not isinstance(arguments, dict):
                 raise PreparationWorkflowError(
                     "invalid_arguments", "Control arguments must be an object."
                 )
-            return self._perform(
+            result = self._perform(
                 UUID(str(chat_id)),
                 operation,
                 arguments or {},
@@ -323,6 +363,20 @@ class PreparationTasks:
                 expected_binding_revision=expected_binding_revision,
                 selected_application_id=selected_application_id,
             )
+            if operation in {"start", "activate"}:
+                with self.repository.transaction(write=False) as tx:
+                    active, revision = tx.binding(UUID(str(chat_id)))
+                    result_task = (result.get("data") or {}).get("workflow", {})
+                    # Establish selection only for this committed binding change,
+                    # including replay before its chat checkpoint. A historical
+                    # start/activation receipt cannot clear a later view-only choice.
+                    result["activated"] = bool(
+                        active
+                        and str(active.workflow_id) == result_task.get("workflow_id")
+                        and expected_binding_revision is not None
+                        and revision == expected_binding_revision + 1
+                    )
+            return result
         except PreparationWorkflowError as error:
             return failure(error.code, str(error))
         except (ValidationError, ValueError, TypeError, KeyError) as error:
@@ -333,6 +387,8 @@ class PreparationTasks:
                     "application_conflict",
                     "The application changed or is locked; reload and start a new recheck.",
                 )
+            if operation != "start":
+                return {"ok": False, "error": control_arguments_error().model_dump(mode="json")}
             return failure(
                 "invalid_arguments", "Arguments do not match the preparation control schema."
             )
@@ -353,9 +409,11 @@ class PreparationTasks:
             "workflow_binding_revision": binding_revision,
         }
         if workflow.phase == "completed":
-            data["application"] = tx.application(workflow.result_application_id).model_dump(
-                mode="json"
+            application = tx.application(workflow.result_application_id)
+            data["status"] = preparation.application_status_view(
+                self.saves.application_status(tx, application)
             )
+            data["application"] = application.model_dump(mode="json")
             data["application_id"] = str(workflow.result_application_id)
             data["saved"] = True
         elif workflow.artifact_ref:

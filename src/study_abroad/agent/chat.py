@@ -16,14 +16,29 @@ from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from study_abroad.application.saved_preparation import REQUESTS, render_result, safe_arguments
+from study_abroad.application.saved_preparation import (
+    MUTATIONS,
+    REQUESTS,
+    render_result,
+    safe_arguments,
+)
+from study_abroad.infrastructure.providers.errors import ProviderError
 from study_abroad.infrastructure.tracing import trace_step
 
 SYSTEM_PROMPT = """You help an applicant inspect programmes and manage saved preparation.
 Use the supplied tools when facts or saved records are needed. Call at most
 one tool at a time. Use durable preparation workflows when available.
 Starting another programme preserves earlier tasks; list/show/activate do not research or save.
-For return/continue requests use preparation_workflow activate; ambiguous names require a choice.
+For return requests call preparation_workflow with action="activate" and selector=the intended
+retained task ID or unambiguous label. Do not pass workflow_id/revisions for activation.
+Ambiguous names require a choice.
+Loading a saved application also activates its uniquely linked retained task.
+If workflow_selection_required is true, only the saved record was selected:
+list tasks and ask for an exact selection before continuing preparation.
+For saved record readback or a completed task return, use the supplied status.next_action,
+status.blockers and status.unknowns for current advice. The draft.next_action is the original
+stored suggestion, not the current readiness assessment. Never report "no blocker" from the
+draft alone. If no current same-version status is supplied, call get_application_status.
 Answer only the active pending question using its task and question revisions.
 For save/preview pass no draft: trusted code resolves the exact active artifact.
 Retry only after an explicit user request and a retryable error.
@@ -50,6 +65,9 @@ cover letters. You may read safe registered-document metadata and associate an
 explicit registered document ID at an exact application version. Association
 does not confirm suitability, facts, eligibility or readiness. You cannot read
 file paths or contents, upload originals or authorize private cloud processing.
+After successful document metadata reads, finish the user's question and give
+a grounded next action; load saved status if needed. Metadata is not evidence
+that a requirement is satisfied. Do not promise an action you have not completed.
 For an explicit saved-record recheck use refresh_saved_requirements with the
 exact application ID and version; workflow refresh produces an unsaved candidate.
 Never use saved refresh to bypass a failed task's permitted recovery controls.
@@ -71,6 +89,7 @@ class ChatState(MessagesState):
     active_workflow_id: NotRequired[str | None]
     workflow_binding_revision: NotRequired[int]
     workflow_summary: NotRequired[dict | None]
+    workflow_selection_required: NotRequired[bool]
 
 
 def build_chat_graph(
@@ -82,6 +101,7 @@ def build_chat_graph(
     max_model_steps: int = 8,
     interrupt_after: list[str] | None = None,
     workflow_context: Callable[[str], dict] | None = None,
+    select_application: Callable[..., dict] | None = None,
 ):
     """Persist each node synchronously through the caller's invocation settings.
 
@@ -110,6 +130,9 @@ def build_chat_graph(
                     content=SYSTEM_PROMPT,
                     additional_kwargs={
                         "selected_application_id": state.get("selected_application_id"),
+                        "workflow_selection_required": state.get(
+                            "workflow_selection_required", False
+                        ),
                         **context,
                     },
                 ),
@@ -130,13 +153,82 @@ def build_chat_graph(
                     "tool_calls": [{**call, "args": safe_arguments(call["name"], call["args"])}]
                 }
             )
+        if not reply.tool_calls and state.get("workflow_selection_required"):
+            reply = reply.model_copy(
+                update={
+                    "content": str(reply.content)
+                    + "\n\nPreparation task selection is unresolved. Saved-record status and "
+                    "explicit document association remain available. Select an exact retained "
+                    "task or explicitly start a new task before changing preparation."
+                }
+            )
         return {"messages": [reply], "model_steps": steps + 1, **context}
 
     def call_model(state: ChatState, config: RunnableConfig):
         with trace_step("agent.decision") as trace:
             if trace.capture_content:
                 trace.input({"messages": convert_to_openai_messages(state["messages"])})
-            result = decide(state, config)
+            try:
+                result = decide(state, config)
+            except (ChatError, ProviderError) as error:
+                reads = []
+                # Inspect only the current turn's successful read suffix. Reads
+                # before a mutation/failure cannot supply this fallback's evidence.
+                for message in reversed(state["messages"]):
+                    if not isinstance(message, (AIMessage, ToolMessage)):
+                        break
+                    if not isinstance(message, ToolMessage):
+                        continue
+                    evidence = json.loads(message.content)
+                    is_metadata = message.name in REQUESTS and message.name not in MUTATIONS
+                    if not evidence.get("ok") or not (
+                        is_metadata or message.name in {"get_application", "get_application_status"}
+                    ):
+                        break
+                    reads.append((message.name, evidence["data"]))
+                metadata = next(((name, data) for name, data in reads if name in REQUESTS), None)
+                if metadata is None:
+                    raise
+                name, data = metadata
+                next_step = "open the saved application status and follow its recorded next action"
+                same_application = [
+                    (read_name, read_data)
+                    for read_name, read_data in reads
+                    if read_data["application_id"] == data["application_id"]
+                ]
+                versions = {
+                    read_data["application_version"]
+                    if read_name in REQUESTS
+                    else read_data["version"]
+                    for read_name, read_data in same_application
+                }
+                status = next(
+                    (
+                        read_data
+                        for read_name, read_data in same_application
+                        if read_name == "get_application_status"
+                    ),
+                    None,
+                )
+                if status and versions == {data["application_version"]}:
+                    next_step = status["next_action"]["description"]
+                # Finish from preserved evidence without another provider/tool call.
+                result = {
+                    "messages": [
+                        AIMessage(
+                            content=(
+                                render_result(name, {"ok": True, "data": data})
+                                + "\nMetadata alone does not establish document suitability, "
+                                "requirement satisfaction or application readiness. "
+                                + "Next: "
+                                + next_step
+                                + ". "
+                                + f"The model follow-up was unavailable ({error.code}). "
+                                "The metadata read did not change saved records."
+                            )
+                        )
+                    ]
+                }
             if trace.capture_content:
                 trace.output({"messages": convert_to_openai_messages(result["messages"])})
             return result
@@ -161,6 +253,9 @@ def build_chat_graph(
                         "selected_application_id": state.get("selected_application_id"),
                         "workflow_binding_revision": state.get("workflow_binding_revision"),
                         "workflow_summary": state.get("workflow_summary"),
+                        "workflow_selection_required": state.get(
+                            "workflow_selection_required", False
+                        ),
                         "preparation_action_id": hashlib.sha256(
                             json.dumps(
                                 [
@@ -177,19 +272,32 @@ def build_chat_graph(
                 )
                 trace.result(json.loads(response.content))
         update = {"messages": [response]}
-        if workflow_context:
-            update.update(workflow_context(config["configurable"]["thread_id"]))
         # Only committed/loaded authoritative records establish selection.
         if call["name"] in {"save_application", "get_application"}:
             result = json.loads(response.content)
             if result.get("ok"):
                 update["selected_application_id"] = result["data"]["application_id"]
+                if call["name"] == "get_application" and select_application:
+                    update.update(
+                        select_application(
+                            config["configurable"]["thread_id"],
+                            result["data"]["application_id"],
+                            expected_binding_revision=state.get("workflow_binding_revision"),
+                        )
+                    )
+        if call["name"] == "inspect_programme" or (
+            call["name"] == "preparation_workflow" and call["args"].get("action") == "activate"
+        ):
+            if json.loads(response.content).get("activated"):
+                update["workflow_selection_required"] = False
+        if workflow_context:
+            update.update(workflow_context(config["configurable"]["thread_id"]))
         return update
 
     def after_tool(state: ChatState):
         response = state["messages"][-1]
         result = json.loads(response.content)
-        if response.name in REQUESTS:
+        if response.name in MUTATIONS or (response.name in REQUESTS and not result.get("ok")):
             return "report_saved_result"
         if response.name in {
             "inspect_programme",
@@ -200,7 +308,7 @@ def build_chat_graph(
         return "model"
 
     def report_saved_result(state: ChatState):
-        # New document/refresh actions finish with the actual safe receipt. A
+        # Document/refresh mutations and failed reads finish with the safe receipt. A
         # second model cannot invent success or repeat a committed mutation.
         return {
             "messages": [
@@ -224,6 +332,11 @@ def build_chat_graph(
         if summary.get("progress"):
             message += (
                 " Permitted actions: " + ", ".join(summary["progress"]["allowed_actions"]) + "."
+            )
+        if state.get("workflow_selection_required"):
+            message += (
+                " Preparation task selection is unresolved; select an exact task first. "
+                "Saved-record status and explicit document association remain available."
             )
         return {"messages": [AIMessage(content=message)]}
 

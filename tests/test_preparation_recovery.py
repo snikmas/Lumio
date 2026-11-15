@@ -62,7 +62,11 @@ def test_vague_answers_and_structured_inputs_preserve_pending_question(tmp_path,
     pending = control(rt, chat, "start", {"source_url": REQUEST["source_url"]})
     invalid = control(rt, chat, "answer", answer_args(pending, value))
     assert invalid["error"]["code"] == "invalid_answer"
-    assert control(rt, chat, "show") == pending
+    pending_state = pending.copy()
+    assert pending_state.pop("activated") is True
+    shown = control(rt, chat, "show")
+    assert "activated" not in shown
+    assert shown == pending_state
     direct = prepare_programme({"source_url": REQUEST["source_url"], "intake": value})
     assert direct.kind == "failure" and direct.error.code == "invalid_arguments"
     assert counts(tmp_path) == (0, 0)
@@ -125,7 +129,11 @@ def test_failure_policy_matches_commands_and_survives_restart(tmp_path, code, pe
         failed["error"]["message"],
     )
     rt = failing_runtime(tmp_path, backend)
-    assert control(rt, chat, "show") == failed
+    failed_state = failed.copy()
+    assert failed_state.pop("activated") is True
+    shown = control(rt, chat, "show")
+    assert "activated" not in shown
+    assert shown == failed_state
     activated = control(rt, chat, "activate", {"selector": identity(failed)["workflow_id"]})
     assert activated["data"]["workflow"] == failed["data"]["workflow"]
     assert activated["error"] == failed["error"]

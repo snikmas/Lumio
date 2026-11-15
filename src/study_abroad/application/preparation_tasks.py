@@ -8,6 +8,7 @@ independent of LangGraph checkpoints. No task operation implies consent to save.
 import hashlib
 import json
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 from pydantic import ValidationError
@@ -20,10 +21,15 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.ports import PreparationRepository
-from study_abroad.application.preparation_contracts import InspectProgrammeRequest
+from study_abroad.application.preparation_contracts import (
+    InspectProgrammeRequest,
+    PreparationProvenance,
+    intake_evidence_relation,
+)
 from study_abroad.application.preparation_inspection import (
     ResolvedPreparation,
     _failure,
+    assemble_preparation_preview,
     prepare_programme,
     resolve_preparation,
 )
@@ -237,6 +243,8 @@ class PreparationTasks:
         if job:
             code = "research_job_busy"
         can_continue = bool(stages and not unfinished and code in {"interrupted", "stopped"})
+        if code == "source_intake_mismatch" and not stale and not job:
+            can_continue = self._can_revalidate_intake(tx, workflow, stages)
         actions = allowed_actions(
             workflow,
             code=code,
@@ -263,6 +271,90 @@ class PreparationTasks:
             checked_at=min(p.checked_at for p in manifest.pages).isoformat() if manifest else None,
             stale=stale,
         ).model_dump(mode="json")
+
+    def _can_revalidate_intake(self, tx, workflow, stages):
+        """Allow explicit local revalidation of this narrowly misclassified failure."""
+        from study_abroad.application.preparation_stages import STAGES
+        from study_abroad.application.programme_inspection import ResearchFailure
+        from study_abroad.infrastructure.sources.live_programme import (
+            ExtractedCandidate,
+            SourceManifest,
+        )
+
+        if not (
+            self.staged()
+            and workflow.phase == "failed"
+            and workflow.last_error_code == "source_intake_mismatch"
+            and set(stages) == set(STAGES[:4])
+        ):
+            return False
+        previous = None
+        policy = (
+            self.inspection_service.cache_namespace
+            + ":"
+            + self.inspection_service.backend.policy_identity()
+        )
+        for name in STAGES[:4]:
+            stage = stages[name]
+            if (
+                stage.policy != policy
+                or stage.input_ref != previous
+                or stage.status != ("failed" if name == "validate_evidence" else "done")
+            ):
+                return False
+            previous = stage.artifact_id
+        if stages["validate_evidence"].error_code != "source_intake_mismatch":
+            return False
+        try:
+            resolved = ResolvedPreparation.model_validate(
+                stages["resolve_target"].payload["resolved"]
+            )
+            manifest = SourceManifest.model_validate(stages["gather_sources"].payload["manifest"])
+            candidate = ExtractedCandidate.model_validate(
+                stages["extract_requirements"].payload["candidate"]
+            )
+            current = resolve_preparation(
+                workflow.request, repository=SimpleNamespace(get=tx.application)
+            )
+            if not isinstance(current, ResolvedPreparation):
+                return False
+            if any(
+                getattr(resolved, field) != getattr(current, field)
+                for field in ("request", "source_url", "intake", "saved_target")
+            ):
+                return False
+            if manifest.source_url != str(current.source_url) or manifest.intake != current.intake:
+                return False
+            if candidate.result.pages[: len(manifest.pages)] != manifest.pages:
+                return False
+            if (
+                candidate.result.draft.target.intake is None
+                or resolved.intake is None
+                or intake_evidence_relation(candidate.result.draft.target.intake, resolved.intake)
+                != "unestablished"
+            ):
+                return False
+            if workflow.request.application_id and (
+                tx.application(workflow.request.application_id).version
+                != workflow.expected_application_version
+            ):
+                return False
+            self.inspection_service._validate(
+                candidate.result,
+                str(resolved.source_url),
+                resolved.intake,
+                self.inspection_service.clock(),
+                require_fresh=True,
+            )
+            result = self.inspection_service._result(
+                candidate.result, resolved.intake, reused=False
+            )
+            preview = assemble_preparation_preview(
+                resolved, result.draft, PreparationProvenance.model_validate(result.provenance)
+            )
+            return preview.kind == "preview"
+        except (ValidationError, ResearchFailure, ValueError, KeyError, TypeError):
+            return False
 
     @staticmethod
     def _failure_details(workflow, progress=None):
@@ -682,23 +774,34 @@ class PreparationTasks:
                     stages = tx.stages(workflow)
                     if workflow.phase in {"preview_ready", "completed", "awaiting_clarification"}:
                         return self._show(tx, workflow)
+                    revalidate = self._can_revalidate_intake(tx, workflow, stages)
                     if (
                         not self.staged()
                         or not stages
-                        or any(a.status != "done" for a in stages.values())
+                        or (any(a.status != "done" for a in stages.values()) and not revalidate)
                     ):
                         raise PreparationWorkflowError(
                             "retry_required",
                             "An uncommitted or unknown operation needs an explicit retry.",
                         )
-                    if workflow.phase != "researching" and workflow.last_error_code not in {
-                        "interrupted",
-                        "stopped",
-                    }:
+                    if (
+                        not revalidate
+                        and workflow.phase != "researching"
+                        and workflow.last_error_code
+                        not in {
+                            "interrupted",
+                            "stopped",
+                        }
+                    ):
                         raise PreparationWorkflowError(
                             "continue_not_allowed",
                             "Correct this error or explicitly refresh before continuing.",
                         )
+                    if revalidate:
+                        validation = stages["validate_evidence"]
+                        validation.status = "stopped"
+                        validation.error_code = None
+                        tx.put_stage(validation)
                     request = workflow.request
                 elif operation == "refresh":
                     if workflow.phase == "completed":

@@ -39,6 +39,7 @@ def normalize_intake(value):
     )
     patterns = (
         rf"(?:AY\s*)?{year}(?:\s*[-/]\s*(?:{year}|\d{{2}}))?",
+        rf"{year}\s+(?:intake|entry|admission)",
         rf"(?:{named}\s+{year}|{year}\s+{named})(?:\s+(?:intake|entry|admission))?",
         rf"(?:round|term|semester|trimester)\s+[1-9](?:\s*[-,/]?\s*{year})?",
         rf"(?:early|regular|rolling)\s+(?:admission|admissions|decision|action)(?:\s+{year})?",
@@ -95,7 +96,26 @@ def intake_identity(value):
             tokens.reverse()
         tokens[0] = months.get(tokens[0], tokens[0])
         return " ".join(tokens)
-    return value
+    return " ".join(tokens)
+
+
+def intake_evidence_relation(source, requested):
+    """Distinguish exact scope, a same-year precision gap, and conflicting scope.
+
+    A source's year-only label cannot establish a requested month/term. This
+    narrow compatibility rule never merges two different months or years.
+    """
+    if source is None or requested is None:
+        return "unestablished"
+    source_id, requested_id = intake_identity(source), intake_identity(requested)
+    if source_id == requested_id:
+        return "established"
+    year_only = r"((?:19|20|21)\d{2})(?: (?:entry|intake|admission))?"
+    source_year = re.fullmatch(year_only, source_id)
+    requested_year = re.search(r"(?<!\d)((?:19|20|21)\d{2})(?!\d)", requested_id)
+    if source_year and requested_year and source_year[1] == requested_year[1]:
+        return "established" if re.fullmatch(year_only, requested_id) else "unestablished"
+    return "conflict"
 
 
 class InspectProgrammeRequest(ContractModel):

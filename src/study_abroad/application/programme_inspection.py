@@ -26,7 +26,7 @@ from pydantic import (
 )
 
 from study_abroad.application.preparation import preview_preparation
-from study_abroad.application.preparation_contracts import intake_identity
+from study_abroad.application.preparation_contracts import intake_evidence_relation
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
 
 
@@ -170,11 +170,7 @@ class LiveProgrammeInspectionService:
             raise ResearchFailure(
                 "missing_source", "Research must include the selected source page."
             )
-        if (
-            intake is not None
-            and draft.target.intake is not None
-            and intake_identity(draft.target.intake) != intake_identity(intake)
-        ):
+        if intake_evidence_relation(draft.target.intake, intake) == "conflict":
             raise ResearchFailure(
                 "source_intake_mismatch", "Research does not establish the requested intake."
             )
@@ -221,7 +217,8 @@ class LiveProgrammeInspectionService:
     def _result(self, result: ResearchResult, intake: str | None, *, reused: bool):
         warnings = result.warnings + (
             ["Requested intake remains unestablished; this draft is provisional."]
-            if intake is not None and result.draft.target.intake is None
+            if intake is not None
+            and intake_evidence_relation(result.draft.target.intake, intake) == "unestablished"
             else []
         )
         draft = result.draft.model_copy(deep=True)

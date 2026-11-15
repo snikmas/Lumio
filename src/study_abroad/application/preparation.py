@@ -112,6 +112,11 @@ def build_application_status(application: Application) -> ApplicationStatus:
     )
 
 
+def application_status_view(status: ApplicationStatus) -> dict[str, Any]:
+    """Current advice projection without workflow audit/history or older fact values."""
+    return status.model_dump(mode="json", include=set(ApplicationStatus.model_fields))
+
+
 def get_application_status(
     application_id: UUID | str, *, repository: ApplicationRepository
 ) -> ApplicationStatus:

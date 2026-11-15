@@ -9,7 +9,11 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application import preparation
-from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
+from study_abroad.application.errors import (
+    ApplicationNotFound,
+    ApplicationStorageError,
+    WorkflowConflict,
+)
 from study_abroad.application.ports import ApplicationRepository
 from study_abroad.domain.models import Application, ApplicationStatus
 
@@ -31,9 +35,9 @@ def _failure(code: str, message: str) -> dict[str, Any]:
     return {"ok": False, "error": {"code": code, "message": message}}
 
 
-def _summary(application: Application) -> dict[str, Any]:
+def _summary(application: Application, status: ApplicationStatus | None = None) -> dict[str, Any]:
     draft = application.draft
-    return {
+    summary = {
         "application_id": str(application.application_id),
         "version": application.version,
         "target": draft.target.model_dump(mode="json"),
@@ -43,6 +47,11 @@ def _summary(application: Application) -> dict[str, Any]:
         "source_modes": sorted({item.mode.value for item in draft.evidence}),
         "updated_at": application.updated_at.isoformat(),
     }
+    if status is not None:
+        summary["next_action"] = status.next_action.model_dump(mode="json")
+        summary["blockers"] = status.blockers
+        summary["unknowns"] = status.unknowns
+    return summary
 
 
 def build_application_tools(
@@ -56,27 +65,51 @@ def build_application_tools(
     applications before slicing. This is not database-level pagination.
     """
 
+    def current_status(application):
+        if status_reader is None:
+            return None
+        status = status_reader(application.application_id)
+        if (status.application_id, status.version) != (
+            application.application_id,
+            application.version,
+        ):
+            raise WorkflowConflict("Application changed while loading its current status.")
+        return status
+
     def get_application(application_id: UUID) -> dict[str, Any]:
         try:
             application = preparation.get_application(application_id, repository=repository)
+            status = current_status(application)
         except ApplicationNotFound:
             return _failure("application_not_found", "The saved application was not found.")
         except ApplicationStorageError:
             return _failure("application_storage_error", "Could not load the saved application.")
-        return {"ok": True, "data": application.model_dump(mode="json")}
+        except WorkflowConflict:
+            return _failure("application_conflict", "Application changed; reload its saved status.")
+        data = application.model_dump(mode="json")
+        if status is not None:
+            data["status"] = preparation.application_status_view(status)
+        return {"ok": True, "data": data}
 
     def list_applications(limit: int = 20, offset: int = 0) -> dict[str, Any]:
         try:
             applications = preparation.list_applications(repository=repository)
+            selected = applications[offset : offset + limit]
+            summaries = [
+                _summary(application, current_status(application)) for application in selected
+            ]
         except ApplicationStorageError:
             return _failure("application_storage_error", "Could not list saved applications.")
-        selected = applications[offset : offset + limit]
+        except ApplicationNotFound:
+            return _failure("application_not_found", "A listed saved application was not found.")
+        except WorkflowConflict:
+            return _failure("application_conflict", "Application changed; reload its saved status.")
         next_offset = offset + len(selected)
         truncated = next_offset < len(applications)
         return {
             "ok": True,
             "data": {
-                "applications": [_summary(application) for application in selected],
+                "applications": summaries,
                 "total_count": len(applications),
                 "returned_count": len(selected),
                 "offset": offset,
@@ -104,7 +137,9 @@ def build_application_tools(
             name="get_application",
             description=(
                 "Load the authoritative saved application by ID, including stored requirements, "
-                "evidence, source labels and next action. Does not research, refresh, or create "
+                "evidence and source labels. Current status.next_action and status.blockers, when "
+                "provided, take precedence over the draft's original suggestion. "
+                "Does not research, refresh, or create "
                 "a record; missing records and storage failures are errors."
             ),
             args_schema=ApplicationIdInput,

@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 
 from pydantic import ValidationError
 
+from study_abroad.application import preparation
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
@@ -45,6 +46,7 @@ from study_abroad.application.preparation_workflows import (
     transition,
 )
 from study_abroad.application.workflow import WorkflowService
+from study_abroad.infrastructure.documents import LocalDocumentStore
 
 
 def failure(code, message):
@@ -72,7 +74,7 @@ class PreparationTasks:
             catalogue=None,
             source_adapter=source_adapter,
             inspection_service=inspection_service,
-            document_store=None,
+            document_store=LocalDocumentStore(applications.path.parent),
             submission_adapter=None,
         )
 
@@ -407,9 +409,11 @@ class PreparationTasks:
             "workflow_binding_revision": binding_revision,
         }
         if workflow.phase == "completed":
-            data["application"] = tx.application(workflow.result_application_id).model_dump(
-                mode="json"
+            application = tx.application(workflow.result_application_id)
+            data["status"] = preparation.application_status_view(
+                self.saves.application_status(tx, application)
             )
+            data["application"] = application.model_dump(mode="json")
             data["application_id"] = str(workflow.result_application_id)
             data["saved"] = True
         elif workflow.artifact_ref:

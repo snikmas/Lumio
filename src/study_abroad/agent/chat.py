@@ -35,6 +35,10 @@ Ambiguous names require a choice.
 Loading a saved application also activates its uniquely linked retained task.
 If workflow_selection_required is true, only the saved record was selected:
 list tasks and ask for an exact selection before continuing preparation.
+For saved record readback or a completed task return, use the supplied status.next_action,
+status.blockers and status.unknowns for current advice. The draft.next_action is the original
+stored suggestion, not the current readiness assessment. Never report "no blocker" from the
+draft alone. If no current same-version status is supplied, call get_application_status.
 Answer only the active pending question using its task and question revisions.
 For save/preview pass no draft: trusted code resolves the exact active artifact.
 Retry only after an explicit user request and a retryable error.

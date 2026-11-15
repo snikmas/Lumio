@@ -158,7 +158,10 @@ def build_preparation_task_tools(tasks):
                 "show takes action plus optional selector. To return to a retained task use "
                 '{"action":"activate","selector":"EXACT_TASK_ID_OR_UNAMBIGUOUS_LABEL"}. '
                 "Never pass workflow_id or revisions for list/show/activate. These actions "
-                "do not research or save. Ambiguous labels require the applicant to choose. "
+                "do not research or save. Completed-task results include current status: use "
+                "status.next_action and status.blockers for current advice. "
+                "application.draft.next_action is the original stored suggestion. "
+                "Ambiguous labels require the applicant to choose. "
                 "Only answer/retry/revise/continue/refresh use the active workflow_id and "
                 "workflow_revision. Answer additionally requires question_revision and answer; "
                 "revise additionally requires request. Retry is explicit and limited to two "

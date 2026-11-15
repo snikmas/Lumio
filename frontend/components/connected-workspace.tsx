@@ -27,6 +27,7 @@ export function PreparationPanel({workspace: w, openApplication}: {workspace: Wo
   const current = w.chat?.workflow_summary
   const preview = w.chat?.preparation?.data
   const blocked = w.busy || w.uncertain || w.pendingTurn || !w.chat || (w.connection?.mode === 'live' && !w.chat.cloud_consent)
+  const taskBlocked = blocked || w.chat?.workflow_selection_required
   function control(action: string, task: Workflow, extra: object = {}) {
     return w.action('preparation', {preparation_operation: action, arguments: {workflow_id: task.workflow_id, workflow_revision: task.workflow_revision, ...extra}})
   }
@@ -41,13 +42,14 @@ export function PreparationPanel({workspace: w, openApplication}: {workspace: Wo
     {!w.chat && <p className="section-description">先创建或在助手中选择一个对话。</p>}
     {w.connection?.mode === 'fixture' && <p className="section-description">离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/</p>}
     {w.chat && w.connection?.mode === 'live' && !w.chat.cloud_consent && <p className="connection-notice">请在助手面板查看模型说明并允许此对话使用云端模型。</p>}
-    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">已保留的准备任务<select value={current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{task.label} · {task.phase}</option>)}</select></label>}
+    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">已保留的准备任务<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>请明确选择准备任务</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{task.label} · {task.phase}</option>)}</select></label>}
+    {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">保存记录仅供查看。请明确选择已保留的任务，或开始新任务，再继续准备或保存。</p>}
     {current && <div className="preparation-result"><p className="section-description">状态：{current.phase} · {current.progress?.current_stage || '准备任务'} · 任务 {current.workflow_id.slice(0,8)}</p>
       {w.chat?.preparation?.error && <p className="connection-notice">{w.chat.preparation.error.message}</p>}
-      {current.pending_clarification && <form className="preparation-form" onSubmit={e => {e.preventDefault(); void control('answer', current, {question_revision:current.pending_clarification!.question_revision, answer})}}><label>{current.pending_clarification.clarification.question}<input value={answer} onChange={e => setAnswer(e.target.value)} required/></label><button className="primary-button" disabled={blocked}>确认回答</button></form>}
+      {current.pending_clarification && <form className="preparation-form" onSubmit={e => {e.preventDefault(); void control('answer', current, {question_revision:current.pending_clarification!.question_revision, answer})}}><label>{current.pending_clarification.clarification.question}<input value={answer} onChange={e => setAnswer(e.target.value)} required/></label><button className="primary-button" disabled={taskBlocked}>确认回答</button></form>}
       {preview?.draft && <DraftDetails draft={preview.draft}/>}
       {preview?.historical_preview && <p className="connection-notice">之前的结果已保留。当前操作未成功，不能将旧结果视为本次研究结果。</p>}
-      <div className="action-row">{['save','retry','continue','refresh'].filter(action => current.progress?.allowed_actions.includes(action)).map(action => <button key={action} className={action === 'save' ? 'primary-button' : 'outline-button'} disabled={blocked} onClick={() => void control(action,current)}>{{save:'确认保存申请',retry:'明确重试研究',continue:'继续保留的工作',refresh:'重新核对来源'}[action]}</button>)}
+      <div className="action-row">{['save','retry','continue','refresh'].filter(action => current.progress?.allowed_actions.includes(action)).map(action => <button key={action} className={action === 'save' ? 'primary-button' : 'outline-button'} disabled={taskBlocked} onClick={() => void control(action,current)}>{{save:'确认保存申请',retry:'明确重试研究',continue:'继续保留的工作',refresh:'重新核对来源'}[action]}</button>)}
       {current.result_application_id && <button className="outline-button" onClick={() => {w.selectApplication(current.result_application_id); openApplication()}}>查看已保存的申请</button>}</div>
     </div>}
   </section>
@@ -73,7 +75,7 @@ export function Applications({workspace: w, openAssistant}: {workspace: Workspac
       <h2 className="section-title next-step-title">关联文档</h2>{detail.documents.map(doc => <a className="document-download" key={doc.document_id} href={`/api/documents/${doc.document_id}/download`}><FileText size={16}/>{doc.filename}</a>)}
       <button className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn || !w.chat} onClick={() => {void w.action('select',{application_id:detail.application.application_id}); openAssistant()}}>用于当前助手对话</button>
       {!w.chat && <button className="outline-button" onClick={openAssistant}>打开助手并创建对话</button>}
-      <p className="section-description">查看申请不会自动切换助手目标。若当前对话属于另一准备任务，请新建对话再选择。</p>
+      <p className="section-description">浏览申请不会切换助手目标。点击上方按钮后，唯一关联的准备任务会同步切换；无法唯一确定任务时，请在大学页面明确选择。</p>
     </aside></div></>}
   </div>
 }

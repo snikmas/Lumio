@@ -38,6 +38,7 @@ def build_preparation_task_tools(tasks):
             action_id=context["preparation_action_id"],
             expected_binding_revision=context.get("workflow_binding_revision"),
             selected_application_id=context.get("selected_application_id"),
+            workflow_selection_required=context.get("workflow_selection_required", False),
         )
 
     def inspect_programme(

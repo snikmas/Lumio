@@ -147,7 +147,8 @@ test('a new chat has no inherited target and keeps its draft through keyboard re
   await navigate(page, '开始新对话')
   await page.locator('#assistant-chat').waitFor()
   await page.waitForFunction(() => document.querySelector('#assistant-chat')?.value)
-  await page.getByText('当前目标：未选择已保存申请', {exact: false}).waitFor()
+  await page.getByText('已选保存记录：未选择已保存申请', {exact: false}).waitFor()
+  await page.getByText('当前准备任务：无', {exact: false}).waitFor()
   await page.locator('#assistant-input').fill('Synthetic unsent draft')
   const divider = page.getByRole('separator', {name: '调整 AI 对话宽度；拖到最右侧可收起'})
   await divider.focus()
@@ -162,4 +163,42 @@ test('a new chat has no inherited target and keeps its draft through keyboard re
   await page.locator('#assistant-input').press('Escape')
   await navigate(page, '打开 AI 助手')
   assert.equal(await page.locator('#assistant-input').inputValue(), 'Synthetic unsent draft')
+}))
+
+
+test('view-only saved selection requires explicit confirmation even for the only retained task', {timeout: 45000}, async () => fixturePage(async page => {
+  await navigate(page, '大学')
+  await navigate(page, '打开 AI 助手')
+  const previousChat = await page.locator('#assistant-chat').inputValue()
+  await navigate(page, '开始新对话')
+  await page.waitForFunction(previous => {
+    const selected = document.querySelector('#assistant-chat')?.value
+    return selected && selected !== previous
+  }, previousChat)
+  await navigate(page, '收起助手')
+  await page.locator('input[type=url]').fill('https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/')
+  await page.locator('.preparation-form').first().locator('input').nth(1).fill('September 2027')
+  await page.getByRole('button', {name: '研究项目要求'}).click()
+  await page.getByRole('button', {name: '确认保存申请', exact: true}).waitFor()
+  await navigate(page, '打开 AI 助手')
+  await page.getByText('预览尚未保存', {exact: false}).waitFor()
+  await navigate(page, '收起助手')
+  // Existing fixture applications were created in other chats. Loading one here
+  // cannot implicitly choose this independent unsaved task as its preparation.
+  await navigate(page, '申请')
+  await page.locator('.task-selector select').selectOption({index: 1})
+  await page.locator('.application-stats').waitFor()
+  await page.getByRole('button', {name: '用于当前助手对话', exact: true}).click()
+  await page.getByText('保存记录仅供查看，准备任务尚未切换。', {exact: false}).waitFor()
+  await navigate(page, '收起助手')
+  await navigate(page, '大学')
+  const selector = page.locator('.task-selector select')
+  await selector.locator('option[value=""]').waitFor({state: 'attached'})
+  assert.equal(await selector.inputValue(), '')
+  assert.equal(await page.getByRole('button', {name: '确认保存申请', exact: true}).isDisabled(), true)
+  const taskId = await selector.locator('option').nth(1).getAttribute('value')
+  await selector.selectOption(taskId)
+  await page.waitForFunction(() => !document.querySelector('.task-selector select option[value=""]'))
+  assert.equal(await selector.inputValue(), taskId)
+  assert.equal(await page.getByRole('button', {name: '确认保存申请', exact: true}).isDisabled(), false)
 }))

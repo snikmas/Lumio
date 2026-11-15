@@ -68,6 +68,7 @@ class SubscriptionChatModel(BaseChatModel):
                             "active_workflow_id",
                             "workflow_binding_revision",
                             "workflow_summary",
+                            "workflow_selection_required",
                         )
                     }
                     for m in messages

@@ -35,6 +35,7 @@ def make_tool(
     description: str,
     args_schema: type[BaseModel],
     func: Callable[..., Any],
+    validation_error_handler: Callable[[Exception], str] = _invalid_arguments,
 ) -> StructuredTool:
     """Keep infrastructure dependencies in closures, outside model arguments."""
     return NormalizedStructuredTool.from_function(
@@ -43,5 +44,5 @@ def make_tool(
         description=description,
         args_schema=args_schema,
         infer_schema=False,
-        handle_validation_error=_invalid_arguments,
+        handle_validation_error=validation_error_handler,
     )

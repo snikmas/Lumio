@@ -103,7 +103,7 @@ def test_unresolved_saved_selection_survives_restart_and_blocks_wrong_task_write
     forbid_source(rt)
     if via == "chat":
         chosen = rt.send(chat, f"get {app}")
-        assert "viewing only" in chosen["messages"][-1]["data"]["content"]
+        assert "task selection is unresolved" in chosen["messages"][-1]["data"]["content"]
     else:
         chosen = rt.select(chat, app)
     assert chosen["workflow_selection_required"] is True

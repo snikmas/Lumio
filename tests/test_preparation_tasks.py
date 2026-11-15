@@ -362,7 +362,13 @@ rt.send(chat,message)
     done = rt.continue_pending(chat)
     assert done["pending"] == []
     replay = outcome(done)
-    assert replay == committed
+    assert "activated" not in committed
+    replay_state = replay.copy()
+    if operation in {"start", "activate"}:
+        assert replay_state.pop("activated") is True
+    else:
+        assert "activated" not in replay_state
+    assert replay_state == committed
     workflows = control(rt, chat, "list")["data"]["workflows"]
     assert len(workflows) == (2 if operation == "activate" else 1)
     assert len(rt.applications.list()) == (1 if operation == "save" else 0)
@@ -593,4 +599,8 @@ def test_downgrade_refuses_to_discard_unsaved_workflows(tmp_path):
     config.set_main_option("sqlalchemy.url", f"sqlite:///{tmp_path / 'applications.sqlite3'}")
     with pytest.raises(RuntimeError, match="discard.*refused"):
         command.downgrade(config, "0007")
-    assert control(rt, chat, "show") == question
+    question_state = question.copy()
+    assert question_state.pop("activated") is True
+    shown = control(rt, chat, "show")
+    assert "activated" not in shown
+    assert shown == question_state

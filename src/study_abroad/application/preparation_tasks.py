@@ -40,6 +40,7 @@ from study_abroad.application.preparation_workflows import (
     PreparationWorkflow,
     PreparationWorkflowError,
     StartPreparationRequest,
+    control_arguments_error,
     research_scope,
     transition,
 )
@@ -344,8 +345,9 @@ class PreparationTasks:
             }:
                 return failure(
                     "workflow_selection_required",
-                    "Saved record is selected for viewing only. Select an exact retained task "
-                    "or explicitly start a new task before changing preparation.",
+                    "Preparation task selection is unresolved. Saved-record status and explicit "
+                    "document association remain available. Select an exact retained task or "
+                    "explicitly start a new task before changing preparation.",
                 )
             if arguments is not None and not isinstance(arguments, dict):
                 raise PreparationWorkflowError(
@@ -383,6 +385,8 @@ class PreparationTasks:
                     "application_conflict",
                     "The application changed or is locked; reload and start a new recheck.",
                 )
+            if operation != "start":
+                return {"ok": False, "error": control_arguments_error().model_dump(mode="json")}
             return failure(
                 "invalid_arguments", "Arguments do not match the preparation control schema."
             )

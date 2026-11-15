@@ -189,7 +189,7 @@ test('view-only saved selection requires explicit confirmation even for the only
   await page.locator('.task-selector select').selectOption({index: 1})
   await page.locator('.application-stats').waitFor()
   await page.getByRole('button', {name: '用于当前助手对话', exact: true}).click()
-  await page.getByText('保存记录仅供查看，准备任务尚未切换。', {exact: false}).waitFor()
+  await page.getByText('准备任务尚未确认，任务操作已暂停。', {exact: false}).waitFor()
   await navigate(page, '收起助手')
   await navigate(page, '大学')
   const selector = page.locator('.task-selector select')

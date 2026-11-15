@@ -29,7 +29,9 @@ SYSTEM_PROMPT = """You help an applicant inspect programmes and manage saved pre
 Use the supplied tools when facts or saved records are needed. Call at most
 one tool at a time. Use durable preparation workflows when available.
 Starting another programme preserves earlier tasks; list/show/activate do not research or save.
-For return/continue requests use preparation_workflow activate; ambiguous names require a choice.
+For return requests call preparation_workflow with action="activate" and selector=the intended
+retained task ID or unambiguous label. Do not pass workflow_id/revisions for activation.
+Ambiguous names require a choice.
 Loading a saved application also activates its uniquely linked retained task.
 If workflow_selection_required is true, only the saved record was selected:
 list tasks and ask for an exact selection before continuing preparation.
@@ -151,9 +153,9 @@ def build_chat_graph(
             reply = reply.model_copy(
                 update={
                     "content": str(reply.content)
-                    + "\n\nSaved record selected for viewing only. The active preparation task "
-                    "has not changed. Select an exact retained task before continuing or "
-                    "saving preparation, or explicitly start a new task."
+                    + "\n\nPreparation task selection is unresolved. Saved-record status and "
+                    "explicit document association remain available. Select an exact retained "
+                    "task or explicitly start a new task before changing preparation."
                 }
             )
         return {"messages": [reply], "model_steps": steps + 1, **context}
@@ -165,37 +167,53 @@ def build_chat_graph(
             try:
                 result = decide(state, config)
             except (ChatError, ProviderError) as error:
-                metadata = None
-                status = None
-                # Only a contiguous suffix of successful read tools is eligible.
-                # A mutation, failed read or a new user turn breaks the chain.
+                reads = []
+                # Inspect only the current turn's successful read suffix. Reads
+                # before a mutation/failure cannot supply this fallback's evidence.
                 for message in reversed(state["messages"]):
                     if not isinstance(message, (AIMessage, ToolMessage)):
                         break
                     if not isinstance(message, ToolMessage):
                         continue
                     evidence = json.loads(message.content)
-                    if not evidence.get("ok"):
+                    is_metadata = message.name in REQUESTS and message.name not in MUTATIONS
+                    if not evidence.get("ok") or not (
+                        is_metadata or message.name in {"get_application", "get_application_status"}
+                    ):
                         break
-                    if message.name in REQUESTS and message.name not in MUTATIONS:
-                        metadata = (message.name, evidence)
-                        break
-                    if message.name not in {"get_application", "get_application_status"}:
-                        break
-                    if message.name == "get_application_status" and status is None:
-                        status = evidence["data"]
+                    reads.append((message.name, evidence["data"]))
+                metadata = next(((name, data) for name, data in reads if name in REQUESTS), None)
                 if metadata is None:
                     raise
-                name, evidence = metadata
+                name, data = metadata
                 next_step = "open the saved application status and follow its recorded next action"
-                if status and status["application_id"] == evidence["data"]["application_id"]:
+                same_application = [
+                    (read_name, read_data)
+                    for read_name, read_data in reads
+                    if read_data["application_id"] == data["application_id"]
+                ]
+                versions = {
+                    read_data["application_version"]
+                    if read_name in REQUESTS
+                    else read_data["version"]
+                    for read_name, read_data in same_application
+                }
+                status = next(
+                    (
+                        read_data
+                        for read_name, read_data in same_application
+                        if read_name == "get_application_status"
+                    ),
+                    None,
+                )
+                if status and versions == {data["application_version"]}:
                     next_step = status["next_action"]["description"]
                 # Finish from preserved evidence without another provider/tool call.
                 result = {
                     "messages": [
                         AIMessage(
                             content=(
-                                render_result(name, evidence)
+                                render_result(name, {"ok": True, "data": data})
                                 + "\nMetadata alone does not establish document suitability, "
                                 "requirement satisfaction or application readiness. "
                                 + "Next: "
@@ -312,7 +330,10 @@ def build_chat_graph(
                 " Permitted actions: " + ", ".join(summary["progress"]["allowed_actions"]) + "."
             )
         if state.get("workflow_selection_required"):
-            message += " Saved record is selected for viewing only; select an exact task first."
+            message += (
+                " Preparation task selection is unresolved; select an exact task first. "
+                "Saved-record status and explicit document association remain available."
+            )
         return {"messages": [AIMessage(content=message)]}
 
     def next_node(state: ChatState):

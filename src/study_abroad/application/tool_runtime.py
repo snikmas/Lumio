@@ -21,6 +21,10 @@ from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 # One development allowance across chat sessions and temporary application
 # workspaces. Tests can inject their own ledger without contacting a provider.
 DEFAULT_DEVELOPMENT_LEDGER = Path(__file__).resolve().parents[3] / "data/development-costs.sqlite3"
+# Public multi-page extraction has a larger bounded wall-time allowance than
+# ordinary chat (90s) or source discovery (30s). This includes OMP startup and
+# stays below the browser proxy's 300s timeout. Wire/token/budget policy is unchanged.
+DEEPSEEK_EXTRACTION_TIMEOUT_SECONDS = 180
 
 
 class WorkspaceApplications:
@@ -158,7 +162,10 @@ def live_inspection_service(
     elif provider == "deepseek":
         from study_abroad.infrastructure.providers.deepseek import DeepSeekClient
 
-        client = DeepSeekClient(ledger_path=budget_ledger or DEFAULT_DEVELOPMENT_LEDGER)
+        client = DeepSeekClient(
+            ledger_path=budget_ledger or DEFAULT_DEVELOPMENT_LEDGER,
+            timeout_seconds=DEEPSEEK_EXTRACTION_TIMEOUT_SECONDS,
+        )
         route = "deepseek:deepseek-flash:high"
     else:
         raise ValueError("Select codex-subscription or deepseek explicitly.")

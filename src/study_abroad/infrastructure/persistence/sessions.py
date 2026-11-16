@@ -3,6 +3,7 @@
 import fcntl
 import json
 import sqlite3
+import time
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,6 +15,8 @@ from study_abroad.infrastructure.private_files import (
     private_file,
     private_sidecars,
 )
+
+_PROJECTION_WAIT_SECONDS = 5.0
 
 
 def session_id(value: str) -> str:
@@ -122,20 +125,53 @@ class SessionStore:
                 ),
             )
 
+    def clear_stop(self, identifier: str, *, expected_updated_at: str) -> bool:
+        """Clear only the preexisting stop an explicit new action observed."""
+        identifier = session_id(identifier)
+        with self.connection() as connection:
+            result = connection.execute(
+                "UPDATE chat_sessions SET status='idle',error_code=NULL,stop_requested=0,"
+                "updated_at=? WHERE session_id=? AND stop_requested=1 AND updated_at=?",
+                (datetime.now(UTC).isoformat(), identifier, expected_updated_at),
+            )
+            return result.rowcount == 1
+
     @contextmanager
     def claim(self, identifier: str):
         identifier = session_id(identifier)
         self.get(identifier)
+        # Reject concurrent mutations immediately. An existing read projection
+        # may finish before this owner starts; it must not reject a user turn.
+        with self._lock(identifier), self._lock(identifier, projection=True, wait=True):
+            yield
+
+    @contextmanager
+    def observe(self, identifier: str):
+        """Project recovery availability without competing for turn ownership."""
+        identifier = session_id(identifier)
+        self.get(identifier)
+        with self._lock(identifier, projection=True, shared=True):
+            yield
+
+    @contextmanager
+    def _lock(self, identifier, *, projection=False, shared=False, wait=False):
         try:
             locks = private_directory(self.directory / "locks")
-            path = private_file(locks / f"{identifier}.lock")
+            suffix = ".projection" if projection else ""
+            path = private_file(locks / f"{identifier}{suffix}.lock")
             with path.open("r+b") as lock:
-                try:
-                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    raise ChatError(
-                        "session_busy", "Another process is working in this chat."
-                    ) from None
+                deadline = time.monotonic() + _PROJECTION_WAIT_SECONDS
+                while True:
+                    try:
+                        mode = fcntl.LOCK_SH if shared else fcntl.LOCK_EX
+                        fcntl.flock(lock, mode | fcntl.LOCK_NB)
+                        break
+                    except BlockingIOError:
+                        if not wait or time.monotonic() >= deadline:
+                            raise ChatError(
+                                "session_busy", "Another process is working in this chat."
+                            ) from None
+                        time.sleep(0.01)
                 try:
                     yield
                 finally:

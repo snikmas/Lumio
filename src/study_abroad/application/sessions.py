@@ -164,7 +164,7 @@ class ChatSessions:
         context = {}
         if self.preparation_tasks:
             try:
-                with self.store.claim(identifier):
+                with self.store.observe(identifier):
                     context = self.preparation_tasks.context(identifier, recovery_allowed=True)
             except ChatError as error:
                 if error.code != "session_busy":
@@ -329,6 +329,7 @@ class ChatSessions:
                 "workflow_unavailable", "This runtime has no preparation task controls."
             )
         identifier = session_id(identifier)
+        initial = self._session(identifier)
         with self.store.claim(identifier), self._graph(identifier) as (graph, config):
             snapshot = graph.get_state(config)
             self._check_context(identifier, snapshot, expected_context)
@@ -338,8 +339,12 @@ class ChatSessions:
                 )
             if operation in {"start", "answer", "retry", "revise", "continue", "refresh"}:
                 if self._stop_requested(identifier):
-                    # A stopped turn does not prevent an explicit new local action.
-                    self.store.update(identifier, status="idle", stop_requested=False)
+                    # A later explicit action can clear an existing stop, but a
+                    # stop arriving while this action waits must cancel it.
+                    if not initial["stop_requested"] or not self.store.clear_stop(
+                        identifier, expected_updated_at=initial["updated_at"]
+                    ):
+                        raise ChatError("session_stopped", "Preparation stopped before dispatch.")
             self.preparation_tasks.recover_interrupted(
                 identifier,
                 recover_running=operation not in {"list", "show", "continue", "retry", "refresh"},

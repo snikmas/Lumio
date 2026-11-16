@@ -36,7 +36,7 @@ class SubscriptionChatModel(BaseChatModel):
 
     @property
     def _llm_type(self):
-        return "codex-subscription-gpt-6-luna-high"
+        return f"codex-subscription-{getattr(self.client, 'model', 'gpt-6-luna')}-high"
 
     def bind_tools(self, tools, **kwargs):
         return self.model_copy(update={"tool_schemas": [convert_to_openai_tool(t) for t in tools]})

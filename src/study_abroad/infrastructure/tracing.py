@@ -307,7 +307,8 @@ def traced(name: str, run_type="chain", *, provider=None, model=None):
     def decorate(function):
         @wraps(function)
         def wrapped(*args, **kwargs):
-            with trace_step(name, run_type, provider=provider, model=model) as step:
+            selected_model = model(args[0]) if callable(model) else model
+            with trace_step(name, run_type, provider=provider, model=selected_model) as step:
                 try:
                     if run_type == "llm" and step.capture_content:
                         step.input(

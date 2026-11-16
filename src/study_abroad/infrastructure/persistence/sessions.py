@@ -136,6 +136,93 @@ class SessionStore:
             )
             return result.rowcount == 1
 
+    def consent(self, identifier: str, *, route: str, policy: dict, granted: bool):
+        """A stale client cannot grant permission to a newly selected route."""
+        with self.connection() as connection:
+            result = connection.execute(
+                "UPDATE chat_sessions SET cloud_consent=?,updated_at=? "
+                "WHERE session_id=? AND route=? AND policy=?",
+                (
+                    int(granted),
+                    datetime.now(UTC).isoformat(),
+                    session_id(identifier),
+                    route,
+                    json.dumps(policy, sort_keys=True),
+                ),
+            )
+            if result.rowcount != 1:
+                raise ChatError("session_mode_mismatch", "Chat route changed; reload consent.")
+
+    def transition_route(self, info: dict, *, route: str, policy: dict):
+        """Atomically record explicit route consent, retaining all execution metadata.
+
+        Caller owns the chat and workspace write locks. A concurrent revocation or
+        Stop invalidates this snapshot rather than being overwritten.
+        """
+        now = datetime.now(UTC).isoformat()
+        with self.connection() as connection:
+            result = connection.execute(
+                "UPDATE chat_sessions SET route=?,policy=?,cloud_consent=1,updated_at=? "
+                "WHERE session_id=? AND route=? AND policy=? AND updated_at=? "
+                "AND cloud_consent=? AND stop_requested=? AND status=? "
+                "AND error_code IS ?",
+                (
+                    route,
+                    json.dumps(policy, sort_keys=True),
+                    now,
+                    info["session_id"],
+                    info["route"],
+                    json.dumps(info["policy"], sort_keys=True),
+                    info["updated_at"],
+                    info["cloud_consent"],
+                    info["stop_requested"],
+                    info["status"],
+                    info["error_code"],
+                ),
+            )
+            if result.rowcount != 1:
+                raise ChatError(
+                    "context_conflict", "Chat permission changed; inspect before switching."
+                )
+            connection.execute("""CREATE TABLE IF NOT EXISTS chat_route_transitions (
+                transition_id INTEGER PRIMARY KEY,
+                session_id TEXT NOT NULL,
+                previous_route TEXT NOT NULL, previous_policy TEXT NOT NULL,
+                route TEXT NOT NULL, policy TEXT NOT NULL,
+                consent_granted_at TEXT NOT NULL
+            )""")
+            connection.execute(
+                "INSERT INTO chat_route_transitions "
+                "(session_id,previous_route,previous_policy,route,policy,consent_granted_at) "
+                "VALUES (?,?,?,?,?,?)",
+                (
+                    info["session_id"],
+                    info["route"],
+                    json.dumps(info["policy"], sort_keys=True),
+                    route,
+                    json.dumps(policy, sort_keys=True),
+                    now,
+                ),
+            )
+
+    def request_stop(self, identifier: str, *, route: str, policy: dict):
+        """Record cancellation intent before waiting for workspace/job locks."""
+        with self.connection() as connection:
+            result = connection.execute(
+                "UPDATE chat_sessions SET status='stopping',stop_requested=1,updated_at=? "
+                "WHERE session_id=? AND route=? AND policy=?",
+                (
+                    datetime.now(UTC).isoformat(),
+                    session_id(identifier),
+                    route,
+                    json.dumps(policy, sort_keys=True),
+                ),
+            )
+            if result.rowcount != 1:
+                raise ChatError(
+                    "session_mode_mismatch", "Chat route changed; reload before stopping."
+                )
+
     @contextmanager
     def claim(self, identifier: str):
         identifier = session_id(identifier)

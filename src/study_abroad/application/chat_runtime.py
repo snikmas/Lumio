@@ -19,7 +19,10 @@ from study_abroad.application.tool_runtime import (
 from study_abroad.infrastructure.persistence.preparation_workflows import (
     WorkspacePreparationRepository,
 )
-from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
+from study_abroad.infrastructure.providers.codex_subscription import (
+    SUBSCRIPTION_MODELS,
+    CodexSubscriptionClient,
+)
 
 
 def create_chat_runtime(
@@ -51,13 +54,14 @@ def create_chat_runtime(
         model = FixtureChatModel()
         route = "fixture"
         policy = {"mode": "fixture", "source_fingerprint": fingerprint, "runtime_version": 1}
-    elif provider == "codex-subscription":
+    elif provider in SUBSCRIPTION_MODELS:
         if not source_hosts or fixtures is not None:
             raise ChatError(
                 "invalid_source_mode", "Live chat requires explicit source hosts, without fixtures."
             )
-        model = SubscriptionChatModel(client=CodexSubscriptionClient(context_scope="chat"))
-        route = "codex-subscription:gpt-6-luna:high"
+        client = CodexSubscriptionClient(context_scope="chat", model=SUBSCRIPTION_MODELS[provider])
+        model = SubscriptionChatModel(client=client)
+        route = client.route
         policy = {
             "mode": "live",
             "source_hosts": sorted(set(h.lower() for h in source_hosts)),
@@ -80,7 +84,10 @@ def create_chat_runtime(
             "runtime_version": 1,
         }
     else:
-        raise ChatError("unknown_provider", "Select fixture, codex-subscription or deepseek.")
+        raise ChatError(
+            "unknown_provider",
+            "Select fixture, codex-subscription, codex-subscription-sol or deepseek.",
+        )
     from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 
     tasks = PreparationTasks(

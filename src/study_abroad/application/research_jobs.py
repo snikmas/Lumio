@@ -57,7 +57,7 @@ def fingerprint(value):
 
 
 class ResearchConfiguration(ContractModel):
-    provider: Literal["fixture", "codex-subscription", "deepseek"]
+    provider: Literal["fixture", "codex-subscription", "codex-subscription-sol", "deepseek"]
     fixtures: str | None = None
     source_hosts: list[Annotated[str, Field(min_length=1, max_length=253)]] = Field(
         default_factory=list
@@ -185,7 +185,7 @@ def policy_identity(tasks, configuration):
                     for key in ("timeout_seconds", "login_timeout_seconds", "context_scope")
                 ],
                 [
-                    codex_subscription.MODEL,
+                    getattr(client, "model", codex_subscription.MODEL),
                     codex_subscription.REASONING_EFFORT,
                     codex_subscription.MAX_INPUT_BYTES,
                     codex_subscription.MAX_OUTPUT_BYTES,
@@ -593,6 +593,7 @@ class ResearchJobs:
                 "fixture": "fixture",
                 "deepseek": "deepseek:deepseek-flash:high",
                 "codex-subscription": "codex-subscription:gpt-6-luna:high",
+                "codex-subscription-sol": "codex-subscription:gpt-6.1-sol:high",
             }[configuration.provider]
             if info["route"] != expected_route:
                 raise PreparationWorkflowError(

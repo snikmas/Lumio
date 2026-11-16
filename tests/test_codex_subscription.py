@@ -34,6 +34,9 @@ def fake_cli(monkeypatch):
         "login_status": 0,
         "status": 0,
         "diagnostic": b"",
+        "events": b"",
+        "human_prompt_echo": False,
+        "after_wait": {},
         "content": b'{"institution":"Example University"}',
         "wait_error": None,
         "spawn_error": None,
@@ -50,7 +53,10 @@ def fake_cli(monkeypatch):
         if is_login:
             kwargs["stdout"].write(settings["login"])
         else:
-            kwargs["stdout"].write(settings["diagnostic"])
+            kwargs["stderr"].write(settings["diagnostic"])
+            kwargs["stdout"].write(settings["events"])
+            if settings["human_prompt_echo"] and "--json" not in argv:
+                kwargs["stderr"].write(call["prompt"])
             if settings["content"] is not None:
                 output = Path(argv[argv.index("--output-last-message") + 1])
                 output.write_bytes(settings["content"])
@@ -62,6 +68,14 @@ def fake_cli(monkeypatch):
             def wait(self, timeout):
                 if not is_login and settings["wait_error"] is not None:
                     raise settings["wait_error"]
+                if not is_login:
+                    late = settings["after_wait"]
+                    settings["after_wait"] = {}
+                    for stream, content in late.items():
+                        if stream == "content":
+                            Path(argv[argv.index("--output-last-message") + 1]).write_bytes(content)
+                        else:
+                            kwargs["stdout" if stream == "events" else "stderr"].write(content)
                 return settings["login_status"] if is_login else settings["status"]
 
         return Process()
@@ -79,14 +93,17 @@ def complete(client=None, **kwargs):
     )
 
 
-def test_subscription_uses_exact_model_auth_and_disabled_tools_without_shell(fake_cli, monkeypatch):
+@pytest.mark.parametrize("selected_model", ["gpt-6-luna", "gpt-6.1-sol"])
+def test_subscription_uses_exact_model_auth_and_disabled_tools_without_shell(
+    fake_cli, monkeypatch, selected_model
+):
     _, calls, _ = fake_cli
     monkeypatch.setenv("OPENAI_API_KEY", "must-not-forward")
     monkeypatch.setenv("CODEX_API_KEY", "must-not-forward")
     monkeypatch.setenv("OPENAI_BASE_URL", "https://must-not-forward.invalid")
     monkeypatch.setenv("HOME", "/example/home")
     monkeypatch.setenv("CODEX_HOME", "/example/codex")
-    result = complete()
+    result = complete(CodexSubscriptionClient(model=selected_model))
     assert result == {"institution": "Example University"}
     assert len(calls) == 2
     login, execution = calls
@@ -99,7 +116,7 @@ def test_subscription_uses_exact_model_auth_and_disabled_tools_without_shell(fak
     ]
     assert "--ignore-user-config" not in login["argv"]
     argv = execution["argv"]
-    assert argv[argv.index("-m") + 1] == "gpt-6-luna"
+    assert argv[argv.index("-m") + 1] == selected_model
     assert 'model_reasoning_effort="high"' in argv
     assert 'model_provider="openai"' in argv
     assert 'forced_login_method="chatgpt"' in argv
@@ -109,6 +126,7 @@ def test_subscription_uses_exact_model_auth_and_disabled_tools_without_shell(fak
     assert "--ignore-user-config" in argv
     assert "--ignore-rules" not in argv
     assert "--ephemeral" in argv
+    assert "--json" in argv
     assert "--skip-git-repo-check" in argv
     disabled = {argv[i + 1] for i, argument in enumerate(argv) if argument == "--disable"}
     assert {
@@ -248,6 +266,106 @@ def test_oversize_diagnostics_stops_without_reading_unbounded_logs(fake_cli):
     assert error.value.code == "provider_failure"
     assert "private" not in str(error.value)
     assert killed
+
+
+def test_long_allowed_chat_uses_machine_mode_without_human_prompt_echo(fake_cli):
+    settings, calls, killed = fake_cli
+    settings["human_prompt_echo"] = True
+    result = CodexSubscriptionClient(model="gpt-6.1-sol", context_scope="chat").complete(
+        system_prompt="Interpret only this synthetic chat.",
+        payload={"messages": [{"role": "human", "content": "synthetic " * 20_000}]},
+        schema=SCHEMA,
+    )
+    assert result == {"institution": "Example University"}
+    assert provider.MAX_DIAGNOSTIC_BYTES < len(calls[-1]["prompt"]) < provider.MAX_INPUT_BYTES
+    assert "--json" in calls[-1]["argv"]
+    assert killed == []
+
+
+def test_allowed_response_event_can_exceed_stderr_diagnostic_limit(fake_cli):
+    settings, _, killed = fake_cli
+    # Machine events wrap the same final JSON as a string: encoded events may
+    # exceed both the diagnostic limit and the raw final-file byte count.
+    result = {"institution": 'quoted \\"\\n' * 14_000}
+    settings["content"] = json.dumps(result).encode()
+    settings["events"] = (
+        json.dumps(
+            {
+                "type": "item.completed",
+                "item": {"type": "agent_message", "text": settings["content"].decode()},
+            }
+        ).encode()
+        + b"\n"
+    )
+    assert provider.MAX_DIAGNOSTIC_BYTES < len(settings["content"]) <= provider.MAX_OUTPUT_BYTES
+    assert len(settings["events"]) > len(settings["content"])
+    assert complete() == result
+    assert killed == []
+
+
+@pytest.mark.parametrize(
+    "marker,code",
+    [
+        ("usage_limit", "subscription_quota_exceeded"),
+        ("model_not_found", "subscription_model_unavailable"),
+        ("error sending request", "provider_network_error"),
+        ("unexpected argument", "provider_configuration_error"),
+    ],
+)
+def test_stdout_only_machine_errors_keep_safe_failure_classification(fake_cli, marker, code):
+    settings, calls, _ = fake_cli
+    settings["status"] = 1
+    settings["events"] = (
+        json.dumps({"type": "error", "message": "private diagnostic " + marker}).encode() + b"\n"
+    )
+    with pytest.raises(SubscriptionError) as error:
+        complete()
+    assert error.value.code == code
+    assert "private" not in str(error.value)
+    assert len(calls) == 2
+
+
+def test_machine_event_stream_is_bounded_and_terminates_owned_tree(fake_cli):
+    settings, _, killed = fake_cli
+    settings["events"] = b"x" * (provider.MAX_EVENT_BYTES + 1)
+    with pytest.raises(SubscriptionError) as error:
+        complete()
+    assert error.value.code == "provider_failure"
+    assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
+
+
+@pytest.mark.parametrize(
+    "stream,limit,code",
+    [
+        ("diagnostic", provider.MAX_DIAGNOSTIC_BYTES, "provider_failure"),
+        ("events", provider.MAX_EVENT_BYTES, "provider_failure"),
+        ("content", provider.MAX_OUTPUT_BYTES, "invalid_provider_output"),
+    ],
+)
+def test_fast_exit_rechecks_every_output_limit_and_cleans_owned_tree(fake_cli, stream, limit, code):
+    settings, _, killed = fake_cli
+    settings["after_wait"] = {stream: b"x" * (limit + 1)}
+    with pytest.raises(SubscriptionError) as error:
+        complete()
+    assert error.value.code == code
+    assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
+
+
+@pytest.mark.parametrize(
+    "marker,code",
+    [
+        ("error sending request", "provider_network_error"),
+        ("usage_limit", "subscription_quota_exceeded"),
+    ],
+)
+def test_stdout_only_machine_failure_classified_at_timeout(fake_cli, marker, code):
+    settings, _, killed = fake_cli
+    settings["events"] = json.dumps({"type": "error", "message": marker}).encode() + b"\n"
+    settings["wait_error"] = subprocess.TimeoutExpired("codex", 0.01)
+    with pytest.raises(SubscriptionError) as error:
+        complete(CodexSubscriptionClient(timeout_seconds=0.01))
+    assert error.value.code == code
+    assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
 
 
 def test_timeout_terminates_the_owned_process_group(fake_cli):

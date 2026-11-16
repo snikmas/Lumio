@@ -13,7 +13,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument(
-        "--provider", choices=("fixture", "deepseek", "codex-subscription"), required=True
+        "--provider",
+        choices=("fixture", "deepseek", "codex-subscription", "codex-subscription-sol"),
+        required=True,
     )
     parser.add_argument("--fixtures-dir", type=Path)
     parser.add_argument("--source-host", action="append")

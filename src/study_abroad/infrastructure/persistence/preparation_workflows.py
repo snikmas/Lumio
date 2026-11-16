@@ -25,6 +25,16 @@ from study_abroad.infrastructure.persistence.workflow import (
 
 
 class PreparationTransaction(WorkflowTransaction):
+    def active_chat_job(self, chat_id):
+        from study_abroad.infrastructure.persistence.models import ResearchJobRow
+
+        return self.session.scalar(
+            select(ResearchJobRow).where(
+                ResearchJobRow.chat_id == chat_id,
+                ResearchJobRow.state.in_(("queued", "running")),
+            )
+        )
+
     def active_job(self, workflow_id):
         from study_abroad.infrastructure.persistence.models import ResearchJobRow
 

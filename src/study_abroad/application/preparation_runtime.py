@@ -22,7 +22,7 @@ def open_preparation_workflow(
     if provider == "fixture":
         if fixtures is None or source_hosts or search_provider != "none":
             raise ValueError("Fixture preparation requires only a fixture directory.")
-    elif provider in {"codex-subscription", "deepseek"}:
+    elif provider in {"codex-subscription", "codex-subscription-sol", "deepseek"}:
         if fixtures is not None or not source_hosts:
             raise ValueError("Live preparation requires source hosts without fixtures.")
         inspection = live_inspection_service(
@@ -33,7 +33,7 @@ def open_preparation_workflow(
             search_provider=search_provider,
         )
     else:
-        raise ValueError("Select fixture, codex-subscription or deepseek explicitly.")
+        raise ValueError("Select fixture, codex-subscription, codex-subscription-sol or deepseek.")
     with open_workflow(
         workspace, fixtures, fixture_outcome=fixture_outcome, inspection_service=inspection
     ) as service:

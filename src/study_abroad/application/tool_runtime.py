@@ -141,7 +141,10 @@ def live_inspection_service(
     budget_ledger: Path | None = None,
     search_provider: str = "none",
 ):
-    from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
+    from study_abroad.infrastructure.providers.codex_subscription import (
+        SUBSCRIPTION_MODELS,
+        CodexSubscriptionClient,
+    )
     from study_abroad.infrastructure.sources.deepseek_search import DeepSeekSearch
     from study_abroad.infrastructure.sources.live_programme import LiveProgrammeResearch
     from study_abroad.infrastructure.sources.public_web import PublicWebFetcher
@@ -156,9 +159,9 @@ def live_inspection_service(
     hosts = frozenset(host.lower() for host in source_hosts)
     if not hosts:
         raise ValueError("Live inspection requires explicit source hosts.")
-    if provider == "codex-subscription":
-        client = CodexSubscriptionClient()
-        route = "codex-subscription:gpt-6-luna:high"
+    if provider in SUBSCRIPTION_MODELS:
+        client = CodexSubscriptionClient(model=SUBSCRIPTION_MODELS[provider])
+        route = client.route
     elif provider == "deepseek":
         from study_abroad.infrastructure.providers.deepseek import DeepSeekClient
 
@@ -168,7 +171,9 @@ def live_inspection_service(
         )
         route = "deepseek:deepseek-flash:high"
     else:
-        raise ValueError("Select codex-subscription or deepseek explicitly.")
+        raise ValueError(
+            "Select codex-subscription, codex-subscription-sol or deepseek explicitly."
+        )
     return LiveProgrammeInspectionService(
         LiveProgrammeResearch(
             fetcher=PublicWebFetcher(allowed_hosts=hosts),

@@ -13,6 +13,7 @@ from pydantic import (
     HttpUrl,
     StrictBool,
     field_validator,
+    model_validator,
 )
 
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
@@ -131,6 +132,18 @@ class InspectProgrammeRequest(ContractModel):
         return normalize_intake(value) if value is not None else None
 
 
+class InspectionCoverage(ContractModel):
+    """Capabilities of this inspection, separate from facts present on its pages."""
+
+    scope: Literal["initial_admission_requirements", "draft_validation_only"] = (
+        "initial_admission_requirements"
+    )
+    fees: Literal["not_assessed"] = "not_assessed"
+    funding: Literal["not_assessed"] = "not_assessed"
+    applicant_eligibility: Literal["not_assessed"] = "not_assessed"
+    empty_fields_are_absence_evidence: Literal[False] = False
+
+
 class PreparationProvenance(ContractModel):
     mode: SourceMode
     reused: StrictBool = False
@@ -139,6 +152,15 @@ class PreparationProvenance(ContractModel):
     warnings: list[NonEmptyText] = Field(default_factory=list)
     requirements_exhaustive: Literal[False] = False
     validation_limit: NonEmptyText = "Provenance and structure checks do not prove semantic truth."
+    coverage: InspectionCoverage | None = None
+
+    @model_validator(mode="after")
+    def live_inspection_coverage(self):
+        # Older retained previews predate this disclosure. Enrich their read
+        # projection without rewriting drafts, artifacts or source-stage policy.
+        if self.mode == "live" and self.coverage is None:
+            self.coverage = InspectionCoverage()
+        return self
 
 
 class PreparationContext(ContractModel):

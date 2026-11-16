@@ -15,7 +15,10 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
-from study_abroad.application.preparation_contracts import InspectProgrammeRequest
+from study_abroad.application.preparation_contracts import (
+    InspectionCoverage,
+    InspectProgrammeRequest,
+)
 from study_abroad.application.preparation_inspection import prepare_programme
 from study_abroad.application.programme_inspection import (
     LiveProgrammeInspectionService,
@@ -87,7 +90,16 @@ def build_preparation_tools(
 
     def preview_preparation(draft: ApplicationDraft):
         validated = preparation.preview_preparation(draft)
-        return {"ok": True, "data": {"draft": validated.model_dump(mode="json"), "saved": False}}
+        return {
+            "ok": True,
+            "data": {
+                "draft": validated.model_dump(mode="json"),
+                "saved": False,
+                "coverage": InspectionCoverage(scope="draft_validation_only").model_dump(
+                    mode="json"
+                ),
+            },
+        }
 
     def save_application(draft: ApplicationDraft):
         try:
@@ -156,6 +168,9 @@ def build_preparation_tools(
                 "Return an unsaved "
                 "sourced draft. Fixture mode never fetches the web. Live mode can reuse "
                 "fresh evidence; use refresh=true for preparation/review rechecks."
+                " Initial admission requirements only; fees, funding and applicant "
+                "eligibility are not assessed. This is not funding research, and empty "
+                "fee/scholarship fields do not show those details are absent from sources."
             ),
             args_schema=InspectProgrammeArguments,
             func=inspect_programme,
@@ -165,6 +180,8 @@ def build_preparation_tools(
             description=(
                 "Validate a preparation draft without saving or web research. Preserve its "
                 "draft ID; structural validation does not prove source truth or readiness."
+                " Validation does not assess fees, funding or applicant eligibility; "
+                "follow data.coverage and never infer source absence from empty fields."
             ),
             args_schema=DraftArguments,
             func=preview_preparation,

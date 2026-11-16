@@ -40,7 +40,11 @@ def test_invoke_inspect_preview_save_retries_preserve_ids_without_research(tools
     assert inspected["data"]["saved"] is False
     draft = inspected["data"]["draft"]
     previewed = registry["preview_preparation"].invoke({"draft": draft})
-    assert previewed == {"ok": True, "data": {"draft": draft, "saved": False}}
+    assert previewed["ok"]
+    assert previewed["data"]["draft"] == draft
+    assert previewed["data"]["saved"] is False
+    assert previewed["data"]["coverage"]["scope"] == "draft_validation_only"
+    assert previewed["data"]["coverage"]["funding"] == "not_assessed"
     assert repository.list() == []
     saved = registry["save_application"].invoke({"draft": draft})
     assert saved["ok"] is True

@@ -26,7 +26,10 @@ from pydantic import (
 )
 
 from study_abroad.application.preparation import preview_preparation
-from study_abroad.application.preparation_contracts import intake_evidence_relation
+from study_abroad.application.preparation_contracts import (
+    InspectionCoverage,
+    intake_evidence_relation,
+)
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
 
 
@@ -235,6 +238,7 @@ class LiveProgrammeInspectionService:
                 "warnings": warnings,
                 "requirements_exhaustive": False,
                 "validation_limit": "Provenance and structure checks do not prove semantic truth.",
+                "coverage": InspectionCoverage().model_dump(mode="json"),
             },
         )
 

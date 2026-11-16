@@ -126,7 +126,9 @@ def build_preparation_task_tools(tasks):
                 "Start and activate a distinct durable preparation task. Missing "
                 "URL/intake asks a question. Earlier tasks remain preserved. "
                 "Independent scope never inherits selection; provisional exploration "
-                "requires explicit uncertainty."
+                "requires explicit uncertainty. Initial admission requirements only; "
+                "fees, funding and applicant eligibility are not assessed. This is not "
+                "a funding-research tool. Empty fields do not establish source absence."
             ),
             func=inspect_programme,
         ),
@@ -135,7 +137,8 @@ def build_preparation_task_tools(tasks):
             args_schema=ActiveDraftArguments,
             description=(
                 "Show the exact active retained preview/question or current saved "
-                "application without research. Pass no draft."
+                "application without research. Pass no draft. Follow provenance.coverage: "
+                "unassessed fees/funding do not mean those details are absent from sources."
             ),
             func=preview_preparation,
         ),
@@ -167,6 +170,8 @@ def build_preparation_task_tools(tasks):
                 "revise additionally requires request. Retry is explicit and limited to two "
                 "additional attempts. Continue reuses committed work; refresh explicitly "
                 "rechecks sources. Saving uses save_application instead."
+                " Retained/historical previews disclose provenance.coverage; admission "
+                "inspection does not assess fees, funding or applicant eligibility."
             ),
             func=preparation_workflow,
             validation_error_handler=_invalid_control_arguments,

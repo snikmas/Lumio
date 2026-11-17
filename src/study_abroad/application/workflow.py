@@ -666,14 +666,22 @@ class WorkflowService:
             tx.save_preparation(state, app.version)
         return self.get_application_status(application_id)
 
-    def attach_document(self, application_id, document_id, *, expected_version=None):
+    def attach_document(
+        self, application_id, document_id, *, expected_version=None, expected_document_version=None
+    ):
         with self.records.transaction() as tx:
-            self._attach_document(tx, application_id, document_id, expected_version)
+            self._attach_document(
+                tx, application_id, document_id, expected_version, expected_document_version
+            )
         return self.get_application(application_id)
 
-    def _attach_document(self, tx, application_id, document_id, expected_version):
+    def _attach_document(
+        self, tx, application_id, document_id, expected_version, expected_document_version=None
+    ):
         app, state = self._editable(tx, application_id, expected_version)
         document = tx.get("document", UUID(str(document_id)), Document)
+        if expected_document_version is not None and document.version != expected_document_version:
+            raise WorkflowConflict("The document changed; reload it before attaching.")
         self.documents.verify(document)
         if document.document_id not in state.document_ids:
             state.document_ids.append(document.document_id)

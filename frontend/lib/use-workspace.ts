@@ -1,10 +1,11 @@
 'use client'
 
 import {useCallback, useEffect, useRef, useState} from 'react'
-import {api, ApiError, bootstrap, json, type Application, type Chat, type ChatSummary, type Connection, type Detail, type Document, type Preparation} from './workspace-api'
+import {api, ApiError, bootstrap, json, type AISettings, type Application, type Chat, type ChatSummary, type Connection, type Detail, type Document, type Preparation} from './workspace-api'
 
 export function useWorkspace() {
   const [connection, setConnection] = useState<Connection | null>(null)
+  const [aiSettings, setAiSettings] = useState<AISettings | null>(null)
   const [applications, setApplications] = useState<Application[]>([])
   const [documents, setDocuments] = useState<Document[]>([])
   const [chats, setChats] = useState<ChatSummary[]>([])
@@ -46,10 +47,15 @@ export function useWorkspace() {
         api<Application[]>('/applications'), api<Document[]>('/documents'), api<ChatSummary[]>('/chats'),
         chatId ? api<Chat>(`/chats/${chatId}`) : Promise.resolve(null),
         applicationId ? api<Detail>(`/applications/${applicationId}`) : Promise.resolve(null),
+        api<AISettings>('/settings/ai'),
       ] as const)
       if (!mounted.current || request !== generation.current) return
-      const [apps, docs, conversations, currentChat, currentApp] = results
+      const [apps, docs, conversations, currentChat, currentApp, settings] = results
       setConnection(link)
+      if (settings.status === 'fulfilled') {
+        setAiSettings(settings.value)
+        setConnection({...link, route:settings.value.route})
+      }
       if (apps.status === 'fulfilled') setApplications(apps.value)
       if (docs.status === 'fulfilled') setDocuments(docs.value)
       if (conversations.status === 'fulfilled') setChats(conversations.value)
@@ -106,6 +112,15 @@ export function useWorkspace() {
     } finally {running.current = false; setBusy(false)}
   }
 
+  async function saveAiSettings(route:string, expected_version:number) {
+    const action_id = crypto.randomUUID()
+    return execute(async () => {
+      const saved = await api<AISettings>('/settings/ai', json({action_id,route,expected_version}, 'PUT'))
+      setAiSettings(saved)
+      setConnection(previous=>previous?{...previous,route:saved.route}:previous)
+    })
+  }
+
   async function newChat() {
     const action_id = crypto.randomUUID()
     return execute(async () => {
@@ -159,7 +174,7 @@ export function useWorkspace() {
     })
   }
   const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
-  return {connection, applications, documents, chats, chat, chatId, detail, applicationId, error: error || readError, busy,
+  return {connection, aiSettings, saveAiSettings, applications, documents, chats, chat, chatId, detail, applicationId, error: error || readError, busy,
     uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, consent, upload,
     retry: () => pending.current && execute(pending.current),
     acknowledge: () => {if (!running.current) {pending.current = null; setUncertain(false); setError('')}},

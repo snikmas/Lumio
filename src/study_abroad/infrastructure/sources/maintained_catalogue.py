@@ -26,6 +26,7 @@ from study_abroad.domain.models import (
 )
 from study_abroad.domain.workflow import Opportunity
 from study_abroad.infrastructure.sources.catalogue_data import load_catalogue, validate_catalogue
+from study_abroad.infrastructure.sources.catalogue_routes import enrich_routes
 
 CHECKED_AT = datetime.fromisoformat("2026-11-17T01:38:00+00:00")
 PROGRAMME_URL = (
@@ -273,7 +274,9 @@ def universities() -> list[UniversityProfile]:
 def entries() -> list[Opportunity]:
     _, programmes = load_catalogue()
     result = [*_manchester_entries(), *programmes, *award_entries()]
-    validate_catalogue(universities(), result)
+    profiles = universities()
+    result = enrich_routes(result, profiles)
+    validate_catalogue(profiles, result)
     return result
 
 

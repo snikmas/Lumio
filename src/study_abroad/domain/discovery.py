@@ -1,5 +1,7 @@
 """Maintained public catalogue metadata, separate from applicant eligibility."""
 
+from datetime import date as Date
+from datetime import time as Time
 from typing import Literal
 from uuid import UUID
 
@@ -11,6 +13,7 @@ from study_abroad.domain.models import (
     NonEmptyText,
     Qualification,
     Requirement,
+    SourcedDetail,
     SourceEvidence,
 )
 
@@ -19,6 +22,23 @@ FundingState = Literal[
 ]
 AwardProvider = Literal["university", "external", "government", "consortium"]
 BenefitType = Literal["full", "partial", "tuition_discount", "unknown"]
+
+
+class CatalogueDeadline(SourcedDetail):
+    """A scoped source date; absent year/time/zone is never silently invented."""
+
+    label: NonEmptyText
+    event: Literal["application", "funding_application", "reference", "document", "decision"]
+    source_text: NonEmptyText
+    date: Date | None = None
+    time: Time | None = None
+    timezone: NonEmptyText | None = None
+
+    @model_validator(mode="after")
+    def explicit_time_components(self):
+        if self.time is not None and self.time.tzinfo is not None:
+            raise ValueError("Store the source timezone explicitly in the timezone field")
+        return self
 
 
 class UniversityProfile(DomainModel):
@@ -85,8 +105,14 @@ class CatalogueDetails(DomainModel):
     programme_ids: list[UUID] = Field(default_factory=list)
     costs: list[FeeEstimate] = Field(default_factory=list)
     requirements: list[Requirement] = Field(default_factory=list)
+    applicable_scope: NonEmptyText | None = None
+    identity_evidence_ids: list[UUID] = Field(default_factory=list)
+    funding_evidence_ids: list[UUID] = Field(default_factory=list)
+    funding_note: NonEmptyText | None = None
+    application_evidence_ids: list[UUID] = Field(default_factory=list)
     application_method: NonEmptyText
     deadline: str | None = None
+    deadlines: list[CatalogueDeadline] = Field(default_factory=list)
     coverage_note: NonEmptyText
     submission_supported: Literal[False] = False
 

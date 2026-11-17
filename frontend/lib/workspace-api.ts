@@ -11,6 +11,8 @@ export type Preparation = { ok: boolean; kind?: string; error?: {code: string; m
 export type ActionReceipt = {id: string; operation: string; state: string; created_at: string; result: {ok: boolean; error?: {code: string; message: string}} | null}
 export type Chat = { session_id: string; title: string; route: string; status: string; error_code: string | null; pending: string[]; selected_application_id: string | null; workflow_selection_required: boolean; context_revision: string; cloud_consent: boolean; workflow_summary: Workflow | null; messages: {id: string; role: string; text: string; name?: string}[]; workflows: Workflow[]; preparation: Preparation | null; actions: ActionReceipt[] }
 export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status'> & {created_at?: string}
+export type AIChoice = {route:string;provider:string;provider_label:string;model:string;model_label:string;reasoning:string;selectable:boolean;availability:string;reason:string}
+export type AISettings = {version:number;route:string;scope:'new_chats_only';choices:AIChoice[]}
 export type Connection = {route: string; mode: string}
 
 export class ApiError extends Error {

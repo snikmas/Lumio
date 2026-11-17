@@ -1,7 +1,7 @@
 import {NextResponse, type NextRequest} from 'next/server'
 
 export function proxy(request: NextRequest) {
-  // Validate before Next's external rewrite replaces Host with the API host.
+  // Validate the browser-facing host before the runtime API proxy connects locally.
   // A rebinding origin must not bootstrap or read the local applicant workspace.
   const host = request.headers.get('host') || ''
   if (!/^(127\.0\.0\.1|localhost):\d{1,5}$/.test(host)) {

@@ -143,4 +143,13 @@ def create_chat_runtime(
         "version": browser.profile.preferences([])["version"],
         "authority": "Retrieve current confirmed preferences on request; old chat is historical.",
     }
+    runtime.runtime_configuration = {
+        "workspace": workspace,
+        "provider": provider,
+        "fixtures": fixtures,
+        "source_hosts": source_hosts,
+        "budget_ledger": budget_ledger,
+        "search_provider": search_provider,
+        "tracing": tracing,
+    }
     return runtime

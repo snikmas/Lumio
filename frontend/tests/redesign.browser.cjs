@@ -11,7 +11,7 @@ const nav=(p,name)=>p.getByRole('navigation',{name:'主导航'}).getByRole('butt
 async function request(page,path,method='GET',body){return page.evaluate(async({path,method,body})=>{const b=await(await fetch('/api/bootstrap')).json();const r=await fetch('/api'+path,{method,headers:{'X-CSRF-Token':b.data.csrf,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,...await r.json()}},{path,method,body})}
 
 test('maintained catalogue boundaries, notes, filter return and refresh persist', {timeout:45000},async()=>run(async page=>{
- await nav(page,'探索');await page.locator('.opportunity-row').first().waitFor();assert.equal(await page.getByRole('button',{name:'开始准备',exact:true}).first().isDisabled(),true)
+ await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click();await page.locator('.opportunity-row').first().waitFor();assert.equal(await page.getByRole('button',{name:'开始准备',exact:true}).first().isDisabled(),true)
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill('not-covered-university');await page.getByRole('heading',{name:'已覆盖目录中没有匹配结果'}).waitFor();await page.getByRole('button',{name:'清除筛选'}).click()
  const row=page.locator('.opportunity-row').filter({hasText:'MSc Advanced Computer Science'});if(await row.getByRole('button',{name:'收藏',exact:true}).count())await row.getByRole('button',{name:'收藏',exact:true}).click();await row.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
  await row.getByRole('button',{name:'查看详情'}).click();await page.getByRole('heading',{name:'费用与预算边界'}).waitFor();await page.getByRole('button',{name:'返回列表'}).click()
@@ -48,8 +48,9 @@ test('delayed profile snapshot cannot be accepted after application version chan
 }))
 
 test('university breadth, funding classification and comparison use current catalogue', {timeout:45000},async()=>run(async page=>{
- await nav(page,'探索');await page.locator('.university-summary').first().waitFor()
- assert((await page.locator('.university-summary').count())>=50)
+ await nav(page,'探索');await page.locator('.university-card').first().waitFor()
+ assert((await page.locator('.university-card').count())>=50)
+ await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await page.getByRole('combobox',{name:'资助提供方',exact:true}).selectOption('university')
  await page.getByRole('combobox',{name:'资助类型',exact:true}).selectOption('tuition_discount')
  assert((await page.locator('.opportunity-row').count())>=1)
@@ -62,6 +63,9 @@ test('university breadth, funding classification and comparison use current cata
  const comparison=page.getByRole('region',{name:'项目对比'})
  await comparison.getByRole('table').waitFor()
  assert.equal(await comparison.getByRole('columnheader').count(),3)
+ await nav(page,'文档');await nav(page,'探索');await comparison.getByRole('table').waitFor();assert.equal(await comparison.getByRole('columnheader').count(),3)
+ await page.evaluate(()=>sessionStorage.clear());await page.reload();await nav(page,'探索');await comparison.getByRole('table').waitFor();assert.equal(await comparison.getByRole('columnheader').count(),3)
+ await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await comparison.getByRole('button',{name:'清空对比'}).click()
  assert.equal(await comparison.count(),0)
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill('University of Toronto')
@@ -99,7 +103,7 @@ test('chat catalogue write refreshes mounted discovery and confirmed preferences
  const item=catalogue.find(e=>e.kind==='programme'&&!saved.some(s=>s.opportunity_id===e.opportunity_id))
  assert(item)
  const chat=(await request(page,'/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic real graph UI updates'})).data
- await page.reload();await nav(page,'探索')
+ await page.reload();await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill(item.name)
  const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:item.name,exact:true})})
  await row.getByRole('button',{name:'收藏',exact:true}).waitFor()

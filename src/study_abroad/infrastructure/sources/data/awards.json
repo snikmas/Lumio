@@ -363,7 +363,7 @@
       "evidence_ids": [
         "b915e773-b71b-5023-b098-3ebee10dd9c4"
       ],
-      "evidence_state": "supported",
+      "evidence_state": "uncertain",
       "scholarship_id": "982c73c3-f09a-5700-805b-77890a1fa66e",
       "name": "Global Talent in Adult Nursing Scholarship",
       "qualification": "bachelor",
@@ -382,8 +382,8 @@
       ],
       "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
       "application_url": "https://cdn.southampton.ac.uk/study/fees-funding/scholarships/global-talent-in-adult-nursing-scholarship",
-      "consideration_state": "unassessed",
-      "note": "A public funding summary, not an award or assessment of personal eligibility. No application or payment has been made."
+      "consideration_state": "needs_review",
+      "note": "Previously indexed official tuition-reduction overview; current award URL redirects to a general scholarship finder. Current terms and availability are unconfirmed; no personal award is established."
     },
     "evidence": [
       {
@@ -392,23 +392,24 @@
         "excerpt": "Maintainer paraphrase (not a quotation): Official provider describes Global Talent in Adult Nursing Scholarship. Reduction of eligible international tuition, with other study and living costs remaining payable.",
         "checked_at": "2026-11-17T13:50:05.293662Z",
         "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
-        "source_version": "official-public-page-review:2026-11-17",
+        "source_version": "official-source-index-review:2026-11-17; historical terms; specific URL now redirects; maintainer-paraphrase",
         "mode": "live"
       }
     ],
     "unknowns": [
       "Application cycle/status, current dates and personal eligibility need review.",
-      "Admission and funding decisions are separate; no indexed programme linkage is implied."
+      "Admission and funding decisions are separate; no indexed programme linkage is implied.",
+      "17 November source recheck: the specific award URL redirects to a general finder. Do not assume the former reduction is current or granted."
     ],
     "mode": "maintained",
     "catalogue": {
       "subject": "Adult Nursing",
       "checked_at": "2026-11-17T13:50:05.293662Z",
-      "funding_state": "partial_tuition",
+      "funding_state": "unknown",
       "provider_category": "university",
       "provider_name": "University of Southampton",
       "provider_url": "https://www.southampton.ac.uk/",
-      "benefit_type": "tuition_discount",
+      "benefit_type": "unknown",
       "verification_level": "directory_snapshot",
       "funding_ids": [],
       "scope": "university",
@@ -417,7 +418,7 @@
       "requirements": [],
       "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
       "deadline": null,
-      "coverage_note": "Selected official funding summary. Terms and applicant eligibility must be reviewed against the applicable call; no award guarantee.",
+      "coverage_note": "Historical indexed award identity retained. Both canonical and CDN award links redirect to the general official finder at the latest check; current value, eligibility and availability need review.",
       "submission_supported": false
     },
     "bookmark_note": "",

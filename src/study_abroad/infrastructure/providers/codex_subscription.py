@@ -20,10 +20,17 @@ from study_abroad.infrastructure.providers.errors import ProviderError
 from study_abroad.infrastructure.tracing import traced
 
 MODEL = "gpt-6-luna"
+SUBSCRIPTION_MODELS = {
+    "codex-subscription": MODEL,
+    "codex-subscription-sol": "gpt-6.1-sol",
+}
 REASONING_EFFORT = "high"
 MAX_INPUT_BYTES = 512_000
 MAX_OUTPUT_BYTES = 256_000
 MAX_DIAGNOSTIC_BYTES = 65_536
+# JSONL wraps the final response as a JSON string, whose escaping can expand
+# bytes up to sixfold. Allow that plus one bounded lifecycle/error budget.
+MAX_EVENT_BYTES = 6 * MAX_OUTPUT_BYTES + MAX_DIAGNOSTIC_BYTES
 
 _PREFIX = (
     "You interpret supplied public university and scholarship source material. "
@@ -234,7 +241,7 @@ def _discovery_schema(schema: dict) -> bool:
 
 
 class CodexSubscriptionClient:
-    """Use exactly gpt-6-luna/high through existing ChatGPT login, without fallback."""
+    """Use an explicitly selected model/high through ChatGPT login, without fallback."""
 
     def __init__(
         self,
@@ -242,6 +249,7 @@ class CodexSubscriptionClient:
         timeout_seconds: float = 120,
         login_timeout_seconds: float = 10,
         context_scope: str = "public_sources",
+        model: str = MODEL,
     ) -> None:
         if (
             not math.isfinite(timeout_seconds)
@@ -255,6 +263,13 @@ class CodexSubscriptionClient:
         if context_scope not in {"public_sources", "chat"}:
             raise ValueError("Unsupported subscription context scope.")
         self.context_scope = context_scope
+        if model not in SUBSCRIPTION_MODELS.values():
+            raise ValueError("Unsupported subscription model; select Luna or GPT-6.1 Sol.")
+        self.model = model
+
+    @property
+    def route(self):
+        return f"codex-subscription:{self.model}:{REASONING_EFFORT}"
 
     def _run(
         self,
@@ -265,14 +280,45 @@ class CodexSubscriptionClient:
         timeout: float,
         output_path: Path | None = None,
     ) -> tuple[int, bytes]:
-        with tempfile.TemporaryFile() as diagnostic:
+        with tempfile.TemporaryFile() as diagnostic, tempfile.TemporaryFile() as events:
+            event_limit = MAX_EVENT_BYTES if output_path is not None else MAX_DIAGNOSTIC_BYTES
+
+            def check_limits():
+                if os.fstat(diagnostic.fileno()).st_size > MAX_DIAGNOSTIC_BYTES:
+                    raise SubscriptionError(
+                        "provider_failure",
+                        "The subscription provider exceeded its diagnostic limit.",
+                    )
+                if output_path is not None and output_path.exists():
+                    if output_path.stat().st_size > MAX_OUTPUT_BYTES:
+                        raise SubscriptionError(
+                            "invalid_provider_output",
+                            "The provider response exceeded its size limit.",
+                        )
+                if os.fstat(events.fileno()).st_size > event_limit:
+                    raise SubscriptionError(
+                        "provider_failure",
+                        "The subscription provider exceeded its event output limit.",
+                    )
+
+            def captured_diagnostics():
+                stderr = _read_bounded(diagnostic, MAX_DIAGNOSTIC_BYTES)
+                stdout = _read_bounded(events, event_limit)
+                if len(stderr) > MAX_DIAGNOSTIC_BYTES or len(stdout) > event_limit:
+                    raise SubscriptionError(
+                        "provider_failure", "The subscription provider exceeded its output limit."
+                    )
+                # Native machine-mode errors can be stdout-only. Keep bounded
+                # events available for safe classification, never for display.
+                return stderr + b"\n" + stdout
+
             try:
                 process = subprocess.Popen(
                     argv,
                     cwd=cwd,
                     env=_environment(),
                     stdin=stdin,
-                    stdout=diagnostic,
+                    stdout=events,
                     stderr=diagnostic,
                     shell=False,
                     start_new_session=True,
@@ -285,20 +331,10 @@ class CodexSubscriptionClient:
             deadline = time.monotonic() + timeout
             try:
                 while True:
-                    if os.fstat(diagnostic.fileno()).st_size > MAX_DIAGNOSTIC_BYTES:
-                        raise SubscriptionError(
-                            "provider_failure",
-                            "The subscription provider exceeded its output limit.",
-                        )
-                    if output_path is not None and output_path.exists():
-                        if output_path.stat().st_size > MAX_OUTPUT_BYTES:
-                            raise SubscriptionError(
-                                "invalid_provider_output",
-                                "The provider response exceeded its size limit.",
-                            )
+                    check_limits()
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
-                        failure = _provider_failure(_read_bounded(diagnostic, MAX_DIAGNOSTIC_BYTES))
+                        failure = _provider_failure(captured_diagnostics())
                         if failure.code != "provider_failure":
                             raise failure
                         raise SubscriptionError(
@@ -309,17 +345,14 @@ class CodexSubscriptionClient:
                         break
                     except subprocess.TimeoutExpired:
                         continue
-                result = _read_bounded(diagnostic, MAX_DIAGNOSTIC_BYTES)
-                if len(result) > MAX_DIAGNOSTIC_BYTES:
-                    raise SubscriptionError(
-                        "provider_failure", "The subscription provider exceeded its output limit."
-                    )
-                return returncode, result
+                # Recheck fast-exiting children too, not only the next poll.
+                check_limits()
+                return returncode, captured_diagnostics()
             except BaseException:
                 _terminate(process)
                 raise
 
-    @traced("codex.complete", "llm", provider="openai", model="gpt-6-luna")
+    @traced("codex.complete", "llm", provider="openai", model=lambda client: client.model)
     def complete(
         self,
         *,
@@ -415,11 +448,12 @@ class CodexSubscriptionClient:
             argv = [
                 binary,
                 "exec",
+                "--json",
                 "--ignore-user-config",
                 "--ephemeral",
                 "--skip-git-repo-check",
                 "-m",
-                MODEL,
+                self.model,
                 "-s",
                 "read-only",
                 "--color",

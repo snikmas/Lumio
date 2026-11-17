@@ -21,6 +21,10 @@ from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 # One development allowance across chat sessions and temporary application
 # workspaces. Tests can inject their own ledger without contacting a provider.
 DEFAULT_DEVELOPMENT_LEDGER = Path(__file__).resolve().parents[3] / "data/development-costs.sqlite3"
+# Public multi-page extraction has a larger bounded wall-time allowance than
+# ordinary chat (90s) or source discovery (30s). This includes OMP startup and
+# stays below the browser proxy's 300s timeout. Wire/token/budget policy is unchanged.
+DEEPSEEK_EXTRACTION_TIMEOUT_SECONDS = 180
 
 
 class WorkspaceApplications:
@@ -137,7 +141,10 @@ def live_inspection_service(
     budget_ledger: Path | None = None,
     search_provider: str = "none",
 ):
-    from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
+    from study_abroad.infrastructure.providers.codex_subscription import (
+        SUBSCRIPTION_MODELS,
+        CodexSubscriptionClient,
+    )
     from study_abroad.infrastructure.sources.deepseek_search import DeepSeekSearch
     from study_abroad.infrastructure.sources.live_programme import LiveProgrammeResearch
     from study_abroad.infrastructure.sources.public_web import PublicWebFetcher
@@ -152,16 +159,21 @@ def live_inspection_service(
     hosts = frozenset(host.lower() for host in source_hosts)
     if not hosts:
         raise ValueError("Live inspection requires explicit source hosts.")
-    if provider == "codex-subscription":
-        client = CodexSubscriptionClient()
-        route = "codex-subscription:gpt-6-luna:high"
+    if provider in SUBSCRIPTION_MODELS:
+        client = CodexSubscriptionClient(model=SUBSCRIPTION_MODELS[provider])
+        route = client.route
     elif provider == "deepseek":
         from study_abroad.infrastructure.providers.deepseek import DeepSeekClient
 
-        client = DeepSeekClient(ledger_path=budget_ledger or DEFAULT_DEVELOPMENT_LEDGER)
+        client = DeepSeekClient(
+            ledger_path=budget_ledger or DEFAULT_DEVELOPMENT_LEDGER,
+            timeout_seconds=DEEPSEEK_EXTRACTION_TIMEOUT_SECONDS,
+        )
         route = "deepseek:deepseek-flash:high"
     else:
-        raise ValueError("Select codex-subscription or deepseek explicitly.")
+        raise ValueError(
+            "Select codex-subscription, codex-subscription-sol or deepseek explicitly."
+        )
     return LiveProgrammeInspectionService(
         LiveProgrammeResearch(
             fetcher=PublicWebFetcher(allowed_hosts=hosts),

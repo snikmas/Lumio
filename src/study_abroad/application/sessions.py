@@ -62,7 +62,7 @@ class ChatSessions:
         return info
 
     def _stop_requested(self, identifier: str) -> bool:
-        info = self.store.get(identifier)
+        info = self._session(identifier)
         if self.route != "fixture" and not info["cloud_consent"]:
             raise ChatError(
                 "cloud_consent_required", "Cloud context consent is not active for this chat."
@@ -70,9 +70,14 @@ class ChatSessions:
         return bool(info["stop_requested"])
 
     @contextmanager
-    def _graph(self, identifier: str):
+    def _graph(self, identifier: str, *, expected_configuration=None):
         identifier = session_id(identifier)
-        self._session(identifier)
+        if expected_configuration is None:
+            self._session(identifier)
+        else:
+            info = self.store.get(identifier)
+            if (info["route"], info["policy"]) != expected_configuration:
+                raise ChatError("context_conflict", "Chat configuration changed; reload it.")
         path = self.store.checkpoints
         try:
             private_file(path)
@@ -164,7 +169,7 @@ class ChatSessions:
         context = {}
         if self.preparation_tasks:
             try:
-                with self.store.claim(identifier):
+                with self.store.observe(identifier):
                     context = self.preparation_tasks.context(identifier, recovery_allowed=True)
             except ChatError as error:
                 if error.code != "session_busy":
@@ -192,14 +197,72 @@ class ChatSessions:
         self._session(identifier)
         # Consent is metadata, not graph state. Revocation can block the next
         # dispatch even while a different process owns the current turn.
-        with self.store.connection() as connection:
-            connection.execute(
-                "UPDATE chat_sessions SET cloud_consent=? WHERE session_id=?",
-                (int(granted), identifier),
-            )
+        self.store.consent(identifier, route=self.route, policy=self.policy, granted=granted)
 
         if not granted:
             self._cancel_research_jobs(identifier, code="cloud_consent_revoked")
+
+    def transition_route(self, identifier: str, *, expected_route: str, cloud_consent=False):
+        """Explicitly select this runtime's route; never invoke or rewrite checkpoints.
+
+        Only a model-boundary or idle chat may move. Source mode/hosts and runtime
+        policy stay fixed; search may be deliberately disabled. Existing research
+        keeps its original policy/provenance and still requires explicit refresh.
+        """
+        identifier = session_id(identifier)
+        if cloud_consent is not True:
+            raise ChatError(
+                "cloud_consent_required",
+                f"Confirm sending this chat's messages and tool results to {self.route}.",
+            )
+        live_routes = {
+            "deepseek:deepseek-flash:high",
+            "codex-subscription:gpt-6-luna:high",
+            "codex-subscription:gpt-6.1-sol:high",
+        }
+        with self.store.claim(identifier):
+            info = self.store.get(identifier)
+            if info["route"] != expected_route or info["route"] == self.route:
+                raise ChatError(
+                    "session_mode_mismatch", "Select the current, different source route."
+                )
+            old_policy, new_policy = dict(info["policy"]), dict(self.policy)
+            old_search = old_policy.pop("search_provider", "none")
+            new_search = new_policy.pop("search_provider", "none")
+            if (
+                info["route"] not in live_routes
+                or self.route not in live_routes
+                or old_policy.get("mode") != "live"
+                or old_policy != new_policy
+                or (new_search != old_search and new_search != "none")
+            ):
+                raise ChatError(
+                    "session_mode_mismatch",
+                    "Keep the same live source hosts and policy; only search can be disabled.",
+                )
+            if info["stop_requested"]:
+                raise ChatError("stopped", "Resolve the explicit Stop before switching routes.")
+            with self._graph(
+                identifier, expected_configuration=(info["route"], info["policy"])
+            ) as (graph, config):
+                if tuple(graph.get_state(config).next) not in {(), ("model",)}:
+                    raise ChatError(
+                        "pending_turn",
+                        "Complete or explicitly stop pending tools before switching.",
+                    )
+            if not self.preparation_tasks:
+                raise ChatError(
+                    "invalid_command", "Route transition requires the workspace runtime."
+                )
+            # The write reservation excludes enqueue/retry and worker claims as
+            # well as concurrent direct preparation actions during the transition.
+            with self.preparation_tasks.repository.transaction() as tx:
+                if tx.active_chat_job(UUID(identifier)):
+                    raise ChatError(
+                        "research_job_busy", "Resolve active research jobs before switching."
+                    )
+                self.store.transition_route(info, route=self.route, policy=self.policy)
+        return self.view(identifier)
 
     def _cancel_research_jobs(self, identifier, *, code="stopped"):
         if self.preparation_tasks:
@@ -329,6 +392,7 @@ class ChatSessions:
                 "workflow_unavailable", "This runtime has no preparation task controls."
             )
         identifier = session_id(identifier)
+        initial = self._session(identifier)
         with self.store.claim(identifier), self._graph(identifier) as (graph, config):
             snapshot = graph.get_state(config)
             self._check_context(identifier, snapshot, expected_context)
@@ -338,8 +402,12 @@ class ChatSessions:
                 )
             if operation in {"start", "answer", "retry", "revise", "continue", "refresh"}:
                 if self._stop_requested(identifier):
-                    # A stopped turn does not prevent an explicit new local action.
-                    self.store.update(identifier, status="idle", stop_requested=False)
+                    # A later explicit action can clear an existing stop, but a
+                    # stop arriving while this action waits must cancel it.
+                    if not initial["stop_requested"] or not self.store.clear_stop(
+                        identifier, expected_updated_at=initial["updated_at"]
+                    ):
+                        raise ChatError("session_stopped", "Preparation stopped before dispatch.")
             self.preparation_tasks.recover_interrupted(
                 identifier,
                 recover_running=operation not in {"list", "show", "continue", "retry", "refresh"},
@@ -426,10 +494,10 @@ class ChatSessions:
     def stop(self, identifier: str):
         identifier = session_id(identifier)
         self._session(identifier)
+        self.store.request_stop(identifier, route=self.route, policy=self.policy)
         self._cancel_research_jobs(identifier)
         try:
             with self.store.claim(identifier), self._graph(identifier) as (graph, config):
-                self.store.update(identifier, status="stopping", stop_requested=True)
                 messages = graph.get_state(config).values.get("messages", [])
                 completed = {m.tool_call_id for m in messages if isinstance(m, ToolMessage)}
                 cancelled = [
@@ -457,6 +525,5 @@ class ChatSessions:
             if error.code != "session_busy":
                 raise
             # An active owner observes this flag before the next model/tool node.
-            self.store.update(identifier, status="stopping", stop_requested=True)
             return {"session_id": identifier, "status": "stopping", "pending": True}
         return self.view(identifier)

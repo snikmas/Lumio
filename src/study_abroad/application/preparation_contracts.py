@@ -13,6 +13,7 @@ from pydantic import (
     HttpUrl,
     StrictBool,
     field_validator,
+    model_validator,
 )
 
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
@@ -39,6 +40,7 @@ def normalize_intake(value):
     )
     patterns = (
         rf"(?:AY\s*)?{year}(?:\s*[-/]\s*(?:{year}|\d{{2}}))?",
+        rf"{year}\s+(?:intake|entry|admission)",
         rf"(?:{named}\s+{year}|{year}\s+{named})(?:\s+(?:intake|entry|admission))?",
         rf"(?:round|term|semester|trimester)\s+[1-9](?:\s*[-,/]?\s*{year})?",
         rf"(?:early|regular|rolling)\s+(?:admission|admissions|decision|action)(?:\s+{year})?",
@@ -95,7 +97,26 @@ def intake_identity(value):
             tokens.reverse()
         tokens[0] = months.get(tokens[0], tokens[0])
         return " ".join(tokens)
-    return value
+    return " ".join(tokens)
+
+
+def intake_evidence_relation(source, requested):
+    """Distinguish exact scope, a same-year precision gap, and conflicting scope.
+
+    A source's year-only label cannot establish a requested month/term. This
+    narrow compatibility rule never merges two different months or years.
+    """
+    if source is None or requested is None:
+        return "unestablished"
+    source_id, requested_id = intake_identity(source), intake_identity(requested)
+    if source_id == requested_id:
+        return "established"
+    year_only = r"((?:19|20|21)\d{2})(?: (?:entry|intake|admission))?"
+    source_year = re.fullmatch(year_only, source_id)
+    requested_year = re.search(r"(?<!\d)((?:19|20|21)\d{2})(?!\d)", requested_id)
+    if source_year and requested_year and source_year[1] == requested_year[1]:
+        return "established" if re.fullmatch(year_only, requested_id) else "unestablished"
+    return "conflict"
 
 
 class InspectProgrammeRequest(ContractModel):
@@ -111,6 +132,18 @@ class InspectProgrammeRequest(ContractModel):
         return normalize_intake(value) if value is not None else None
 
 
+class InspectionCoverage(ContractModel):
+    """Capabilities of this inspection, separate from facts present on its pages."""
+
+    scope: Literal["initial_admission_requirements", "draft_validation_only"] = (
+        "initial_admission_requirements"
+    )
+    fees: Literal["not_assessed"] = "not_assessed"
+    funding: Literal["not_assessed"] = "not_assessed"
+    applicant_eligibility: Literal["not_assessed"] = "not_assessed"
+    empty_fields_are_absence_evidence: Literal[False] = False
+
+
 class PreparationProvenance(ContractModel):
     mode: SourceMode
     reused: StrictBool = False
@@ -119,6 +152,15 @@ class PreparationProvenance(ContractModel):
     warnings: list[NonEmptyText] = Field(default_factory=list)
     requirements_exhaustive: Literal[False] = False
     validation_limit: NonEmptyText = "Provenance and structure checks do not prove semantic truth."
+    coverage: InspectionCoverage | None = None
+
+    @model_validator(mode="after")
+    def live_inspection_coverage(self):
+        # Older retained previews predate this disclosure. Enrich their read
+        # projection without rewriting drafts, artifacts or source-stage policy.
+        if self.mode == "live" and self.coverage is None:
+            self.coverage = InspectionCoverage()
+        return self
 
 
 class PreparationContext(ContractModel):

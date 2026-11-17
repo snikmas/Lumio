@@ -32,7 +32,9 @@ def add_chat_commands(commands):
     chat = commands.add_parser("chat", help="Start or resume a persistent agent chat")
     chat.add_argument("--workspace", type=Path, default=Path("data"))
     chat.add_argument(
-        "--provider", choices=("fixture", "codex-subscription", "deepseek"), required=True
+        "--provider",
+        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        required=True,
     )
     chat.add_argument("--fixtures-dir", type=Path)
     chat.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
@@ -56,6 +58,12 @@ def add_chat_commands(commands):
     action.add_argument("--message", help="Send one message, persist the result, then exit")
     action.add_argument("--continue", dest="continue_pending", action="store_true")
     action.add_argument("--history", action="store_true")
+    action.add_argument(
+        "--switch-from-route",
+        metavar="CURRENT_ROUTE",
+        help="Move --session to the selected provider with fresh --allow-cloud-context; "
+        "preserve pending model reply without dispatching it",
+    )
     from study_abroad.application.saved_preparation import REQUESTS
 
     action.add_argument("--saved-operation", choices=tuple(REQUESTS))
@@ -119,13 +127,16 @@ def run_chat(args):
         or args.history
         or args.workflow
         or args.saved_operation
+        or args.switch_from_route
     )
     if args.json and not one_shot:
-        raise ChatError(
-            "invalid_command", "--json requires --message, --continue, --history or --workflow."
-        )
+        raise ChatError("invalid_command", "--json requires a one-shot chat action.")
     if (
-        args.continue_pending or args.history or args.workflow or args.saved_operation
+        args.continue_pending
+        or args.history
+        or args.workflow
+        or args.saved_operation
+        or args.switch_from_route
     ) and not args.session:
         raise ChatError(
             "invalid_command",
@@ -147,6 +158,14 @@ def run_chat(args):
         tracing=tracing,
     )
     identifier = args.session
+    if args.switch_from_route:
+        view = runtime.transition_route(
+            identifier,
+            expected_route=args.switch_from_route,
+            cloud_consent=args.allow_cloud_context,
+        )
+        print(json.dumps({"ok": True, **view}, ensure_ascii=False)) if args.json else _show(view)
+        return
     if identifier is None:
         identifier = runtime.create(args.title, cloud_consent=args.allow_cloud_context)[
             "session_id"

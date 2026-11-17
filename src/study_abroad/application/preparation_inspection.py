@@ -26,6 +26,7 @@ from study_abroad.application.preparation_contracts import (
     PreparationPreviewData,
     PreparationProvenance,
     PreparationResult,
+    intake_evidence_relation,
     intake_identity,
 )
 from study_abroad.application.preparation_recovery import safe_error
@@ -189,11 +190,8 @@ def assemble_preparation_preview(resolved, draft, provenance):
     saved_target = resolved.saved_target
     selected_application_id = resolved.selected_application_id
     source_intake = draft.target.intake
-    if (
-        intake is not None
-        and source_intake is not None
-        and intake_identity(source_intake) != intake_identity(intake)
-    ):
+    relation = intake_evidence_relation(source_intake, intake)
+    if relation == "conflict":
         return _failure("source_intake_mismatch", "The source evidence establishes another intake.")
     if saved_target is not None and any(
         getattr(saved_target, field) is not None
@@ -216,7 +214,7 @@ def assemble_preparation_preview(resolved, draft, provenance):
             "the saved target before continuing.",
             reason="scope_conflict",
         )
-    provisional = intake is None or intake_identity(source_intake) != intake_identity(intake)
+    provisional = relation == "unestablished"
     if provisional:
         # Source snapshots can serve multiple applicant scopes. Give each transformed
         # draft a stable identity while preserving idempotent repeated inspections.
@@ -229,7 +227,9 @@ def assemble_preparation_preview(resolved, draft, provenance):
             if intake is None
             else f"Requested intake {intake} is not established by the source evidence."
         )
-        draft.target.intake = None
+        # Preserve an explicitly sourced year, while the requested month remains
+        # unverified. An undecided applicant still must not inherit a source intake.
+        draft.target.intake = source_intake if intake is not None else None
         draft.preparation_state = PreparationState.NEEDS_TARGET_CLARIFICATION
         draft.next_action = NextAction(
             action_id=draft.next_action.action_id,

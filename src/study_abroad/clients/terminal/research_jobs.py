@@ -22,7 +22,9 @@ def add_research_job_commands(commands):
     control.add_argument("--workflow-id")
     control.add_argument("--workflow-revision", type=int)
     control.add_argument(
-        "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
+        "--provider",
+        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        default="fixture",
     )
     control.add_argument("--fixtures", type=Path)
     control.add_argument("--source-host", action="append")

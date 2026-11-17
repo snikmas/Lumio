@@ -297,7 +297,9 @@ def main() -> None:
     workflow.add_argument("--workspace", type=Path, required=True)
     workflow.add_argument("--fixtures", type=Path)
     workflow.add_argument(
-        "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
+        "--provider",
+        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        default="fixture",
     )
     workflow.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
     workflow.add_argument("--source-host", action="append", help="Exact allowed public HTTPS host")
@@ -313,7 +315,9 @@ def main() -> None:
     agent_tool.add_argument("operation", choices=TOOL_NAMES)
     agent_tool.add_argument("--action-id", help="Stable trusted ID for mutation replay")
     agent_tool.add_argument(
-        "--provider", choices=("fixture", "codex-subscription", "deepseek"), default="fixture"
+        "--provider",
+        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        default="fixture",
     )
     agent_tool.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
     agent_tool.add_argument("--fixtures-dir", type=Path)

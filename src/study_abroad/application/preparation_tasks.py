@@ -508,6 +508,20 @@ class PreparationTasks:
             data["application"] = application.model_dump(mode="json")
             data["application_id"] = str(workflow.result_application_id)
             data["saved"] = True
+            data["unsaved_recheck"] = {
+                "tool": "inspect_programme",
+                "arguments": {
+                    "application_id": str(workflow.result_application_id),
+                    "refresh": True,
+                },
+                "effect": (
+                    "On an explicit fresh-research request, start a separate unsaved research "
+                    "task for this application, not a new application. The saved record and "
+                    "documents stay unchanged until applicant review and an explicit "
+                    "save_application request update this same record. Completed tasks cannot "
+                    "refresh or revise."
+                ),
+            }
         elif workflow.artifact_ref:
             try:
                 artifact = tx.artifact(workflow)

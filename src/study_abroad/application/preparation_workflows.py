@@ -197,6 +197,10 @@ def control_arguments_error() -> PreparationError:
             "do not pass workflow_id or revisions for list/show/activate. "
             "Answer/retry/revise/continue/refresh require the active workflow_id and "
             "workflow_revision; answer also requires question_revision and answer, "
-            "and revise requires request. List/show/activate never research or save."
+            "and only revise accepts request. Refresh accepts no request and cannot "
+            "change a completed task. For an unsaved fresh recheck of a saved application, "
+            "use inspect_programme with its explicit application_id and refresh=true; "
+            "save_application updates that record only after an explicit save request. "
+            "List/show/activate never research or save."
         ),
     )

@@ -395,10 +395,11 @@ class PreparationTasks:
             }
 
     def select_application(self, chat_id, application_id, *, expected_binding_revision=None):
-        """Align a saved-record read with its unique retained task, without research.
+        """Keep an observed matching selection, or align a unique retained task.
 
-        Multiple recheck tasks can refer to the same saved record. Never choose
-        one arbitrarily; callers must then require an explicit task selection.
+        Multiple rechecks do not invalidate an explicitly active matching task.
+        Preserving that choice requires the current binding revision; otherwise
+        ambiguity still requires an explicit task selection. Never choose by age.
         """
         if not self.repository.exists:
             return {"workflow_selection_required": True}
@@ -411,6 +412,12 @@ class PreparationTasks:
                 if application_id in {task.request.application_id, task.result_application_id}
             ]
             if len(matches) != 1:
+                if (
+                    active is not None
+                    and expected_binding_revision == revision
+                    and any(task.workflow_id == active.workflow_id for task in matches)
+                ):
+                    return {"workflow_selection_required": False}
                 return {"workflow_selection_required": True}
             task = matches[0]
             if active is None or active.workflow_id != task.workflow_id:
@@ -508,6 +515,20 @@ class PreparationTasks:
             data["application"] = application.model_dump(mode="json")
             data["application_id"] = str(workflow.result_application_id)
             data["saved"] = True
+            data["unsaved_recheck"] = {
+                "tool": "inspect_programme",
+                "arguments": {
+                    "application_id": str(workflow.result_application_id),
+                    "refresh": True,
+                },
+                "effect": (
+                    "On an explicit fresh-research request, start a separate unsaved research "
+                    "task for this application, not a new application. The saved record and "
+                    "documents stay unchanged until applicant review and an explicit "
+                    "save_application request update this same record. Completed tasks cannot "
+                    "refresh or revise."
+                ),
+            }
         elif workflow.artifact_ref:
             try:
                 artifact = tx.artifact(workflow)

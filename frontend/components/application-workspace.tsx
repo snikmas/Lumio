@@ -5,6 +5,7 @@ import {ArrowRight,Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,Gr
 import AgentChatPanel from './agent-chat-panel'
 import {useWorkspace} from '@/lib/use-workspace'
 import {BRAND_NAME} from '@/lib/branding'
+import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import {Applications,Documents,Plan} from './connected-workspace'
 import {Discovery,Saved} from './discovery-workspace'
 import {Profile} from './profile-workspace'
@@ -17,6 +18,7 @@ const destinations:{label:Page;icon:typeof House}[]=[{label:'首页',icon:House}
 
 export default function ApplicationWorkspace() {
   const w=useWorkspace()
+  const appearance=useAssistantAppearance()
   const [page,setPage]=useState<Page>('首页')
   const [applicationTab,setApplicationTab]=useState<'records'|'plan'>('records')
   const [assistantOpen,setAssistantOpen]=useState(false)
@@ -80,9 +82,9 @@ export default function ApplicationWorkspace() {
        page==='我的资料'?<Profile workspace={w}/>:
        page==='文档'?<Documents workspace={w}/>:
        page==='申请'?<><div className="application-tabs" role="group" aria-label="申请视图"><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>setApplicationTab('records')}>申请记录</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>setApplicationTab('plan')}>计划与下一步</button></div>{applicationTab==='records'?<Applications workspace={w} openAssistant={openAssistant}/>:<Plan workspace={w} openApplication={()=>setApplicationTab('records')}/>}</>:
-       page==='设置'?<WorkspaceSettings workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset}/>:<GuidePage setPage={changePage}/>}
+       page==='设置'?<WorkspaceSettings appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset}/>:<GuidePage setPage={changePage}/>}
     </main>
-    <div className="assistant-host" inert={mobileNavOpen}><AgentChatPanel workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen} layout={layout.assistant} page={page} onOpenApplication={()=>{setApplicationTab('records');changePage('申请')}}/></div>
+    <div className="assistant-host" inert={mobileNavOpen}><AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen} layout={layout.assistant} page={page} onOpenApplication={()=>{setApplicationTab('records');changePage('申请')}}/></div>
   </div>
 }
 

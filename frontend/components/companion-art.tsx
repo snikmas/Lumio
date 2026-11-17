@@ -1,19 +1,17 @@
-type CompanionArtwork = 'portrait' | 'welcome' | 'working' | 'girl-01' | 'boy-01'
+import {avatarSource, DEFAULT_AVATAR, type AssistantAvatar, type AssistantPose} from '@/lib/assistant-avatars'
 
-const artwork: Record<CompanionArtwork, string> = {
-  portrait: 'girl-02-portrait',
-  welcome: 'girl-02',
-  working: 'girl-02-working',
-  'girl-01': 'girl-01',
-  'boy-01': 'boy-01',
-}
+type CompanionArtwork = AssistantPose | 'girl-01' | 'boy-01'
 
 // Decorative artwork: surrounding text and button labels identify the assistant.
-export default function CompanionArt({variant = 'portrait', className = ''}: {
+export default function CompanionArt({variant = 'portrait', avatar = DEFAULT_AVATAR, className = ''}: {
   variant?: CompanionArtwork
+  avatar?: AssistantAvatar
   className?: string
 }) {
-  return <span className={`companion-art companion-art-${variant} ${className}`} aria-hidden="true">
-    <img src={`/avatars/${artwork[variant]}.png`} alt="" draggable={false}/>
+  const pose = variant === 'girl-01' || variant === 'boy-01' ? 'welcome' : variant
+  const character = variant === 'girl-01' || variant === 'boy-01' ? variant : avatar
+  const cropPortrait = pose === 'portrait' && character !== DEFAULT_AVATAR
+  return <span className={`companion-art companion-art-${pose} ${cropPortrait ? 'companion-art-full-portrait' : ''} ${className}`} aria-hidden="true">
+    <img src={avatarSource(character, pose)} alt="" draggable={false}/>
   </span>
 }

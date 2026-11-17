@@ -1,4 +1,5 @@
-// Keep display naming in one place while the product name is being reviewed.
-export const PRODUCT_NAME = '启程'
+// Product and assistant share one display name across interface languages.
+// Repository, API and persisted identifiers intentionally remain stable.
+export const PRODUCT_NAME = 'Lumio'
 export const BRAND_NAME = PRODUCT_NAME
-export const ASSISTANT_NAME = `${BRAND_NAME} AI 助手`
+export const ASSISTANT_NAME = PRODUCT_NAME

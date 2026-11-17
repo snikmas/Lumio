@@ -476,16 +476,14 @@
         "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
       },
       "funding_source": {
-        "url": "https://www.monash.edu/law/future-students/research-degrees/scholarships",
-        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
-        "checked_at": "2026-11-17T14:01:39.853286+00:00",
-        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+        "url": "https://www.monash.edu/graduate-research/study/scholarships/fees-scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official graduate research funding directory separates general, domestic and international scholarships. MGS stipend and international tuition/health-cover awards are distinct; no individual award is established.",
+        "checked_at": "2026-11-17T16:01:11+00:00",
+        "method": "official-public-page-text-review:2026-11-17; maintainer-paraphrase"
       },
-      "gaps": [
-        "Funding link is a selected official funding resource, not a comprehensive award directory."
-      ],
+      "gaps": [],
       "programme_resource_kind": "programme_page",
-      "funding_resource_kind": "funding_overview"
+      "funding_resource_kind": "directory"
     },
     {
       "key": "queensland",
@@ -1405,7 +1403,7 @@
       "city": "Helsinki",
       "official_domain": "helsinki.fi",
       "official_url": "https://helsinki.fi/",
-      "programme_directory_url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
+      "programme_directory_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/explore-our-international-masters-programmes",
       "admissions_url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
       "programme_key": "helsinki:master:selected-route",
       "programme": "MSc (Agriculture and Forestry), Agricultural Sciences",
@@ -1418,16 +1416,22 @@
         "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
       },
       "funding_source": {
-        "url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
-        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
-        "checked_at": "2026-11-17T14:01:39.853286+00:00",
-        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+        "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+        "summary": "Maintainer paraphrase (not a quotation): Tuition-waiver overview inspected; its scholarship categories refer to the 2025-26 round. Current 2027 eligibility and availability require reconfirmation. Living costs are excluded.",
+        "checked_at": "2026-11-17T15:53:19.882645+00:00",
+        "method": "official-public-page-text-review:2026-11-17; maintainer-paraphrase"
       },
       "gaps": [
         "Funding link is a selected official funding resource, not a comprehensive award directory."
       ],
-      "programme_resource_kind": "programme_page",
-      "funding_resource_kind": "programme_page"
+      "programme_resource_kind": "directory",
+      "funding_resource_kind": "funding_overview",
+      "directory_source": {
+        "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/explore-our-international-masters-programmes",
+        "summary": "Maintainer paraphrase (not a quotation): Official international master programme directory includes Agricultural Sciences. This source indexes available programme links, not all programmes in Lumio.",
+        "checked_at": "2026-11-17T16:01:11+00:00",
+        "method": "official-public-page-text-review:2026-11-17; maintainer-paraphrase"
+      }
     },
     {
       "key": "uppsala",

@@ -15,7 +15,7 @@ def main():
     parser.add_argument(
         "--provider",
         choices=("fixture", "deepseek", "codex-subscription", "codex-subscription-sol"),
-        required=True,
+        default="codex-subscription-sol",
     )
     parser.add_argument("--fixtures-dir", type=Path)
     parser.add_argument("--source-host", action="append")

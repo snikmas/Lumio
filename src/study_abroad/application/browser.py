@@ -77,6 +77,46 @@ class BrowserWorkspace:
     def application_list(self):
         return [app.model_dump(mode="json") for app in self.applications.list()]
 
+    def application_plan(self):
+        if not self.applications.path.exists():
+            return []
+        with self.workflow() as service, service.records.transaction(write=False) as tx:
+            result = []
+            for app in tx.applications():
+                state = tx.preparation(app.application_id)
+                status = service.application_status(tx, app)
+                source = next(
+                    (e for e in app.draft.evidence if e.evidence_id == state.deadline_evidence_id),
+                    None,
+                )
+                result.append(
+                    {
+                        "application_id": str(app.application_id),
+                        "version": app.version,
+                        "target": app.draft.target.model_dump(mode="json"),
+                        "deadline": state.deadline.isoformat() if state.deadline else None,
+                        "deadline_needs_review": state.deadline_needs_review,
+                        "deadline_source": str(source.url) if source else None,
+                        "next_action": status.next_action.model_dump(mode="json"),
+                        "blocker_count": len(status.blockers),
+                    }
+                )
+        return result
+
+    def attach_document(self, identifier, document_id, application_version, document_version):
+        with self.workflow() as service:
+            app = service.attach_document(
+                identifier,
+                document_id,
+                expected_version=application_version,
+                expected_document_version=document_version,
+            )
+        return {
+            "application_id": str(app.application_id),
+            "document_id": str(document_id),
+            "application_version": app.version,
+        }
+
     @staticmethod
     def document_view(document):
         return document.model_dump(mode="json", exclude={"relative_path", "sha256"})

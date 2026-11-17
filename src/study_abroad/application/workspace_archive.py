@@ -1,0 +1,452 @@
+"""Offline workspace archives, with no dependency on installed application libraries.
+
+All application clients and workers must be stopped before backup. The launcher
+and this module share a lock, but legacy/manual processes do not all use it.
+An explicit stopped acknowledgement is therefore required, even when the lock is
+free. SQLite snapshots include committed WAL data; cross-database consistency
+depends on the stopped-workspace contract, not on pretending copies are atomic.
+
+Archives contain private application/chat data and originals, without encryption.
+Credentials, environment files, unregistered inbox files and process locks are
+excluded. Unknown application state is refused rather than silently omitted.
+"""
+
+import fcntl
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import stat
+import tempfile
+import time
+import zipfile
+from contextlib import ExitStack, closing, contextmanager
+from datetime import UTC, datetime
+from pathlib import Path, PurePosixPath
+
+FORMAT = "lumio-offline-workspace-v1"
+MANIFEST = "manifest.json"
+LOCK = ".lumio-workspace.lock"
+MAX_FILES = 10_000
+MAX_BYTES = 4 * 1024**3
+MAX_MEMBER_BYTES = 1024**3
+DATABASES = frozenset(
+    {
+        "applications.sqlite3",
+        "browser-actions.sqlite3",
+        "preparation-checkpoints.sqlite3",
+        "ai-settings.sqlite3",
+        "writing.sqlite3",
+        "chats/sessions.sqlite3",
+        "chats/checkpoints.sqlite3",
+    }
+)
+ORIGINAL = re.compile(r"originals/[a-fA-F0-9-]{36}\.(?:pdf|docx|jpg|jpeg|png)\Z")
+RECOVERY = re.compile(r"\.registration-recovery/[a-fA-F0-9-]{36}\.json\Z")
+CACHE = re.compile(r"programme-evidence/[a-f0-9]{64}\.json\Z")
+
+
+class ArchiveError(ValueError):
+    """A safe recovery precondition failed; no existing destination is replaced."""
+
+
+def safe_path(path):
+    """Reject symlink components without resolving through them."""
+    path = Path(os.path.abspath(path))
+    for part in (path, *path.parents):
+        if part.is_symlink():
+            raise ArchiveError("Symlink paths are not accepted.")
+    return path
+
+
+def _name(value):
+    if not isinstance(value, str) or "\\" in value or "\x00" in value:
+        raise ArchiveError("Invalid archive path.")
+    parts = value.split("/")
+    if not value or any(part in {"", ".", ".."} for part in parts):
+        raise ArchiveError("Invalid archive path.")
+    if PurePosixPath(value).is_absolute():
+        raise ArchiveError("Invalid archive path.")
+    return value
+
+
+def _kind(name):
+    _name(name)
+    if name in DATABASES:
+        return "sqlite"
+    if ORIGINAL.fullmatch(name):
+        return "original"
+    if RECOVERY.fullmatch(name):
+        return "registration"
+    if CACHE.fullmatch(name):
+        return "public_evidence"
+    raise ArchiveError("Unsupported workspace state; credentials and unrelated files are excluded.")
+
+
+@contextmanager
+def workspace_lock(workspace, *, create=False):
+    workspace = safe_path(workspace)
+    if create:
+        workspace.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if not workspace.is_dir():
+        raise ArchiveError("Select an existing workspace directory.")
+    if workspace in {Path("/"), Path.home()} or (workspace / "pyproject.toml").exists():
+        raise ArchiveError("Select a dedicated application workspace.")
+    path = safe_path(workspace / LOCK)
+    fd = os.open(path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    try:
+        os.fchmod(fd, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ArchiveError(
+                "Workspace is in use by the launcher or another recovery command."
+            ) from None
+        yield workspace
+    finally:
+        os.close(fd)
+
+
+@contextmanager
+def _legacy_locks(workspace):
+    """Also reject observed active manual workers/turns, without claiming completeness."""
+    paths = [workspace / "research-worker.lock"]
+    for directory in (workspace / "chats/locks", workspace / ".browser-action-locks"):
+        safe_path(directory)
+        if directory.is_dir():
+            paths.extend(directory.glob("*.lock"))
+    with ExitStack() as stack:
+        for path in paths:
+            safe_path(path)
+            if not path.exists():
+                continue
+            fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+            stack.callback(os.close, fd)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ArchiveError(
+                    "A manual worker or chat turn still owns the workspace."
+                ) from None
+        yield
+
+
+def _files(workspace):
+    result = []
+    ignored = {
+        LOCK,
+        "research-worker.lock",
+        "inbox",
+        "chats/locks",
+        ".browser-action-locks",
+        ".git",
+        ".codex",
+        ".aws",
+        ".ssh",
+        "auth.json",
+        "credentials.json",
+        "secrets",
+    }
+    directories = {"chats", "originals", ".registration-recovery", "programme-evidence"}
+
+    def visit(directory):
+        for path in sorted(directory.iterdir()):
+            name = path.relative_to(workspace).as_posix()
+            # Do not open/stat credential files, even when someone put one here.
+            if name in ignored or any(
+                part.startswith(".env") for part in path.relative_to(workspace).parts
+            ):
+                continue
+            if any(
+                name == db + suffix for db in DATABASES for suffix in ("-wal", "-shm", "-journal")
+            ):
+                safe_path(path)
+                if not path.is_file():
+                    raise ArchiveError("SQLite sidecars must be regular files.")
+                continue  # SQLite backup reads committed WAL itself.
+            safe_path(path)
+            if name in directories and path.is_dir():
+                visit(path)
+                continue
+            if not path.is_file() or not stat.S_ISREG(path.stat().st_mode):
+                raise ArchiveError("Workspace includes an unsupported file or directory.")
+            kind = _kind(name)
+            if path.stat().st_size > MAX_MEMBER_BYTES:
+                raise ArchiveError("Workspace member exceeds the archive size limit.")
+            result.append((name, path, kind))
+
+    visit(workspace)
+    if not result or len(result) > MAX_FILES:
+        raise ArchiveError("Workspace is empty or exceeds the archive file-count limit.")
+    return result
+
+
+def _digest(path):
+    digest, size = hashlib.sha256(), 0
+    with path.open("rb") as stream:
+        while block := stream.read(1024 * 1024):
+            size += len(block)
+            if size > MAX_MEMBER_BYTES:
+                raise ArchiveError("Workspace member exceeds the archive size limit.")
+            digest.update(block)
+    return {"size": size, "sha256": digest.hexdigest()}
+
+
+def _connect(path):
+    return sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=2)
+
+
+def _check_database(path):
+    try:
+        with closing(_connect(path)) as db:
+            if db.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
+                raise ArchiveError("Workspace database integrity check failed.")
+            if db.execute("PRAGMA foreign_key_check").fetchone() is not None:
+                raise ArchiveError("Workspace database has broken version or record references.")
+    except sqlite3.Error:
+        raise ArchiveError("Workspace database cannot be read as SQLite.") from None
+
+
+def _snapshot_database(source, destination):
+    deadline = time.monotonic() + 30
+
+    def progress(status, remaining, total):
+        if time.monotonic() > deadline:
+            raise ArchiveError("Database snapshot timed out; stop all clients and workers.")
+
+    try:
+        with closing(_connect(source)) as db, closing(sqlite3.connect(destination)) as target:
+            db.backup(target, pages=256, progress=progress, sleep=0.1)
+    except sqlite3.Error:
+        raise ArchiveError(
+            "Workspace database snapshot failed; stop all clients and workers."
+        ) from None
+    os.chmod(destination, 0o600)
+    _check_database(destination)
+
+
+def _copy_file(source, destination):
+    fd = os.open(source, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    with os.fdopen(fd, "rb") as incoming:
+        before = os.fstat(incoming.fileno())
+        if not stat.S_ISREG(before.st_mode):
+            raise ArchiveError("Only regular workspace files can be archived.")
+        with destination.open("xb") as outgoing:
+            os.chmod(destination, 0o600)
+            _copy_stream(incoming, outgoing, min(before.st_size, MAX_MEMBER_BYTES))
+        after = os.fstat(incoming.fileno())
+        if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+            raise ArchiveError(
+                "Workspace files changed during backup; stop all clients and workers."
+            )
+
+
+def _copy_stream(incoming, outgoing, limit):
+    copied = 0
+    while block := incoming.read(min(1024 * 1024, limit - copied + 1)):
+        copied += len(block)
+        if copied > limit:
+            raise ArchiveError("Archive member exceeds its declared size.")
+        outgoing.write(block)
+
+
+def _document_records(directory, manifest):
+    records = []
+    database = directory / "applications.sqlite3"
+    if database.exists():
+        with closing(_connect(database)) as db:
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='workflow_records'"
+            ).fetchone():
+                records.extend(
+                    json.loads(row[0])
+                    for row in db.execute(
+                        "SELECT payload FROM workflow_records WHERE kind='document'"
+                    )
+                )
+    for name, entry in manifest.items():
+        if entry["kind"] == "registration":
+            records.append(json.loads((directory / name).read_text()))
+    return records
+
+
+def _documents(directory, manifest):
+    try:
+        records = _document_records(directory, manifest)
+    except (sqlite3.Error, json.JSONDecodeError, UnicodeDecodeError):
+        raise ArchiveError("Stored document metadata cannot be validated.") from None
+    for record in records:
+        if not isinstance(record, dict):
+            raise ArchiveError("Invalid stored document metadata.")
+        name = record.get("relative_path")
+        if not isinstance(name, str) or not ORIGINAL.fullmatch(name):
+            raise ArchiveError("A document reference has an unsafe original path.")
+        entry = manifest.get(name)
+        if (
+            not entry
+            or entry["sha256"] != record.get("sha256")
+            or entry["size"] != record.get("size")
+        ):
+            raise ArchiveError("A registered original is missing or its checksum does not match.")
+
+
+def backup(workspace, archive, *, stopped=False):
+    if stopped is not True:
+        raise ArchiveError(
+            "Stop ALL Lumio clients and workers, then pass --stopped to acknowledge offline backup."
+        )
+    archive = safe_path(archive)
+    if archive.exists() or not archive.parent.is_dir():
+        raise ArchiveError("Backup requires a new archive path in an existing directory.")
+    with workspace_lock(workspace) as workspace, _legacy_locks(workspace):
+        if archive.is_relative_to(workspace):
+            raise ArchiveError("Store the backup outside its source workspace.")
+        files = _files(workspace)
+        with tempfile.TemporaryDirectory(prefix="lumio-snapshot-") as temporary:
+            snapshot = Path(temporary)
+            manifest = {}
+            for name, source, kind in files:
+                destination = snapshot / name
+                destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                if kind == "sqlite":
+                    _snapshot_database(source, destination)
+                else:
+                    _copy_file(source, destination)
+                manifest[name] = {**_digest(destination), "kind": kind}
+            if sum(entry["size"] for entry in manifest.values()) > MAX_BYTES:
+                raise ArchiveError("Workspace exceeds the archive size limit.")
+            _documents(snapshot, manifest)
+            metadata = {
+                "format": FORMAT,
+                "created_at": datetime.now(UTC).isoformat(),
+                "consistency": "offline-user-confirmed",
+                "files": manifest,
+            }
+            metadata_bytes = json.dumps(metadata, sort_keys=True).encode("utf-8")
+            if (
+                len(metadata_bytes) > min(4 * 1024 * 1024, MAX_MEMBER_BYTES)
+                or sum(entry["size"] for entry in manifest.values()) + len(metadata_bytes)
+                > MAX_BYTES
+            ):
+                raise ArchiveError("Workspace and manifest exceed the archive size limit.")
+            fd = os.open(
+                archive, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600
+            )
+            try:
+                with os.fdopen(fd, "wb") as stream:
+                    with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as output:
+                        output.writestr(MANIFEST, metadata_bytes)
+                        for name in manifest:
+                            output.write(snapshot / name, name)
+                    if stream.tell() > MAX_BYTES:
+                        raise ArchiveError("Compressed archive exceeds its size limit.")
+                    stream.flush()
+                    os.fsync(stream.fileno())
+            except BaseException:
+                archive.unlink(missing_ok=True)  # Only the archive created by this call.
+                raise
+    return {
+        "files": len(manifest),
+        "bytes": sum(item["size"] for item in manifest.values()),
+        "consistency": "offline-user-confirmed",
+    }
+
+
+def _manifest(source):
+    infos = source.infolist()
+    names = [info.filename for info in infos]
+    if len(infos) > MAX_FILES + 1 or len(names) != len(set(names)) or names.count(MANIFEST) != 1:
+        raise ArchiveError("Archive has duplicate entries or exceeds the file-count limit.")
+    if sum(info.file_size for info in infos) > MAX_BYTES or any(
+        info.file_size > MAX_MEMBER_BYTES for info in infos
+    ):
+        raise ArchiveError("Archive exceeds the uncompressed size limit.")
+    for info in infos:
+        _name(info.filename)
+        kind = stat.S_IFMT(info.external_attr >> 16)
+        if info.is_dir() or kind not in {0, stat.S_IFREG} or info.flag_bits & 1:
+            raise ArchiveError(
+                "Archive directories, links, special files and encryption are not accepted."
+            )
+    if source.getinfo(MANIFEST).file_size > 4 * 1024 * 1024:
+        raise ArchiveError("Archive manifest exceeds its size limit.")
+    metadata = json.loads(source.read(MANIFEST))
+    if (
+        not isinstance(metadata, dict)
+        or metadata.get("format") != FORMAT
+        or metadata.get("consistency") != "offline-user-confirmed"
+    ):
+        raise ArchiveError("Unsupported workspace archive format.")
+    files = metadata.get("files")
+    if not isinstance(files, dict) or not files or set(files) != set(names) - {MANIFEST}:
+        raise ArchiveError("Archive members do not match its manifest.")
+    for name, entry in files.items():
+        if (
+            not isinstance(entry, dict)
+            or entry.get("kind") != _kind(name)
+            or type(entry.get("size")) is not int
+            or entry["size"] < 0
+            or entry["size"] != source.getinfo(name).file_size
+            or not isinstance(entry.get("sha256"), str)
+            or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
+        ):
+            raise ArchiveError("Invalid archive member metadata.")
+    return files
+
+
+def restore(archive, destination):
+    archive, destination = safe_path(archive), safe_path(destination)
+    if destination.exists() or not destination.parent.is_dir():
+        raise ArchiveError(
+            "Restore requires a NEW workspace path in an existing directory; "
+            "existing directories are never overwritten."
+        )
+    if not archive.is_file() or archive.stat().st_size > MAX_BYTES:
+        raise ArchiveError("Select a bounded workspace archive file.")
+    try:
+        with (
+            zipfile.ZipFile(archive) as source,
+            tempfile.TemporaryDirectory(
+                prefix=".lumio-restore-", dir=destination.parent
+            ) as temporary,
+        ):
+            files = _manifest(source)
+            staging = Path(temporary)
+            for name, entry in files.items():
+                target = staging / name
+                target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                with source.open(name) as incoming, target.open("xb") as outgoing:
+                    os.chmod(target, 0o600)
+                    _copy_stream(incoming, outgoing, entry["size"])
+                    outgoing.flush()
+                    os.fsync(outgoing.fileno())
+                if _digest(target) != {"size": entry["size"], "sha256": entry["sha256"]}:
+                    raise ArchiveError("Archive checksum mismatch; restore was not published.")
+                if entry["kind"] == "sqlite":
+                    _check_database(target)
+            _documents(staging, files)
+            # mkdir is exclusive even if another process races the earlier check.
+            destination.mkdir(mode=0o700)
+            try:
+                for child in staging.iterdir():
+                    child.rename(destination / child.name)
+            except BaseException:
+                # This directory was exclusively created above; existing user paths
+                # were never entered. Keep partial recovery for inspection, not deletion.
+                raise ArchiveError(
+                    "Restore publication was interrupted; "
+                    "inspect the new destination before retrying."
+                ) from None
+    except (
+        zipfile.BadZipFile,
+        json.JSONDecodeError,
+        UnicodeDecodeError,
+        sqlite3.Error,
+        KeyError,
+        TypeError,
+    ):
+        raise ArchiveError(
+            "Invalid or damaged workspace archive; no existing workspace was changed."
+        ) from None
+    return {"files": len(files), "bytes": sum(item["size"] for item in files.values())}

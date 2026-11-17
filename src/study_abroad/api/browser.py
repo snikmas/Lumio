@@ -14,7 +14,11 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.api.ai_settings import create_settings_router
+from study_abroad.api.application_documents import create_application_documents_router
 from study_abroad.api.discovery import create_discovery_router
+from study_abroad.api.writing import create_writing_router
+from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.errors import (
     ApplicationNotFound,
@@ -85,7 +89,14 @@ def response(result):
     code = result.get("error", {}).get("code") if not result.get("ok") else None
     status = (
         404
-        if code in {"application_not_found", "document_not_found", "session_not_found"}
+        if code
+        in {
+            "application_not_found",
+            "document_not_found",
+            "session_not_found",
+            "writing_not_found",
+            "writing_version_not_found",
+        }
         else 409
         if code
         else 200
@@ -93,7 +104,7 @@ def response(result):
     return JSONResponse(jsonable_encoder(result), status_code=status)
 
 
-def create_browser_app(runtime, *, origins, api_port=8769):
+def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None):
     if not origins or any(
         urlsplit(origin).scheme != "http"
         or urlsplit(origin).hostname not in {"127.0.0.1", "localhost"}
@@ -104,7 +115,21 @@ def create_browser_app(runtime, *, origins, api_port=8769):
     workspace = BrowserWorkspace(runtime)
     app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.workspace = workspace
+    app.include_router(create_application_documents_router(workspace, response))
+    app.include_router(create_writing_router(workspace, response))
+    settings = runtime_settings or RuntimeSettings(runtime)
+    app.state.runtime_settings = settings
+    app.include_router(create_settings_router(settings, workspace, response))
+
+    def chat_workspace(identifier):
+        return BrowserWorkspace(settings.for_chat(identifier))
+
     app.include_router(create_discovery_router(runtime))
+
+    @app.get("/api/plan")
+    def application_plan():
+        return {"ok": True, "data": workspace.application_plan()}
+
     # Ephemeral browser authority is separate from persistent chat IDs. Restart
     # requires a fresh same-origin bootstrap, never replay of a mutation.
     browser_cookie, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
@@ -287,13 +312,13 @@ def create_browser_app(runtime, *, origins, api_port=8769):
                 "chats",
                 "create",
                 body.model_dump(mode="json"),
-                lambda: {"session_id": runtime.create(body.title)["session_id"]},
+                lambda: settings.new_chat(body.title),
             )
         )
 
     @app.get("/api/chats/{identifier}")
     def chat(identifier: UUID):
-        return {"ok": True, "data": workspace.chat_view(str(identifier))}
+        return {"ok": True, "data": chat_workspace(str(identifier)).chat_view(str(identifier))}
 
     @app.post("/api/chats/{identifier}/actions")
     def act(identifier: UUID, body: ChatAction):
@@ -313,21 +338,23 @@ def create_browser_app(runtime, *, origins, api_port=8769):
                 str(identifier),
                 operation,
                 payload,
-                lambda: workspace.chat_action(str(identifier), operation, payload),
+                lambda: chat_workspace(str(identifier)).chat_action(
+                    str(identifier), operation, payload
+                ),
             )
         )
 
     @app.post("/api/chats/{identifier}/stop")
     def stop(identifier: UUID):
         # Stopping is a repeatable control and must remain reachable during a turn.
-        stopped = runtime.stop(str(identifier))
+        stopped = settings.for_chat(str(identifier)).stop(str(identifier))
         if stopped["status"] != "stopping":
             workspace.actions.interrupt_abandoned(str(identifier))
         return {"ok": True, "data": {"session_id": str(identifier)}}
 
     @app.put("/api/chats/{identifier}/consent")
     def consent(identifier: UUID, body: Consent):
-        runtime.consent(str(identifier), granted=body.granted)
+        settings.for_chat(str(identifier)).consent(str(identifier), granted=body.granted)
         return {"ok": True, "data": {"granted": body.granted}}
 
     @app.get("/api/documents")

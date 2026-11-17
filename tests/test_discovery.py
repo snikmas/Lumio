@@ -47,7 +47,14 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
         costs = programme["catalogue"]["costs"]
         assert costs[0]["money"] == {"amount": "41400", "currency": "GBP"}
         assert costs[0]["period"] == "academic_year"
-        assert all(cost["money"]["amount"] is None for cost in costs[1:])
+        application_fee = next(cost for cost in costs if cost["fee_category"] == "application")
+        assert application_fee["money"] == {"amount": "0", "currency": "GBP"}
+        assert application_fee["evidence_state"] == "supported"
+        assert all(
+            cost["money"]["amount"] is None
+            for cost in costs
+            if cost["fee_category"] not in {"tuition", "application"}
+        )
         award = c.get(f"/api/catalogue/{AWARD_ID}").json()["data"]
         assert award["catalogue"]["scope"] == "university"
         assert award["catalogue"]["funding_state"] == "partial_tuition"

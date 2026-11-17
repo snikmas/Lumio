@@ -56,7 +56,7 @@ test('clarification, explicit save, upload, association, download and chat survi
   await row.waitFor()
   assert.equal(await uploadButton(page).isDisabled(), true, 'a confirmed upload must clear the file selection')
   assert.equal(await page.locator('input[type=file]').inputValue(), '')
-  await row.getByRole('button', {name: '关联到当前申请', exact: true}).click()
+  await row.getByRole('button', {name: '关联到所选申请', exact: true}).click()
   await row.getByText('1 个关联申请', {exact: false}).waitFor()
   const downloaded = page.waitForEvent('download')
   await row.getByRole('link', {name: '下载原件', exact: true}).click()
@@ -71,6 +71,25 @@ test('clarification, explicit save, upload, association, download and chat survi
   await navigate(page, '收起 Lumio 助手')
   await navigate(page, '申请')
   await page.locator('.application-stats').waitFor()
+}))
+
+test('documents attach to an explicit application without selecting a chat', {timeout: 30000}, async () => fixturePage(async page => {
+  await navigate(page, '文档')
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-chat-id')), null)
+  const choices = page.getByLabel('文档关联目标')
+  const applicationId = await choices.locator('option').nth(1).getAttribute('value')
+  assert.ok(applicationId, 'the fixture journey must have a saved application')
+  await choices.selectOption(applicationId)
+  const filename = `direct-association-${crypto.randomUUID()}.pdf`
+  await chooseFile(page, filename)
+  await uploadButton(page).click()
+  const row = page.locator('.document-row').filter({hasText: filename})
+  await row.getByRole('button', {name: '关联到所选申请', exact: true}).click()
+  await row.getByText('已关联到所选申请', {exact: true}).waitFor()
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-chat-id')), null)
+  await page.reload()
+  await navigate(page, '文档')
+  await row.getByText('已关联到所选申请', {exact: true}).waitFor()
 }))
 
 test('missing or malformed restored selections do not hide saved collections', {timeout: 45000}, async () => fixturePage(async page => {

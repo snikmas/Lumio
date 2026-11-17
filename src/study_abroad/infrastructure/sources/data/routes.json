@@ -1,0 +1,1640 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "opportunity_id": "5f00bb40-8e09-5d16-860d-e8fa9512f052",
+      "kind": "programme",
+      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+      "identity": {
+        "intake": "2027/2028 entry",
+        "campus": "Highfield",
+        "study_mode": "Full-time; three years",
+        "official_programme_id": "UCAS B745"
+      },
+      "identity_evidence_ids": [
+        "abfbbac3-a3ff-545c-b48a-000df0569193"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "abfbbac3-a3ff-545c-b48a-000df0569193",
+          "url": "https://www.southampton.ac.uk/courses/nursing-adult-degree-bsc",
+          "excerpt": "Maintainer paraphrase (not a quotation): 2027/28 entry sections give BBC, IELTS 7 overall (writing 6.5, other components 7), annual international tuition GBP 26800; full-time three years at Highfield, UCAS B745. The banner still says September 2023.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "e6a4e1a8-5fc5-5210-8528-d35674b32afd",
+          "url": "https://www.southampton.ac.uk/study/undergraduate/apply",
+          "excerpt": "Maintainer paraphrase (not a quotation): Full-time first-year undergraduate applications use UCAS. Applicants may apply before completing qualifications or English evidence. The displayed term-date examples are 2026, not 2027.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "bef95ee6-75eb-5bcd-8405-b6c3b82c177a",
+          "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships",
+          "excerpt": "Maintainer paraphrase (not a quotation): The nursing award URL redirects here; this general page provides a scholarship finder but no specific current nursing-award terms.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Current funding resources; historical nursing-award conditions require reconfirmation",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "evidence_ids": [
+            "abfbbac3-a3ff-545c-b48a-000df0569193"
+          ],
+          "evidence_state": "supported",
+          "fee_id": "d474c564-5487-5585-9f4a-a7668d142cee",
+          "description": "International annual tuition",
+          "money": {
+            "amount": "26800",
+            "currency": "GBP"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "International including EU",
+          "fee_category": "tuition",
+          "note": "Annual tuition only; living and placement-related extras are excluded."
+        },
+        {
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "evidence_ids": [
+            "abfbbac3-a3ff-545c-b48a-000df0569193",
+            "bef95ee6-75eb-5bcd-8405-b6c3b82c177a"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "15c2751e-2af5-59a7-a658-970ba22cde25",
+          "description": "Living, travel and placement extras",
+          "money": {
+            "amount": null,
+            "currency": "GBP"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "International",
+          "fee_category": "living",
+          "note": "Not established; not zero and not included in tuition."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "ec917876-f016-5153-bafd-4ca2b3baf410",
+          "text": "Typical A-level offer BBC; accepted overseas qualification equivalence must be assessed by the university.",
+          "evidence_ids": [
+            "abfbbac3-a3ff-545c-b48a-000df0569193"
+          ],
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "f605e778-e500-54c8-9255-de74e473e17c",
+          "text": "IELTS Academic: overall 7.0; reading/listening/speaking 7.0; writing 6.5. Other accepted language routes require review.",
+          "evidence_ids": [
+            "abfbbac3-a3ff-545c-b48a-000df0569193"
+          ],
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "8a98d061-b1ee-5146-9ce3-3261cad8f229",
+          "text": "Relevant recent study within five years, health/vaccination screening and good-character/DBS checks are required; overseas criminal-record evidence may be needed.",
+          "evidence_ids": [
+            "abfbbac3-a3ff-545c-b48a-000df0569193"
+          ],
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "1123c52e-4720-5c48-8a41-e08e23fb20dc",
+          "text": "UCAS academic reference/personal statement and shortlisted interview are part of selection; academic minimums do not establish admission.",
+          "evidence_ids": [
+            "abfbbac3-a3ff-545c-b48a-000df0569193"
+          ],
+          "applicable_scope": "Nursing (Adult) BSc, academic entry year 2027/2028; international applicant; exact start date to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [],
+      "funding_state": "information_available",
+      "funding_evidence_ids": [
+        "abfbbac3-a3ff-545c-b48a-000df0569193",
+        "bef95ee6-75eb-5bcd-8405-b6c3b82c177a"
+      ],
+      "funding_note": "The programme mentions possible Global Talent in Adult Nursing funding, but its award URL now redirects to a general finder. Current amount, availability and eligibility are unconfirmed.",
+      "funding_ids": null,
+      "application_method": "Prepare a UCAS application using B745 (institution S27); verify the intended entry start/deadline and current award terms, then use the official portal for human submission.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "Page banner says September 2023 while its requirements/modules explicitly cover 2027/28; exact start date needs confirmation.",
+        "No 2027 course-specific application deadline/timezone was verified.",
+        "Do not budget an old nursing discount as awarded/current; living and placement costs remain unknown."
+      ],
+      "application_evidence_ids": [
+        "abfbbac3-a3ff-545c-b48a-000df0569193",
+        "e6a4e1a8-5fc5-5210-8528-d35674b32afd"
+      ]
+    },
+    {
+      "opportunity_id": "bc4e5f38-36ab-5311-a60f-bc71d9134035",
+      "kind": "programme",
+      "checked_at": "2026-11-17T15:59:20+00:00",
+      "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+      "identity": {
+        "intake": "February 2027",
+        "campus": "Parkville",
+        "study_mode": "On-campus; three years full-time",
+        "official_programme_id": null
+      },
+      "identity_evidence_ids": [
+        "75f52d62-0f19-5f60-b094-43c34d519304",
+        "e47f4ed8-4a2c-5f63-84d4-4f37579c1699"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "75f52d62-0f19-5f60-b094-43c34d519304",
+          "url": "https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-arts",
+          "excerpt": "Maintainer paraphrase (not a quotation): BA: three years full-time / six years part-time, Parkville campus; February and July intakes. Domestic CSP and historical selection-rank content must not be treated as international eligibility.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "e47f4ed8-4a2c-5f63-84d4-4f37579c1699",
+          "url": "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/applications",
+          "excerpt": "Maintainer paraphrase (not a quotation): Direct international start-year 2027 applications close 30 November 2026; July 2027 closes 31 May 2027. Application channel depends on qualification and study location.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "f4e4f49d-08c8-5e8c-9eca-6a0af57b43de",
+          "url": "https://study.unimelb.edu.au/how-to-apply/english-language-requirements/undergraduate-english-language-requirements",
+          "excerpt": "Maintainer paraphrase (not a quotation): Bachelor of Arts IELTS Academic threshold is 6.5 overall with 6.0 in each component; approved education/pathway alternatives have their own conditions.",
+          "checked_at": "2026-11-17T15:59:20+00:00",
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "aa4f6d14-93a7-5c42-90ce-c4445165939d",
+          "url": "https://study.unimelb.edu.au/how-to-apply/your-online-application",
+          "excerpt": "Maintainer paraphrase (not a quotation): International application fee AUD 154 per submitted application, with listed exemptions. Academic/English evidence and authorised translations plus originals may be required.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "bda9a48c-0030-5a29-b5b5-e6e014deb79c",
+          "url": "https://students.unimelb.edu.au/fees-finances/fees/understand-fees/estimate-tuition-fees",
+          "excerpt": "Maintainer paraphrase (not a quotation): International undergraduate tuition is calculated by enrolled subject;2027 fee tables are available. A minimum AUD 17000 acceptance deposit is credited to tuition; OSHC is separate.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "89d8bcc7-612e-596e-a652-f9f36ca31d4a",
+          "url": "https://arts.unimelb.edu.au/scholarships",
+          "excerpt": "Maintainer paraphrase (not a quotation): Faculty Arts scholarship directory supplies award-specific opportunities; no scholarship is selected or assessed in this dossier.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_ids": [
+            "aa4f6d14-93a7-5c42-90ce-c4445165939d"
+          ],
+          "evidence_state": "supported",
+          "fee_id": "ba06dece-37a3-5cb1-b52b-3366545428a8",
+          "description": "International application fee",
+          "money": {
+            "amount": "154",
+            "currency": "AUD"
+          },
+          "period": "once",
+          "academic_year": "2027",
+          "student_category": "International direct applicant",
+          "fee_category": "application",
+          "note": "Non-refundable per submitted application; published exemption categories must be checked."
+        },
+        {
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_ids": [
+            "89d8bcc7-612e-596e-a652-f9f36ca31d4a"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "0f5d16f6-5027-5bc8-badb-08e6066349c4",
+          "description": "International tuition (subject-dependent)",
+          "money": {
+            "amount": null,
+            "currency": "AUD"
+          },
+          "period": "academic_year",
+          "academic_year": "2027",
+          "student_category": "International",
+          "fee_category": "tuition",
+          "note": "Calculate from actual selected subjects in the 2027 official fee table; no single BA total verified. The acceptance deposit is credited toward tuition, not an extra tuition charge."
+        },
+        {
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_ids": [
+            "89d8bcc7-612e-596e-a652-f9f36ca31d4a"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "a9dca2e4-320f-5ef6-aedc-1c5ca1907e13",
+          "description": "Living costs and Overseas Student Health Cover",
+          "money": {
+            "amount": null,
+            "currency": "AUD"
+          },
+          "period": "academic_year",
+          "academic_year": "2027",
+          "student_category": "International",
+          "fee_category": "living",
+          "note": "Not established and not included in the known application fee."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "5d233ccc-a9f7-554f-9a7b-560db233caa0",
+          "text": "Meet the recognised overseas secondary qualification and BA subject prerequisites; domestic 2026 ATAR examples are not an international offer guarantee.",
+          "evidence_ids": [
+            "75f52d62-0f19-5f60-b094-43c34d519304",
+            "e47f4ed8-4a2c-5f63-84d4-4f37579c1699"
+          ],
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "06a4efe9-0aea-5672-93c8-55cca51b297a",
+          "text": "IELTS Academic 6.5 overall with at least 6.0 in each component, unless an accepted alternative English route applies.",
+          "evidence_ids": [
+            "f4e4f49d-08c8-5e8c-9eca-6a0af57b43de"
+          ],
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "50839d44-9f93-51ae-bd14-82acbb1350f9",
+          "text": "Prepare academic records, applicable English evidence and authorised English translations together with original-language documents; individual checklist depends on prior study.",
+          "evidence_ids": [
+            "aa4f6d14-93a7-5c42-90ce-c4445165939d"
+          ],
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "82461e0c-28ca-567e-b970-5729507688e7",
+          "text": "Overseas qualifications normally use direct application; Australian Year 12/IB in Australia or New Zealand have different start-year channels.",
+          "evidence_ids": [
+            "e47f4ed8-4a2c-5f63-84d4-4f37579c1699"
+          ],
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [
+        {
+          "applicable_scope": "Bachelor of Arts, February 2027 international direct applicant; overseas secondary qualification",
+          "evidence_ids": [
+            "e47f4ed8-4a2c-5f63-84d4-4f37579c1699"
+          ],
+          "evidence_state": "supported",
+          "label": "Start-year direct application closes",
+          "event": "application",
+          "source_text": "30 November 2026 \u2014 international direct start-year 2027 applications; time and timezone not stated.",
+          "date": "2026-11-30",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "July 2027 alternative intake; not the February 2027 route",
+          "evidence_ids": [
+            "e47f4ed8-4a2c-5f63-84d4-4f37579c1699"
+          ],
+          "evidence_state": "supported",
+          "label": "Mid-year alternative direct application closes",
+          "event": "application",
+          "source_text": "31 May 2027 \u2014 international direct mid-year July 2027 applications; time and timezone not stated.",
+          "date": "2027-05-31",
+          "time": null,
+          "timezone": null
+        }
+      ],
+      "funding_state": "information_available",
+      "funding_evidence_ids": [
+        "89d8bcc7-612e-596e-a652-f9f36ca31d4a"
+      ],
+      "funding_note": "Official Arts funding directory is available; no personal scholarship match, award value or full-cost coverage is established.",
+      "funding_ids": null,
+      "application_method": "For an overseas secondary qualification outside Australia/New Zealand, prepare the direct online application, verify BA-specific prerequisites and review the non-refundable fee before human submission.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "The course selector requires qualification-specific details; exact overseas grade equivalence remains unassessed.",
+        "Tuition is subject-dependent; no unsupported annual total or currency conversion is supplied.",
+        "The closing-date source does not specify a time/timezone; late acceptance is discretionary."
+      ],
+      "application_evidence_ids": [
+        "75f52d62-0f19-5f60-b094-43c34d519304",
+        "e47f4ed8-4a2c-5f63-84d4-4f37579c1699",
+        "aa4f6d14-93a7-5c42-90ce-c4445165939d"
+      ]
+    },
+    {
+      "opportunity_id": "cd190264-c4fc-5bee-bd44-9503cbce2bf9",
+      "kind": "programme",
+      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+      "identity": {
+        "intake": "September 2027",
+        "campus": null,
+        "study_mode": "Full-time, in person; 12 months",
+        "official_programme_id": "21573"
+      },
+      "identity_evidence_ids": [
+        "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "153f5bc4-a4e0-5030-b0d8-8116376828ea",
+          "url": "https://www.manchester.ac.uk/study/masters/courses/list/21573/msc-advanced-computer-science/",
+          "excerpt": "Maintainer paraphrase (not a quotation): 2027 MSc:12 months in person; first-class computing background and IELTS 7/6.5; international annual tuition GBP 41400. Staged 2027 admissions and an application-document list are published; no application fee.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "4611b00d-2230-5196-83db-441832a51b64",
+          "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/manchester-alumni-loyalty-discount/",
+          "excerpt": "Maintainer paraphrase (not a quotation): Retained official alumni-discount evidence is separate from admission; current applicant status and applicable taught-postgraduate terms require individual verification.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Eligible 2027/28 alumni discount; not living-cost funding",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "evidence_state": "supported",
+          "fee_id": "0e4c78f4-51b5-513e-8f98-b025905b33fe",
+          "description": "International tuition",
+          "money": {
+            "amount": "41400",
+            "currency": "GBP"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "International including EU",
+          "fee_category": "tuition",
+          "note": "Annual tuition for the 12-month route; not total study costs."
+        },
+        {
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "evidence_state": "supported",
+          "fee_id": "4ffd56b3-316c-5ead-8e3e-640bff9635cb",
+          "description": "Programme application fee",
+          "money": {
+            "amount": "0",
+            "currency": "GBP"
+          },
+          "period": "once",
+          "academic_year": "2027/2028",
+          "student_category": "All applicants",
+          "fee_category": "application",
+          "note": "The programme explicitly says no application fee. This does not make tuition/living free."
+        },
+        {
+          "applicable_scope": "Complete study budget not established",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea",
+            "4611b00d-2230-5196-83db-441832a51b64"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "0353f6b7-51ac-50dc-8621-5f28612e42a5",
+          "description": "Living and accommodation",
+          "money": {
+            "amount": null,
+            "currency": "GBP"
+          },
+          "period": "once",
+          "academic_year": "2027/2028",
+          "student_category": "International",
+          "fee_category": "living",
+          "note": "Not checked; excluded from the known tuition amount. Not zero."
+        },
+        {
+          "applicable_scope": "Complete study budget not established",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea",
+            "4611b00d-2230-5196-83db-441832a51b64"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "09bdd611-5686-5530-ad1c-f8b28dda82d4",
+          "description": "Insurance and immigration health charges",
+          "money": {
+            "amount": null,
+            "currency": "GBP"
+          },
+          "period": "once",
+          "academic_year": "2027/2028",
+          "student_category": "International",
+          "fee_category": "insurance",
+          "note": "Not checked; excluded from the known tuition amount. Not zero."
+        },
+        {
+          "applicable_scope": "Complete study budget not established",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea",
+            "4611b00d-2230-5196-83db-441832a51b64"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "e3dbb730-3aab-507d-a566-aef2870af629",
+          "description": "Travel",
+          "money": {
+            "amount": null,
+            "currency": "GBP"
+          },
+          "period": "once",
+          "academic_year": "2027/2028",
+          "student_category": "International",
+          "fee_category": "travel",
+          "note": "Not checked; excluded from the known tuition amount. Not zero."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "d6d43ca3-933c-5812-8c70-1586ed412639",
+          "text": "Typically a first-class CS degree (UK 70% or overseas equivalent), at least half the degree in computing, and strong programming skills; equivalence and competitive selection remain unassessed.",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "ad910717-43ce-5e31-a09b-7ef42fc3955e",
+          "text": "IELTS 7.0 overall with no component below 6.5; language reports must remain valid at the course start. Other test rules require separate review.",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "da19771e-9e35-5a42-a175-80527fe037f6",
+          "text": "Upload official bachelor transcripts; translations and original-language copies if applicable, and official weighted-average evidence when absent from the transcript.",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "db24fcde-1668-58dd-b334-7bf293edeb57",
+          "text": "Provide the degree certificate if graduated; otherwise provide final-year module information. A CV is required if graduated more than three years ago.",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "496091e7-a24d-5ab6-909d-a4bbd9be370f",
+          "text": "References and personal statements are not required for this programme; do not invent these as mandatory documents.",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [
+        {
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "evidence_state": "supported",
+          "label": "Stage2 application receipt",
+          "event": "application",
+          "source_text": "1 January 2027 \u2014 Stage 2 application receipt; latest decision 5 March 2027. Time/timezone not published.",
+          "date": "2027-01-01",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "evidence_state": "supported",
+          "label": "Stage3 application receipt",
+          "event": "application",
+          "source_text": "26 February 2027 \u2014 Stage 3 application receipt; latest decision 30 April 2027. Time/timezone not published.",
+          "date": "2027-02-26",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "evidence_state": "supported",
+          "label": "Stage4 application receipt",
+          "event": "application",
+          "source_text": "21 May 2027 \u2014 Stage 4 application receipt; later applications depend on available places. Time/timezone not published.",
+          "date": "2027-05-21",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "MSc Advanced Computer Science, September 2027, full-time in person; international fee status",
+          "evidence_ids": [
+            "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+          ],
+          "evidence_state": "supported",
+          "label": "Conditional-offer evidence",
+          "event": "document",
+          "source_text": "31 July 2027 \u2014 conditional offer holders must provide evidence that all conditions are met.",
+          "date": "2027-07-31",
+          "time": null,
+          "timezone": null
+        }
+      ],
+      "funding_state": "information_available",
+      "funding_evidence_ids": [
+        "153f5bc4-a4e0-5030-b0d8-8116376828ea",
+        "4611b00d-2230-5196-83db-441832a51b64"
+      ],
+      "funding_note": "Separate alumni tuition discount conditions apply; it does not establish admission, personal eligibility or living-cost coverage. Existing award identity/link retained.",
+      "funding_ids": [
+        "d646847c-7e28-5863-9e85-721b18b18ce6"
+      ],
+      "application_method": "Submit one preferred Computer Science departmental application with the published records. Review staged dates and any offer-specific acceptance/CAS-deposit conditions; fees/submission remain human actions.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "Stage 1 receipt 6 November 2026 has passed; stage allocation/roll-forward is determined by the university.",
+        "Deadline timezones are not published on the programme page.",
+        "CAS deposit is credited toward tuition; it is not added again as an extra tuition cost.",
+        "Living, health/immigration and travel budgets remain unknown."
+      ],
+      "application_evidence_ids": [
+        "153f5bc4-a4e0-5030-b0d8-8116376828ea"
+      ]
+    },
+    {
+      "opportunity_id": "0828624b-26bb-5402-93ea-17203596b448",
+      "kind": "programme",
+      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+      "identity": {
+        "intake": "Autumn 2027",
+        "campus": "Viikki",
+        "study_mode": "Two years; 120 ECTS",
+        "official_programme_id": null
+      },
+      "identity_evidence_ids": [
+        "bc6084b2-f8d4-5b80-ab0a-11f5facde17f",
+        "e1d962a5-4f39-5526-a22e-407977400c41"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "bc6084b2-f8d4-5b80-ab0a-11f5facde17f",
+          "url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
+          "excerpt": "Maintainer paraphrase (not a quotation): Autumn 2027 application 5\u201319 January;120 ECTS/two-year MSc; annual non-EU/EEAtuition EUR 15000 and national EUR 100 application fee subject to exemptions. Bachelor/equivalent, relevant studies and language proof required.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "de09eb98-e5bb-5d2a-ac94-5b73c96fb081",
+          "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/proving-your-english-language-skills-international-masters-programmes",
+          "excerpt": "Maintainer paraphrase (not a quotation): Agricultural Sciences is explicitly included. IELTS Academic 6.5 overall, 6.0 all components; accepted score validity and official verification apply.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "5032acb0-6e7d-506a-a399-6c8c1879d29f",
+          "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+          "excerpt": "Maintainer paraphrase (not a quotation): Scholarship overview describes 50%/100%tuition waivers for an explicitly 2025\u201326 round, competitive selection and 55 ECTSrenewal; living costs are excluded.2027 award terms need reconfirmation.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Published tuition-waiver overview; older 2025\u201326 round, not a verified 2027 award",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "e1d962a5-4f39-5526-a22e-407977400c41",
+          "url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/studying",
+          "excerpt": "Maintainer paraphrase (not a quotation): Faculty teaching/research for Agricultural Sciences is at Viikki campus; specialisations and thesis structure are described.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Agricultural Sciences programme structure and campus",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_ids": [
+            "bc6084b2-f8d4-5b80-ab0a-11f5facde17f"
+          ],
+          "evidence_state": "supported",
+          "fee_id": "5cc57dba-eebc-574f-b3ac-b0f507eb5472",
+          "description": "Annual programme tuition",
+          "money": {
+            "amount": "15000",
+            "currency": "EUR"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "Tuition-liable nonEU/EEA",
+          "fee_category": "tuition",
+          "note": "Annual tuition only; residence-based exemptions and current university assessment apply."
+        },
+        {
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_ids": [
+            "bc6084b2-f8d4-5b80-ab0a-11f5facde17f"
+          ],
+          "evidence_state": "supported",
+          "fee_id": "2c8f609c-8236-5b1c-85bc-44b8d4a0ad8e",
+          "description": "National higher-education application fee",
+          "money": {
+            "amount": "100",
+            "currency": "EUR"
+          },
+          "period": "once",
+          "academic_year": "2027",
+          "student_category": "Fee-liable applicant",
+          "fee_category": "application",
+          "note": "One national fee for applications beginning in the same academic term; statutory exemptions apply."
+        },
+        {
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_ids": [
+            "5032acb0-6e7d-506a-a399-6c8c1879d29f"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "9bab734c-562d-5427-9a41-885c20816365",
+          "description": "Living, insurance and student service fees",
+          "money": {
+            "amount": null,
+            "currency": "EUR"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "International",
+          "fee_category": "living",
+          "note": "Not established; tuition waivers do not pay living costs."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "0dcef3ae-519c-586e-896a-7d31838d3af5",
+          "text": "Complete a bachelor or equivalent degree by the stated deadline and sufficient applicable prior studies; the university assesses subject fit after application.",
+          "evidence_ids": [
+            "bc6084b2-f8d4-5b80-ab0a-11f5facde17f"
+          ],
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "ac685909-eebc-54d4-90ac-f938c787aaed",
+          "text": "IELTS Academic 6.5 overall, at least 6.0 in all four sections, or another accepted method. Scores must remain valid through the application-processing/supplement period.",
+          "evidence_ids": [
+            "de09eb98-e5bb-5d2a-ac94-5b73c96fb081"
+          ],
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "8e985302-99f9-545a-bf52-bd7d7023a4a4",
+          "text": "Pay the national application fee or provide qualifying exemption documentation through Studyinfo; the fee does not guarantee admission.",
+          "evidence_ids": [
+            "bc6084b2-f8d4-5b80-ab0a-11f5facde17f"
+          ],
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [
+        {
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_ids": [
+            "bc6084b2-f8d4-5b80-ab0a-11f5facde17f"
+          ],
+          "evidence_state": "supported",
+          "label": "Application window opens",
+          "event": "application",
+          "source_text": "5 January 2027 \u2014 application window opens; time/timezone not verified from admissions text.",
+          "date": "2027-01-05",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "MSc (Agriculture and Forestry), Agricultural Sciences, autumn 2027; tuition-liable non-EU/EEA applicant",
+          "evidence_ids": [
+            "bc6084b2-f8d4-5b80-ab0a-11f5facde17f"
+          ],
+          "evidence_state": "supported",
+          "label": "Application window closes",
+          "event": "application",
+          "source_text": "19 January 2027 \u2014 application window closes; exact time/timezone and separate attachment deadline require confirmation.",
+          "date": "2027-01-19",
+          "time": null,
+          "timezone": null
+        }
+      ],
+      "funding_state": "information_available",
+      "funding_evidence_ids": [
+        "5032acb0-6e7d-506a-a399-6c8c1879d29f"
+      ],
+      "funding_note": "The inspected overview still names 2025\u201326 tuition-waiver categories. No 2027 waiver or living stipend is promised; plan tuition and living funds unless a current award is confirmed.",
+      "funding_ids": null,
+      "application_method": "Apply in the Studyinfo window using the programme-specific 2027 criteria. Prepare degree/transcript, language and applicable fee-exemption evidence; confirm attachment deadlines before human submission.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "Detailed Studyinfo page requires JavaScript; the current full academic scoring rules and attachment dates are not reconstructed from secondary sites.",
+        "General English requirements have changed from older writing-only minima; use the current all-component rule.",
+        "2027 tuition-waiver availability and terms are not established by the older-round overview."
+      ],
+      "application_evidence_ids": [
+        "bc6084b2-f8d4-5b80-ab0a-11f5facde17f"
+      ]
+    },
+    {
+      "opportunity_id": "b9188708-8b5e-5335-825b-a1ddbb8ae7f9",
+      "kind": "programme",
+      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+      "identity": {
+        "intake": "September 2027",
+        "campus": "UBC Vancouver",
+        "study_mode": "Full-time; 20 months",
+        "official_programme_id": null
+      },
+      "identity_evidence_ids": [
+        "ee2e3349-e987-5148-b0f0-c63ac92cd2d9",
+        "ec787670-b918-5654-beaa-991b1964b648"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ee2e3349-e987-5148-b0f0-c63ac92cd2d9",
+          "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-public-policy-global-affairs",
+          "excerpt": "Maintainer paraphrase (not a quotation): MPPGA is a 20-month full-time professional programme in Vancouver.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Programme identity, duration and location",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "ec787670-b918-5654-beaa-991b1964b648",
+          "url": "https://sppga.ubc.ca/master-public-policy-global-affairs/admissions/",
+          "excerpt": "Maintainer paraphrase (not a quotation): 2027 primary application closes 26 January with references 2 February; secondary closes 16 March with references 23 March and is not entrance-scholarship eligible. Degree/B+ orother defined academic route, IELTS 7 all sections and experience are assessed.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "d2c25aee-abc7-51f0-886d-46f86b009218",
+          "url": "https://sppga.ubc.ca/master-public-policy-global-affairs/admissions/apply/",
+          "excerpt": "Maintainer paraphrase (not a quotation): Official academic scans, degree evidence, CV, application answers and three references are required. References are triggered after paid submission; individual referee/email and later hardcopy rules apply.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "3451e740-4223-5ffa-9f54-46b6d7de4cc7",
+          "url": "https://sppga.ubc.ca/master-public-policy-global-affairs/tuition-funding/",
+          "excerpt": "Maintainer paraphrase (not a quotation): The numeric tuition table explicitly covers September 2025 entrants, not 2027. Entrance awards are competitive and paid across instalments; fieldwork travel may add costs.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Historical 2025 tuition reference and funding overview; not 2027 pricing",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648",
+            "3451e740-4223-5ffa-9f54-46b6d7de4cc7"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "348ed204-2512-571a-8d4f-fd911723f8ca",
+          "description": "2027 international programme tuition",
+          "money": {
+            "amount": null,
+            "currency": "CAD"
+          },
+          "period": "once",
+          "academic_year": "2027\u20132029",
+          "student_category": "International",
+          "fee_category": "tuition",
+          "note": "The funding page quotes CAD 94427.30 for September 2025 entry; this historical total is not imported as 2027 pricing."
+        },
+        {
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648",
+            "3451e740-4223-5ffa-9f54-46b6d7de4cc7"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "70d752ed-d7c4-5594-836b-6762f8da0078",
+          "description": "Current international application fee",
+          "money": {
+            "amount": null,
+            "currency": "CAD"
+          },
+          "period": "once",
+          "academic_year": "2027",
+          "student_category": "International",
+          "fee_category": "application",
+          "note": "Programme page warns its listed fee may be outdated; central current-fee link was inaccessible. Confirm before payment."
+        },
+        {
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648",
+            "3451e740-4223-5ffa-9f54-46b6d7de4cc7"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "d502a72a-7a63-52ba-a507-fdb9fdd0a5bd",
+          "description": "Living, insurance and fieldwork travel",
+          "money": {
+            "amount": null,
+            "currency": "CAD"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "International",
+          "fee_category": "living",
+          "note": "Not established; admission or an entrance award does not guarantee a complete budget."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "5c75dd9e-b19b-57eb-a15e-e7afbb06b4a2",
+          "text": "Normally equivalent four-year bachelor with B+ range (UBC 76%) in senior courses or the published alternative academic route; programme/university assessment determines equivalence.",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648"
+          ],
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "bab2717b-6b54-53e2-b69f-84ad3769d1fd",
+          "text": "When English test evidence is required, IELTS 7.0 overall with no section below 7.0; accepted score reports must be within 24 months.",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648"
+          ],
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "580ab9bd-f83b-5c0c-a50a-2669f6f013bd",
+          "text": "Upload official academic transcript scans for all post-secondary study, degree evidence and current CV; photos/screenshots/unofficial transcripts are not substitutes.",
+          "evidence_ids": [
+            "d2c25aee-abc7-51f0-886d-46f86b009218"
+          ],
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "0337250e-6f28-5c9e-a7df-4fc0b1e81d86",
+          "text": "Three qualified references are required. Online referees need institutional/company addresses; secure requests are sent after the applicant pays and submits. Different academic-reference minima apply depending on years out of school.",
+          "evidence_ids": [
+            "d2c25aee-abc7-51f0-886d-46f86b009218"
+          ],
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "76228d2c-b0ba-5e5c-8a5b-768ea5e8f033",
+          "text": "Two years of relevant experience is ideal, including work, volunteering or internships; it is not described as an absolute universal two-year eligibility cutoff.",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648"
+          ],
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [
+        {
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648"
+          ],
+          "evidence_state": "supported",
+          "label": "Primary application closes",
+          "event": "application",
+          "source_text": "26 January 2027 \u2014 primary application deadline; entrance-scholarship consideration. Time/timezone not stated.",
+          "date": "2027-01-26",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648"
+          ],
+          "evidence_state": "supported",
+          "label": "Primary references due",
+          "event": "reference",
+          "source_text": "2 February 2027 \u2014 primary reference-submission deadline; time/timezone not stated.",
+          "date": "2027-02-02",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648"
+          ],
+          "evidence_state": "supported",
+          "label": "Secondary application closes",
+          "event": "application",
+          "source_text": "16 March 2027 \u2014 secondary application deadline; not entrance-scholarship eligible. Time/timezone not stated.",
+          "date": "2027-03-16",
+          "time": null,
+          "timezone": null
+        },
+        {
+          "applicable_scope": "Master of Public Policy and Global Affairs, September 2027, UBC Vancouver; international applicant",
+          "evidence_ids": [
+            "ec787670-b918-5654-beaa-991b1964b648"
+          ],
+          "evidence_state": "supported",
+          "label": "Secondary references due",
+          "event": "reference",
+          "source_text": "23 March 2027 \u2014 secondary reference deadline; time/timezone not stated.",
+          "date": "2027-03-23",
+          "time": null,
+          "timezone": null
+        }
+      ],
+      "funding_state": "information_available",
+      "funding_evidence_ids": [
+        "ec787670-b918-5654-beaa-991b1964b648",
+        "3451e740-4223-5ffa-9f54-46b6d7de4cc7"
+      ],
+      "funding_note": "Primary and secondary timelines have different entrance-scholarship eligibility. Awards are competitive and must not be the sole assumed funding source; 2027 tuition remains unverified.",
+      "funding_ids": null,
+      "application_method": "Prepare academic records/CV/application answers and arrange three referees before submitting the graduate application. References follow paid submission; use the correct primary/secondary deadline and review current fees before human payment.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "The tuition reference is explicitly September 2025, so no numeric 2027 tuition is claimed.",
+        "The programme and central application-fee sources could not be reconciled; fee remains unknown.",
+        "Application/reference cutoff times and timezones are not published in the inspected table.",
+        "English test alternatives show newer and older TOEFL formats on different pages; IELTS 7 per-component is the consistently checked route."
+      ],
+      "application_evidence_ids": [
+        "ee2e3349-e987-5148-b0f0-c63ac92cd2d9",
+        "d2c25aee-abc7-51f0-886d-46f86b009218"
+      ]
+    },
+    {
+      "opportunity_id": "732fd66c-c133-59ea-837b-f7aea813419e",
+      "kind": "programme",
+      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+      "identity": {
+        "intake": "Fall 2027",
+        "campus": null,
+        "study_mode": "Full-time; regular programme length four years",
+        "official_programme_id": null
+      },
+      "identity_evidence_ids": [
+        "88a18239-794c-5c38-b1bc-441c9c572e14",
+        "70001b87-9d87-57df-ad46-bead2cc07bfd"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "88a18239-794c-5c38-b1bc-441c9c572e14",
+          "url": "https://gradschool.princeton.edu/academics/degrees-requirements/fields-study/mathematics",
+          "excerpt": "Maintainer paraphrase (not a quotation): Fall 2027 Mathematics PhD:four-year programme; application deadline 15 December at 23:59 EST and USD 90 fee. General/subject GRE listed optional.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Fall 2027 admission cycle; deadline page does not separately print a calendar year for December 15",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "d6b8f2e0-e859-5764-a0aa-692db35f5055",
+          "url": "https://www.math.princeton.edu/graduate/admissions",
+          "excerpt": "Maintainer paraphrase (not a quotation): Required materials: academic purpose statement, personal statement, CV, three references and degree-institution transcripts. Mathematics subject GRE is optional but highly recommended.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Mathematics departmental graduate admission requirements",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "323df210-d57c-5737-9df4-31a4d57c606e",
+          "url": "https://gradschool.princeton.edu/admission-onboarding/prepare/english-proficiency",
+          "excerpt": "Maintainer paraphrase (not a quotation): TOEFL/IELTS/DET or a defined English-medium education exemption is required when applicable. Graduate School sets no universal minimum score; departmental rules remain relevant.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Graduate English proficiency; personal exemption unassessed",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "7a6bd27f-7fad-5dbe-af5d-a22400caaa83",
+          "url": "https://gradschool.princeton.edu/financial-support/financial-support-model",
+          "excerpt": "Maintainer paraphrase (not a quotation): Regular PhD enrolment support covers full tuition, student health plan and a base living stipend; sources can include fellowships and teaching/research assistantships.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Regular-enrolment funding policy; individual admission/award package unassessed",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "70001b87-9d87-57df-ad46-bead2cc07bfd",
+          "url": "https://gradschool.princeton.edu/admission-onboarding/explore",
+          "excerpt": "Maintainer paraphrase (not a quotation): PhD support depends on satisfactory academic performance; new enrolment is fall-only and part-time study is not available.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Graduate enrolment and funding conditions",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_ids": [
+            "88a18239-794c-5c38-b1bc-441c9c572e14"
+          ],
+          "evidence_state": "supported",
+          "fee_id": "c32782c4-9f71-50d4-8ef8-6d3b695cbf51",
+          "description": "Graduate application fee",
+          "money": {
+            "amount": "90",
+            "currency": "USD"
+          },
+          "period": "once",
+          "academic_year": "Fall2027cycle",
+          "student_category": "All applicants",
+          "fee_category": "application",
+          "note": "Published Mathematics application fee; fee-waiver eligibility is not assessed."
+        },
+        {
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_ids": [
+            "7a6bd27f-7fad-5dbe-af5d-a22400caaa83",
+            "70001b87-9d87-57df-ad46-bead2cc07bfd"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "5c5c6242-54e8-5ee2-a43f-d9b5d2479458",
+          "description": "2027/28 gross tuition and health plan",
+          "money": {
+            "amount": null,
+            "currency": "USD"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "Regular PhD",
+          "fee_category": "tuition",
+          "note": "2026/27 cost tables are not promoted to 2027/28 fees. Regular-enrolment support policy is described separately."
+        },
+        {
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_ids": [
+            "7a6bd27f-7fad-5dbe-af5d-a22400caaa83",
+            "70001b87-9d87-57df-ad46-bead2cc07bfd"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "9905c7b4-0990-5f3f-ad9e-79e5daa63acb",
+          "description": "Personal living and extra costs",
+          "money": {
+            "amount": null,
+            "currency": "USD"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "International",
+          "fee_category": "living",
+          "note": "A base stipend is intended to cover estimated living expenses; individual needs and extras remain unassessed."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "58c09725-1319-5784-bacd-3bdc44e9e575",
+          "text": "Provide academic purpose statement, personal statement, CV, three recommendation letters and transcripts from degree-awarding/expected-degree institutions; unofficial uploaded transcripts are accepted for initial application.",
+          "evidence_ids": [
+            "d6b8f2e0-e859-5764-a0aa-692db35f5055"
+          ],
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "2f9ad885-81c7-503d-8664-6b2da7b2d005",
+          "text": "Mathematics subject GRE is optional but highly recommended by the department; general GRE is optional. Do not label either universally mandatory.",
+          "evidence_ids": [
+            "88a18239-794c-5c38-b1bc-441c9c572e14",
+            "d6b8f2e0-e859-5764-a0aa-692db35f5055"
+          ],
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "e73b9118-35e0-55ba-954f-7a09e5e9a020",
+          "text": "Submit accepted TOEFL/IELTS/DET evidence unless an explicit education/primary-language exemption applies. No universal Graduate School minimum score is published; personal exemption and departmental suitability remain unassessed.",
+          "evidence_ids": [
+            "323df210-d57c-5737-9df4-31a4d57c606e"
+          ],
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "709782c8-5e75-5001-911f-c0c418ff8e23",
+          "text": "Regular-enrolment financial support is conditional on satisfactory academic performance; it is not an admission offer or a grant of support to an applicant.",
+          "evidence_ids": [
+            "7a6bd27f-7fad-5dbe-af5d-a22400caaa83",
+            "70001b87-9d87-57df-ad46-bead2cc07bfd"
+          ],
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [
+        {
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "evidence_ids": [
+            "88a18239-794c-5c38-b1bc-441c9c572e14"
+          ],
+          "evidence_state": "supported",
+          "label": "Mathematics application cutoff",
+          "event": "application",
+          "source_text": "December 15, 11:59 p.m. Eastern Standard Time \u2014 for enrolment beginning fall 2027. Calendar year of December 15 requires confirmation before scheduling.",
+          "date": null,
+          "time": "23:59:00",
+          "timezone": "EST"
+        }
+      ],
+      "funding_state": "tuition_and_living",
+      "funding_evidence_ids": [
+        "7a6bd27f-7fad-5dbe-af5d-a22400caaa83",
+        "70001b87-9d87-57df-ad46-bead2cc07bfd"
+      ],
+      "funding_note": "For admitted PhD students in regular enrolment, policy covers full tuition, health plan and base living stipend, conditional on satisfactory progress. Assistantship obligations and the individual package require review.",
+      "funding_ids": null,
+      "application_method": "Prepare the departmental application materials and applicable English evidence; verify the calendar year of the published December 15 cutoff before human submission/payment.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "The programme page states December 15 and fall 2027 enrolment but does not separately print the deadline year; no calendar year is silently inferred.",
+        "No 2027/28 gross tuition or stipend amount is asserted from 2026/27 rates.",
+        "Degree equivalence, mathematical preparation, competitive selection and individual support terms remain unassessed."
+      ],
+      "application_evidence_ids": [
+        "88a18239-794c-5c38-b1bc-441c9c572e14",
+        "d6b8f2e0-e859-5764-a0aa-692db35f5055"
+      ],
+      "benefit_type": "full"
+    },
+    {
+      "opportunity_id": "9d01fced-fa0a-532c-8eac-a9e172a8b2b6",
+      "kind": "programme",
+      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+      "identity": {
+        "intake": "2027 R1: July\u2013December commencement window",
+        "campus": null,
+        "study_mode": "Full-time; three to four years",
+        "official_programme_id": null
+      },
+      "identity_evidence_ids": [
+        "cd16ea25-e12c-5b05-8eb8-b1d88edb05d4",
+        "993f5611-6521-50b7-8b98-b355c233c982"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "cd16ea25-e12c-5b05-8eb8-b1d88edb05d4",
+          "url": "https://www.monash.edu/study/courses/find-a-course/law-0069",
+          "excerpt": "Maintainer paraphrase (not a quotation): Law PhD 0069:independent research, 3\u20134 years full-time; February/July start references. Course page gives a domestic RTP fee offset, which must not be applied to international students.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Law PhD course identity and general mode; exact campus/commencement unconfirmed",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "8b5c053d-083a-5caf-a713-d7d6338cbd4f",
+          "url": "https://www.monash.edu/graduate-research/study/apply/admission-criteria",
+          "excerpt": "Maintainer paraphrase (not a quotation): PhD entry normally requires relevant research-bearing four-year bachelor or master at honours 2A equivalence, or a formally assessed equivalent combination.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "General PhD minimum academic criteria; overseas equivalence unassessed",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "58b274b1-9fb8-5400-8124-e55bc2fd37f4",
+          "url": "https://www.monash.edu/graduate-research/study/apply/english-language-proficiency-requirements-for-admission",
+          "excerpt": "Maintainer paraphrase (not a quotation): Law research IELTS Academic standard is7 overall/6.5 each, test-centre format and validity under two years; ELPdocumentary evidence is needed with admission/scholarship application.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Law graduate research English requirement",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "993f5611-6521-50b7-8b98-b355c233c982",
+          "url": "https://www.monash.edu/graduate-research/study/apply",
+          "excerpt": "Maintainer paraphrase (not a quotation): 2027 international R1 closes 28 February (brought forward); corresponding enrolment July\u2013December. Research proposal, certified records, CV and referee details are required; a preferred supervisor must be named.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Australian-campus international 2027 R1; faculty commencement must be confirmed",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "410175b8-baed-57b4-86b6-c5b4bf021b00",
+          "url": "https://www.monash.edu/law/future-students/research-degrees/scholarships",
+          "excerpt": "Maintainer paraphrase (not a quotation): Law scholarship applicants need first-class honours equivalence; minimum admission requirements do not imply scholarship competitiveness. Applications use the course/scholarship process.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Law research scholarship selection, not an award",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "d85c6101-2e39-542c-98de-20e2d4de07d4",
+          "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-scholarship-mgs",
+          "excerpt": "Maintainer paraphrase (not a quotation): MGS 2027 rate is AUD 41100 per year for competitive research stipends, including international students. Tuition scholarships are separate and may be packaged; no automatic combined award is established.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "MGS 2027 published stipend; personal award and tuition support unassessed",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+          "evidence_ids": [
+            "410175b8-baed-57b4-86b6-c5b4bf021b00",
+            "d85c6101-2e39-542c-98de-20e2d4de07d4"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "04fdb4f1-7371-5e51-bef2-6077dc6ca241",
+          "description": "International Law PhD tuition",
+          "money": {
+            "amount": null,
+            "currency": "AUD"
+          },
+          "period": "academic_year",
+          "academic_year": "2027",
+          "student_category": "International",
+          "fee_category": "tuition",
+          "note": "No numeric 2027 course tuition verified; domestic RTP offset is not automatically available to international applicants."
+        },
+        {
+          "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+          "evidence_ids": [
+            "410175b8-baed-57b4-86b6-c5b4bf021b00",
+            "d85c6101-2e39-542c-98de-20e2d4de07d4"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "a3645f0a-b2a1-5376-a98d-a7e2d7d1a0c9",
+          "description": "Individual living and insurance costs",
+          "money": {
+            "amount": null,
+            "currency": "AUD"
+          },
+          "period": "academic_year",
+          "academic_year": "2027",
+          "student_category": "International",
+          "fee_category": "living",
+          "note": "MGS stipend is a competitive award, not an existing personal funding receipt; tuition/OSHC terms require distinct verification."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "dad6d426-1353-5082-b9dc-2a5e2f6644e1",
+          "text": "Relevant research-bearing four-year bachelor or master with honours 2A equivalence, or a combination formally accepted as equivalent; Law scholarship selection requires stronger H1 equivalence.",
+          "evidence_ids": [
+            "8b5c053d-083a-5caf-a713-d7d6338cbd4f",
+            "410175b8-baed-57b4-86b6-c5b4bf021b00"
+          ],
+          "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "9a2fbc2e-b654-5a05-852f-b1e1e68ecba8",
+          "text": "Law research IELTS Academic: 7.0 overall and at least 6.5 each; approved test-centre and validity conditions apply, unless an accepted exemption is evidenced.",
+          "evidence_ids": [
+            "58b274b1-9fb8-5400-8124-e55bc2fd37f4"
+          ],
+          "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "d71aee05-e281-5eee-bbf8-573b1d0e03f1",
+          "text": "Identify a preferred supervisor and submit a research proposal describing question/methodology; faculty-specific matching and approval remain to be confirmed.",
+          "evidence_ids": [
+            "993f5611-6521-50b7-8b98-b355c233c982"
+          ],
+          "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "eaa1d247-49b4-5abd-bfb3-1a5febcaaefe",
+          "text": "Prepare certified academic transcripts/certificates, grading scheme, English-language proficiency proof, research proposal, academic CV (maximum 2 pages) and at least two referee contacts; authorised translations may be needed.",
+          "evidence_ids": [
+            "993f5611-6521-50b7-8b98-b355c233c982"
+          ],
+          "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [
+        {
+          "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
+          "evidence_ids": [
+            "993f5611-6521-50b7-8b98-b355c233c982",
+            "d85c6101-2e39-542c-98de-20e2d4de07d4"
+          ],
+          "evidence_state": "supported",
+          "label": "InternationalR1scholarship application closes",
+          "event": "funding_application",
+          "source_text": "28 February 2027 \u2014 international R1 closing date brought forward; time/timezone not stated. Faculty and preferred commencement must be confirmed.",
+          "date": "2027-02-28",
+          "time": null,
+          "timezone": null
+        }
+      ],
+      "funding_state": "information_available",
+      "funding_evidence_ids": [
+        "410175b8-baed-57b4-86b6-c5b4bf021b00",
+        "d85c6101-2e39-542c-98de-20e2d4de07d4"
+      ],
+      "funding_note": "Law scholarship selection requires H1 equivalence. MGS 2027 publishes AUD 41100 annual living stipend; international tuition support is a separate competitive scholarship. No combined full-cost award is inferred.",
+      "funding_ids": null,
+      "application_method": "Confirm the Law faculty, exact Australian campus, supervisor and commencement first. Submit the combined admission/scholarship materials through myAppwithin the relevant round; no fee/payment/submission is performed here.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "Current handbook rendering requires JavaScript; exact delivery campus and preferred Law commencement were not established.",
+        "Published general course February/July starts differ from scholarship-round July\u2013December window; confirm faculty preference.",
+        "International tuition and insurance amount remain unknown; domestic fee offset is not used as international funding.",
+        "Admission 2A equivalence and scholarship H1 equivalence are distinct, and neither establishes personal acceptance."
+      ],
+      "application_evidence_ids": [
+        "cd16ea25-e12c-5b05-8eb8-b1d88edb05d4",
+        "993f5611-6521-50b7-8b98-b355c233c982"
+      ]
+    },
+    {
+      "opportunity_id": "e6df2755-7d2e-5c39-b605-5890b6bf1f32",
+      "kind": "scholarship",
+      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+      "identity": {
+        "intake": "September 2027 (edition 4)",
+        "campus": "Year 1 Salzburg; year 2 Vannes or Olomouc according to track",
+        "study_mode": "Full-time; two years; joint mobility programme",
+        "official_programme_id": null
+      },
+      "identity_evidence_ids": [
+        "bcff1288-ed5a-55de-a2bd-0e2b413186f1"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
+          "url": "https://master-cde.eu/wp-content/uploads/2026/10/CDE_edition4_Call_for_Applications.pdf",
+          "excerpt": "Maintainer paraphrase (not a quotation): Edition 4 two-year full-time English MSc:year 1 Salzburg, year 2 France/CzechRepublicbytrack; Jan 22, 2027 at 23:59 CETapplication cutoff. Selected applicants receive participation-cost waiver; scholarship selection remains competitive.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290",
+          "url": "https://master-cde.eu/admission/eligibility-criteria/",
+          "excerpt": "Maintainer paraphrase (not a quotation): Relevant bachelor-equivalent 180 ECTSplus documented geospatial/digital competencies; English proof may be recent test or defined medium-of-instruction evidence. Final-year exception is European-only.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Current edition 4 programme eligibility; individual case unassessed",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "f8b989ab-98ba-54e6-bcf9-fb309887601b",
+          "url": "https://master-cde.eu/costs-funds/scholarships/",
+          "excerpt": "Maintainer paraphrase (not a quotation): EMJM scholarship includes fee waiver, EUR 1400 monthly allowance for up to 24 months and health insurance. Prior Erasmus Mundus/concurrent EU grant restrictions apply.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Published EMJMbenefits subject to current call and selection",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "9f15b121-139c-5650-9907-c4ace6828c48",
+          "url": "https://master-cde.eu/admission/procedures-deadlines/calls/",
+          "excerpt": "Maintainer paraphrase (not a quotation): Current worldwide call 2 November 2026\u201322 January 2027(23:59 CET)links the official handbook and external Mobility Onlineapplication form. Selected self-funded candidates receive fee waiver without a scholarship living allowance.",
+          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        }
+      ],
+      "costs": [
+        {
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_ids": [
+            "f8b989ab-98ba-54e6-bcf9-fb309887601b",
+            "9f15b121-139c-5650-9907-c4ace6828c48"
+          ],
+          "evidence_state": "unavailable",
+          "fee_id": "e83deff9-2d7e-5f52-93a3-85cea8100a3e",
+          "description": "Personal living, travel and other costs",
+          "money": {
+            "amount": null,
+            "currency": "EUR"
+          },
+          "period": "academic_year",
+          "academic_year": "2027/2028",
+          "student_category": "International scholarship candidate",
+          "fee_category": "living",
+          "note": "Allowance and fee waiver are conditional on selection. Personal budget and any costs beyond the published benefits remain unassessed."
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "952f0d50-c8a0-541f-93d1-ca472560fdeb",
+          "text": "Completed relevant bachelor/equivalent of at least 180 ECTS, plus documented Earth Observation/Geoinformatics and digital-tool competencies; individual track prerequisites apply.",
+          "evidence_ids": [
+            "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "transcript"
+        },
+        {
+          "requirement_id": "03012662-9fe0-565c-b09a-288f6eee387c",
+          "text": "Provide accepted English evidence: test certificate not older than two years at B2/C1-equivalent level, or recognised degree-medium instruction covering at least four semesters. No unsupported IELTS number is supplied.",
+          "evidence_ids": [
+            "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "language_test"
+        },
+        {
+          "requirement_id": "f6494a63-5141-523d-9cdb-3f143766e5e9",
+          "text": "The published final-year bachelor exception is for European applicants only; international applicants must not assume pending graduation is accepted.",
+          "evidence_ids": [
+            "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "871f8965-e15d-503a-baf8-650fe062ce79",
+          "text": "Scholarship selection is competitive; prior Erasmus Mundus scholarship/concurrent EU grant restrictions apply. A participation-fee waiver alone does not establish living support.",
+          "evidence_ids": [
+            "f8b989ab-98ba-54e6-bcf9-fb309887601b",
+            "9f15b121-139c-5650-9907-c4ace6828c48"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "2558293b-bac3-5bce-a043-2335aeacf6aa",
+          "text": "Complete the official application and required certified educational evidence; shortlisted candidates may face an online interview and practical/project evidence review.",
+          "evidence_ids": [
+            "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
+            "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "deadlines": [
+        {
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_ids": [
+            "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
+            "9f15b121-139c-5650-9907-c4ace6828c48"
+          ],
+          "evidence_state": "supported",
+          "label": "Edition4application closes",
+          "event": "application",
+          "source_text": "22 January 2027, 23:59 CET \u2014 worldwide edition 4 application/scholarship call closes.",
+          "date": "2027-01-22",
+          "time": "23:59:00",
+          "timezone": "CET"
+        }
+      ],
+      "funding_state": "tuition_and_living",
+      "funding_evidence_ids": [
+        "f8b989ab-98ba-54e6-bcf9-fb309887601b",
+        "9f15b121-139c-5650-9907-c4ace6828c48"
+      ],
+      "funding_note": "EMJM scholarship benefit includes participation-fee waiver, EUR 1400 per month for at most 24 months and health insurance, subject to selection. Self-funded fee waiver is distinct and provides no automatic living allowance.",
+      "funding_ids": null,
+      "application_method": "Read the current official call and application handbook, then follow its reviewed Mobility Onlinehandoff. The external portal host is not silently added to runtime source permissions and no submission is made.",
+      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "unknowns": [
+        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
+        "International certified-document/legalisation requirements and exact track criteria need individual review.",
+        "The external Mobility Online portal and final application workflow have not been exercised.",
+        "A nomination, participation-fee waiver and final scholarship award are different outcomes."
+      ],
+      "application_evidence_ids": [
+        "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
+        "9f15b121-139c-5650-9907-c4ace6828c48"
+      ],
+      "benefit_type": "full"
+    }
+  ]
+}

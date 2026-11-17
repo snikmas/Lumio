@@ -7,18 +7,22 @@ from uuid import UUID
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.domain.workflow import Opportunity, utcnow
-from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries
+from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
 
 SNAPSHOT_MAX_AGE = timedelta(days=30)
 BOOKMARK_FIELDS = {"bookmark_note", "bookmark_saved_at", "bookmark_revision"}
 
 
 class DiscoveryService:
-    def __init__(self, workspace, *, catalogue=None, clock=utcnow):
+    def __init__(self, workspace, *, catalogue=None, university_profiles=None, clock=utcnow):
         self.workspace = workspace
         self.clock = clock
         records = entries() if catalogue is None else catalogue
         self.catalogue = {item.opportunity_id: item for item in records}
+        if len(self.catalogue) != len(records):
+            raise ValueError("Duplicate catalogue identity")
+        profiles = universities() if university_profiles is None else university_profiles
+        self.university_profiles = {item.university_id: item for item in profiles}
 
     def get(self, opportunity_id):
         item = self.catalogue.get(UUID(str(opportunity_id)))
@@ -39,6 +43,8 @@ class DiscoveryService:
         funding=None,
         kind=None,
         university_id=None,
+        provider_category=None,
+        benefit_type=None,
     ):
         matches = []
         needle = q.strip().casefold()
@@ -46,6 +52,9 @@ class DiscoveryService:
             target, details = item.target, item.catalogue
             related_awards = (
                 [self.catalogue.get(key) for key in details.funding_ids] if details else []
+            )
+            related_programmes = (
+                [self.catalogue.get(key) for key in details.programme_ids] if details else []
             )
             text = " ".join(
                 [
@@ -63,14 +72,34 @@ class DiscoveryService:
                 continue
             if qualification and target.qualification != qualification:
                 continue
-            if (
-                subject
-                and subject.casefold() not in (details.subject if details else "").casefold()
+            if subject and not any(
+                subject.casefold() in value.casefold()
+                for value in [
+                    details.subject if details else "",
+                    target.major or "",
+                    *[
+                        programme.catalogue.subject
+                        for programme in related_programmes
+                        if programme is not None and programme.catalogue is not None
+                    ],
+                ]
             ):
                 continue
             if intake and target.intake != intake:
                 continue
-            if funding and (details.funding_state if details else "unknown") != funding:
+            funding_candidates = [
+                candidate.catalogue
+                for candidate in [item, *related_awards]
+                if candidate is not None and candidate.catalogue is not None
+            ]
+            # Match a combination on one record. Different awards cannot jointly
+            # satisfy (for example) university-owned AND tuition+living funding.
+            if any((funding, provider_category, benefit_type)) and not any(
+                (not funding or candidate.funding_state == funding)
+                and (not provider_category or candidate.provider_category == provider_category)
+                and (not benefit_type or candidate.benefit_type == benefit_type)
+                for candidate in funding_candidates
+            ):
                 continue
             if kind and item.kind != kind:
                 continue
@@ -82,31 +111,53 @@ class DiscoveryService:
     def universities(self):
         results = {}
         for item in self.catalogue.values():
-            if item.kind != "programme":
+            if item.kind != "programme" or item.university_id is None:
                 continue
+            profile = self.university_profiles.get(item.university_id)
             record = results.setdefault(
                 item.university_id,
                 {
+                    **(profile.model_dump(mode="json") if profile else {}),
                     "university_id": str(item.university_id),
-                    "name": item.target.institution,
-                    "country": item.target.country,
+                    "name": profile.name if profile else item.target.institution,
+                    "country": profile.country if profile else item.target.country,
                     "programme_ids": [],
-                    "coverage_note": "Only the listed programme/intake records are covered.",
+                    "award_ids": [],
+                    "coverage_note": profile.coverage_note
+                    if profile
+                    else "Only the listed programme/intake records are covered.",
                 },
             )
             record["programme_ids"].append(str(item.opportunity_id))
+        for university_id, record in results.items():
+            record["award_ids"] = [
+                str(item.opportunity_id)
+                for item in self.catalogue.values()
+                if item.kind == "scholarship" and item.university_id == university_id
+            ]
+            record["programme_count"] = len(record["programme_ids"])
+            record["award_count"] = len(record["award_ids"])
+            record["funding_coverage"] = (
+                "indexed_awards" if record["award_ids"] else "directory_only"
+            )
         return list(results.values())
 
-    def preparation_capability(self):
+    def preparation_capability(self, opportunity_id=None):
         runtime = self.workspace.chat
         fixture = runtime.route == "fixture"
-        hosts = runtime.policy.get("source_hosts", [])
-        host = (
-            urlsplit(str(next(iter(self.catalogue.values())).target.candidate_url)).hostname
-            if self.catalogue
-            else None
+        hosts = {host.casefold() for host in runtime.policy.get("source_hosts", [])}
+        selected = (
+            [self.get(opportunity_id)]
+            if opportunity_id is not None
+            else list(self.catalogue.values())
         )
-        available = not fixture and host in hosts
+        # A global hint may be true only if every record is permitted. Selecting
+        # the first entry here would authorize other universities by accident.
+        available = (
+            not fixture
+            and bool(selected)
+            and all(urlsplit(str(item.target.candidate_url)).hostname in hosts for item in selected)
+        )
         return {
             "available": available,
             "mode": "fixture" if fixture else "live",
@@ -204,10 +255,19 @@ class DiscoveryService:
             tx.remove_bookmark(opportunity_id)
         return {"opportunity_id": str(opportunity_id), "saved": False}
 
-    def listing(self, **filters):
+    def listing(self, *, offset=0, limit=25, **filters):
+        if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:
+            raise ChatError(
+                "invalid_catalogue_page", "Use a nonnegative offset and a limit of 1–100."
+            )
         found = self.search(**filters)
+        page = found[offset : offset + limit]
         return {
-            "entries": [item.model_dump(mode="json", exclude=BOOKMARK_FIELDS) for item in found],
+            "entries": [item.model_dump(mode="json", exclude=BOOKMARK_FIELDS) for item in page],
+            "total_count": len(found),
+            "offset": offset,
+            "limit": limit,
+            "next_offset": offset + limit if offset + limit < len(found) else None,
             "coverage": COVERAGE,
             "updated_at": max(
                 (item.catalogue.checked_at for item in self.catalogue.values() if item.catalogue),
@@ -216,4 +276,8 @@ class DiscoveryService:
             "stale": any(self.stale(item) for item in found),
             "freshness_days": SNAPSHOT_MAX_AGE.days,
             "preparation": self.preparation_capability(),
+            "preparation_by_id": {
+                str(item.opportunity_id): self.preparation_capability(item.opportunity_id)
+                for item in page
+            },
         }

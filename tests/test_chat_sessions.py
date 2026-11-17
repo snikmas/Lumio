@@ -296,6 +296,15 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "get_document_metadata",
         "attach_application_document",
         "refresh_saved_requirements",
+        "search_catalogue",
+        "catalogue_universities",
+        "get_catalogue_detail",
+        "compare_catalogue",
+        "list_saved_catalogue",
+        "catalogue_bookmark",
+        "get_preferences",
+        "update_preferences",
+        "forget_preferences",
     }
     assert client.calls[1]["payload"]["messages"][-1]["role"] == "tool"
     assert done["messages"][-1]["data"]["content"] == "Initial requirements retrieved; not saved."

@@ -114,7 +114,7 @@ def create_chat_runtime(
         *build_application_tools(repository=applications, status_reader=applications.status),
         *build_saved_preparation_tools(applications.saved_preparation),
     ]
-    return ChatSessions(
+    runtime = ChatSessions(
         preparation_tasks=tasks,
         tracing=tracing,
         directory=workspace / "chats",
@@ -124,3 +124,23 @@ def create_chat_runtime(
         route=route,
         policy=policy,
     )
+    # Share the browser's versioned profile, saved snapshots and public catalogue.
+    # Public programme inspection keeps its existing scoped 24-hour evidence cache.
+    from study_abroad.agent.catalogue_tools import build_catalogue_tools
+    from study_abroad.agent.preference_tools import build_preference_tools
+    from study_abroad.application.browser import BrowserWorkspace
+    from study_abroad.application.discovery import DiscoveryService
+
+    browser = BrowserWorkspace(runtime)
+    discovery = DiscoveryService(browser)
+    runtime.tools.extend(
+        [
+            *build_catalogue_tools(browser, discovery),
+            *build_preference_tools(browser),
+        ]
+    )
+    runtime.preference_context = lambda: {
+        "version": browser.profile.preferences([])["version"],
+        "authority": "Retrieve current confirmed preferences on request; old chat is historical.",
+    }
+    return runtime

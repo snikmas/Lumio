@@ -1,0 +1,427 @@
+[
+  {
+    "opportunity_id": "7fe0fc0f-56f2-580c-8338-2c5bff20dde7",
+    "university_id": null,
+    "kind": "scholarship",
+    "name": "Chevening Scholarship",
+    "target": {
+      "target_id": "7fe0fc0f-56f2-580c-8338-2c5bff20dde7",
+      "institution": null,
+      "programme": null,
+      "major": "Eligible UK master’s programmes",
+      "qualification": "master",
+      "intake": null,
+      "candidate_url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+      "country": "United Kingdom",
+      "campus": null,
+      "study_mode": null,
+      "official_programme_id": null
+    },
+    "fees": [],
+    "scholarship": {
+      "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+      "evidence_ids": [
+        "a835fb0e-52d3-5a8b-8693-8774ada4075c"
+      ],
+      "evidence_state": "supported",
+      "scholarship_id": "7fe0fc0f-56f2-580c-8338-2c5bff20dde7",
+      "name": "Chevening Scholarship",
+      "qualification": "master",
+      "benefits": [
+        {
+          "description": "Tuition, personal living allowance, approved travel and selected visa-related allowances; programme-specific caps and terms require review.",
+          "money": null,
+          "tuition_percent": null,
+          "period": "programme"
+        }
+      ],
+      "conditions": [
+        "Citizenship and residence restrictions apply; verify the current eligibility page.",
+        "Published eligibility includes post-graduation work experience, eligible course choices and a home-country return commitment.",
+        "Separate university admission is required; benefits and course-specific fee limits must be confirmed."
+      ],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "application_url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+      "consideration_state": "unassessed",
+      "note": "A public funding summary, not an award or assessment of personal eligibility. No application or payment has been made."
+    },
+    "evidence": [
+      {
+        "evidence_id": "a835fb0e-52d3-5a8b-8693-8774ada4075c",
+        "url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+        "excerpt": "Maintainer paraphrase (not a quotation): Official provider describes Chevening Scholarship. Tuition, personal living allowance, approved travel and selected visa-related allowances; programme-specific caps and terms require review.",
+        "checked_at": "2026-11-17T13:50:05.293662Z",
+        "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+        "source_version": "official-public-page-review:2026-11-17",
+        "mode": "live"
+      }
+    ],
+    "unknowns": [
+      "Application cycle/status, current dates and personal eligibility need review.",
+      "Admission and funding decisions are separate; no indexed programme linkage is implied."
+    ],
+    "mode": "maintained",
+    "catalogue": {
+      "subject": "Eligible UK master’s programmes",
+      "checked_at": "2026-11-17T13:50:05.293662Z",
+      "funding_state": "tuition_and_living",
+      "provider_category": "government",
+      "provider_name": "UK Foreign, Commonwealth and Development Office and partners",
+      "provider_url": "https://www.chevening.org/",
+      "benefit_type": "full",
+      "verification_level": "directory_snapshot",
+      "funding_ids": [],
+      "scope": "independent",
+      "programme_ids": [],
+      "costs": [],
+      "requirements": [],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "deadline": null,
+      "coverage_note": "Selected official funding summary. Terms and applicant eligibility must be reviewed against the applicable call; no award guarantee.",
+      "submission_supported": false
+    },
+    "bookmark_note": "",
+    "bookmark_saved_at": null,
+    "bookmark_revision": 0
+  },
+  {
+    "opportunity_id": "1bf5e198-3114-588b-b4fa-8defe5f5dac9",
+    "university_id": null,
+    "kind": "scholarship",
+    "name": "DAAD Study Scholarships – Master Studies for All Academic Disciplines",
+    "target": {
+      "target_id": "1bf5e198-3114-588b-b4fa-8defe5f5dac9",
+      "institution": null,
+      "programme": null,
+      "major": "Eligible postgraduate academic disciplines",
+      "qualification": "master",
+      "intake": null,
+      "candidate_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+      "country": "Germany",
+      "campus": null,
+      "study_mode": null,
+      "official_programme_id": null
+    },
+    "fees": [],
+    "scholarship": {
+      "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+      "evidence_ids": [
+        "5ef9bc8a-fa21-54e3-85f5-cf2c2843a1c9"
+      ],
+      "evidence_state": "supported",
+      "scholarship_id": "1bf5e198-3114-588b-b4fa-8defe5f5dac9",
+      "name": "DAAD Study Scholarships – Master Studies for All Academic Disciplines",
+      "qualification": "master",
+      "benefits": [
+        {
+          "description": "Monthly maintenance support, insurance-related support and selected allowances; tuition fees are not covered.",
+          "money": null,
+          "tuition_percent": null,
+          "period": "programme"
+        }
+      ],
+      "conditions": [
+        "Completed first degree required by funding start; programme and country-specific criteria apply.",
+        "Funding must begin in 2027 according to the inspected call; applicable deadline depends on applicant context.",
+        "Tuition fees remain outside the award; do not treat it as an all-expenses scholarship."
+      ],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "application_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+      "consideration_state": "unassessed",
+      "note": "A public funding summary, not an award or assessment of personal eligibility. No application or payment has been made."
+    },
+    "evidence": [
+      {
+        "evidence_id": "5ef9bc8a-fa21-54e3-85f5-cf2c2843a1c9",
+        "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+        "excerpt": "Maintainer paraphrase (not a quotation): Official provider describes DAAD Study Scholarships – Master Studies for All Academic Disciplines. Monthly maintenance support, insurance-related support and selected allowances; tuition fees are not covered.",
+        "checked_at": "2026-11-17T13:50:05.293662Z",
+        "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+        "source_version": "official-public-page-review:2026-11-17",
+        "mode": "live"
+      }
+    ],
+    "unknowns": [
+      "Application cycle/status, current dates and personal eligibility need review.",
+      "Admission and funding decisions are separate; no indexed programme linkage is implied."
+    ],
+    "mode": "maintained",
+    "catalogue": {
+      "subject": "Eligible postgraduate academic disciplines",
+      "checked_at": "2026-11-17T13:50:05.293662Z",
+      "funding_state": "information_available",
+      "provider_category": "external",
+      "provider_name": "German Academic Exchange Service (DAAD)",
+      "provider_url": "https://www.daad.de/",
+      "benefit_type": "partial",
+      "verification_level": "directory_snapshot",
+      "funding_ids": [],
+      "scope": "independent",
+      "programme_ids": [],
+      "costs": [],
+      "requirements": [],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "deadline": null,
+      "coverage_note": "Selected official funding summary. Terms and applicant eligibility must be reviewed against the applicable call; no award guarantee.",
+      "submission_supported": false
+    },
+    "bookmark_note": "",
+    "bookmark_saved_at": null,
+    "bookmark_revision": 0
+  },
+  {
+    "opportunity_id": "e6df2755-7d2e-5c39-b605-5890b6bf1f32",
+    "university_id": null,
+    "kind": "scholarship",
+    "name": "Copernicus Master in Digital Earth – Erasmus Mundus Scholarship",
+    "target": {
+      "target_id": "e6df2755-7d2e-5c39-b605-5890b6bf1f32",
+      "institution": null,
+      "programme": "Copernicus Master in Digital Earth (MSc, EMJM)",
+      "major": "Earth Observation and Geoinformatics",
+      "qualification": "master",
+      "intake": null,
+      "candidate_url": "https://master-cde.eu/costs-funds/scholarships/",
+      "country": "Multiple countries",
+      "campus": null,
+      "study_mode": null,
+      "official_programme_id": null
+    },
+    "fees": [],
+    "scholarship": {
+      "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+      "evidence_ids": [
+        "c21bfd6c-c99f-5094-b5a8-9e8e0fffe1b5"
+      ],
+      "evidence_state": "supported",
+      "scholarship_id": "e6df2755-7d2e-5c39-b605-5890b6bf1f32",
+      "name": "Copernicus Master in Digital Earth – Erasmus Mundus Scholarship",
+      "qualification": "master",
+      "benefits": [
+        {
+          "description": "Programme participation fee waiver, monthly living allowance and health insurance under the published EMJM terms.",
+          "money": null,
+          "tuition_percent": null,
+          "period": "programme"
+        }
+      ],
+      "conditions": [
+        "Competitive selection under Erasmus+ EMJM rules; annual numbers and eligibility depend on the current call.",
+        "Prior Erasmus Mundus scholarship restrictions and concurrent EU-grant restrictions apply.",
+        "Programme admission and scholarship selection require separate verification of the relevant call."
+      ],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "application_url": "https://master-cde.eu/costs-funds/scholarships/",
+      "consideration_state": "unassessed",
+      "note": "A public funding summary, not an award or assessment of personal eligibility. No application or payment has been made."
+    },
+    "evidence": [
+      {
+        "evidence_id": "c21bfd6c-c99f-5094-b5a8-9e8e0fffe1b5",
+        "url": "https://master-cde.eu/costs-funds/scholarships/",
+        "excerpt": "Maintainer paraphrase (not a quotation): Official provider describes Copernicus Master in Digital Earth – Erasmus Mundus Scholarship. Programme participation fee waiver, monthly living allowance and health insurance under the published EMJM terms.",
+        "checked_at": "2026-11-17T13:50:05.293662Z",
+        "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+        "source_version": "official-public-page-review:2026-11-17",
+        "mode": "live"
+      }
+    ],
+    "unknowns": [
+      "Application cycle/status, current dates and personal eligibility need review.",
+      "Admission and funding decisions are separate; no indexed programme linkage is implied."
+    ],
+    "mode": "maintained",
+    "catalogue": {
+      "subject": "Earth Observation and Geoinformatics",
+      "checked_at": "2026-11-17T13:50:05.293662Z",
+      "funding_state": "tuition_and_living",
+      "provider_category": "consortium",
+      "provider_name": "Copernicus Master in Digital Earth consortium",
+      "provider_url": "https://master-cde.eu/",
+      "benefit_type": "full",
+      "verification_level": "directory_snapshot",
+      "funding_ids": [],
+      "scope": "multi_university",
+      "programme_ids": [],
+      "costs": [],
+      "requirements": [],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "deadline": null,
+      "coverage_note": "Selected official funding summary. Terms and applicant eligibility must be reviewed against the applicable call; no award guarantee.",
+      "submission_supported": false
+    },
+    "bookmark_note": "",
+    "bookmark_saved_at": null,
+    "bookmark_revision": 0
+  },
+  {
+    "opportunity_id": "8749eac1-693a-56f9-badb-24b351dfc981",
+    "university_id": "09ef71d5-6161-57b0-8295-8775980a1aed",
+    "kind": "scholarship",
+    "name": "KTH Scholarship",
+    "target": {
+      "target_id": "8749eac1-693a-56f9-badb-24b351dfc981",
+      "institution": "KTH Royal Institute of Technology",
+      "programme": null,
+      "major": "Eligible KTH master’s programmes",
+      "qualification": "master",
+      "intake": null,
+      "candidate_url": "https://www.kth.se/en/studies/2.23106/master/sustainable-energy-engineering/2.25746/kth-scholarship-1.72827",
+      "country": "Sweden",
+      "campus": null,
+      "study_mode": null,
+      "official_programme_id": null
+    },
+    "fees": [],
+    "scholarship": {
+      "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+      "evidence_ids": [
+        "7a2c4a9a-80ee-50b3-aea8-c9ce0bedc886"
+      ],
+      "evidence_state": "supported",
+      "scholarship_id": "8749eac1-693a-56f9-badb-24b351dfc981",
+      "name": "KTH Scholarship",
+      "qualification": "master",
+      "benefits": [
+        {
+          "description": "Tuition fees for the eligible programme; living costs are excluded.",
+          "money": null,
+          "tuition_percent": null,
+          "period": "programme"
+        }
+      ],
+      "conditions": [
+        "Fee-paying applicants must make an eligible KTH master’s programme their first priority and meet academic selection criteria.",
+        "Continuation into year two depends on satisfactory results.",
+        "Joint Erasmus+ and EIT routes and other named programmes are excluded; this award is not linked to the indexed InnoEnergy programme."
+      ],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "application_url": "https://www.kth.se/en/studies/2.23106/master/sustainable-energy-engineering/2.25746/kth-scholarship-1.72827",
+      "consideration_state": "unassessed",
+      "note": "A public funding summary, not an award or assessment of personal eligibility. No application or payment has been made."
+    },
+    "evidence": [
+      {
+        "evidence_id": "7a2c4a9a-80ee-50b3-aea8-c9ce0bedc886",
+        "url": "https://www.kth.se/en/studies/2.23106/master/sustainable-energy-engineering/2.25746/kth-scholarship-1.72827",
+        "excerpt": "Maintainer paraphrase (not a quotation): Official provider describes KTH Scholarship. Tuition fees for the eligible programme; living costs are excluded.",
+        "checked_at": "2026-11-17T13:50:05.293662Z",
+        "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+        "source_version": "official-public-page-review:2026-11-17",
+        "mode": "live"
+      }
+    ],
+    "unknowns": [
+      "Application cycle/status, current dates and personal eligibility need review.",
+      "Admission and funding decisions are separate; no indexed programme linkage is implied."
+    ],
+    "mode": "maintained",
+    "catalogue": {
+      "subject": "Eligible KTH master’s programmes",
+      "checked_at": "2026-11-17T13:50:05.293662Z",
+      "funding_state": "full_tuition",
+      "provider_category": "university",
+      "provider_name": "KTH Royal Institute of Technology",
+      "provider_url": "https://www.kth.se/",
+      "benefit_type": "partial",
+      "verification_level": "directory_snapshot",
+      "funding_ids": [],
+      "scope": "university",
+      "programme_ids": [],
+      "costs": [],
+      "requirements": [],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "deadline": null,
+      "coverage_note": "Selected official funding summary. Terms and applicant eligibility must be reviewed against the applicable call; no award guarantee.",
+      "submission_supported": false
+    },
+    "bookmark_note": "",
+    "bookmark_saved_at": null,
+    "bookmark_revision": 0
+  },
+  {
+    "opportunity_id": "982c73c3-f09a-5700-805b-77890a1fa66e",
+    "university_id": "18fb17d6-8e1c-5309-a520-96fb301f5e15",
+    "kind": "scholarship",
+    "name": "Global Talent in Adult Nursing Scholarship",
+    "target": {
+      "target_id": "982c73c3-f09a-5700-805b-77890a1fa66e",
+      "institution": "University of Southampton",
+      "programme": null,
+      "major": "Adult Nursing",
+      "qualification": "bachelor",
+      "intake": null,
+      "candidate_url": "https://cdn.southampton.ac.uk/study/fees-funding/scholarships/global-talent-in-adult-nursing-scholarship",
+      "country": "United Kingdom",
+      "campus": null,
+      "study_mode": null,
+      "official_programme_id": null
+    },
+    "fees": [],
+    "scholarship": {
+      "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+      "evidence_ids": [
+        "b915e773-b71b-5023-b098-3ebee10dd9c4"
+      ],
+      "evidence_state": "supported",
+      "scholarship_id": "982c73c3-f09a-5700-805b-77890a1fa66e",
+      "name": "Global Talent in Adult Nursing Scholarship",
+      "qualification": "bachelor",
+      "benefits": [
+        {
+          "description": "Reduction of eligible international tuition, with other study and living costs remaining payable.",
+          "money": null,
+          "tuition_percent": null,
+          "period": "programme"
+        }
+      ],
+      "conditions": [
+        "International fee status and an offer for an eligible adult nursing course required.",
+        "Academic minimums and restrictions on complete external tuition sponsorship apply.",
+        "Verify award value, duration and exact undergraduate or master’s conditions for the intended intake."
+      ],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "application_url": "https://cdn.southampton.ac.uk/study/fees-funding/scholarships/global-talent-in-adult-nursing-scholarship",
+      "consideration_state": "unassessed",
+      "note": "A public funding summary, not an award or assessment of personal eligibility. No application or payment has been made."
+    },
+    "evidence": [
+      {
+        "evidence_id": "b915e773-b71b-5023-b098-3ebee10dd9c4",
+        "url": "https://cdn.southampton.ac.uk/study/fees-funding/scholarships/global-talent-in-adult-nursing-scholarship",
+        "excerpt": "Maintainer paraphrase (not a quotation): Official provider describes Global Talent in Adult Nursing Scholarship. Reduction of eligible international tuition, with other study and living costs remaining payable.",
+        "checked_at": "2026-11-17T13:50:05.293662Z",
+        "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+        "source_version": "official-public-page-review:2026-11-17",
+        "mode": "live"
+      }
+    ],
+    "unknowns": [
+      "Application cycle/status, current dates and personal eligibility need review.",
+      "Admission and funding decisions are separate; no indexed programme linkage is implied."
+    ],
+    "mode": "maintained",
+    "catalogue": {
+      "subject": "Adult Nursing",
+      "checked_at": "2026-11-17T13:50:05.293662Z",
+      "funding_state": "partial_tuition",
+      "provider_category": "university",
+      "provider_name": "University of Southampton",
+      "provider_url": "https://www.southampton.ac.uk/",
+      "benefit_type": "tuition_discount",
+      "verification_level": "directory_snapshot",
+      "funding_ids": [],
+      "scope": "university",
+      "programme_ids": [],
+      "costs": [],
+      "requirements": [],
+      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "deadline": null,
+      "coverage_note": "Selected official funding summary. Terms and applicant eligibility must be reviewed against the applicable call; no award guarantee.",
+      "submission_supported": false
+    },
+    "bookmark_note": "",
+    "bookmark_saved_at": null,
+    "bookmark_revision": 0
+  }
+]

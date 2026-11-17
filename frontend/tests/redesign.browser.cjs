@@ -11,7 +11,7 @@ const nav=(p,name)=>p.getByRole('navigation',{name:'主导航'}).getByRole('butt
 async function request(page,path,method='GET',body){return page.evaluate(async({path,method,body})=>{const b=await(await fetch('/api/bootstrap')).json();const r=await fetch('/api'+path,{method,headers:{'X-CSRF-Token':b.data.csrf,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,...await r.json()}},{path,method,body})}
 
 test('maintained catalogue boundaries, notes, filter return and refresh persist', {timeout:45000},async()=>run(async page=>{
- await nav(page,'探索');await page.locator('.opportunity-row').first().waitFor();assert.equal(await page.getByRole('button',{name:'开始准备',exact:true}).isDisabled(),true)
+ await nav(page,'探索');await page.locator('.opportunity-row').first().waitFor();assert.equal(await page.getByRole('button',{name:'开始准备',exact:true}).first().isDisabled(),true)
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill('not-covered-university');await page.getByRole('heading',{name:'已覆盖目录中没有匹配结果'}).waitFor();await page.getByRole('button',{name:'清除筛选'}).click()
  const row=page.locator('.opportunity-row').filter({hasText:'MSc Advanced Computer Science'});if(await row.getByRole('button',{name:'收藏',exact:true}).count())await row.getByRole('button',{name:'收藏',exact:true}).click();await row.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
  await row.getByRole('button',{name:'查看详情'}).click();await page.getByRole('heading',{name:'费用与预算边界'}).waitFor();await page.getByRole('button',{name:'返回列表'}).click()
@@ -45,4 +45,89 @@ test('delayed profile snapshot cannot be accepted after application version chan
  await page.route(`**/api/applications/${id}/profile-snapshot`,async route=>{const response=await route.fetch();const body=await response.json();intercepted();await gate;await route.fulfill({json:body})})
  await page.getByRole('button',{name:'预览个人资料快照'}).click();await started
  await page.route(`**/api/applications/${id}`,route=>route.fulfill({json:{ok:true,data:{...before,application:{...before.application,version:before.application.version+1}}}}));const polled=page.waitForResponse(r=>r.url().endsWith(`/api/applications/${id}`));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await polled;await page.waitForTimeout(100);release();await page.waitForTimeout(300);assert.equal(await page.getByRole('button',{name:'确认应用这份资料快照'}).count(),0)
+}))
+
+test('university breadth, funding classification and comparison use current catalogue', {timeout:45000},async()=>run(async page=>{
+ await nav(page,'探索');await page.locator('.university-summary').first().waitFor()
+ assert((await page.locator('.university-summary').count())>=50)
+ await page.getByRole('combobox',{name:'资助提供方',exact:true}).selectOption('university')
+ await page.getByRole('combobox',{name:'资助类型',exact:true}).selectOption('tuition_discount')
+ assert((await page.locator('.opportunity-row').count())>=1)
+ assert(await page.locator('.opportunity-row').filter({hasText:'全额资助（含生活费）'}).count()===0)
+ await page.getByRole('combobox',{name:'资助提供方',exact:true}).selectOption('')
+ await page.getByRole('combobox',{name:'资助类型',exact:true}).selectOption('')
+ const rows=page.locator('.opportunity-row')
+ await rows.nth(0).getByRole('button',{name:'加入对比',exact:true}).click()
+ await rows.nth(1).getByRole('button',{name:'加入对比',exact:true}).click()
+ const comparison=page.getByRole('region',{name:'项目对比'})
+ await comparison.getByRole('table').waitFor()
+ assert.equal(await comparison.getByRole('columnheader').count(),3)
+ await comparison.getByRole('button',{name:'清空对比'}).click()
+ assert.equal(await comparison.count(),0)
+ await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill('University of Toronto')
+ assert((await rows.count())>0)
+ await rows.first().getByRole('button',{name:'查看详情'}).click()
+ await page.getByRole('button',{name:'返回列表'}).click()
+ assert.equal(await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).inputValue(),'University of Toronto')
+}))
+
+test('preference receipt reviews and sends explicit confirmation without exposing opaque command', {timeout:45000},async()=>run(async page=>{
+ const chat=(await request(page,'/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic preference UI'})).data
+ const token='abcdef1234567890abcd',command=`confirm preference ${token}`
+ let submitted=false,commandSeen=false
+ // Presentation/dispatch fixture; persistence and consent are covered by backend graph tests.
+ await page.route(`**/api/chats/${chat.session_id}`,async route=>{
+  const response=await route.fetch(),body=await response.json()
+  if(!submitted)body.data.messages=[{id:'ui-user',role:'human',text:'Please remember Canada'},{id:'ui-proposal',role:'tool',name:'update_preferences',text:JSON.stringify({ok:true,data:{saved:false,proposal:{token,operation:'update_preferences',patch:{destinations:['Canada']},expected_version:0,confirmation:command}}})}]
+  await route.fulfill({json:body})
+ })
+ await page.route(`**/api/chats/${chat.session_id}/actions`,async route=>{const body=route.request().postDataJSON();if(body.operation==='message'){commandSeen=body.message===command;submitted=true}await route.continue()})
+ await page.reload();await page.getByRole('button',{name:'打开 Lumio 助手',exact:true}).click()
+ await page.getByRole('combobox',{name:'选择对话',exact:true}).selectOption(chat.session_id)
+ const receipt=page.getByRole('region',{name:'确认偏好变更'})
+ await receipt.getByText('Canada',{exact:true}).waitFor()
+ assert.equal(await receipt.getByText(command,{exact:true}).count(),0)
+ await receipt.getByRole('button',{name:'确认保存偏好'}).click()
+ await page.waitForResponse(r=>r.url().endsWith(`/chats/${chat.session_id}`)&&submitted)
+ assert.equal(commandSeen,true)
+ await page.getByText('确认保存偏好变更',{exact:true}).waitFor()
+ assert.equal(await page.getByRole('button',{name:'确认保存偏好'}).count(),0)
+}))
+
+test('chat catalogue write refreshes mounted discovery and confirmed preferences preserve a dirty profile', {timeout:60000,skip:process.env.JINGDONG_SCRIPTED_CHAT!=='1'},async()=>run(async page=>{
+ const catalogue=(await request(page,'/catalogue?limit=100')).data.entries,saved=(await request(page,'/saved')).data
+ const item=catalogue.find(e=>e.kind==='programme'&&!saved.some(s=>s.opportunity_id===e.opportunity_id))
+ assert(item)
+ const chat=(await request(page,'/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic real graph UI updates'})).data
+ await page.reload();await nav(page,'探索')
+ await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill(item.name)
+ const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:item.name,exact:true})})
+ await row.getByRole('button',{name:'收藏',exact:true}).waitFor()
+ await page.getByRole('button',{name:'打开 Lumio 助手',exact:true}).click()
+ await page.getByRole('combobox',{name:'选择对话',exact:true}).selectOption(chat.session_id)
+ async function send(text){await page.getByRole('textbox',{name:'给Lumio发送消息'}).fill(text);await page.getByRole('button',{name:'发送消息',exact:true}).click()}
+ await send(`save catalogue ${item.opportunity_id} revision 0`)
+ await row.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
+ assert((await request(page,'/saved')).data.some(s=>s.opportunity_id===item.opportunity_id))
+ await nav(page,'我的资料')
+ const subject=page.getByRole('textbox',{name:'学科方向',exact:true}),destinations=page.getByRole('textbox',{name:'意向国家或地区',exact:true})
+ await subject.waitFor();const draft='Preserve manual subject '+crypto.randomUUID();await subject.fill(draft)
+ const profile=(await request(page,'/profile')).data
+ await send(`remember destinations Canada version ${profile.version}`)
+ await page.getByRole('button',{name:'确认保存偏好',exact:true}).click()
+ await page.getByRole('region',{name:'资料更新冲突'}).waitFor()
+ assert.equal(await subject.inputValue(),draft)
+ assert.equal(await page.getByRole('button',{name:'确认并保存资料',exact:true}).isDisabled(),true)
+ await page.getByRole('button',{name:'保留我的修改并核对最新资料',exact:true}).click()
+ assert.equal(await destinations.inputValue(),'Canada');assert.equal(await subject.inputValue(),draft)
+ await page.getByRole('button',{name:'确认并保存资料',exact:true}).click()
+ await page.getByText('资料已保存。已有申请不会自动改写。',{exact:true}).waitFor()
+ const latest=(await request(page,'/profile')).data
+ assert.equal(latest.fields.subject_goal,draft);assert.deepEqual(latest.fields.destinations,['Canada'])
+ // With no manual changes, a later chat write refreshes visible fields directly.
+ await send(`remember destinations Australia version ${latest.version}`)
+ await page.getByRole('button',{name:'确认保存偏好',exact:true}).click()
+ await page.waitForFunction(()=>[...document.querySelectorAll('input')].some(input=>input.value==='Australia'))
+ assert.equal(await destinations.inputValue(),'Australia')
+ assert.equal(await page.getByRole('region',{name:'资料更新冲突'}).count(),0)
 }))

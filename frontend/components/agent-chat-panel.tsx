@@ -3,6 +3,7 @@
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
 import {ArrowUp,ChevronDown,CircleHelp,Plus,Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
+import PreferenceReceipt,{preferenceProposal} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {Workspace} from '@/lib/use-workspace'
@@ -60,6 +61,8 @@ export default function AgentChatPanel({avatar,workspace:w,open,onOpenChange,lay
     const success=kind==='workflow'?await w.action('preparation',{preparation_operation:'activate',arguments:{selector:id}}):await w.action('select',{application_id:id})
     if(success)setChangingTarget(false)
   }
+  const lastHuman=w.chat?.messages.findLastIndex(item=>item.role==='human')??-1
+  const activeProposal=w.chat?.messages.findLastIndex((item,i)=>i>lastHuman&&Boolean(preferenceProposal(item)))??-1
   const suggestions=w.connection?.mode==='fixture'?[{label:'查看已保存的申请',message:'list'},{label:'查看当前申请状态',message:'status'}]:[{label:'查看已保存的申请',message:'请列出我已保存的申请。'},{label:'查看当前申请缺少什么',message:'请查看当前申请的要求和下一步。'}]
   return <>
     {open&&compact&&<button className="assistant-backdrop" onClick={()=>onOpenChange(false)} aria-label={`关闭 ${ASSISTANT_NAME} 助手`} tabIndex={-1}/>}
@@ -74,7 +77,7 @@ export default function AgentChatPanel({avatar,workspace:w,open,onOpenChange,lay
         {w.chat&&w.connection?.mode==='live'&&(w.chat.cloud_consent?<details className="consent-status"><summary>已允许此对话使用云端模型 · 管理</summary><p>提供方 / 路线：{w.chat.route}。仅此对话的消息与工具结果；不包含文档原件。</p><button className="outline-button" onClick={()=>void w.consent(false)}>撤销此对话授权</button></details>:<div className="consent-notice"><strong>此对话需要云端授权</strong><p>提供方 / 路线：{w.chat.route}。允许发送此对话的消息与工具结果，不包含文档原件；新对话需单独允许。</p><label><input type="checkbox" checked={false} disabled={w.busy||w.uncertain} onChange={event=>void w.consent(event.target.checked)}/>允许此对话使用云端模型</label></div>)}
         {w.chat?.workflow_selection_required&&<p className="connection-notice" role="status">请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。</p>}
         {!w.chat?.messages.length&&<div className="assistant-welcome"><CompanionArt avatar={avatar} className="assistant-welcome-avatar"/><h2>从一个问题开始</h2><p>{w.chat?'查看项目要求，或一起理清当前申请的下一步。':'创建或选择一个对话，保留你的准备记录。'}</p>{!w.chat?<button className="outline-button" disabled={w.busy||w.uncertain} onClick={()=>void w.newChat()}><Plus size={16}/>创建对话</button>:<div className="assistant-suggestions">{suggestions.map(s=><button key={s.label} onClick={()=>void submitMessage(s.message)} disabled={blocked}>{s.label}<ArrowUp size={16}/></button>)}</div>}</div>}
-        {w.chat?.messages.map((item,i)=>item.role==='tool'?<details className="tool-receipt" key={item.id||i}><summary>工具结果 · 查看详情</summary><small>{item.name}</small><pre>{item.text}</pre></details>:<article className={`assistant-message ${item.role==='human'?'assistant-message-user':'assistant-message-agent'}`} key={item.id||i}>{item.role!=='human'&&<><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{ASSISTANT_NAME}：</span></>}<p>{item.text}</p></article>)}
+        {w.chat?.messages.map((item,i)=>item.role==='tool'&&preferenceProposal(item)?<PreferenceReceipt key={item.id||i} proposal={preferenceProposal(item)!} active={i===activeProposal} blocked={Boolean(blocked)} onConfirm={submitMessage}/>:item.role==='tool'?<details className="tool-receipt" key={item.id||i}><summary>工具结果 · 查看详情</summary><small>{item.name}</small><pre>{item.text}</pre></details>:<article className={`assistant-message ${item.role==='human'?'assistant-message-user':'assistant-message-agent'}`} key={item.id||i}>{item.role!=='human'&&<><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{ASSISTANT_NAME}：</span></>}<p>{item.role==='human'&&/^confirm preference [a-f0-9]{20}$/.test(item.text)?'确认保存偏好变更':item.role==='human'&&item.text==='cancel preference change'?'暂不保存偏好变更':item.text}</p></article>)}
         {task?.phase==='preview_ready'&&<p className="assistant-preview-status" role="status">预览尚未保存。请在探索页面检查要求后，明确确认保存申请。</p>}
         {savedId&&<div className="assistant-outcome"><strong>已保存申请</strong><button className="outline-button" onClick={()=>{w.selectApplication(savedId);onOpenApplication()}}>查看已保存的申请</button></div>}
         {w.busy&&<div className="assistant-typing" role="status"><span className="loading-dot"/><span>正在处理请求…</span></div>}

@@ -10,6 +10,10 @@ from study_abroad.domain.profile import (
 from study_abroad.domain.workflow import ConfirmedFact, Document
 from study_abroad.infrastructure.persistence.models import WorkspaceProfileRow
 
+PREFERENCE_FIELDS = frozenset(
+    {"degree_goal", "subject_goal", "destinations", "intake_goal", "study_preferences", "budget"}
+)
+
 PROFILE_FACT_KEYS = {f"profile.{key}" for key in ProfileFields.model_fields}
 
 
@@ -83,6 +87,49 @@ class BrowserProfile:
             profile.confirmed_at = service.clock()
             store_profile(tx, profile)
             return self._view(profile, tx)
+
+    def preferences(self, fields=None):
+        """Read only requested confirmed preferences, without private facts or originals."""
+        selected = PREFERENCE_FIELDS if fields is None else set(fields)
+        if not selected <= PREFERENCE_FIELDS:
+            raise ChatError("invalid_preference", "Only reusable study preferences are available.")
+        if not self.workspace.applications.path.exists():
+            profile = ManualProfile()
+        else:
+            with (
+                self.workspace.workflow() as service,
+                service.records.transaction(write=False) as tx,
+            ):
+                profile = read_profile(tx)
+        values = profile.fields.model_dump(mode="json")
+        return {
+            "version": profile.version,
+            "fields": {key: values[key] for key in sorted(selected)},
+            "confirmed_at": profile.confirmed_at.isoformat() if profile.confirmed_at else None,
+            "provenance": {"source": "applicant_confirmed_workspace_profile", "scope": "private"},
+        }
+
+    def patch_preferences(self, patch, expected_version):
+        """Partial confirmed edit; application snapshots and applicant facts are untouched."""
+        if not patch or not set(patch) <= PREFERENCE_FIELDS:
+            raise ChatError("invalid_preference", "Choose specific reusable study preferences.")
+        with (
+            self.workspace.workflow(initialize=True) as service,
+            service.records.transaction() as tx,
+        ):
+            profile = read_profile(tx)
+            require_version(profile, expected_version)
+            values = profile.fields.model_dump(mode="json")
+            profile.fields = ProfileFields.model_validate({**values, **patch})
+            profile.version += 1
+            profile.confirmed_at = service.clock()
+            store_profile(tx, profile)
+            return {
+                "version": profile.version,
+                "changed_fields": sorted(patch),
+                "confirmed_at": profile.confirmed_at.isoformat(),
+                "application_snapshots_changed": False,
+            }
 
     def attach(self, document_id, document_version, expected_version):
         with (

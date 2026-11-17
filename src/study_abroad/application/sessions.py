@@ -33,6 +33,7 @@ class ChatSessions:
         interrupt_after: list[str] | None = None,
         tracing=None,
         preparation_tasks=None,
+        preference_context=None,
     ):
         self.store = SessionStore(directory)
         self.model = model
@@ -43,6 +44,7 @@ class ChatSessions:
         self.interrupt_after = interrupt_after
         self.tracing = tracing
         self.preparation_tasks = preparation_tasks
+        self.preference_context = preference_context
 
     def create(self, title="New chat", *, cloud_consent=False):
         return self.store.create(
@@ -90,6 +92,7 @@ class ChatSessions:
                 private_sidecars(path)
                 graph = build_chat_graph(
                     model=self.model,
+                    preference_context=self.preference_context,
                     tools=self.tools,
                     checkpointer=saver,
                     stop_requested=lambda: self._stop_requested(identifier),

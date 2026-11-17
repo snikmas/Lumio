@@ -33,8 +33,10 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
     rt = runtime(tmp_path)
     with client(rt) as c:
         data = c.get("/api/catalogue").json()["data"]
-        assert len(data["entries"]) == 2
-        assert "one Manchester programme" in data["coverage"]
+        assert len(data["entries"]) == 25
+        assert data["total_count"] >= 56
+        assert data["next_offset"] == 25
+        assert "50 universities" in data["coverage"]
         assert not data["preparation"]["available"]
         assert data["preparation"]["mode"] == "fixture"
         programme = c.get(f"/api/catalogue/{PROGRAMME_ID}").json()["data"]
@@ -51,13 +53,14 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
         assert award["catalogue"]["funding_state"] == "partial_tuition"
         assert award["scholarship"]["benefits"][0]["tuition_percent"] == "10"
         assert award["scholarship"]["consideration_state"] == "unassessed"
-        assert c.get("/api/catalogue?funding=full_tuition").json()["data"]["entries"] == []
-        assert c.get("/api/catalogue?country=Australia").json()["data"]["entries"] == []
-        assert c.get("/api/catalogue?qualification=bachelor").json()["data"]["entries"] == []
+        tuition_only = c.get("/api/catalogue?funding=full_tuition").json()["data"]["entries"]
+        assert [item["name"] for item in tuition_only] == ["KTH Scholarship"]
+        assert c.get("/api/catalogue?country=Australia").json()["data"]["entries"]
+        assert c.get("/api/catalogue?qualification=bachelor").json()["data"]["entries"]
         assert len(c.get("/api/catalogue?q=Alumni").json()["data"]["entries"]) == 2
         assert (
             len(c.get("/api/catalogue?kind=programme&subject=Computer").json()["data"]["entries"])
-            == 1
+            >= 1
         )
         university = c.get(f"/api/catalogue/universities/{UNIVERSITY_ID}").json()["data"]
         assert university["programme_ids"] == [str(PROGRAMME_ID)]

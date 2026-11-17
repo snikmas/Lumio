@@ -1,0 +1,1527 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "key": "oxford",
+      "name": "University of Oxford",
+      "country": "United Kingdom",
+      "city": "Oxford",
+      "official_domain": "ox.ac.uk",
+      "official_url": "https://ox.ac.uk/",
+      "programme_directory_url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history",
+      "admissions_url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history",
+      "programme_key": "oxford:bachelor:selected-route",
+      "programme": "BA History",
+      "qualification": "bachelor",
+      "subject": "History",
+      "programme_source": {
+        "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies BA History as a bachelor programme in History. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "cambridge",
+      "name": "University of Cambridge",
+      "country": "United Kingdom",
+      "city": "Cambridge",
+      "official_domain": "cam.ac.uk",
+      "official_url": "https://cam.ac.uk/",
+      "programme_directory_url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons",
+      "admissions_url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons",
+      "programme_key": "cambridge:bachelor:selected-route",
+      "programme": "BA (Hons) Economics",
+      "qualification": "bachelor",
+      "subject": "Economics",
+      "programme_source": {
+        "url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies BA (Hons) Economics as a bachelor programme in Economics. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.undergraduate.study.cam.ac.uk/fees-funding",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "ucl",
+      "name": "University College London",
+      "country": "United Kingdom",
+      "city": "London",
+      "official_domain": "ucl.ac.uk",
+      "official_url": "https://ucl.ac.uk/",
+      "programme_directory_url": "https://www.ucl.ac.uk/prospective-students/undergraduate/degrees",
+      "admissions_url": "https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/mechanical-engineering-beng",
+      "programme_key": "ucl:bachelor:selected-route",
+      "programme": "Mechanical Engineering BEng",
+      "qualification": "bachelor",
+      "subject": "Mechanical Engineering",
+      "programme_source": {
+        "url": "https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/mechanical-engineering-beng",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Mechanical Engineering BEng as a bachelor programme in Mechanical Engineering. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.ucl.ac.uk/scholarships/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "directory",
+      "funding_resource_kind": "directory",
+      "directory_source": {
+        "url": "https://www.ucl.ac.uk/prospective-students/undergraduate/degrees",
+        "summary": "Maintainer paraphrase (not a quotation): official searchable programme directory; additional programmes were not imported.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      }
+    },
+    {
+      "key": "edinburgh",
+      "name": "The University of Edinburgh",
+      "country": "United Kingdom",
+      "city": "Edinburgh",
+      "official_domain": "ed.ac.uk",
+      "official_url": "https://ed.ac.uk/",
+      "programme_directory_url": "https://study.ed.ac.uk/programmes/undergraduate/370-psychology",
+      "admissions_url": "https://study.ed.ac.uk/programmes/undergraduate/370-psychology",
+      "programme_key": "edinburgh:bachelor:selected-route",
+      "programme": "Psychology BSc (Hons)",
+      "qualification": "bachelor",
+      "subject": "Psychology",
+      "programme_source": {
+        "url": "https://study.ed.ac.uk/programmes/undergraduate/370-psychology",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Psychology BSc (Hons) as a bachelor programme in Psychology. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://registryservices.ed.ac.uk/student-funding/a-z-prospective",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "sheffield",
+      "name": "The University of Sheffield",
+      "country": "United Kingdom",
+      "city": "Sheffield",
+      "official_domain": "sheffield.ac.uk",
+      "official_url": "https://sheffield.ac.uk/",
+      "programme_directory_url": "https://sheffield.ac.uk/undergraduate/courses",
+      "admissions_url": "https://sheffield.ac.uk/undergraduate/courses/2027/biological-sciences-bsc",
+      "programme_key": "sheffield:bachelor:selected-route",
+      "programme": "Biological Sciences BSc",
+      "qualification": "bachelor",
+      "subject": "Biological Sciences",
+      "programme_source": {
+        "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biological-sciences-bsc",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Biological Sciences BSc as a bachelor programme in Biological Sciences. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biological-sciences-bsc",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "directory",
+      "funding_resource_kind": "programme_page",
+      "directory_source": {
+        "url": "https://sheffield.ac.uk/undergraduate/courses",
+        "summary": "Maintainer paraphrase (not a quotation): official searchable programme directory; additional programmes were not imported.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      }
+    },
+    {
+      "key": "southampton",
+      "name": "University of Southampton",
+      "country": "United Kingdom",
+      "city": "Southampton",
+      "official_domain": "southampton.ac.uk",
+      "official_url": "https://southampton.ac.uk/",
+      "programme_directory_url": "https://www.southampton.ac.uk/courses",
+      "admissions_url": "https://www.southampton.ac.uk/courses/nursing-adult-degree-bsc",
+      "programme_key": "southampton:bachelor:selected-route",
+      "programme": "Nursing (Adult) BSc",
+      "qualification": "bachelor",
+      "subject": "Nursing",
+      "programme_source": {
+        "url": "https://www.southampton.ac.uk/courses/nursing-adult-degree-bsc",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Nursing (Adult) BSc as a bachelor programme in Nursing. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://cdn.southampton.ac.uk/study/fees-funding/undergraduate/scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "directory",
+      "funding_resource_kind": "directory",
+      "directory_source": {
+        "url": "https://www.southampton.ac.uk/courses",
+        "summary": "Maintainer paraphrase (not a quotation): official searchable programme directory; additional programmes were not imported.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      }
+    },
+    {
+      "key": "glasgow",
+      "name": "University of Glasgow",
+      "country": "United Kingdom",
+      "city": "Glasgow",
+      "official_domain": "gla.ac.uk",
+      "official_url": "https://gla.ac.uk/",
+      "programme_directory_url": "https://www.gla.ac.uk/postgraduate/taught/publichealth/?code=MED5334P",
+      "admissions_url": "https://www.gla.ac.uk/postgraduate/taught/publichealth/?code=MED5334P",
+      "programme_key": "glasgow:master:selected-route",
+      "programme": "Public Health MPH",
+      "qualification": "master",
+      "subject": "Public Health",
+      "programme_source": {
+        "url": "https://www.gla.ac.uk/postgraduate/taught/publichealth/?code=MED5334P",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Public Health MPH as a master programme in Public Health. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.gla.ac.uk/scholarships/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "bristol",
+      "name": "University of Bristol",
+      "country": "United Kingdom",
+      "city": "Bristol",
+      "official_domain": "bristol.ac.uk",
+      "official_url": "https://bristol.ac.uk/",
+      "programme_directory_url": "https://www.bristol.ac.uk/study/postgraduate/research/",
+      "admissions_url": "https://www.bristol.ac.uk/study/postgraduate/research/education-flexible/",
+      "programme_key": "bristol:phd:selected-route",
+      "programme": "PhD Education (Flexible)",
+      "qualification": "phd",
+      "subject": "Education",
+      "programme_source": {
+        "url": "https://www.bristol.ac.uk/study/postgraduate/research/education-flexible/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies PhD Education (Flexible) as a phd programme in Education. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.bristol.ac.uk/study/postgraduate/research/about-research-degrees/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "directory",
+      "funding_resource_kind": "funding_overview",
+      "directory_source": {
+        "url": "https://www.bristol.ac.uk/study/postgraduate/research/",
+        "summary": "Maintainer paraphrase (not a quotation): official searchable programme directory; additional programmes were not imported.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      }
+    },
+    {
+      "key": "leeds",
+      "name": "University of Leeds",
+      "country": "United Kingdom",
+      "city": "Leeds",
+      "official_domain": "leeds.ac.uk",
+      "official_url": "https://leeds.ac.uk/",
+      "programme_directory_url": "https://courses.leeds.ac.uk/",
+      "admissions_url": "https://courses.leeds.ac.uk/3314/environmental-science-bsc",
+      "programme_key": "leeds:bachelor:selected-route",
+      "programme": "Environmental Science BSc",
+      "qualification": "bachelor",
+      "subject": "Environmental Science",
+      "programme_source": {
+        "url": "https://courses.leeds.ac.uk/3314/environmental-science-bsc",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Environmental Science BSc as a bachelor programme in Environmental Science. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.leeds.ac.uk/scholarship/35/environment-undergraduate-bursary",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "directory",
+      "funding_resource_kind": "award_page",
+      "directory_source": {
+        "url": "https://courses.leeds.ac.uk/",
+        "summary": "Maintainer paraphrase (not a quotation): official searchable programme directory; additional programmes were not imported.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      }
+    },
+    {
+      "key": "liverpool",
+      "name": "University of Liverpool",
+      "country": "United Kingdom",
+      "city": "Liverpool",
+      "official_domain": "liverpool.ac.uk",
+      "official_url": "https://liverpool.ac.uk/",
+      "programme_directory_url": "https://www.liverpool.ac.uk/courses/undergraduate",
+      "admissions_url": "https://www.liverpool.ac.uk/courses/architecture-ba-hons/2027",
+      "programme_key": "liverpool:bachelor:selected-route",
+      "programme": "Architecture BA (Hons)",
+      "qualification": "bachelor",
+      "subject": "Architecture",
+      "programme_source": {
+        "url": "https://www.liverpool.ac.uk/courses/architecture-ba-hons/2027",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Architecture BA (Hons) as a bachelor programme in Architecture. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.liverpool.ac.uk/architecture/study-with-us/bursaries/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "directory",
+      "funding_resource_kind": "funding_overview",
+      "directory_source": {
+        "url": "https://www.liverpool.ac.uk/courses/undergraduate",
+        "summary": "Maintainer paraphrase (not a quotation): official searchable programme directory; additional programmes were not imported.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      }
+    },
+    {
+      "key": "nottingham",
+      "name": "University of Nottingham",
+      "country": "United Kingdom",
+      "city": "Nottingham",
+      "official_domain": "nottingham.ac.uk",
+      "official_url": "https://nottingham.ac.uk/",
+      "programme_directory_url": "https://www.nottingham.ac.uk/chemistry/documents/phd-opportunities-2026-27.pdf",
+      "admissions_url": "https://www.nottingham.ac.uk/chemistry/documents/phd-opportunities-2026-27.pdf",
+      "programme_key": "nottingham:phd:selected-route",
+      "programme": "Chemistry PhD",
+      "qualification": "phd",
+      "subject": "Chemistry",
+      "programme_source": {
+        "url": "https://www.nottingham.ac.uk/chemistry/documents/phd-opportunities-2026-27.pdf",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Chemistry PhD as a phd programme in Chemistry. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://jobs.nottingham.ac.uk/vacancies.aspx?cat=599&type=10",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Main programme host blocked automated page retrieval. Official 2026/27 Chemistry recruitment PDF supplied programme identity; official jobs site supplied funding resources.",
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_brochure",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "melbourne",
+      "name": "The University of Melbourne",
+      "country": "Australia",
+      "city": "Melbourne",
+      "official_domain": "unimelb.edu.au",
+      "official_url": "https://unimelb.edu.au/",
+      "programme_directory_url": "https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-arts",
+      "admissions_url": "https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-arts",
+      "programme_key": "melbourne:bachelor:selected-route",
+      "programme": "Bachelor of Arts",
+      "qualification": "bachelor",
+      "subject": "Arts, Humanities and Social Sciences",
+      "programme_source": {
+        "url": "https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-arts",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Arts as a bachelor programme in Arts, Humanities and Social Sciences. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://arts.unimelb.edu.au/scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "sydney",
+      "name": "The University of Sydney",
+      "country": "Australia",
+      "city": "Sydney",
+      "official_domain": "sydney.edu.au",
+      "official_url": "https://sydney.edu.au/",
+      "programme_directory_url": "https://www.sydney.edu.au/courses/courses/uc/bachelor-of-science.html",
+      "admissions_url": "https://www.sydney.edu.au/courses/courses/uc/bachelor-of-science.html",
+      "programme_key": "sydney:bachelor:selected-route",
+      "programme": "Bachelor of Science",
+      "qualification": "bachelor",
+      "subject": "Science",
+      "programme_source": {
+        "url": "https://www.sydney.edu.au/courses/courses/uc/bachelor-of-science.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Science as a bachelor programme in Science. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.sydney.edu.au/scholarships/domestic/bachelors-honours/faculty/science.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "unsw",
+      "name": "UNSW Sydney",
+      "country": "Australia",
+      "city": "Sydney",
+      "official_domain": "unsw.edu.au",
+      "official_url": "https://unsw.edu.au/",
+      "programme_directory_url": "https://www.unsw.edu.au/study/undergraduate/bachelor-of-engineering-honours",
+      "admissions_url": "https://www.unsw.edu.au/study/undergraduate/bachelor-of-engineering-honours",
+      "programme_key": "unsw:bachelor:selected-route",
+      "programme": "Bachelor of Engineering (Honours)",
+      "qualification": "bachelor",
+      "subject": "Engineering",
+      "programme_source": {
+        "url": "https://www.unsw.edu.au/study/undergraduate/bachelor-of-engineering-honours",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Engineering (Honours) as a bachelor programme in Engineering. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.unsw.edu.au/engineering/study-with-us/scholarships/undergraduate-scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "monash",
+      "name": "Monash University",
+      "country": "Australia",
+      "city": "Melbourne",
+      "official_domain": "monash.edu",
+      "official_url": "https://monash.edu/",
+      "programme_directory_url": "https://www.monash.edu/study/courses/find-a-course/law-0069",
+      "admissions_url": "https://www.monash.edu/study/courses/find-a-course/law-0069",
+      "programme_key": "monash:phd:selected-route",
+      "programme": "Doctor of Philosophy in Law",
+      "qualification": "phd",
+      "subject": "Law",
+      "programme_source": {
+        "url": "https://www.monash.edu/study/courses/find-a-course/law-0069",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Doctor of Philosophy in Law as a phd programme in Law. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.monash.edu/law/future-students/research-degrees/scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "queensland",
+      "name": "The University of Queensland",
+      "country": "Australia",
+      "city": "Brisbane",
+      "official_domain": "uq.edu.au",
+      "official_url": "https://uq.edu.au/",
+      "programme_directory_url": "https://study.uq.edu.au/study-options/programs/master-public-health-5760?year=2027",
+      "admissions_url": "https://study.uq.edu.au/study-options/programs/master-public-health-5760?year=2027",
+      "programme_key": "queensland:master:selected-route",
+      "programme": "Master of Public Health",
+      "qualification": "master",
+      "subject": "Public Health",
+      "programme_source": {
+        "url": "https://study.uq.edu.au/study-options/programs/master-public-health-5760?year=2027",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Master of Public Health as a master programme in Public Health. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://scholarships.uq.edu.au/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "anu",
+      "name": "The Australian National University",
+      "country": "Australia",
+      "city": "Canberra",
+      "official_domain": "anu.edu.au",
+      "official_url": "https://anu.edu.au/",
+      "programme_directory_url": "https://programsandcourses.anu.edu.au/2027/program/7706XMCOMP",
+      "admissions_url": "https://programsandcourses.anu.edu.au/2027/program/7706XMCOMP",
+      "programme_key": "anu:master:selected-route",
+      "programme": "Master of Computing",
+      "qualification": "master",
+      "subject": "Computing",
+      "programme_source": {
+        "url": "https://programsandcourses.anu.edu.au/2027/program/7706XMCOMP",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Master of Computing as a master programme in Computing. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://study.anu.edu.au/scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "deakin",
+      "name": "Deakin University",
+      "country": "Australia",
+      "city": null,
+      "official_domain": "deakin.edu.au",
+      "official_url": "https://deakin.edu.au/",
+      "programme_directory_url": "https://www.deakin.edu.au/course/bachelor-nursing",
+      "admissions_url": "https://www.deakin.edu.au/course/bachelor-nursing",
+      "programme_key": "deakin:bachelor:selected-route",
+      "programme": "Bachelor of Nursing",
+      "qualification": "bachelor",
+      "subject": "Nursing",
+      "programme_source": {
+        "url": "https://www.deakin.edu.au/course/bachelor-nursing",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Nursing as a bachelor programme in Nursing. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.deakin.edu.au/course/bachelor-nursing",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "programme_page"
+    },
+    {
+      "key": "auckland",
+      "name": "University of Auckland",
+      "country": "New Zealand",
+      "city": "Auckland",
+      "official_domain": "auckland.ac.nz",
+      "official_url": "https://auckland.ac.nz/",
+      "programme_directory_url": "https://study.auckland.ac.nz/ords/r/uoa/catalogue/Program?p5_code=BCom",
+      "admissions_url": "https://study.auckland.ac.nz/ords/r/uoa/catalogue/Program?p5_code=BCom",
+      "programme_key": "auckland:bachelor:selected-route",
+      "programme": "Bachelor of Commerce",
+      "qualification": "bachelor",
+      "subject": "Commerce",
+      "programme_source": {
+        "url": "https://study.auckland.ac.nz/ords/r/uoa/catalogue/Program?p5_code=BCom",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Commerce as a bachelor programme in Commerce. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.auckland.ac.nz/en/business/about-business-school/isom/scholarships-awards/undergraduate.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "otago",
+      "name": "University of Otago",
+      "country": "New Zealand",
+      "city": "Dunedin",
+      "official_domain": "otago.ac.nz",
+      "official_url": "https://otago.ac.nz/",
+      "programme_directory_url": "https://www.otago.ac.nz/pharmacy/study-pharmacology/postgraduate/phd",
+      "admissions_url": "https://www.otago.ac.nz/pharmacy/study-pharmacology/postgraduate/phd",
+      "programme_key": "otago:phd:selected-route",
+      "programme": "PhD Pharmacology",
+      "qualification": "phd",
+      "subject": "Pharmacology",
+      "programme_source": {
+        "url": "https://www.otago.ac.nz/pharmacy/study-pharmacology/postgraduate/phd",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies PhD Pharmacology as a phd programme in Pharmacology. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.otago.ac.nz/courses/scholarships/university-of-otago-doctoral-scholarship",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Doctoral funding page announces a review of the scholarship programme; do not assume the displayed award remains available for a new intake.",
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "award_page"
+    },
+    {
+      "key": "massey",
+      "name": "Massey University",
+      "country": "New Zealand",
+      "city": null,
+      "official_domain": "massey.ac.nz",
+      "official_url": "https://massey.ac.nz/",
+      "programme_directory_url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-veterinary-science-pre-selection-UBVSP/",
+      "admissions_url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-veterinary-science-pre-selection-UBVSP/",
+      "programme_key": "massey:bachelor:selected-route",
+      "programme": "Bachelor of Veterinary Science Pre-Selection",
+      "qualification": "bachelor",
+      "subject": "Veterinary Science",
+      "programme_source": {
+        "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-veterinary-science-pre-selection-UBVSP/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Veterinary Science Pre-Selection as a bachelor programme in Veterinary Science. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.massey.ac.nz/study/scholarships-and-awards/hunterville-vet-club-veterinary-scholarship/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Pre-selection is a selection pathway; entry to the professional veterinary phase is not guaranteed.",
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "award_page"
+    },
+    {
+      "key": "ubc",
+      "name": "The University of British Columbia",
+      "country": "Canada",
+      "city": "Vancouver",
+      "official_domain": "ubc.ca",
+      "official_url": "https://ubc.ca/",
+      "programme_directory_url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-public-policy-global-affairs",
+      "admissions_url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-public-policy-global-affairs",
+      "programme_key": "ubc:master:selected-route",
+      "programme": "Master of Public Policy and Global Affairs",
+      "qualification": "master",
+      "subject": "Public Policy",
+      "programme_source": {
+        "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-public-policy-global-affairs",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Master of Public Policy and Global Affairs as a master programme in Public Policy. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://sppga.ubc.ca/master-public-policy-global-affairs/tuition-funding/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "mcgill",
+      "name": "McGill University",
+      "country": "Canada",
+      "city": "Montreal",
+      "official_domain": "mcgill.ca",
+      "official_url": "https://mcgill.ca/",
+      "programme_directory_url": "https://www.mcgill.ca/biology/undergraduate/undergraduate-programs",
+      "admissions_url": "https://www.mcgill.ca/biology/undergraduate/undergraduate-programs",
+      "programme_key": "mcgill:bachelor:selected-route",
+      "programme": "BSc Major Biology",
+      "qualification": "bachelor",
+      "subject": "Biology",
+      "programme_source": {
+        "url": "https://www.mcgill.ca/biology/undergraduate/undergraduate-programs",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies BSc Major Biology as a bachelor programme in Biology. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.mcgill.ca/studentaid/scholarships-aid/future-undergrads",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "toronto",
+      "name": "University of Toronto",
+      "country": "Canada",
+      "city": "Toronto",
+      "official_domain": "utoronto.ca",
+      "official_url": "https://utoronto.ca/",
+      "programme_directory_url": "https://www.sgs.utoronto.ca/programs/psychology/",
+      "admissions_url": "https://www.sgs.utoronto.ca/programs/psychology/",
+      "programme_key": "toronto:phd:selected-route",
+      "programme": "PhD Psychology",
+      "qualification": "phd",
+      "subject": "Psychology",
+      "programme_source": {
+        "url": "https://www.sgs.utoronto.ca/programs/psychology/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies PhD Psychology as a phd programme in Psychology. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.sgs.utoronto.ca/awards-funding/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "alberta",
+      "name": "University of Alberta",
+      "country": "Canada",
+      "city": "Edmonton",
+      "official_domain": "ualberta.ca",
+      "official_url": "https://ualberta.ca/",
+      "programme_directory_url": "https://www.ualberta.ca/en/graduate-programs/master-of-public-health-course-based.html",
+      "admissions_url": "https://www.ualberta.ca/en/graduate-programs/master-of-public-health-course-based.html",
+      "programme_key": "alberta:master:selected-route",
+      "programme": "Master of Public Health (course-based)",
+      "qualification": "master",
+      "subject": "Public Health",
+      "programme_source": {
+        "url": "https://www.ualberta.ca/en/graduate-programs/master-of-public-health-course-based.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Master of Public Health (course-based) as a master programme in Public Health. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.ualberta.ca/en/graduate-programs/master-of-public-health-course-based.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "programme_page"
+    },
+    {
+      "key": "waterloo",
+      "name": "University of Waterloo",
+      "country": "Canada",
+      "city": "Waterloo",
+      "official_domain": "uwaterloo.ca",
+      "official_url": "https://uwaterloo.ca/",
+      "programme_directory_url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/social-and-ecological-sustainability-master-environmental",
+      "admissions_url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/social-and-ecological-sustainability-master-environmental",
+      "programme_key": "waterloo:master:selected-route",
+      "programme": "Master of Environmental Studies in Social and Ecological Sustainability",
+      "qualification": "master",
+      "subject": "Environmental Studies",
+      "programme_source": {
+        "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/social-and-ecological-sustainability-master-environmental",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Master of Environmental Studies in Social and Ecological Sustainability as a master programme in Environmental Studies. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://uwaterloo.ca/future-graduate-students/funding",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "ottawa",
+      "name": "University of Ottawa",
+      "country": "Canada",
+      "city": "Ottawa",
+      "official_domain": "uottawa.ca",
+      "official_url": "https://uottawa.ca/",
+      "programme_directory_url": "https://catalogue.uottawa.ca/en/graduate/doctorate-philosophy-history/",
+      "admissions_url": "https://catalogue.uottawa.ca/en/graduate/doctorate-philosophy-history/",
+      "programme_key": "ottawa:phd:selected-route",
+      "programme": "Doctorate in Philosophy History",
+      "qualification": "phd",
+      "subject": "History",
+      "programme_source": {
+        "url": "https://catalogue.uottawa.ca/en/graduate/doctorate-philosophy-history/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Doctorate in Philosophy History as a phd programme in History. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.uottawa.ca/faculty-arts/history/funding",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "princeton",
+      "name": "Princeton University",
+      "country": "United States",
+      "city": "Princeton",
+      "official_domain": "princeton.edu",
+      "official_url": "https://princeton.edu/",
+      "programme_directory_url": "https://gradschool.princeton.edu/academics/degrees-requirements/fields-study/mathematics",
+      "admissions_url": "https://gradschool.princeton.edu/academics/degrees-requirements/fields-study/mathematics",
+      "programme_key": "princeton:phd:selected-route",
+      "programme": "PhD Mathematics",
+      "qualification": "phd",
+      "subject": "Mathematics",
+      "programme_source": {
+        "url": "https://gradschool.princeton.edu/academics/degrees-requirements/fields-study/mathematics",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies PhD Mathematics as a phd programme in Mathematics. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://gradschool.princeton.edu/financial-support",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "berkeley",
+      "name": "University of California, Berkeley",
+      "country": "United States",
+      "city": "Berkeley",
+      "official_domain": "berkeley.edu",
+      "official_url": "https://berkeley.edu/",
+      "programme_directory_url": "https://grad.berkeley.edu/program/astrophysics-phd/",
+      "admissions_url": "https://grad.berkeley.edu/program/astrophysics-phd/",
+      "programme_key": "berkeley:phd:selected-route",
+      "programme": "Astrophysics PhD",
+      "qualification": "phd",
+      "subject": "Astrophysics",
+      "programme_source": {
+        "url": "https://grad.berkeley.edu/program/astrophysics-phd/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Astrophysics PhD as a phd programme in Astrophysics. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "harvard",
+      "name": "Harvard University",
+      "country": "United States",
+      "city": "Boston",
+      "official_domain": "harvard.edu",
+      "official_url": "https://harvard.edu/",
+      "programme_directory_url": "https://hsph.harvard.edu/program/mph-global-health/",
+      "admissions_url": "https://hsph.harvard.edu/program/mph-global-health/",
+      "programme_key": "harvard:master:selected-route",
+      "programme": "Master of Public Health in Global Health",
+      "qualification": "master",
+      "subject": "Global Health",
+      "programme_source": {
+        "url": "https://hsph.harvard.edu/program/mph-global-health/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Master of Public Health in Global Health as a master programme in Global Health. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "indiana",
+      "name": "Indiana University Bloomington",
+      "country": "United States",
+      "city": "Bloomington",
+      "official_domain": "indiana.edu",
+      "official_url": "https://indiana.edu/",
+      "programme_directory_url": "https://music.indiana.edu/degrees-programs/areas-of-study/music-business.html",
+      "admissions_url": "https://music.indiana.edu/degrees-programs/areas-of-study/music-business.html",
+      "programme_key": "indiana:bachelor:selected-route",
+      "programme": "Bachelor of Science in Music Business",
+      "qualification": "bachelor",
+      "subject": "Music Business",
+      "programme_source": {
+        "url": "https://music.indiana.edu/degrees-programs/areas-of-study/music-business.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Science in Music Business as a bachelor programme in Music Business. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.music.indiana.edu/admissions/financial-aid-costs/index.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "wisconsin",
+      "name": "University of Wisconsin-Madison",
+      "country": "United States",
+      "city": "Madison",
+      "official_domain": "wisc.edu",
+      "official_url": "https://wisc.edu/",
+      "programme_directory_url": "https://guide.wisc.edu/graduate/curriculum-instruction/curriculum-instruction-phd/index.html",
+      "admissions_url": "https://guide.wisc.edu/graduate/curriculum-instruction/curriculum-instruction-phd/index.html",
+      "programme_key": "wisconsin:phd:selected-route",
+      "programme": "Curriculum and Instruction PhD",
+      "qualification": "phd",
+      "subject": "Education",
+      "programme_source": {
+        "url": "https://guide.wisc.edu/graduate/curriculum-instruction/curriculum-instruction-phd/index.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Curriculum and Instruction PhD as a phd programme in Education. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://grad.wisc.edu/funding/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "boston",
+      "name": "Boston University",
+      "country": "United States",
+      "city": "Boston",
+      "official_domain": "bu.edu",
+      "official_url": "https://bu.edu/",
+      "programme_directory_url": "https://www.bu.edu/academics/cas/programs/psychology/ba/",
+      "admissions_url": "https://www.bu.edu/academics/cas/programs/psychology/ba/",
+      "programme_key": "boston:bachelor:selected-route",
+      "programme": "BA in Psychology",
+      "qualification": "bachelor",
+      "subject": "Psychology",
+      "programme_source": {
+        "url": "https://www.bu.edu/academics/cas/programs/psychology/ba/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies BA in Psychology as a bachelor programme in Psychology. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.bu.edu/finaid/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "eth-zurich",
+      "name": "ETH Zurich",
+      "country": "Switzerland",
+      "city": "Zurich",
+      "official_domain": "ethz.ch",
+      "official_url": "https://ethz.ch/",
+      "programme_directory_url": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/environmental-sciences.html",
+      "admissions_url": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/environmental-sciences.html",
+      "programme_key": "eth-zurich:master:selected-route",
+      "programme": "MSc Environmental Sciences",
+      "qualification": "master",
+      "subject": "Environmental Sciences",
+      "programme_source": {
+        "url": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/environmental-sciences.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies MSc Environmental Sciences as a master programme in Environmental Sciences. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://usys.ethz.ch/en/news-events/news/archive/2026/10/esop-scholarships-2026-awarded.html",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "epfl",
+      "name": "EPFL",
+      "country": "Switzerland",
+      "city": "Lausanne",
+      "official_domain": "epfl.ch",
+      "official_url": "https://epfl.ch/",
+      "programme_directory_url": "https://www.epfl.ch/education/master/wp-content/uploads/2018/08/ENAC_ARCHI_MA.pdf",
+      "admissions_url": "https://www.epfl.ch/education/master/wp-content/uploads/2018/08/ENAC_ARCHI_MA.pdf",
+      "programme_key": "epfl:master:selected-route",
+      "programme": "MSc Architecture",
+      "qualification": "master",
+      "subject": "Architecture",
+      "programme_source": {
+        "url": "https://www.epfl.ch/education/master/wp-content/uploads/2018/08/ENAC_ARCHI_MA.pdf",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies MSc Architecture as a master programme in Architecture. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Programme identity comes from an official programme brochure; current intake and admissions status require checking."
+      ],
+      "programme_resource_kind": "programme_brochure",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "delft",
+      "name": "Delft University of Technology",
+      "country": "Netherlands",
+      "city": "Delft",
+      "official_domain": "tudelft.nl",
+      "official_url": "https://tudelft.nl/",
+      "programme_directory_url": "https://www.tudelft.nl/en/education/programmes/masters/ae/msc-aerospace-engineering/admission-and-application",
+      "admissions_url": "https://www.tudelft.nl/en/education/programmes/masters/ae/msc-aerospace-engineering/admission-and-application",
+      "programme_key": "delft:master:selected-route",
+      "programme": "MSc Aerospace Engineering",
+      "qualification": "master",
+      "subject": "Aerospace Engineering",
+      "programme_source": {
+        "url": "https://www.tudelft.nl/en/education/programmes/masters/ae/msc-aerospace-engineering/admission-and-application",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies MSc Aerospace Engineering as a master programme in Aerospace Engineering. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.tudelft.nl/en/education/programmes/masters/ae/msc-aerospace-engineering/frequently-asked-questions",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "aalto",
+      "name": "Aalto University",
+      "country": "Finland",
+      "city": "Espoo",
+      "official_domain": "aalto.fi",
+      "official_url": "https://aalto.fi/",
+      "programme_directory_url": "https://www.aalto.fi/en/study-at-aalto/admission-to-bachelors-programme-in-design-and-media-bachelor-and-master-of-arts-3-yrs-2-yrs",
+      "admissions_url": "https://www.aalto.fi/en/study-at-aalto/admission-to-bachelors-programme-in-design-and-media-bachelor-and-master-of-arts-3-yrs-2-yrs",
+      "programme_key": "aalto:bachelor:selected-route",
+      "programme": "Bachelor of Arts in Design and Media",
+      "qualification": "bachelor",
+      "subject": "Design and Media",
+      "programme_source": {
+        "url": "https://www.aalto.fi/en/study-at-aalto/admission-to-bachelors-programme-in-design-and-media-bachelor-and-master-of-arts-3-yrs-2-yrs",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Arts in Design and Media as a bachelor programme in Design and Media. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.aalto.fi/en/study-at-aalto/admission-to-bachelors-programme-in-design-and-media-bachelor-and-master-of-arts-3-yrs-2-yrs",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "programme_page"
+    },
+    {
+      "key": "kth",
+      "name": "KTH Royal Institute of Technology",
+      "country": "Sweden",
+      "city": "Stockholm",
+      "official_domain": "kth.se",
+      "official_url": "https://kth.se/",
+      "programme_directory_url": "https://www.kth.se/en/studies/master/environomical-pathways-for-sustainable-energy-systems",
+      "admissions_url": "https://www.kth.se/en/studies/master/environomical-pathways-for-sustainable-energy-systems",
+      "programme_key": "kth:master:selected-route",
+      "programme": "MSc Sustainable Energy Systems (InnoEnergy)",
+      "qualification": "master",
+      "subject": "Sustainable Energy",
+      "programme_source": {
+        "url": "https://www.kth.se/en/studies/master/environomical-pathways-for-sustainable-energy-systems",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies MSc Sustainable Energy Systems (InnoEnergy) as a master programme in Sustainable Energy. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.kth.se/en/studies/master/environmental-engineering-sustainable-infrastructure/2.25746",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Joint InnoEnergy route: funding and study locations depend on the selected mobility path; general KTH scholarships may exclude it.",
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "bonn",
+      "name": "University of Bonn",
+      "country": "Germany",
+      "city": "Bonn",
+      "official_domain": "uni-bonn.de",
+      "official_url": "https://uni-bonn.de/",
+      "programme_directory_url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-msc?set_language=en",
+      "admissions_url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-msc?set_language=en",
+      "programme_key": "bonn:master:selected-route",
+      "programme": "MSc Mathematics",
+      "qualification": "master",
+      "subject": "Mathematics",
+      "programme_source": {
+        "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-msc?set_language=en",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies MSc Mathematics as a master programme in Mathematics. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.mathematics.uni-bonn.de/studium/en/prospective-students/prospective-students",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "bologna",
+      "name": "University of Bologna",
+      "country": "Italy",
+      "city": "Bologna",
+      "official_domain": "unibo.it",
+      "official_url": "https://unibo.it/",
+      "programme_directory_url": "https://corsi.unibo.it/2cycle/InternationalRelations/how-to-enrol",
+      "admissions_url": "https://corsi.unibo.it/2cycle/InternationalRelations/how-to-enrol",
+      "programme_key": "bologna:master:selected-route",
+      "programme": "Second Cycle Degree in International Relations",
+      "qualification": "master",
+      "subject": "International Relations",
+      "programme_source": {
+        "url": "https://corsi.unibo.it/2cycle/InternationalRelations/how-to-enrol",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Second Cycle Degree in International Relations as a master programme in International Relations. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://corsi.unibo.it/2cycle/InternationalRelations/how-to-enrol",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "programme_page"
+    },
+    {
+      "key": "nus",
+      "name": "National University of Singapore",
+      "country": "Singapore",
+      "city": "Singapore",
+      "official_domain": "nus.edu.sg",
+      "official_url": "https://nus.edu.sg/",
+      "programme_directory_url": "https://chs.nus.edu.sg/programmes/bes/",
+      "admissions_url": "https://chs.nus.edu.sg/programmes/bes/",
+      "programme_key": "nus:bachelor:selected-route",
+      "programme": "Bachelor of Environmental Studies (Honours)",
+      "qualification": "bachelor",
+      "subject": "Environmental Studies",
+      "programme_source": {
+        "url": "https://chs.nus.edu.sg/programmes/bes/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Environmental Studies (Honours) as a bachelor programme in Environmental Studies. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://envstudies.nus.edu.sg/scholarships-and-awards/scholarships-bursaries/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "ntu",
+      "name": "Nanyang Technological University",
+      "country": "Singapore",
+      "city": "Singapore",
+      "official_domain": "ntu.edu.sg",
+      "official_url": "https://ntu.edu.sg/",
+      "programme_directory_url": "https://www.ntu.edu.sg/soh/admissions/undergraduate/undergraduate-programmes/detail/bachelor-of-communication-studies",
+      "admissions_url": "https://www.ntu.edu.sg/soh/admissions/undergraduate/undergraduate-programmes/detail/bachelor-of-communication-studies",
+      "programme_key": "ntu:bachelor:selected-route",
+      "programme": "Bachelor of Communication Studies (Honours)",
+      "qualification": "bachelor",
+      "subject": "Communication Studies",
+      "programme_source": {
+        "url": "https://www.ntu.edu.sg/soh/admissions/undergraduate/undergraduate-programmes/detail/bachelor-of-communication-studies",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Communication Studies (Honours) as a bachelor programme in Communication Studies. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.ntu.edu.sg/hass/admissions/programmes",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "hku",
+      "name": "The University of Hong Kong",
+      "country": "Hong Kong",
+      "city": "Hong Kong",
+      "official_domain": "hku.hk",
+      "official_url": "https://hku.hk/",
+      "programme_directory_url": "https://nursing.hku.hk/education/bachelor-of-nursing-full-time",
+      "admissions_url": "https://nursing.hku.hk/education/bachelor-of-nursing-full-time",
+      "programme_key": "hku:bachelor:selected-route",
+      "programme": "Bachelor of Nursing (Full-time)",
+      "qualification": "bachelor",
+      "subject": "Nursing",
+      "programme_source": {
+        "url": "https://nursing.hku.hk/education/bachelor-of-nursing-full-time",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor of Nursing (Full-time) as a bachelor programme in Nursing. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.nursing.hku.hk/education/awards-and-scholarships",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "cuhk",
+      "name": "The Chinese University of Hong Kong",
+      "country": "Hong Kong",
+      "city": "Hong Kong",
+      "official_domain": "cuhk.edu.hk",
+      "official_url": "https://cuhk.edu.hk/",
+      "programme_directory_url": "https://www.arts.cuhk.edu.hk/~ant/programmes/postgraduate/phd/phd-application-procedure/",
+      "admissions_url": "https://www.arts.cuhk.edu.hk/~ant/programmes/postgraduate/phd/phd-application-procedure/",
+      "programme_key": "cuhk:phd:selected-route",
+      "programme": "PhD in Anthropology",
+      "qualification": "phd",
+      "subject": "Anthropology",
+      "programme_source": {
+        "url": "https://www.arts.cuhk.edu.hk/~ant/programmes/postgraduate/phd/phd-application-procedure/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies PhD in Anthropology as a phd programme in Anthropology. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.arts.cuhk.edu.hk/~ant/programmes/postgraduate/phd/phd-application-procedure/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "programme_page"
+    },
+    {
+      "key": "nagoya",
+      "name": "Nagoya University",
+      "country": "Japan",
+      "city": "Nagoya",
+      "official_domain": "nagoya-u.ac.jp",
+      "official_url": "https://nagoya-u.ac.jp/",
+      "programme_directory_url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological_ss/",
+      "admissions_url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological_ss/",
+      "programme_key": "nagoya:bachelor:selected-route",
+      "programme": "BSc Biological Science (School of Science)",
+      "qualification": "bachelor",
+      "subject": "Biological Science",
+      "programme_source": {
+        "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological_ss/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies BSc Biological Science (School of Science) as a bachelor programme in Biological Science. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "directory"
+    },
+    {
+      "key": "helsinki",
+      "name": "University of Helsinki",
+      "country": "Finland",
+      "city": "Helsinki",
+      "official_domain": "helsinki.fi",
+      "official_url": "https://helsinki.fi/",
+      "programme_directory_url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
+      "admissions_url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
+      "programme_key": "helsinki:master:selected-route",
+      "programme": "MSc (Agriculture and Forestry), Agricultural Sciences",
+      "qualification": "master",
+      "subject": "Agricultural Sciences",
+      "programme_source": {
+        "url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies MSc (Agriculture and Forestry), Agricultural Sciences as a master programme in Agricultural Sciences. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.helsinki.fi/en/degree-programmes/agricultural-sciences-masters-programme/admissions",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "programme_page"
+    },
+    {
+      "key": "uppsala",
+      "name": "Uppsala University",
+      "country": "Sweden",
+      "city": "Uppsala",
+      "official_domain": "uu.se",
+      "official_url": "https://uu.se/",
+      "programme_directory_url": "https://www.uu.se/en/department/peace-and-conflict-research/study/bachelor-programme-in-peace-and-development-studies",
+      "admissions_url": "https://www.uu.se/en/department/peace-and-conflict-research/study/bachelor-programme-in-peace-and-development-studies",
+      "programme_key": "uppsala:bachelor:selected-route",
+      "programme": "Bachelor Programme in Peace and Development Studies",
+      "qualification": "bachelor",
+      "subject": "Peace and Development Studies",
+      "programme_source": {
+        "url": "https://www.uu.se/en/department/peace-and-conflict-research/study/bachelor-programme-in-peace-and-development-studies",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Bachelor Programme in Peace and Development Studies as a bachelor programme in Peace and Development Studies. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.uu.se/en/study/bachelors-studies/scholarships/application-guide",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "English programme overview links to Swedish admissions information; language of instruction and language eligibility require checking.",
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "funding_overview"
+    },
+    {
+      "key": "trinity-dublin",
+      "name": "Trinity College Dublin",
+      "country": "Ireland",
+      "city": "Dublin",
+      "official_domain": "tcd.ie",
+      "official_url": "https://tcd.ie/",
+      "programme_directory_url": "https://www.tcd.ie/courses/postgraduate/courses/creative-writing-mphil/",
+      "admissions_url": "https://www.tcd.ie/courses/postgraduate/courses/creative-writing-mphil/",
+      "programme_key": "trinity-dublin:master:selected-route",
+      "programme": "MPhil Creative Writing",
+      "qualification": "master",
+      "subject": "Creative Writing",
+      "programme_source": {
+        "url": "https://www.tcd.ie/courses/postgraduate/courses/creative-writing-mphil/",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies MPhil Creative Writing as a master programme in Creative Writing. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-page-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/haddad/",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "award_page"
+    },
+    {
+      "key": "lund",
+      "name": "Lund University",
+      "country": "Sweden",
+      "city": "Lund",
+      "official_domain": "lu.se",
+      "official_url": "https://lu.se/",
+      "programme_directory_url": "https://www.lunduniversity.lu.se/study/public-health-masters-programme-VAPHE?LU=public-health-student-ambassadors",
+      "admissions_url": "https://www.lunduniversity.lu.se/study/public-health-masters-programme-VAPHE?LU=public-health-student-ambassadors",
+      "programme_key": "lund:master:selected-route",
+      "programme": "Master's Programme in Public Health",
+      "qualification": "master",
+      "subject": "Public Health",
+      "programme_source": {
+        "url": "https://www.lunduniversity.lu.se/study/public-health-masters-programme-VAPHE?LU=public-health-student-ambassadors",
+        "summary": "Maintainer paraphrase (not a quotation): Official university source identifies Master's Programme in Public Health as a master programme in Public Health. Programme identity only; intake conditions unverified.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "funding_source": {
+        "url": "https://www.lunduniversity.lu.se/study/public-health-masters-programme-VAPHE?LU=public-health-student-ambassadors",
+        "summary": "Maintainer paraphrase (not a quotation): Official funding resources inspected. Lists funding information or links; individual awards, applicability and current availability require separate checks.",
+        "checked_at": "2026-11-17T14:01:39.853286+00:00",
+        "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
+      },
+      "gaps": [
+        "Funding link is a selected official funding resource, not a comprehensive award directory."
+      ],
+      "programme_resource_kind": "programme_page",
+      "funding_resource_kind": "programme_page"
+    }
+  ]
+}

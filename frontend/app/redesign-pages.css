@@ -3,3 +3,5 @@
 @media(max-width:380px){.filter-grid{grid-template-columns:1fr}}
 
 .form-grid label{align-content:start}.form-grid input,.form-grid select{height:46px}.inline-label{gap:8px}
+
+.catalogue-comparison{margin:24px 0;padding:20px;border:1px solid var(--border);border-radius:12px;background:white}.catalogue-comparison table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}.catalogue-comparison th,.catalogue-comparison td{min-width:150px;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}.catalogue-comparison th:first-child{min-width:100px}.catalogue-comparison button{text-align:left}.university-summary{padding:12px 0;color:var(--muted-foreground);font-size:14px}.university-summary a{text-decoration:underline;text-underline-offset:3px}.preference-review dl{display:grid;gap:8px;margin:12px 0}.preference-review dt{font-weight:600}.preference-review dd{margin:0;overflow-wrap:anywhere}.preference-review p{font-size:13px}.preference-review .action-row{flex-wrap:wrap}

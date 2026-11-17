@@ -1,0 +1,206 @@
+"""Manual profile operations and explicit, version-checked application reuse."""
+
+from study_abroad.agent.chat import ChatError
+from study_abroad.domain.profile import (
+    ApplicationProfileSnapshot,
+    ManualProfile,
+    ProfileDocument,
+    ProfileFields,
+)
+from study_abroad.domain.workflow import ConfirmedFact, Document
+from study_abroad.infrastructure.persistence.models import WorkspaceProfileRow
+
+PROFILE_FACT_KEYS = {f"profile.{key}" for key in ProfileFields.model_fields}
+
+
+def read_profile(tx):
+    row = tx.session.get(WorkspaceProfileRow, 1)
+    return ManualProfile.model_validate(row.payload) if row else ManualProfile()
+
+
+def store_profile(tx, profile):
+    row = tx.session.get(WorkspaceProfileRow, 1)
+    payload = profile.model_dump(mode="json")
+    if row is None:
+        tx.session.add(WorkspaceProfileRow(profile_id=1, payload=payload))
+    else:
+        row.payload = payload
+
+
+def require_version(profile, expected):
+    if profile.version != expected:
+        raise ChatError("profile_conflict", "Profile changed; reload before confirming this edit.")
+
+
+def fact_values(fields):
+    """Keep field meaning explicit; budget retains currency and time period."""
+    values = {}
+    for key, value in fields.model_dump(mode="json").items():
+        if key == "budget" and value is not None:
+            value = f"{value['amount']} {value['currency']} / {value['period']}"
+        elif isinstance(value, list):
+            value = "; ".join(value)
+        if value is not None and value != "":
+            values[f"profile.{key}"] = str(value)
+    return values
+
+
+class BrowserProfile:
+    def __init__(self, workspace):
+        self.workspace = workspace
+
+    def _view(self, profile, tx=None):
+        data = profile.model_dump(mode="json")
+        data["documents"] = [
+            {
+                **link.model_dump(mode="json"),
+                **self.workspace.document_view(tx.get("document", link.document_id, Document)),
+            }
+            for link in profile.documents
+        ]
+        data["extraction"] = {
+            "available": False,
+            "reason": "Document extraction is unavailable. Enter and confirm details manually.",
+        }
+        return data
+
+    def get(self):
+        if not self.workspace.applications.path.exists():
+            return self._view(ManualProfile())
+        with self.workspace.workflow() as service, service.records.transaction(write=False) as tx:
+            return self._view(read_profile(tx), tx)
+
+    def save(self, fields, expected_version):
+        fields = ProfileFields.model_validate(fields)
+        with (
+            self.workspace.workflow(initialize=True) as service,
+            service.records.transaction() as tx,
+        ):
+            profile = read_profile(tx)
+            require_version(profile, expected_version)
+            profile.fields = fields
+            profile.version += 1
+            profile.confirmed_at = service.clock()
+            store_profile(tx, profile)
+            return self._view(profile, tx)
+
+    def attach(self, document_id, document_version, expected_version):
+        with (
+            self.workspace.workflow(initialize=True) as service,
+            service.records.transaction() as tx,
+        ):
+            profile = read_profile(tx)
+            require_version(profile, expected_version)
+            document = tx.get("document", document_id, Document)
+            if document.version != document_version:
+                raise ChatError("document_conflict", "The original changed; reload before linking.")
+            service.documents.verify(document)
+            link = ProfileDocument(document_id=document_id, document_version=document_version)
+            if link not in profile.documents:
+                profile.documents = [
+                    existing
+                    for existing in profile.documents
+                    if existing.document_id != document_id
+                ] + [link]
+                profile.version += 1
+                # Linking an original does not confirm any of its contents.
+                store_profile(tx, profile)
+            return self._view(profile, tx)
+
+    def preview(self, application_id):
+        with self.workspace.workflow() as service, service.records.transaction(write=False) as tx:
+            app = tx.application(application_id)
+            profile = read_profile(tx)
+            state = tx.preparation(application_id)
+            proposed = fact_values(profile.fields)
+            keys = sorted(set(proposed) | (state.facts.keys() & PROFILE_FACT_KEYS))
+            return {
+                "expected_profile_version": profile.version,
+                "expected_application_version": app.version,
+                "profile": self._view(profile, tx),
+                "previous_snapshot": (
+                    state.profile_snapshot.model_dump(mode="json")
+                    if state.profile_snapshot
+                    else None
+                ),
+                "changes": [
+                    {
+                        "key": key,
+                        "previous": state.facts[key].value if key in state.facts else None,
+                        "proposed": proposed.get(key),
+                        "status": (
+                            "unchanged"
+                            if key in state.facts and state.facts[key].value == proposed.get(key)
+                            else "replace"
+                            if key in state.facts
+                            else "add"
+                        ),
+                    }
+                    for key in keys
+                ],
+                "warnings": [
+                    "Manual profile confirmation is not proof of eligibility.",
+                    "Document links do not confirm requirement satisfaction.",
+                    "Applying changes requires a new review of the application package.",
+                ],
+            }
+
+    def apply(self, application_id, expected_profile_version, expected_application_version):
+        with self.workspace.workflow() as service, service.records.transaction() as tx:
+            profile = read_profile(tx)
+            require_version(profile, expected_profile_version)
+            if not profile.confirmed_at:
+                raise ChatError("profile_unconfirmed", "Save and confirm profile details first.")
+            app, state = service._editable(tx, application_id, expected_application_version)
+            for link in profile.documents:
+                document = tx.get("document", link.document_id, Document)
+                if document.version != link.document_version:
+                    raise ChatError("document_conflict", "A linked original changed; reload it.")
+                service.documents.verify(document)
+            previous = state.model_dump(mode="json", exclude={"history"})
+            values = fact_values(profile.fields)
+            keys = set(values) | (state.facts.keys() & PROFILE_FACT_KEYS)
+            changed = set()
+            for key in keys:
+                old = state.facts.get(key)
+                value = values.get(key)
+                if old and old.value == value and old.document_id is None:
+                    continue
+                changed.add(key)
+                if value is None:
+                    state.facts.pop(key, None)
+                else:
+                    state.facts[key] = ConfirmedFact(
+                        key=key,
+                        value=value,
+                        version=old.version + 1 if old else 1,
+                        confirmed_at=profile.confirmed_at,
+                    )
+                state.conflicts.pop(key, None)
+            for rid, confirmation in list(state.confirmations.items()):
+                if changed.intersection(confirmation.fact_keys):
+                    del state.confirmations[rid]
+            for link in profile.documents:
+                if link.document_id not in state.document_ids:
+                    state.document_ids.append(link.document_id)
+            state.answers = []
+            state.profile_snapshot = ApplicationProfileSnapshot(
+                profile_version=profile.version,
+                fields=profile.fields.model_copy(deep=True),
+                documents=[link.model_copy() for link in profile.documents],
+                applied_at=service.clock(),
+            )
+            state.history.append(
+                {
+                    "kind": "profile_snapshot_confirmed",
+                    "actor": service.actor,
+                    "at": service.clock().isoformat(),
+                    "previous": previous,
+                }
+            )
+            new_version = tx.save_preparation(state, app.version)
+            return {
+                "application_id": str(application_id),
+                "application_version": new_version,
+                "profile_snapshot": state.profile_snapshot.model_dump(mode="json"),
+            }

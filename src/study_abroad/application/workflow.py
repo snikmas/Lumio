@@ -139,7 +139,9 @@ class WorkflowService:
     def save_opportunity(self, opportunity_id):
         opportunity = self.catalogue.get(opportunity_id)
         with self.records.transaction() as tx:
-            tx.put("bookmark", opportunity.opportunity_id, opportunity)
+            # A repeat save must preserve the original snapshot and personal note.
+            if tx.maybe("bookmark", opportunity.opportunity_id, Opportunity) is None:
+                tx.put("bookmark", opportunity.opportunity_id, opportunity)
         return opportunity.opportunity_id
 
     def remove_saved_opportunity(self, opportunity_id):

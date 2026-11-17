@@ -21,12 +21,15 @@ async function fixturePage(run) {
     const bootstrap = (await (await context.request.get(`${origin}/api/bootstrap`)).json()).data
     assert.equal(bootstrap.mode, 'fixture')
     await page.goto(origin)
-    await page.getByText('离线样例模式 · 已连接本地存储和工具流程').waitFor()
+    await page.getByText('离线样例', {exact:true}).waitFor()
     await run(page)
   } finally {await context.close()}
 }
 async function navigate(page, name) {
-  await page.getByRole('button', {name, exact: true}).click()
+  if (name === '大学') {
+    await page.getByRole('button', {name:'探索', exact:true}).click()
+    await page.locator('.manual-research > summary').click()
+  } else await page.getByRole('button', {name, exact: true}).click()
 }
 const uploadButton = page => page.getByRole('button', {name: '保存本地原件', exact: true})
 async function chooseFile(page, name) {
@@ -147,14 +150,15 @@ test('a new chat has no inherited target and keeps its draft through keyboard re
   await navigate(page, '开始新对话')
   await page.locator('#assistant-chat').waitFor()
   await page.waitForFunction(() => document.querySelector('#assistant-chat')?.value)
-  await page.getByText('已选保存记录：未选择已保存申请', {exact: false}).waitFor()
-  await page.getByText('当前准备任务：无', {exact: false}).waitFor()
+  await page.locator('.assistant-target').getByText('尚未选择项目', {exact:true}).waitFor()
   await page.locator('#assistant-input').fill('Synthetic unsent draft')
-  const divider = page.getByRole('separator', {name: '调整 AI 对话宽度；拖到最右侧可收起'})
+  const divider = page.getByRole('separator', {name: '调整 AI 对话宽度；方向键调整，Home 最窄，End 最宽'})
   await divider.focus()
   await divider.press('Home')
-  assert.equal(await divider.getAttribute('aria-valuenow'), '280')
+  assert.equal(await divider.getAttribute('aria-valuenow'), '320')
   await divider.press('ArrowRight')
+  assert.equal(await divider.getAttribute('aria-valuenow'), '320')
+  await navigate(page, '收起助手')
   await navigate(page, '打开 AI 助手')
   assert.equal(await page.locator('#assistant-input').inputValue(), 'Synthetic unsent draft')
   await divider.focus()
@@ -181,7 +185,7 @@ test('view-only saved selection requires explicit confirmation even for the only
   await page.getByRole('button', {name: '研究项目要求'}).click()
   await page.getByRole('button', {name: '确认保存申请', exact: true}).waitFor()
   await navigate(page, '打开 AI 助手')
-  await page.getByText('预览尚未保存', {exact: false}).waitFor()
+  await page.locator('.assistant-target').getByText(/Manchester/).waitFor()
   await navigate(page, '收起助手')
   // Existing fixture applications were created in other chats. Loading one here
   // cannot implicitly choose this independent unsaved task as its preparation.
@@ -189,7 +193,7 @@ test('view-only saved selection requires explicit confirmation even for the only
   await page.locator('.task-selector select').selectOption({index: 1})
   await page.locator('.application-stats').waitFor()
   await page.getByRole('button', {name: '用于当前助手对话', exact: true}).click()
-  await page.getByText('准备任务尚未确认，任务操作已暂停。', {exact: false}).waitFor()
+  await page.getByText('请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。').waitFor()
   await navigate(page, '收起助手')
   await navigate(page, '大学')
   const selector = page.locator('.task-selector select')

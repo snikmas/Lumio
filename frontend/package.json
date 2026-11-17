@@ -11,7 +11,7 @@
     "build": "NEXT_TELEMETRY_DISABLED=1 next build --webpack",
     "start": "NEXT_TELEMETRY_DISABLED=1 next start --hostname 127.0.0.1",
     "typecheck": "NEXT_TELEMETRY_DISABLED=1 next typegen && tsc --noEmit",
-    "test:browser": "node --test tests/workspace.browser.cjs"
+    "test:browser": "node --test --test-concurrency=1 tests/*.browser.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

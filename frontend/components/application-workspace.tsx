@@ -1,116 +1,102 @@
 'use client'
 
-import CompanionArt from '@/components/companion-art'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ArrowRight, Award, BookOpen, CalendarDays, Check, ChevronDown, FileText, FolderCheck, GraduationCap, House, Library, List, Menu, Mic, PanelLeftClose, PenLine, Settings2, Sparkles, Trophy, UserRound, X } from 'lucide-react'
-import {UnconnectedSection} from './unconnected-sections'
-import AgentChatPanel, {useAssistantLayout} from './agent-chat-panel'
+import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
+import {ArrowRight,Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,GraduationCap,House,Menu,PanelLeftClose,Settings2,UserRound,X} from 'lucide-react'
+import AgentChatPanel from './agent-chat-panel'
 import {useWorkspace} from '@/lib/use-workspace'
-import {Applications, Documents, Plan, Scholarships, Universities} from './connected-workspace'
+import {BRAND_NAME} from '@/lib/branding'
+import {Applications,Documents,Plan} from './connected-workspace'
+import {Discovery,Saved} from './discovery-workspace'
+import {Profile} from './profile-workspace'
+import {useWorkspaceLayout} from './workspace-layout'
+import WorkspaceSettings from './workspace-settings'
+import type {Workspace} from '@/lib/use-workspace'
 
-type Page = '首页' | '我的资料' | '大学' | '奖学金' | '申请' | '文档' | '写作' | '面试' | '我的计划' | '指南'
-
-const mainNav: { label: Page; icon: typeof House; badge?: string }[] = [
-  { label: '首页', icon: House }, { label: '我的资料', icon: UserRound }, { label: '大学', icon: GraduationCap }, { label: '奖学金', icon: Award }, { label: '申请', icon: FolderCheck, badge: '3' }, { label: '文档', icon: FileText },
-]
-const workNav: { label: Page; icon: typeof House }[] = [
-  { label: '写作', icon: PenLine }, { label: '面试', icon: Mic }, { label: '我的计划', icon: CalendarDays }, { label: '指南', icon: BookOpen },
-]
-const steps: {title: string; desc: string; state: string; art: string; target: Page}[] = [
-  { target: '大学', title: '选定项目', desc: '研究并保存目标项目', state: 'todo', art: 'student' },
-  { target: '申请', title: '要求整理', desc: '核对官方要求与来源', state: 'todo', art: 'kid' },
-  { target: '文档', title: '文档准备', desc: '保存并关联申请材料', state: 'todo', art: 'writer' },
-  { target: '写作', title: '写作文书', desc: '写作服务尚未接入', state: 'todo', art: 'writer' },
-  { target: '申请', title: '提交申请', desc: '提交需另行审阅和批准', state: 'todo', art: 'campus' },
-]
+type Page='首页'|'探索'|'收藏'|'申请'|'我的资料'|'文档'|'指南'|'设置'
+const destinations:{label:Page;icon:typeof House}[]=[{label:'首页',icon:House},{label:'探索',icon:Compass},{label:'收藏',icon:Bookmark},{label:'申请',icon:FolderCheck},{label:'我的资料',icon:UserRound},{label:'文档',icon:FileText}]
 
 export default function ApplicationWorkspace() {
-  const w = useWorkspace()
-  const [page, setPage] = useState<Page>('首页')
-  const [collapsed, setCollapsed] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [smallScreen, setSmallScreen] = useState(false)
-  const sidebarRef = useRef<HTMLElement>(null)
-  const mainRef = useRef<HTMLElement>(null)
-  const menuRef = useRef<HTMLButtonElement>(null)
-  const mobileNavOpen = mobileOpen && smallScreen
-  useEffect(() => {
-    const media = window.matchMedia('(max-width: 560px)')
-    const update = () => {setSmallScreen(media.matches); if (!media.matches) setMobileOpen(false)}
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
-  useEffect(() => {
-    if (!mobileNavOpen) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const sidebar = sidebarRef.current
+  const w=useWorkspace()
+  const [page,setPage]=useState<Page>('首页')
+  const [applicationTab,setApplicationTab]=useState<'records'|'plan'>('records')
+  const [assistantOpen,setAssistantOpen]=useState(false)
+  const layout=useWorkspaceLayout(assistantOpen)
+  const [mobileOpen,setMobileOpen]=useState(false)
+  const [resizing,setResizing]=useState(false)
+  const sidebarRef=useRef<HTMLElement>(null)
+  const mainRef=useRef<HTMLElement>(null)
+  const menuRef=useRef<HTMLButtonElement>(null)
+  const accountRef=useRef<HTMLDetailsElement>(null)
+  const mobileNavOpen=mobileOpen&&layout.mobile
+  const modalOpen=assistantOpen&&layout.assistant.compact
+  const collapsed=layout.collapsed&&!mobileNavOpen
+  useEffect(()=>{if(!layout.mobile)setMobileOpen(false)},[layout.mobile])
+  useEffect(()=>{
+    const dismiss=(event:PointerEvent)=>{if(accountRef.current&&!accountRef.current.contains(event.target as Node))accountRef.current.open=false}
+    document.addEventListener('pointerdown',dismiss)
+    return()=>document.removeEventListener('pointerdown',dismiss)
+  },[])
+  useEffect(()=>{
+    if(!mobileNavOpen)return
+    const previousOverflow=document.body.style.overflow
+    document.body.style.overflow='hidden'
+    const sidebar=sidebarRef.current
     sidebar?.querySelector<HTMLButtonElement>('.mobile-nav-close')?.focus()
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {event.preventDefault(); setMobileOpen(false)}
-      if (event.key !== 'Tab' || !sidebar) return
-      const controls = [...sidebar.querySelectorAll<HTMLButtonElement>('button:not([disabled])')].filter(el => el.getClientRects().length > 0)
-      const first = controls[0], last = controls[controls.length - 1]
-      if (event.shiftKey && document.activeElement === first) {event.preventDefault(); last?.focus()}
-      else if (!event.shiftKey && document.activeElement === last) {event.preventDefault(); first?.focus()}
+    const handleKey=(event:globalThis.KeyboardEvent)=>{
+      if(event.key==='Escape'){event.preventDefault();setMobileOpen(false)}
+      if(event.key!=='Tab'||!sidebar)return
+      const controls=[...sidebar.querySelectorAll<HTMLElement>('button:not([disabled]),summary')].filter(el=>el.getClientRects().length>0)
+      const first=controls[0],last=controls[controls.length-1]
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
     }
-    document.addEventListener('keydown', handleKey)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      document.removeEventListener('keydown', handleKey)
-      menuRef.current?.focus()
-    }
-  }, [mobileNavOpen])
-  const [view, setView] = useState<'journey' | 'list'>('journey')
-  const [assistantOpen, setAssistantOpen] = useState(false)
-  const assistantLayout = useAssistantLayout()
-  const modalOpen = assistantOpen && assistantLayout.compact
-  const changePage = (next: Page) => {
-    setPage(next); setMobileOpen(false)
-    requestAnimationFrame(() => {window.scrollTo(0, 0); mainRef.current?.focus({preventScroll:true})})
+    document.addEventListener('keydown',handleKey)
+    return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',handleKey);menuRef.current?.focus()}
+  },[mobileNavOpen])
+  function changePage(next:Page){setPage(next);setMobileOpen(false);if(accountRef.current)accountRef.current.open=false;requestAnimationFrame(()=>{window.scrollTo(0,0);mainRef.current?.focus({preventScroll:true})})}
+  function resizeSidebar(event:KeyboardEvent<HTMLDivElement>){
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return
+    event.preventDefault();layout.setSidebarWidth(event.key==='Home'?192:event.key==='End'?layout.maxSidebar:layout.sidebarPreference+(event.key==='ArrowRight'?16:-16))
   }
-  const openAssistant = () => setAssistantOpen(true)
-  return <div className={`workspace-shell ${assistantOpen ? 'assistant-docked' : ''} ${assistantOpen && assistantLayout.width >= 520 ? 'assistant-wide' : ''}`} style={{'--assistant-width': `${assistantLayout.width}px`} as CSSProperties}>
-    {mobileNavOpen && <button className="mobile-nav-backdrop" tabIndex={-1} aria-label="关闭导航" onClick={() => setMobileOpen(false)}/>}
-    <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={mobileNavOpen?'工作台导航':undefined} inert={modalOpen} className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
-      <button className="mobile-nav-close" onClick={() => setMobileOpen(false)} aria-label="关闭导航"><X size={19}/></button>
-      <button className="brand" onClick={() => changePage('首页')} aria-label="启程首页"><span className="brand-mark"><GraduationCap size={22}/></span>{!collapsed && <span><strong>启程</strong><small>APPLICATION WORKSPACE</small></span>}</button>
-      <nav className="side-nav" aria-label="主导航"><p className="nav-label">{!collapsed && '主要'}</p>
-        {mainNav.map(({label,icon:Icon}) => <button key={label} className={`nav-item ${page===label?'active':''}`} onClick={() => changePage(label)} title={label} aria-label={label} aria-current={page===label?'page':undefined}><Icon size={17}/><span>{!collapsed && label}</span>{!collapsed && label==='申请' && <b className="nav-badge">{w.applications.length}</b>}</button>)}
-        <p className="nav-label work-label">{!collapsed && '工作'}</p>{workNav.map(({label,icon:Icon}) => <button key={label} className={`nav-item ${page===label?'active':''}`} onClick={() => changePage(label)} title={label} aria-label={label} aria-current={page===label?'page':undefined}><Icon size={17}/><span>{!collapsed && label}</span></button>)}
-      </nav><div className="sidebar-bottom">{!collapsed && <div className="mini-progress"><div className="mini-progress-title"><span>已保存的申请</span><span>{w.applications.length}</span></div></div>}
-        <button className="collapse-button" onClick={() => setCollapsed(!collapsed)} aria-label="折叠或展开侧栏" aria-expanded={!collapsed}><PanelLeftClose size={17} className={collapsed?'rotate-icon':''}/>{!collapsed && '折叠侧栏'}</button>
-        {!collapsed && <div className="user-mini"><span className="user-avatar">启</span><span><strong>启程者</strong><small>本地申请工作台</small></span><ChevronDown size={14}/></div>}
+  const openAssistant=()=>setAssistantOpen(true)
+  return <div className={`workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${resizing?'sidebar-resizing':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
+    {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label="关闭导航" onClick={()=>setMobileOpen(false)}/>}
+    <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label="工作台导航" inert={modalOpen} className={`sidebar ${collapsed?'sidebar-collapsed':''} ${mobileNavOpen?'mobile-open':''}`}>
+      <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label="关闭导航"><X size={20}/></button>
+      <button className="brand" onClick={()=>changePage('首页')} aria-label={`${BRAND_NAME}首页`}><span className="brand-mark"><GraduationCap size={23}/></span>{!collapsed&&<span><strong>{BRAND_NAME}</strong><small>留学申请工作台</small></span>}</button>
+      <nav className="side-nav" aria-label="主导航">{destinations.map(({label,icon:Icon})=><button key={label} className={`nav-item ${page===label?'active':''}`} onClick={()=>changePage(label)} title={label} aria-label={label} aria-current={page===label?'page':undefined}><Icon size={20}/>{!collapsed&&<span>{label}</span>}</button>)}</nav>
+      <div className="sidebar-bottom"><button className="collapse-button" onClick={()=>{if(layout.automaticallyCollapsed)setAssistantOpen(false);layout.toggleSidebar()}} aria-label={layout.automaticallyCollapsed?'展开侧栏并收起助手':collapsed?'展开侧栏':'折叠侧栏'} title={layout.automaticallyCollapsed?'展开侧栏并收起助手，以保留主区域空间':collapsed?'展开侧栏':'折叠侧栏'} aria-expanded={!collapsed}><PanelLeftClose size={19} className={collapsed?'rotate-icon':''}/>{!collapsed&&'折叠侧栏'}</button>
+        <details className="workspace-menu" ref={accountRef} onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary aria-label="打开工作台菜单" title="工作台菜单"><span className="user-avatar">{BRAND_NAME.slice(0,1)}</span>{!collapsed&&<><span><strong>我的工作台</strong><small>资料与偏好</small></span><ChevronDown size={16}/></>}</summary><div className="workspace-menu-content"><button onClick={()=>changePage('我的资料')}><UserRound size={18}/>我的资料</button><button onClick={()=>changePage('设置')}><Settings2 size={18}/>设置</button><button onClick={()=>changePage('指南')}><BookOpen size={18}/>指南与帮助</button></div></details>
       </div>
+      {!layout.mobile&&!collapsed&&<div className="sidebar-resize-handle" role="separator" aria-label="调整导航宽度；方向键调整，Home 最窄，End 最宽" aria-orientation="vertical" aria-controls="workspace-navigation" aria-valuemin={192} aria-valuemax={layout.maxSidebar} aria-valuenow={layout.sidebarWidth} tabIndex={0} onDoubleClick={()=>layout.setSidebarWidth(224)} onKeyDown={resizeSidebar} onPointerDown={event=>{if(event.button!==0)return;event.currentTarget.setPointerCapture(event.pointerId);event.preventDefault();setResizing(true)}} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))layout.setSidebarWidth(event.clientX-16)}} onPointerUp={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);setResizing(false)}} onPointerCancel={()=>setResizing(false)} onLostPointerCapture={()=>setResizing(false)}/>}
     </aside>
-    <main ref={mainRef} tabIndex={-1} aria-label={page} inert={modalOpen || mobileNavOpen} className="main-area"><div className="preview-notice">{w.connection ? w.connection.mode==='fixture'?'离线样例模式 · 已连接本地存储和工具流程':'已连接本地申请工作台 · 云端调用需对话授权' : '连接本地服务中…'}</div>
-      <header className="topbar"><div className="crumb"><span>工作台</span><span className="crumb-slash">/</span><strong>{page}</strong></div><button className="guide-link" onClick={() => changePage('指南')}>申请指南 <ArrowRight size={15}/></button><button ref={menuRef} className="mobile-menu" aria-controls="workspace-navigation" onClick={() => {setCollapsed(false);setMobileOpen(!mobileOpen)}} aria-label="切换侧栏" aria-expanded={mobileOpen}><Menu size={19}/></button></header>
-      {w.error && <div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={() => {w.clearError();void w.refresh()}}>重新读取记录</button>{w.uncertain && <button className="outline-button" disabled={w.busy} onClick={() => void w.retry()}>重试同一请求</button>}{w.uncertain && <button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>已检查记录，结束重试</button>}<button className="outline-button" onClick={() => {w.selectChat(null);w.selectApplication(null)}} disabled={w.busy || w.uncertain}>清除页面选择</button></div>}
-      {w.busy && <p className="connection-notice" role="status">正在处理请求。请勿重复发送；成功的工作会保存在本地。<button className="outline-button" onClick={() => void w.stop()}>请求停止</button></p>}
-      {page==='首页' ? <Dashboard setPage={changePage} view={view} setView={setView} count={w.applications.length} documentCount={w.documents.length} hasSelectedApplication={Boolean(w.detail)} nextAction={w.detail?.status.next_action.description || '选择一份已保存的申请查看当前下一步，或开始准备新项目。'}/> :
-       page==='大学' ? <Universities workspace={w} openApplication={() => changePage('申请')}/> :
-       page==='申请' ? <Applications workspace={w} openAssistant={openAssistant}/> :
-       page==='文档' ? <Documents workspace={w}/> :
-       page==='奖学金' ? <Scholarships workspace={w}/> :
-       page==='我的计划' ? <Plan workspace={w} openApplication={() => changePage('申请')}/> :
-       page==='指南' ? <GuidePage setPage={changePage}/> : <UnconnectedSection page={page}/>}
+    <main ref={mainRef} tabIndex={-1} aria-label={page} inert={modalOpen||mobileNavOpen} className="main-area">
+      <header className="topbar"><div className="crumb"><span>工作台</span><span className="crumb-slash">/</span><strong>{page}</strong></div><div className="topbar-actions">{w.connection?.mode==='fixture'&&<span className="sample-marker">离线样例</span>}<button className="guide-link" onClick={()=>changePage('指南')}>指南与帮助 <BookOpen size={16}/></button><button ref={menuRef} className="mobile-menu" aria-controls="workspace-navigation" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="切换侧栏" aria-expanded={mobileOpen}><Menu size={21}/></button></div></header>
+      {w.error&&<div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={()=>{w.clearError();void w.refresh()}}>重新读取记录</button>{w.uncertain&&<><button className="outline-button" disabled={w.busy} onClick={()=>void w.retry()}>重试同一请求</button><button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>已检查记录，结束重试</button></>}<details><summary>恢复选项</summary><button className="outline-button" onClick={()=>{w.selectChat(null);w.selectApplication(null)}} disabled={w.busy||w.uncertain}>清除页面选择</button></details></div>}
+      {w.busy&&<div className="connection-notice" role="status">正在处理请求，成功的工作会保存在本地。<button className="outline-button" onClick={()=>void w.stop()}>请求停止</button></div>}
+      {page==='首页'?<Dashboard workspace={w} setPage={changePage} onContinue={()=>{if(w.detail){setApplicationTab('records');changePage('申请')}else{changePage('探索');openAssistant()}}}/>:
+       page==='探索'?<Discovery workspace={w} onPrepare={()=>{setApplicationTab('records');changePage('申请')}} onAsk={openAssistant}/>:
+       page==='收藏'?<Saved workspace={w} onPrepare={()=>{setApplicationTab('records');changePage('申请')}} onAsk={openAssistant}/>:
+       page==='我的资料'?<Profile workspace={w}/>:
+       page==='文档'?<Documents workspace={w}/>:
+       page==='申请'?<><div className="application-tabs" role="group" aria-label="申请视图"><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>setApplicationTab('records')}>申请记录</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>setApplicationTab('plan')}>计划与下一步</button></div>{applicationTab==='records'?<Applications workspace={w} openAssistant={openAssistant}/>:<Plan workspace={w} openApplication={()=>setApplicationTab('records')}/>}</>:
+       page==='设置'?<WorkspaceSettings workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset}/>:<GuidePage setPage={changePage}/>}
     </main>
-    <div className="assistant-host" inert={mobileNavOpen}><AgentChatPanel workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen} layout={assistantLayout} page={page}/></div>
+    <div className="assistant-host" inert={mobileNavOpen}><AgentChatPanel workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen} layout={layout.assistant} page={page} onOpenApplication={()=>{setApplicationTab('records');changePage('申请')}}/></div>
   </div>
 }
 
-function Dashboard({ setPage, view, setView, count, documentCount, nextAction, hasSelectedApplication }: { setPage: (page: Page) => void; view: 'journey' | 'list'; setView: (view: 'journey' | 'list') => void; count: number; documentCount: number; nextAction: string; hasSelectedApplication: boolean }) {
-  return <div className="dashboard content-wrap"><div className="stats-row"><Stat value={String(count)} label="已保存的申请" /><Stat value={String(documentCount)} label="本地文档原件" /><Stat value="待核对" label="截止日期" /><Stat value="待接入" label="写作服务" /></div>
-    <section className="hero-banner"><div className="hero-shade" /><div className="hero-copy"><span>启程 · 申请季</span><h1>建立一份均衡的<br />大学申请名单</h1><p>探索、选择，走向属于你的下一站。</p><button className="light-button" onClick={() => setPage('大学')}>探索大学与项目 <ArrowRight size={15} /></button></div></section>
-    <div className="welcome-row"><div><span className="eyebrow">YOUR NEXT CHAPTER</span><h2>欢迎回来，启程者</h2></div><div className="segmented"><button aria-pressed={view === 'journey'} className={view === 'journey' ? 'selected' : ''} onClick={() => setView('journey')}><Settings2 size={15} />旅程地图</button><button aria-pressed={view === 'list'} className={view === 'list' ? 'selected' : ''} onClick={() => setView('list')}><List size={15} />数据清单</button></div></div>
-    <div className="dashboard-grid"><section className="journey-area"><div className="journey-heading"><span className="eyebrow">START YOUR JOURNEY</span></div>{view === 'journey' ? <Journey setPage={setPage} /> : <div className="journey-list">{steps.map((step, i) => <button key={step.title} className="journey-list-row" onClick={() => setPage(step.target)}><span className="step-number">0{i + 1}</span><span><strong>{step.title}</strong><small>{step.desc}</small></span><ArrowRight size={16} /></button>)}</div>}</section>
-      <aside className="focus-panel"><span className="eyebrow">FOCUS / 01</span><h2>你的下一步</h2><div className="focus-progress"><span>大学与项目</span><span>{count} 个已保存</span></div><h3>{hasSelectedApplication?'查看申请下一步':'建立均衡的申请名单'}</h3><p>{nextAction}</p><button className="outline-button" onClick={() => setPage(hasSelectedApplication?'申请':'大学')}>{hasSelectedApplication?'查看当前申请':'查看项目'} <ArrowRight size={14} /></button><div className="quick-links"><span className="eyebrow">QUICK ACCESS</span><button onClick={() => setPage('文档')}><FileText size={16} />整理申请材料</button><button onClick={() => setPage('写作')}><PenLine size={16} />写作预览 · 尚未接入</button><button onClick={() => setPage('申请')}><GraduationCap size={16} />查看申请进度</button></div><div className="knowledge-card"><div className="knowledge-top"><div><h3>申请参考</h3><p>查看申请指南与本地材料。</p></div><Library size={23} /></div><strong>{count}</strong><p>已保存的申请</p><div className="knowledge-actions"><button onClick={() => setPage('指南')}>查看申请指南</button><button onClick={() => setPage('文档')}>整理资料</button></div></div></aside>
-    </div>
+function Dashboard({workspace:w,setPage,onContinue}:{workspace:Workspace;setPage:(page:Page)=>void;onContinue:()=>void}){
+  const current=w.detail?.application.draft.target
+  const task=w.chat?.workflow_summary
+  const continuing=current||task
+  return <div className="dashboard content-wrap"><section className="home-hero"><img src="/illustrations/campus-autumn.png" alt="" className="home-campus-art"/><div className="home-hero-copy"><h1>从这里，找到<br/>你的下一站。</h1><p>探索大学与项目，留下心动的选择。<br/>准备申请时，我们一起理清下一步。</p><button className="primary-button" onClick={()=>setPage('探索')}>探索项目 <ArrowRight size={18}/></button></div></section>
+    {continuing&&<section className="home-continue"><div><span className="section-description">继续准备</span><h2>{current?current.institution:task?.label}</h2>{current&&<p>{current.programme}{current.intake?` · ${current.intake}`:''}</p>}<p className="section-description">{w.detail?.status.next_action.description||'查看保留的项目研究与当前下一步。'}</p></div><button className="outline-button" onClick={onContinue}>继续准备 <ArrowRight size={17}/></button></section>}
+    <section className="home-start"><h2>{continuing?'把准备工作，放在一起':'先看看有哪些可能'}</h2><div className="home-start-links"><button onClick={()=>setPage('探索')}><Compass size={23}/><span><strong>寻找合适的项目</strong><small>浏览已有来源的项目与资助信息</small></span><ArrowRight size={18}/></button><button onClick={()=>setPage('我的资料')}><UserRound size={23}/><span><strong>整理个人资料</strong><small>保存背景与偏好，按需用于申请</small></span><ArrowRight size={18}/></button><button onClick={()=>setPage('文档')}><FileText size={23}/><span><strong>备好申请材料</strong><small>保留文档原件，按申请明确关联</small></span><ArrowRight size={18}/></button></div></section>
   </div>
 }
-function Stat({ value, label }: { value: string; label: string }) { return <div className="stat"><strong>{value}</strong><span>{label}</span></div> }
-function Journey({ setPage }: { setPage: (page: Page) => void }) { return <div className="journey-map"><div className="journey-line" />{steps.map((step, i) => <div className={`journey-step step-${i + 1}`} key={step.title}><div className={`journey-art art-${step.art}`}>{i === 0 || i === 2 || i === 4 ? <CompanionArt variant={i === 0 ? 'working' : i === 2 ? 'welcome' : 'portrait'} className="journey-character"/> : <><div className="art-orb">{i === 1 ? <Trophy size={34} /> : <BookOpen size={34} />}</div><Sparkles className="art-spark" size={17} /></>}</div><span className={`step-dot ${step.state}`}>{step.state === 'done' ? <Check size={12} /> : i + 1}</span><div className="step-caption"><small>0{i + 1}</small><h3>{step.title}</h3><p>{step.desc}</p><button onClick={() => setPage(step.target)}>{step.state === 'done' ? '查看进度' : '继续准备'} <ArrowRight size={13} /></button></div></div>)}</div> }
 
-function PageHeading({ kicker = '2027 · APPLICATION SEASON', title, desc, action }: { kicker?: string; title: string; desc: string; action?: React.ReactNode }) { return <div className="page-heading"><div><span className="eyebrow">{kicker}</span><h1>{title}</h1><p>{desc}</p></div>{action}</div> }
-function GuidePage({ setPage }: { setPage: (page: Page) => void }) { const guide = [['01', '选定项目', '结合课程、研究方向与个人背景，建立包含不同录取难度的名单。', '大学'], ['02', '核对要求', '从大学官方页面核对资格、文档与截止时间；未核实的信息标记为待确认。', '申请'], ['03', '准备材料', '整理成绩单、学历证明、英语成绩和推荐信。保留原件及来源。', '文档'], ['04', '写作与修改', '用真实经历呈现你的动机、贡献与目标，避免编造经历。', '写作'], ['05', '提交前检查', '提前核对材料、付款方式与申请系统状态。', '我的计划']]; return <div className="page-content guide-content"><PageHeading title="申请指南" desc="一份清晰的路线，从探索到提交。" />{guide.map(([number, title, desc, target]) => <article className="guide-row" key={number}><span>{number}</span><div><h2>{title}</h2><p>{desc}</p><button onClick={() => setPage(target as Page)}>进入工作区 <ArrowRight size={14} /></button></div></article>)}</div> }
+function GuidePage({setPage}:{setPage:(page:Page)=>void}){
+  const steps:{title:string;description:string;target:Page;action:string}[]=[{title:'探索与收藏',description:'按学习目标浏览已覆盖的项目和资助。查看官方来源与核对时间，未知信息仍需确认。收藏只是感兴趣，不会创建申请。',target:'探索',action:'探索项目'},{title:'研究并保存申请',description:'选定项目与入学时间，研究要求。检查预览后明确保存；来源缺失或资格未知时，先保留待确认事项。',target:'申请',action:'查看申请'},{title:'准备资料与材料',description:'资料可以手动维护，文档原件保存在本地。关联文档不代表已经满足要求，云端处理需要另行授权。',target:'文档',action:'整理文档'},{title:'检查下一步',description:'查看申请中保留的要求、证据和未完成工作。实际提交、付款和最终确认仍需人工审阅与批准。',target:'申请',action:'查看下一步'}]
+  return <div className="page-content guide-content"><div className="page-heading"><div><h1>指南与帮助</h1><p>从探索项目开始，一步步把申请准备清楚。</p></div></div>{steps.map((step,i)=><article className="guide-row" key={step.title}><span>{i+1}</span><div><h2>{step.title}</h2><p>{step.description}</p><button onClick={()=>setPage(step.target)}>{step.action}<ArrowRight size={16}/></button></div></article>)}<section className="settings-section"><h2>使用助手</h2><p>助手的工作目标不会随浏览页面自动改变。发送消息前查看「正在处理」目标；遇到中断时先检查保留记录，再使用明确继续或同一请求重试。</p><button className="outline-button" onClick={()=>setPage('设置')}>查看隐私与连接设置</button></section></div>
+}

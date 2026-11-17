@@ -144,6 +144,14 @@ class WorkflowRecordRow(Base):
     payload: Mapped[dict] = mapped_column(JSON)
 
 
+class WorkspaceProfileRow(Base):
+    __tablename__ = "workspace_profile"
+    __table_args__ = (CheckConstraint("profile_id = 1", name="singleton_profile"),)
+
+    profile_id: Mapped[int] = mapped_column(primary_key=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+
+
 class ProgrammeTargetRow(Base):
     __tablename__ = "programme_targets"
 

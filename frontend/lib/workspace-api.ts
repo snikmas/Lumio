@@ -4,13 +4,13 @@ export type Requirement = { requirement_id: string; text: string; evidence_ids: 
 export type Scholarship = { scholarship_id: string; name: string; note: string; application_url: string | null; evidence_state: string }
 export type Draft = { target: Target; requirements: Requirement[]; evidence: Evidence[]; source_gaps: string[]; requirements_complete: boolean; scholarships: Scholarship[]; next_action: { description: string; reason: string; blocker: string | null } }
 export type Application = { application_id: string; version: number; draft: Draft }
-export type Document = { document_id: string; filename: string; kind: string; size: number; application_ids?: string[] }
+export type Document = { document_id: string; filename: string; kind: string; size: number; version: number; profile_associated?: boolean; application_ids?: string[] }
 export type Detail = { application: Application; documents: Document[]; status: { progress: string; blockers: string[]; unknowns: string[]; next_action: Draft['next_action']; source_modes: string[] } }
 export type Workflow = { workflow_id: string; workflow_revision: number; label: string; phase: string; result_application_id: string | null; pending_clarification: { question_revision: number; clarification: { question: string } } | null; progress?: { allowed_actions: string[]; current_stage: string; execution_state: string; error_code: string | null } }
 export type Preparation = { ok: boolean; kind?: string; error?: {code: string; message: string}; data?: { draft?: Draft; application?: Application; application_id?: string; historical_preview?: {draft: Draft}; workflow?: Workflow } }
 export type ActionReceipt = {id: string; operation: string; state: string; created_at: string; result: {ok: boolean; error?: {code: string; message: string}} | null}
 export type Chat = { session_id: string; title: string; route: string; status: string; error_code: string | null; pending: string[]; selected_application_id: string | null; workflow_selection_required: boolean; context_revision: string; cloud_consent: boolean; workflow_summary: Workflow | null; messages: {id: string; role: string; text: string; name?: string}[]; workflows: Workflow[]; preparation: Preparation | null; actions: ActionReceipt[] }
-export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status'>
+export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status'> & {created_at?: string}
 export type Connection = {route: string; mode: string}
 
 export class ApiError extends Error {

@@ -3,19 +3,83 @@
 from typing import Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, Field
+from pydantic import AwareDatetime, Field, HttpUrl, model_validator
 
-from study_abroad.domain.models import DomainModel, FeeEstimate, NonEmptyText, Requirement
+from study_abroad.domain.models import (
+    DomainModel,
+    FeeEstimate,
+    NonEmptyText,
+    Qualification,
+    Requirement,
+    SourceEvidence,
+)
 
 FundingState = Literal[
     "unknown", "information_available", "partial_tuition", "full_tuition", "tuition_and_living"
 ]
+AwardProvider = Literal["university", "external", "government", "consortium"]
+BenefitType = Literal["full", "partial", "tuition_discount", "unknown"]
+
+
+class UniversityProfile(DomainModel):
+    """Institution identity; listed degrees/subjects describe indexed coverage only."""
+
+    university_id: UUID
+    name: NonEmptyText
+    name_zh: NonEmptyText | None = None
+    country: NonEmptyText
+    city: NonEmptyText | None = None
+    official_url: HttpUrl
+    official_domains: list[NonEmptyText] = Field(min_length=1)
+    degree_offerings: list[Qualification] = Field(min_length=1)
+    subject_areas: list[NonEmptyText] = Field(min_length=1)
+    admissions_url: HttpUrl
+    programme_directory_url: HttpUrl
+    funding_directory_url: HttpUrl
+    programme_resource_kind: Literal["directory", "programme_page", "programme_brochure"] = (
+        "programme_page"
+    )
+    funding_resource_kind: Literal[
+        "directory", "programme_page", "award_page", "funding_overview"
+    ] = "funding_overview"
+    checked_at: AwareDatetime
+    evidence: list[SourceEvidence] = Field(min_length=2)
+    coverage_status: Literal["selected_programmes"] = "selected_programmes"
+    funding_coverage: Literal["directory_only", "indexed_awards"] = "directory_only"
+    coverage_note: NonEmptyText
+    gaps: list[NonEmptyText] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def official_sources(self):
+        domains = [domain.casefold() for domain in self.official_domains]
+        if any("/" in domain or ":" in domain or domain.startswith(".") for domain in domains):
+            raise ValueError("Official domains must be bare host names")
+        for url in [
+            self.official_url,
+            self.admissions_url,
+            self.programme_directory_url,
+            self.funding_directory_url,
+            *[source.url for source in self.evidence],
+        ]:
+            if url.scheme != "https" or not any(
+                url.host == domain or url.host.endswith("." + domain) for domain in domains
+            ):
+                raise ValueError("University links and evidence must use its official HTTPS hosts")
+        urls = {str(source.url) for source in self.evidence}
+        if str(self.funding_directory_url) not in urls:
+            raise ValueError("Funding directory requires its own checked provenance")
+        return self
 
 
 class CatalogueDetails(DomainModel):
     subject: NonEmptyText
     checked_at: AwareDatetime
     funding_state: FundingState = "unknown"
+    provider_category: AwardProvider | None = None
+    provider_name: NonEmptyText | None = None
+    provider_url: HttpUrl | None = None
+    benefit_type: BenefitType = "unknown"
+    verification_level: Literal["directory_snapshot", "curated_route"] = "curated_route"
     funding_ids: list[UUID] = Field(default_factory=list)
     scope: Literal["programme", "university", "independent", "multi_university"]
     programme_ids: list[UUID] = Field(default_factory=list)
@@ -25,3 +89,14 @@ class CatalogueDetails(DomainModel):
     deadline: str | None = None
     coverage_note: NonEmptyText
     submission_supported: Literal[False] = False
+
+    @model_validator(mode="after")
+    def consistent_benefits(self):
+        if self.benefit_type == "tuition_discount" and self.funding_state not in {
+            "partial_tuition",
+            "unknown",
+        }:
+            raise ValueError("A tuition discount cannot be labelled full funding")
+        if self.benefit_type == "full" and self.funding_state != "tuition_and_living":
+            raise ValueError("Full funding requires evidenced tuition and living support")
+        return self

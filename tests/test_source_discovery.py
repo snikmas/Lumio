@@ -275,7 +275,12 @@ print(json.dumps(r))
 """
     import os
 
-    env = {**os.environ, "PYTHONPATH": str(Path(__file__).parent)}
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(
+            [str(Path(__file__).resolve().parents[1] / "src"), str(Path(__file__).parent)]
+        ),
+    }
     child = subprocess.run(
         [sys.executable, "-c", code, str(tmp_path), chat],
         capture_output=True,

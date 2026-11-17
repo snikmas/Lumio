@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
-from study_abroad.domain.discovery import FundingState
+from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
 
 
 class SaveInput(BaseModel):
@@ -46,6 +46,10 @@ def create_discovery_router(runtime):
         funding: FundingState | None = None,
         kind: Literal["programme", "scholarship"] | None = None,
         university_id: UUID | None = None,
+        provider_category: AwardProvider | None = None,
+        benefit_type: BenefitType | None = None,
+        offset: int = Query(default=0, ge=0),
+        limit: int = Query(default=25, ge=1, le=100),
     ):
         return {
             "ok": True,
@@ -58,6 +62,10 @@ def create_discovery_router(runtime):
                 funding=funding,
                 kind=kind,
                 university_id=university_id,
+                provider_category=provider_category,
+                benefit_type=benefit_type,
+                offset=offset,
+                limit=limit,
             ),
         }
 

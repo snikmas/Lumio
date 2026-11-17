@@ -38,7 +38,8 @@ class SearchFilters(DomainModel):
 
 class Opportunity(DomainModel):
     opportunity_id: UUID
-    university_id: UUID
+    # Independent public awards have a provider, not a synthetic university.
+    university_id: UUID | None
     kind: Literal["programme", "scholarship"]
     name: NonEmptyText
     target: ProgrammeTarget

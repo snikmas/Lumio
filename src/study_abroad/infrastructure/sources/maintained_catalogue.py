@@ -14,7 +14,7 @@ remain readable. Identity keys are independent of titles, URLs and checked dates
 from datetime import datetime
 from uuid import NAMESPACE_URL, UUID, uuid5
 
-from study_abroad.domain.discovery import CatalogueDetails
+from study_abroad.domain.discovery import CatalogueDetails, UniversityProfile
 from study_abroad.domain.models import (
     FeeEstimate,
     Money,
@@ -25,6 +25,7 @@ from study_abroad.domain.models import (
     SourceEvidence,
 )
 from study_abroad.domain.workflow import Opportunity
+from study_abroad.infrastructure.sources.catalogue_data import load_catalogue, validate_catalogue
 
 CHECKED_AT = datetime.fromisoformat("2026-11-17T01:38:00+00:00")
 PROGRAMME_URL = (
@@ -35,9 +36,10 @@ AWARD_URL = (
     "manchester-alumni-loyalty-discount/"
 )
 COVERAGE = (
-    "Manually maintained coverage: one Manchester programme/intake and one tuition discount. "
-    "Not a complete university directory, live synchronisation, eligibility assessment "
-    "or submission service."
+    "Selected official-source programmes at 50 universities, plus separately sourced awards. "
+    "Programme identity coverage is distinct from intake-specific route verification. "
+    "Official funding directories do not imply indexed awards or applicant eligibility. "
+    "Not a complete university directory or a submission service."
 )
 
 
@@ -62,7 +64,7 @@ def source(key, url, excerpt, scope):
     )
 
 
-def entries() -> list[Opportunity]:
+def _manchester_entries() -> list[Opportunity]:
     programme_source = source(
         "manchester-21573",
         PROGRAMME_URL,
@@ -224,6 +226,10 @@ def entries() -> list[Opportunity]:
             subject="All eligible taught postgraduate subjects",
             checked_at=CHECKED_AT,
             funding_state="partial_tuition",
+            provider_category="university",
+            provider_name="The University of Manchester",
+            provider_url="https://www.manchester.ac.uk/",
+            benefit_type="tuition_discount",
             scope="university",
             programme_ids=[PROGRAMME_ID],
             application_method=scholarship.application_method,
@@ -236,3 +242,45 @@ def entries() -> list[Opportunity]:
         ),
     )
     return [programme, award]
+
+
+def universities() -> list[UniversityProfile]:
+    profiles, _ = load_catalogue()
+    programme, award = _manchester_entries()
+    manchester = UniversityProfile(
+        university_id=UNIVERSITY_ID,
+        name="The University of Manchester",
+        country="United Kingdom",
+        city="Manchester",
+        official_url="https://www.manchester.ac.uk/",
+        official_domains=["manchester.ac.uk"],
+        degree_offerings=["master"],
+        subject_areas=["Computer Science"],
+        admissions_url=PROGRAMME_URL,
+        programme_directory_url=PROGRAMME_URL,
+        funding_directory_url=AWARD_URL,
+        funding_resource_kind="award_page",
+        checked_at=CHECKED_AT,
+        evidence=[*programme.evidence, *award.evidence],
+        funding_coverage="indexed_awards",
+        coverage_note="One curated 2027 MSc route and one university tuition discount; "
+        "not all Manchester programmes or scholarships.",
+        gaps=["Staged admission deadlines and personal award eligibility require fresh checks."],
+    )
+    return [manchester, *profiles]
+
+
+def entries() -> list[Opportunity]:
+    _, programmes = load_catalogue()
+    result = [*_manchester_entries(), *programmes, *award_entries()]
+    validate_catalogue(universities(), result)
+    return result
+
+
+def award_entries():
+    """Reviewed provider-owned public award snapshots; never infer university linkage."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).with_name("data") / "awards.json"
+    return [Opportunity.model_validate(item) for item in json.loads(path.read_text())]

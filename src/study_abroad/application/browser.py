@@ -13,6 +13,7 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
+from study_abroad.application.profile import BrowserProfile, read_profile
 from study_abroad.domain.workflow import Document
 from study_abroad.infrastructure.browser_actions import BrowserActions
 from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
@@ -49,6 +50,7 @@ class BrowserWorkspace:
         self.applications = runtime.applications
         self.workspace = runtime.applications.path.parent
         self.actions = BrowserActions(self.workspace)
+        self.profile = BrowserProfile(self)
 
     @contextmanager
     def workflow(self, *, initialize=False):
@@ -85,6 +87,7 @@ class BrowserWorkspace:
         with self.workflow() as service, service.records.transaction(write=False) as tx:
             docs = tx.list("document", Document)
             associations = {}
+            profile_documents = {link.document_id for link in read_profile(tx).documents}
             for app in tx.applications():
                 for identifier in tx.preparation(app.application_id).document_ids:
                     associations.setdefault(str(identifier), []).append(str(app.application_id))
@@ -92,6 +95,7 @@ class BrowserWorkspace:
                 {
                     **self.document_view(d),
                     "application_ids": associations.get(str(d.document_id), []),
+                    "profile_associated": d.document_id in profile_documents,
                 }
                 for d in docs
             ]
@@ -114,6 +118,11 @@ class BrowserWorkspace:
                         "application": app.model_dump(mode="json"),
                         "status": status.model_dump(mode="json"),
                         "documents": docs,
+                        "profile_snapshot": (
+                            state.profile_snapshot.model_dump(mode="json")
+                            if state.profile_snapshot
+                            else None
+                        ),
                     }
         raise ChatError("application_conflict", "Application changed while loading; reload it.")
 

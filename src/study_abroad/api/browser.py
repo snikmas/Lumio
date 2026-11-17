@@ -10,16 +10,18 @@ from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.api.discovery import create_discovery_router
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
     RecordNotFound,
 )
+from study_abroad.domain.profile import ProfileFields
 from study_abroad.infrastructure.documents import MAX_BYTES
 
 
@@ -49,6 +51,36 @@ class Consent(Input):
     granted: bool = Field(strict=True)
 
 
+class ConfirmedInput(Input):
+    confirmed: bool = Field(strict=True)
+
+    @field_validator("confirmed")
+    @classmethod
+    def explicit_confirmation(cls, value):
+        if value is not True:
+            raise ValueError("Explicit confirmation is required.")
+        return value
+
+
+class SaveProfile(ConfirmedInput):
+    action_id: UUID
+    expected_version: int = Field(ge=0, strict=True)
+    fields: ProfileFields
+
+
+class LinkProfileDocument(Input):
+    action_id: UUID
+    expected_version: int = Field(ge=0, strict=True)
+    document_id: UUID
+    document_version: int = Field(ge=1, strict=True)
+
+
+class ApplyProfileSnapshot(ConfirmedInput):
+    action_id: UUID
+    expected_profile_version: int = Field(ge=1, strict=True)
+    expected_application_version: int = Field(ge=1, strict=True)
+
+
 def response(result):
     code = result.get("error", {}).get("code") if not result.get("ok") else None
     status = (
@@ -72,6 +104,7 @@ def create_browser_app(runtime, *, origins, api_port=8769):
     workspace = BrowserWorkspace(runtime)
     app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.workspace = workspace
+    app.include_router(create_discovery_router(runtime))
     # Ephemeral browser authority is separate from persistent chat IDs. Restart
     # requires a fresh same-origin bootstrap, never replay of a mutation.
     browser_cookie, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
@@ -188,6 +221,58 @@ def create_browser_app(runtime, *, origins, api_port=8769):
     @app.get("/api/applications/{identifier}")
     def application(identifier: UUID):
         return {"ok": True, "data": workspace.application_detail(str(identifier))}
+
+    @app.get("/api/profile")
+    def profile():
+        return {"ok": True, "data": workspace.profile.get()}
+
+    @app.put("/api/profile")
+    def save_profile(body: SaveProfile):
+        return response(
+            workspace.mutate(
+                str(body.action_id),
+                "profile",
+                "save",
+                body.model_dump(mode="json"),
+                lambda: workspace.profile.save(body.fields, body.expected_version),
+            )
+        )
+
+    @app.post("/api/profile/documents")
+    def link_profile_document(body: LinkProfileDocument):
+        return response(
+            workspace.mutate(
+                str(body.action_id),
+                "profile",
+                "link_document",
+                body.model_dump(mode="json"),
+                lambda: workspace.profile.attach(
+                    body.document_id,
+                    body.document_version,
+                    body.expected_version,
+                ),
+            )
+        )
+
+    @app.get("/api/applications/{identifier}/profile-snapshot")
+    def profile_snapshot(identifier: UUID):
+        return {"ok": True, "data": workspace.profile.preview(identifier)}
+
+    @app.post("/api/applications/{identifier}/profile-snapshot")
+    def apply_profile_snapshot(identifier: UUID, body: ApplyProfileSnapshot):
+        return response(
+            workspace.mutate(
+                str(body.action_id),
+                str(identifier),
+                "profile_snapshot",
+                body.model_dump(mode="json"),
+                lambda: workspace.profile.apply(
+                    identifier,
+                    body.expected_profile_version,
+                    body.expected_application_version,
+                ),
+            )
+        )
 
     @app.get("/api/chats")
     def chats():

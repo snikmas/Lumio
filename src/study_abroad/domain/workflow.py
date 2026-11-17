@@ -6,6 +6,7 @@ from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from study_abroad.domain.discovery import CatalogueDetails
 from study_abroad.domain.models import (
     ApplicationDraft,
     ApplicationStatus,
@@ -19,6 +20,7 @@ from study_abroad.domain.models import (
     ScholarshipOpportunity,
     SourceEvidence,
 )
+from study_abroad.domain.profile import ApplicationProfileSnapshot
 
 
 def utcnow() -> datetime:
@@ -44,7 +46,12 @@ class Opportunity(DomainModel):
     scholarship: ScholarshipOpportunity | None = None
     evidence: list[SourceEvidence]
     unknowns: list[str]
-    mode: Literal["fixture"] = "fixture"
+    mode: Literal["fixture", "maintained"] = "fixture"
+    # Additive bookmark JSON fields; old fixture snapshots retain their defaults.
+    catalogue: CatalogueDetails | None = None
+    bookmark_note: str = Field(default="", max_length=5000)
+    bookmark_saved_at: AwareDatetime | None = None
+    bookmark_revision: int = Field(default=0, ge=0)
 
 
 class University(DomainModel):
@@ -138,6 +145,7 @@ class PreparationRecord(DomainModel):
     answers: list[AdministrativeAnswer] = Field(default_factory=list)
     conflicts: dict[str, list[str]] = Field(default_factory=dict)
     history: list[dict] = Field(default_factory=list)
+    profile_snapshot: ApplicationProfileSnapshot | None = None
     # Additive JSON fields: pre-existing workflow records use these defaults.
     paused: bool = False
     pause_reason: NonEmptyText | None = None

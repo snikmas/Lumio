@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next'
+import {PRODUCT_NAME} from '@/lib/branding'
 import './globals.css'
 import './companion.css'
+import './redesign-pages.css'
 
 export const metadata: Metadata = {
-  title: '启程 · 留学申请工作台',
-  description: '启程留学申请工作台 · Jingdong 项目前端预览。',
+  title: `${PRODUCT_NAME} · 留学申请工作台`,
+  description: '探索已核对的留学项目，整理个人资料与申请材料。',
   icons: {
     icon: [
       {
@@ -25,11 +27,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#f5f6f2',
 }
 
 export default function RootLayout({

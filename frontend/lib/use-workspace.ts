@@ -160,7 +160,7 @@ export function useWorkspace() {
   }
   const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
   return {connection, applications, documents, chats, chat, chatId, detail, applicationId, error: error || readError, busy,
-    uncertain, pendingTurn, refresh, selectChat, selectApplication, newChat, action, stop, consent, upload,
+    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, consent, upload,
     retry: () => pending.current && execute(pending.current),
     acknowledge: () => {if (!running.current) {pending.current = null; setUncertain(false); setError('')}},
     clearError: () => {if (!uncertain) setError(''); setReadError('')}}

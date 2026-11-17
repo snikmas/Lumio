@@ -78,7 +78,7 @@ export function Applications({workspace: w, openAssistant}: {workspace: Workspac
       <h2 className="section-title next-step-title">关联文档</h2>{detail.documents.map(doc => <a className="document-download" key={doc.document_id} href={`/api/documents/${doc.document_id}/download`}><FileText size={16}/>{doc.filename}</a>)}
       <button className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn || !w.chat} onClick={() => {void w.action('select',{application_id:detail.application.application_id}); openAssistant()}}>用于当前助手对话</button>
       {!w.chat && <button className="outline-button" onClick={openAssistant}>打开助手并创建对话</button>}
-      <p className="section-description">浏览申请不会切换助手目标。点击上方按钮后，唯一关联的准备任务会同步切换；无法唯一确定任务时，请在大学页面明确选择。</p>
+      <p className="section-description">浏览申请不会切换助手目标。点击上方按钮后，唯一关联的准备任务会同步切换；无法唯一确定任务时，请在探索页面明确选择。</p>
     </aside></div><ProfileSnapshot workspace={w}/></>}
   </div>
 }

@@ -33,14 +33,14 @@ def normalize_intake(value):
     if not 1 <= len(value) <= 100:
         raise ValueError("Supply a bounded year, season, term or admissions round.")
     year = r"(?:19|20|21)\d{2}"
+    academic_range = rf"{year}(?:(?:\s*[-/]\s*|\s+to\s+)(?:{year}|\d{{2}}))?"
     named = (
         r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
         r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|"
         r"spring|summer|autumn|fall|winter)"
     )
     patterns = (
-        rf"(?:AY\s*)?{year}(?:\s*[-/]\s*(?:{year}|\d{{2}}))?",
-        rf"{year}\s+(?:intake|entry|admission)",
+        rf"(?:AY\s*)?{academic_range}(?:\s+(?:intake|entry|admission))?",
         rf"(?:{named}\s+{year}|{year}\s+{named})(?:\s+(?:intake|entry|admission))?",
         rf"(?:round|term|semester|trimester)\s+[1-9](?:\s*[-,/]?\s*{year})?",
         rf"(?:early|regular|rolling)\s+(?:admission|admissions|decision|action)(?:\s+{year})?",
@@ -60,8 +60,9 @@ def intake_identity(value):
         return None
     value = " ".join(unicodedata.normalize("NFKC", value).casefold().split())
     value = re.sub(r"^ay\s*(?=\d{4})", "", value)
+    value = re.sub(r"(?<=\d)\s+to\s+(?=\d)", "/", value)
     value = re.sub(r"\s*[-/]\s*", "/", value)
-    academic = re.fullmatch(r"(\d{4})/(\d{2}|\d{4})", value)
+    academic = re.fullmatch(r"(\d{4})/(\d{2}|\d{4})(?: (?:intake|entry|admission))?", value)
     if academic:
         start, end = academic.groups()
         if len(end) == 2:

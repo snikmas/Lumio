@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.preparation_contracts import normalize_intake
 from study_abroad.domain.workflow import Opportunity, utcnow
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
 
@@ -158,9 +159,18 @@ class DiscoveryService:
             and bool(selected)
             and all(urlsplit(str(item.target.candidate_url)).hostname in hosts for item in selected)
         )
+        intake = selected[0].target.intake if opportunity_id is not None else None
+        try:
+            preparation_intake = normalize_intake(intake) if intake else None
+        except ValueError:
+            # A catalogue may describe a round/window in prose. Keep that source
+            # label visible, but require an explicit applicant choice before use.
+            preparation_intake = None
         return {
             "available": available,
             "mode": "fixture" if fixture else "live",
+            "intake": preparation_intake,
+            "intake_note": intake if intake and preparation_intake is None else None,
             "reason": None
             if available
             else (

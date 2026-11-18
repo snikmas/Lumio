@@ -29,6 +29,28 @@ def write(c, identifier=PROGRAMME_ID, *, revision=0, note="", action_id=None):
     )
 
 
+def test_every_programme_prefill_is_valid_or_requires_an_explicit_intake_choice(tmp_path):
+    from study_abroad.application.preparation_contracts import InspectProgrammeRequest
+
+    service = DiscoveryService(BrowserWorkspace(runtime(tmp_path)))
+    programmes = [item for item in service.catalogue.values() if item.kind == "programme"]
+    assert len(programmes) == 50
+    for item in programmes:
+        hint = service.preparation_capability(item.opportunity_id)
+        request = InspectProgrammeRequest(
+            source_url=item.target.candidate_url, intake=hint["intake"]
+        )
+        if hint["intake"] is None:
+            assert request.intake is None and hint["intake_note"] == item.target.intake
+        else:
+            assert request.intake == hint["intake"] and hint["intake_note"] is None
+    southampton = next(item for item in programmes if item.name == "Nursing (Adult) BSc")
+    assert service.preparation_capability(southampton.opportunity_id)["intake"] == "2027/2028 entry"
+    monash = next(item for item in programmes if item.name == "Doctor of Philosophy in Law")
+    hint = service.preparation_capability(monash.opportunity_id)
+    assert hint["intake"] is None and "July–December" in hint["intake_note"]
+
+
 def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
     rt = runtime(tmp_path)
     with client(rt) as c:

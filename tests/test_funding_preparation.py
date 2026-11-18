@@ -1,6 +1,6 @@
 """Funding preparation uses reviewed public data and isolated workspace storage."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -266,17 +266,20 @@ def test_start_snapshot_does_not_alias_mutable_catalogue_identity(tmp_path):
 
 
 def test_recheck_metadata_and_notification_dates_do_not_invalidate_saved_checklist(tmp_path):
-    from datetime import timedelta
-
     workspace = BrowserWorkspace(runtime(tmp_path))
     discovery = DiscoveryService(workspace)
     service = FundingPreparationService(workspace, discovery)
     record = service.start(CDE_AWARD_ID)
+    requirement_id = record.snapshot.catalogue.requirements[0].requirement_id
+    record = service.review(CDE_AWARD_ID, requirement_id, reviewed=True, expected_revision=1)
     current = discovery.catalogue[CDE_AWARD_ID]
     current.target.target_id = uuid4()
     current.scholarship.scholarship_id = uuid4()
     current.catalogue.checked_at += timedelta(seconds=1)
-    current.catalogue.deadlines = []
+    closing = next(row for row in current.catalogue.deadlines if row.phase == "closing")
+    current.catalogue.deadlines.append(
+        closing.model_copy(update={"event": "reference", "date": closing.date - timedelta(days=7)})
+    )
     for source in current.evidence:
         source.checked_at += timedelta(seconds=1)
         source.source_version = "refreshed check metadata"
@@ -286,9 +289,84 @@ def test_recheck_metadata_and_notification_dates_do_not_invalidate_saved_checkli
     assert view["record"] == record
 
 
-def test_expired_current_sources_preserve_history_and_block_new_start_or_edits(tmp_path):
-    from datetime import timedelta
+@pytest.mark.parametrize("problem", ["missing", "duplicate", "unresolved_timezone"])
+def test_funding_requires_an_unambiguous_supported_closing(tmp_path, problem):
+    workspace = BrowserWorkspace(runtime(tmp_path))
+    discovery = DiscoveryService(workspace)
+    service = FundingPreparationService(workspace, discovery)
+    current = discovery.catalogue[CDE_AWARD_ID]
+    closing = next(row for row in current.catalogue.deadlines if row.phase == "closing")
+    if problem == "missing":
+        current.catalogue.deadlines.remove(closing)
+    elif problem == "duplicate":
+        current.catalogue.deadlines.append(closing.model_copy())
+    else:
+        closing.timezone = None
 
+    view = service.read(CDE_AWARD_ID)
+    assert view["source_status"] == "unavailable"
+    assert view["handoff_url"] is None
+    with pytest.raises(ChatError, match="reviewed funding route is unavailable"):
+        service.start(CDE_AWARD_ID)
+
+
+@pytest.mark.parametrize(
+    ("source_state", "expected"),
+    [
+        ("fresh", "closed"),
+        ("stale", "stale_last_known_closed"),
+        ("future", "stale_last_known_closed"),
+        ("missing", "stale_last_known_closed"),
+        ("removed_route", "stale_last_known_closed"),
+        ("stale_extension", "stale_last_known_closed"),
+        ("fresh_extension", "changed"),
+    ],
+)
+def test_past_funding_cutoff_requires_current_evidence(tmp_path, source_state, expected):
+    workspace = BrowserWorkspace(runtime(tmp_path))
+    discovery = DiscoveryService(workspace)
+    service = FundingPreparationService(workspace, discovery)
+    record = service.start(CDE_AWARD_ID)
+    current = discovery.catalogue[CDE_AWARD_ID]
+    now = datetime(2027, 1, 23, 0, tzinfo=UTC)
+    discovery.clock = lambda: now
+    current.catalogue.checked_at = now
+    for source in current.evidence:
+        source.checked_at = now
+    closing = next(row for row in current.catalogue.deadlines if row.phase == "closing")
+    deadline_source = next(
+        row for row in current.evidence if row.evidence_id in closing.evidence_ids
+    )
+    if source_state.endswith("extension"):
+        closing.date += timedelta(days=7)
+    if source_state in {"stale", "stale_extension"}:
+        deadline_source.checked_at -= timedelta(days=31)
+    elif source_state == "future":
+        deadline_source.checked_at += timedelta(seconds=1)
+    elif source_state == "missing":
+        current.evidence.remove(deadline_source)
+    elif source_state == "removed_route":
+        del discovery.catalogue[CDE_AWARD_ID]
+
+    view = service.read(CDE_AWARD_ID)
+    assert view["source_status"] == expected
+    assert view["handoff_url"] is None
+    assert view["record"] == record
+    assert ("refresh" in view) == (source_state == "fresh_extension")
+    with pytest.raises(ChatError, match="Saved progress is historical"):
+        service.review(
+            CDE_AWARD_ID,
+            record.snapshot.catalogue.requirements[0].requirement_id,
+            reviewed=True,
+            expected_revision=record.revision,
+        )
+    if source_state != "fresh_extension":
+        empty = FundingPreparationService(BrowserWorkspace(runtime(tmp_path / "empty")), discovery)
+        with pytest.raises(ChatError, match="reviewed funding route is unavailable"):
+            empty.start(CDE_AWARD_ID)
+
+
+def test_expired_current_sources_preserve_history_and_block_new_start_or_edits(tmp_path):
     workspace = BrowserWorkspace(runtime(tmp_path))
     discovery = DiscoveryService(workspace)
     service = FundingPreparationService(workspace, discovery)
@@ -316,8 +394,6 @@ def test_expired_current_sources_preserve_history_and_block_new_start_or_edits(t
 @pytest.mark.parametrize("reference", ["requirement", "application", "identity", "funding"])
 @pytest.mark.parametrize("age_days", [31, -1])
 def test_each_referenced_source_needs_its_own_fresh_check(tmp_path, reference, age_days):
-    from datetime import timedelta
-
     workspace = BrowserWorkspace(runtime(tmp_path))
     discovery = DiscoveryService(workspace)
     service = FundingPreparationService(workspace, discovery)
@@ -354,8 +430,6 @@ def test_each_referenced_source_needs_its_own_fresh_check(tmp_path, reference, a
 
 
 def test_unrelated_notification_source_does_not_expire_preparation(tmp_path):
-    from datetime import timedelta
-
     workspace = BrowserWorkspace(runtime(tmp_path))
     discovery = DiscoveryService(workspace)
     service = FundingPreparationService(workspace, discovery)

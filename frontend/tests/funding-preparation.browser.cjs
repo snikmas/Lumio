@@ -52,9 +52,18 @@ async function visit(state, run) {
           if (state.hold) await state.hold
           if (state.fail) return route.fulfill({status: 503, json: {ok: false, error: {code: 'offline', message: 'offline'}}})
           return success({available: state.status !== 'unavailable', source_status: state.status,
-            handoff_url: state.status === 'current' ? source : null, record: state.record})
+            handoff_url: state.status === 'current' ? source : null, record: state.record,
+            refresh: state.status === 'changed' ? state.refresh : undefined})
         }
         state.writes.push({path, body: request.postDataJSON()})
+        if (state.refresh && path === `/api/funding-preparations/${id}/refresh`) {
+          const previous = state.record
+          state.record = {...previous, snapshot: state.current, revision: previous.revision + 1,
+            reviewed_requirement_ids: [], document_links: [],
+            history: [{...previous, replaced_at: '2026-11-18T12:00:00Z'}]}
+          state.status = 'current'
+          return success({funding_preparation_id: previous.funding_preparation_id, revision: state.record.revision})
+        }
         throw new Error('Historical checklist must not write')
       }
       return state.base.handle(route)
@@ -70,7 +79,7 @@ async function visit(state, run) {
     await run(page)
     assert.deepEqual(errors, [])
     assert.deepEqual(state.base.unexpected, [])
-    assert.deepEqual(state.writes, [])
+    if (!state.refresh) assert.deepEqual(state.writes, [])
   } finally { await browser.close() }
 }
 
@@ -103,7 +112,7 @@ test('bookmarked funding detail retains its opened preparation when refreshed', 
   })
 })
 
-for (const status of ['changed', 'stale', 'unavailable']) {
+for (const status of ['changed', 'stale', 'closed', 'unavailable']) {
   test(`${status} funding keeps original checklist and document while preserving prior application selection`, options, async () => {
     const state = fixture()
     state.status = status
@@ -141,6 +150,42 @@ for (const status of ['changed', 'stale', 'unavailable']) {
     })
   })
 }
+
+test('applicant explicitly reviews changed terms and opens historical document links', options, async () => {
+  const state = fixture()
+  state.status = 'changed'
+  const requirement = state.current.catalogue.requirements[0]
+  requirement.text = 'Updated certified transcript requirement'
+  state.refresh = {
+    review_token: 'a'.repeat(64), retained_requirement_ids: [], requirements: [requirement], requirement_evidence: {},
+    changes: [{field: 'funding_note', previous: 'Previous funding terms', current: 'Updated funding terms'}],
+    evidence_changes: [{previous: {url: source, excerpt: 'Previous official excerpt', applicable_scope: 'Worldwide'},
+      current: {url: source, excerpt: 'Updated official excerpt', applicable_scope: 'Worldwide'}}],
+  }
+  await visit(state, async page => {
+    const funding = panel(page)
+    await openFunding(page)
+    await funding.getByText('查看新旧资助要求', {exact: true}).click()
+    await funding.getByText('当前要求　Updated certified transcript requirement').waitFor()
+    await funding.getByText('当前　Updated funding terms').waitFor()
+    await funding.getByText('查看变更的来源摘录', {exact: true}).click()
+    await funding.getByText('Updated official excerpt', {exact: false}).waitFor()
+    assert.deepEqual(state.writes, [])
+    assert.equal(await handoff(page).count(), 0)
+    await button(funding, '确认切换到当前要求').click()
+    await handoff(page).waitFor()
+    assert.equal(await funding.getByRole('checkbox', {name: requirement.text}).isChecked(), false)
+    assert.equal(state.writes.length, 1)
+    assert.equal(state.writes[0].body.funding_preparation_id, state.record.funding_preparation_id)
+    assert.equal(state.writes[0].body.expected_revision, 3)
+    assert.equal(state.writes[0].body.review_token, state.refresh.review_token)
+    await funding.getByText('查看以前的准备记录（1）', {exact: true}).click()
+    await funding.getByText(/^第 3 版/).click()
+    await funding.getByText('已复核　Saved certified transcript requirement').waitFor()
+    assert.equal(await funding.getByRole('link', {name: '下载原件'}).getAttribute('href'),
+      `/api/documents/${document.document_id}/download`)
+  })
+})
 
 test('source reload hides actionable handoff and blocks cached checklist until resolved', options, async () => {
   const state = fixture()

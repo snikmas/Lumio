@@ -44,6 +44,11 @@ class FundingDocumentInput(FundingEditInput):
     expected_document_version: int = Field(ge=1, strict=True)
 
 
+class FundingRefreshInput(FundingEditInput):
+    funding_preparation_id: UUID
+    review_token: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
 def result_response(result):
     code = result.get("error", {}).get("code") if not result.get("ok") else None
     missing = {
@@ -136,7 +141,19 @@ def create_discovery_router(runtime):
             return result_response(safe_failure(error))
 
     def funding_record(record):
-        return record.model_dump(mode="json", exclude={"snapshot": BOOKMARK_FIELDS})
+        return record.model_dump(
+            mode="json",
+            exclude={
+                "snapshot": BOOKMARK_FIELDS,
+                "history": {
+                    "__all__": {
+                        "snapshot": BOOKMARK_FIELDS,
+                        "action_id": True,
+                        "review_token": True,
+                    }
+                },
+            },
+        )
 
     @router.get("/api/funding-preparations/{opportunity_id}")
     def read_funding(opportunity_id: UUID):
@@ -153,6 +170,19 @@ def create_discovery_router(runtime):
                 "start",
                 {},
                 lambda: funding_record(funding.start(opportunity_id)),
+                recover_pending=True,
+            )
+        )
+
+    @router.put("/api/funding-preparations/{opportunity_id}/refresh")
+    def refresh_funding(opportunity_id: UUID, data: FundingRefreshInput):
+        return result_response(
+            workspace.mutate(
+                str(data.action_id),
+                f"funding:{opportunity_id}",
+                "refresh",
+                data.model_dump(mode="json", exclude={"action_id"}),
+                lambda: funding.refresh(opportunity_id, **data.model_dump()),
                 recover_pending=True,
             )
         )

@@ -5,7 +5,7 @@ type Money = {amount: string | null; currency: string}
 type SourcedDeadline = {label: string; source_text: string; date: string | null; time: string | null; timezone: string | null; applicable_scope: string; evidence_ids: string[]}
 type Fee = {description: string; money: Money; period: string; note: string; academic_year?: string | null}
 type Benefit = {description: string; money?: Money | null; tuition_percent?: string | null; period?: string}
-export type CatalogueRequirement = {requirement_id: string; text: string; evidence_ids: string[]; document_kind: string | null}
+export type CatalogueRequirement = {requirement_id: string; text: string; evidence_ids: string[]; document_kind: string | null; applicable_scope?: string}
 
 export type Opportunity = {
   opportunity_id: string
@@ -20,6 +20,7 @@ export type Opportunity = {
   scholarship?: {conditions: string[]; note: string; benefits: Benefit[]} | null
   catalogue: {
     scope?: string
+    applicable_scope?: string | null
     deadlines?: SourcedDeadline[]
     funding_note?: string | null
     provider_category?: string | null

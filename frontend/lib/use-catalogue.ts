@@ -27,7 +27,7 @@ async function readSaved() {
   return (await api<SavedItem[]>('/saved')).map(normalizeSaved)
 }
 
-function useCatalogueRead<T>(read: () => Promise<T>) {
+export function useCatalogueRead<T>(read: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState(false)
   const [loading, setLoading] = useState(true)

@@ -119,3 +119,11 @@ export function useCatalogueViewState(name: CatalogueView) {
 export function setExploreCountry(country: string) {
   stores.explore.update({...exploreDefaults, country})
 }
+
+export function setSavedOpportunity(id: string) {
+  stores.saved.update({selected: id, selectedUniversityId: null, preparing: null})
+}
+
+export function setExploreFundingPreparation(id: string) {
+  stores.explore.update({selected: id, selectedUniversityId: null, preparing: id})
+}

@@ -16,6 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from study_abroad.agent.chat import ChatError
 from study_abroad.api.ai_settings import create_settings_router
 from study_abroad.api.application_documents import create_application_documents_router
+from study_abroad.api.deadline_notifications import create_deadline_notifications_router
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.api.document_library import create_document_library_router
 from study_abroad.api.research_jobs import create_research_jobs_router
@@ -136,6 +137,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         return BrowserWorkspace(settings.for_chat(identifier))
 
     app.include_router(create_discovery_router(runtime))
+    app.include_router(create_deadline_notifications_router(workspace))
 
     @app.get("/api/plan")
     def application_plan():
@@ -178,7 +180,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
                     request.headers.get("x-csrf-token", ""), csrf
                 ):
                     return deny("A same-origin action and CSRF proof are required.")
-        if request.method in {"POST", "PUT"} and request.url.path != "/api/documents":
+        if request.method in {"POST", "PUT", "PATCH"} and request.url.path != "/api/documents":
             path = request.url.path
             parent, _, last = path.rpartition("/")
             writing_create = request.method == "POST" and path == "/api/writing"

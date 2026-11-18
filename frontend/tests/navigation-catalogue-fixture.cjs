@@ -125,6 +125,8 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       if (failing.has(path)) return fail(503, 'fixture_read_error', '合成读取失败，请重试')
       if (path === '/bootstrap') return ok({csrf: 'synthetic-navigation-token', route: fixtureRoute, mode: 'fixture'})
       if (path === '/settings/ai') return ok({version: 1, route: fixtureRoute, scope: 'new_chats_only', choices: []})
+      if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [], quiet_now: false,
+        settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
       if (path === '/catalogue') return ok(catalogue)
       if (path === '/catalogue/universities') return ok(universities)
       if (path === '/saved') return ok([...saved.values()])
@@ -134,7 +136,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       if (path === '/applications') return ok([...records.values()].map(record => record.application))
       if (path === '/plan') return ok([...records.values()].map(({application}) => ({
         application_id: application.application_id, version: application.version, target: application.draft.target,
-        deadline: null, deadline_needs_review: false, deadline_source: null,
+        deadline: null, deadline_needs_review: false, deadline_source_needs_review: false, deadline_source: null,
         next_action: application.draft.next_action, blocker_count: 0,
       })))
       if (path.startsWith('/applications/') && records.has(path.split('/').at(-1))) return ok(records.get(path.split('/').at(-1)))

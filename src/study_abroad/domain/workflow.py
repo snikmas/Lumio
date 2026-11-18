@@ -53,6 +53,7 @@ class Opportunity(DomainModel):
     bookmark_note: str = Field(default="", max_length=5000)
     bookmark_saved_at: AwareDatetime | None = None
     bookmark_revision: int = Field(default=0, ge=0)
+    bookmark_watched: bool = False
 
 
 class University(DomainModel):
@@ -172,6 +173,7 @@ class PreparationRecord(DomainModel):
     deadline: AwareDatetime | None = None
     deadline_evidence_id: UUID | None = None
     deadline_needs_review: bool = False
+    archived: bool = False
 
 
 class TargetMatch(DomainModel):

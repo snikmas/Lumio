@@ -1,0 +1,67 @@
+.panel fieldset {
+  min-inline-size: 0;
+  margin-block: 1rem;
+}
+
+.panel legend {
+  font-weight: 600;
+}
+
+.panel .checklist {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.checklist label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-inline-start: 1.875rem;
+  font-size: 0.875rem;
+  color: var(--primary);
+}
+
+.sources a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.linkedDocument {
+  margin-inline-start: 1.875rem;
+  overflow-wrap: anywhere;
+}
+
+.linkedDocument a {
+  margin-inline-start: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.association {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.association select {
+  min-height: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  background: var(--background);
+  color: inherit;
+  padding: 8px 12px;
+}
+
+.association button {
+  justify-self: start;
+}

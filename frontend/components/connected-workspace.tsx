@@ -169,7 +169,17 @@ export function Plan({workspace: w, openApplication, onExplore}: {
   openApplication: (applicationId: string) => void
   onExplore: () => void
 }) {
-  type PlanItem = {application_id:string;version:number;target:Draft['target'];deadline:string|null;deadline_needs_review:boolean;deadline_source:string|null;next_action:Draft['next_action'];blocker_count:number}
+  type PlanItem = {
+    application_id: string
+    version: number
+    target: Draft['target']
+    deadline: string | null
+    deadline_needs_review: boolean
+    deadline_source_needs_review: boolean
+    deadline_source: string | null
+    next_action: Draft['next_action']
+    blocker_count: number
+  }
   const [items,setItems]=useState<PlanItem[]>([])
   const [error,setError]=useState('')
   const [loading,setLoading]=useState(true)
@@ -205,7 +215,8 @@ export function Plan({workspace: w, openApplication, onExplore}: {
       const selected = item.application_id === w.applicationId
       return <article className={`plan-row ${styles.planRow}`} key={item.application_id} data-selected={selected}>
         <span className="plan-date">
-          {item.deadline ? <Deadline value={item.deadline} needsReview={item.deadline_needs_review} /> : '日期待核对'}
+          {item.deadline ? <Deadline value={item.deadline} sourceChanged={item.deadline_needs_review}
+            needsReview={item.deadline_source_needs_review} /> : '日期待核对'}
         </span>
         <span className="plan-marker" aria-hidden="true"><FileText size={14} /></span>
         <div className={styles.planTarget}>
@@ -228,12 +239,16 @@ export function Plan({workspace: w, openApplication, onExplore}: {
   </div>
 }
 
-function Deadline({value, needsReview}: {value: string; needsReview: boolean}) {
+function Deadline({value, sourceChanged, needsReview}: {value: string; sourceChanged: boolean; needsReview: boolean}) {
   const zone = value.match(/(Z|[+-]\d{2}:\d{2})$/)?.[0]
   const timeZone = zone ? zone === 'Z' ? 'UTC' : `UTC${zone}` : '时区待核对'
+  let status = '已确认时间'
+  if (sourceChanged) status = '来源变化，需复核'
+  else if (needsReview) status = '记录时间，来源需核对'
+  else if (Date.parse(value) < Date.now()) status = '已过记录时间，需复核'
   return <>
     <time dateTime={value}><strong>{value.slice(0, 10)}</strong><small>{value.slice(11, 16)} {timeZone}</small></time>
-    <small>{needsReview ? '来源变化，需复核' : Date.parse(value) < Date.now() ? '已过记录时间，需复核' : '已确认时间'}</small>
+    <small>{status}</small>
   </>
 }
 

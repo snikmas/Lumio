@@ -14,6 +14,7 @@ from study_abroad.application.errors import (
 )
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.profile import BrowserProfile, read_profile
+from study_abroad.application.workflow import deadline_source_needs_review
 from study_abroad.domain.workflow import Document
 from study_abroad.infrastructure.browser_actions import BrowserActions
 from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
@@ -86,6 +87,7 @@ class BrowserWorkspace:
             return []
         with self.workflow() as service, service.records.transaction(write=False) as tx:
             result = []
+            now = service.clock()
             for app in tx.applications():
                 state = tx.preparation(app.application_id)
                 status = service.application_status(tx, app)
@@ -100,6 +102,8 @@ class BrowserWorkspace:
                         "target": app.draft.target.model_dump(mode="json"),
                         "deadline": state.deadline.isoformat() if state.deadline else None,
                         "deadline_needs_review": state.deadline_needs_review,
+                        "deadline_source_needs_review": state.deadline is not None
+                        and deadline_source_needs_review(state, source, now),
                         "deadline_source": str(source.url) if source else None,
                         "next_action": status.next_action.model_dump(mode="json"),
                         "blocker_count": len(status.blockers),

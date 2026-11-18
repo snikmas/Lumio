@@ -1,135 +1,401 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
+import {ChevronDown, Download, FileText, History, Plus, X} from 'lucide-react'
 import {api, ApiError, json} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
+import {sameWriting, writingContent, type SavedWritingContent, type WritingSnapshot} from '@/lib/writing-content'
+import {downloadWriting, printWriting, type WritingFormat} from '@/lib/writing-export'
+import {WritingEditor, WritingPreview} from './writing-editor'
+import styles from './writing-workspace.module.css'
 
-type Revision={version:number;text:string;kind:string;created_at:string;proposal_id:string|null}
-type Proposal={proposal_id:string;base_version:number;before:string;text:string;status:string;changed:boolean;stale:boolean;feedback:{counts:{paragraphs:number;english_words:number;han_characters:number};checks:string[];review_prompts:string[];limitations:string}}
-type Draft={draft_id:string;title:string;version:number;text:string;original:Revision;versions:Omit<Revision,'text'>[];proposal:Proposal|null}
-type Listing={entries:{draft_id:string;title:string;version:number}[];total_count:number;next_offset:number|null}
+type Revision = SavedWritingContent & {version: number; kind: string; created_at: string; proposal_id: string | null}
+type Proposal = {
+  proposal_id: string; base_version: number; before: string; text: string; status: string; changed: boolean; stale: boolean
+  feedback: {counts: {paragraphs: number; english_words: number; han_characters: number}; checks: string[]; review_prompts: string[]; limitations: string}
+}
+type Draft = SavedWritingContent & {draft_id: string; title: string; version: number; versions: Omit<Revision, keyof SavedWritingContent>[]; proposal: Proposal | null}
+type Listing = {entries: {draft_id: string; title: string; version: number}[]; total_count: number; next_offset: number | null}
+type Drawer = 'drafts' | 'history' | 'review'
+const pageSize = 20
+const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
+const drawerTitles: Record<Drawer, string> = {drafts: '本地文稿', history: '历史版本', review: '本地检查'}
+const versionName = (kind: string) => kind === 'original' ? '原稿' : kind === 'accepted' ? '接受的格式建议' : '手动修订'
 
-export default function WritingWorkspace({workspace:w,onDirtyChange}:{workspace:Workspace;onDirtyChange?:(dirty:boolean)=>void}) {
-  const [listing,setListing]=useState<Listing>({entries:[],total_count:0,next_offset:null})
-  const [offset,setOffset]=useState(0)
-  const [draft,setDraft]=useState<Draft|null>(null)
-  const [title,setTitle]=useState('')
-  const [text,setText]=useState('')
-  const [history,setHistory]=useState<Revision|null>(null)
-  const [readError,setReadError]=useState('')
-  const [notice,setNotice]=useState('')
-  const [needsReview,setNeedsReview]=useState(false)
-  const [loading,setLoading]=useState(false)
-  const generation=useRef(0)
-  const listingGeneration=useRef(0)
-  const listingPage=useRef(offset)
-  listingPage.current=offset
-  const mounted=useRef(true)
-  const blocked=w.busy||w.uncertain||loading
-  const dirty=draft?text!==draft.text:Boolean(text||title)
-  const dirtyCallback=useRef(onDirtyChange)
-  dirtyCallback.current=onDirtyChange
-  useEffect(()=>{dirtyCallback.current?.(dirty)},[dirty])
-  useEffect(()=>()=>dirtyCallback.current?.(false),[])
-  useEffect(()=>{
-    if(!dirty)return
-    const preventLoss=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue=''}
-    window.addEventListener('beforeunload',preventLoss)
-    return()=>window.removeEventListener('beforeunload',preventLoss)
-  },[dirty])
+export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}: {
+  workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null
+}) {
+  const [listing, setListing] = useState<Listing>({entries: [], total_count: 0, next_offset: null})
+  const [offset, setOffset] = useState(0)
+  const [listLoading, setListLoading] = useState(true)
+  const [listError, setListError] = useState('')
+  const [draft, setDraft] = useState<Draft | null>(null)
+  const [title, setTitle] = useState('')
+  const [editorSeed, setEditorSeed] = useState({key: 0, content: empty.rich_text})
+  const [editor, setEditor] = useState<WritingSnapshot>(empty)
+  const latestEditor = useRef(editor)
+  const [composing, setComposing] = useState(false)
+  const [history, setHistory] = useState<Revision | null>(null)
+  const [historyVersion, setHistoryVersion] = useState(0)
+  const [historyError, setHistoryError] = useState('')
+  const [drawer, setDrawer] = useState<Drawer | null>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [readError, setReadError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [conflict, setConflict] = useState<'stale' | 'reviewed' | null>(null)
+  const [loading, setLoading] = useState(Boolean(draftId))
+  const [mutating, setMutating] = useState(false)
+  const [exportVersion, setExportVersion] = useState(0)
+  const [libraryFormat, setLibraryFormat] = useState<'docx' | 'pdf'>('docx')
+  const exportMenu = useRef<HTMLDetailsElement>(null)
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState('')
+  const [recoveringMutation, setRecoveringMutation] = useState(false)
+  const generation = useRef(0)
+  const historyGeneration = useRef(0)
+  const listingGeneration = useRef(0)
+  const listingPage = useRef(offset)
+  listingPage.current = offset
+  const mounted = useRef(true)
+  const editorLocked = loading || mutating
+  const titleLocked = editorLocked || (recoveringMutation && w.uncertain)
+  const blocked = w.busy || w.uncertain || editorLocked || composing
+  const dirty = composing || (draft ? !sameWriting(editor, draft) : Boolean(editor.text || title))
+  const characters = [...editor.text].length
+  const dirtyCallback = useRef(onDirtyChange)
+  dirtyCallback.current = onDirtyChange
+  useEffect(() => {dirtyCallback.current?.(dirty)}, [dirty])
+  useEffect(() => () => dirtyCallback.current?.(false), [])
 
-  async function loadList(page=listingPage.current){
-    const request=++listingGeneration.current
-    const current=()=>mounted.current&&request===listingGeneration.current&&page===listingPage.current
-    try{
-      const result=await api<Listing>(`/writing?limit=20&offset=${page}`)
-      if(current()){setListing(result);setReadError('')}
-    }catch(error){
-      if(current()){setReadError((error as Error).message);throw error}
+  function editorChanged(value: WritingSnapshot) {
+    latestEditor.current = value
+    setEditor(value)
+  }
+
+  function resetEditor(saved: SavedWritingContent) {
+    const content = writingContent(saved)
+    editorChanged({text: saved.text, rich_text: content})
+    setEditorSeed(previous => ({key: previous.key + 1, content}))
+  }
+
+  // List, editor and history each have their own request identity.
+  async function loadList(page = listingPage.current) {
+    const request = ++listingGeneration.current
+    const current = () => mounted.current && request === listingGeneration.current && page === listingPage.current
+    setListLoading(true)
+    setListError('')
+    try {
+      const result = await api<Listing>(`/writing?limit=${pageSize}&offset=${page}`)
+      if (current()) setListing(result)
+    } catch (error) {
+      if (current()) setListError((error as Error).message)
+    } finally {
+      if (current()) setListLoading(false)
     }
   }
-  useEffect(()=>{
-    mounted.current=true
-    return()=>{mounted.current=false;generation.current++;listingGeneration.current++}
-  },[])
-  useEffect(()=>{void loadList(offset).catch(()=>{})},[offset])
 
-  async function open(id:string,keepEditor=false){
-    const request=++generation.current
-    setLoading(true);setReadError('')
-    try {
-      const result=await api<Draft>(`/writing/${id}`)
-      if(!mounted.current||request!==generation.current)return
-      setDraft(result);setTitle(result.title);setHistory(null)
-      if(keepEditor)setNeedsReview(true)
-      else {setText(result.text);setNeedsReview(false)}
-    }catch(error){if(mounted.current&&request===generation.current)setReadError((error as Error).message)}
-    finally{if(mounted.current&&request===generation.current)setLoading(false)}
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      generation.current++
+      listingGeneration.current++
+      historyGeneration.current++
+    }
+  }, [])
+  useEffect(() => {void loadList(offset)}, [offset])
+  useEffect(() => {if (draftId) void open(draftId)}, [draftId])
+  useEffect(() => {
+    const panel = dialog.current
+    if (!panel) return
+    if (drawer && !panel.open) panel.showModal()
+    if (!drawer && panel.open) panel.close()
+  }, [drawer])
+  useEffect(() => {
+    function outsideExportMenu(event: PointerEvent) {
+      const menu = exportMenu.current
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false
+    }
+    document.addEventListener('pointerdown', outsideExportMenu)
+    return () => document.removeEventListener('pointerdown', outsideExportMenu)
+  }, [])
+
+  function clearHistory() {
+    historyGeneration.current++
+    setHistory(null)
+    setHistoryVersion(0)
+    setHistoryError('')
   }
-  function fresh(){generation.current++;setDraft(null);setTitle('');setText('');setHistory(null);setNeedsReview(false);setNotice('');setReadError('')}
-  async function mutation(path:string,body:object,method='POST'){
-    const request=++generation.current
-    const options=json({action_id:crypto.randomUUID(),...body},method)
-    return w.execute(async()=>{
+
+  async function open(id: string, keepEditor = false) {
+    const request = ++generation.current
+    setLoading(true)
+    setReadError('')
+    setExportError('')
+    setNotice('')
+    try {
+      const result = await api<Draft>(`/writing/${id}`)
+      if (!mounted.current || request !== generation.current) return
+      setDraft(result)
+      setTitle(result.title)
+      setExportVersion(result.version)
+      clearHistory()
+      setConflict(keepEditor ? 'reviewed' : null)
+      if (!keepEditor) {
+        resetEditor(result)
+        setDrawer(null)
+      }
+    } catch (error) {
+      if (mounted.current && request === generation.current) setReadError((error as Error).message)
+    } finally {
+      if (mounted.current && request === generation.current) setLoading(false)
+    }
+  }
+
+  function canSwitch() {
+    return !dirty || window.confirm('这份文稿有未保存的编辑。放弃本次编辑并切换文稿？')
+  }
+
+  function fresh() {
+    generation.current++
+    setDraft(null)
+    setTitle('')
+    resetEditor(empty)
+    clearHistory()
+    setExportVersion(0)
+    setConflict(null)
+    setNotice('')
+    setReadError('')
+    setExportError('')
+    setDrawer(null)
+  }
+
+  async function mutation(path: string, body: object, operation: 'save' | 'propose' | 'accept' | 'reject', method = 'POST') {
+    const request = ++generation.current
+    const options = json({action_id: crypto.randomUUID(), ...body}, method)
+    const before = latestEditor.current
+    const current = () => mounted.current && request === generation.current
+    return w.execute(async () => {
+      if (current()) {setMutating(true); setReadError(''); setNotice('')}
       try {
-        const result=await api<Draft>(path,options)
-        if(mounted.current&&request===generation.current){setDraft(result);setTitle(result.title);setText(result.text);setHistory(null);setNeedsReview(false);setNotice('已保存在本地；原稿与历史版本保留。')}
-        await loadList()
-      }catch(error){
-        if(mounted.current&&request===generation.current&&error instanceof ApiError&&error.code==='writing_conflict')setNeedsReview(true)
+        const result = await api<Draft>(path, options)
+        if (!current()) return
+        setRecoveringMutation(false)
+        setDraft(result)
+        setTitle(result.title)
+        if (operation === 'save' || operation === 'accept') {
+          setExportVersion(result.version)
+          clearHistory()
+          setNotice('已保存在本地。')
+        }
+        if (operation === 'accept' && sameWriting(latestEditor.current, before)) resetEditor(result)
+        setConflict(null)
+        if (operation === 'save' || operation === 'accept') void loadList()
+      } catch (error) {
+        if (current()) {
+          if (error instanceof ApiError && error.code === 'writing_conflict') setConflict('stale')
+          setRecoveringMutation(!(error instanceof ApiError) || ['outcome_unknown', 'connection_failed'].includes(error.code))
+        }
         throw error
+      } finally {
+        if (current()) setMutating(false)
       }
     })
   }
-  async function save(){
-    if(draft)await mutation(`/writing/${draft.draft_id}`,{text,expected_version:draft.version},'PUT')
-    else await mutation('/writing',{title,text})
+
+  async function save() {
+    const body = {text: editor.text, rich_text: editor.rich_text}
+    if (draft) await mutation(`/writing/${draft.draft_id}`, {...body, expected_version: draft.version}, 'save', 'PUT')
+    else await mutation('/writing', {...body, title}, 'save')
   }
-  async function propose(){if(draft)await mutation(`/writing/${draft.draft_id}/proposals`,{expected_version:draft.version})}
-  async function decide(decision:'accept'|'reject'){
-    if(draft?.proposal)await mutation(`/writing/${draft.draft_id}/proposals/${draft.proposal.proposal_id}/decision`,{expected_version:draft.version,decision})
+
+  async function propose() {
+    if (draft) await mutation(`/writing/${draft.draft_id}/proposals`, {expected_version: draft.version}, 'propose')
   }
-  async function loadVersion(version:number){
-    if(!draft)return
-    const request=++generation.current
-    try{const result=await api<Revision>(`/writing/${draft.draft_id}/versions/${version}`);if(mounted.current&&request===generation.current)setHistory(result)}
-    catch(error){if(mounted.current&&request===generation.current)setReadError((error as Error).message)}
+
+  async function decide(decision: 'accept' | 'reject') {
+    if (!draft?.proposal) return
+    await mutation(`/writing/${draft.draft_id}/proposals/${draft.proposal.proposal_id}/decision`,
+      {expected_version: draft.version, decision}, decision)
   }
-  const proposal=draft?.proposal
-  return <div className="page-content writing-workspace">
-    <div className="page-heading"><div><h1>写作</h1><p>保留自己的原稿，逐版修改。反馈与格式建议在本地完成，不调用 AI，也不上传内容。</p></div></div>
-    {(readError||notice)&&<p className="connection-notice" role="status">{readError||notice}</p>}
-    <div className="writing-layout">
-      <section className="content-panel writing-list" aria-label="本地文稿">
-        <div className="action-row"><h2>本地文稿 · {listing.total_count}</h2><button className="outline-button" disabled={blocked||dirty} onClick={fresh}>新文稿</button></div>
-        {!listing.entries.length?<p>还没有保存文稿。可先写几句话，再逐步补充。</p>:<ul>{listing.entries.map(item=><li key={item.draft_id}><button className="outline-button" aria-pressed={draft?.draft_id===item.draft_id} disabled={blocked||dirty} onClick={()=>void open(item.draft_id)}>{item.title} · v{item.version}</button></li>)}</ul>}
-        <div className="action-row"><button className="outline-button" disabled={blocked||offset===0} onClick={()=>setOffset(Math.max(0,offset-20))}>上一页</button><button className="outline-button" disabled={blocked||listing.next_offset===null} onClick={()=>setOffset(listing.next_offset!)}>下一页</button></div>
-      </section>
-      <section className="content-panel writing-editor" aria-label="文稿编辑">
-        <h2>{draft?`${draft.title} · v${draft.version}`:'新文稿'}</h2>
-        {!draft&&<label>文稿标题<input aria-label="文稿标题" value={title} maxLength={120} disabled={blocked} onChange={e=>setTitle(e.target.value)}/></label>}
-        <label>文稿内容<textarea aria-label="文稿内容" rows={14} value={text} maxLength={20000} disabled={blocked} onChange={e=>{setText(e.target.value);setNotice('')}}/></label>
-        <p className="section-description">{draft?'保存修改会新增手动修订，不会覆盖原始保存稿。':'首次保存的文字将作为原始保存稿保留。'} 20000 字符为本地存储上限，不是作文要求。</p>
-        {dirty&&<div className="action-row"><p>切换文稿前请先保存，或明确放弃本次未保存编辑。</p><button className="outline-button" disabled={blocked} onClick={()=>{if(draft){setText(draft.text);setNeedsReview(false)}else fresh()}}>放弃未保存编辑</button></div>}
-        <div className="action-row"><button className="primary-button" disabled={blocked||!text.trim()||(!draft&&!title.trim())||(Boolean(draft)&&!dirty)||needsReview} onClick={()=>void save()}>{draft?'保存新修订':'保存原稿'}</button>{draft&&<button className="outline-button" disabled={blocked||dirty||needsReview} onClick={()=>void propose()}>获取本地结构反馈与格式建议</button>}</div>
-        {draft&&dirty&&!needsReview&&<p>先保存当前编辑，再为这个保存版本获取反馈。</p>}
-        {draft&&needsReview&&<div className="connection-notice"><p>保存稿发生冲突，编辑文字保留。先重新读取并对照最新保存稿，再决定如何继续。</p><button className="outline-button" disabled={blocked} onClick={()=>void open(draft.draft_id,true)}>读取最新保存稿，保留编辑文字</button><details><summary>当前已读取的保存稿 · v{draft.version}</summary><pre>{draft.text}</pre></details><div className="action-row"><button className="outline-button" disabled={blocked} onClick={()=>{setText(draft.text);setNeedsReview(false)}}>使用已读取的保存稿</button><button className="outline-button" disabled={blocked} onClick={()=>setNeedsReview(false)}>已对照，继续编辑我的文字</button></div></div>}
-        {draft&&<>
-          <div className="action-row"><a className="outline-button" href={`/api/writing/${draft.draft_id}/export?version=original`}>导出原稿 TXT</a><a className="outline-button" href={`/api/writing/${draft.draft_id}/export?version=current`}>导出当前稿 TXT</a></div>
-          <details><summary>原始保存稿 · v1</summary><pre>{draft.original.text}</pre></details>
-          <label>查看历史版本<select aria-label="查看历史版本" value={history?.version||''} disabled={blocked} onChange={e=>void loadVersion(Number(e.target.value))}><option value="" disabled>选择一个已保存版本</option>{draft.versions.map(item=><option key={item.version} value={item.version}>v{item.version} · {item.kind==='original'?'原稿':item.kind==='accepted'?'接受的格式建议':'手动修订'}</option>)}</select></label>
-          {history&&<div className="writing-history"><h3>历史版本 v{history.version} · 只读</h3><pre>{history.text}</pre><a className="outline-button" href={`/api/writing/${draft.draft_id}/export?version=${history.version}`}>导出此版本 TXT</a></div>}
+
+  async function loadVersion(version: number) {
+    if (!draft) return
+    const request = ++historyGeneration.current
+    const current = () => mounted.current && request === historyGeneration.current
+    setHistoryVersion(version)
+    setHistory(null)
+    setHistoryError('')
+    try {
+      const result = await api<Revision>(`/writing/${draft.draft_id}/versions/${version}`)
+      if (current()) setHistory(result)
+    } catch (error) {
+      if (current()) setHistoryError((error as Error).message)
+    }
+  }
+
+  async function exportSaved(format: WritingFormat | 'print') {
+    if (!draft || !exportVersion) return
+    const request = generation.current
+    setExporting(true)
+    setExportError('')
+    try {
+      if (format === 'print') {
+        const version = await api<Revision>(`/writing/${draft.draft_id}/versions/${exportVersion}`)
+        if (mounted.current && request === generation.current) await printWriting(draft.title, exportVersion, version)
+      } else await downloadWriting(draft.draft_id, exportVersion, format)
+    } catch (error) {
+      if (mounted.current && request === generation.current) setExportError((error as Error).message)
+    } finally {
+      if (mounted.current) setExporting(false)
+    }
+  }
+
+  async function storeExport() {
+    if (!draft || !exportVersion) return
+    const id = draft.draft_id
+    const version = exportVersion
+    const format = libraryFormat
+    const options = json({action_id: crypto.randomUUID(), version, format})
+    setExportError('')
+    await w.execute(async () => {
+      await api(`/writing/${id}/library`, options)
+      if (mounted.current) setNotice(`v${version} 的 ${format.toUpperCase()} 已存入文档库。`)
+    })
+  }
+
+  const proposal = draft?.proposal
+  const saveDisabled = blocked || !dirty || !editor.text.trim() || characters > 20000 || !title.trim() || Boolean(conflict)
+  const status = loading ? '正在读取文稿…' : mutating ? '正在保存…' : dirty ? '有未保存的编辑' : draft ? '已保存在本地' : '尚未保存'
+
+  return <div className={`page-content ${styles.workspace}`}>
+    <header className={styles.pageHeader}>
+      <h1>写作</h1>
+      <div className={styles.actions}>
+        <button type="button" className="outline-button" onClick={() => setDrawer('drafts')}><FileText size={16} aria-hidden="true" />我的文稿</button>
+        <button type="button" className="outline-button" disabled={blocked} onClick={() => {if (canSwitch()) fresh()}}><Plus size={16} aria-hidden="true" />新文稿</button>
+      </div>
+    </header>
+    {readError && <p className="connection-notice" role="alert">{readError}</p>}
+    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    <section className={styles.document} aria-label="文稿编辑" aria-busy={loading || mutating}>
+      <div className={styles.documentHeader}>
+        <div className={styles.documentIdentity}>
+          {draft ? <h2>{draft.title} · v{draft.version}</h2> : <label className={styles.field}>文稿标题<input
+            value={title} maxLength={120} disabled={titleLocked} onChange={event => setTitle(event.target.value)} placeholder="例如：硕士申请个人陈述" /></label>}
+          <p className={styles.state} role="status">{status}</p>
+        </div>
+        <div className={styles.actions}>
+          {draft && <details className={styles.exports} ref={exportMenu} onKeyDown={event => {
+            if (event.key !== 'Escape' || !event.currentTarget.open) return
+            event.stopPropagation()
+            event.currentTarget.open = false
+            event.currentTarget.querySelector('summary')?.focus()
+          }}>
+            <summary className="outline-button"><Download size={16} aria-hidden="true" />导出<ChevronDown size={15} aria-hidden="true" /></summary>
+            <div className={styles.exportMenu}>
+              <label className={styles.field}>导出保存版本<select value={exportVersion} disabled={exporting} onChange={event => setExportVersion(Number(event.target.value))}>
+                {draft.versions.map(item => <option key={item.version} value={item.version}>v{item.version} · {versionName(item.kind)}</option>)}
+              </select></label>
+              <div className={styles.exportOptions}>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('docx')}>下载 DOCX</button>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('pdf')}>下载 PDF</button>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('print')}>打印 / 另存为 PDF</button>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('txt')}>下载 TXT</button>
+              </div>
+              <div className={styles.libraryExport}>
+                <label className={styles.field}>存入格式<select value={libraryFormat} onChange={event => setLibraryFormat(event.target.value as 'docx' | 'pdf')}>
+                  <option value="docx">DOCX</option><option value="pdf">PDF</option>
+                </select></label>
+                <button className="outline-button" type="button" disabled={blocked || exporting} onClick={() => void storeExport()}>存入文档库</button>
+              </div>
+            </div>
+          </details>}
+          <button type="button" className="primary-button" disabled={saveDisabled} onClick={() => void save()}>{draft ? '保存新修订' : '保存原稿'}</button>
+        </div>
+      </div>
+      {exportError && <p className="connection-notice" role="alert">{exportError}</p>}
+      {conflict && draft && <div className={styles.conflict}>
+        <p>保存稿发生冲突，编辑文字已保留。</p>
+        {conflict === 'stale' ? <button type="button" className="outline-button" disabled={blocked} onClick={() => void open(draft.draft_id, true)}>读取最新保存稿，保留编辑文字</button> : <>
+          <details><summary>当前已读取的保存稿 · v{draft.version}</summary><WritingPreview saved={draft} /></details>
+          <div className={styles.actions}>
+            <button type="button" className="outline-button" disabled={blocked} onClick={() => {resetEditor(draft); setConflict(null)}}>使用已读取的保存稿</button>
+            <button type="button" className="outline-button" disabled={blocked} onClick={() => setConflict(null)}>已对照，继续编辑我的文字</button>
+          </div>
         </>}
-      </section>
-    </div>
-    {proposal&&<section className="content-panel writing-review" aria-label="本地反馈与建议预览">
-      <h2>本地结构自查 · 基于 v{proposal.base_version}</h2>
-      <p>{proposal.feedback.limitations}</p><p>段落 {proposal.feedback.counts.paragraphs} · 英文词（近似）{proposal.feedback.counts.english_words} · 汉字 {proposal.feedback.counts.han_characters}</p>
-      {proposal.feedback.checks.length>0&&<ul>{proposal.feedback.checks.map(item=><li key={item}>{item}</li>)}</ul>}
-      <h3>请自己核对</h3><ul>{proposal.feedback.review_prompts.map(item=><li key={item}>{item}</li>)}</ul>
-      <h3>格式整理预览</h3><p>仅整理行尾空格、首尾空白与多余连续空行，不增加或改写经历、观点及事实。</p>
-      <div className="writing-comparison"><div><h4>整理前</h4><pre>{proposal.before}</pre></div><div><h4>建议版本</h4><pre>{proposal.text}</pre></div></div>
-      {proposal.status==='proposed'?<>{proposal.stale?<p>原稿已更新，这份旧建议不能接受。请为最新保存版本重新获取反馈。</p>:!proposal.changed?<p>没有可自动整理的格式变化。可依据自查问题手动修订。</p>:<p>确认接受后会保留原稿，并新增一个版本。</p>}<div className="action-row"><button className="primary-button" disabled={blocked||dirty||needsReview||proposal.stale||!proposal.changed} onClick={()=>void decide('accept')}>接受格式建议并保存新版本</button><button className="outline-button" disabled={blocked||dirty||needsReview} onClick={()=>void decide('reject')}>拒绝这份建议</button></div></>:<p>{proposal.status==='accepted'?'这份格式建议已接受，版本记录已保留。':'这份建议已拒绝，文稿保持原样。'}</p>}
-    </section>}
+      </div>}
+      <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
+      <div className={styles.documentFooter}>
+        <span className={characters > 20000 ? styles.limitExceeded : undefined}>{characters} / 20000 字符</span>
+        <div className={styles.actions}>
+          {dirty && !conflict && <button type="button" className={styles.textButton} disabled={blocked} onClick={() => draft ? resetEditor(draft) : fresh()}>放弃未保存编辑</button>}
+          {draft && <>
+            <button type="button" className={styles.textButton} onClick={() => setDrawer('history')}><History size={16} aria-hidden="true" />历史版本</button>
+            <button type="button" className={styles.textButton} onClick={() => setDrawer('review')}>本地检查</button>
+          </>}
+        </div>
+      </div>
+    </section>
+
+    <dialog ref={dialog} className={styles.drawer} aria-labelledby="writing-drawer-title" onClose={() => setDrawer(null)}>
+      {drawer && <>
+        <header className={styles.drawerHeader}><h2 id="writing-drawer-title">{drawerTitles[drawer]}</h2>
+          <button className={styles.close} type="button" aria-label="关闭写作面板" onClick={() => setDrawer(null)} autoFocus><X size={22} aria-hidden="true" /></button>
+        </header>
+        {drawer === 'drafts' && <section aria-label="本地文稿" aria-busy={listLoading || loading}>
+          {listError && <p role="alert">{listError} <button type="button" className={styles.textButton} onClick={() => void loadList()}>重新读取</button></p>}
+          {listLoading && <p role="status">正在读取文稿…</p>}
+          {!listLoading && !listError && !listing.total_count && <p>保存文稿后，可以在这里继续写作。</p>}
+          <ul className={styles.draftList}>{listing.entries.map(item => <li key={item.draft_id}><button type="button"
+            className="outline-button" aria-current={draft?.draft_id === item.draft_id ? 'true' : undefined} disabled={blocked}
+            onClick={() => {if (draft?.draft_id === item.draft_id) setDrawer(null); else if (canSwitch()) void open(item.draft_id)}}>{item.title} · v{item.version}</button></li>)}</ul>
+          {(offset > 0 || listing.next_offset !== null) && <div className={styles.actions}>
+            <button className="outline-button" type="button" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - pageSize))}>上一页</button>
+            <button className="outline-button" type="button" disabled={listLoading || listing.next_offset === null} onClick={() => {if (listing.next_offset !== null) setOffset(listing.next_offset)}}>下一页</button>
+          </div>}
+          {readError && <p role="alert">{readError}</p>}
+        </section>}
+        {drawer === 'history' && draft && <section aria-label="历史版本">
+          <label className={styles.field}>查看历史版本<select value={historyVersion || ''} onChange={event => void loadVersion(Number(event.target.value))}>
+            <option value="" disabled>选择一个已保存版本</option>
+            {draft.versions.map(item => <option key={item.version} value={item.version}>v{item.version} · {versionName(item.kind)}</option>)}
+          </select></label>
+          {historyError && <p role="alert">{historyError}</p>}
+          {historyVersion > 0 && !history && !historyError && <p role="status">正在读取 v{historyVersion}…</p>}
+          {history && <div className={styles.history} data-testid="writing-history">
+            <h3>历史版本 v{history.version} · 只读</h3><WritingPreview saved={history} />
+          </div>}
+        </section>}
+        {drawer === 'review' && draft && <>
+          <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict)} onClick={() => void propose()}>获取本地结构反馈与格式建议</button>
+          {!proposal && !dirty && <p className={styles.muted}>检查段落结构、字数和可清理的空白。</p>}
+          {dirty && <p className={styles.muted}>先保存当前编辑，再获取这个版本的反馈。</p>}
+          {conflict && <p className={styles.muted}>先回到文稿处理保存冲突。</p>}
+          {proposal && <section className={styles.review} aria-label="本地反馈与建议预览">
+            <h3>基于 v{proposal.base_version} 的检查</h3>
+            <p>段落 {proposal.feedback.counts.paragraphs} · 英文词（近似）{proposal.feedback.counts.english_words} · 汉字 {proposal.feedback.counts.han_characters}</p>
+            {proposal.feedback.checks.length > 0 && <ul>{proposal.feedback.checks.map(item => <li key={item}>{item}</li>)}</ul>}
+            <details><summary>结构自查问题</summary>
+              <ul>{proposal.feedback.review_prompts.map(item => <li key={item}>{item}</li>)}</ul>
+              <p className={styles.muted}>{proposal.feedback.limitations}</p>
+            </details>
+            <h3>格式整理预览</h3><p>整理行尾空格、首尾空白和多余空行，保留正文与样式。</p>
+            <div className={styles.comparison} data-testid="writing-comparison">
+              <div><h4>整理前</h4><pre>{proposal.before}</pre></div>
+              <div><h4>建议版本</h4><pre>{proposal.text}</pre></div>
+            </div>
+            {proposal.status === 'proposed' ? <>
+              {proposal.stale ? <p>文稿已更新。请为最新保存版本重新获取反馈。</p> : !proposal.changed && <p>没有可自动整理的格式变化。可依据自查问题手动修订。</p>}
+              <div className={styles.actions}>
+                <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict) || proposal.stale || !proposal.changed}
+                  onClick={() => void decide('accept')}>接受格式建议并保存新版本</button>
+                <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict)} onClick={() => void decide('reject')}>拒绝这份建议</button>
+              </div>
+            </> : <p>{proposal.status === 'accepted' ? '这份格式建议已接受，版本记录已保留。' : '这份建议已拒绝，文稿保持原样。'}</p>}
+          </section>}
+        </>}
+      </>}
+    </dialog>
   </div>
 }

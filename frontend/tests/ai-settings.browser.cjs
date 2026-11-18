@@ -1,45 +1,83 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
-const {chromium} = require('playwright')
-const origin = process.env.JINGDONG_AI_SETTINGS_QA_URL
-const sol = 'codex-subscription:gpt-6.1-sol:high'
-const luna = 'codex-subscription:gpt-6-luna:high'
+const {options, settingsFixture, sol, luna, withAssistant, button, openAssistant, selectedChat, grant} = require('./assistant-fixture.cjs')
 
-test('Settings changes real new-chat defaults while original route and consent survive', {skip:!origin,timeout:60000}, async()=>{
-  assert.match(origin,/^http:\/\/(127\.0\.0\.1|localhost):\d+$/)
-  const browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:1000}})
-  try {
-    const boot=await context.request.get(`${origin}/api/bootstrap`)
-    assert.equal(boot.headers()['x-lumio-test-fixture'],'ai-settings-no-model-calls','Requires dedicated hard-guarded synthetic server')
-    const {csrf}= (await boot.json()).data
-    async function api(path,method='GET',body){
-      const response=await context.request.fetch(`${origin}/api${path}`,{method,headers:{Origin:origin,'X-CSRF-Token':csrf},...(body?{data:body}:{})})
-      const result=await response.json();assert.equal(response.ok()&&result.ok,true,JSON.stringify(result));return result.data
+async function openSettings(page) {
+  await page.locator('.workspace-menu > summary').click()
+  await button(page, '设置').click()
+  const region = page.getByRole('region', {name: '模型与连接'})
+  await region.getByRole('combobox', {name: '模型', exact: true}).waitFor()
+  return region
+}
+
+test('settings leads with the saved model and history retains its original route and authorization', {...options, skip: !settingsFixture.origin}, async () => {
+  await withAssistant(async (page, api) => {
+    const initial = await api('/settings/ai')
+    assert.equal(initial.route, sol, 'Start with a fresh synthetic workspace')
+    assert.equal(initial.choices.find(choice => choice.route === luna)?.selectable, true, 'The settings fixture requires both subscription routes to be selectable')
+    const {session_id: oldId} = await api('/chats', 'POST', {
+      action_id: crypto.randomUUID(), title: 'Synthetic historical model',
+    })
+    await grant(api, oldId)
+    const oldBefore = await api(`/chats/${oldId}`)
+    await page.addInitScript(id => {
+      if (!sessionStorage.getItem('jingdong-chat-id')) sessionStorage.setItem('jingdong-chat-id', id)
+    }, oldId)
+
+    try {
+      await page.goto('/')
+      let region = await openSettings(page)
+      const model = region.getByRole('combobox', {name: '模型', exact: true})
+      const provider = region.getByRole('combobox', {name: '提供方', exact: true})
+      assert.equal(await page.locator('.settings-content h2').first().innerText(), '模型与连接')
+      assert.equal(await model.inputValue(), sol)
+      assert.equal(await provider.inputValue(), 'chatgpt-subscription')
+      assert.equal(await region.getByRole('combobox', {name: '推理强度'}).count(), 0)
+      await region.getByText('高（固定）', {exact: true}).waitFor()
+      const unavailable = provider.locator('option[value="deepseek"]')
+      assert.equal(await unavailable.isDisabled(), true)
+      await region.getByText('查看暂不可选的模型', {exact: true}).click()
+      await region.getByText(/^DeepSeek · DeepSeek Flash：未在当前服务中配置/).waitFor()
+      const current = region.locator('.setting-row').filter({has: page.getByText('当前对话', {exact: true})})
+      await current.getByText(/GPT-6\.1 Sol/).waitFor()
+
+      await model.selectOption(luna)
+      await button(region, '保存新对话默认').click()
+      await region.getByText('新对话默认路线已保存。已有对话保持原路线。', {exact: true}).waitFor()
+      assert.equal((await api('/settings/ai')).route, luna)
+      await current.getByText(/GPT-6\.1 Sol/).waitFor()
+      await current.getByText('查看记录的路线', {exact: true}).click()
+      await current.getByText(sol, {exact: true}).waitFor()
+      assert.deepEqual(await api(`/chats/${oldId}`), oldBefore)
+
+      await button(region, '按已保存默认新建对话').click()
+      await page.waitForFunction(oldId => {
+        const id = sessionStorage.getItem('jingdong-chat-id')
+        return id && id !== oldId
+      }, oldId)
+      const newId = await selectedChat(page)
+      const fresh = await api(`/chats/${newId}`)
+      assert.equal(fresh.route, luna)
+      assert.equal(fresh.cloud_consent, false)
+      assert.deepEqual(fresh.messages, [])
+
+      await page.reload()
+      region = await openSettings(page)
+      assert.equal(await region.getByRole('combobox', {name: '模型', exact: true}).inputValue(), luna)
+      await openAssistant(page)
+      const assistant = page.locator('#agent-chat-panel')
+      await assistant.getByText(/GPT-6 Luna/).first().waitFor()
+      await assistant.getByText('对话历史', {exact: true}).click()
+      await assistant.getByRole('combobox', {name: '选择对话', exact: true}).selectOption(oldId)
+      await assistant.getByText(/GPT-6\.1 Sol/).first().waitFor()
+      assert.equal(await selectedChat(page), oldId)
+      assert.deepEqual(await api(`/chats/${oldId}`), oldBefore)
+      assert.equal((await api('/settings/ai')).route, luna)
+    } finally {
+      const saved = await api('/settings/ai')
+      if (saved.route !== initial.route) {
+        await api('/settings/ai', 'PUT', {action_id: crypto.randomUUID(), route: initial.route, expected_version: saved.version})
+      }
     }
-    const before=await api('/settings/ai');assert.equal(before.route,sol)
-    assert.equal(before.choices.find(c=>c.route===luna).selectable,true,'Codex CLI must be configured for this subscription adapter test')
-    const old=await api('/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic original route'})
-    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(15000)
-    await page.addInitScript(id=>{if(!sessionStorage.getItem('jingdong-chat-id'))sessionStorage.setItem('jingdong-chat-id',id)},old.session_id)
-    await page.goto(origin)
-    async function settings(){await page.locator('.workspace-menu > summary').click();await page.getByRole('button',{name:'设置',exact:true}).click();await page.getByRole('combobox',{name:'模型',exact:true}).waitFor()}
-    await settings()
-    assert.equal(await page.getByRole('combobox',{name:'模型',exact:true}).inputValue(),sol)
-    await page.getByRole('combobox',{name:'模型',exact:true}).selectOption(luna)
-    await page.getByRole('button',{name:'保存新对话默认',exact:true}).click()
-    await page.getByText('新对话默认路线已保存。已有对话保持原路线。',{exact:true}).waitFor()
-    assert.equal((await api('/settings/ai')).route,luna)
-    assert.equal((await api(`/chats/${old.session_id}`)).route,sol)
-    await page.getByRole('button',{name:'按已保存默认新建对话',exact:true}).click()
-    await page.waitForFunction(oldId=>{const id=sessionStorage.getItem('jingdong-chat-id');return id&&id!==oldId},old.session_id)
-    const newId=await page.evaluate(()=>sessionStorage.getItem('jingdong-chat-id'))
-    assert.notEqual(newId,old.session_id)
-    const fresh=await api(`/chats/${newId}`);assert.equal(fresh.route,luna);assert.equal(fresh.cloud_consent,false);assert.deepEqual(fresh.messages,[])
-    await page.reload();await settings();assert.equal(await page.getByRole('combobox',{name:'模型',exact:true}).inputValue(),luna)
-    await page.evaluate(id=>sessionStorage.setItem('jingdong-chat-id',id),old.session_id)
-    await page.reload();await settings()
-    const retained=await api(`/chats/${old.session_id}`);assert.equal(retained.route,sol);assert.equal(retained.cloud_consent,false);assert.deepEqual(retained.messages,[])
-    await page.getByText(`当前对话仍使用 ${sol}。可在助手中直接继续；如需新默认，请新建对话。`,{exact:true}).waitFor()
-    assert.deepEqual(errors,[])
-  } finally {await context.close();await browser.close()}
+  }, settingsFixture)
 })

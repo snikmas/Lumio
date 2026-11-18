@@ -81,14 +81,17 @@ test('queued research survives reload, clarifies through a queued continuation, 
   await page.reload()
   await page.getByRole('button', {name:'探索',exact:true}).click()
   await page.locator(`.research-result[data-job-id="${continuation.job_id}"][data-job-state="completed"]`).waitFor()
+  assert.equal(await result.getByRole('status').textContent(), '研究预览 · 待确认保存')
   await page.screenshot({path:'/tmp/lumio-research-preview-final.png'})
   assert.equal((await read(page,'/applications')).length, before.length, 'completed preview must not silently save')
   await result.getByRole('button', {name:'确认保存申请',exact:true}).click()
+  await result.getByText('已保存申请', {exact:true}).waitFor()
   await result.getByRole('button', {name:'查看已保存的申请',exact:true}).click()
   await page.locator('.application-stats').waitFor()
   const savedJob = await read(page, `/chats/${first.chat_id}/research-jobs/${continuation.job_id}`)
   const applications = await read(page, '/applications')
   assert.ok(savedJob.result_application_id)
+  assert.equal(await page.getByRole('combobox', {name:'选择申请', exact:true}).inputValue(), savedJob.result_application_id)
   assert.ok(applications.some(item => item.application_id === savedJob.result_application_id))
   // A repeated test may explicitly save to the existing exact target; it must not create duplicates.
   const existed = before.some(item => item.application_id === savedJob.result_application_id)
@@ -97,14 +100,16 @@ test('queued research survives reload, clarifies through a queued continuation, 
 
 test('cancel remains available during an unresolved foreground action and reuses its retry identity', {timeout:45000}, async () => fixturePage(async page => {
   const job = await enqueue(page, 'September 2027')
-  let unblock, held
+  let unblock
   const gate = new Promise(resolve => {unblock = resolve})
-  const seen = new Promise(resolve => {held = resolve})
-  await page.route('**/api/chats/*/actions', async route => {held(); await gate; await route.continue()})
-  await page.getByRole('button', {name:'打开 Lumio 助手',exact:true}).click()
-  await page.locator('#assistant-input').fill('status')
-  await page.getByRole('button', {name:'发送消息',exact:true}).click()
-  await seen
+  const actionPath = `/api/chats/${job.chat_id}/actions`
+  await page.route(`**${actionPath}`, async route => {await gate; await route.continue()})
+  await page.getByRole('button', {name:'问小渡',exact:true}).click()
+  const assistant = page.locator('#agent-chat-panel')
+  await assistant.locator('#assistant-input').fill('status')
+  const seen = page.waitForRequest(request => new URL(request.url()).pathname === actionPath && request.method() === 'POST')
+  await assistant.getByRole('button', {name:'发送消息',exact:true}).click()
+  assert.equal((await seen).postDataJSON().operation, 'message')
   const actions = []
   await page.route(`**/research-jobs/${job.job_id}/cancel`, async route => {
     actions.push(route.request().postDataJSON().action_id)

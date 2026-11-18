@@ -1,7 +1,8 @@
 export const ASSISTANT_AVATARS = [
-  {id: 'girl-02', label: '红发相机女孩'},
-  {id: 'girl-01', label: '眼镜书本女孩'},
-  {id: 'boy-01', label: '金发书本男孩'},
+  {id: 'girl-02', label: '红发相机女孩', source: '/avatars/girl-02.png'},
+  {id: 'girl-01', label: '眼镜书本女孩', source: '/avatars/girl-01-v2.webp'},
+  {id: 'boy-01', label: '金发书本男孩', source: '/avatars/boy-01.png'},
+  {id: 'boy-02', label: '速写本男孩', source: '/avatars/boy-02.webp'},
 ] as const
 
 export type AssistantAvatar = typeof ASSISTANT_AVATARS[number]['id']
@@ -13,8 +14,6 @@ export function resolveAvatar(value: unknown): AssistantAvatar {
 }
 
 export function avatarSource(avatar: AssistantAvatar, pose: AssistantPose): string {
-  // Only the default character has separate portraits/poses. Other characters
-  // retain their own supplied artwork in every identity surface.
-  const variant = avatar === DEFAULT_AVATAR && pose !== 'welcome' ? `-${pose}` : ''
-  return `/avatars/${avatar}${variant}.png`
+  if (avatar === DEFAULT_AVATAR && pose !== 'welcome') return `/avatars/girl-02-${pose}.png`
+  return (ASSISTANT_AVATARS.find(option => option.id === avatar) ?? ASSISTANT_AVATARS[0]).source
 }

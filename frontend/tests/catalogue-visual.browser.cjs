@@ -69,8 +69,8 @@ test('maps and cards fit narrow and docked layouts with keyboard navigation',{ti
    const explore=page.getByRole('button',{name:'探索大学',exact:true})
    await explore.focus();await explore.press('Enter');await page.locator('.university-card').first().waitFor()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Catalogue overflows at ${width}`)
-   await page.getByRole('button',{name:'打开 Lumio 助手',exact:true}).click()
+   await page.getByRole('button',{name:'问小渡',exact:true}).click()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Docked catalogue overflows at ${width}`)
-   await page.getByRole('button',{name:'收起 Lumio 助手',exact:true}).click()
+   await page.getByRole('button',{name:'收起 小渡 助手',exact:true}).click()
  }
 }))

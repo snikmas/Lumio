@@ -1,0 +1,174 @@
+import type {Document} from './workspace-api'
+
+export type ProfileSelection = {
+  kind: 'reference' | 'custom'
+  entity_id?: string | null
+  label: string
+}
+
+export type Destination = {code: string; label: string}
+export const intakeTerms = {spring: '春季', summer: '夏季', autumn: '秋季', winter: '冬季'}
+export type IntakeTerm = keyof typeof intakeTerms
+export type IntakeKind = 'undecided' | 'year' | 'term' | 'month' | 'academic_year'
+export type IntakeChoice = {
+  kind: IntakeKind
+  year?: number
+  term?: IntakeTerm
+  month?: number
+  end_year?: number
+}
+
+export type ProfileFields = {
+  education: string
+  school?: ProfileSelection | null
+  prior_major?: ProfileSelection | null
+  background: string
+  degree_goal: 'bachelor' | 'master' | 'phd' | null
+  subject_goal: string
+  intended_subject?: ProfileSelection | null
+  destinations: string[]
+  destination_choices?: Destination[] | null
+  intake_goal: string
+  intake_choice?: IntakeChoice | null
+  study_preferences: string
+  budget: {amount: string; currency: string; period: string} | null
+}
+
+export type ProfileData = {version: number; fields: ProfileFields; documents: Document[]}
+export type ReferenceKey = 'school' | 'prior_major' | 'intended_subject'
+export type ReferenceEdit = {query: string; selected: ProfileSelection | null}
+export type IntakeEdit = {kind: IntakeKind | ''; year: string; term: IntakeTerm; month: number}
+export type ProfileDraft = Omit<ProfileFields, ReferenceKey | 'intake_choice'> & {
+  school: ReferenceEdit
+  prior_major: ReferenceEdit
+  intended_subject: ReferenceEdit
+  intake_choice: IntakeEdit
+}
+
+export const emptyIntake: IntakeEdit = {kind: '', year: '', term: 'autumn', month: 9}
+export const emptyReference: ReferenceEdit = {query: '', selected: null}
+const referenceKeys = ['school', 'prior_major', 'intended_subject'] as const
+
+export function profileDraft(fields: ProfileFields): ProfileDraft {
+  const reference = (selected?: ProfileSelection | null) => selected ? {query: selected.label, selected} : emptyReference
+  const intake = fields.intake_choice
+  return {
+    ...fields,
+    school: reference(fields.school),
+    prior_major: reference(fields.prior_major),
+    intended_subject: reference(fields.intended_subject),
+    destination_choices: fields.destination_choices ?? null,
+    intake_choice: intake ? {
+      kind: intake.kind,
+      year: intake.year?.toString() ?? '',
+      term: intake.term ?? emptyIntake.term,
+      month: intake.month ?? emptyIntake.month,
+    } : emptyIntake,
+  }
+}
+
+const fieldGroups: (keyof ProfileDraft)[][] = [
+  ['education'], ['school'], ['prior_major'], ['background'], ['degree_goal'],
+  ['intended_subject', 'subject_goal'], ['destination_choices', 'destinations'],
+  ['intake_choice', 'intake_goal'], ['study_preferences'], ['budget'],
+]
+
+function changedFields(base: ProfileDraft, draft: ProfileDraft) {
+  return fieldGroups.filter(group => group.some(key => JSON.stringify(base[key]) !== JSON.stringify(draft[key])))
+}
+
+export type Editor = {profile: ProfileData; draft: ProfileDraft; external: ProfileData | null}
+
+export function startEditor(profile: ProfileData): Editor {
+  return {profile, draft: profileDraft(profile.fields), external: null}
+}
+
+export function hasProfileEdits(editor: Editor): boolean {
+  return changedFields(profileDraft(editor.profile.fields), editor.draft).length > 0
+}
+
+export function receiveProfile(editor: Editor | null, incoming: ProfileData): Editor {
+  if (!editor) return startEditor(incoming)
+  if (incoming.version <= (editor.external ?? editor.profile).version) return editor
+  if (!hasProfileEdits(editor)) return startEditor(incoming)
+  if (!changedFields(profileDraft(editor.profile.fields), profileDraft(incoming.fields)).length) {
+    return {...editor, profile: incoming, external: null}
+  }
+  return {...editor, external: incoming}
+}
+
+export function adoptProfile(editor: Editor, keepDraft: boolean): Editor {
+  if (!editor.external) return editor
+  const incoming = startEditor(editor.external)
+  if (!keepDraft) return incoming
+  const groups = changedFields(profileDraft(editor.profile.fields), editor.draft)
+  for (const group of groups) {
+    for (const key of group) Object.assign(incoming.draft, {[key]: editor.draft[key]})
+  }
+  return incoming
+}
+
+export function confirmSavedProfile(editor: Editor | null, profile: ProfileData): Editor {
+  const latest = editor?.external ?? editor?.profile
+  return startEditor(latest && latest.version > profile.version ? latest : profile)
+}
+
+export type ProfileErrors = Partial<Record<ReferenceKey | 'intake_choice', string>>
+
+export function validateProfileDraft(draft: ProfileDraft): ProfileErrors {
+  const errors: ProfileErrors = {}
+  for (const key of referenceKeys) {
+    if (draft[key].query.trim() && !draft[key].selected) {
+      errors[key] = '请选择匹配结果，或手动保留已输入的内容。'
+    }
+  }
+  const {kind, year} = draft.intake_choice
+  const maximum = kind === 'academic_year' ? 2198 : 2199
+  if (kind && kind !== 'undecided' && (!/^\d{4}$/.test(year) || Number(year) < 1900 || Number(year) > maximum)) {
+    errors.intake_choice = `请输入 1900 至 ${maximum} 之间的四位年份。`
+  }
+  return errors
+}
+
+function intakeValue({kind, year, term, month}: IntakeEdit): IntakeChoice | null {
+  if (!kind) return null
+  if (kind === 'undecided') return {kind}
+  if (kind === 'term') return {kind, year: Number(year), term}
+  if (kind === 'month') return {kind, year: Number(year), month}
+  if (kind === 'academic_year') return {kind, year: Number(year), end_year: Number(year) + 1}
+  return {kind, year: Number(year)}
+}
+
+type LegacyPreference = 'subject_goal' | 'destinations' | 'intake_goal'
+type ProfileSaveFields = Omit<ProfileFields, LegacyPreference> & Partial<Pick<ProfileFields, LegacyPreference>>
+
+export function saveProfileFields(draft: ProfileDraft): ProfileSaveFields {
+  const fields: ProfileSaveFields = {
+    ...draft,
+    school: draft.school.selected,
+    prior_major: draft.prior_major.selected,
+    intended_subject: draft.intended_subject.selected,
+    intake_choice: intakeValue(draft.intake_choice),
+  }
+  // The server derives compatibility labels from confirmed structured choices.
+  if (fields.intended_subject) delete fields.subject_goal
+  if (fields.destination_choices) delete fields.destinations
+  if (fields.intake_choice) delete fields.intake_goal
+  return fields
+}
+
+export function intakeLabel(intake: IntakeChoice): string {
+  switch (intake.kind) {
+    case 'undecided': return '尚未确定'
+    case 'year': return `${intake.year} 年`
+    case 'term': return `${intake.year} 年${intakeTerms[intake.term!]}`
+    case 'month': return `${intake.year} 年 ${intake.month} 月`
+    case 'academic_year': return `${intake.year}–${intake.end_year} 学年`
+  }
+}
+
+export function intakePreview(intake: IntakeEdit): string | null {
+  if (intake.kind !== 'undecided' && !/^\d{4}$/.test(intake.year)) return null
+  const value = intakeValue(intake)
+  return value && intakeLabel(value)
+}

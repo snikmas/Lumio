@@ -1,0 +1,194 @@
+const assert = require('node:assert/strict')
+
+const checkedAt = '2026-11-17T09:30:00Z'
+const intake = 'September 2027'
+const source = 'https://navigation-fixture.example.invalid'
+const id = number => `2a5be909-18bc-4773-8c62-${String(number).padStart(12, '0')}`
+const institution = {
+  university_id: id(1), name: 'Tideline Institute', name_zh: '海汐工程大学',
+  country: 'United Kingdom', city: 'Harbour Campus', programme_directory_url: `${source}/courses`,
+  funding_directory_url: `${source}/funding`, checked_at: checkedAt,
+  coverage_note: 'Synthetic coverage record', funding_coverage: 'indexed_awards', programme_count: 4, award_count: 1,
+}
+
+function programme(number, university, programmeName, costs = [], fundingIds = []) {
+  const url = `${source}/course/${number}`
+  return {
+    opportunity_id: id(number), university_id: university.university_id, kind: 'programme', name: programmeName,
+    target: {institution: university.name, country: university.country, programme: programmeName, intake, candidate_url: url,
+      qualification: 'master', study_mode: 'full_time', campus: university.city},
+    fees: costs, evidence: [{evidence_id: id(number + 100), url, excerpt: 'Synthetic source excerpt', mode: 'live', checked_at: checkedAt}],
+    unknowns: ['Personal eligibility remains unknown'], mode: 'live', scholarship: null,
+    catalogue: {subject: 'Engineering', checked_at: checkedAt, funding_state: 'unknown', funding_ids: fundingIds,
+      scope: 'programme', programme_ids: [], costs, requirements: [], application_method: 'Synthetic application instructions',
+      deadline: null, coverage_note: 'Synthetic indexed programme'},
+  }
+}
+
+const tuition = (currency, amount, period) => ({description: 'Tuition', money: {currency, amount}, period, note: 'Synthetic tuition quote'})
+const degree = programme(41, institution, 'MSc Tidal Engineering', [tuition('GBP', '12345', 'academic_year')], [id(45)])
+const second = programme(42, institution, 'MSc Materials Design', [tuition('EUR', null, 'semester')])
+const third = programme(43, institution, 'MSc Field Robotics', [tuition('GBP', '2300', 'semester')])
+const fourth = programme(44, institution, 'MSc Environmental Sensing')
+const award = {
+  ...programme(45, institution, 'Harbour Tuition Discount'), kind: 'scholarship',
+  scholarship: {conditions: ['For the named Engineering programme only'], note: 'A tuition discount for the Harbour Campus intake',
+    benefits: [{description: '20% tuition discount', tuition_percent: '20'}]},
+  catalogue: {...degree.catalogue, funding_ids: [], programme_ids: [degree.opportunity_id], costs: [], scope: 'programme',
+    funding_state: 'partial_tuition', provider_category: 'university', benefit_type: 'tuition_discount',
+    applicable_scope: 'For the named Engineering programme only', funding_note: '20% tuition discount'},
+}
+const outside = {...institution, university_id: id(2), name: 'Evergreen College', name_zh: '常青学院', country: 'Canada', programme_count: 1, award_count: 0}
+const otherUniversities = Array.from({length: 18}, (_, index) => ({
+  ...institution, university_id: id(index + 3), name: `Tideline College ${index + 1}`, name_zh: `海汐学院 ${index + 1}`,
+  award_count: 0, programme_count: 1, funding_coverage: 'directory_only',
+}))
+const universities = [institution, outside, ...otherUniversities]
+const entries = [degree, second, third, fourth, award, programme(46, outside, 'MSc Forestry'),
+  ...otherUniversities.map((university, index) => programme(50 + index, university, `MSc Coast Studies ${index + 1}`))]
+const catalogue = {
+  entries, coverage: 'Synthetic programme catalogue', updated_at: checkedAt, total_count: entries.length, next_offset: null,
+  preparation: {available: true, mode: 'live', reason: null},
+  preparation_by_id: Object.fromEntries(entries.filter(item => item.kind === 'programme').map(item => [item.opportunity_id,
+    {available: true, mode: 'live', reason: null, intake, intake_note: null}])),
+}
+const emptyProfile = {
+  version: 0, confirmed_at: null, documents: [],
+  fields: {background: '', budget: null, degree_goal: null, destinations: [], education: '', intake_goal: '',
+    study_preferences: '', subject_goal: ''},
+  extraction: {available: false, reason: 'Document extraction is unavailable. Enter and confirm details manually.'},
+}
+
+function application(number, item, nextStep) {
+  const draft = {
+    target: item.target, requirements: [], evidence: item.evidence, source_gaps: [], requirements_complete: false, scholarships: [],
+    next_action: {description: nextStep, reason: 'Synthetic next step', blocker: null},
+  }
+  return {
+    application: {application_id: id(number), version: 1, draft}, documents: [],
+    status: {progress: 'Synthetic saved record', blockers: [], unknowns: [], source_modes: ['live'], next_action: draft.next_action},
+  }
+}
+
+const firstApplication = application(201, degree, '核对海汐工程大学的申请要求')
+const secondApplication = application(202, second, '核对材料设计的入学时间')
+const previewApplication = application(203, third, '核对现场机器人的官方来源')
+const chatId = id(211)
+const fixtureRoute = 'fixture'
+const previewJob = {
+  job_id: id(212), chat_id: chatId, workflow_id: id(214), workflow_revision: 3, current_workflow_revision: 3,
+  workflow_phase: 'preview_ready', request_revision: 2, request: {source_url: third.target.candidate_url, intake}, state: 'completed', attempts: 1,
+  session_route: fixtureRoute, current_stage: 'present_preview', last_committed_stage: 'present_preview',
+  allowed_actions: ['show', 'save'], error_code: null, result_ref: id(217), preview: {draft: previewApplication.application.draft},
+  result_application_id: null,
+}
+const blockedJob = {
+  ...previewJob, job_id: id(213), workflow_id: id(215), workflow_phase: 'failed', request: {source_url: `${source}/blocked`, intake},
+  state: 'failed', current_stage: 'gather_sources', last_committed_stage: 'resolve_target', allowed_actions: ['show', 'retry'],
+  error_code: 'source_unavailable', failure: {message: '合成官方来源无法访问'}, result_ref: null, preview: undefined,
+}
+const retainedPreviewJob = {
+  ...previewJob, job_id: id(216), workflow_revision: 1, request_revision: 1,
+  request: {...previewJob.request, intake: 'September 2026'}, result_ref: id(218), allowed_actions: ['show'],
+  preview: {draft: {...previewJob.preview.draft, target: {...third.target, intake: 'September 2026'}}},
+}
+
+function workspaceFixture({bookmarks = [], applications = [], activeJob = null} = {}) {
+  const saved = new Map(bookmarks.map(item => [item.opportunity_id, snapshot(item)]))
+  const records = new Map(applications.map(detail => [detail.application.application_id, detail]))
+  const remaining = activeJob === previewJob ? blockedJob : previewJob
+  const jobs = activeJob ? structuredClone([activeJob, remaining, retainedPreviewJob]) : []
+  const requests = []
+  const unexpected = []
+  const failing = new Set()
+  const chatSummary = {session_id: chatId, title: 'Synthetic navigation chat', route: fixtureRoute, status: 'idle'}
+  const workflow = activeJob && {workflow_id: activeJob.workflow_id, workflow_revision: activeJob.workflow_revision, label: '合成项目研究任务',
+    phase: activeJob.workflow_phase, result_application_id: null, pending_clarification: null,
+    progress: {allowed_actions: activeJob.allowed_actions, current_stage: activeJob.current_stage,
+      execution_state: activeJob.state, error_code: activeJob.error_code}}
+
+  function snapshot(item) {
+    return {opportunity_id: item.opportunity_id, snapshot: item, current: item, note: '', revision: 1, status: 'saved', stale: false}
+  }
+
+  async function handle(route) {
+    const request = route.request()
+    const {pathname, searchParams} = new URL(request.url())
+    const path = pathname.slice('/api'.length)
+    const method = request.method()
+    const payload = request.postDataJSON()
+    requests.push({method, path, payload})
+    const ok = data => route.fulfill({json: {ok: true, data}})
+    const fail = (status, code, message) => route.fulfill({status, json: {ok: false, error: {code, message}}})
+
+    if (method === 'GET') {
+      if (failing.has(path)) return fail(503, 'fixture_read_error', '合成读取失败，请重试')
+      if (path === '/bootstrap') return ok({csrf: 'synthetic-navigation-token', route: fixtureRoute, mode: 'fixture'})
+      if (path === '/settings/ai') return ok({version: 1, route: fixtureRoute, scope: 'new_chats_only', choices: []})
+      if (path === '/catalogue') return ok(catalogue)
+      if (path === '/catalogue/universities') return ok(universities)
+      if (path === '/saved') return ok([...saved.values()])
+      if (path === '/documents') return ok([])
+      if (path === '/library') return ok({entries: [], total_count: 0})
+      if (path === '/profile') return ok(emptyProfile)
+      if (path === '/applications') return ok([...records.values()].map(record => record.application))
+      if (path === '/plan') return ok([...records.values()].map(({application}) => ({
+        application_id: application.application_id, version: application.version, target: application.draft.target,
+        deadline: null, deadline_needs_review: false, deadline_source: null,
+        next_action: application.draft.next_action, blocker_count: 0,
+      })))
+      if (path.startsWith('/applications/') && records.has(path.split('/').at(-1))) return ok(records.get(path.split('/').at(-1)))
+      if (path === '/chats') return ok(activeJob ? [chatSummary] : [])
+      if (activeJob && path === `/chats/${chatId}`) return ok({...chatSummary, context_revision: 'synthetic-context',
+        reservation: false, error_code: null, pending: [], selected_application_id: null, workflow_selection_required: false,
+        cloud_consent: false, consent_revision: 0, workflow_summary: workflow, messages: [], workflows: [workflow], preparation: null, actions: [],
+      })
+      if (activeJob && path === `/chats/${chatId}/research-jobs`) return ok({jobs, limit: 50, has_more: false})
+      const job = jobs.find(item => path === `/chats/${chatId}/research-jobs/${item.job_id}`)
+      if (job) return ok(job)
+    }
+
+    const item = entries.find(item => path === `/saved/${item.opportunity_id}`)
+    if (item && method === 'PUT') {
+      assert.equal(payload.expected_revision, 0)
+      assert.ok(payload.action_id)
+      assert.equal(saved.has(item.opportunity_id), false)
+      saved.set(item.opportunity_id, snapshot(item))
+      return ok(saved.get(item.opportunity_id))
+    }
+    if (item && method === 'DELETE') {
+      assert.equal(searchParams.get('expected_revision'), String(saved.get(item.opportunity_id)?.revision))
+      assert.ok(searchParams.get('action_id'))
+      assert.ok(saved.delete(item.opportunity_id))
+      return ok({})
+    }
+    if (activeJob && method === 'POST' && path === `/chats/${chatId}/research-jobs/${previewJob.job_id}/save`) {
+      assert.equal(payload.result_ref, previewJob.result_ref)
+      assert.equal(payload.workflow_revision, previewJob.workflow_revision)
+      assert.equal(payload.expected_attempt, previewJob.attempts)
+      assert.ok(payload.action_id)
+      const job = jobs.find(item => item.job_id === previewJob.job_id)
+      const applicationId = previewApplication.application.application_id
+      records.set(applicationId, previewApplication)
+      for (const item of jobs.filter(item => item.workflow_id === job.workflow_id)) {
+        Object.assign(item, {allowed_actions: ['show'], workflow_phase: 'completed',
+          current_workflow_revision: job.workflow_revision + 1, result_application_id: applicationId})
+      }
+      if (workflow.workflow_id === job.workflow_id) Object.assign(workflow, {
+        phase: job.workflow_phase, result_application_id: applicationId, workflow_revision: job.current_workflow_revision,
+      })
+      job.application_id = applicationId
+      return ok(job)
+    }
+
+    unexpected.push(`${method} ${path}`)
+    return fail(404, 'fixture_route_unhandled', '合成路由没有匹配')
+  }
+
+  return {handle, saved, failing, requests, unexpected}
+}
+
+module.exports = {
+  award, blockedJob, chatId, checkedAt, degree, firstApplication, fourth, institution,
+  otherUniversities, previewApplication, previewJob, retainedPreviewJob, second, secondApplication, third, workspaceFixture,
+}

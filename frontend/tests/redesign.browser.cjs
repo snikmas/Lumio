@@ -8,13 +8,33 @@ before(async()=>{browser=await chromium.launch({headless:true})})
 after(async()=>{await browser?.close()})
 async function run(fn){const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();page.setDefaultTimeout(15000);try{const b=(await(await context.request.get(`${origin}/api/bootstrap`)).json()).data;assert.equal(b.mode,'fixture');await page.goto(origin);await page.getByText('离线样例',{exact:true}).waitFor();await fn(page,context)}finally{await context.close()}}
 const nav=(p,name)=>p.getByRole('navigation',{name:'主导航'}).getByRole('button',{name,exact:true}).click()
+async function chooseChat(page,id){
+ await page.getByRole('button',{name:'问小渡',exact:true}).click()
+ const assistant=page.locator('#agent-chat-panel')
+ await assistant.getByText('对话历史',{exact:true}).click()
+ await assistant.getByRole('combobox',{name:'选择对话',exact:true}).selectOption(id)
+}
 async function request(page,path,method='GET',body){return page.evaluate(async({path,method,body})=>{const b=await(await fetch('/api/bootstrap')).json();const r=await fetch('/api'+path,{method,headers:{'X-CSRF-Token':b.data.csrf,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,...await r.json()}},{path,method,body})}
 
 test('maintained catalogue boundaries, notes, filter return and refresh persist', {timeout:45000},async()=>run(async page=>{
- await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click();await page.locator('.opportunity-row').first().waitFor();assert.equal(await page.getByRole('button',{name:'开始准备',exact:true}).first().isDisabled(),true)
+ const catalogue=(await request(page,'/catalogue?limit=100')).data
+ const manchester=catalogue.entries.find(item=>item.kind==='programme'&&item.name==='MSc Advanced Computer Science'&&item.target.institution==='The University of Manchester')
+ assert.ok(manchester)
+ assert.equal(catalogue.preparation_by_id[manchester.opportunity_id].available,false)
+ await nav(page,'探索')
+ await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill('not-covered-university');await page.getByRole('heading',{name:'已覆盖目录中没有匹配结果'}).waitFor();await page.getByRole('button',{name:'清除筛选'}).click()
- const row=page.locator('.opportunity-row').filter({hasText:'MSc Advanced Computer Science'});if(await row.getByRole('button',{name:'收藏',exact:true}).count())await row.getByRole('button',{name:'收藏',exact:true}).click();await row.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
- await row.getByRole('button',{name:'查看详情'}).click();await page.getByRole('heading',{name:'费用与预算边界'}).waitFor();await page.getByRole('button',{name:'返回列表'}).click()
+ const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:manchester.name,exact:true})})
+ const prepare=row.getByRole('button',{name:'开始准备',exact:true})
+ assert.equal(await prepare.isDisabled(),true)
+ assert.ok(await prepare.getAttribute('aria-describedby'))
+ if(await row.getByRole('button',{name:'收藏',exact:true}).count())await row.getByRole('button',{name:'收藏',exact:true}).click()
+ await row.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
+ await row.getByRole('button',{name:'查看详情'}).click()
+ const detail=page.locator('.opportunity-detail')
+ await detail.getByRole('heading',{name:'费用与预算边界'}).waitFor()
+ await detail.locator('.cost-list').getByText(/GBP\s+41400.*每学年/).waitFor()
+ await page.getByRole('button',{name:'返回列表'}).click()
  await nav(page,'收藏');const note='Synthetic shortlist note '+crypto.randomUUID();await page.getByRole('textbox',{name:'个人备注'}).first().fill(note);await page.getByRole('button',{name:'保存备注'}).first().click();await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent==='保存备注'&&b.disabled));await page.reload();await nav(page,'收藏');assert.equal(await page.getByRole('textbox',{name:'个人备注'}).first().inputValue(),note)
 }))
 
@@ -51,6 +71,7 @@ test('university breadth, funding classification and comparison use current cata
  await nav(page,'探索');await page.locator('.university-card').first().waitFor()
  assert((await page.locator('.university-card').count())>=50)
  await page.getByRole('button',{name:'项目与资助',exact:true}).click()
+ await page.getByText('更多筛选',{exact:true}).click()
  await page.getByRole('combobox',{name:'资助提供方',exact:true}).selectOption('university')
  await page.getByRole('combobox',{name:'资助类型',exact:true}).selectOption('tuition_discount')
  assert((await page.locator('.opportunity-row').count())>=1)
@@ -86,13 +107,13 @@ test('preference receipt reviews and sends explicit confirmation without exposin
   await route.fulfill({json:body})
  })
  await page.route(`**/api/chats/${chat.session_id}/actions`,async route=>{const body=route.request().postDataJSON();if(body.operation==='message'){commandSeen=body.message===command;submitted=true}await route.continue()})
- await page.reload();await page.getByRole('button',{name:'打开 Lumio 助手',exact:true}).click()
- await page.getByRole('combobox',{name:'选择对话',exact:true}).selectOption(chat.session_id)
+ await page.reload();await chooseChat(page,chat.session_id)
  const receipt=page.getByRole('region',{name:'确认偏好变更'})
  await receipt.getByText('Canada',{exact:true}).waitFor()
  assert.equal(await receipt.getByText(command,{exact:true}).count(),0)
+ const refreshed=page.waitForResponse(r=>r.url().endsWith(`/chats/${chat.session_id}`)&&submitted)
  await receipt.getByRole('button',{name:'确认保存偏好'}).click()
- await page.waitForResponse(r=>r.url().endsWith(`/chats/${chat.session_id}`)&&submitted)
+ await refreshed
  assert.equal(commandSeen,true)
  await page.getByText('确认保存偏好变更',{exact:true}).waitFor()
  assert.equal(await page.getByRole('button',{name:'确认保存偏好'}).count(),0)
@@ -107,14 +128,13 @@ test('chat catalogue write refreshes mounted discovery and confirmed preferences
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill(item.name)
  const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:item.name,exact:true})})
  await row.getByRole('button',{name:'收藏',exact:true}).waitFor()
- await page.getByRole('button',{name:'打开 Lumio 助手',exact:true}).click()
- await page.getByRole('combobox',{name:'选择对话',exact:true}).selectOption(chat.session_id)
- async function send(text){await page.getByRole('textbox',{name:'给Lumio发送消息'}).fill(text);await page.getByRole('button',{name:'发送消息',exact:true}).click()}
+ await chooseChat(page,chat.session_id)
+ async function send(text){await page.getByRole('textbox',{name:'给小渡发送消息'}).fill(text);await page.getByRole('button',{name:'发送消息',exact:true}).click()}
  await send(`save catalogue ${item.opportunity_id} revision 0`)
  await row.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
  assert((await request(page,'/saved')).data.some(s=>s.opportunity_id===item.opportunity_id))
  await nav(page,'我的资料')
- const subject=page.getByRole('textbox',{name:'学科方向',exact:true}),destinations=page.getByRole('textbox',{name:'意向国家或地区',exact:true})
+ const subject=page.getByRole('combobox',{name:'意向专业',exact:true}),destinations=page.getByRole('list',{name:'已选目的地'})
  await subject.waitFor();const draft='Preserve manual subject '+crypto.randomUUID();await subject.fill(draft)
  const profile=(await request(page,'/profile')).data
  await send(`remember destinations Canada version ${profile.version}`)
@@ -123,7 +143,8 @@ test('chat catalogue write refreshes mounted discovery and confirmed preferences
  assert.equal(await subject.inputValue(),draft)
  assert.equal(await page.getByRole('button',{name:'确认并保存资料',exact:true}).isDisabled(),true)
  await page.getByRole('button',{name:'保留我的修改并核对最新资料',exact:true}).click()
- assert.equal(await destinations.inputValue(),'Canada');assert.equal(await subject.inputValue(),draft)
+ await destinations.getByRole('button',{name:'移除Canada',exact:true}).waitFor();assert.equal(await subject.inputValue(),draft)
+ await page.getByRole('button',{name:'手动保留意向专业',exact:true}).click()
  await page.getByRole('button',{name:'确认并保存资料',exact:true}).click()
  await page.getByText('资料已保存。已有申请不会自动改写。',{exact:true}).waitFor()
  const latest=(await request(page,'/profile')).data
@@ -131,7 +152,6 @@ test('chat catalogue write refreshes mounted discovery and confirmed preferences
  // With no manual changes, a later chat write refreshes visible fields directly.
  await send(`remember destinations Australia version ${latest.version}`)
  await page.getByRole('button',{name:'确认保存偏好',exact:true}).click()
- await page.waitForFunction(()=>[...document.querySelectorAll('input')].some(input=>input.value==='Australia'))
- assert.equal(await destinations.inputValue(),'Australia')
+ await destinations.getByRole('button',{name:'移除Australia',exact:true}).waitFor()
  assert.equal(await page.getByRole('region',{name:'资料更新冲突'}).count(),0)
 }))

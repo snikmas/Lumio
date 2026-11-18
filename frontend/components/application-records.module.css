@@ -1,0 +1,90 @@
+.recordOverview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: clamp(16px, 3cqw, 28px);
+  margin-block: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.recordOverview h2 {
+  margin-block: 8px;
+}
+
+.recordOverview > div:first-child h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.recordOverview p {
+  margin-block: 8px 12px;
+}
+
+.nextAction {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 24px;
+}
+
+.reviews {
+  margin-block: 20px;
+}
+
+.reviews summary {
+  cursor: pointer;
+  padding-block: 8px;
+}
+
+.reviews ul {
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+
+.reviews li {
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.planRow:global(.plan-row) {
+  grid-template-columns: 130px 28px minmax(0, 1fr) 44px;
+  overflow-wrap: anywhere;
+}
+
+.planRow[data-selected="true"] {
+  border-block-end-color: var(--primary);
+}
+
+.planTarget :global(.status-badge) {
+  margin-block-end: 4px;
+}
+
+.planTarget .planAction {
+  margin-block: 8px;
+  color: var(--foreground);
+}
+
+@container (max-width: 620px) {
+  .recordOverview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .nextAction {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--border);
+    padding-inline-start: 0;
+    padding-block-start: 12px;
+  }
+
+  .planRow:global(.plan-row) {
+    grid-template-columns: 28px minmax(0, 1fr) 40px;
+    gap: 8px;
+  }
+
+  .planRow :global(.plan-date) {
+    grid-column: 1 / -1;
+  }
+}

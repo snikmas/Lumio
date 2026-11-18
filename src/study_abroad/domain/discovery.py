@@ -33,6 +33,7 @@ class CatalogueDeadline(SourcedDetail):
     date: Date | None = None
     time: Time | None = None
     timezone: NonEmptyText | None = None
+    phase: Literal["opening", "closing"] | None = None
 
     @model_validator(mode="after")
     def explicit_time_components(self):

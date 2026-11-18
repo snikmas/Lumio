@@ -1470,52 +1470,71 @@
     {
       "opportunity_id": "e6df2755-7d2e-5c39-b605-5890b6bf1f32",
       "kind": "scholarship",
-      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "checked_at": "2026-11-18T07:48:04Z",
       "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
       "identity": {
         "intake": "September 2027 (edition 4)",
         "campus": "Year 1 Salzburg; year 2 Vannes or Olomouc according to track",
-        "study_mode": "Full-time; two years; joint mobility programme",
+        "study_mode": "Full-time; two years; September 2027 orientation; October 2027 to September 2029 teaching cycle",
         "official_programme_id": null
       },
       "identity_evidence_ids": [
-        "bcff1288-ed5a-55de-a2bd-0e2b413186f1"
+        "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
+        "3c7f57e4-4a5f-5708-b624-37da2b057737"
       ],
       "evidence": [
         {
           "evidence_id": "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
           "url": "https://master-cde.eu/wp-content/uploads/2026/10/CDE_edition4_Call_for_Applications.pdf",
-          "excerpt": "Maintainer paraphrase (not a quotation): Edition 4 two-year full-time English MSc:year 1 Salzburg, year 2 France/CzechRepublicbytrack; Jan 22, 2027 at 23:59 CETapplication cutoff. Selected applicants receive participation-cost waiver; scholarship selection remains competitive.",
-          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "excerpt": "Maintainer paraphrase (not a quotation): Edition 4 has September 2027 orientation: two years full time, year 1 Salzburg and year 2 Vannes or Olomouc by track. The call lists 14 worldwide scholarship nominations and 7 additional nominations for specified regions; China is outside those regional allocations. Final awards remain competitive. The worldwide application closes 22 January 2027 at 23:59 CET.",
+          "checked_at": "2026-11-18T07:48:04Z",
           "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
-          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
           "mode": "live"
         },
         {
           "evidence_id": "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290",
           "url": "https://master-cde.eu/admission/eligibility-criteria/",
-          "excerpt": "Maintainer paraphrase (not a quotation): Relevant bachelor-equivalent 180 ECTSplus documented geospatial/digital competencies; English proof may be recent test or defined medium-of-instruction evidence. Final-year exception is European-only.",
-          "checked_at": "2026-11-17T15:53:19.882645+00:00",
-          "applicable_scope": "Current edition 4 programme eligibility; individual case unassessed",
-          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "excerpt": "Maintainer paraphrase (not a quotation): A relevant degree equivalent to 180 ECTS, geospatial/digital competencies and track prerequisites are required. International applicants supply certified graduation documents; the pending-degree exception is European-only. English evidence can be a B2/C1-equivalent test from the last two years or accepted degree-medium instruction for four semesters.",
+          "checked_at": "2026-11-18T07:48:04Z",
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
           "mode": "live"
         },
         {
           "evidence_id": "f8b989ab-98ba-54e6-bcf9-fb309887601b",
           "url": "https://master-cde.eu/costs-funds/scholarships/",
-          "excerpt": "Maintainer paraphrase (not a quotation): EMJM scholarship includes fee waiver, EUR 1400 monthly allowance for up to 24 months and health insurance. Prior Erasmus Mundus/concurrent EU grant restrictions apply.",
-          "checked_at": "2026-11-17T15:53:19.882645+00:00",
-          "applicable_scope": "Published EMJMbenefits subject to current call and selection",
-          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "excerpt": "Maintainer paraphrase (not a quotation): Scholarship recipients receive a participation-cost waiver, EUR 1,400 monthly for at most 24 months and health insurance. Previous Erasmus Mundus scholarship and concurrent EU-grant restrictions apply; a fee waiver alone provides no monthly allowance.",
+          "checked_at": "2026-11-18T07:48:04Z",
+          "applicable_scope": "Published EMJM benefits subject to the current call and competitive selection",
+          "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
           "mode": "live"
         },
         {
           "evidence_id": "9f15b121-139c-5650-9907-c4ace6828c48",
           "url": "https://master-cde.eu/admission/procedures-deadlines/calls/",
-          "excerpt": "Maintainer paraphrase (not a quotation): Current worldwide call 2 November 2026\u201322 January 2027(23:59 CET)links the official handbook and external Mobility Onlineapplication form. Selected self-funded candidates receive fee waiver without a scholarship living allowance.",
-          "checked_at": "2026-11-17T15:53:19.882645+00:00",
+          "excerpt": "Maintainer paraphrase (not a quotation): Edition 4 worldwide call: 2 November 2026 to 22 January 2027 at 23:59 CET. The page links the application handbook and the reviewed blank Mobility Online form for programme admission with scholarship or self-funded categories; no form data was entered or submitted.",
+          "checked_at": "2026-11-18T07:48:04Z",
           "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
-          "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "4db169b4-c772-50d7-b8c9-0827ff04412c",
+          "url": "https://master-cde.eu/wp-content/uploads/2024/11/EMJM_CDE_Application_Handbook_2024.pdf",
+          "excerpt": "Maintainer paraphrase (not a quotation): The 2024 handbook linked by the current call describes data entry, registration and final submission. It requests cover and motivation material in the form, and uploads of degree awards, transcript, English proof, CV, passport, residency evidence and signed declaration; references are optional.",
+          "checked_at": "2026-11-18T07:48:04Z",
+          "applicable_scope": "2024 procedural handbook linked from the Edition 4 call; current portal requirements need applicant review",
+          "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "3c7f57e4-4a5f-5708-b624-37da2b057737",
+          "url": "https://master-cde.eu/admission/cohorts/",
+          "excerpt": "Maintainer paraphrase (not a quotation): Edition 4 runs October 2027 to September 2029, with student arrival and orientation in September before first-year Salzburg teaching.",
+          "checked_at": "2026-11-18T07:48:04Z",
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
           "mode": "live"
         }
       ],
@@ -1543,7 +1562,7 @@
       "requirements": [
         {
           "requirement_id": "952f0d50-c8a0-541f-93d1-ca472560fdeb",
-          "text": "Completed relevant bachelor/equivalent of at least 180 ECTS, plus documented Earth Observation/Geoinformatics and digital-tool competencies; individual track prerequisites apply.",
+          "text": "Provide a transcript supporting a relevant completed degree equivalent to at least 180 ECTS and geospatial/digital competencies. Check the selected track prerequisites.",
           "evidence_ids": [
             "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290"
           ],
@@ -1554,7 +1573,7 @@
         },
         {
           "requirement_id": "03012662-9fe0-565c-b09a-288f6eee387c",
-          "text": "Provide accepted English evidence: test certificate not older than two years at B2/C1-equivalent level, or recognised degree-medium instruction covering at least four semesters. No unsupported IELTS number is supplied.",
+          "text": "Provide a B2/C1-equivalent English test from the last two years or accepted degree-medium instruction covering at least four semesters.",
           "evidence_ids": [
             "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290"
           ],
@@ -1565,7 +1584,7 @@
         },
         {
           "requirement_id": "f6494a63-5141-523d-9cdb-3f143766e5e9",
-          "text": "The published final-year bachelor exception is for European applicants only; international applicants must not assume pending graduation is accepted.",
+          "text": "International applicants must supply certified graduation documents. The final-year degree exception applies to European applicants only; a Chinese applicant must not assume pending graduation is accepted.",
           "evidence_ids": [
             "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290"
           ],
@@ -1576,7 +1595,7 @@
         },
         {
           "requirement_id": "871f8965-e15d-503a-baf8-650fe062ce79",
-          "text": "Scholarship selection is competitive; prior Erasmus Mundus scholarship/concurrent EU grant restrictions apply. A participation-fee waiver alone does not establish living support.",
+          "text": "Check prior Erasmus Mundus scholarship and concurrent EU-grant restrictions. Selection is competitive; a participation-cost waiver alone provides no living allowance.",
           "evidence_ids": [
             "f8b989ab-98ba-54e6-bcf9-fb309887601b",
             "9f15b121-139c-5650-9907-c4ace6828c48"
@@ -1597,6 +1616,85 @@
           "evidence_state": "supported",
           "fulfilment": "unassessed",
           "document_kind": null
+        },
+        {
+          "requirement_id": "1c1a777f-7d7b-58db-8e01-75990e340c9b",
+          "text": "Provide certified degree awards and any required diploma supplement; confirm country-specific legalisation for the applicant\u2019s educational documents.",
+          "evidence_ids": [
+            "cf090ac7-b7a8-5a8b-b7e7-d91f660ab290",
+            "4db169b4-c772-50d7-b8c9-0827ff04412c"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "other"
+        },
+        {
+          "requirement_id": "c0a28697-2d60-55bb-ab64-bcdd68efeb69",
+          "text": "Chinese candidates compete in the 14 worldwide scholarship nominations; Edition 4 has no China-reserved regional allocation. A nomination is not a final award.",
+          "evidence_ids": [
+            "bcff1288-ed5a-55de-a2bd-0e2b413186f1"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        },
+        {
+          "requirement_id": "fec89956-f901-5c62-9c45-76e8281f1afa",
+          "text": "Prepare the CV upload described in the handbook linked by the current call.",
+          "evidence_ids": [
+            "4db169b4-c772-50d7-b8c9-0827ff04412c"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "cv"
+        },
+        {
+          "requirement_id": "96c7a4d1-7a68-54c1-9939-d19da006163a",
+          "text": "Prepare a passport copy for the official application; keep the original private.",
+          "evidence_ids": [
+            "4db169b4-c772-50d7-b8c9-0827ff04412c"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "identity"
+        },
+        {
+          "requirement_id": "9faccf38-3c63-5aa4-aa17-7ee342fc1991",
+          "text": "Prepare proof of current residency as described in the linked handbook.",
+          "evidence_ids": [
+            "4db169b4-c772-50d7-b8c9-0827ff04412c"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "other"
+        },
+        {
+          "requirement_id": "657ee363-8dd8-5971-9792-6873d261ee3a",
+          "text": "Prepare the applicant-written cover and personal motivation material described in the linked handbook.",
+          "evidence_ids": [
+            "4db169b4-c772-50d7-b8c9-0827ff04412c"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": "statement"
+        },
+        {
+          "requirement_id": "42afbac0-3989-5650-b4c2-269ccaed3ada",
+          "text": "Review the current portal checklist and declaration. The applicant must complete signatures, truth declarations and final submission; this local checklist does not submit an application.",
+          "evidence_ids": [
+            "4db169b4-c772-50d7-b8c9-0827ff04412c",
+            "9f15b121-139c-5650-9907-c4ace6828c48"
+          ],
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_state": "supported",
+          "fulfilment": "unassessed",
+          "document_kind": null
         }
       ],
       "deadlines": [
@@ -1607,12 +1705,27 @@
             "9f15b121-139c-5650-9907-c4ace6828c48"
           ],
           "evidence_state": "supported",
-          "label": "Edition4application closes",
-          "event": "application",
-          "source_text": "22 January 2027, 23:59 CET \u2014 worldwide edition 4 application/scholarship call closes.",
+          "label": "Edition 4 worldwide scholarship application closes",
+          "event": "funding_application",
+          "source_text": "22 January 2027, 23:59 CET \u2014 worldwide Edition 4 programme admission and Erasmus Mundus scholarship application closes.",
           "date": "2027-01-22",
           "time": "23:59:00",
-          "timezone": "CET"
+          "timezone": "CET",
+          "phase": "closing"
+        },
+        {
+          "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+          "evidence_ids": [
+            "9f15b121-139c-5650-9907-c4ace6828c48"
+          ],
+          "evidence_state": "supported",
+          "label": "Edition 4 worldwide scholarship application opens",
+          "event": "funding_application",
+          "phase": "opening",
+          "source_text": "2 November 2026 \u2014 worldwide Edition 4 programme admission and Erasmus Mundus scholarship application opens. Opening time and timezone are not specified.",
+          "date": "2026-11-02",
+          "time": null,
+          "timezone": null
         }
       ],
       "funding_state": "tuition_and_living",
@@ -1620,19 +1733,20 @@
         "f8b989ab-98ba-54e6-bcf9-fb309887601b",
         "9f15b121-139c-5650-9907-c4ace6828c48"
       ],
-      "funding_note": "EMJM scholarship benefit includes participation-fee waiver, EUR 1400 per month for at most 24 months and health insurance, subject to selection. Self-funded fee waiver is distinct and provides no automatic living allowance.",
+      "funding_note": "For selected scholarship recipients: participation-cost waiver, EUR 1,400 monthly for at most 24 months and health insurance. Self-funded fee-waiver admission includes no monthly allowance. Personal costs and any remaining funding gap are unknown; no personal award or full-cost guarantee is made.",
       "funding_ids": null,
-      "application_method": "Read the current official call and application handbook, then follow its reviewed Mobility Onlinehandoff. The external portal host is not silently added to runtime source permissions and no submission is made.",
-      "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
+      "application_method": "For September 2027 orientation (Edition 4; teaching starts October), open the official call, read its linked handbook (dated 2024), then follow APPLICATION FORM to the reviewed blank Mobility Online form. Select the Erasmus Mundus scholarship category within the programme admission application. The applicant must review, complete and submit the official form. No data was entered or submitted during the public-source review.",
+      "coverage_note": "Edition 4 public rules and blank application handoff reviewed on 18 November 2026; this is not a passed application workflow. Personal eligibility, funding receipt and full personal cost coverage are unassessed.",
       "unknowns": [
-        "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
-        "International certified-document/legalisation requirements and exact track criteria need individual review.",
-        "The external Mobility Online portal and final application workflow have not been exercised.",
-        "A nomination, participation-fee waiver and final scholarship award are different outcomes."
+        "Personal eligibility, individual document suitability and remaining personal budget are unassessed.",
+        "Country-specific certification/legalisation and selected-track prerequisites need applicant/consortium review.",
+        "Only the blank official form was reviewed; account registration, uploads, signatures, declarations and submission have not been performed.",
+        "A competitive nomination, participation-cost waiver and final scholarship award are different outcomes."
       ],
       "application_evidence_ids": [
         "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
-        "9f15b121-139c-5650-9907-c4ace6828c48"
+        "9f15b121-139c-5650-9907-c4ace6828c48",
+        "4db169b4-c772-50d7-b8c9-0827ff04412c"
       ],
       "benefit_type": "full"
     }

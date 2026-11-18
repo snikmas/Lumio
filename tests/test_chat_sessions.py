@@ -298,6 +298,7 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "refresh_saved_requirements",
         "search_catalogue",
         "catalogue_universities",
+        "research_job",
         "get_catalogue_detail",
         "compare_catalogue",
         "list_saved_catalogue",

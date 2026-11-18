@@ -143,6 +143,9 @@ def create_chat_runtime(
         "version": browser.profile.preferences([])["version"],
         "authority": "Retrieve current confirmed preferences on request; old chat is historical.",
     }
+    from study_abroad.agent.research_job_tools import build_research_job_tools
+
+    runtime.tools.extend(build_research_job_tools(runtime))
     runtime.runtime_configuration = {
         "workspace": workspace,
         "provider": provider,

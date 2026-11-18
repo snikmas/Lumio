@@ -14,6 +14,16 @@ export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status'
 export type AIChoice = {route:string;provider:string;provider_label:string;model:string;model_label:string;reasoning:string;selectable:boolean;availability:string;reason:string}
 export type AISettings = {version:number;route:string;scope:'new_chats_only';choices:AIChoice[]}
 export type Connection = {route: string; mode: string}
+export type ResearchRequest = {source_url?: string | null; intake?: string | null; allow_provisional?: boolean; refresh?: boolean; application_id?: string | null}
+export type ResearchJob = {
+  job_id: string; chat_id: string; workflow_id: string; workflow_revision: number; current_workflow_revision: number;
+  request_revision: number; request: ResearchRequest; state: 'queued' | 'running' | 'completed' | 'awaiting_clarification' | 'failed' | 'interrupted' | 'cancelled';
+  attempts: number; session_route: string | null; current_stage: string | null; last_committed_stage: string | null;
+  allowed_actions: string[]; error_code: string | null; failure?: {message: string}; result_ref: string | null;
+  clarification?: Workflow['pending_clarification']; preview?: {draft: Draft}; result_application_id?: string | null;
+  application_id?: string; preparation?: Preparation; dispatched_work_may_finish?: boolean;
+}
+export type ResearchJobList = {jobs: ResearchJob[]; limit: number; has_more: boolean}
 
 export class ApiError extends Error {
   constructor(public code: string, message: string) { super(message) }

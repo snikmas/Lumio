@@ -45,6 +45,18 @@ class PreparationTransaction(WorkflowTransaction):
             )
         )
 
+    def has_research_job(self, workflow_id):
+        from study_abroad.infrastructure.persistence.models import ResearchJobRow
+
+        return (
+            self.session.scalar(
+                select(ResearchJobRow.job_id)
+                .where(ResearchJobRow.workflow_id == workflow_id)
+                .limit(1)
+            )
+            is not None
+        )
+
     def load(self, chat_id: UUID, workflow_id: UUID) -> PreparationWorkflow:
         row = self.session.get(PreparationWorkflowRow, workflow_id)
         if row is None or row.chat_id != chat_id:

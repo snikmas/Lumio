@@ -1,7 +1,16 @@
 'use client'
 
 import {useCallback, useEffect, useRef, useState} from 'react'
-import {api, ApiError, bootstrap, json, type AISettings, type Application, type Chat, type ChatSummary, type Connection, type Detail, type Document, type Preparation} from './workspace-api'
+import {api, ApiError, bootstrap, json, type AISettings, type Application, type Chat, type ChatSummary, type Connection, type Detail, type Document, type Preparation, type ResearchJob, type ResearchJobList, type ResearchRequest} from './workspace-api'
+
+function restoredSelection(key: string) {
+  try {
+    const id = sessionStorage.getItem(key)
+    if (!id || /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id)) return id
+    sessionStorage.removeItem(key)
+  } catch { /* Browser storage may be disabled; server records remain available. */ }
+  return null
+}
 
 export function useWorkspace() {
   const [connection, setConnection] = useState<Connection | null>(null)
@@ -12,6 +21,8 @@ export function useWorkspace() {
   const [chatId, setChatId] = useState<string | null>(null)
   const [applicationId, setApplicationId] = useState<string | null>(null)
   const [chat, setChat] = useState<Chat | null>(null)
+  const [research, setResearch] = useState<ResearchJobList>({jobs: [], limit: 50, has_more: false})
+  const [researchSelection, setResearchSelection] = useState<string | null>(null)
   const [detail, setDetail] = useState<Detail | null>(null)
   const [error, setError] = useState('')
   const [readError, setReadError] = useState('')
@@ -26,13 +37,9 @@ export function useWorkspace() {
 
   useEffect(() => {
     mounted.current = true
-    function restoredSelection(key: string) {
-      const id = sessionStorage.getItem(key)
-      if (!id || /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id)) return id
-      sessionStorage.removeItem(key)
-      return null
-    }
-    setChatId(restoredSelection('jingdong-chat-id'))
+    const initialChat = restoredSelection('jingdong-chat-id')
+    setChatId(initialChat)
+    if (initialChat) setResearchSelection(restoredSelection(`lumio-research-job:${initialChat}`))
     setApplicationId(restoredSelection('jingdong-application-id'))
     return () => {mounted.current = false; generation.current++}
   }, [])
@@ -48,9 +55,11 @@ export function useWorkspace() {
         chatId ? api<Chat>(`/chats/${chatId}`) : Promise.resolve(null),
         applicationId ? api<Detail>(`/applications/${applicationId}`) : Promise.resolve(null),
         api<AISettings>('/settings/ai'),
+        chatId ? api<ResearchJobList>(`/chats/${chatId}/research-jobs`) : Promise.resolve({jobs: [], limit: 50, has_more: false}),
       ] as const)
       if (!mounted.current || request !== generation.current) return
-      const [apps, docs, conversations, currentChat, currentApp, settings] = results
+      const [apps, docs, conversations, currentChat, currentApp, settings, jobs] = results
+      if (jobs.status === 'fulfilled') setResearch(jobs.value)
       setConnection(link)
       if (settings.status === 'fulfilled') {
         setAiSettings(settings.value)
@@ -88,15 +97,26 @@ export function useWorkspace() {
 
   function selectChat(id: string | null) {
     identity.current = {...identity.current, chatId: id}
-    generation.current++; setChat(null); setChatId(id)
-    if (id) sessionStorage.setItem('jingdong-chat-id', id)
-    else sessionStorage.removeItem('jingdong-chat-id')
+    generation.current++; setChat(null); setChatId(id); setResearch({jobs: [], limit: 50, has_more: false})
+    setResearchSelection(id ? restoredSelection(`lumio-research-job:${id}`) : null)
+    try {
+      if (id) sessionStorage.setItem('jingdong-chat-id', id)
+      else sessionStorage.removeItem('jingdong-chat-id')
+    } catch {}
   }
   function selectApplication(id: string | null) {
     identity.current = {...identity.current, applicationId: id}
     generation.current++; setDetail(null); setApplicationId(id)
-    if (id) sessionStorage.setItem('jingdong-application-id', id)
-    else sessionStorage.removeItem('jingdong-application-id')
+    try {
+      if (id) sessionStorage.setItem('jingdong-application-id', id)
+      else sessionStorage.removeItem('jingdong-application-id')
+    } catch {}
+  }
+  function selectResearchJob(id: string) {
+    setResearchSelection(id)
+    if (identity.current.chatId) {
+      try {sessionStorage.setItem(`lumio-research-job:${identity.current.chatId}`, id)} catch {}
+    }
   }
 
   async function execute(run: () => Promise<unknown>) {
@@ -148,6 +168,23 @@ export function useWorkspace() {
     try {await api(`/chats/${chat.session_id}/stop`, json({})); await refresh()}
     catch (failure) {setError((failure as Error).message)}
   }
+  function researchAction(operation: 'enqueue' | 'retry' | 'answer' | 'save', job: ResearchJob | null, fields: object = {}) {
+    if (!chat) {setError('请先创建或选择一个对话。'); return Promise.resolve(false)}
+    const origin = chat.session_id
+    const target = {...identity.current}
+    if (job && job.chat_id !== origin) return Promise.resolve(false)
+    const path = `/chats/${origin}/research-jobs${job ? `/${job.job_id}/${operation}` : ''}`
+    const body = {action_id: crypto.randomUUID(), expected_context: chat.context_revision, ...(job ? {expected_attempt: job.attempts} : {}), ...fields}
+    return execute(async () => {
+      const result = await api<ResearchJob>(path, json(body))
+      if (identity.current.chatId !== origin) return
+      selectResearchJob(result.job_id)
+      if (result.application_id && target.applicationId === identity.current.applicationId) selectApplication(result.application_id)
+    })
+  }
+  function enqueueResearch(request: ResearchRequest, opportunity_id?: string) {
+    return researchAction('enqueue', null, {request, ...(opportunity_id ? {opportunity_id} : {})})
+  }
   async function consent(granted: boolean) {
     if (!chat) return
     const target = chat.session_id
@@ -175,6 +212,7 @@ export function useWorkspace() {
   }
   const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
   return {connection, aiSettings, saveAiSettings, applications, documents, chats, chat, chatId, detail, applicationId, error: error || readError, busy,
+    research, researchSelection, selectResearchJob, researchAction, enqueueResearch,
     uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, consent, upload,
     retry: () => pending.current && execute(pending.current),
     acknowledge: () => {if (!running.current) {pending.current = null; setUncertain(false); setError('')}},

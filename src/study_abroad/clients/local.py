@@ -16,11 +16,13 @@ import argparse
 import json
 import os
 import re
+import select
 import shutil
 import signal
 import socket
 import subprocess
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from study_abroad.application.workspace_archive import (
@@ -124,7 +126,21 @@ def _ready(port, process, *, timeout=30):
     )
 
 
-def _stop(children):
+def _worker_ready(fd, process, *, timeout=30):
+    """The child acknowledges readiness only while holding its workspace flock."""
+    if select.select([fd], [], [], timeout)[0]:
+        message = os.read(fd, 32)
+        if message == b"ready\n" and process.poll() is None:
+            return
+        if message == b"busy\n":
+            raise ArchiveError(
+                "Another local research worker owns this workspace; stop that worker "
+                "before launching Lumio. The existing owner was left running."
+            )
+    raise ArchiveError("Research worker did not become ready; inspect the output above.")
+
+
+def _stop(children, *, worker=None, grace=5):
     # Each child starts in its own session. Do not pkill a name or touch an
     # already-running service belonging to another checkout or workspace.
     for child in children:
@@ -132,7 +148,7 @@ def _stop(children):
             os.killpg(child.pid, signal.SIGTERM)
         except ProcessLookupError:
             pass
-    deadline = time.monotonic() + 5
+    deadline = time.monotonic() + grace
     while time.monotonic() < deadline:
         active = []
         for child in children:
@@ -148,11 +164,23 @@ def _stop(children):
     else:
         for child in active:
             try:
+                if child is worker and child.poll() is None:
+                    # An in-flight provider CLI owns a separate session. Leave
+                    # its worker alive through that call and cleanup;
+                    # async exceptions or SIGKILL could skip provider ownership.
+                    print(
+                        "Waiting for this launcher's research worker to finish its "
+                        "current request and cleanup.",
+                        flush=True,
+                    )
+                    continue
                 os.killpg(child.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
     for child in children:
-        child.wait(timeout=2)
+        # Provider cleanup owns its termination; wait for that unwind
+        # rather than assuming a hard-kill deadline makes detached children safe.
+        child.wait(timeout=None if child is worker else 2)
 
 
 def run(project, args):
@@ -202,40 +230,100 @@ def run(project, args):
         backend += ["--source-host", host]
     frontend = [pnpm, "dev" if args.dev else "start", "--port", str(args.web_port)]
     children = []
+    worker = None
     previous = {}
+    stopping = False
+    registering = False
+    stop_pending = False
 
     def stop_requested(signum, frame):
+        nonlocal stop_pending
+        if stopping:
+            return  # Keep provider cleanup alive if Ctrl+C is repeated.
+        if registering:
+            stop_pending = True
+            return
         raise KeyboardInterrupt
+
+    @contextmanager
+    def register_child():
+        # Defer the Python exception, without blocking OS signals inherited by
+        # the child. A stop during Popen must not escape before we own its PID.
+        nonlocal registering
+        registering = True
+        try:
+            yield
+        finally:
+            registering = False
+            if stop_pending:
+                raise KeyboardInterrupt
 
     with workspace_lock(args.workspace, create=True):
         try:
             for signum in (signal.SIGINT, signal.SIGTERM):
                 previous[signum] = signal.signal(signum, stop_requested)
-            children.append(
-                subprocess.Popen(backend, cwd=project, env=environment, start_new_session=True)
-            )
-            _ready(args.api_port, children[-1])
-            children.append(
-                subprocess.Popen(
-                    frontend, cwd=project / "frontend", env=environment, start_new_session=True
+            ready_read = None
+            try:
+                with register_child():
+                    ready_read, ready_write = os.pipe()
+                    try:
+                        worker = subprocess.Popen(
+                            [
+                                str(python),
+                                "-c",
+                                "from study_abroad.clients.terminal.cli import main; main()",
+                                "research-worker",
+                                "--workspace",
+                                str(args.workspace.absolute()),
+                                "--supervised-ready-fd",
+                                str(ready_write),
+                            ],
+                            cwd=project,
+                            env=environment,
+                            start_new_session=True,
+                            pass_fds=(ready_write,),
+                        )
+                        children.append(worker)
+                    finally:
+                        os.close(ready_write)
+                _worker_ready(ready_read, worker)
+            finally:
+                if ready_read is not None:
+                    os.close(ready_read)
+            with register_child():
+                children.append(
+                    subprocess.Popen(backend, cwd=project, env=environment, start_new_session=True)
                 )
-            )
+            _ready(args.api_port, children[-1])
+            with register_child():
+                children.append(
+                    subprocess.Popen(
+                        frontend, cwd=project / "frontend", env=environment, start_new_session=True
+                    )
+                )
             _ready(args.web_port, children[-1])
             print(
                 f"Lumio: http://127.0.0.1:{args.web_port} | provider: {args.provider}", flush=True
             )
             print(
-                "Foreground launcher: Ctrl+C stops only its own API and web processes.", flush=True
+                "Foreground launcher: Ctrl+C stops its own API, web and research worker; "
+                "an in-flight provider call gets cleanup time.",
+                flush=True,
             )
             while all(child.poll() is None for child in children):
                 time.sleep(0.2)
-            raise ArchiveError("A Lumio child exited; this launcher's remaining child was stopped.")
+            raise ArchiveError(
+                "A Lumio child exited; this launcher's remaining children were stopped."
+            )
         except KeyboardInterrupt:
             print("Stopping this launcher's Lumio processes.", flush=True)
         finally:
-            for signum, handler in previous.items():
-                signal.signal(signum, handler)
-            _stop(children)
+            stopping = True
+            try:
+                _stop(children, worker=worker)
+            finally:
+                for signum, handler in previous.items():
+                    signal.signal(signum, handler)
 
 
 def main(argv=None, *, project=None):
@@ -253,7 +341,10 @@ def main(argv=None, *, project=None):
         "setup", help="Install THIS checkout's frozen dependencies and build the frontend"
     )
     launch = commands.add_parser(
-        "run", help="Run API and web in foreground; Ctrl+C stops only owned children"
+        "run",
+        help="Run API, web and one research worker (POSIX); stop only owned children",
+        epilog="Shutdown waits for in-flight research and provider cleanup; "
+        "it can exceed five seconds.",
     )
     launch.add_argument("--workspace", type=Path, required=True)
     launch.add_argument(

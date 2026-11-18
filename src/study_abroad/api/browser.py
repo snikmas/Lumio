@@ -17,6 +17,7 @@ from study_abroad.agent.chat import ChatError
 from study_abroad.api.ai_settings import create_settings_router
 from study_abroad.api.application_documents import create_application_documents_router
 from study_abroad.api.discovery import create_discovery_router
+from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
@@ -96,6 +97,7 @@ def response(result):
             "session_not_found",
             "writing_not_found",
             "writing_version_not_found",
+            "job_not_found",
         }
         else 409
         if code
@@ -120,6 +122,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     settings = runtime_settings or RuntimeSettings(runtime)
     app.state.runtime_settings = settings
     app.include_router(create_settings_router(settings, workspace, response))
+    app.include_router(create_research_jobs_router(settings, workspace, response))
 
     def chat_workspace(identifier):
         return BrowserWorkspace(settings.for_chat(identifier))

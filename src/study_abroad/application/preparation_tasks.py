@@ -68,12 +68,14 @@ class PreparationTasks:
         source_mode,
         source_adapter=None,
         inspection_service=None,
+        save_permission_check=None,
     ):
         self.repository = repository
         self.applications = applications
         self.source_mode = source_mode
         self.source_adapter = source_adapter
         self.inspection_service = inspection_service
+        self.save_permission_check = save_permission_check
         self.saves = WorkflowService(
             applications=applications,
             workflow_repository=None,
@@ -435,6 +437,7 @@ class PreparationTasks:
         expected_binding_revision=None,
         selected_application_id=None,
         workflow_selection_required=False,
+        job_save=False,
     ):
         """Return safe results for both terminal controls and host-executed tools."""
         try:
@@ -461,6 +464,7 @@ class PreparationTasks:
                 action_id=action_id or str(uuid4()),
                 expected_binding_revision=expected_binding_revision,
                 selected_application_id=selected_application_id,
+                job_save=job_save,
             )
             if operation in {"start", "activate"}:
                 with self.repository.transaction(write=False) as tx:
@@ -615,6 +619,7 @@ class PreparationTasks:
         action_id,
         expected_binding_revision,
         selected_application_id,
+        job_save=False,
     ):
         if not isinstance(action_id, str) or not 1 <= len(action_id) <= 128:
             raise PreparationWorkflowError(
@@ -728,6 +733,22 @@ class PreparationTasks:
                 if tx.active_job(workflow.workflow_id):
                     raise PreparationWorkflowError(
                         "research_job_busy", "A research job owns this task; use job controls."
+                    )
+                if (
+                    operation == "save"
+                    and not job_save
+                    or operation
+                    in {
+                        "answer",
+                        "retry",
+                        "revise",
+                        "continue",
+                        "refresh",
+                    }
+                ) and tx.has_research_job(workflow.workflow_id):
+                    raise PreparationWorkflowError(
+                        "research_job_required",
+                        "This retained task belongs to a research job; use its exact job controls.",
                     )
                 # Every delayed answer/save/retry carries the exact intended task revision.
                 if str(workflow.workflow_id) != str(args.get("workflow_id")) or (
@@ -871,35 +892,8 @@ class PreparationTasks:
                             stage.status = "stopped"
                             stage.error_code = None
                             tx.put_stage(stage)
-                version = workflow.expected_application_version if request.application_id else None
-                workflow = self._update_for_dispatch(
-                    tx,
-                    workflow,
-                    request,
-                    version,
-                    refresh=operation == "refresh",
-                    consume_equivalent=operation in {"answer", "revise"},
-                    retries=(
-                        0
-                        if operation == "refresh" and workflow.phase == "preview_ready"
-                        else workflow.retry_count + int(operation in {"retry", "refresh"})
-                    ),
-                )
-            if workflow.source_mode != self.source_mode:
-                raise PreparationWorkflowError(
-                    "source_mode_conflict",
-                    "Restore this task's original source mode before research.",
-                )
-            if workflow.request.application_id:
-                current = tx.application(workflow.request.application_id)
-                if current.version != workflow.expected_application_version:
-                    raise PreparationWorkflowError(
-                        "application_conflict",
-                        (
-                            "The saved application changed; start an explicit recheck against the "
-                            "current record."
-                        ),
-                    )
+                workflow = self._prepare_control_dispatch(tx, workflow, request, operation)
+            self._check_dispatch_scope(tx, workflow)
             if workflow.phase != "researching":
                 workflow = self._update_for_dispatch(
                     tx,
@@ -953,6 +947,37 @@ class PreparationTasks:
                 action_id,
                 fingerprint,
             )
+
+    def _prepare_control_dispatch(self, tx, workflow, request, operation):
+        """Prepare versioned control intent in the caller's transaction, without dispatch."""
+        version = workflow.expected_application_version if request.application_id else None
+        return self._update_for_dispatch(
+            tx,
+            workflow,
+            request,
+            version,
+            refresh=operation == "refresh",
+            consume_equivalent=operation in {"answer", "revise"},
+            retries=(
+                0
+                if operation == "refresh" and workflow.phase == "preview_ready"
+                else workflow.retry_count + int(operation in {"retry", "refresh"})
+            ),
+        )
+
+    def _check_dispatch_scope(self, tx, workflow):
+        if workflow.source_mode != self.source_mode:
+            raise PreparationWorkflowError(
+                "source_mode_conflict", "Restore this task's original source mode before research."
+            )
+        if workflow.request.application_id:
+            current = tx.application(workflow.request.application_id)
+            if current.version != workflow.expected_application_version:
+                raise PreparationWorkflowError(
+                    "application_conflict",
+                    "The saved application changed; start an explicit "
+                    "recheck against the current record.",
+                )
 
     def _publish_result(
         self, chat_id, workflow, result, dispatch_binding_revision, action_id, fingerprint
@@ -1190,6 +1215,9 @@ class PreparationTasks:
                 "The current source snapshot is stale or incompatible; resolve it before saving.",
             )
         artifact = tx.artifact(workflow)
+        # Recheck the origin at the write boundary, after any activation/read gap.
+        if self.save_permission_check is not None:
+            self.save_permission_check()
         if workflow.request.application_id:
             application, state = self.saves._editable(
                 tx,

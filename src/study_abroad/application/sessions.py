@@ -436,6 +436,55 @@ class ChatSessions:
                 graph.update_state(config, update, as_node="model")
             return result
 
+    def research_job_control(self, identifier, arguments, *, action_id=None, expected_context=None):
+        """Short queue controls; worker owns execution, cancellation never waits for chat."""
+        from study_abroad.application.browser_research_jobs import BrowserResearchJobs
+        from study_abroad.application.research_job_contracts import ResearchJobControl
+
+        identifier = session_id(identifier)
+        control = ResearchJobControl.model_validate(arguments)
+        initial = self._session(identifier)
+        service = BrowserResearchJobs(self)
+        if control.action in {"list", "show", "cancel"}:
+            return service.perform(
+                identifier, control.model_dump(exclude_none=True), action_id=action_id
+            )
+        with self.store.claim(identifier), self._graph(identifier) as (graph, config):
+            snapshot = graph.get_state(config)
+            context = self._check_context(identifier, snapshot, expected_context)
+            if snapshot.next:
+                raise ChatError(
+                    "pending_turn", "Resolve the pending chat turn before starting this control."
+                )
+            if control.action in {"enqueue", "answer", "retry"} and self._stop_requested(
+                identifier
+            ):
+                if not initial["stop_requested"] or not self.store.clear_stop(
+                    identifier, expected_updated_at=initial["updated_at"]
+                ):
+                    raise ChatError("session_stopped", "Research stopped before enqueueing.")
+            result = service.perform(
+                identifier,
+                control.model_dump(exclude_none=True),
+                action_id=action_id,
+                binding_revision=context.get("workflow_binding_revision"),
+            )
+            if result.get("ok"):
+                update = self.preparation_tasks.context(identifier)
+                data = result["data"]
+                if (
+                    control.action == "enqueue"
+                    and update.get("active_workflow_id") == data["workflow_id"]
+                ):
+                    update["workflow_selection_required"] = False
+                if control.action == "save" and data.get("application_id"):
+                    update.update(
+                        selected_application_id=data["application_id"],
+                        workflow_selection_required=False,
+                    )
+                graph.update_state(config, update, as_node="model")
+            return result
+
     def _saved_permission(self, identifier):
         if self._stop_requested(identifier):
             raise ChatError("session_stopped", "Research stopped before publishing a saved update.")

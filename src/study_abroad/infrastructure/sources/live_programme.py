@@ -88,6 +88,26 @@ class ProgrammeExtraction(ExtractedModel):
     requirements: list[ExtractedRequirement] = Field(max_length=12)
     gaps: list[str] = Field(max_length=20)
 
+    @classmethod
+    def response_schema(cls):
+        """Require nullable citation fields on the wire; retain historical domain defaults."""
+        schema = cls.model_json_schema()
+
+        def strict(node):
+            if isinstance(node, dict):
+                node.pop("default", None)
+                if node.get("type") == "object":
+                    node["required"] = list(node.get("properties", {}))
+                    node["additionalProperties"] = False
+                for value in node.values():
+                    strict(value)
+            elif isinstance(node, list):
+                for value in node:
+                    strict(value)
+
+        strict(schema)
+        return schema
+
 
 class SourceManifest(ExtractedModel):
     source_url: str = Field(min_length=1, max_length=4096)
@@ -184,9 +204,9 @@ class LiveProgrammeResearch:
         return hashlib.sha256(
             json.dumps(
                 [
-                    "requirements-stages-v7-references",
+                    "requirements-stages-v8-strict-references",
                     EXTRACTION_PROMPT,
-                    ProgrammeExtraction.model_json_schema(),
+                    ProgrammeExtraction.response_schema(),
                     self.max_pages,
                     self.allow_search,
                     sorted(self.fetcher.allowed_hosts),
@@ -428,7 +448,7 @@ class LiveProgrammeResearch:
                         for p in pages
                     ],
                 },
-                schema=ProgrammeExtraction.model_json_schema(),
+                schema=ProgrammeExtraction.response_schema(),
             )
         except ProviderError as error:
             raise ResearchFailure(error.code, str(error)) from None

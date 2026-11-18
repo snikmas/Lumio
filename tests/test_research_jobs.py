@@ -319,19 +319,59 @@ def test_clarification_is_preserved_after_answer_and_not_technical_retry(tmp_pat
     assert waiting["data"]["state"] == "awaiting_clarification"
     assert "retry" not in waiting["data"]["allowed_actions"]
     original = waiting["data"]["clarification"]
-    shown = rt.preparation_control(chat, "show")
-    answered = rt.preparation_control(
+    answered = jobs.answer(
         chat,
-        "answer",
-        {
-            **identity(shown),
-            "question_revision": original["question_revision"],
-            "answer": FIXTURE_REQUEST["intake"],
-        },
+        job["job_id"],
+        action_id="answer",
+        expected_attempt=waiting["data"]["attempts"],
+        workflow_revision=waiting["data"]["workflow_revision"],
+        question_revision=original["question_revision"],
+        answer=FIXTURE_REQUEST["intake"],
     )
-    assert answered["kind"] == "preview", answered
+    assert answered["data"]["state"] == "queued", answered
+    assert answered["data"]["job_id"] != job["job_id"]
+    assert jobs.run_once()["data"]["state"] == "completed"
     assert status(jobs, job)["clarification"] == original
     assert status(jobs, job)["allowed_actions"] == ["show"]
+
+
+def test_cli_answer_queues_same_workflow_and_replays_without_dispatch(tmp_path):
+    jobs = fixture_jobs(tmp_path)
+    rt = create_chat_runtime(workspace=tmp_path, provider="fixture", fixtures=FIXTURES)
+    chat = rt.create()["session_id"]
+    job = enqueue(jobs, chat, {"source_url": FIXTURE_REQUEST["source_url"]})
+    waiting = jobs.run_once()["data"]
+    argv = [
+        sys.executable,
+        "-c",
+        "from study_abroad.clients.terminal.cli import main; main()",
+        "research-job",
+        "answer",
+        job["job_id"],
+        "--workspace",
+        str(tmp_path),
+        "--chat-id",
+        chat,
+        "--action-id",
+        "cli-answer",
+        "--expected-attempt",
+        str(waiting["attempts"]),
+        "--workflow-revision",
+        str(waiting["workflow_revision"]),
+        "--question-revision",
+        str(waiting["clarification"]["question_revision"]),
+        "--answer",
+        FIXTURE_REQUEST["intake"],
+    ]
+    first = subprocess.run(argv, capture_output=True, text=True, timeout=15)
+    assert first.returncode == 0, first.stderr
+    continuation = json.loads(first.stdout)["data"]
+    assert continuation["state"] == "queued" and continuation["workflow_id"] == job["workflow_id"]
+    second = subprocess.run(argv, capture_output=True, text=True, timeout=15)
+    assert second.returncode == 0 and json.loads(second.stdout)["data"] == continuation
+    assert not jobs.applications.list()
+    assert status(jobs, job)["clarification"] == waiting["clarification"]
+    assert jobs.run_once()["data"]["state"] == "completed"
 
 
 def test_bounded_retry_reuses_sources_and_failed_refresh_preserves_saved_draft(tmp_path):
@@ -428,7 +468,7 @@ def test_shared_progress_exposes_queued_owner_without_sync_retry(tmp_path):
     assert progress["allowed_actions"] == ["show"]
 
 
-def test_historical_completed_job_retains_preview_without_invalid_save_action(tmp_path):
+def test_completed_job_rejects_legacy_refresh_and_preserves_its_exact_preview(tmp_path):
     jobs = fixture_jobs(tmp_path)
     rt = create_chat_runtime(workspace=tmp_path, provider="fixture", fixtures=FIXTURES)
     chat = rt.create()["session_id"]
@@ -436,10 +476,10 @@ def test_historical_completed_job_retains_preview_without_invalid_save_action(tm
     original = jobs.run_once()["data"]["preview"]
     shown = rt.preparation_control(chat, "show")
     refreshed = rt.preparation_control(chat, "refresh", identity(shown))
-    assert refreshed["kind"] == "preview", refreshed
+    assert refreshed["error"]["code"] == "research_job_required", refreshed
     after = status(jobs, job)
     assert after["preview"] == original
-    assert after["allowed_actions"] == ["show"]
+    assert after["allowed_actions"] == ["show", "save"]
 
 
 def test_policy_bounds_invalid_config_and_corrupt_queue_do_not_wedge_next_job(tmp_path):
@@ -563,7 +603,7 @@ def test_jobs_migration_preserves_existing_preview_and_refuses_destructive_downg
         command.downgrade(config, "0010")
 
 
-def test_historical_cancelled_job_does_not_offer_retry_after_sync_revision(tmp_path):
+def test_cancelled_job_rejects_legacy_revision_and_preserves_retry_scope(tmp_path):
     jobs = fixture_jobs(tmp_path)
     rt = create_chat_runtime(workspace=tmp_path, provider="fixture", fixtures=FIXTURES)
     chat = rt.create()["session_id"]
@@ -582,8 +622,11 @@ def test_historical_cancelled_job_does_not_offer_retry_after_sync_revision(tmp_p
             },
         },
     )
-    assert revised["kind"] == "preview", revised
-    assert status(jobs, job)["allowed_actions"] == ["show"]
+    assert revised["error"]["code"] == "research_job_required", revised
+    retained = status(jobs, job)
+    assert retained["state"] == "cancelled"
+    assert retained["request"] == job["request"]
+    assert "retry" in retained["allowed_actions"]
 
 
 def test_committed_preview_wins_over_cancel_before_job_finalization(tmp_path):

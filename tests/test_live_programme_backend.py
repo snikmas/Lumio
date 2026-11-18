@@ -96,6 +96,35 @@ class Search:
         return SearchResponse(candidates=[{"url": url} for url in self.urls])
 
 
+def test_extraction_wire_schema_requires_nullable_citation_fields_without_changing_history():
+    historical = ProgrammeExtraction.model_validate(extraction())
+    schema = ProgrammeExtraction.response_schema()
+
+    def check(node):
+        if isinstance(node, dict):
+            assert "default" not in node
+            if node.get("type") == "object":
+                assert set(node["required"]) == set(node["properties"])
+                assert node["additionalProperties"] is False
+            for value in node.values():
+                check(value)
+        elif isinstance(node, list):
+            for value in node:
+                check(value)
+
+    check(schema)
+    for name in ("IdentityCitation", "ExtractedRequirement"):
+        citation = schema["$defs"][name]
+        for field in ("excerpt", "line_start", "line_end"):
+            assert {"type": "null"} in citation["properties"][field]["anyOf"]
+    assert ProgrammeExtraction.model_validate(historical.model_dump()) == historical
+    # Input validation and retained older payloads may still omit the null fields.
+    assert (
+        "excerpt"
+        not in ProgrammeExtraction.model_json_schema()["$defs"]["IdentityCitation"]["required"]
+    )
+
+
 def test_full_backend_provenance_survives_cache_and_explicit_refresh(tmp_path):
     fetcher, client = Fetcher(), Client()
     service = LiveProgrammeInspectionService(
@@ -103,6 +132,7 @@ def test_full_backend_provenance_survives_cache_and_explicit_refresh(tmp_path):
         cache_path=tmp_path,
     )
     result = service.inspect(URL, "September 2027")
+    assert client.calls[0]["schema"] == ProgrammeExtraction.response_schema()
     assert not result.provenance["reused"]
     assert result.draft.requirements[0].text == "A bachelor's degree is required."
     assert not result.draft.requirements_complete

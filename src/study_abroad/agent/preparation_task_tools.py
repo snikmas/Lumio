@@ -123,6 +123,8 @@ def build_preparation_task_tools(tasks):
             name="inspect_programme",
             args_schema=StartPreparationRequest,
             description=(
+                "Legacy synchronous entry point; when research_job is available use its enqueue "
+                "action for all new research and fresh saved rechecks instead. "
                 "Start and activate a distinct durable preparation task. Missing "
                 "URL/intake asks a question. Earlier tasks remain preserved. "
                 "Independent scope never inherits selection; provisional exploration "
@@ -163,6 +165,9 @@ def build_preparation_task_tools(tasks):
             args_schema=PreparationControlArguments,
             description=(
                 'Action-specific arguments: list takes only {"action":"list"}. '
+                "Research mutations here are only for old tasks without a research job. "
+                "For any job-owned task use research_job answer/retry/save "
+                "with exact job revisions. "
                 "show takes action plus optional selector. To return to a retained task use "
                 '{"action":"activate","selector":"EXACT_TASK_ID_OR_UNAMBIGUOUS_LABEL"}. '
                 "Never pass workflow_id or revisions for list/show/activate. These actions "
@@ -176,8 +181,10 @@ def build_preparation_task_tools(tasks):
                 "additional attempts. Continue reuses committed work; refresh explicitly "
                 "rechecks sources only for a permitted non-completed task and takes exactly "
                 "action, workflow_id and workflow_revision, never request. Completed tasks "
-                "cannot refresh/revise: for an unsaved recheck call inspect_programme with "
-                "application_id=result_application_id and refresh=true. This starts a research "
+                "cannot refresh/revise: for an unsaved recheck use research_job enqueue with "
+                "request.application_id=result_application_id, request.refresh=true and the "
+                "displayed application version. Only when research_job is unavailable use "
+                "inspect_programme with application_id and refresh=true. This starts a research "
                 "task without creating/saving an application. Saving uses save_application "
                 "only after applicant review and an explicit save request."
                 " Retained/historical previews disclose provenance.coverage; admission "

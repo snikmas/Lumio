@@ -80,7 +80,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange}: Props
   const campusPage = currentUniversity && location === 'university'
 
   return <div className="page-content discovery-content">
-    {!campusPage && <Heading title="大学与资助" description="按目的地、学位与资助查找项目，了解官方要求。"/>}
+    {!campusPage && !selected && <Heading title="大学与资助" description="按目的地、学位与资助查找项目，了解官方要求。"/>}
     <ReadStatus resource={context} label="大学目录"/>
     {model.saved.error && <ReadStatus resource={model.saved} label="收藏"/>}
     <MutationStatus model={model}/>
@@ -130,7 +130,7 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
   const selected = view.selected && (savedEntries.find(item => item.opportunity_id === view.selected) ?? entries.find(item => item.opportunity_id === view.selected))
 
   return <div className={`page-content discovery-content ${styles.savedPage}`}>
-    <Heading title="我的收藏" description="整理有意向的项目与资助，添加备注并对比。"/>
+    {!selected && <Heading title="我的收藏" description="整理有意向的项目与资助，添加备注并对比。"/>}
     <ReadStatus resource={saved} label="收藏"/>
     {model.context.error && savedEntries.length > 0 && <ReadStatus resource={model.context} label="补充目录信息"/>}
     <MutationStatus model={model}/>
@@ -389,13 +389,24 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted}
     model.navigation.update({preparing: item.opportunity_id})
   }
 
+  const university = model.universities.find(entry => entry.university_id === item.university_id)
+  const showCampus = item.kind === 'programme' && university && universityMedia[university.university_id]?.image
+
   return <>
     <article className="opportunity-detail">
-      <p className="opportunity-kind">{kindLabel(item)}{item.mode === 'fixture' && ' · 离线样例'}</p>
-      <h2 tabIndex={-1} data-catalogue-title>{item.name}</h2>
-      {shortlisted && !saved && <p className="section-description">尚未收藏</p>}
-      <p>{item.target.institution || item.catalogue.provider_name || unknown} · {degreeLabel(item)} · 入学 {item.target.intake || unknown}</p>
-      <p>校区 {item.target.campus || unknown}</p>
+      <header className={styles.recordHeader}>
+        <div className={styles.recordIntro}>
+          <p className="opportunity-kind">{kindLabel(item)}{item.mode === 'fixture' && ' · 离线样例'}</p>
+          <h1 tabIndex={-1} data-catalogue-title>{item.name}</h1>
+          {shortlisted && !saved && <p className="section-description">尚未收藏</p>}
+          <p>{item.target.institution || item.catalogue.provider_name || unknown}</p>
+          <p className={styles.recordMeta}>{degreeLabel(item)} · 入学 {item.target.intake || unknown} · 校区 {item.target.campus || unknown}</p>
+        </div>
+        {showCampus && <figure className={styles.recordPhoto}>
+          <div className={styles.recordPhotoFrame}><UniversityVisual university={university} eager/></div>
+          <figcaption><UniversityImageCredit university={university}/></figcaption>
+        </figure>}
+      </header>
       <div className={`action-row ${styles.detailActions}`}>
         <BookmarkButton item={item} model={model} detailed/>
         <CompareButton item={item} model={model}/>
@@ -408,16 +419,16 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted}
         <details><summary>查看收藏时的项目摘要</summary><p>{saved.snapshot.name} · {saved.snapshot.target.intake || unknown}</p><p>{saved.snapshot.catalogue.coverage_note}</p></details>
       </div>}
       {item.catalogue.costs.length > 0 && <section>
-        <h3>费用与预算边界</h3>
-        <dl className="cost-list">{item.catalogue.costs.map((fee, index) => <div key={index}><dt>{fee.description}</dt><dd>{feeTerms(fee)}</dd><dd>{fee.note}</dd></div>)}</dl>
+        <h2>费用与预算边界</h2>
+        <dl className={`cost-list ${styles.feeList}`}>{item.catalogue.costs.map((fee, index) => <div key={index}><dt>{fee.description}</dt><dd>{feeTerms(fee)}</dd><dd>{fee.note}</dd></div>)}</dl>
         <p>生活、住宿、保险和旅行费用请另行核对。</p>
       </section>}
       {item.catalogue.requirements.length > 0 && <section>
-        <h3>初步要求</h3>
+        <h2>初步要求</h2>
         <ul>{item.catalogue.requirements.map((requirement, index) => <li key={index}>{requirement.text}</li>)}</ul>
       </section>}
       <section>
-        <h3>{item.kind === 'scholarship' ? '资助金额与资格条件' : '资助与申请'}</h3>
+        <h2>{item.kind === 'scholarship' ? '资助金额与资格条件' : '资助与申请'}</h2>
         <p>{fundingLabels[item.catalogue.funding_state] || unknown}</p>
         {item.kind === 'scholarship' && <><AwardTerms item={item}/>{item.scholarship?.note && <p>{item.scholarship.note}</p>}</>}
         {awards.map(award => <button className="funding-link" key={award.opportunity_id} onClick={() => model.navigation.openOpportunity(award.opportunity_id)}>{award.name} · {fundingLabels[award.catalogue.funding_state] || unknown}</button>)}
@@ -428,7 +439,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted}
       {isCdeFunding &&
         <FundingPreparationPanel key={`funding-${item.opportunity_id}`} opportunityId={item.opportunity_id} workspace={workspace} openDetails={preparing}/>}
       {(item.unknowns.length > 0 || item.evidence.length > 0) && <section>
-        <h3>来源与待核实信息</h3>
+        <h2>来源与待核实信息</h2>
         {item.unknowns.length > 0 && <ul>{item.unknowns.map((value, index) => <li key={index}>{value}</li>)}</ul>}
         {item.evidence.map(evidence => <details className="source-evidence" key={evidence.evidence_id}><summary>{evidence.mode === 'fixture' ? '样例来源' : '官方来源'} · {checkDate(evidence.checked_at)}</summary><p>{evidence.excerpt}</p><a href={evidence.url} target="_blank" rel="noreferrer">打开来源</a></details>)}
       </section>}

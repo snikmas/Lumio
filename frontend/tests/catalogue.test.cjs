@@ -39,6 +39,8 @@ test('linked programme and award filters do not mix terms across different award
 test('original currencies, periods and unknown amounts survive comparison formatting', () => {
   assert.equal(feeTerms({money: {currency: 'GBP', amount: '12345.00'}, period: 'academic_year', academic_year: '2027/2028'}), 'GBP 12345.00 · 每学年 · 2027/2028')
   assert.equal(feeTerms({money: {currency: 'EUR', amount: null}, period: 'semester'}), 'EUR · 金额待核实 · 每学期')
+  assert.equal(feeTerms({money: {currency: 'GBP', amount: null}, period: 'once', evidence_state: 'unavailable', academic_year: '2027/2028'}), 'GBP · 金额待核实 · 2027/2028')
+  assert.equal(feeTerms({money: {currency: 'GBP', amount: '0'}, period: 'once', evidence_state: 'supported'}), 'GBP 0 · 一次性')
   assert.equal(benefitTerms({tuition_percent: '20', period: 'programme'}), '学费 20% · 整个项目')
   assert.equal(benefitTerms({money: {currency: 'CAD', amount: '1000'}, period: 'once'}), 'CAD 1000 · 一次性')
   assert.equal(benefitTerms({}), '金额或比例待核实 · 期限待核实')

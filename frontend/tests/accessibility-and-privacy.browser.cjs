@@ -62,13 +62,14 @@ async function fixturePage(run, settings = {}) {
         socket.close()
       }
     })
-    await context.route('**/*', async route => {
-      const request = route.request()
+    // Observe requests independently of interception, including redirected hops
+    // and requests fulfilled by a scenario's own page route.
+    context.on('request', request => {
       const url = new URL(request.url())
-      if (zoomPage && url.href === zoomPage) return route.continue()
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return
       if (url.origin !== origin) {
         offsite.push(`${request.method()} ${url.origin}${url.pathname}`)
-        return route.abort('blockedbyclient')
+        return
       }
       requests.push(`${request.method()} ${url.pathname}`)
       const path = decodeURI(url.pathname)
@@ -77,6 +78,12 @@ async function fixturePage(run, settings = {}) {
       if ([path, query, body].some(value => [ambiguousQuery, composedQuery].some(typed => value.toLowerCase().includes(typed)))) {
         lookupLeaks.push(`${request.method()} ${url.pathname}`)
       }
+    })
+    await context.route('**/*', route => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.href === zoomPage || (url.protocol === 'blob:' && url.origin === origin)) return route.continue()
+      if (url.origin !== origin) return route.abort('blockedbyclient')
       if (settings.noImages && request.resourceType() === 'image') return route.abort('blockedbyclient')
       return route.continue()
     })
@@ -138,12 +145,32 @@ async function startZoomContext(options) {
   }
 }
 
-async function tabTo(page, locator, key = 'Tab') {
-  for (let step = 0; step < 100; step++) {
-    if (await locator.and(page.locator(':focus')).count()) return
-    await page.keyboard.press(key)
+async function tabTo(page, locator, checkFocus) {
+  await locator.waitFor({state: 'visible'})
+  const target = locator.and(page.locator(':focus'))
+  const seen = await page.evaluateHandle(() => new Set())
+  const order = []
+  try {
+    while (true) {
+      if (checkFocus) await checkFocus()
+      if (await target.count()) return
+      const label = await page.evaluate(visited => {
+        const element = document.activeElement
+        // Body can represent a removed control or focus moving to browser chrome.
+        // Only a repeated page control proves the Tab sequence has looped.
+        if (!element || element === document.body || element === document.documentElement) return ''
+        if (visited.has(element)) return null
+        visited.add(element)
+        return element.getAttribute('aria-label') || [element.localName, element.id, element.getAttribute('type')]
+          .filter(Boolean).join(' ')
+      }, seen)
+      assert.notEqual(label, null, `Tab loop did not reach ${locator}. Focus order: ${order.join(' → ')}`)
+      if (label) order.push(label)
+      await page.keyboard.press('Tab')
+    }
+  } finally {
+    await seen.dispose()
   }
-  assert.fail(`Keyboard focus did not reach ${locator}`)
 }
 
 async function visibleFocus(locator) {
@@ -289,11 +316,11 @@ for (const {width, height, scale, compact, description} of [
     await tabTo(page, send)
     await inReach(send)
     if (compact) {
-      // Traverse a full focus cycle to catch focus leaking to the background.
-      for (let step = 0; step < 16; step++) {
-        await page.keyboard.press('Tab')
+      await page.keyboard.press('Tab')
+      assert.equal(await send.and(page.locator(':focus')).count(), 0, 'Tab advances from Send')
+      await tabTo(page, send, async () => {
         assert.ok(await panel.locator(':focus').count(), 'modal assistant must contain keyboard focus')
-      }
+      })
     } else {
       await tabTo(page, explore(page))
       await visibleFocus(explore(page))
@@ -457,64 +484,90 @@ async function uploadFixture(page, csrf, filename, type, bytes) {
   return result.data.document_id
 }
 
-test('image, mismatched, and linked DOCX previews stay private and restore keyboard focus', options, async t => fixturePage(async (page, {requests, csrf}) => {
-  const name = 'synthetic-preview.png'
-  const mismatch = 'synthetic-preview-mismatch.pdf'
-  const linked = 'synthetic-linked-illustration.docx'
+test('image, mismatched, and linked DOCX previews stay private and restore keyboard focus', options, async () => fixturePage(async (page, {requests, csrf}) => {
+  const batch = `synthetic-preview-${randomUUID()}`
+  const name = `${batch}.png`
+  const mismatch = `${batch}-mismatch.png`
+  const linked = `${batch}-linked.docx`
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMwTpsJAAICATNWh+JUAAAAAElFTkSuQmCC', 'base64')
+  const linkedDocx = execFileSync('python3', [docxFixture], {timeout: 5000, maxBuffer: 16384})
   const picture = await uploadFixture(page, csrf, name, 'image/png', png)
-  const wrong = await uploadFixture(page, csrf, mismatch, 'application/pdf', Buffer.from('Synthetic text document'))
+  const wrong = await uploadFixture(page, csrf, mismatch, 'image/png', linkedDocx)
   const linkedDocument = await uploadFixture(page, csrf, linked,
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    execFileSync('python3', [docxFixture], {timeout: 5000, maxBuffer: 16384}))
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document', linkedDocx)
   await openPage(page, '文档')
+
+  // The library loads independently of the route and displays paged results.
+  // Search by this run's prefix before tabbing to any uploaded file.
+  const library = page.getByRole('main', {name: '文档', exact: true})
+  const search = library.getByRole('searchbox', {name: '搜索文档', exact: true})
+  const list = library.getByRole('list', {name: '文档列表', exact: true})
+  await tabTo(page, search)
+  await page.keyboard.insertText(batch)
+  await button(list, name).waitFor()
+  assert.equal(await list.getByRole('listitem').count(), 3)
+
   const start = requests.length
-  const source = button(main(page), name)
-  await tabTo(page, source)
-  await page.keyboard.press('Enter')
-  let dialog = page.getByRole('dialog', {name: '文档预览', exact: true})
-  const rendered = dialog.getByRole('img', {name: /synthetic-preview\.png/})
+  const dialog = page.getByRole('dialog', {name: '文档预览', exact: true})
+  const close = button(dialog, '关闭')
+  const download = dialog.getByRole('link', {name: '下载原件', exact: true})
+  const focused = page.locator(':focus')
+
+  async function openPreview(file, id) {
+    await tabTo(page, file)
+    await visibleFocus(file)
+    await inReach(file)
+    const [response] = await Promise.all([
+      page.waitForResponse(response => response.request().method() === 'GET'
+        && response.url() === `${origin}/api/documents/${id}/preview?page=1`),
+      page.keyboard.press('Enter'),
+    ])
+    await close.and(focused).waitFor()
+    assert.equal(await dialog.evaluate(element => element.matches(':modal')), true)
+    await visibleFocus(close)
+    await inReach(close)
+    assert.equal(await download.getAttribute('href'), `/api/documents/${id}/download`)
+    return response
+  }
+
+  async function dismissPreview(file) {
+    assert.equal(await dialog.locator('iframe,object,embed,[src^="http"],[href^="http"]').count(), 0)
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({state: 'hidden'})
+    await file.and(focused).waitFor()
+    await visibleFocus(file)
+    await inReach(file)
+  }
+
+  const source = button(list, name)
+  const imageResponse = await openPreview(source, picture)
+  assert.equal(imageResponse.status(), 200)
+  assert.equal(imageResponse.headers()['content-type'], 'image/png')
+  const rendered = dialog.getByRole('img', {name: `${name}，第 1 页`, exact: true})
   await rendered.waitFor()
   assert.equal(await rendered.evaluate(element => element.decode().then(() => element.naturalWidth)), 1)
-  assert.equal(new URL(await rendered.getAttribute('src')).protocol, 'blob:')
-  assert.equal(await dialog.locator('iframe,object,embed').count(), 0)
-  const close = button(dialog, '关闭')
-  await close.and(page.locator(':focus')).waitFor()
-  await page.keyboard.press('Escape')
-  await dialog.waitFor({state: 'hidden'})
-  await source.and(page.locator(':focus')).waitFor()
+  const imageUrl = new URL(await rendered.getAttribute('src'))
+  assert.equal(imageUrl.protocol, 'blob:')
+  assert.equal(imageUrl.origin, origin)
+  await page.keyboard.press('Tab')
+  await download.and(focused).waitFor()
+  await visibleFocus(download)
+  await inReach(download)
+  await page.keyboard.press('Shift+Tab')
+  await close.and(focused).waitFor()
+  await dismissPreview(source)
 
-  const unsupported = button(main(page), mismatch)
-  await tabTo(page, unsupported)
-  await page.keyboard.press('Enter')
-  dialog = page.getByRole('dialog', {name: '文档预览', exact: true})
-  await dialog.getByRole('status').filter({hasText: '此文件暂时无法预览'}).waitFor()
-  assert.equal(await dialog.locator('img,iframe,object,embed').count(), 0)
-  assert.equal(await dialog.getByRole('link', {name: '下载原件'}).getAttribute('href'), `/api/documents/${wrong}/download`)
-  await page.keyboard.press('Escape')
-  await dialog.waitFor({state: 'hidden'})
-  await unsupported.and(page.locator(':focus')).waitFor()
-
-  const linkedSource = button(main(page), linked)
-  const linkedPreview = page.waitForResponse(response =>
-    new URL(response.url()).pathname === `/api/documents/${linkedDocument}/preview`)
-  await tabTo(page, linkedSource)
-  await page.keyboard.press('Enter')
-  const response = await linkedPreview
-  if (response.status() === 415) {
+  for (const [filename, id] of [[mismatch, wrong], [linked, linkedDocument]]) {
+    const file = button(list, filename)
+    const response = await openPreview(file, id)
+    // The PNG decoder rejects mismatched bytes. DOCX parsing rejects drawings
+    // before a native renderer can load the original or its linked resources.
+    assert.equal(response.status(), 415, `Expected safe fallback for ${filename}`)
     await dialog.getByRole('status').filter({hasText: '此文件暂时无法预览'}).waitFor()
     assert.equal(await dialog.locator('img').count(), 0)
-    t.diagnostic('Linked DOCX rendering returned the safe fallback on this fixture host.')
-  } else {
-    assert.equal(response.status(), 200)
-    assert.equal(response.headers()['content-type'], 'image/png')
-    const pageImage = dialog.getByRole('img', {name: /synthetic-linked-illustration\.docx/})
-    await pageImage.waitFor()
-    assert.ok(await pageImage.evaluate(element => element.decode().then(() => element.naturalWidth > 0)))
-    assert.equal(new URL(await pageImage.getAttribute('src')).protocol, 'blob:')
+    await dismissPreview(file)
   }
-  assert.equal(await dialog.locator('iframe,object,embed,[src^="http"],[href*="synthetic-preview.invalid"]').count(), 0)
-  assert.equal(await dialog.getByRole('link', {name: '下载原件'}).getAttribute('href'), `/api/documents/${linkedDocument}/download`)
+
   assert.ok(requests.slice(start).includes(`GET /api/documents/${picture}/preview`))
   assert.ok(requests.slice(start).includes(`GET /api/documents/${wrong}/preview`))
   assert.ok(requests.slice(start).includes(`GET /api/documents/${linkedDocument}/preview`))
@@ -535,7 +588,7 @@ test('failed library requests and saved drafts expose text status without relyin
   await error.waitFor({state: 'hidden'})
 
   await openPage(page, '写作')
-  await main(page).getByRole('textbox', {name: '文稿标题'}).fill('Synthetic status check')
+  await main(page).getByRole('textbox', {name: '文稿标题'}).fill(`Synthetic status check ${randomUUID()}`)
   await main(page).getByRole('textbox', {name: '文稿内容'}).fill('Synthetic draft only.')
   const dirty = main(page).getByRole('status').filter({hasText: '有未保存的编辑'})
   await dirty.waitFor()

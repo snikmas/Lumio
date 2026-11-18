@@ -147,9 +147,14 @@ async function previewUpload(page, file, name, output) {
     assert.equal(response.headers()['x-preview-pages'], '2')
     const image = preview.getByRole('img', {name: `${filename}，第 ${number} 页`, exact: true})
     await image.waitFor()
-    await image.evaluate(element => element.decode())
     assert.match(await image.getAttribute('src'), /^blob:/)
-    const imageBytes = await response.body()
+    const pixels = await image.evaluate(async element => {
+      await element.decode()
+      const blob = await fetch(element.currentSrc)
+      return Array.from(new Uint8Array(await blob.arrayBuffer()))
+    })
+    const imageBytes = Buffer.from(pixels)
+    assert.equal(imageBytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
     pages.push(imageBytes)
     await fs.writeFile(path.join(output, `library-${suffix.slice(1)}-page-${number}.png`), imageBytes)
   }

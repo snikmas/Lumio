@@ -120,24 +120,26 @@ export function ProfileLookup({label, placeholder, value, search, onChange, manu
         if (event.currentTarget.value !== value.query) type(event.currentTarget.value)
       }}
     />
-    <ul id={`${id}-results`} role="listbox" aria-label={`${label}匹配结果`} className={styles.listbox} hidden={!optionsVisible}>
-      {optionsVisible && matches.map((match, index) => <li
-        ref={node => {optionRefs.current[index] = node}}
-        id={`${id}-result-${index}`}
-        key={match.id}
-        role="option"
-        aria-selected={index === active}
-        onMouseDown={event => event.preventDefault()}
-        onClick={() => chooseMatch(match)}
-      ><span>{match.label}</span>{match.detail && <small>{match.detail}</small>}</li>)}
-    </ul>
-    <small role="status" aria-atomic="true" className={resultStatus ? undefined : 'sr-only'}>{resultStatus}</small>
-    {visible && suggestionsVisible && <small>根据原有教育背景找到的候选学校。请选择要保留的学校。</small>}
     {query && !value.selected && !compositionActive && <button
       type="button" className="outline-button" onClick={() => choose({kind: 'custom', label: query})}
     >{manualLabel}</button>}
     {value.selected && <small>{value.selected.kind === 'custom' ? '手动填写' : selectedDetail ?? '已选参考条目'}</small>}
     {error && <small role="alert" id={`${id}-error`} className={styles.fieldError}>{error}</small>}
+    <div className={styles.lookupPopup} data-open={optionsVisible || Boolean(resultStatus)}>
+      <small role="status" aria-atomic="true" className={resultStatus ? undefined : 'sr-only'}>{resultStatus}</small>
+      {visible && suggestionsVisible && <small>根据原有教育背景找到的候选学校。请选择要保留的学校。</small>}
+      <ul id={`${id}-results`} role="listbox" aria-label={`${label}匹配结果`} className={styles.listbox} hidden={!optionsVisible}>
+        {optionsVisible && matches.map((match, index) => <li
+          ref={node => {optionRefs.current[index] = node}}
+          id={`${id}-result-${index}`}
+          key={match.id}
+          role="option"
+          aria-selected={index === active}
+          onMouseDown={event => event.preventDefault()}
+          onClick={() => chooseMatch(match)}
+        ><span>{match.label}</span>{match.detail && <small>{match.detail}</small>}</li>)}
+      </ul>
+    </div>
   </div>
 }
 

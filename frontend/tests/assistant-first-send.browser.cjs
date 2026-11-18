@@ -95,7 +95,7 @@ test('first Send reserves one local chat and declining keeps its draft outside h
   })
 })
 
-for (const stage of ['reservation', 'approval', 'message']) {
+for (const stage of ['reservation', 'approval']) {
   test(`a committed ${stage} with a lost response recovers through its durable receipt`, options, async () => {
     await withAssistant(async (page, api) => {
       const question = prompt(`lost ${stage}`)
@@ -112,27 +112,17 @@ for (const stage of ['reservation', 'approval', 'message']) {
             receiptReads++
             return allowReceipt ? route.continue() : route.abort('connectionreset')
           }
-          if (!allowReceipt && stage === 'message' && path === receiptPath?.replace(/\/actions\/[^/]+$/, '')) {
-            // Temporarily hide the inline receipt to require the same-request
-            // control even on clients that normally recover on a chat read.
-            const response = await route.fetch()
-            if (!response.ok()) return route.fulfill({response})
-            const envelope = await response.json()
-            envelope.data.actions = envelope.data.actions.filter(item => item.id !== lostAction)
-            return route.fulfill({response, json: envelope})
-          }
           return route.continue()
         }
 
         const target = {
           reservation: request.method() === 'POST' && path === '/api/chats',
           approval: request.method() === 'PUT' && path.endsWith('/consent'),
-          message: request.method() === 'POST' && path.endsWith('/actions'),
         }[stage]
         if (!target || lostAction) return route.continue()
         lostAction = request.postDataJSON().action_id
         const scope = stage === 'approval' ? path.replace(/\/consent$/, '') : path
-        receiptPath = `${stage === 'message' ? scope : `${scope}/actions`}/${lostAction}`
+        receiptPath = `${scope}/actions/${lostAction}`
         const response = await route.fetch()
         if (!response.ok()) return route.fulfill({response})
         return route.abort('connectionreset')
@@ -145,7 +135,7 @@ for (const stage of ['reservation', 'approval', 'message']) {
       assert.equal(await input(page).inputValue(), question)
       assert.ok(lostAction)
       assert.equal((await api(receiptPath.replace(/^\/api/, ''))).id, lostAction)
-      assert.equal((await callsFor(api, question)).length, stage === 'message' ? 1 : 0)
+      assert.deepEqual(await callsFor(api, question), [])
       allowReceipt = true
       await retry(page).click()
       if (stage === 'reservation') await approve(page).click()
@@ -157,38 +147,122 @@ for (const stage of ['reservation', 'approval', 'message']) {
   })
 }
 
-test('reload reads a lost send receipt and shows the retained reply without dispatching again', options, async () => {
-  await withAssistant(async (page, api) => {
-    const question = prompt('reload after lost send')
-    const writes = observeWrites(page)
-    let unreadChat
-    await page.route('**/api/chats/*', route => pathOf(route.request()) === unreadChat
-      ? route.abort('connectionreset') : route.continue())
-    await page.route('**/api/chats/*/actions', async route => {
+async function loseMessageAcknowledgement(page, question, withholdInlineReceipt) {
+  let messageAction
+  let inlineReceiptAvailable = !withholdInlineReceipt
+  await page.route(/\/api\/chats\/[^/]+(?:\/actions(?:\/[^/]+)?)?$/, async route => {
+    const request = route.request()
+    const path = pathOf(request)
+    if (!messageAction && request.method() === 'POST' && path.endsWith('/actions')) {
+      const body = request.postDataJSON()
+      if (body.operation === 'message' && body.message === question) {
+        messageAction = {id: body.action_id, chatPath: path.replace(/\/actions$/, ''), receiptPath: `${path}/${body.action_id}`}
+        const response = await route.fetch()
+        if (!response.ok()) return route.fulfill({response})
+        return route.abort('connectionreset')
+      }
+    }
+    if (!messageAction || inlineReceiptAvailable || request.method() !== 'GET') return route.continue()
+    if (path === messageAction.chatPath) {
       const response = await route.fetch()
       if (!response.ok()) return route.fulfill({response})
-      unreadChat = pathOf(route.request()).replace(/\/actions$/, '')
-      return route.abort('connectionreset')
-    }, {times: 1})
+      const envelope = await response.json()
+      envelope.data.actions = envelope.data.actions.filter(item => item.id !== messageAction.id)
+      return route.fulfill({response, json: envelope})
+    }
+    if (path === messageAction.receiptPath) {
+      // Keep the chat projection stale until the retry or reload has obtained
+      // its exact receipt. Otherwise an ordinary refresh can win the race.
+      const response = await route.fetch()
+      await route.fulfill({response})
+      if (response.ok()) inlineReceiptAvailable = true
+      return
+    }
+    return route.continue()
+  })
+}
+
+function findMessageWrite(writes, question) {
+  return writes.find(write => write.body?.operation === 'message' && write.body.message === question)
+}
+
+async function assertRecoveredMessage(page, api, question, writes) {
+  const chat = await assertOneTurn(page, api, question)
+  const path = `/api/chats/${chat.session_id}`
+  assert.deepEqual(writes.map(({method, path}) => `${method} ${path}`), [
+    'POST /api/chats', `PUT ${path}/consent`, `POST ${path}/actions`,
+  ])
+  const ids = writes.map(write => write.body.action_id)
+  assert.ok(ids.every(id => typeof id === 'string' && id))
+  assert.equal(new Set(ids).size, 3)
+  assert.equal(findMessageWrite(writes, question)?.body.action_id, ids[2])
+  const receipt = chat.actions.find(item => item.id === ids[2])
+  assert.equal(receipt?.operation, 'message')
+  assert.equal(receipt?.result?.ok, true)
+  await retry(page).waitFor({state: 'hidden'})
+  return chat
+}
+
+test('ordinary chat refresh reconciles a lost message acknowledgement without another write', options, async () => {
+  await withAssistant(async (page, api) => {
+    const question = prompt('automatic recovery after lost send')
+    const writes = observeWrites(page)
+    const reads = []
+    page.on('request', request => {if (request.method() === 'GET') reads.push(pathOf(request))})
+    await loseMessageAcknowledgement(page, question, false)
     await start(page, question)
     await send(page).click()
+    const lostResponse = page.waitForEvent('requestfailed', request => {
+      const write = findMessageWrite(writes, question)
+      return write && request.method() === 'POST' && pathOf(request) === write.path &&
+        request.postDataJSON().action_id === write.body.action_id
+    })
+    const readChatReceipt = page.waitForResponse(async response => {
+      const write = findMessageWrite(writes, question)
+      if (!write || !response.ok() || response.request().method() !== 'GET' ||
+          pathOf(response.request()) !== write.path.replace(/\/actions$/, '')) return false
+      const {data: {actions}} = await response.json()
+      return actions.some(item => item.id === write.body.action_id && item.result?.ok)
+    })
     await approve(page).click()
-    const wrote = await eventually(async () => writes.find(write => write.body?.message === question), 'the send action')
-    const receiptPath = `${wrote.path}/${wrote.body.action_id}`
-    const id = await selectedChat(page)
-    await retry(page).waitFor()
-    assert.equal((await api(receiptPath.replace(/^\/api/, ''))).result.ok, true)
-
-    const readReceipt = page.waitForRequest(request => request.method() === 'GET' && pathOf(request) === receiptPath)
-    unreadChat = null
-    await page.reload()
-    await openAssistant(page)
-    await readReceipt
-    await assertOneTurn(page, api, question)
-    assert.equal(await selectedChat(page), id)
-    assert.equal(writes.filter(write => write.body?.message === question).length, 1)
+    await lostResponse
+    await readChatReceipt
+    await assertRecoveredMessage(page, api, question, writes)
+    const write = findMessageWrite(writes, question)
+    assert.ok(!reads.includes(`${write.path}/${write.body.action_id}`), 'ordinary refresh should use the inline receipt')
   })
 })
+
+for (const recovery of ['retry', 'reload']) {
+  test(`${recovery} reads the exact lost-message receipt without dispatching again`, options, async () => {
+    await withAssistant(async (page, api) => {
+      const question = prompt(`${recovery} after lost send`)
+      const writes = observeWrites(page)
+      await loseMessageAcknowledgement(page, question, true)
+      await start(page, question)
+      await send(page).click()
+      await approve(page).click()
+      await retry(page).waitFor()
+      assert.equal(await input(page).inputValue(), question)
+      assert.equal((await callsFor(api, question)).length, 1)
+      const write = findMessageWrite(writes, question)
+      assert.ok(write)
+      const receiptPath = `${write.path}/${write.body.action_id}`
+      const id = await selectedChat(page)
+      const readReceipt = page.waitForResponse(response => response.ok() && response.request().method() === 'GET' && pathOf(response.request()) === receiptPath)
+      if (recovery === 'retry') {
+        await retry(page).click()
+      } else {
+        await page.reload()
+        await openAssistant(page)
+      }
+      const {data: receipt} = await (await readReceipt).json()
+      assert.equal(receipt.id, write.body.action_id)
+      assert.equal(receipt.result?.ok, true)
+      assert.equal((await assertRecoveredMessage(page, api, question, writes)).session_id, id)
+    })
+  })
+}
 
 test('a recovered approval remains revocable and requires confirmation before a newly entered question', options, async () => {
   await withAssistant(async (page, api) => {

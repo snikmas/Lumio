@@ -47,7 +47,7 @@ function makeIndex<T extends { id: string; label: string }>(entries: readonly T[
 }
 
 const schoolIndex = makeIndex(schools, (school) => [
-  school.englishName,
+  school.englishName ?? "",
   ...school.aliases.map((alias) => alias.label),
   school.source.code,
 ])
@@ -93,7 +93,7 @@ export function suggestSchoolsFromEducation(education: string) {
   if (!narrative) return []
 
   const matches = schools.flatMap((school) => {
-    const labels = new Set([school.label, school.englishName, ...school.aliases.map((alias) => alias.label)].map(words))
+    const labels = new Set([school.label, school.englishName ?? "", ...school.aliases.map((alias) => alias.label)].map(words))
     return [...labels].flatMap((label) => {
       // Two-character Chinese abbreviations are useful as queries, but ambiguous in prose.
       if (label.length < 3 && narrative !== label) return []

@@ -4,7 +4,6 @@ import {useState, type KeyboardEvent} from 'react'
 import {ArrowRight, ClipboardList, Compass, Files, GraduationCap} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
-import {Heading} from './connected-workspace'
 import styles from './guide-page.module.css'
 
 const stages = [
@@ -27,19 +26,22 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
     ?? (applications.length === 1 ? applications[0] : undefined)
   const activeStage = chosenStage ?? (applications.length ? 'requirements' : 'direction')
   const target = application?.draft.target
-  const content: Record<Stage, {example: string; context?: string; label: string; open: () => void}> = {
+  const content: Record<Stage, {question: string; answer: string; context?: string; label: string; open: () => void}> = {
     direction: {
-      example: '比如想读计算机硕士，可以先在资料里填写目标学位和意向专业，再比较不同目的地。',
+      question: '还没定学校，资料从哪里填起？',
+      answer: '先填现在就读或毕业的学校和专业。比如从软件工程本科申请计算机硕士，可以把「已学专业」和「意向专业」分开填。目的地可以多选，入学时间拿不准就选「尚未确定」。',
       label: '填写申请意向',
       open: () => onNavigate('我的资料'),
     },
     programme: {
-      example: '比如先按学位和目的地缩小范围，收藏一个想了解的项目，再和另一个项目比较。',
+      question: '同名的硕士项目，怎么选？',
+      answer: '在「探索」里按目的地和学位筛选，打开大学的项目目录。想走研究方向，重点看有没有论文或导师要求；想直接就业，可以先看课程和实习安排。把感兴趣的项目放进收藏，再回来看。',
       label: '去探索大学',
       open: () => onNavigate('探索'),
     },
     requirements: {
-      example: '比如先核对目标入学季的语言要求和截止日期，并保留官方来源。',
+      question: '学校官网上有好几个截止日期，该看哪个？',
+      answer: '先确认项目名称、入学季，以及页面是否单列国际学生的日期。申请和奖学金可能分开截止。已建立申请的项目，可以在计划里继续核对。',
       context: target
         ? [target.institution, target.programme, target.intake || '入学时间待确认'].filter(Boolean).join(' · ')
         : applications.length > 0 ? '在计划中选择要继续核对的申请。' : undefined,
@@ -50,7 +52,8 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       },
     },
     materials: {
-      example: '比如先保存成绩单原件，再在文档库将它关联到需要这份材料的申请。',
+      question: '两所学校都要成绩单，需要上传两遍吗？',
+      answer: '同一份原件在文档库上传一次，再分别关联到两份申请。先看各校是否要求英文版、盖章件或指定格式；材料要求不同，就保留各自需要的版本。',
       context: documents.length ? `文档库有 ${documents.length} 份本地文件。` : undefined,
       label: '打开文档库',
       open: () => onNavigate('文档'),
@@ -72,7 +75,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   }
 
   return <div className={`page-content ${styles.guide}`}>
-    <Heading title="指南与帮助" description="选择你想做的一步，从那里开始。" />
+    <header className="page-heading"><h1>指南与帮助</h1></header>
     <div className={styles.stages} role="tablist" aria-label="申请阶段">
       {stages.map(({id, title, icon: Icon}, index) => <button
         key={id}
@@ -89,7 +92,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
         {title}
       </button>)}
     </div>
-    {stages.map(({id, title}) => {
+    {stages.map(({id}) => {
       const item = content[id]
       return <section
         key={id}
@@ -99,8 +102,8 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
         aria-labelledby={`guide-stage-${id}`}
         hidden={activeStage !== id}
       >
-        <h2>{title}</h2>
-        <p>{item.example}</p>
+        <h2>{item.question}</h2>
+        <p>{item.answer}</p>
         {item.context && <p className={styles.context}>{item.context}</p>}
         <button type="button" className="primary-button" onClick={item.open}>{item.label}<ArrowRight size={16} aria-hidden="true" /></button>
       </section>

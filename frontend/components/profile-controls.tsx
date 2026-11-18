@@ -176,23 +176,85 @@ function legacyDestinations(labels: string[]): Destination[] {
   return choices
 }
 
+// Common study destinations first, followed by the full Chinese-name index.
+const commonCodes = ['HK', 'GB', 'US', 'SG', 'AU', 'CA', 'JP', 'NZ', 'DE', 'FR', 'NL', 'KR', 'MO']
+const orderedRegions = [...commonCodes.map(code => regions.find(region => region.code === code)!),
+  ...regions.filter(region => !commonCodes.includes(region.code))]
+const destinationIndex = orderedRegions.map(region => ({
+  region,
+  terms: [region.label, region.code, enRegions.of(region.code) ?? '',
+    ...Object.keys(legacyRegionAliases).filter(alias => legacyRegionAliases[alias] === region.code),
+  ].map(term => term.toLowerCase()),
+}))
+
 export function DestinationPicker({value, legacy, onChange}: {
   value?: Destination[] | null
   legacy: string[]
   onChange: (value: Destination[]) => void
 }) {
   const id = useId()
+  const input = useRef<HTMLInputElement>(null)
+  const options = useRef<HTMLUListElement>(null)
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [active, setActive] = useState(-1)
   const selected = value ?? legacyDestinations(legacy)
-  return <div className={styles.destination}>
+  const selectedCodes = new Set(selected.map(item => item.code))
+  const term = query.trim().normalize('NFKC').toLowerCase()
+  const matches = destinationIndex.filter(item => item.terms.some(text => text.includes(term)))
+  const full = selected.length >= 20
+
+  useEffect(() => {
+    if (open && active >= 0) options.current?.children[active]?.scrollIntoView({block: 'nearest'})
+  }, [open, active])
+
+  function toggle(region: Destination) {
+    if (selectedCodes.has(region.code)) onChange(selected.filter(item => item.code !== region.code))
+    else if (!full) onChange([...selected, region])
+  }
+
+  function handleKeys(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return
+    if (event.key === 'Escape' && open) {
+      event.preventDefault()
+      event.stopPropagation()
+      setOpen(false)
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      setOpen(true)
+      if (matches.length) setActive(event.key === 'ArrowDown' ? (active + 1) % matches.length
+        : active <= 0 ? matches.length - 1 : active - 1)
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      if (open && matches[active]) toggle(matches[active].region)
+      else setOpen(true)
+    }
+  }
+
+  return <div className={styles.destination} onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {setOpen(false); setActive(-1)}
+  }}>
     <label htmlFor={id}>意向国家或地区</label>
-    <select id={id} value="" disabled={selected.length >= 20} onChange={event => {
-      const region = regions.find(item => item.code === event.target.value)
-      if (region && selected.length < 20 && !selected.some(item => item.code === region.code)) onChange([...selected, region])
-    }}>
-      <option value="">添加国家或地区</option>
-      {regions.filter(region => !selected.some(item => item.code === region.code)).map(region => <option value={region.code} key={region.code}>{region.label}</option>)}
-    </select>
-    {selected.length >= 20 && <small>最多可保留 20 个目的地。移除一个后可继续添加。</small>}
+    <div className={styles.destinationSearch}>
+      <input ref={input} id={id} role="combobox" aria-autocomplete="list" aria-expanded={open}
+        aria-controls={id + '-options'} aria-activedescendant={open && matches[active] ? id + '-' + active : undefined}
+        placeholder="搜索目的地，可多选" autoComplete="off" value={query}
+        onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onKeyDown={handleKeys}
+        onChange={event => {setQuery(event.target.value); setActive(-1); setOpen(true)}} />
+      {open && <div className={styles.destinationPopup}>
+        <small>{term ? (matches.length ? '搜索结果' : '没有找到，试试国家或地区的全称。') : '常用留学目的地排在前面'}</small>
+        <ul id={id + '-options'} ref={options} role="listbox" aria-label="可选目的地" aria-multiselectable="true">
+          {matches.map(({region}, index) => <li key={region.code} id={id + '-' + index} role="option"
+            aria-selected={selectedCodes.has(region.code)} aria-disabled={full && !selectedCodes.has(region.code)}
+            data-active={index === active} onMouseDown={event => event.preventDefault()}
+            onClick={() => {toggle(region); input.current?.focus()}}>
+            <span>{region.label}</span><span aria-hidden="true">{selectedCodes.has(region.code) ? '✓' : ''}</span>
+          </li>)}
+        </ul>
+        <button type="button" className="text-action" onClick={() => {input.current?.focus(); setOpen(false); setActive(-1); setQuery('')}}>完成选择</button>
+      </div>}
+    </div>
+    {full && <small>最多可保留 20 个目的地。移除一个后可继续添加。</small>}
     {selected.length > 0 && <ul className={styles.chips} aria-label="已选目的地">
       {selected.map(item => <li key={item.code}>
         <button type="button" className="outline-button" aria-label={`移除${item.label}`} onClick={() => onChange(selected.filter(choice => choice.code !== item.code))}>

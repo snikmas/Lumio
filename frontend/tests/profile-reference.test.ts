@@ -95,3 +95,18 @@ test("each dataset record has a stable unique ID and traceable source where appl
     if (school.successorId) assert.equal(findSchool(school.successorId)?.status, "current")
   }
 })
+
+test("project campuses and historical names resolve to the intended reference IDs", () => {
+  assert.equal(schools.length, 120)
+  for (const [name, id] of [
+    ["清华大学", "10003"], ["中国矿业大学", "10290"], ["中国矿业大学（北京）", "11413"],
+    ["中国石油大学（华东）", "10425"], ["中国石油大学（北京）", "11414"],
+    ["中国地质大学（武汉）", "10491"], ["中国地质大学（北京）", "11415"],
+    ["国防科学技术大学", "91002"], ["第二军医大学", "91020"], ["第四军医大学", "91030"],
+  ]) {
+    assert.equal(searchSchools(name)[0]?.id, "cn-school-" + id)
+  }
+  for (const school of schools) {
+    assert(searchSchools(school.label).some(item => item.id === school.id), school.label)
+  }
+})

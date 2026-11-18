@@ -76,7 +76,7 @@ test('知渡 and 小渡 defaults, keyboard selection, all identity surfaces, per
   const another = await context.newPage()
   await another.goto(origin)
   await imageSource(another, '.assistant-launcher-avatar img', '/avatars/girl-01-v2.webp')
-  await imageSource(another, '.journey-companion', '/avatars/girl-01-v2.webp')
+  await imageSource(another, '.destination-guide', '/avatars/girl-01-v2.webp')
   await imageSource(another, '.home-hero-avatar', '/avatars/girl-01-v2.webp')
   await another.close()
   await settings(page)

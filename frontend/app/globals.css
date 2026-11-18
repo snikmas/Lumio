@@ -85,11 +85,16 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
   color: var(--home-ink);
   font-family: 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
-.home-dashboard .dashboard { padding: 20px 0 24px; }
-@media (min-width:856px) {
-  .workspace-shell:has(.assistant-fab:not(.assistant-fab-hidden)) .home-dashboard { margin-inline-end: 128px; }
+.home-topbar { position: sticky; inset-block-start: 0; z-index: 4; background: var(--background); }
+.home-launcher-slot .assistant-fab { position: static; min-height: 44px; box-shadow: none; }
+.home-launcher-slot:has(.assistant-fab-hidden) { display: none; }
+@container workspace (max-width: 450px) {
+  .home-topbar .topbar-actions { gap: 6px; }
+  .home-launcher-slot .assistant-fab { padding: 4px; min-width: 44px; justify-content: center; }
+  .home-launcher-slot .assistant-fab span:last-child:not(.assistant-launcher-avatar) { display: none; }
 }
-.home-dashboard button,.home-dashboard a { scroll-margin-block-end: 96px; }
+.home-dashboard .dashboard { padding: 20px 0 24px; }
+.home-dashboard button,.home-dashboard a { scroll-margin-block: 96px 24px; }
 .home-dashboard .primary-button {
   background: var(--home-green);
   border-color: var(--home-green);
@@ -179,17 +184,6 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 }
 .journey-trail { position: absolute; inset: 0 0 auto; width: 100%; height: 100px; z-index: -1; }
 .journey-trail path { fill: none; stroke: #92a88b; stroke-width: 1.5; stroke-dasharray: 6 6; stroke-linecap: round; }
-.journey-companion {
-  position: absolute;
-  inset: 2px auto auto 45%;
-  width: 92px;
-  height: 78px;
-  object-fit: contain;
-  opacity: .58;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: -1;
-}
 .journey-stops {
   display: grid;
   grid-template-columns: repeat(5,minmax(0,1fr));
@@ -264,12 +258,14 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 .map-region:hover { border-color: var(--home-green); }
 .map-region[aria-pressed=true] { background: var(--home-green); color: #fff; border-color: var(--home-green); }
 
-.destination-countries { padding: 8px; border: 1px solid #e0e6db; border-radius: 7px; background: #f6f7f1; }
-.destination-country-heading { display: flex; align-items: baseline; gap: 8px; padding: 0 4px 5px; }
+.destination-countries { padding: 12px; min-width: 0; border: 1px solid #e0e6db; border-radius: 7px; background: #f6f7f1; }
+.destination-country-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.destination-guide { flex: none; object-fit: contain; width: 44px; height: 44px; }
 .destination-country-heading h3 { margin: 0; font-size: 16px; font-weight: 700; }
-.destination-country-heading span,.destination-countries>small { color: var(--home-meta); font-size: 13px; }
-.destination-countries>small { display: block; padding: 4px 4px 0; }
-.destination-country-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 6px; }
+.destination-country-heading p { margin: 0; color: var(--home-meta); font-size: 13px; }
+.destination-lists { display: grid; }
+.destination-country-grid { grid-area: 1 / 1; display: grid; align-content: start; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 6px; }
+.destination-country-grid[aria-hidden="true"] { visibility: hidden; }
 .destination-country-grid button {
   display: flex;
   align-items: center;
@@ -317,9 +313,8 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
   .home-hero-avatar { left: 67%; }
   .journey-section,.destination-section { padding: 10px 12px; }
   .home-section-heading h2 { font-size: 20px; }
-  .journey-companion { inset: 8px 6px auto auto; width: 52px; height: 72px; opacity: .75; transform: none; }
   .journey-trail { display: none; }
-  .journey-stops { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; padding: 8px 60px 8px 8px; }
+  .journey-stops { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; padding: 8px; }
   .journey-stops li:nth-child(odd) { margin-block-start: 0; }
   .journey-stops button {
     grid-template-columns: 36px minmax(0,1fr);
@@ -339,7 +334,7 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
   .map-region { position: static; transform: none; align-items: center; justify-content: center; }
 }
 @container home (max-width:350px) {
-  .destination-country-grid { grid-template-columns: minmax(0,1fr); }
+  .destination-country-grid button { flex-direction: column; align-items: start; gap: 2px; }
 }
 
 .text-action { display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 0;border:0;background:none;color:var(--primary);white-space:nowrap; }

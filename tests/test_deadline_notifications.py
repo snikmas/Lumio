@@ -390,6 +390,22 @@ def test_stale_saved_award_reminders_keep_7_3_1_day_and_passed_date_buckets(
             )
 
 
+def test_stale_opening_yields_to_its_last_recorded_close(tmp_path, clock, monkeypatch):
+    award = next(o for o in entries() if o.name.startswith("Copernicus"))
+    monkeypatch.setattr(discovery, "entries", lambda: [award])
+    clock[0] = datetime(2027, 1, 23, 12, tzinfo=UTC)
+    opportunity_id = str(award.opportunity_id)
+    with client(runtime(tmp_path)) as api:
+        save_opportunity(api, opportunity_id)
+        inbox = data(api.patch(f"{BASE}/watch/{opportunity_id}", json={"watch": True}))
+        (notice,) = inbox["items"]
+        assert notice["kind"] == "source_review" and notice["days_remaining"] is None
+        assert notice["due_at"] == "2027-01-22T23:59:00+01:00"
+        data(api.patch(f"{BASE}/{notice['id']}", json={"action": "dismiss"}))
+    with client(runtime(tmp_path)) as restarted:
+        assert data(restarted.get(BASE))["items"] == []
+
+
 def test_saved_open_close_excludes_unknown_and_irrelevant_dates(tmp_path, clock, monkeypatch):
     rt = runtime(tmp_path)
     helsinki = next(o for o in entries() if o.target.institution == "University of Helsinki")

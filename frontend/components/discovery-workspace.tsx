@@ -13,16 +13,19 @@ import {useCatalogueLocation} from '@/lib/use-catalogue-location'
 import {universityMedia} from '@/lib/university-media'
 import type {Workspace} from '@/lib/use-workspace'
 import {Heading, PreparationPanel} from './connected-workspace'
+import {FundingPreparationPanel} from './funding-preparation-panel'
 import {ResearchJobsPanel} from './research-jobs'
 import styles from './discovery-workspace.module.css'
 
 type Props = {workspace: Workspace; onPrepare: (applicationId?: string) => void; onAsk?: () => void}
+type BookmarkListener = {onBookmarkChange?: () => void}
 type DiscoveryModel = ReturnType<typeof useDiscovery>
 const noEntries: Opportunity[] = []
 const noUniversities: University[] = []
+const cdeAwardId = 'e6df2755-7d2e-5c39-b605-5890b6bf1f32'
 const searchLabel = '搜索大学、项目、学科或资助'
 
-function useDiscovery(name: 'explore' | 'saved', workspace: Workspace) {
+function useDiscovery(name: 'explore' | 'saved', workspace: Workspace, onBookmarkChange?: () => void) {
   const data = useCatalogue(workspace)
   const navigation = useCatalogueLocation(name)
   const comparison = useCatalogueComparison(data.context.data?.catalogue.entries ?? null, data.saved.data)
@@ -44,6 +47,7 @@ function useDiscovery(name: 'explore' | 'saved', workspace: Workspace) {
   async function bookmark(item: Opportunity) {
     const previous = savedItem(item.opportunity_id)
     if (!await data.bookmark(item)) return
+    onBookmarkChange?.()
     if (previous && name === 'saved' && selection.current === item.opportunity_id) navigation.back()
     setAnnouncement(previous ? `已取消收藏 ${item.name}` : `已收藏 ${item.name}`)
   }
@@ -62,8 +66,8 @@ function useDiscovery(name: 'explore' | 'saved', workspace: Workspace) {
   }
 }
 
-export function Discovery({workspace, onPrepare, onAsk}: Props) {
-  const model = useDiscovery('explore', workspace)
+export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange}: Props & BookmarkListener) {
+  const model = useDiscovery('explore', workspace, onBookmarkChange)
   const {context, entries, universities, navigation} = model
   const {view, location, body, openUniversity, back, clearFilters} = navigation
   const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId)
@@ -106,13 +110,19 @@ export function Discovery({workspace, onPrepare, onAsk}: Props) {
             {ungrouped.length > 0 && <section className="independent-awards"><h2 className="section-title">联合项目与独立资助</h2><OpportunityList items={ungrouped} model={model}/></section>}
           </> : <OpportunityList items={shown} model={model}/>}
         <details className="manual-research"><summary>已有官方项目链接？手动准备</summary><PreparationPanel workspace={workspace} openApplication={onPrepare}/></details>
-      </> : <UnavailableSelection model={model}/>}
+      </> : <><UnavailableSelection model={model}/>
+        {view.selected === cdeAwardId && <FundingPreparationPanel
+          opportunityId={view.selected} workspace={workspace} openDetails/>}
+      </>}
     </div>}
   </div>
 }
 
-export function Saved({workspace, onPrepare, onAsk, onExplore}: Props & {onExplore: () => void}) {
-  const model = useDiscovery('saved', workspace)
+export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener & {
+  onExplore: () => void
+  renderDeadlineWatch?: (savedId: string) => ReactNode
+}) {
+  const model = useDiscovery('saved', workspace, onBookmarkChange)
   const {saved, entries, universities, navigation} = model
   const {view, location, body, back, clearFilters} = navigation
   const savedEntries = saved.data?.map(savedOpportunity) ?? []
@@ -127,6 +137,7 @@ export function Saved({workspace, onPrepare, onAsk, onExplore}: Props & {onExplo
     {saved.data && <div className="catalogue-results" ref={body} tabIndex={-1} aria-label="收藏内容">
       {selected ? <>
         <BackButton onClick={back}>返回列表</BackButton>
+        {model.savedItem(selected.opportunity_id) && renderDeadlineWatch?.(selected.opportunity_id)}
         <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} shortlisted/>
       </> : location !== 'list' ? <UnavailableSelection model={model}/>
         : saved.data.length === 0 && !saved.error && !saved.loading ? <Empty title="还没有收藏" action="去探索大学" onAction={onExplore}>在探索中收藏感兴趣的学位项目或资助。</Empty>
@@ -360,7 +371,9 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted}
   const preparing = model.navigation.view.preparing === item.opportunity_id
   const awards = item.catalogue.funding_ids.flatMap(id => model.entries.find(candidate => candidate.opportunity_id === id) ?? [])
   const preparation = useRef<HTMLDivElement>(null)
-  const canPrepare = item.kind === 'programme' && Boolean(capability?.available)
+  const isCdeFunding = item.opportunity_id === cdeAwardId
+  const programmePreparation = item.kind === 'programme' && !isCdeFunding
+  const canPrepare = programmePreparation && Boolean(capability?.available)
   useEffect(() => {
     if (preparing && canPrepare) {
       preparation.current?.focus({preventScroll: true})
@@ -381,12 +394,12 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted}
       <p className="opportunity-kind">{kindLabel(item)}{item.mode === 'fixture' && ' · 离线样例'}</p>
       <h2 tabIndex={-1} data-catalogue-title>{item.name}</h2>
       {shortlisted && !saved && <p className="section-description">尚未收藏</p>}
-      <p>{item.target.institution || unknown} · {degreeLabel(item)} · 入学 {item.target.intake || unknown}</p>
+      <p>{item.target.institution || item.catalogue.provider_name || unknown} · {degreeLabel(item)} · 入学 {item.target.intake || unknown}</p>
       <p>校区 {item.target.campus || unknown}</p>
       <div className={`action-row ${styles.detailActions}`}>
         <BookmarkButton item={item} model={model} detailed/>
         <CompareButton item={item} model={model}/>
-        {item.kind === 'programme' && capability?.available && <button className="primary-button" disabled={model.actionsBlocked} onClick={prepare}>开始准备这个项目</button>}
+        {canPrepare && <button className="primary-button" disabled={model.actionsBlocked} onClick={prepare}>开始准备这个项目</button>}
       </div>
       <p className={styles.sourceLine}><SourceLink item={item}/><span>核对日期 {checkDate(item.catalogue.checked_at)}{staleDate(item.catalogue.checked_at) ? ' · 请重新核对' : ''}</span></p>
       <p>{item.catalogue.coverage_note}</p>
@@ -412,15 +425,17 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted}
         <p>{item.catalogue.application_method}</p>
         <Deadlines item={item}/>
       </section>
+      {isCdeFunding &&
+        <FundingPreparationPanel key={`funding-${item.opportunity_id}`} opportunityId={item.opportunity_id} workspace={workspace} openDetails={preparing}/>}
       {(item.unknowns.length > 0 || item.evidence.length > 0) && <section>
         <h3>来源与待核实信息</h3>
         {item.unknowns.length > 0 && <ul>{item.unknowns.map((value, index) => <li key={index}>{value}</li>)}</ul>}
         {item.evidence.map(evidence => <details className="source-evidence" key={evidence.evidence_id}><summary>{evidence.mode === 'fixture' ? '样例来源' : '官方来源'} · {checkDate(evidence.checked_at)}</summary><p>{evidence.excerpt}</p><a href={evidence.url} target="_blank" rel="noreferrer">打开来源</a></details>)}
       </section>}
-      {saved && <NoteEditor key={saved.opportunity_id} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
+      {saved && <NoteEditor key={`note-${saved.opportunity_id}`} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
     </article>
     <Comparison model={model}/>
-    {item.kind === 'programme' && <>
+    {programmePreparation && <>
       {!capability?.available && (model.context.error ? <ReadStatus resource={model.context} label="准备选项"/> : <p className="connection-notice">{model.context.loading ? '正在读取准备选项…' : capability?.reason || '此项目暂不可自动准备。'}</p>)}
       {preparing && capability?.available && <div ref={preparation} tabIndex={-1}>
         <PreparationPanel key={item.opportunity_id} workspace={workspace} openApplication={onPrepare} preset={{source_url: item.target.candidate_url, intake: capability.intake || '', intake_note: capability.intake_note, opportunity_id: item.opportunity_id}}/>

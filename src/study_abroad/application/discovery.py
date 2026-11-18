@@ -11,7 +11,7 @@ from study_abroad.domain.workflow import Opportunity, utcnow
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
 
 SNAPSHOT_MAX_AGE = timedelta(days=30)
-BOOKMARK_FIELDS = {"bookmark_note", "bookmark_saved_at", "bookmark_revision"}
+BOOKMARK_FIELDS = {"bookmark_note", "bookmark_saved_at", "bookmark_revision", "bookmark_watched"}
 
 
 class DiscoveryService:

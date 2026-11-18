@@ -5,7 +5,8 @@ import {Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,GraduationCap
 import AgentChatPanel from './agent-chat-panel'
 import {useWorkspace} from '@/lib/use-workspace'
 import {BRAND_NAME} from '@/lib/branding'
-import {setExploreCountry} from '@/lib/catalogue-view-state'
+import {setExploreCountry,setExploreFundingPreparation,setSavedOpportunity} from '@/lib/catalogue-view-state'
+import {useDeadlineNotifications,type DeadlineNotification} from '@/lib/use-deadline-notifications'
 import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import {useWorkspaceNavigation,type ApplicationTab,type WorkspaceDestination,type WorkspacePage} from '@/lib/use-workspace-navigation'
 import {Applications,Plan} from './connected-workspace'
@@ -17,11 +18,16 @@ import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
 import HomeWorkspace, {initialHomeDestinationSelection} from './home-workspace'
 import WritingWorkspace from './writing-workspace'
+import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notifications'
 
 const destinations:{label:WorkspacePage;icon:typeof House}[]=[{label:'首页',icon:House},{label:'探索',icon:Compass},{label:'收藏',icon:Bookmark},{label:'申请',icon:FolderCheck},{label:'我的资料',icon:UserRound},{label:'文档',icon:FileText},{label:'写作',icon:PenLine}]
 
 export default function ApplicationWorkspace() {
   const w=useWorkspace()
+  const deadlines=useDeadlineNotifications()
+  const refreshDeadlines=deadlines.refresh
+  const applicationRevisions=w.applications.map(app=>`${app.application_id}:${app.version}`).join('|')
+  useEffect(()=>{void refreshDeadlines()},[applicationRevisions,refreshDeadlines])
   const appearance=useAssistantAppearance()
   const [homeDestinationSelection,setHomeDestinationSelection]=useState(initialHomeDestinationSelection)
   const navigation=useWorkspaceNavigation(w.applicationId,w.selectApplication)
@@ -96,6 +102,22 @@ export default function ApplicationWorkspace() {
   function openApplicationRecord(applicationId?:string) {
     return openApplication('records',applicationId)
   }
+  function openReminderRecord(notice:DeadlineNotification) {
+    if (notice.application_id !== null) return openApplication('plan',notice.application_id)
+    if (notice.funding_opportunity_id) {
+      if (!changePage('探索')) return false
+      setExploreFundingPreparation(notice.funding_opportunity_id)
+      return true
+    }
+    if (!notice.saved_id) return false
+    if (!changePage('收藏')) return false
+    setSavedOpportunity(notice.saved_id)
+    requestAnimationFrame(()=>{
+      window.scrollTo(0,0)
+      mainRef.current?.focus({preventScroll:true})
+    })
+    return true
+  }
   function openAssistantSettings() {
     if(!changePage('设置'))return false
     setAssistantOpen(false)
@@ -126,12 +148,12 @@ export default function ApplicationWorkspace() {
       {!layout.mobile&&!collapsed&&<div className="sidebar-resize-handle" role="separator" aria-label="调整导航宽度；方向键调整，Home 最窄，End 最宽" aria-orientation="vertical" aria-controls="workspace-navigation" aria-valuemin={192} aria-valuemax={layout.maxSidebar} aria-valuenow={layout.sidebarWidth} tabIndex={0} onDoubleClick={()=>layout.setSidebarWidth(224)} onKeyDown={resizeSidebar} onPointerDown={event=>{if(event.button!==0)return;event.currentTarget.setPointerCapture(event.pointerId);event.preventDefault();setResizing(true)}} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))layout.setSidebarWidth(event.clientX-16)}} onPointerUp={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);setResizing(false)}} onPointerCancel={()=>setResizing(false)} onLostPointerCapture={()=>setResizing(false)}/>}
     </aside>
     <main ref={mainRef} tabIndex={-1} aria-label={page} inert={modalOpen||mobileNavOpen} className="main-area" onFocusCapture={navigation.rememberEditorControl} onBlurCapture={navigation.rememberEditorSelection} onSelectCapture={navigation.rememberEditorSelection}>
-      <header className={page==='首页'?'topbar home-topbar':'topbar'}><div className="crumb"><span>工作台</span><span className="crumb-slash">/</span><strong>{page}</strong></div><div className="topbar-actions">{w.connection?.mode==='fixture'&&<span className="sample-marker">离线样例</span>}<button className="guide-link" onClick={()=>changePage('指南')}>指南与帮助 <BookOpen size={16}/></button>{page==='首页'&&<div className="home-launcher-slot" ref={setHomeLauncher}/>}<button ref={menuRef} className="mobile-menu" aria-controls="workspace-navigation" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="切换侧栏" aria-expanded={mobileOpen}><Menu size={21}/></button></div></header>
+      <header className={page==='首页'?'topbar home-topbar':'topbar'}><div className="crumb"><span>工作台</span><span className="crumb-slash">/</span><strong>{page}</strong></div><div className="topbar-actions">{w.connection?.mode==='fixture'&&<span className="sample-marker">离线样例</span>}<DeadlineNotificationsButton notifications={deadlines} onOpenRecord={openReminderRecord}/><button className="guide-link" onClick={()=>changePage('指南')}>指南与帮助 <BookOpen size={16}/></button>{page==='首页'&&<div className="home-launcher-slot" ref={setHomeLauncher}/>}<button ref={menuRef} className="mobile-menu" aria-controls="workspace-navigation" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="切换侧栏" aria-expanded={mobileOpen}><Menu size={21}/></button></div></header>
       {w.error&&<div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={()=>{w.clearError();void w.refresh()}}>重新读取记录</button>{w.uncertain&&<><button className="outline-button" disabled={w.busy} onClick={()=>void w.retry()}>重试同一请求</button><button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>已检查记录，结束重试</button></>}<details><summary>恢复选项</summary><button className="outline-button" onClick={()=>{w.selectChat(null);w.selectApplication(null)}} disabled={w.busy||w.uncertain}>清除页面选择</button></details></div>}
       {w.busy&&<div className="connection-notice" role="status">正在处理请求，成功的工作会保存在本地。<button className="outline-button" onClick={()=>void w.stop()}>请求停止</button></div>}
       {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} destinationSelection={homeDestinationSelection} onDestinationSelectionChange={setHomeDestinationSelection} onNavigate={changePage} onCountry={openCountry} onContinue={resumeFromHome} onOpenApplication={openApplication}/>:
-       page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={openAssistant}/>:
-       page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={openAssistant} onExplore={openExplore}/>:
+       page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={openAssistant} onBookmarkChange={refreshDeadlines}/>:
+       page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={openAssistant} onExplore={openExplore} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} onDirtyChange={navigation.onProfileDirtyChange}/>:
        page==='文档'?<Documents workspace={w} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace workspace={w} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange}/>:

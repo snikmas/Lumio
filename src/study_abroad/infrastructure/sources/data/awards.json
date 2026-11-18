@@ -189,9 +189,11 @@
     },
     "fees": [],
     "scholarship": {
-      "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
+      "applicable_scope": "Edition 4: September 2027 orientation; October 2027 to September 2029 teaching cycle; worldwide Erasmus Mundus scholarship call",
       "evidence_ids": [
-        "c21bfd6c-c99f-5094-b5a8-9e8e0fffe1b5"
+        "c21bfd6c-c99f-5094-b5a8-9e8e0fffe1b5",
+        "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
+        "9f15b121-139c-5650-9907-c4ace6828c48"
       ],
       "evidence_state": "supported",
       "scholarship_id": "e6df2755-7d2e-5c39-b605-5890b6bf1f32",
@@ -199,41 +201,59 @@
       "qualification": "master",
       "benefits": [
         {
-          "description": "Programme participation fee waiver, monthly living allowance and health insurance under the published EMJM terms.",
+          "description": "EUR 1,400 per month for up to 24 months, a programme participation fee waiver, and health insurance.",
           "money": null,
           "tuition_percent": null,
           "period": "programme"
         }
       ],
       "conditions": [
-        "Competitive selection under Erasmus+ EMJM rules; annual numbers and eligibility depend on the current call.",
-        "Prior Erasmus Mundus scholarship restrictions and concurrent EU-grant restrictions apply.",
-        "Programme admission and scholarship selection require separate verification of the relevant call."
+        "Edition 4 lists 14 worldwide scholarship nominations and 7 additional nominations for specified regions. Chinese candidates compete worldwide; there is no China-reserved regional allocation in this call. EACEA makes the final award decision.",
+        "Prior Erasmus Mundus Joint Master, Master Course or Joint Doctorate scholarship recipients are ineligible for another EMJM scholarship. Another EU grant cannot be held while pursuing the EMJM.",
+        "The self-funded category offers selected candidates a participation fee waiver only. Scholarship applicants must meet the programme and Erasmus+ EMJM eligibility rules."
       ],
-      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
-      "application_url": "https://master-cde.eu/costs-funds/scholarships/",
+      "application_method": "Open the official Edition 4 call, follow its Mobility Online link, select the Erasmus Mundus scholarship category and submit the single consortium application for both programme admission and funding. The worldwide call runs from 2 November 2026 to 22 January 2027 at 23:59 CET.",
+      "application_url": "https://master-cde.eu/admission/procedures-deadlines/calls/",
       "consideration_state": "unassessed",
-      "note": "A public funding summary, not an award or assessment of personal eligibility. No application or payment has been made."
+      "note": "Personal eligibility and costs beyond the published benefits remain unassessed. The consortium evaluates applications and EACEA decides scholarship awards."
     },
     "evidence": [
       {
         "evidence_id": "c21bfd6c-c99f-5094-b5a8-9e8e0fffe1b5",
         "url": "https://master-cde.eu/costs-funds/scholarships/",
-        "excerpt": "Maintainer paraphrase (not a quotation): Official provider describes Copernicus Master in Digital Earth – Erasmus Mundus Scholarship. Programme participation fee waiver, monthly living allowance and health insurance under the published EMJM terms.",
-        "checked_at": "2026-11-17T13:50:05.293662Z",
-        "applicable_scope": "Published funding overview; intake/application status and personal eligibility require checking",
-        "source_version": "official-public-page-review:2026-11-17",
+        "excerpt": "Maintainer paraphrase (not a quotation): The consortium lists a participation fee waiver, EUR 1,400 per month for up to 24 months, health insurance, and restrictions on previous Erasmus Mundus awards and concurrent EU grants.",
+        "checked_at": "2026-11-18T07:48:04Z",
+        "applicable_scope": "Published Erasmus Mundus scholarship benefits and grant restrictions",
+        "source_version": "official-public-page-review:2026-11-18",
+        "mode": "live"
+      },
+      {
+        "evidence_id": "bcff1288-ed5a-55de-a2bd-0e2b413186f1",
+        "url": "https://master-cde.eu/wp-content/uploads/2026/10/CDE_edition4_Call_for_Applications.pdf",
+        "excerpt": "Maintainer paraphrase (not a quotation): Edition 4 has September 2027 orientation: two years full time, year 1 Salzburg and year 2 Vannes or Olomouc by track. The call lists 14 worldwide scholarship nominations and 7 additional nominations for specified regions; China is outside those regional allocations. Final awards remain competitive. The worldwide application closes 22 January 2027 at 23:59 CET.",
+        "checked_at": "2026-11-18T07:48:04Z",
+        "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+        "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
+        "mode": "live"
+      },
+      {
+        "evidence_id": "9f15b121-139c-5650-9907-c4ace6828c48",
+        "url": "https://master-cde.eu/admission/procedures-deadlines/calls/",
+        "excerpt": "Maintainer paraphrase (not a quotation): Edition 4 worldwide call: 2 November 2026 to 22 January 2027 at 23:59 CET. The page links the application handbook and the reviewed blank Mobility Online form for programme admission with scholarship or self-funded categories; no form data was entered or submitted.",
+        "checked_at": "2026-11-18T07:48:04Z",
+        "applicable_scope": "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; international scholarship applicant",
+        "source_version": "official-public-source-review:2026-11-18; maintainer-paraphrase",
         "mode": "live"
       }
     ],
     "unknowns": [
-      "Application cycle/status, current dates and personal eligibility need review.",
-      "Admission and funding decisions are separate; no indexed programme linkage is implied."
+      "Personal eligibility and costs beyond the published benefits remain unassessed.",
+      "The applicant must verify the current form and their supporting documents before submitting."
     ],
     "mode": "maintained",
     "catalogue": {
       "subject": "Earth Observation and Geoinformatics",
-      "checked_at": "2026-11-17T13:50:05.293662Z",
+      "checked_at": "2026-11-18T07:48:04Z",
       "funding_state": "tuition_and_living",
       "provider_category": "consortium",
       "provider_name": "Copernicus Master in Digital Earth consortium",
@@ -245,9 +265,9 @@
       "programme_ids": [],
       "costs": [],
       "requirements": [],
-      "application_method": "Follow the official award instructions and verify the applicable intake, deadlines and eligibility before applying.",
+      "application_method": "Use the Mobility Online link in the official Edition 4 call and select the Erasmus Mundus scholarship category in the single consortium application.",
       "deadline": null,
-      "coverage_note": "Selected official funding summary. Terms and applicant eligibility must be reviewed against the applicable call; no award guarantee.",
+      "coverage_note": "Published consortium funding terms for Edition 4. Personal award eligibility remains unassessed.",
       "submission_supported": false
     },
     "bookmark_note": "",

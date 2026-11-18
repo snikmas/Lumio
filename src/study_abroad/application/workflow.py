@@ -36,7 +36,7 @@ from study_abroad.application.target_resolution import (
     requirement_signature,
     target_matches,
 )
-from study_abroad.domain.models import EvidenceState, NextAction, SourceMode
+from study_abroad.domain.models import EvidenceState, NextAction, SourceEvidence, SourceMode
 from study_abroad.domain.workflow import (
     AdministrativeAnswer,
     Approval,
@@ -44,6 +44,7 @@ from study_abroad.domain.workflow import (
     ConfirmedFact,
     Document,
     Opportunity,
+    PreparationRecord,
     Readiness,
     ReviewPackage,
     Submission,
@@ -73,6 +74,17 @@ HUMAN_STEPS = [
     "Applicant supplies their own personal statement or cover letter when required.",
 ]
 SOURCE_MAX_AGE = timedelta(hours=24)
+
+
+def deadline_source_needs_review(
+    state: PreparationRecord, source: SourceEvidence | None, now: datetime
+) -> bool:
+    return (
+        bool(state.refresh_error)
+        or source is None
+        or source.mode != SourceMode.LIVE
+        or not timedelta(0) <= now - source.checked_at <= SOURCE_MAX_AGE
+    )
 
 
 def package_digest(package: ReviewPackage) -> str:

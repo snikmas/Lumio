@@ -170,12 +170,28 @@ class FixtureChatModel(BaseChatModel):
         data = result["data"]
         if tool == "list_applications":
             if not data["applications"]:
-                return "本机还没有保存的申请。到探索页面选择项目，开始准备并核对预览，就可以保存第一份申请。"
+                return (
+                    "本机还没有保存的申请。到探索页面选择项目，"
+                    "开始准备并核对预览，就可以保存第一份申请。"
+                )
             names = [
-                " · ".join(filter(None, (row["target"].get("institution"), row["target"].get("programme"), row["target"].get("intake"))))
+                " · ".join(
+                    filter(
+                        None,
+                        (
+                            row["target"].get("institution"),
+                            row["target"].get("programme"),
+                            row["target"].get("intake"),
+                        ),
+                    )
+                )
                 for row in data["applications"]
             ]
-            return f"本机已保存 {data['total_count']} 份申请。\n" + "\n".join(names) + "\n在「申请」页可以查看完整记录。"
+            return (
+                f"本机已保存 {data['total_count']} 份申请。\n"
+                + "\n".join(names)
+                + "\n在「申请」页可以查看完整记录。"
+            )
         if tool == "get_application_status":
             return f"{data['progress']}\n下一步：{data['next_action']['description']}"
         if tool == "save_application":
@@ -287,7 +303,9 @@ class FixtureChatModel(BaseChatModel):
         call = None
         if isinstance(latest, ToolMessage):
             result = json.loads(latest.content)
-            prompt = next((m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), "")
+            prompt = next(
+                (m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), ""
+            )
             if isinstance(prompt, str) and prompt.strip() in self._starter_commands:
                 answer = self._starter_result(latest.name, result)
             elif not result.get("ok"):

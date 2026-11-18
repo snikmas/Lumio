@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from datetime import date
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from pydantic import ValidationError
@@ -12,6 +12,7 @@ from test_browser_workspace import runtime
 
 from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.discovery import DiscoveryService
+from study_abroad.domain.models import SourceEvidence
 from study_abroad.infrastructure.sources.catalogue_routes import (
     ROUTES_PATH,
     RouteSnapshot,
@@ -101,6 +102,57 @@ def test_current_language_and_non_guaranteed_award_boundaries():
     assert nursing_award.scholarship.consideration_state == "needs_review"
     assert nursing_award.catalogue.funding_state == "unknown"
     assert nursing_award.catalogue.benefit_type == "unknown"
+
+
+def test_cde_award_import_preserves_scoped_window_handoff_and_unassessed_checklist():
+    award_id = UUID("e6df2755-7d2e-5c39-b605-5890b6bf1f32")
+    item = next(row for row in entries() if row.opportunity_id == award_id)
+    route = next(row for row in route_snapshots() if row.opportunity_id == award_id)
+    details = item.catalogue
+    assert details.applicable_scope == (
+        "Copernicus Master in Digital Earth EMJM, edition 4 starting September 2027; "
+        "international scholarship applicant"
+    )  # Existing active preparations use this scope as their identity.
+    assert item.target.intake == "September 2027 (edition 4)"
+    assert "October 2027 to September 2029" in item.target.study_mode
+    assert details.checked_at.date() == date(2026, 11, 18)
+    assert all(source.checked_at.date() == date(2026, 11, 18) for source in route.evidence)
+    by_phase = {row.phase: row for row in details.deadlines}
+    assert set(by_phase) == {"opening", "closing"}
+    opening, closing = by_phase["opening"], by_phase["closing"]
+    assert opening.date == date(2026, 11, 2)
+    assert opening.time is None and opening.timezone is None
+    assert closing.date == date(2027, 1, 22)
+    assert closing.time.isoformat() == "23:59:00" and closing.timezone == "CET"
+    assert all(
+        row.event == "funding_application" and row.applicable_scope == details.applicable_scope
+        for row in (opening, closing)
+    )
+    sources = {row.evidence_id: row for row in item.evidence}
+    assert set(item.scholarship.evidence_ids) <= sources.keys()
+    assert any(
+        sources[key].url == item.scholarship.application_url
+        for key in details.application_evidence_ids
+    )
+    assert "Mobility Online" in details.application_method
+    kinds = {row.document_kind for row in details.requirements}
+    assert {None, "transcript", "language_test", "identity", "cv", "statement", "other"} <= kinds
+    assert all(row.fulfilment == "unassessed" for row in details.requirements)
+    assert any("Chinese candidates compete" in row.text for row in details.requirements)
+    assert item.scholarship.consideration_state == "unassessed"
+    assert details.submission_supported is False
+    assert all(cost.money.amount is None for cost in details.costs)
+    assert "remaining funding gap are unknown" in details.funding_note
+
+    # Scholarship references must resolve even before the route replaces catalogue details.
+    base = json.loads(ROUTES_PATH.with_name("awards.json").read_text())
+    raw = next(row for row in base if row["opportunity_id"] == str(award_id))
+    base_sources = {row["evidence_id"]: row for row in raw["evidence"]}
+    assert set(raw["scholarship"]["evidence_ids"]) <= base_sources.keys()
+    for source in route.evidence:
+        shared = base_sources.get(str(source.evidence_id))
+        if shared is not None:
+            assert SourceEvidence.model_validate(shared) == source
 
 
 @pytest.mark.parametrize(

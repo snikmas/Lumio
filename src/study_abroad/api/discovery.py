@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
+from study_abroad.application.funding_preparation import FundingPreparationService
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
 
 
@@ -25,9 +26,39 @@ class NoteInput(SaveInput):
     note: str = Field(max_length=5000)
 
 
+class FundingStartInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    action_id: UUID
+
+
+class FundingEditInput(FundingStartInput):
+    expected_revision: int = Field(ge=1, strict=True)
+
+
+class FundingChecklistInput(FundingEditInput):
+    reviewed: bool = Field(strict=True)
+
+
+class FundingDocumentInput(FundingEditInput):
+    funding_preparation_id: UUID
+    expected_document_version: int = Field(ge=1, strict=True)
+
+
+class FundingRefreshInput(FundingEditInput):
+    funding_preparation_id: UUID
+    review_token: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
 def result_response(result):
     code = result.get("error", {}).get("code") if not result.get("ok") else None
-    status = 404 if code in {"opportunity_not_found", "saved_not_found"} else 409 if code else 200
+    missing = {
+        "document_not_found",
+        "opportunity_not_found",
+        "saved_not_found",
+        "funding_not_found",
+        "funding_requirement_not_found",
+    }
+    status = 404 if code in missing else 409 if code else 200
     return JSONResponse(jsonable_encoder(result), status_code=status)
 
 
@@ -35,6 +66,7 @@ def create_discovery_router(runtime):
     router = APIRouter()
     workspace = BrowserWorkspace(runtime)
     service = DiscoveryService(workspace)
+    funding = FundingPreparationService(workspace, service)
 
     @router.get("/api/catalogue")
     def catalogue(
@@ -107,6 +139,103 @@ def create_discovery_router(runtime):
             }
         except ChatError as error:
             return result_response(safe_failure(error))
+
+    def funding_record(record):
+        return record.model_dump(
+            mode="json",
+            exclude={
+                "snapshot": BOOKMARK_FIELDS,
+                "history": {
+                    "__all__": {
+                        "snapshot": BOOKMARK_FIELDS,
+                        "action_id": True,
+                        "review_token": True,
+                    }
+                },
+            },
+        )
+
+    @router.get("/api/funding-preparations/{opportunity_id}")
+    def read_funding(opportunity_id: UUID):
+        view = funding.read(opportunity_id)
+        record = view["record"]
+        return {"ok": True, "data": {**view, "record": funding_record(record) if record else None}}
+
+    @router.put("/api/funding-preparations/{opportunity_id}")
+    def start_funding(opportunity_id: UUID, data: FundingStartInput):
+        return result_response(
+            workspace.mutate(
+                str(data.action_id),
+                f"funding:{opportunity_id}",
+                "start",
+                {},
+                lambda: funding_record(funding.start(opportunity_id)),
+                recover_pending=True,
+            )
+        )
+
+    @router.put("/api/funding-preparations/{opportunity_id}/refresh")
+    def refresh_funding(opportunity_id: UUID, data: FundingRefreshInput):
+        return result_response(
+            workspace.mutate(
+                str(data.action_id),
+                f"funding:{opportunity_id}",
+                "refresh",
+                data.model_dump(mode="json", exclude={"action_id"}),
+                lambda: funding.refresh(opportunity_id, **data.model_dump()),
+                recover_pending=True,
+            )
+        )
+
+    @router.put("/api/funding-preparations/{opportunity_id}/checklist/{requirement_id}")
+    def review_funding_requirement(
+        opportunity_id: UUID, requirement_id: UUID, data: FundingChecklistInput
+    ):
+        return result_response(
+            workspace.mutate(
+                str(data.action_id),
+                f"funding:{opportunity_id}",
+                "review_requirement",
+                {"requirement_id": str(requirement_id), **data.model_dump(exclude={"action_id"})},
+                lambda: funding_record(
+                    funding.review(
+                        opportunity_id,
+                        requirement_id,
+                        reviewed=data.reviewed,
+                        expected_revision=data.expected_revision,
+                    )
+                ),
+            )
+        )
+
+    @router.put(
+        "/api/funding-preparations/{opportunity_id}/checklist/{requirement_id}/documents/{document_id}"
+    )
+    def link_funding_document(
+        opportunity_id: UUID, requirement_id: UUID, document_id: UUID, data: FundingDocumentInput
+    ):
+        return result_response(
+            workspace.mutate(
+                str(data.action_id),
+                f"funding:{opportunity_id}",
+                "link_document",
+                {
+                    "requirement_id": str(requirement_id),
+                    "document_id": str(document_id),
+                    **data.model_dump(mode="json", exclude={"action_id"}),
+                },
+                lambda: funding_record(
+                    funding.link_document(
+                        opportunity_id,
+                        requirement_id,
+                        document_id,
+                        funding_preparation_id=data.funding_preparation_id,
+                        expected_revision=data.expected_revision,
+                        expected_document_version=data.expected_document_version,
+                    )
+                ),
+            )
+        )
 
     @router.get("/api/saved")
     def saved():

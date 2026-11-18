@@ -3,7 +3,7 @@
 import json
 import re
 import shlex
-from typing import Any
+from typing import Any, ClassVar
 from uuid import uuid4
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -153,6 +153,37 @@ class FixtureChatModel(BaseChatModel):
             }
         )
 
+    _starter_commands: ClassVar[dict[str, str]] = {
+        "查看已保存的申请": "list",
+        "查看当前申请进度": "status",
+        "查看准备预览": "preview",
+        "确认保存申请": "save",
+        "如何开始准备申请？": "help",
+    }
+
+    @staticmethod
+    def _starter_result(tool, result):
+        if not result.get("ok"):
+            if result.get("kind") == "clarification":
+                return result["data"]["question"]
+            return "没有完成这一步。请先确认对话中选择的项目或申请，再查看操作详情。"
+        data = result["data"]
+        if tool == "list_applications":
+            if not data["applications"]:
+                return "本机还没有保存的申请。到探索页面选择项目，开始准备并核对预览，就可以保存第一份申请。"
+            names = [
+                " · ".join(filter(None, (row["target"].get("institution"), row["target"].get("programme"), row["target"].get("intake"))))
+                for row in data["applications"]
+            ]
+            return f"本机已保存 {data['total_count']} 份申请。\n" + "\n".join(names) + "\n在「申请」页可以查看完整记录。"
+        if tool == "get_application_status":
+            return f"{data['progress']}\n下一步：{data['next_action']['description']}"
+        if tool == "save_application":
+            return "已保存申请，可以在「申请」页查看。"
+        if result.get("kind") == "preview":
+            return "预览已就绪。核对项目、入学时间和要求后，可以输入「确认保存申请」。"
+        return "已读取本机记录，完整结果可在对话详情中查看。"
+
     def _task_decision(self, messages, text):
         summary = messages[0].additional_kwargs.get("workflow_summary") or {}
         verb, _, rest = text.partition(" ")
@@ -256,7 +287,10 @@ class FixtureChatModel(BaseChatModel):
         call = None
         if isinstance(latest, ToolMessage):
             result = json.loads(latest.content)
-            if not result.get("ok"):
+            prompt = next((m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), "")
+            if isinstance(prompt, str) and prompt.strip() in self._starter_commands:
+                answer = self._starter_result(latest.name, result)
+            elif not result.get("ok"):
                 answer = f"[fixture] Tool failed: {result['error']['code']}."
                 if result["error"]["code"] == "target_choice_required":
                     answer += " " + result["error"]["message"]
@@ -289,12 +323,13 @@ class FixtureChatModel(BaseChatModel):
             else:
                 answer = "[fixture] " + json.dumps(result["data"], ensure_ascii=False)
         elif isinstance(latest, HumanMessage):
-            text = latest.content.strip()
+            prompt = latest.content.strip()
+            text = self._starter_commands.get(prompt, prompt)
             verb, _, rest = text.partition(" ")
             verb = verb.casefold()
             answer = (
-                "[fixture] Commands: inspect URL --intake 'September 2027' "
-                "(or --provisional), preview, save, list, get ID, status [ID]."
+                "你好，我是小渡。这里是离线体验，不会调用云端模型或查询最新招生信息。"
+                "输入「查看已保存的申请」可以看看本机记录。第一次选校，可以先去探索页面，打开大学，再查看感兴趣的项目。"
             )
             task_decision = (
                 self._task_decision(messages, text) if self.durable_preparation else None

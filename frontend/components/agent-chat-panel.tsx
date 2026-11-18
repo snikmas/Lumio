@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
+import {createPortal} from 'react-dom'
 import {ArrowUp, ChevronDown, CircleHelp, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
@@ -13,6 +14,7 @@ import type {useWorkspaceLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
 
 type Props = {
+  launcherSlot?: HTMLElement | null
   avatar: AssistantAvatar
   workspace: Workspace
   open: boolean
@@ -22,7 +24,7 @@ type Props = {
   onOpenSettings?: () => boolean
 }
 
-export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenSettings}: Props) {
+export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenSettings}: Props) {
   const {width, compact, maxWidth, setWidth} = layout
   const [resizing, setResizing] = useState(false)
   const [changingTarget, setChangingTarget] = useState(false)
@@ -40,6 +42,8 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const recordedRoute = w.chat?.route ?? w.chats.find(chat => chat.session_id === w.chatId)?.route
   const route = w.chatId ? recordedRoute : w.aiSettings?.route ?? w.connection?.route
   const model = modelChoice(w.aiSettings, route)
+  const offline = route === 'fixture'
+  const toolMessages = w.chat?.messages.filter(item => item.role === 'tool' && !preferenceProposal(item)) ?? []
   const blocked = !w.connection || Boolean(w.chatId && !w.chat) || w.busy || w.uncertain || w.pendingTurn ||
     w.chatControlBusy || Boolean(w.assistantApproval) || w.assistantReadbackRequired
   const activeRequest = w.busy || w.chatControlBusy || Boolean(w.chat?.actions.some(action => action.state === 'pending'))
@@ -153,6 +157,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
     if (modelMenu.current) modelMenu.current.open = false
   }
 
+  const launcherButton = <button ref={launcher} inert={open} className={`assistant-fab ${open ? 'assistant-fab-hidden' : ''}`} tabIndex={open ? -1 : 0}
+      aria-hidden={open} onClick={() => onOpenChange(true)} aria-label={ASSISTANT_LAUNCHER_LABEL} aria-expanded={open} aria-controls="agent-chat-panel">
+      <CompanionArt avatar={avatar} className="assistant-launcher-avatar"/><span>{ASSISTANT_LAUNCHER_LABEL}</span>
+    </button>
+
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={`关闭 ${ASSISTANT_NAME} 助手`} tabIndex={-1}/>}
     <aside id="agent-chat-panel" className={`assistant-panel ${open ? 'assistant-panel-open' : ''} ${resizing ? 'assistant-panel-resizing' : ''}`}
@@ -187,10 +196,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
 
       <div className={`assistant-session ${styles.session}`}>
         <div className={`assistant-target ${styles.target}`}>
-          <span><small>正在处理</small><strong>{targetLabel}</strong></span>
+          <span><small>{task ? '准备任务' : selected ? '当前申请' : '对话范围'}</small><strong>{targetLabel}</strong></span>
           {w.chat && <button disabled={w.busy || w.uncertain || w.pendingTurn || w.chatControlBusy || w.assistantReadbackRequired}
             onClick={() => setChangingTarget(!changingTarget)} aria-expanded={changingTarget} aria-controls="assistant-target-choice">更换</button>}
         </div>
+        <p className={styles.scopeNote}>{task || selected ? '仅围绕已选任务或申请处理；浏览其他学校不会切换目标。' : '可以聊选校与申请规划。要处理具体申请，请先明确选择目标。'}</p>
         <details className={styles.history}>
           <summary>对话历史</summary>
           <label className="sr-only" htmlFor="assistant-chat">选择对话</label>
@@ -214,7 +224,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               {[app.draft.target.institution, app.draft.target.programme, app.draft.target.intake].filter(Boolean).join(' · ')}
             </option>)}</optgroup> : null}
           </select>
-          <p>浏览页面不会改变此目标。开始新项目请到探索页面。</p>
+          <p>{!w.chat?.workflows.length && !w.applications.length ? '还没有可选任务。请先到探索页面选择项目并开始准备。' : '请选择要继续的任务或申请。浏览页面不会改变此目标；通用咨询可开始新对话。'}</p>
         </div>}
       </div>
 
@@ -223,11 +233,27 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
         {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。</p>}
-        {!w.chat?.messages.length && <p className={styles.welcome}>想了解哪个项目，或准备哪一步？</p>}
+        {offline && <p className={styles.offlineNotice}>离线体验 · 使用示例与本机记录，不调用云端模型或查询最新招生信息。</p>}
+        {!w.chat?.messages.length && <div className={styles.welcome}>
+          <h2>{selected || task ? '一起继续准备申请' : '你好，我是小渡'}</h2>
+          <p>{offline ? '先试着查看已保存的申请，或了解如何从选项目开始。' : selected || task ? '可以检查准备进度、梳理材料，或讨论下一步。' : '告诉我你的学习背景和留学想法，我们从选校、项目要求或申请规划开始。'}</p>
+          <div className={styles.starters} aria-label="开始对话">
+            {(offline ? [
+              {label: selected ? '查看当前申请进度' : '查看已保存的申请', text: selected ? '查看当前申请进度' : '查看已保存的申请'},
+              {label: '如何开始准备申请？', text: '如何开始准备申请？'},
+            ] : [
+              {label: selected || task ? '梳理申请下一步' : '帮我规划选校', text: selected || task ? '请根据当前已选任务或申请，帮我梳理下一步和仍需确认的信息。' : '我想规划留学申请，请先问我需要了解哪些背景信息。'},
+              {label: '我需要准备哪些材料？', text: selected || task ? '请根据当前已选任务或申请，列出材料要求、已有材料和仍需核实的部分。' : '我还没有选定项目，想先了解申请材料通常有哪些，以及哪些要求必须按项目核实。'},
+            ]).map(item => <button key={item.label} type="button" disabled={blocked} onClick={() => {
+              if (offline) void submitMessage(item.text)
+              else {w.setAssistantDraft(item.text); composer.current?.focus()}
+            }}>{item.label}</button>)}
+          </div>
+        </div>}
         {w.chat?.messages.map((item, i) => {
           const proposal = item.role === 'tool' ? preferenceProposal(item) : null
           if (proposal) return <PreferenceReceipt key={item.id || i} proposal={proposal} active={i === activeProposal} blocked={blocked} onConfirm={submitMessage}/>
-          if (item.role === 'tool') return <details className="tool-receipt" key={item.id || i}><summary>工具结果 · 查看详情</summary><small>{item.name}</small><pre>{item.text}</pre></details>
+          if (item.role === 'tool') return null
           const display = item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
             ? '确认保存偏好变更' : item.role === 'human' && item.text === 'cancel preference change' ? '暂不保存偏好变更' : item.text
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
@@ -250,7 +276,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           {error && onOpenSettings && <button className="outline-button" onClick={openSettings}>打开模型设置</button>}
         </div>}
         {w.chatId && <details className={`assistant-details ${styles.details}`}>
-          <summary>对话详情</summary>
+          <summary>对话详情{toolMessages.length > 0 ? ` · ${toolMessages.length} 条工具记录` : ''}</summary>
           <div>
             <dl>
               <dt>模型路线</dt><dd>{route || '尚未读取'}</dd>
@@ -259,7 +285,8 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               {selected && <><dt>已选申请</dt><dd>{selected.draft.target.institution} · {selected.application_id}</dd></>}
             </dl>
             {w.chat?.actions.length ? <details><summary>原始操作回执</summary><pre>{JSON.stringify(w.chat.actions, null, 2)}</pre></details> : null}
-            {route === 'fixture' && <p>离线命令：list、status、preview、save。</p>}
+            {toolMessages.map((item, i) => <details className="tool-receipt" key={item.id || i}><summary>工具结果 · {item.name}</summary><pre>{item.text}</pre></details>)}
+            {offline && <details><summary>离线命令参考</summary><p>也可输入：list（列出申请）、status（查看进度）、preview（查看准备预览）、save（明确保存预览）。已有英文命令仍可使用。</p></details>}
           </div>
         </details>}
       </section>
@@ -291,12 +318,13 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               event.preventDefault()
               form.current?.requestSubmit()
             }
-          }} placeholder="询问项目要求或当前申请…" rows={2} maxLength={20000}/>
+          }} placeholder={offline ? '查看已保存的申请，或问如何开始…' : selected || task ? '询问当前申请的要求或下一步…' : '聊聊你的留学想法…'} rows={2} maxLength={20000}/>
         <div className={`assistant-composer-bottom ${styles.composerBottom}`}>
           <details className={styles.models} ref={modelMenu}>
-            <summary title={w.chatId ? '查看此对话的模型与授权' : '查看新对话的默认模型'}>{model?.model_label ?? route ?? '模型连接中'}<ChevronDown size={14}/></summary>
+            <summary title={w.chatId ? '查看此对话的模型与授权' : '查看新对话的默认模型'}>{offline ? '离线体验' : '模型与授权'}<ChevronDown size={14}/></summary>
             <div className={styles.modelPopover}>
-              <strong>{w.chatId ? '当前对话模型' : '新对话默认模型'}</strong>
+              <strong>{offline ? '当前为离线体验' : w.chatId ? '当前对话模型' : '新对话默认模型'}</strong>
+              {!offline && <p>{model?.model_label ?? route ?? '模型连接中'}</p>}
               <p>提供方：{model?.provider_label ?? route ?? '尚未读取模型'}{model?.reasoning === 'high' && ' · 推理强度高'}</p>
               {model && !model.selectable && <p>{model.reason}</p>}
               {w.chat && route !== 'fixture' && <p>{w.assistantConsentRecorded
@@ -315,9 +343,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
         </div>
       </form>
     </aside>
-    <button ref={launcher} inert={open} className={`assistant-fab ${open ? 'assistant-fab-hidden' : ''}`} tabIndex={open ? -1 : 0}
-      aria-hidden={open} onClick={() => onOpenChange(true)} aria-label={ASSISTANT_LAUNCHER_LABEL} aria-expanded={open} aria-controls="agent-chat-panel">
-      <CompanionArt avatar={avatar} className="assistant-launcher-avatar"/><span>{ASSISTANT_LAUNCHER_LABEL}</span>
-    </button>
+    {launcherSlot ? createPortal(launcherButton, launcherSlot) : launcherButton}
   </>
 }

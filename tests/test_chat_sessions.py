@@ -430,3 +430,41 @@ def test_stop_request_survives_a_failing_model_call_and_restart(tmp_path):
     assert resumed["status"] == "stopped"
     assert resumed["pending"] == []
     assert not any(message["type"] == "tool" for message in resumed["messages"])
+
+
+@pytest.mark.parametrize("greeting", ["hi", "你好", "如何开始准备申请？", "I want help"])
+def test_offline_greeting_explains_limits_and_starting_flow_without_actions(tmp_path, greeting):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    view = service.send(identifier, greeting)
+    assert [message["type"] for message in view["messages"]] == ["human", "ai"]
+    reply = view["messages"][-1]["data"]["content"]
+    assert "离线体验" in reply
+    assert "查看已保存的申请" in reply
+    assert "探索页面" in reply
+    assert "不会调用云端模型或查询最新招生信息" in reply
+    assert "Commands:" not in reply and "[fixture]" not in reply
+    assert view["selected_application_id"] is None
+    assert service.applications.list() == []
+
+
+def test_chinese_offline_starters_use_existing_tools_and_preserve_selection(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    empty = service.send(identifier, "查看已保存的申请")
+    assert empty["messages"][-2]["data"]["name"] == "list_applications"
+    assert "还没有保存的申请" in empty["messages"][-1]["data"]["content"]
+    service.send(identifier, f"inspect {URL} --provisional")
+    saved = service.send(identifier, "确认保存申请")
+    application_id = saved["selected_application_id"]
+    assert application_id
+    assert "已保存申请" in saved["messages"][-1]["data"]["content"]
+    listed = service.send(identifier, "查看已保存的申请")
+    assert listed["selected_application_id"] == application_id
+    rows = json.loads(listed["messages"][-2]["data"]["content"])["data"]["applications"]
+    assert [row["application_id"] for row in rows] == [application_id]
+    assert rows[0]["target"]["programme"] in listed["messages"][-1]["data"]["content"]
+    status = service.send(identifier, "查看当前申请进度")
+    assert status["messages"][-2]["data"]["name"] == "get_application_status"
+    assert status["selected_application_id"] == application_id
+    assert len(service.applications.list()) == 1

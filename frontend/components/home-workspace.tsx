@@ -89,20 +89,20 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
       : []
   }).sort((a,b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt)).slice(0,2)
   const steps = [
-    {title:'找到方向', detail:'梳理背景与偏好', open:()=>onNavigate('我的资料'), icon:UserRound},
-    {title:'探索与收藏', detail:savedCount ? `${savedCount} 个已收藏条目` : '查找感兴趣的项目', open:()=>onNavigate('探索'), icon:Compass},
-    {title:'建立申请', detail:w.applications.length ? `${w.applications.length} 份已保存申请` : '确认课程与入学时间', open:()=>onOpenApplication('records'), icon:GraduationCap},
-    {title:'整理材料', detail:w.documents.length ? `${w.documents.length} 份本地原件` : '盘点材料与待补项', open:()=>onNavigate('文档'), icon:Files},
-    {title:'核对下一步', detail:'核查要求与待办', open:()=>onOpenApplication('plan',applicationId), icon:FileCheck2},
+    {title:'找到方向', detail:'填写学位和入学季', open:()=>onNavigate('我的资料'), icon:UserRound},
+    {title:'探索与收藏', detail:savedCount ? `${savedCount} 个已收藏条目` : '收藏想申请的项目', open:()=>openDestination(''), icon:Compass},
+    {title:'建立申请', detail:w.applications.length ? `${w.applications.length} 份已保存申请` : '核对项目与入学季', open:()=>onOpenApplication('records'), icon:GraduationCap},
+    {title:'整理材料', detail:w.documents.length ? `${w.documents.length} 份本地原件` : '上传成绩单等原件', open:()=>onNavigate('文档'), icon:Files},
+    {title:'核对下一步', detail:'查看还缺哪些材料', open:()=>onOpenApplication('plan',applicationId), icon:FileCheck2},
   ]
 
   return <div className="home-dashboard">
     <div className="dashboard content-wrap">
       <section className="home-hero">
         <div className="home-hero-copy">
-          <h1>你的下一站，<br/>从这里出发。</h1>
-          <p>先找到感兴趣的大学，再一步步准备申请。</p>
-          <button className="primary-button" onClick={()=>onNavigate('探索')}>探索大学 <ArrowRight size={18}/></button>
+          <h1>想去哪所大学？</h1>
+          <p>逛逛校园，看看各校有哪些专业，再去官网核对入学要求。</p>
+          <button className="primary-button" onClick={()=>openDestination('')}>探索大学 <ArrowRight size={18}/></button>
         </div>
         <div className="home-hero-artwork" aria-hidden="true">
           <img src="/illustrations/campus-autumn-background.webp" width={1440} height={480} alt="" className="home-campus-art"/>
@@ -113,14 +113,13 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
       <div className="home-maps">
         <section className="journey-section" aria-label="申请旅程地图">
           <div className="home-section-heading">
-            <div><h2>申请旅程</h2><p>从适合你的阶段开始。</p></div>
+            <div><h2>申请旅程</h2></div>
             <button className="text-action" onClick={()=>onNavigate('收藏')}>我的收藏</button>
           </div>
           <div className="journey-landscape">
             <svg className="journey-trail" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
               <path d="M100 44 C200 44 200 29 300 29 S400 44 500 44 S600 29 700 29 S800 44 900 44" vectorEffect="non-scaling-stroke"/>
             </svg>
-            <img className="journey-companion" src={avatarSource(avatar,'working')} alt=""/>
             <ol className="journey-stops" role="list">{steps.map(({title,detail,open,icon:Icon})=><li key={title}>
               <button onClick={open}>
                 <span className="journey-stop-icon"><Icon size={18} aria-hidden="true"/></span>
@@ -164,14 +163,20 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
               <small className="destination-map-note">区域示意</small>
             </div>
             <div className="destination-countries">
-              <div className="destination-country-heading" aria-live="polite"><h3>{region.label}</h3><span>国家与地区</span></div>
-              <div className="destination-country-grid">{region.countries.map(country=>{
-                const count = countryCounts.get(country) ?? 0
-                return <button key={country} disabled={!count} aria-current={destinationSelection.country === country ? 'true' : undefined} onClick={()=>openDestination(country)}>
-                  <span>{countryNames[country] || country}</span><small>{count} 所大学</small>
-                </button>
-              })}</div>
-              <small>各校的项目与资助收录范围见官方目录。</small>
+              <div className="destination-country-heading">
+                <img className="destination-guide" src={avatarSource(avatar,'portrait')} width={44} height={44} alt=""/>
+                <div><h3 aria-live="polite">{region.label}</h3><p>选一个目的地，查看当地大学。</p></div>
+              </div>
+              <div className="destination-lists">{regions.map(item =>
+                <div key={item.id} className="destination-country-grid" inert={item.id !== region.id} aria-hidden={item.id !== region.id}>
+                  {item.countries.map(country=>{
+                    const count = countryCounts.get(country) ?? 0
+                    return <button key={country} disabled={!count} aria-current={destinationSelection.country === country ? 'true' : undefined} onClick={()=>openDestination(country)}>
+                      <span>{countryNames[country] || country}</span><small>{count} 所大学</small>
+                    </button>
+                  })}
+                </div>
+              )}</div>
             </div>
           </div>
         </section>

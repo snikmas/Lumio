@@ -21,7 +21,7 @@ test('Home A keeps five journey captions and usable destination controls at wide
     const bootstrap = await context.request.get(`${origin}/api/bootstrap`)
     assert.equal((await bootstrap.json()).data.mode, 'fixture')
     const page = await context.newPage()
-    for (const [width, docked] of [[1440,false], [1280,true], [320,false]]) {
+    for (const [width, docked] of [[1440,false], [1280,true], [1094,false], [760,false], [390,false], [320,false]]) {
       await page.setViewportSize({width, height: 950})
       await page.goto(origin)
       await page.getByRole('button', {name: /欧洲，[1-9]\d* 所已收录大学/}).waitFor()
@@ -48,12 +48,18 @@ test('Home A keeps five journey captions and usable destination controls at wide
       const map = await destination.locator('.destination-map').boundingBox()
       const countries = await destination.locator('.destination-countries').boundingBox()
       assert(map && countries)
-      if (width === 320) assert(map.y + map.height <= countries.y)
+      if (width <= 390) assert(map.y + map.height <= countries.y)
       else assert(map.x + map.width <= countries.x)
-      if (width === 1440) {
-        const launcherRect = await launcher.boundingBox()
-        const destinationRect = await destination.boundingBox()
-        assert(launcherRect && destinationRect && destinationRect.x + destinationRect.width < launcherRect.x)
+      const geometry = () => destination.locator('.destination-map,.map-region,.destination-countries').evaluateAll(elements =>
+        elements.map(el => {
+          const box = el.getBoundingClientRect()
+          return [box.left + scrollX,box.top + scrollY,box.width,box.height].map(Math.round)
+        }))
+      const initialGeometry = await geometry()
+      for (const label of ['北美', '亚洲', '大洋洲', '欧洲']) {
+        const marker = destination.getByRole('button', {name: new RegExp('^' + label + '，')})
+        await marker.click()
+        assert.deepEqual(await geometry(), initialGeometry, label + ' shifted at width ' + width)
       }
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
 
@@ -86,9 +92,23 @@ test('Home A keeps five journey captions and usable destination controls at wide
       assert.equal(locations.length, expectedCards)
       assert(locations.every(location => location.endsWith('加拿大')))
 
+      if (width === 1094) {
+        const card = page.locator('.university-card-open').first()
+        await card.click()
+        const back = page.getByRole('button', {name: '返回大学列表', exact: true})
+        await back.click()
+        await card.waitFor()
+        assert.equal(await page.locator('.filter-grid select').first().inputValue(), 'Canada')
+        await card.click()
+        await back.waitFor()
+        await goHome(page)
+        await page.getByRole('button', {name: '探索大学', exact: true}).click()
+        await page.waitForFunction(count => document.querySelectorAll('.university-card').length > count, expectedCards)
+        assert.equal(await page.locator('.filter-grid select').first().inputValue(), '')
+      }
       await goHome(page)
       assert.equal(await northAmerica.getAttribute('aria-pressed'), 'true')
-      assert.equal(await canada.getAttribute('aria-current'), 'true')
+      assert.equal(await canada.getAttribute('aria-current'), width === 1094 ? null : 'true')
       await destination.getByRole('button', {name: /浏览全部/}).click()
       await page.waitForFunction(() => document.querySelector('.filter-grid select')?.value === '')
       await goHome(page)

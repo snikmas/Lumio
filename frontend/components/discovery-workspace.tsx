@@ -242,7 +242,7 @@ function CatalogueFiltersPanel({model, entries, shortlist = false}: {model: Disc
 }
 
 function UniversityCard({university, programmeCount, onOpen}: {university: University; programmeCount: number; onOpen: (id: string, target: HTMLElement) => void}) {
-  return <article className="university-card">
+  return <article className={`university-card ${styles.photoCard}`}>
     <div className={`university-card-open ${styles.cardFrame}`}>
       <UniversityVisual university={university}/>
       <div className={`university-card-body ${styles.cardBody}`}>
@@ -266,19 +266,22 @@ function UniversityDetail({university, model}: {university: University; model: D
   const awards = items.filter(item => item.kind === 'scholarship')
   return <>
     <section className={`university-profile ${styles.universityProfile}`}>
-      <div>
-        <h1 tabIndex={-1} data-catalogue-title>{university.name}</h1>
-        {university.name_zh && <p>{university.name_zh}</p>}
-        <div className="university-summary">
-          <p className={styles.campusLocation}>{university.city && `${university.city} · `}{countryLabel(university.country)}</p>
-          <div className={`action-row ${styles.campusLinks}`}>
-            {university.programme_directory_url && <a href={university.programme_directory_url} target="_blank" rel="noreferrer">官方课程信息</a>}
-            {university.funding_directory_url && <a href={university.funding_directory_url} target="_blank" rel="noreferrer">官方资助信息</a>}
-          </div>
-          <details><summary>收录范围 · 核对日期 {checkDate(university.checked_at)}</summary><p>{university.coverage_note}</p></details>
+      <div className={styles.campusHero}>
+        <UniversityVisual key={university.university_id} university={university} eager/>
+        <div className={styles.campusHeroBody}>
+          <p className={styles.campusLocation}><MapPin aria-hidden size={16}/>{university.city && `${university.city} · `}{countryLabel(university.country)}</p>
+          <h1 tabIndex={-1} data-catalogue-title>{university.name}</h1>
+          {university.name_zh && <p className={styles.campusChineseName}>{university.name_zh}</p>}
         </div>
       </div>
-      <div className="university-profile-media"><UniversityVisual university={university}/><UniversityImageCredit university={university}/></div>
+      <UniversityImageCredit university={university}/>
+      <div className={styles.campusSummary}>
+        <div className={`action-row ${styles.campusLinks}`}>
+          {university.programme_directory_url && <a href={university.programme_directory_url} target="_blank" rel="noreferrer">官方课程信息 <ExternalLink aria-hidden size={14}/></a>}
+          {university.funding_directory_url && <a href={university.funding_directory_url} target="_blank" rel="noreferrer">官方资助信息 <ExternalLink aria-hidden size={14}/></a>}
+        </div>
+        <details><summary>收录范围 · 核对日期 {checkDate(university.checked_at)}</summary><p>{university.coverage_note}</p></details>
+      </div>
     </section>
     <div className={styles.campusSections}>
       <section className={styles.itemSection}>
@@ -533,13 +536,13 @@ function NoteEditor({item, blocked, onSave}: {item: SavedItem; blocked: boolean;
   </details>
 }
 
-function UniversityVisual({university}: {university: University}) {
+function UniversityVisual({university, eager = false}: {university: University; eager?: boolean}) {
   const [failed, setFailed] = useState<string | null>(null)
   const media = universityMedia[university.university_id]
   const photograph = media?.image && failed !== media.image ? media.image : undefined
   const initials = university.name.split(/\s+/).filter(word => !['of', 'the', 'and'].includes(word.toLowerCase())).slice(0, 3).map(word => word[0]).join('')
-  return <div className={`university-visual ${photograph ? 'has-photo' : 'university-visual-fallback'}`}>
-    <img src={photograph || '/illustrations/world-land.svg'} alt={photograph ? media?.imageAlt || university.name : ''} onError={() => {if (photograph) setFailed(photograph)}} loading="lazy"/>
+  return <div className={`university-visual ${styles.campusVisual} ${photograph ? 'has-photo' : 'university-visual-fallback'}`}>
+    <img src={photograph || '/illustrations/world-land.svg'} alt={photograph ? media?.imageAlt || university.name : ''} onError={() => {if (photograph) setFailed(photograph)}} loading={eager ? 'eager' : 'lazy'}/>
     {!photograph && <><span className="university-cover-country">{countryLabel(university.country)}</span><span className="university-initials" aria-hidden>{initials}</span><small>暂无校园照片</small></>}
   </div>
 }
@@ -547,7 +550,7 @@ function UniversityVisual({university}: {university: University}) {
 function UniversityImageCredit({university}: {university: University}) {
   const media = universityMedia[university.university_id]
   if (!media?.image) return null
-  return <details className="university-image-credit"><summary>图片来源与许可</summary><p>
+  return <details className={`university-image-credit ${styles.imageCredit}`}><summary>图片来源与许可</summary><p>
     <a href={media.creatorUrl || media.sourceUrl} target="_blank" rel="noreferrer">{media.credit || '图片作者'}</a> · <a href={media.sourceUrl} target="_blank" rel="noreferrer">原始图片</a>
     {media.licenseUrl && <> · <a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.license}</a></>}
   </p></details>

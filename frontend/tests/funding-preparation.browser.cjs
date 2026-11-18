@@ -16,12 +16,14 @@ const panel = page => page.getByRole('region', {name: '资助申请准备'})
 const handoff = page => panel(page).getByRole('link', {name: '打开官方申请公告（新标签页）'})
 const title = app => `${app.application.draft.target.institution} · ${app.application.draft.target.programme}`
 
-function fixture() {
+function fixture({bookmarked = false} = {}) {
   const snapshot = structuredClone(award)
   Object.assign(snapshot, {opportunity_id: id, university_id: null, name: 'Synthetic independent funding'})
   Object.assign(snapshot.catalogue, {scope: 'multi_university', requirements: [{requirement_id: requirementId, text: 'Saved certified transcript requirement', document_kind: 'transcript', evidence_ids: []}]})
-  const base = workspaceFixture({applications: [firstApplication, secondApplication]})
-  return {base, snapshot, current: structuredClone(snapshot), status: 'current', fail: false, hold: null, writes: [], record: {
+  const base = workspaceFixture({
+    applications: [firstApplication, secondApplication], bookmarks: bookmarked ? [snapshot] : [],
+  })
+  return {base, snapshot, current: structuredClone(snapshot), status: 'current', programmeCapability: false, fail: false, hold: null, writes: [], record: {
     funding_preparation_id: '10000000-0000-4000-8000-000000000009', revision: 3, snapshot,
     handoff_url: source, reviewed_requirement_ids: [requirementId],
     document_links: [{requirement_id: requirementId, document_id: document.document_id, document_version: 1}],
@@ -40,8 +42,8 @@ async function visit(state, run) {
       if (url.origin !== origin) return route.abort()
       if (!path.startsWith('/api/')) return route.continue()
       const success = data => route.fulfill({json: {ok: true, data}})
-      if (path === '/api/catalogue') return success({entries: state.current ? [state.current] : [], next_offset: null, preparation_by_id: {}})
-      if (path === '/api/saved') return success([])
+      if (path === '/api/catalogue') return success({entries: state.current ? [state.current] : [], next_offset: null,
+        preparation_by_id: state.programmeCapability ? {[id]: {available: true, intake: 'Different edition'}} : {}})
       if (path === '/api/documents') return success([document])
       if (path === '/api/deadline-notifications') return success({items: [], unread_count: 0, watched_saved_ids: [], quiet_now: false,
         settings: {timezone: 'Asia/Shanghai', quiet_hours_start: null, quiet_hours_end: null, urgent_override: false}})
@@ -60,6 +62,9 @@ async function visit(state, run) {
     const page = await context.newPage()
     page.setDefaultTimeout(7000)
     page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => {
+      if (message.type() === 'error' && message.text().includes('Encountered two children with the same key')) errors.push(message.text())
+    })
     await page.goto(origin)
     await page.getByText('离线样例', {exact: true}).waitFor()
     await run(page)
@@ -76,6 +81,28 @@ async function openFunding(page) {
   await panel(page).getByText('准备记录编号', {exact: false}).waitFor()
 }
 
+test('bookmarked funding detail retains its opened preparation when refreshed', options, async () => {
+  const state = fixture({bookmarked: true})
+  await visit(state, async page => {
+    await page.evaluate(id => sessionStorage.setItem('lumio-catalogue-view:explore', JSON.stringify({selected: id})), id)
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await page.reload()
+      await nav(page, '探索').click()
+      await page.locator('.opportunity-detail summary').filter({hasText: /^个人备注$/}).waitFor()
+      await button(panel(page), '继续准备这项资助').click()
+      await handoff(page).waitFor()
+      let release
+      state.hold = new Promise(resolve => { release = resolve })
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      await handoff(page).waitFor({state: 'hidden'})
+      release()
+      state.hold = null
+      await handoff(page).waitFor()
+      assert.equal(await panel(page).getByRole('checkbox').isChecked(), true)
+    }
+  })
+})
+
 for (const status of ['changed', 'stale', 'unavailable']) {
   test(`${status} funding keeps original checklist and document while preserving prior application selection`, options, async () => {
     const state = fixture()
@@ -84,12 +111,21 @@ for (const status of ['changed', 'stale', 'unavailable']) {
     Object.assign(state.current, {kind: 'programme'})
     state.current.target.intake = 'Different edition'
     state.current.catalogue.scope = 'programme'
+    state.programmeCapability = status === 'changed'
     await visit(state, async page => {
       await nav(page, '申请').click()
       await page.getByRole('heading', {name: title(firstApplication), exact: true}).waitFor()
       await button(page, '计划与下一步').click()
-      await openFunding(page)
+      if (status === 'changed') {
+        // Restore a funding reminder's explicit preparing selection against a reclassified
+        // current entry whose ordinary programme capability is positively available.
+        await page.evaluate(id => sessionStorage.setItem('lumio-catalogue-view:explore', JSON.stringify({selected: id, preparing: id})), id)
+        await nav(page, '探索').click()
+        await panel(page).getByText('准备记录编号', {exact: false}).waitFor()
+      } else await openFunding(page)
       await panel(page).getByRole('alert').waitFor()
+      assert.equal(await button(page, '开始准备这个项目').count(), 0)
+      assert.equal(await page.locator('.preparation-panel').count(), 0)
       assert.match(await panel(page).textContent(), /原记录已复核 1 \/ 1/)
       const checkbox = panel(page).getByRole('checkbox', {name: 'Saved certified transcript requirement'})
       assert.equal(await checkbox.isChecked(), true)

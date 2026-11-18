@@ -22,7 +22,7 @@ export function DraftDetails({draft}: {draft: Draft}) {
   </section>
 }
 
-export function PreparationPanel({workspace: w, openApplication, preset}: {workspace: Workspace; openApplication: () => void; preset?: {source_url: string; intake: string; opportunity_id?: string}}) {
+export function PreparationPanel({workspace: w, openApplication, preset}: {workspace: Workspace; openApplication: () => void; preset?: {source_url: string; intake: string; intake_note?: string | null; opportunity_id?: string}}) {
   const [url, setUrl] = useState('')
   const [intake, setIntake] = useState('')
   const [provisional, setProvisional] = useState(false)
@@ -41,6 +41,7 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void w.enqueueResearch({source_url:url, intake:intake || null, allow_provisional:provisional}, preset?.opportunity_id)}}>
       <label>官方项目链接<input type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
       <label>入学时间<input value={intake} onChange={event => setIntake(event.target.value)} placeholder="September 2027"/></label>
+      {preset?.intake_note && <p className="section-description">目录时间范围：{preset.intake_note}。请填写你的入学时间；留空会先询问，不会替你选择。</p>}
       <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>入学时间未定，先做暂定探索</label>
       <button className="primary-button" disabled={blocked}>研究项目要求 <ArrowRight size={15}/></button>
     </form>

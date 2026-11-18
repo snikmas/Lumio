@@ -28,6 +28,7 @@ if __name__ == "__main__":
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--port", type=int, default=8797)
     parser.add_argument("--frontend-port", type=int, default=3057)
+    parser.add_argument("--source-host", action="append", help="Synthetic catalogue form host")
     args = parser.parse_args()
     if args.workspace.exists() or not args.workspace.resolve().is_relative_to(Path("/tmp")):
         parser.error("Use a new, nonexistent /tmp workspace for synthetic acceptance.")
@@ -35,7 +36,7 @@ if __name__ == "__main__":
         create_chat_runtime(
             workspace=args.workspace,
             provider="codex-subscription-sol",
-            source_hosts=["example.edu"],
+            source_hosts=args.source_host or ["example.edu"],
         )
     )
     app = create_browser_app(

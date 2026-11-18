@@ -148,15 +148,25 @@ def test_runtime_capability_uses_selected_host_even_when_first_record_is_enabled
     )
     service = DiscoveryService(workspace)
     assert service.preparation_capability(PROGRAMME_ID)["available"]
+    assert service.preparation_capability(PROGRAMME_ID)["reason"] is None
     other = next(
         row for row in service.search(kind="programme") if row.university_id != UNIVERSITY_ID
     )
     assert not service.preparation_capability(other.opportunity_id)["available"]
+    assert service.preparation_capability(other.opportunity_id)["reason"] == (
+        "The programme's official source host is not enabled for this runtime."
+    )
     assert not service.preparation_capability()["available"]
     with pytest.raises(ChatError, match="no longer"):
         service.preparation_capability(uuid4())
     workspace.chat.route = "fixture"
-    assert not service.preparation_capability(PROGRAMME_ID)["available"]
+    listing = service.listing(kind="programme", limit=100)
+    for hint in (listing["preparation"], listing["preparation_by_id"][str(PROGRAMME_ID)]):
+        assert hint["mode"] == "fixture"
+        assert hint["available"] is False
+        assert hint["reason"] == (
+            "离线样例模式无法研究目录中的真实项目。可在「探索」的「手动准备」中试用标注的样例。"
+        )
 
 
 def test_linked_award_filters_match_same_record_and_include_its_programme(tmp_path):

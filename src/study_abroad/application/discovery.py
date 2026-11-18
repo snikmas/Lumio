@@ -174,8 +174,7 @@ class DiscoveryService:
             "reason": None
             if available
             else (
-                "Sample mode cannot research these maintained programme records. "
-                "Use the explicitly labelled sample journey."
+                "离线样例模式无法研究目录中的真实项目。可在「探索」的「手动准备」中试用标注的样例。"
                 if fixture
                 else "The programme's official source host is not enabled for this runtime."
             ),

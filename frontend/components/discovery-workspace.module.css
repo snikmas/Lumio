@@ -572,3 +572,101 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.recordHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px clamp(16px, 3cqi, 36px);
+  padding-block: 12px 20px;
+  border-block-end: 1px solid var(--border);
+}
+
+.recordIntro {
+  flex: 1 1 320px;
+  min-inline-size: 0;
+}
+
+.recordIntro h1 {
+  margin-block: 8px 12px;
+  font: 650 clamp(1.8rem, 4cqi, 2.85rem) / 1.15 var(--display-font);
+  text-wrap: balance;
+}
+
+.recordMeta {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.recordPhoto {
+  flex: 0 1 200px;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.recordPhotoFrame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 9;
+}
+
+.recordPhotoFrame .campusVisual::after {
+  display: none;
+}
+
+.detailActions {
+  margin-block-start: 16px;
+}
+
+@container workspace (max-width: 560px) {
+  .recordPhoto {
+    flex: 1 1 100%;
+  }
+
+  .recordPhotoFrame {
+    max-block-size: 130px;
+    inline-size: 100%;
+  }
+}
+
+.feeList {
+  padding-inline: clamp(12px, 2cqi, 24px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.feeList > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-block: 14px;
+}
+
+.feeList > div + div {
+  border-block-start: 1px solid var(--border);
+}
+
+.feeList dt {
+  font-weight: 600;
+}
+
+.feeList dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.feeList dd:last-child {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+@container workspace (max-width: 500px) {
+  .feeList > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

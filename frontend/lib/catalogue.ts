@@ -3,7 +3,7 @@ import type {Evidence, Target} from './workspace-api'
 
 type Money = {amount: string | null; currency: string}
 type SourcedDeadline = {label: string; source_text: string; date: string | null; time: string | null; timezone: string | null; applicable_scope: string; evidence_ids: string[]}
-type Fee = {description: string; money: Money; period: string; note: string; academic_year?: string | null}
+type Fee = {evidence_state?: string; description: string; money: Money; period: string; note: string; academic_year?: string | null}
 type Benefit = {description: string; money?: Money | null; tuition_percent?: string | null; period?: string}
 export type CatalogueRequirement = {requirement_id: string; text: string; evidence_ids: string[]; document_kind: string | null; applicable_scope?: string}
 
@@ -130,7 +130,11 @@ export function formatMoney(money: Money) {
 }
 
 export function feeTerms(fee: Fee) {
-  return [formatMoney(fee.money), periodLabels[fee.period] || fee.period || unknown, fee.academic_year].filter(Boolean).join(' · ')
+  // Unavailable estimates can carry a placeholder billing period in saved records.
+  const period = fee.money.amount == null && fee.evidence_state === 'unavailable'
+    ? null
+    : periodLabels[fee.period] || fee.period || unknown
+  return [formatMoney(fee.money), period, fee.academic_year].filter(Boolean).join(' · ')
 }
 
 export function benefitTerms(benefit: Benefit) {

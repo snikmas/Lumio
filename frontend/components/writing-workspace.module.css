@@ -19,7 +19,8 @@
 
 .pageHeader h1 {
   margin: 0;
-  font-size: 1.875rem;
+  font-family: var(--display-font);
+  font-size: clamp(1.875rem, 3.6cqi, 2.625rem);
   line-height: 1.25;
   font-weight: 640;
 }

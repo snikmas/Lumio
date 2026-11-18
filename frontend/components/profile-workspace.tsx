@@ -185,7 +185,7 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
   const selectedSchool = schoolId ? findSchool(schoolId) : undefined
   const selectedMajor = priorMajorId ? findPriorMajor(priorMajorId) : undefined
 
-  return <div className="page-content profile-content">
+  return <div className={`page-content profile-content ${styles.profile}`}>
     <Heading title="我的资料" description="记录你的背景与学习方向。所有字段均为选填。"/>
     {external && <section className="connection-notice" aria-label="资料更新冲突">
       <p role="status">助手或其他窗口已更新已保存资料。你的未保存修改仍保留，请核对后再保存。</p>
@@ -268,7 +268,7 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
         </fieldset>
         <fieldset disabled={inputsBlocked}>
           <legend>预算（选填）</legend>
-          <label className="inline-label">
+          <label className={styles.budgetToggle}>
             <input type="checkbox" checked={fields.budget !== null} onChange={event => edit('budget',
               event.target.checked ? {amount: '', currency: 'CNY', period: 'year'} : null)}/>
             记录预算
@@ -348,7 +348,7 @@ function ProfileDocuments({workspace: w, profile, reloading, onProfile}: {
     })
   }
 
-  return <section className="profile-documents">
+  return <section className={`profile-documents ${styles.documents}`}>
     <h2>关联资料原件</h2>
     <p>通过文档库保存原件。请手动填写表单中的资料。</p>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void upload()}}>

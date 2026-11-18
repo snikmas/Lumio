@@ -456,3 +456,25 @@ test('browsing other universities preserves the explicitly prepared programme an
     assert.equal(titles.size, 2)
   })
 })
+
+
+test('first-use prompts explain general scope and prepare an editable draft before consent', options, async () => {
+  await withAssistant(async (page, api) => {
+    await page.goto('/')
+    await openAssistant(page)
+    const panel = assistant(page)
+    await panel.getByRole('heading', {name: '你好，我是小渡', exact: true}).waitFor()
+    await panel.getByText('通用咨询', {exact: true}).waitFor()
+    await panel.getByText('可以聊选校与申请规划。要处理具体申请，请先明确选择目标。', {exact: true}).waitFor()
+    const writes = observeWrites(page)
+    await button(panel, '帮我规划选校').click()
+    assert.equal(await input(page).inputValue(), '我想规划留学申请，请先问我需要了解哪些背景信息。')
+    assert.equal(await input(page).evaluate(element => element === document.activeElement), true)
+    assert.deepEqual(writes, [], 'a live starter only drafts text; it never sends or grants consent')
+    assert.equal(await selectedChat(page), null)
+    assert.equal(await panel.getByText('新对话默认模型', {exact: true}).isVisible(), false)
+    await panel.locator('summary').filter({hasText: '模型与授权'}).click()
+    await panel.getByText('新对话默认模型', {exact: true}).waitFor()
+    assert.deepEqual(await callsFor(api, await input(page).inputValue()), [])
+  })
+})

@@ -104,28 +104,151 @@
   margin-top: 14px;
 }
 
-.cardFrame:global(.university-card-open) {
+.photoCard:global(.university-card) {
+  background: var(--card);
+}
+
+.cardFrame:global(.university-card-open),
+.campusHero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #203e35;
+  color: #fff;
+}
+
+.cardFrame:global(.university-card-open) {
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: 370px;
 }
 
-.cardBody {
-  flex: 1;
+.cardFrame:focus-within {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
 }
 
-.cardOpen {
+.campusVisual:global(.university-visual) {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+  inline-size: 100%;
+  z-index: -1;
+  background: #203e35;
+}
+
+.campusVisual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #10271b0a 0%, #10271b18 25%, #0c211ace 55%, #0c211af5 100%);
+}
+
+.campusVisual > img {
+  object-position: center 40%;
+}
+
+/* Keep the tops of the narrow landmark photographs in view. */
+.campusVisual > img[src$="auckland.jpg"],
+.campusVisual > img[src$="leeds.jpg"],
+.campusVisual > img[src$="bristol.jpg"] {
+  object-position: center 28%;
+}
+
+.campusVisual:global(.university-visual-fallback) > img {
+  opacity: 0.22;
+  object-position: center;
+}
+
+.campusVisual :global(.university-cover-country) {
+  display: none;
+}
+
+.campusVisual :global(.university-initials) {
+  inset: 20px auto auto 20px;
+  background: #ffffff1f;
+  border-color: #ffffff61;
+  color: #fff;
+  box-shadow: none;
+}
+
+.campusVisual > small {
+  inset: 24px 18px auto auto;
+  z-index: 1;
+  background: #0c211acc;
+  color: #fff;
+}
+
+.cardBody:global(.university-card-body) {
+  flex: 0 0 auto;
+  min-block-size: 0;
+  padding: 24px 22px 18px;
+  overflow-wrap: anywhere;
+}
+
+.cardBody :global(.university-location),
+.cardBody > p {
+  color: #f0f5f1;
+}
+
+.cardBody h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin-block: 12px 7px;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.cardBody :global(.university-card-counts) {
+  gap: 5px 12px;
+  margin-block: 18px 12px;
+  color: #f0f5f1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cardBody :global(.university-card-counts) span {
+  padding: 0;
+  background: none;
+}
+
+.cardOpen:global(.university-card-footer) {
   display: flex;
   min-block-size: 44px;
   width: 100%;
   flex: 0 0 auto;
   padding: 10px 0 0;
+  color: #fff;
+  border-color: #ffffff4d;
 }
 
 .cardOpen::after {
   content: "";
   position: absolute;
   inset: 0;
+}
+
+.imageCredit:global(.university-image-credit) {
+  padding: 0 16px;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+.imageCredit > summary {
+  cursor: pointer;
+  min-block-size: 40px;
+  align-content: center;
+}
+
+.imageCredit p {
+  margin-block: 0 10px;
+  line-height: 1.8;
+}
+
+.imageCredit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .campusPage :global(.back-to-results) {
@@ -306,47 +429,108 @@
 }
 
 .universityProfile:global(.university-profile) {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px 24px;
+  display: block;
   padding-block: 0 12px;
-  align-items: start;
   overflow-wrap: anywhere;
 }
 
-.universityProfile h1 {
-  font-size: clamp(24px, 4vw, 32px);
-  line-height: 1.35;
-  margin: 0 0 4px;
+.campusHero {
+  display: flex;
+  align-items: flex-end;
+  min-block-size: 360px;
+  border-radius: 14px;
 }
 
-.universityProfile :global(.university-profile-media > .university-visual) {
-  block-size: 164px;
+.campusHeroBody {
+  padding: 32px;
+  max-inline-size: 850px;
 }
 
-.universityProfile :global(.university-image-credit) {
-  padding-block-end: 0;
+.campusHeroBody h1 {
+  font-size: clamp(28px, 4.2cqi, 44px);
+  line-height: 1.16;
+  margin-block: 12px 8px;
+  color: #fff;
+  text-wrap: balance;
 }
 
 .campusLocation {
-  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f0f5f1;
   font-size: 14px;
+  margin: 0;
+}
+
+.campusLocation svg {
+  flex-shrink: 0;
+}
+
+.campusChineseName {
+  color: #f0f5f1;
+  font-size: 17px;
+  margin: 0;
+}
+
+.universityProfile .imageCredit {
+  padding-inline: 2px;
+}
+
+.campusSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px 24px;
+  padding-block: 4px 8px;
+}
+
+.campusSummary > details {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.campusSummary summary {
+  min-block-size: 44px;
+  align-content: center;
+  cursor: pointer;
 }
 
 .campusLinks {
   flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: 4px 18px;
 }
 
 .campusLinks a {
   display: inline-flex;
+  gap: 5px;
   align-items: center;
   min-block-size: 44px;
   text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
 }
 
-@container workspace (min-width: 620px) {
-  .universityProfile:global(.university-profile) {
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 29%);
+@container workspace (min-width: 1000px) {
+  .campusHero {
+    min-block-size: 400px;
+  }
+}
+
+@container workspace (max-width: 450px) {
+  .cardFrame:global(.university-card-open) {
+    min-block-size: 350px;
+  }
+
+  .campusHero {
+    min-block-size: 340px;
+  }
+
+  .campusHeroBody {
+    padding: 24px 20px;
   }
 }
 

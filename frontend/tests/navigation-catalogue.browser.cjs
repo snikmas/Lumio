@@ -224,7 +224,7 @@ test('Guide offers one example and one working action at each stage for a new st
       const panel = page.getByRole('tabpanel', {name: stage, exact: true})
       await panel.waitFor()
       assert.equal(await page.getByRole('tabpanel').count(), 1)
-      assert.equal(await panel.getByText(/^比如/).count(), 1)
+      assert.match(await panel.getByRole('heading', {level: 2}).innerText(), /[？吗]$/)
       assert.equal(await panel.getByRole('button').count(), 1)
       await button(panel, action).click()
       await ready[destination].waitFor()

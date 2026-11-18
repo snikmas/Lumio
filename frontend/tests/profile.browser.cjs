@@ -168,8 +168,13 @@ test('profile references, custom choices, and structured targets survive save an
   await subject.fill('计算机科学')
   await page.getByRole('option', {name: '计算机科学', exact: true}).click()
   const destination = combo(page, '意向国家或地区')
-  await destination.selectOption('GB')
-  await destination.selectOption('CA')
+  for (const label of ['英国', '加拿大']) {
+    await destination.fill(label)
+    await destination.press('ArrowDown')
+    await destination.press('Enter')
+    assert.equal(await page.getByRole('option', {name: label, exact: true}).getAttribute('aria-selected'), 'true')
+  }
+  await destination.press('Escape')
   const removeCanada = page.getByRole('button', {name: /移除.*加拿大/})
 
   await combo(page, '目标学位').selectOption('master')

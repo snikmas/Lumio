@@ -18,7 +18,11 @@ from uuid import UUID, uuid4
 from pydantic import Field, ValidationError, model_validator
 from sqlalchemy import select
 
-from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
+from study_abroad.application.errors import (
+    ApplicationNotFound,
+    ApplicationStorageError,
+    WorkflowConflict,
+)
 from study_abroad.application.preparation_contracts import ContractModel, InspectProgrammeRequest
 from study_abroad.application.preparation_inspection import prepare_programme
 from study_abroad.application.preparation_recovery import rule_for, safe_error
@@ -125,6 +129,8 @@ class ResearchJob(ContractModel):
     request: InspectProgrammeRequest
     configuration: ResearchConfiguration
     session_policy: dict | None = None
+    dispatch_prepared: bool = False
+    opportunity_id: UUID | None = None
     session_route: str | None = None
     state: Literal[
         "queued",
@@ -337,6 +343,9 @@ class ResearchJobs:
             ),
             last_committed_stage=done[-1] if done else None,
             workflow_phase=workflow.phase,
+            result_application_id=str(workflow.result_application_id)
+            if workflow.result_application_id
+            else None,
             current_workflow_revision=workflow.workflow_revision,
             allowed_actions=["show"]
             + (["cancel"] if job.state in ACTIVE else [])
@@ -375,7 +384,7 @@ class ResearchJobs:
             )
             data["allowed_actions"] = ["show"]
             if workflow.workflow_revision == job.workflow_revision:
-                data["allowed_actions"].append("answer_workflow")
+                data["allowed_actions"].append("answer")
         return {"ok": True, "data": data}
 
     def _can_retry(self, tx, job):
@@ -423,6 +432,10 @@ class ResearchJobs:
         request=None,
         workflow_id=None,
         workflow_revision=None,
+        expected_attempt=None,
+        expected_binding_revision=None,
+        expected_application_version=None,
+        opportunity_id=None,
     ):
         """Validated reusable controls. No operation here dispatches external research."""
         try:
@@ -470,7 +483,10 @@ class ResearchJobs:
                     raise ValueError("Inspection request required")
             with self.repository.transaction(write=operation not in {"list", "show"}) as tx:
                 if operation == "list":
-                    query = select(ResearchJobRow).order_by(ResearchJobRow.job_id)
+                    query = select(ResearchJobRow).order_by(
+                        ResearchJobRow.payload["created_at"].as_string().desc(),
+                        ResearchJobRow.job_id.desc(),
+                    )
                     if chat:
                         query = query.where(ResearchJobRow.chat_id == chat)
                     rows = tx.session.scalars(query.limit(51)).all()
@@ -487,15 +503,26 @@ class ResearchJobs:
                     }
                 if operation == "enqueue":
                     return self._enqueue(
-                        tx, chat, action_id, request, workflow_id, workflow_revision
+                        tx,
+                        chat,
+                        action_id,
+                        request,
+                        workflow_id,
+                        workflow_revision,
+                        expected_binding_revision=expected_binding_revision,
+                        expected_application_version=expected_application_version,
+                        opportunity_id=opportunity_id,
                     )
                 job = self._load(tx, job_id, chat)
                 if operation == "show":
                     return self._status(tx, job)
                 payload = [operation, str(job.job_id)]
+                if expected_attempt is not None:
+                    payload.append(expected_attempt)
                 replay = self._action(tx, job.chat_id, action_id, payload)
                 if replay:
                     return self._status(tx, replay)
+                self._check_attempt(job, expected_attempt)
                 if operation == "cancel":
                     if job.state in ACTIVE:
                         self._interrupt(tx, job, "cancelled", "stopped")
@@ -514,7 +541,19 @@ class ResearchJobs:
                 "job_storage_error", "Job storage could not be accessed; no success confirmed."
             )
 
-    def _enqueue(self, tx, chat, action_id, request, workflow_id, workflow_revision):
+    def _enqueue(
+        self,
+        tx,
+        chat,
+        action_id,
+        request,
+        workflow_id,
+        workflow_revision,
+        *,
+        expected_binding_revision=None,
+        expected_application_version=None,
+        opportunity_id=None,
+    ):
         if self.configuration is None:
             raise PreparationWorkflowError(
                 "configuration_required", "Supply an explicit research configuration."
@@ -538,9 +577,26 @@ class ResearchJobs:
             workflow_revision,
             configuration.model_dump(mode="json"),
         ]
+        if any(
+            value is not None
+            for value in (expected_binding_revision, expected_application_version, opportunity_id)
+        ):
+            payload.append(
+                [
+                    expected_binding_revision,
+                    expected_application_version,
+                    str(opportunity_id) if opportunity_id else None,
+                ]
+            )
         replay = self._action(tx, chat, action_id, payload)
         if replay:
             return self._status(tx, replay)
+        if expected_binding_revision is not None:
+            _, binding = tx.binding(chat)
+            if binding != expected_binding_revision:
+                raise PreparationWorkflowError(
+                    "active_workflow_conflict", "Active task changed; reload before enqueueing."
+                )
         if workflow_id:
             workflow = tx.load(chat, UUID(str(workflow_id)))
             active = tx.active_job(workflow.workflow_id)
@@ -566,6 +622,10 @@ class ResearchJobs:
             version = (
                 tx.application(parsed.application_id).version if parsed.application_id else None
             )
+            if expected_application_version is not None and version != expected_application_version:
+                raise PreparationWorkflowError(
+                    "application_conflict", "Saved application changed before enqueueing."
+                )
             workflow = PreparationWorkflow(
                 workflow_id=uuid4(),
                 chat_id=chat,
@@ -585,6 +645,7 @@ class ResearchJobs:
             request=workflow.request,
             configuration=configuration,
             action_key=action_id,
+            opportunity_id=opportunity_id,
         )
         info = self._session(chat)
         if info:
@@ -635,8 +696,113 @@ class ResearchJobs:
             tx.put_workflow(updated, expected_revision=workflow.workflow_revision)
             job.workflow_revision = updated.workflow_revision
         job.state, job.error_code = state, code
+        job.dispatch_prepared = False
         job.owner_token, job.finished_at = None, now()
         self._put(tx, job)
+
+    @staticmethod
+    def _check_attempt(job, expected):
+        if expected is not None and (type(expected) is not int or expected != job.attempts):
+            raise PreparationWorkflowError(
+                "job_attempt_conflict", "This job has a newer attempt; reload before acting."
+            )
+
+    def answer(
+        self,
+        chat_id,
+        job_id,
+        *,
+        action_id,
+        expected_attempt,
+        workflow_revision,
+        question_revision,
+        answer,
+        expected_binding_revision=None,
+    ):
+        """Validate clarification and commit queued continuation; never dispatch here."""
+        try:
+            chat = UUID(str(chat_id))
+            payload = [
+                "answer",
+                str(job_id),
+                expected_attempt,
+                workflow_revision,
+                question_revision,
+                answer,
+            ]
+            with self.repository.transaction() as tx:
+                replay = self._action(tx, chat, action_id, payload)
+                if replay:
+                    return self._status(tx, replay)
+                job = self._load(tx, job_id, chat)
+                self._check_attempt(job, expected_attempt)
+                self._permission(job)
+                workflow = tx.load(chat, job.workflow_id)
+                active, binding = tx.binding(chat)
+                if (
+                    active is None
+                    or active.workflow_id != job.workflow_id
+                    or (
+                        expected_binding_revision is not None
+                        and binding != expected_binding_revision
+                    )
+                ):
+                    raise PreparationWorkflowError(
+                        "active_workflow_conflict", "Select this exact task before answering."
+                    )
+                if (
+                    job.state != "awaiting_clarification"
+                    or workflow.phase != "awaiting_clarification"
+                    or workflow.workflow_revision != workflow_revision
+                    or workflow.workflow_revision != job.workflow_revision
+                    or workflow.request_revision != job.request_revision
+                    or tx.active_job(job.workflow_id)
+                ):
+                    raise PreparationWorkflowError(
+                        "question_conflict", "The retained question changed; reload it."
+                    )
+                tasks = self.tasks_factory(self.workspace, job.configuration)
+                if policy_identity(tasks, job.configuration) != job.configuration.policy:
+                    raise PreparationWorkflowError(
+                        "refresh_required", "Captured research policy changed."
+                    )
+                request = tasks._answer(
+                    tx, workflow, {"question_revision": question_revision, "answer": answer}
+                )
+                prepared = tasks._prepare_control_dispatch(tx, workflow, request, "answer")
+                tasks._check_dispatch_scope(tx, prepared)
+                if prepared.request.application_id:
+                    tasks.saves._editable(
+                        tx, prepared.request.application_id, prepared.expected_application_version
+                    )
+                continuation = ResearchJob(
+                    job_id=uuid4(),
+                    chat_id=chat,
+                    workflow_id=prepared.workflow_id,
+                    workflow_revision=prepared.workflow_revision,
+                    request_revision=prepared.request_revision,
+                    request=prepared.request,
+                    configuration=job.configuration,
+                    session_route=job.session_route,
+                    session_policy=job.session_policy,
+                    action_key=action_id,
+                    dispatch_prepared=True,
+                    opportunity_id=job.opportunity_id,
+                )
+                self._permission(continuation)
+                self._put(tx, continuation)
+                self._action(tx, chat, action_id, payload, continuation)
+                return self._status(tx, continuation)
+        except PreparationWorkflowError as error:
+            return failure(error.code, str(error))
+        except ApplicationNotFound:
+            return failure("application_not_found", "The saved application was not found.")
+        except WorkflowConflict:
+            return failure("application_conflict", "The saved application changed or is locked.")
+        except (ValidationError, ValueError, TypeError, KeyError):
+            return failure("invalid_arguments", "Clarification arguments failed validation.")
+        except (ApplicationStorageError, OSError):
+            return failure("job_storage_error", "Job storage could not be accessed.")
 
     def _retry_context(self, tx, job):
         if tx.active_job(job.workflow_id):
@@ -673,6 +839,7 @@ class ResearchJobs:
                 stage.status, stage.error_code = "stopped", None
                 tx.put_stage(stage)
         job.attempts += 1
+        job.dispatch_prepared = False
         job.state, job.error_code, job.finished_at, job.owner_token = "queued", None, None, None
         self._put(tx, job)
 
@@ -821,13 +988,19 @@ class ResearchJobs:
                 if current.state != "running" or current.owner_token != token:
                     return self._status(tx, current)
                 workflow = self._validate(tx, current, tasks)
-                workflow = tasks._update_for_dispatch(
-                    tx,
-                    workflow,
-                    workflow.request,
-                    workflow.expected_application_version,
-                    retries=workflow.retry_count + int(workflow.phase != "started"),
-                )
+                if not current.dispatch_prepared:
+                    workflow = tasks._update_for_dispatch(
+                        tx,
+                        workflow,
+                        workflow.request,
+                        workflow.expected_application_version,
+                        retries=workflow.retry_count + int(workflow.phase != "started"),
+                    )
+                elif workflow.phase != "researching":
+                    raise PreparationWorkflowError(
+                        "workflow_conflict", "Prepared dispatch changed."
+                    )
+                current.dispatch_prepared = False
                 current.workflow_revision = workflow.workflow_revision
                 job = current
                 self._put(tx, job)
@@ -901,11 +1074,32 @@ class ResearchJobs:
             for row in rows:
                 self._interrupt(tx, self._load(tx, row.job_id), "cancelled", code)
 
-    def save_preview(self, job_id, *, action_id):
+    def save_preview(
+        self,
+        job_id,
+        *,
+        action_id,
+        chat_id=None,
+        expected_attempt=None,
+        workflow_revision=None,
+        result_ref=None,
+        require_session=False,
+    ):
         """Explicit save delegates to existing preparation controls and version policy."""
         try:
             with self.repository.transaction(write=False) as tx:
-                job = self._load(tx, job_id)
+                job = self._load(tx, job_id, UUID(str(chat_id)) if chat_id is not None else None)
+                self._check_attempt(job, expected_attempt)
+                if require_session:
+                    self._permission(job)
+                if workflow_revision is not None and job.workflow_revision != workflow_revision:
+                    raise PreparationWorkflowError(
+                        "workflow_conflict", "Preview generation changed."
+                    )
+                if result_ref is not None and str(job.result_ref) != str(result_ref):
+                    raise PreparationWorkflowError(
+                        "artifact_unavailable", "Preview identity changed."
+                    )
                 if job.state != "completed":
                     raise PreparationWorkflowError(
                         "preview_required", "Only a completed preview can be saved."
@@ -926,6 +1120,8 @@ class ResearchJobs:
                         "save_not_allowed", "Inspect the current task blocker before saving."
                     )
             tasks = self.tasks_factory(self.workspace, job.configuration)
+            if require_session:
+                tasks.save_permission_check = lambda: self._permission(job)
             if already_saved:
                 return tasks.perform(job.chat_id, "show", {"selector": str(job.workflow_id)})
             activated = tasks.perform(
@@ -941,6 +1137,7 @@ class ResearchJobs:
                 "save",
                 {"workflow_id": str(job.workflow_id), "workflow_revision": revision},
                 action_id="job-save:" + fingerprint([str(job.job_id), action_id]),
+                job_save=True,
             )
         except PreparationWorkflowError as error:
             return failure(error.code, str(error))

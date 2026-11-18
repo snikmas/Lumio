@@ -189,7 +189,7 @@ test('a new chat has no inherited target and keeps its draft through keyboard re
 }))
 
 
-test('view-only saved selection requires explicit confirmation even for the only retained task', {timeout: 45000}, async () => fixturePage(async page => {
+test('legacy retained task still requires explicit selection after browsing a saved application', {timeout: 45000}, async () => fixturePage(async page => {
   await navigate(page, '大学')
   await navigate(page, '打开 Lumio 助手')
   const previousChat = await page.locator('#assistant-chat').inputValue()
@@ -199,9 +199,18 @@ test('view-only saved selection requires explicit confirmation even for the only
     return selected && selected !== previous
   }, previousChat)
   await navigate(page, '收起 Lumio 助手')
-  await page.locator('input[type=url]').fill('https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/')
-  await page.locator('.preparation-form').first().locator('input').nth(1).fill('September 2027')
-  await page.getByRole('button', {name: '研究项目要求'}).click()
+  // Simulate an existing pre-queue task through its retained public API. New UI
+  // research uses explicit job/artifact saves and is covered by research-jobs.browser.cjs.
+  const legacy = await page.evaluate(async () => {
+    const id = sessionStorage.getItem('jingdong-chat-id')
+    const bootstrap = (await (await fetch('/api/bootstrap')).json()).data
+    const chat = (await (await fetch(`/api/chats/${id}`)).json()).data
+    return (await fetch(`/api/chats/${id}/actions`, {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':bootstrap.csrf}, body:JSON.stringify({
+      action_id:crypto.randomUUID(), expected_context:chat.context_revision, operation:'preparation', preparation_operation:'start',
+      arguments:{source_url:'https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/',intake:'September 2027'},
+    })})).json()
+  })
+  assert.equal(legacy.ok, true)
   await page.getByRole('button', {name: '确认保存申请', exact: true}).waitFor()
   await navigate(page, '打开 Lumio 助手')
   await page.locator('.assistant-target').getByText(/Manchester/).waitFor()
@@ -215,13 +224,13 @@ test('view-only saved selection requires explicit confirmation even for the only
   await page.getByText('请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。').waitFor()
   await navigate(page, '收起 Lumio 助手')
   await navigate(page, '大学')
-  const selector = page.locator('.task-selector select')
+  const selector = page.locator('.preparation-panel .task-selector select')
   await selector.locator('option[value=""]').waitFor({state: 'attached'})
   assert.equal(await selector.inputValue(), '')
   assert.equal(await page.getByRole('button', {name: '确认保存申请', exact: true}).isDisabled(), true)
   const taskId = await selector.locator('option').nth(1).getAttribute('value')
   await selector.selectOption(taskId)
-  await page.waitForFunction(() => !document.querySelector('.task-selector select option[value=""]'))
+  await page.waitForFunction(() => !document.querySelector('.preparation-panel .task-selector select option[value=""]'))
   assert.equal(await selector.inputValue(), taskId)
   assert.equal(await page.getByRole('button', {name: '确认保存申请', exact: true}).isDisabled(), false)
 }))

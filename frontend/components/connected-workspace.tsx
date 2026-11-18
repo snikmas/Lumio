@@ -22,7 +22,7 @@ export function DraftDetails({draft}: {draft: Draft}) {
   </section>
 }
 
-export function PreparationPanel({workspace: w, openApplication, preset}: {workspace: Workspace; openApplication: () => void; preset?: {source_url: string; intake: string}}) {
+export function PreparationPanel({workspace: w, openApplication, preset}: {workspace: Workspace; openApplication: () => void; preset?: {source_url: string; intake: string; opportunity_id?: string}}) {
   const [url, setUrl] = useState('')
   const [intake, setIntake] = useState('')
   const [provisional, setProvisional] = useState(false)
@@ -32,12 +32,13 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
   const preview = w.chat?.preparation?.data
   const blocked = w.busy || w.uncertain || w.pendingTurn || !w.chat || (w.connection?.mode === 'live' && !w.chat.cloud_consent)
   const taskBlocked = blocked || w.chat?.workflow_selection_required
+  const jobOwnsCurrent = w.research.jobs.some(job => job.workflow_id === current?.workflow_id)
   function control(action: string, task: Workflow, extra: object = {}) {
     return w.action('preparation', {preparation_operation: action, arguments: {workflow_id: task.workflow_id, workflow_revision: task.workflow_revision, ...extra}})
   }
   return <section className="preparation-panel">
     <div className="section-toolbar"><div><h2 className="section-title">准备一个项目</h2><p className="section-description">{preset ? '已带入所选项目的官方链接和入学时间，研究后由你确认保存。' : '输入官方项目链接，研究要求后由你确认保存。'}</p></div>{!w.chat && <button className="outline-button" disabled={w.busy || w.uncertain} onClick={() => void w.newChat()}><Plus size={15}/>创建准备对话</button>}</div>
-    <form className="preparation-form" onSubmit={event => {event.preventDefault(); void w.action('preparation', {preparation_operation:'start', arguments:{source_url:url, intake:intake || null, allow_provisional:provisional}})}}>
+    <form className="preparation-form" onSubmit={event => {event.preventDefault(); void w.enqueueResearch({source_url:url, intake:intake || null, allow_provisional:provisional}, preset?.opportunity_id)}}>
       <label>官方项目链接<input type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
       <label>入学时间<input value={intake} onChange={event => setIntake(event.target.value)} placeholder="September 2027"/></label>
       <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>入学时间未定，先做暂定探索</label>
@@ -48,7 +49,7 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
     {w.chat && w.connection?.mode === 'live' && !w.chat.cloud_consent && <p className="connection-notice">请在助手面板查看模型说明并允许此对话使用云端模型。</p>}
     {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">已保留的准备任务<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>请明确选择准备任务</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{task.label} · {task.phase}</option>)}</select></label>}
     {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。</p>}
-    {current && <div className="preparation-result"><p className="section-description">状态：{current.phase} · {current.progress?.current_stage || '准备任务'} · 任务 {current.workflow_id.slice(0,8)}</p>
+    {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">之前保留的准备任务 · {current.phase} · {current.progress?.current_stage || '准备任务'} · {current.workflow_id.slice(0,8)}</p>
       {w.chat?.preparation?.error && <p className="connection-notice">{w.chat.preparation.error.message}</p>}
       {current.pending_clarification && <form className="preparation-form" onSubmit={e => {e.preventDefault(); void control('answer', current, {question_revision:current.pending_clarification!.question_revision, answer})}}><label>{current.pending_clarification.clarification.question}<input value={answer} onChange={e => setAnswer(e.target.value)} required/></label><button className="primary-button" disabled={taskBlocked}>确认回答</button></form>}
       {preview?.draft && <DraftDetails draft={preview.draft}/>}

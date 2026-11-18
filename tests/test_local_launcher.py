@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import os
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -58,8 +60,9 @@ def test_setup_uses_only_local_frozen_dependencies_and_build(tmp_path, monkeypat
     assert all(row[1]["cwd"] in {root, root / "frontend"} for row in calls)
 
 
+@pytest.mark.parametrize("failure", [None, "worker", "backend", "frontend", "exit"])
 def test_launcher_passes_explicit_workspace_hosts_ports_and_stops_owned_children(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, failure
 ):
     root = project(tmp_path)
     (root / ".venv/bin").mkdir(parents=True)
@@ -80,6 +83,8 @@ def test_launcher_passes_explicit_workspace_hosts_ports_and_stops_owned_children
 
     class Child:
         def poll(self):
+            if failure == "exit" and self is spawned[1][2]:
+                return 1
             return None
 
     def spawn(argv, **kwargs):
@@ -89,17 +94,40 @@ def test_launcher_passes_explicit_workspace_hosts_ports_and_stops_owned_children
 
     monkeypatch.setattr(local, "_frontend_tools", lambda _: "/synthetic/pnpm")
     monkeypatch.setattr(local, "_available_port", lambda _: None)
-    monkeypatch.setattr(local, "_ready", lambda *args: None)
+
+    def check_ready(port, child):
+        if failure == ("backend" if port == args.api_port else "frontend"):
+            raise ArchiveError("Synthetic startup failure")
+
+    def worker_ready(*args):
+        if failure == "worker":
+            raise ArchiveError("Synthetic startup failure")
+
+    monkeypatch.setattr(local, "_ready", check_ready)
+    monkeypatch.setattr(local, "_worker_ready", worker_ready)
     monkeypatch.setattr(local.subprocess, "Popen", spawn)
-    monkeypatch.setattr(local, "_stop", lambda children: stopped.extend(children))
+    monkeypatch.setattr(local, "_stop", lambda children, **_: stopped.extend(children))
     monkeypatch.setattr(local.time, "sleep", lambda _: (_ for _ in ()).throw(KeyboardInterrupt()))
-    local.run(root, args)
-    backend = spawned[0][0]
-    assert backend[0] == str(root / ".venv/bin/python")
-    assert backend[backend.index("--workspace") + 1] == str(args.workspace)
-    assert backend[backend.index("--provider") + 1] == "codex-subscription-sol"
-    assert backend[-2:] == ["--source-host", "www.manchester.ac.uk"]
-    assert spawned[1][0] == ["/synthetic/pnpm", "start", "--port", "3987"]
+    if failure:
+        message = "child exited" if failure == "exit" else "Synthetic"
+        with pytest.raises(ArchiveError, match=message):
+            local.run(root, args)
+    else:
+        local.run(root, args)
+    worker = spawned[0][0]
+    assert worker[3] == "research-worker"
+    assert worker[worker.index("--workspace") + 1] == str(args.workspace)
+    assert "--provider" not in worker and "--source-host" not in worker
+    assert spawned[0][1]["pass_fds"] == (int(worker[-1]),)
+    assert len(spawned) == {"worker": 1, "backend": 2}.get(failure, 3)
+    if len(spawned) > 1:
+        backend = spawned[1][0]
+        assert backend[0] == str(root / ".venv/bin/python")
+        assert backend[backend.index("--workspace") + 1] == str(args.workspace)
+        assert backend[backend.index("--provider") + 1] == "codex-subscription-sol"
+        assert backend[-2:] == ["--source-host", "www.manchester.ac.uk"]
+    if len(spawned) > 2:
+        assert spawned[2][0] == ["/synthetic/pnpm", "start", "--port", "3987"]
     assert all(row[1]["start_new_session"] for row in spawned)
     assert all(row[1]["env"]["JINGDONG_BACKEND_PORT"] == "9876" for row in spawned)
     assert stopped == [row[2] for row in spawned]
@@ -121,3 +149,59 @@ def test_shutdown_does_not_stop_an_unowned_process():
             if child.poll() is None:
                 child.terminate()
             child.wait(timeout=5)
+
+
+@pytest.mark.parametrize("stop_at_spawn", [0, 1, 2])
+def test_startup_signal_registers_real_child_before_shutdown(tmp_path, monkeypatch, stop_at_spawn):
+    root = project(tmp_path)
+    (root / ".venv/bin").mkdir(parents=True)
+    (root / ".venv/bin/python").write_text("synthetic executable")
+    (root / "frontend/node_modules").mkdir()
+    args = argparse.Namespace(
+        workspace=tmp_path / "workspace",
+        provider="codex-subscription-sol",
+        source_host=["example.edu"],
+        fixtures_dir=None,
+        api_port=18769,
+        web_port=13000,
+        dev=True,
+    )
+    created, pipes = [], []
+    original_spawn, original_pipe = subprocess.Popen, os.pipe
+
+    def pipe():
+        pair = original_pipe()
+        pipes.append(pair)
+        return pair
+
+    def spawn(argv, **kwargs):
+        # A real process exists before Popen returns to the launcher. Deliver
+        # the real signal in precisely that previously unowned startup gap.
+        child = original_spawn(
+            [sys.executable, "-c", "import time; time.sleep(30)"],
+            start_new_session=True,
+        )
+        created.append(child)
+        if len(created) - 1 == stop_at_spawn:
+            os.kill(os.getpid(), signal.SIGINT)
+        return child
+
+    monkeypatch.setattr(local, "_frontend_tools", lambda _: "synthetic-pnpm")
+    monkeypatch.setattr(local, "_available_port", lambda _: None)
+    monkeypatch.setattr(local, "_worker_ready", lambda *args: None)
+    monkeypatch.setattr(local, "_ready", lambda *args: None)
+    monkeypatch.setattr(local.os, "pipe", pipe)
+    monkeypatch.setattr(local.subprocess, "Popen", spawn)
+    try:
+        local.run(root, args)
+        assert len(created) == stop_at_spawn + 1
+        assert all(child.poll() is not None for child in created)
+        # The launcher's inherited readiness pipe was the first created pair.
+        for fd in pipes[0]:
+            with pytest.raises(OSError):
+                os.fstat(fd)
+    finally:
+        for child in created:
+            if child.poll() is None:
+                child.terminate()
+            child.wait(timeout=3)

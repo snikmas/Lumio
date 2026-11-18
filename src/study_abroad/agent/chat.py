@@ -29,6 +29,12 @@ from study_abroad.infrastructure.tracing import trace_step
 SYSTEM_PROMPT = """You help an applicant inspect programmes and manage saved preparation.
 Use the supplied tools when facts or saved records are needed. Call at most
 one tool at a time. Use durable preparation workflows when available.
+For NEW programme research use research_job(action="enqueue") when supplied. Queued is not
+complete or saved. Show/list polls retained progress; never turn a queued receipt into a
+completed-research claim. Answer job clarification through research_job with exact job/attempt,
+workflow and question revisions; do not fall back to synchronous answer. Retry only when
+explicitly requested and advertised. Save only the exact reviewed job result_ref on request.
+Retained old tasks without jobs may still use the legacy preparation controls.
 Use shared catalogue search/detail/compare before external research when available;
 its sourced funding/cost records are distinct from admission-only inspection.
 Catalogue IDs, saved snapshots and notes are the same records used by direct controls.
@@ -102,11 +108,14 @@ file paths or contents, upload originals or authorize private cloud processing.
 After successful document metadata reads, finish the user's question and give
 a grounded next action; load saved status if needed. Metadata is not evidence
 that a requirement is satisfied. Do not promise an action you have not completed.
-For fresh research with an unsaved preview of an existing application, use
+For fresh research with an unsaved preview of an existing application, use research_job
+enqueue with request.application_id, request.refresh=true and the displayed
+expected_application_version. Only when research_job is unavailable, use the legacy
 inspect_programme(application_id=EXACT_SAVED_APPLICATION_ID, refresh=true).
 This starts a separate research task, not a new application. Keep the saved record
 and documents unchanged until the applicant reviews the preview and requests saving;
-then save_application updates that same application with version/history checks.
+then research_job save uses the exact completed job preview. Legacy jobless tasks use
+save_application to update that same application with version/history checks.
 Completed tasks are terminal: never refresh/revise them. Their show result supplies
 unsaved_recheck arguments using result_application_id, even when request.application_id
 was null. Workflow refresh applies only to a permitted non-completed task, takes only
@@ -375,7 +384,9 @@ def build_chat_graph(
                 trace.result(json.loads(response.content))
         update = {"messages": [response]}
         # Only committed/loaded authoritative records establish selection.
-        if call["name"] in {"save_application", "get_application"}:
+        if call["name"] in {"save_application", "get_application"} or (
+            call["name"] == "research_job" and call["args"].get("action") == "save"
+        ):
             result = json.loads(response.content)
             if result.get("ok"):
                 update["selected_application_id"] = result["data"]["application_id"]
@@ -394,11 +405,24 @@ def build_chat_graph(
                 update["workflow_selection_required"] = False
         if workflow_context:
             update.update(workflow_context(config["configurable"]["thread_id"]))
+            if call["name"] == "research_job" and call["args"].get("action") == "enqueue":
+                result = json.loads(response.content)
+                if result.get("ok") and (
+                    update.get("active_workflow_id") == result["data"]["workflow_id"]
+                    and update.get("workflow_binding_revision")
+                    == state.get("workflow_binding_revision", 0) + 1
+                ):
+                    update["workflow_selection_required"] = False
         return update
 
     def after_tool(state: ChatState):
         response = state["messages"][-1]
         result = json.loads(response.content)
+        if response.name == "research_job" and (
+            not result.get("ok")
+            or state["messages"][-2].tool_calls[0]["args"].get("action") not in {"list", "show"}
+        ):
+            return "report_workspace_result"
         if response.name in {"update_preferences", "forget_preferences", "catalogue_bookmark"}:
             return "report_workspace_result"
         if response.name in MUTATIONS or (response.name in REQUESTS and not result.get("ok")):
@@ -424,6 +448,16 @@ def build_chat_graph(
                     + json.dumps(proposal["patch"], ensure_ascii=False)
                     + ". Confirm to save this change."
                 )
+            elif state["messages"][-1].name == "research_job":
+                if data.get("application_id"):
+                    text = "Application saved: " + data["application_id"] + "."
+                else:
+                    text = "Research job " + data["job_id"] + ": " + data["state"] + ". "
+                    text += (
+                        "This is not an application save. Read retained progress before continuing."
+                    )
+                    if data.get("dispatched_work_may_finish"):
+                        text += " A dispatched request may finish; further publication is fenced."
             elif state["messages"][-1].name == "catalogue_bookmark":
                 text = "Saved catalogue action completed."
             else:

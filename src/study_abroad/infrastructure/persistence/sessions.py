@@ -43,18 +43,10 @@ class SessionStore:
             with closing(sqlite3.connect(self.database, timeout=5)) as connection, connection:
                 connection.row_factory = sqlite3.Row
                 version = connection.execute("PRAGMA user_version").fetchone()[0]
-                if version not in (0, 1):
+                if version not in (0, 1, 2):
                     raise ChatError("session_schema", "This chat store version is unsupported.")
-                if create:
-                    connection.execute("""CREATE TABLE IF NOT EXISTS chat_sessions (
-                        session_id TEXT PRIMARY KEY, title TEXT NOT NULL,
-                        route TEXT NOT NULL, policy TEXT NOT NULL,
-                        cloud_consent INTEGER NOT NULL DEFAULT 0,
-                        created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
-                        status TEXT NOT NULL, error_code TEXT,
-                        stop_requested INTEGER NOT NULL DEFAULT 0
-                    )""")
-                    connection.execute("PRAGMA user_version=1")
+                if version < 2:
+                    self._migrate(connection)
                 yield connection
             private_sidecars(self.database)
         except (OSError, sqlite3.Error, ValueError):
@@ -62,14 +54,58 @@ class SessionStore:
                 "session_storage_error", "Chat storage could not be accessed."
             ) from None
 
-    def create(self, *, title: str, route: str, policy: dict, cloud_consent=False) -> dict:
+    @staticmethod
+    def _migrate(connection):
+        connection.execute("BEGIN IMMEDIATE")
+        version = connection.execute("PRAGMA user_version").fetchone()[0]
+        if version == 0:
+            connection.execute("""CREATE TABLE IF NOT EXISTS chat_sessions (
+                session_id TEXT PRIMARY KEY, title TEXT NOT NULL,
+                route TEXT NOT NULL, policy TEXT NOT NULL,
+                cloud_consent INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+                status TEXT NOT NULL, error_code TEXT,
+                stop_requested INTEGER NOT NULL DEFAULT 0,
+                consent_revision INTEGER NOT NULL DEFAULT 0,
+                reservation INTEGER NOT NULL DEFAULT 0
+            )""")
+        if version < 2:
+            # A prior process may have initialized the original table without
+            # committing its version marker.
+            columns = {
+                row["name"] for row in connection.execute("PRAGMA table_info(chat_sessions)")
+            }
+            if "consent_revision" not in columns:
+                connection.execute(
+                    "ALTER TABLE chat_sessions ADD COLUMN "
+                    "consent_revision INTEGER NOT NULL DEFAULT 0"
+                )
+            if "reservation" not in columns:
+                connection.execute(
+                    "ALTER TABLE chat_sessions ADD COLUMN reservation INTEGER NOT NULL DEFAULT 0"
+                )
+            connection.execute("PRAGMA user_version=2")
+        connection.commit()
+
+    def create(
+        self,
+        *,
+        title: str,
+        route: str,
+        policy: dict,
+        cloud_consent=False,
+        reservation_id: str | None = None,
+    ) -> dict:
         if not isinstance(title, str) or not 1 <= len(title.strip()) <= 120:
             raise ChatError("invalid_title", "Chat title must contain 1 to 120 characters.")
-        identifier = str(uuid4())
+        identifier = session_id(reservation_id) if reservation_id else str(uuid4())
         now = datetime.now(UTC).isoformat()
         with self.connection(create=True) as connection:
             connection.execute(
-                "INSERT INTO chat_sessions VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO chat_sessions "
+                "(session_id,title,route,policy,cloud_consent,created_at,updated_at,"
+                "status,reservation) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
                 (
                     identifier,
                     title.strip(),
@@ -79,8 +115,7 @@ class SessionStore:
                     now,
                     now,
                     "idle",
-                    None,
-                    0,
+                    int(reservation_id is not None),
                 ),
             )
         return self.get(identifier)
@@ -103,27 +138,50 @@ class SessionStore:
         with self.connection() as connection:
             rows = connection.execute(
                 "SELECT session_id,title,route,status,created_at,updated_at,error_code "
-                "FROM chat_sessions ORDER BY updated_at DESC,session_id LIMIT ?",
+                "FROM chat_sessions WHERE reservation=0 "
+                "ORDER BY updated_at DESC,session_id LIMIT ?",
                 (limit,),
             ).fetchall()
         return [dict(row) for row in rows]
 
-    def update(self, identifier: str, *, status: str, error_code=None, stop_requested=False):
+    def accept_reservation(self, identifier: str, label: str):
+        plain = "".join(character if character.isprintable() else " " for character in label)
+        title = " ".join(plain.split())[:80].rstrip()
+        with self.connection() as connection:
+            connection.execute(
+                "UPDATE chat_sessions SET reservation=0, title=CASE "
+                "WHEN title IN ('新对话','New chat') AND ? != '' THEN ? ELSE title END "
+                "WHERE session_id=? AND reservation=1",
+                (title, title, session_id(identifier)),
+            )
+
+    def update(
+        self,
+        identifier: str,
+        *,
+        status: str,
+        error_code=None,
+        stop_requested=False,
+        expected_consent_revision=None,
+    ):
         identifier = session_id(identifier)
         self.get(identifier)
         with self.connection() as connection:
-            connection.execute(
+            updated = connection.execute(
                 "UPDATE chat_sessions SET status=?,error_code=?,"
                 "stop_requested=COALESCE(?,stop_requested),updated_at=? "
-                "WHERE session_id=?",
+                "WHERE session_id=? AND consent_revision=COALESCE(?,consent_revision)",
                 (
                     status,
                     error_code,
                     None if stop_requested is None else int(stop_requested),
                     datetime.now(UTC).isoformat(),
                     identifier,
+                    expected_consent_revision,
                 ),
             )
+            if updated.rowcount != 1:
+                raise ChatError("consent_conflict", "Chat permission changed before dispatch.")
 
     def clear_stop(self, identifier: str, *, expected_updated_at: str) -> bool:
         """Clear only the preexisting stop an explicit new action observed."""
@@ -136,22 +194,45 @@ class SessionStore:
             )
             return result.rowcount == 1
 
-    def consent(self, identifier: str, *, route: str, policy: dict, granted: bool):
+    def finish_turn(self, identifier: str, *, pending: bool):
+        with self.connection() as connection:
+            connection.execute(
+                "UPDATE chat_sessions SET status=CASE WHEN ? THEN 'pending' "
+                "WHEN stop_requested THEN 'stopped' ELSE 'idle' END,error_code=NULL,"
+                "stop_requested=CASE WHEN ? THEN stop_requested ELSE 0 END,updated_at=? "
+                "WHERE session_id=?",
+                (pending, pending, datetime.now(UTC).isoformat(), session_id(identifier)),
+            )
+
+    def consent(
+        self,
+        identifier: str,
+        *,
+        route: str,
+        policy: dict,
+        granted: bool,
+        expected_revision: int | None = None,
+    ):
         """A stale client cannot grant permission to a newly selected route."""
         with self.connection() as connection:
             result = connection.execute(
-                "UPDATE chat_sessions SET cloud_consent=?,updated_at=? "
-                "WHERE session_id=? AND route=? AND policy=?",
+                "UPDATE chat_sessions SET cloud_consent=?,consent_revision=consent_revision+1,"
+                "updated_at=? WHERE session_id=? AND route=? AND policy=? "
+                "AND consent_revision=COALESCE(?,consent_revision) RETURNING consent_revision",
                 (
                     int(granted),
                     datetime.now(UTC).isoformat(),
                     session_id(identifier),
                     route,
                     json.dumps(policy, sort_keys=True),
+                    expected_revision,
                 ),
-            )
-            if result.rowcount != 1:
+            ).fetchone()
+            if result is None:
+                if expected_revision is not None:
+                    raise ChatError("consent_conflict", "Chat permission changed; reload consent.")
                 raise ChatError("session_mode_mismatch", "Chat route changed; reload consent.")
+            return result["consent_revision"]
 
     def transition_route(self, info: dict, *, route: str, policy: dict):
         """Atomically record explicit route consent, retaining all execution metadata.
@@ -162,9 +243,10 @@ class SessionStore:
         now = datetime.now(UTC).isoformat()
         with self.connection() as connection:
             result = connection.execute(
-                "UPDATE chat_sessions SET route=?,policy=?,cloud_consent=1,updated_at=? "
+                "UPDATE chat_sessions SET route=?,policy=?,cloud_consent=1,"
+                "consent_revision=consent_revision+1,updated_at=? "
                 "WHERE session_id=? AND route=? AND policy=? AND updated_at=? "
-                "AND cloud_consent=? AND stop_requested=? AND status=? "
+                "AND cloud_consent=? AND stop_requested=? AND status=? AND consent_revision=? "
                 "AND error_code IS ?",
                 (
                     route,
@@ -177,6 +259,7 @@ class SessionStore:
                     info["cloud_consent"],
                     info["stop_requested"],
                     info["status"],
+                    info["consent_revision"],
                     info["error_code"],
                 ),
             )
@@ -209,7 +292,8 @@ class SessionStore:
         """Record cancellation intent before waiting for workspace/job locks."""
         with self.connection() as connection:
             result = connection.execute(
-                "UPDATE chat_sessions SET status='stopping',stop_requested=1,updated_at=? "
+                "UPDATE chat_sessions SET status='stopping',stop_requested=1,cloud_consent=0,"
+                "consent_revision=consent_revision+1,updated_at=? "
                 "WHERE session_id=? AND route=? AND policy=?",
                 (
                     datetime.now(UTC).isoformat(),

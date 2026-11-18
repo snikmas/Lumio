@@ -2,6 +2,7 @@
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.domain.profile import (
+    STRUCTURED_FIELDS,
     ApplicationProfileSnapshot,
     ManualProfile,
     ProfileDocument,
@@ -13,8 +14,52 @@ from study_abroad.infrastructure.persistence.models import WorkspaceProfileRow
 PREFERENCE_FIELDS = frozenset(
     {"degree_goal", "subject_goal", "destinations", "intake_goal", "study_preferences", "budget"}
 )
+PREFERENCE_PAIRS = {
+    "intended_subject": "subject_goal",
+    "destination_choices": "destinations",
+    "intake_choice": "intake_goal",
+}
+PROFILE_FACT_KEYS = {
+    f"profile.{key}" for key in ProfileFields.model_fields if key not in PREFERENCE_PAIRS
+}
 
-PROFILE_FACT_KEYS = {f"profile.{key}" for key in ProfileFields.model_fields}
+
+def preference_label(key, choice):
+    if key == "intended_subject":
+        return choice.label
+    if key == "destination_choices":
+        return [destination.label for destination in choice]
+    return choice.label()
+
+
+def merge_fields(current, incoming, *, partial=False):
+    """Keep omitted choices and reconcile edits made through either representation."""
+    supplied = incoming.model_fields_set
+    existing = current.model_dump(mode="json")
+    edited = incoming.model_dump(mode="json")
+    if partial:
+        values = {**existing, **{key: edited[key] for key in supplied}}
+    else:
+        values = {**{key: existing[key] for key in existing.keys() & STRUCTURED_FIELDS}, **edited}
+        if "education" not in supplied:
+            values["education"] = current.education
+
+    for structured, legacy in PREFERENCE_PAIRS.items():
+        old_choice = getattr(current, structured)
+        new_choice = getattr(incoming, structured)
+        legacy_changed = legacy in supplied and edited[legacy] != existing[legacy]
+        if structured in supplied and new_choice != old_choice:
+            if new_choice is not None:
+                values[legacy] = preference_label(structured, new_choice)
+            elif not legacy_changed:
+                values.pop(legacy, None)
+        elif legacy_changed or (partial and legacy in supplied and not edited[legacy]):
+            # Old clients may echo the unchanged structured value. A legacy edit still wins.
+            # An explicit assistant clear also removes empty choices such as 'undecided'.
+            values.pop(structured, None)
+        elif old_choice is not None or legacy not in supplied:
+            values[legacy] = existing[legacy]
+    return ProfileFields.model_validate(values)
 
 
 def read_profile(tx):
@@ -37,11 +82,13 @@ def require_version(profile, expected):
 
 
 def fact_values(fields):
-    """Keep field meaning explicit; budget retains currency and time period."""
+    """Project confirmed labels to stable fact keys."""
     values = {}
-    for key, value in fields.model_dump(mode="json").items():
+    for key, value in fields.model_dump(mode="json", exclude=set(PREFERENCE_PAIRS)).items():
         if key == "budget" and value is not None:
             value = f"{value['amount']} {value['currency']} / {value['period']}"
+        elif key in {"school", "prior_major"} and value is not None:
+            value = value["label"]
         elif isinstance(value, list):
             value = "; ".join(value)
         if value is not None and value != "":
@@ -82,7 +129,7 @@ class BrowserProfile:
         ):
             profile = read_profile(tx)
             require_version(profile, expected_version)
-            profile.fields = fields
+            profile.fields = merge_fields(profile.fields, fields)
             profile.version += 1
             profile.confirmed_at = service.clock()
             store_profile(tx, profile)
@@ -119,8 +166,8 @@ class BrowserProfile:
         ):
             profile = read_profile(tx)
             require_version(profile, expected_version)
-            values = profile.fields.model_dump(mode="json")
-            profile.fields = ProfileFields.model_validate({**values, **patch})
+            fields = ProfileFields.model_validate(patch)
+            profile.fields = merge_fields(profile.fields, fields, partial=True)
             profile.version += 1
             profile.confirmed_at = service.clock()
             store_profile(tx, profile)

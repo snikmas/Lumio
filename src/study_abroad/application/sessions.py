@@ -46,9 +46,13 @@ class ChatSessions:
         self.preparation_tasks = preparation_tasks
         self.preference_context = preference_context
 
-    def create(self, title="New chat", *, cloud_consent=False):
+    def create(self, title="New chat", *, cloud_consent=False, reservation_id=None):
         return self.store.create(
-            title=title, route=self.route, policy=self.policy, cloud_consent=cloud_consent
+            title=title,
+            route=self.route,
+            policy=self.policy,
+            cloud_consent=cloud_consent,
+            reservation_id=reservation_id,
         )
 
     def list(self):
@@ -63,16 +67,29 @@ class ChatSessions:
             )
         return info
 
-    def _stop_requested(self, identifier: str) -> bool:
+    def _stop_requested(self, identifier: str, expected_consent_revision=None) -> bool:
         info = self._session(identifier)
+        if info["stop_requested"]:
+            return True
         if self.route != "fixture" and not info["cloud_consent"]:
             raise ChatError(
                 "cloud_consent_required", "Cloud context consent is not active for this chat."
             )
-        return bool(info["stop_requested"])
+        if expected_consent_revision is not None and (
+            info["consent_revision"] != expected_consent_revision
+        ):
+            raise ChatError("consent_conflict", "Chat permission changed during this turn.")
+        return False
 
     @contextmanager
-    def _graph(self, identifier: str, *, expected_configuration=None):
+    def _graph(
+        self,
+        identifier: str,
+        *,
+        expected_configuration=None,
+        consent_revision=None,
+        on_model_start=None,
+    ):
         identifier = session_id(identifier)
         if expected_configuration is None:
             self._session(identifier)
@@ -90,12 +107,17 @@ class ChatSessions:
                 saver = SqliteSaver(connection, serde=serde)
                 saver.setup()
                 private_sidecars(path)
+
+                def stop_requested():
+                    return self._stop_requested(identifier, consent_revision)
+
                 graph = build_chat_graph(
                     model=self.model,
                     preference_context=self.preference_context,
                     tools=self.tools,
                     checkpointer=saver,
-                    stop_requested=lambda: self._stop_requested(identifier),
+                    stop_requested=stop_requested,
+                    on_model_start=on_model_start,
                     interrupt_after=self.interrupt_after,
                     select_application=(
                         self.preparation_tasks.select_application
@@ -117,7 +139,7 @@ class ChatSessions:
 
                 with (
                     tracing_context(enabled=False),
-                    preparation_execution(saver, lambda: self._stop_requested(identifier)),
+                    preparation_execution(saver, stop_requested),
                 ):
                     yield (
                         graph,
@@ -125,7 +147,7 @@ class ChatSessions:
                             "configurable": {
                                 "thread_id": identifier,
                                 "saved_preparation_permission_check": lambda: (
-                                    self._saved_permission(identifier)
+                                    self._saved_permission(identifier, consent_revision)
                                 ),
                             },
                             "recursion_limit": 24,
@@ -140,7 +162,7 @@ class ChatSessions:
             ) from None
 
     @staticmethod
-    def context_revision(snapshot, context):
+    def context_revision(snapshot, context, consent_revision):
         messages = snapshot.values.get("messages", [])
         summary = context.get("workflow_summary") or {}
         value = [
@@ -150,14 +172,34 @@ class ChatSessions:
             context.get("workflow_binding_revision", 0),
             summary.get("workflow_revision"),
             messages[-1].id if messages else None,
+            consent_revision,
         ]
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
-    def _check_context(self, identifier, snapshot, expected):
+    def _check_context(self, identifier, snapshot, expected, *, consent_revision=None):
         context = self.preparation_tasks.context(identifier) if self.preparation_tasks else {}
-        if expected is not None and expected != self.context_revision(snapshot, context):
-            raise ChatError("context_conflict", "Chat context changed; reload before acting.")
+        if expected is not None:
+            if consent_revision is None:
+                consent_revision = self._session(identifier)["consent_revision"]
+            if expected != self.context_revision(snapshot, context, consent_revision):
+                raise ChatError("context_conflict", "Chat context changed; reload before acting.")
         return context
+
+    def _accept_reservation(self, identifier, messages, work_title=None):
+        for message in messages:
+            if isinstance(message, HumanMessage) and isinstance(message.content, str):
+                self.store.accept_reservation(identifier, message.content)
+                return True
+        if work_title is not None:
+            self.store.accept_reservation(identifier, work_title)
+            return True
+        return False
+
+    @staticmethod
+    def _workflow_title(context):
+        if context.get("active_workflow_id") is None:
+            return None
+        return (context.get("workflow_summary") or {}).get("label") or "申请准备"
 
     def view(self, identifier: str):
         identifier = session_id(identifier)
@@ -165,10 +207,6 @@ class ChatSessions:
         with self._graph(identifier) as (graph, config):
             snapshot = graph.get_state(config)
         messages = snapshot.values.get("messages", [])
-        status = info["status"]
-        if status == "running":
-            # No replay merely to inspect an interrupted chat.
-            status = "pending" if snapshot.next else "idle"
         context = {}
         if self.preparation_tasks:
             try:
@@ -178,17 +216,30 @@ class ChatSessions:
                 if error.code != "session_busy":
                     raise
                 context = self.preparation_tasks.context(identifier)
+        selected = snapshot.values.get("selected_application_id")
+        if info["reservation"] and self._accept_reservation(
+            identifier,
+            messages,
+            self._workflow_title(context) or ("申请准备" if selected else None),
+        ):
+            info = self._session(identifier)
+        status = info["status"]
+        if status == "running":
+            # No replay merely to inspect an interrupted chat.
+            status = "pending" if snapshot.next else "idle"
         return {
             **context,
-            "context_revision": self.context_revision(snapshot, context),
+            "context_revision": self.context_revision(snapshot, context, info["consent_revision"]),
             "cloud_consent": bool(info["cloud_consent"]),
+            "consent_revision": info["consent_revision"],
+            "reservation": bool(info["reservation"]),
             "session_id": identifier,
             "title": info["title"],
             "route": info["route"],
             "status": status,
             "error_code": info["error_code"],
             "pending": list(snapshot.next),
-            "selected_application_id": snapshot.values.get("selected_application_id"),
+            "selected_application_id": selected,
             "workflow_selection_required": snapshot.values.get(
                 "workflow_selection_required", False
             ),
@@ -204,6 +255,34 @@ class ChatSessions:
 
         if not granted:
             self._cancel_research_jobs(identifier, code="cloud_consent_revoked")
+
+    def grant_consent(
+        self, identifier: str, *, expected_route, expected_revision, expected_context
+    ):
+        """Bind browser approval to the route, permission revision, and disclosed chat state."""
+        identifier = session_id(identifier)
+        with self.store.claim(identifier):
+            info = self._session(identifier)
+            if (info["route"], info["consent_revision"]) != (expected_route, expected_revision):
+                raise ChatError("consent_conflict", "Chat permission changed; reload consent.")
+            with self._graph(identifier) as (graph, config):
+                snapshot = graph.get_state(config)
+                context = self._check_context(
+                    identifier, snapshot, expected_context, consent_revision=expected_revision
+                )
+                revision = self.store.consent(
+                    identifier,
+                    route=self.route,
+                    policy=self.policy,
+                    granted=True,
+                    expected_revision=expected_revision,
+                )
+                return {
+                    "granted": True,
+                    "route": self.route,
+                    "consent_revision": revision,
+                    "context_revision": self.context_revision(snapshot, context, revision),
+                }
 
     def transition_route(self, identifier: str, *, expected_route: str, cloud_consent=False):
         """Explicitly select this runtime's route; never invoke or rewrite checkpoints.
@@ -310,14 +389,29 @@ class ChatSessions:
         identifier = session_id(identifier)
         with self.store.claim(identifier):
             info = self._session(identifier)
+            revision = info["consent_revision"]
             if self.route != "fixture" and not info["cloud_consent"]:
                 raise ChatError(
                     "cloud_consent_required",
                     f"Confirm sending this chat's messages and tool results to {self.route}.",
                 )
-            with self._graph(identifier) as (graph, config):
+            reserved = bool(info["reservation"])
+
+            def record_first_turn(messages):
+                # Sync invocation checkpoints the input before the model node starts.
+                nonlocal reserved
+                if reserved:
+                    reserved = not self._accept_reservation(identifier, messages)
+
+            with self._graph(
+                identifier,
+                consent_revision=revision,
+                on_model_start=record_first_turn if reserved else None,
+            ) as (graph, config):
                 snapshot = graph.get_state(config)
-                self._check_context(identifier, snapshot, expected_context)
+                self._check_context(
+                    identifier, snapshot, expected_context, consent_revision=revision
+                )
                 if message is not None and snapshot.next:
                     raise ChatError(
                         "pending_turn", "Continue or stop pending work before a new message."
@@ -332,11 +426,24 @@ class ChatSessions:
                     raise ChatError(
                         info["error_code"], "Stop this turn before a new request or chat."
                     )
+                if (
+                    message is not None
+                    and info["stop_requested"]
+                    and not self.store.clear_stop(
+                        identifier, expected_updated_at=info["updated_at"]
+                    )
+                ):
+                    raise ChatError("session_stopped", "Another Stop arrived before dispatch.")
                 if self.preparation_tasks:
                     self.preparation_tasks.recover_interrupted(identifier)
                 # Do not erase a concurrent stop request received after ownership
                 # was acquired but before model/tool dispatch begins.
-                self.store.update(identifier, status="running", stop_requested=None)
+                self.store.update(
+                    identifier,
+                    status="running",
+                    stop_requested=None,
+                    expected_consent_revision=revision,
+                )
                 try:
                     graph.invoke(
                         {"messages": [HumanMessage(content=message)], "model_steps": 0}
@@ -379,11 +486,10 @@ class ChatSessions:
                     raise ChatError(
                         "turn_failed", "Turn failed; inspect saved history before retrying."
                     ) from None
-                pending = graph.get_state(config).next
-                stopped = bool(self.store.get(identifier)["stop_requested"])
-                self.store.update(
-                    identifier, status="pending" if pending else "stopped" if stopped else "idle"
-                )
+                finally:
+                    if reserved:
+                        record_first_turn(graph.get_state(config).values.get("messages", []))
+                self.store.finish_turn(identifier, pending=bool(graph.get_state(config).next))
         return self.view(identifier)
 
     def preparation_control(
@@ -434,6 +540,8 @@ class ChatSessions:
                 if operation == "save" and result.get("ok"):
                     update["selected_application_id"] = result["data"]["application_id"]
                 graph.update_state(config, update, as_node="model")
+                if initial["reservation"] and (title := self._workflow_title(update)):
+                    self.store.accept_reservation(identifier, title)
             return result
 
     def research_job_control(self, identifier, arguments, *, action_id=None, expected_context=None):
@@ -483,10 +591,12 @@ class ChatSessions:
                         workflow_selection_required=False,
                     )
                 graph.update_state(config, update, as_node="model")
+                if initial["reservation"] and (title := self._workflow_title(update)):
+                    self.store.accept_reservation(identifier, title)
             return result
 
-    def _saved_permission(self, identifier):
-        if self._stop_requested(identifier):
+    def _saved_permission(self, identifier, consent_revision=None):
+        if self._stop_requested(identifier, consent_revision):
             raise ChatError("session_stopped", "Research stopped before publishing a saved update.")
 
     def saved_preparation_control(
@@ -541,11 +651,16 @@ class ChatSessions:
                 )
                 update.update(self.preparation_tasks.context(identifier))
             graph.update_state(config, update, as_node="model")
+            if self._session(identifier)["reservation"]:
+                target = application.draft.target
+                self.store.accept_reservation(
+                    identifier, target.programme or target.institution or "申请准备"
+                )
         return self.view(identifier)
 
     def stop(self, identifier: str):
         identifier = session_id(identifier)
-        self._session(identifier)
+        info = self._session(identifier)
         self.store.request_stop(identifier, route=self.route, policy=self.policy)
         self._cancel_research_jobs(identifier)
         try:
@@ -564,14 +679,15 @@ class ChatSessions:
                     for call in message.tool_calls
                     if call["id"] not in completed
                 ]
-                graph.update_state(
-                    config,
-                    {
-                        "messages": [*cancelled, AIMessage(content="Pending work stopped.")],
-                        "model_steps": 0,
-                    },
-                    as_node="model",
-                )
+                if messages or not info["reservation"]:
+                    graph.update_state(
+                        config,
+                        {
+                            "messages": [*cancelled, AIMessage(content="Pending work stopped.")],
+                            "model_steps": 0,
+                        },
+                        as_node="model",
+                    )
                 self.store.update(identifier, status="stopped")
         except ChatError as error:
             if error.code != "session_busy":

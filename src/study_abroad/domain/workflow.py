@@ -87,6 +87,21 @@ class Document(DomainModel):
     size: int = Field(gt=0, le=20 * 1024 * 1024)
     kind: Literal["transcript", "language_test", "identity", "statement", "cv", "other"]
     mode: Literal["fixture", "local"]
+    display_name: NonEmptyText | None = Field(default=None, max_length=200)
+    metadata_version: int = Field(default=1, ge=1, strict=True)
+    draft_id: UUID | None = None
+    draft_version: int | None = Field(default=None, ge=1, strict=True)
+    format: Literal["docx", "pdf", "txt"] | None = None
+    renderer_edition: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9._-]{0,63}$")
+
+    @model_validator(mode="after")
+    def linked_export(self):
+        fields = (self.draft_id, self.draft_version, self.format, self.renderer_edition)
+        if any(value is not None for value in fields) and (
+            None in fields or self.version != 1 or self.kind != "statement" or self.mode != "local"
+        ):
+            raise ValueError("A generated document needs its saved revision, format and renderer.")
+        return self
 
 
 class FactConfirmation(DomainModel):

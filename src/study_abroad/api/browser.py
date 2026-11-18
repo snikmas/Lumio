@@ -4,7 +4,7 @@ import secrets
 from functools import partial
 from typing import Literal
 from urllib.parse import unquote, urlsplit
-from uuid import UUID
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
@@ -17,6 +17,7 @@ from study_abroad.agent.chat import ChatError
 from study_abroad.api.ai_settings import create_settings_router
 from study_abroad.api.application_documents import create_application_documents_router
 from study_abroad.api.discovery import create_discovery_router
+from study_abroad.api.document_library import create_document_library_router
 from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
@@ -37,6 +38,7 @@ class Input(BaseModel):
 class CreateChat(Input):
     action_id: UUID
     title: str = Field(default="新对话", min_length=1, max_length=120)
+    reservation: bool = Field(default=False, strict=True)
 
 
 class ChatAction(Input):
@@ -54,6 +56,10 @@ class ChatAction(Input):
 
 class Consent(Input):
     granted: bool = Field(strict=True)
+    action_id: UUID | None = None
+    expected_route: str | None = Field(default=None, min_length=1, max_length=120)
+    expected_consent_revision: int | None = Field(default=None, ge=0, le=2**63 - 1, strict=True)
+    expected_context: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
 
 
 class ConfirmedInput(Input):
@@ -92,6 +98,7 @@ def response(result):
         404
         if code
         in {
+            "action_not_found",
             "application_not_found",
             "document_not_found",
             "session_not_found",
@@ -118,6 +125,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.workspace = workspace
     app.include_router(create_application_documents_router(workspace, response))
+    app.include_router(create_document_library_router(workspace, response))
     app.include_router(create_writing_router(workspace, response))
     settings = runtime_settings or RuntimeSettings(runtime)
     app.state.runtime_settings = settings
@@ -171,12 +179,26 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
                 ):
                     return deny("A same-origin action and CSRF proof are required.")
         if request.method in {"POST", "PUT"} and request.url.path != "/api/documents":
+            path = request.url.path
+            parent, _, last = path.rpartition("/")
+            writing_create = request.method == "POST" and path == "/api/writing"
+            writing_revise = request.method == "PUT" and parent == "/api/writing"
+            if writing_revise:
+                try:
+                    UUID(last)
+                except ValueError:
+                    writing_revise = False
+            limit = 128_000
+            if writing_create or writing_revise:
+                from study_abroad.api.writing import MAX_WRITING_BODY_BYTES
+
+                limit = MAX_WRITING_BODY_BYTES
             # Bound actual received bytes, not only the untrusted Content-Length.
             body = bytearray()
             async for chunk in request.stream():
-                body.extend(chunk)
-                if len(body) > 128_000:
+                if len(body) + len(chunk) > limit:
                     return deny("Request is too large.", 413)
+                body.extend(chunk)
             request._body = bytes(body)
         result = await call_next(request)
         result.headers["Cache-Control"] = "no-store"
@@ -309,15 +331,37 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
 
     @app.post("/api/chats")
     def create_chat(body: CreateChat):
+        payload = body.model_dump(mode="json", exclude={"reservation"})
+        reservation_id = None
+        if body.reservation:
+            payload["reservation"] = True
+            reservation_id = str(
+                uuid5(NAMESPACE_URL, f"study-abroad.local/reservations/{body.action_id}")
+            )
         return response(
             workspace.mutate(
                 str(body.action_id),
                 "chats",
                 "create",
-                body.model_dump(mode="json"),
-                lambda: settings.new_chat(body.title),
+                payload,
+                lambda: settings.new_chat(body.title, reservation_id=reservation_id),
+                recover_pending=body.reservation,
             )
         )
+
+    def chat_action_receipt(action_id: UUID, scope: str):
+        receipt = workspace.actions.lookup(str(action_id), scope)
+        if receipt is None:
+            raise ChatError("action_not_found", "No saved receipt was found for this request.")
+        return {"ok": True, "data": receipt}
+
+    @app.get("/api/chats/actions/{action_id}")
+    def create_receipt(action_id: UUID):
+        return chat_action_receipt(action_id, "chats")
+
+    @app.get("/api/chats/{identifier}/actions/{action_id}")
+    def chat_receipt(identifier: UUID, action_id: UUID):
+        return chat_action_receipt(action_id, str(identifier))
 
     @app.get("/api/chats/{identifier}")
     def chat(identifier: UUID):
@@ -357,8 +401,33 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
 
     @app.put("/api/chats/{identifier}/consent")
     def consent(identifier: UUID, body: Consent):
-        settings.for_chat(str(identifier)).consent(str(identifier), granted=body.granted)
-        return {"ok": True, "data": {"granted": body.granted}}
+        scope = str(identifier)
+        if not body.granted:
+            settings.for_chat(scope).consent(scope, granted=False)
+            return {"ok": True, "data": {"granted": False}}
+        if (
+            body.action_id is None
+            or body.expected_route is None
+            or body.expected_consent_revision is None
+            or body.expected_context is None
+        ):
+            raise ChatError(
+                "consent_context_required", "Reload the chat before granting cloud consent."
+            )
+        return response(
+            workspace.mutate(
+                str(body.action_id),
+                scope,
+                "consent",
+                body.model_dump(mode="json", exclude={"action_id"}),
+                lambda: settings.for_chat(scope).grant_consent(
+                    scope,
+                    expected_route=body.expected_route,
+                    expected_revision=body.expected_consent_revision,
+                    expected_context=body.expected_context,
+                ),
+            )
+        )
 
     @app.get("/api/documents")
     def documents():

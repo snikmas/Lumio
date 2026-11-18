@@ -1,0 +1,135 @@
+"""Serve the actual assistant API with synthetic inference and offline sources only."""
+
+import argparse
+from pathlib import Path
+from threading import Event, Lock
+
+import uvicorn
+from fastapi import HTTPException
+from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+
+from study_abroad.agent.models import FixtureChatModel
+from study_abroad.api.browser import create_browser_app
+from study_abroad.application.ai_settings import RuntimeSettings
+from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.infrastructure.providers.codex_subscription import (
+    SUBSCRIPTION_MODELS,
+    SubscriptionError,
+)
+
+
+class InferenceCalls:
+    def __init__(self):
+        self.lock = Lock()
+        self.calls = []
+        self.pending = {}
+
+    def record(self, message, route):
+        with self.lock:
+            gate = Event() if message.startswith("Synthetic delayed question ") else None
+            if gate:
+                self.pending[message] = gate
+            self.calls.append({"message": message, "route": route})
+        if gate and not gate.wait(30):
+            raise AssertionError("The browser test did not release synthetic inference.")
+
+    def snapshot(self):
+        with self.lock:
+            return list(self.calls)
+
+    def release(self, message):
+        with self.lock:
+            gate = self.pending.pop(message, None)
+        if gate is None:
+            raise HTTPException(status_code=404, detail="No matching synthetic turn.")
+        gate.set()
+
+
+class AssistantBrowserModel(FixtureChatModel):
+    recorded_route: str
+    calls: InferenceCalls
+
+    def _generate(self, messages, **kwargs):
+        text = next(
+            message.content for message in reversed(messages) if isinstance(message, HumanMessage)
+        )
+        if not isinstance(text, str) or not text.startswith("Synthetic "):
+            raise AssertionError("Only synthetic assistant acceptance requests are permitted.")
+        self.calls.record(text, self.recorded_route)
+        failures = {
+            "Synthetic quota question ": "subscription_quota_exceeded",
+            "Synthetic unavailable question ": "subscription_model_unavailable",
+        }
+        for prefix, code in failures.items():
+            if text.startswith(prefix):
+                raise SubscriptionError(code, "Synthetic selected model failure.")
+        message = AIMessage(content=f"Synthetic answer from {self.recorded_route}")
+        return ChatResult(generations=[ChatGeneration(message=message)])
+
+
+class SyntheticSettings(RuntimeSettings):
+    def choices(self):
+        choices = super().choices()
+        for choice in choices:
+            if choice["provider"] == "chatgpt-subscription":
+                choice.update(
+                    selectable=True, availability="configured", reason="本地合成测试模型。"
+                )
+        return choices
+
+
+def make_app(workspace, frontend_port, api_port):
+    calls = InferenceCalls()
+
+    def offline_runtime(provider):
+        # A live-shaped session gives the real authorization path exercise while
+        # fixture construction excludes external inference and source adapters.
+        runtime = create_chat_runtime(
+            workspace=workspace,
+            provider="fixture",
+            fixtures=Path(__file__).parent / "fixtures/programmes",
+        )
+        runtime.route = f"codex-subscription:{SUBSCRIPTION_MODELS[provider]}:high"
+        runtime.policy = {"mode": "live", "source_hosts": ["example.invalid"], "runtime_version": 1}
+        runtime.model = AssistantBrowserModel(recorded_route=runtime.route, calls=calls)
+        return runtime
+
+    runtime = offline_runtime("codex-subscription-sol")
+    settings = SyntheticSettings(runtime, runtime_factory=offline_runtime)
+    app = create_browser_app(
+        runtime,
+        runtime_settings=settings,
+        api_port=api_port,
+        origins={f"http://{host}:{frontend_port}" for host in ("127.0.0.1", "localhost")},
+    )
+
+    @app.middleware("http")
+    async def identify_fixture(request, call_next):
+        response = await call_next(request)
+        response.headers["X-Lumio-Test-Fixture"] = "assistant-synthetic-model-only"
+        return response
+
+    @app.get("/api/_test/assistant-calls")
+    def model_calls():
+        return {"ok": True, "data": calls.snapshot()}
+
+    @app.post("/api/_test/assistant-release")
+    def release_model(body: dict[str, str]):
+        calls.release(body["message"])
+        return {"ok": True, "data": None}
+
+    return app
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace", type=Path, required=True)
+    parser.add_argument("--port", type=int, default=8798)
+    parser.add_argument("--frontend-port", type=int, default=3058)
+    args = parser.parse_args()
+    if args.workspace.exists() or not args.workspace.resolve().is_relative_to(Path("/tmp")):
+        parser.error("Use a new, nonexistent /tmp workspace for synthetic acceptance.")
+    uvicorn.run(
+        make_app(args.workspace, args.frontend_port, args.port), host="127.0.0.1", port=args.port
+    )

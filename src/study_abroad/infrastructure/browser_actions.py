@@ -7,7 +7,12 @@ import sqlite3
 from contextlib import closing, contextmanager
 
 from study_abroad.agent.chat import ChatError
-from study_abroad.infrastructure.private_files import private_directory, private_file
+from study_abroad.infrastructure.private_files import (
+    private_directory,
+    private_existing_file,
+    private_file,
+    private_sidecars,
+)
 
 
 class BrowserActions:
@@ -27,9 +32,10 @@ class BrowserActions:
             )
             yield db
 
-    def perform(self, action_id, scope, operation, payload, execute):
+    def perform(self, action_id, scope, operation, payload, execute, *, recover_pending=False):
+        # Only operations with a separate durable idempotency key may resume pending work.
         with self.claim(action_id):
-            return self._perform(action_id, scope, operation, payload, execute)
+            return self._perform(action_id, scope, operation, payload, execute, recover_pending)
 
     @contextmanager
     def claim(self, action_id):
@@ -80,7 +86,7 @@ class BrowserActions:
                 if error.code != "outcome_unknown":
                     raise
 
-    def _perform(self, action_id, scope, operation, payload, execute):
+    def _perform(self, action_id, scope, operation, payload, execute, recover_pending):
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -92,17 +98,19 @@ class BrowserActions:
                     digest,
                 ):
                     raise ChatError("action_conflict", "Action ID belongs to another request.")
-                if old["state"] == "pending":
+                if old["state"] != "pending":
+                    return json.loads(old["result"])
+                if not recover_pending:
                     raise ChatError(
                         "outcome_unknown",
                         "Action is running or was interrupted. "
                         "Inspect saved work; this request was not dispatched again.",
                     )
-                return json.loads(old["result"])
-            db.execute(
-                "INSERT INTO actions(id,scope,operation,fingerprint,state) VALUES(?,?,?,?,?)",
-                (action_id, scope, operation, digest, "pending"),
-            )
+            else:
+                db.execute(
+                    "INSERT INTO actions(id,scope,operation,fingerprint,state) VALUES(?,?,?,?,?)",
+                    (action_id, scope, operation, digest, "pending"),
+                )
         # Commit the intent before any application/model dispatch. Never hold a DB
         # transaction during work, including network requests and document copying.
         result = execute()
@@ -112,6 +120,34 @@ class BrowserActions:
                 (json.dumps(result, ensure_ascii=False), action_id),
             )
         return result
+
+    def lookup(self, action_id, scope):
+        try:
+            private_existing_file(self.path)
+            if not self.path.exists():
+                return None
+            private_sidecars(self.path)
+            with closing(
+                sqlite3.connect(f"{self.path.absolute().as_uri()}?mode=ro", uri=True)
+            ) as db:
+                db.row_factory = sqlite3.Row
+                if not db.execute(
+                    "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='actions'"
+                ).fetchone():
+                    return None
+                row = db.execute(
+                    "SELECT id,operation,state,created_at,result FROM actions "
+                    "WHERE id=? AND scope=?",
+                    (action_id, scope),
+                ).fetchone()
+            private_sidecars(self.path)
+            if row is None:
+                return None
+            return {**dict(row), "result": json.loads(row["result"]) if row["result"] else None}
+        except (OSError, sqlite3.Error, ValueError):
+            raise ChatError(
+                "action_storage_error", "Saved request receipts could not be accessed."
+            ) from None
 
     def list(self, scope):
         if not self.path.exists():

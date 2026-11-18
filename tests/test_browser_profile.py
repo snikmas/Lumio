@@ -3,10 +3,31 @@
 from concurrent.futures import ThreadPoolExecutor
 from uuid import UUID, uuid4
 
+import pytest
 from test_browser_workspace import FIXTURES, client, runtime
+from test_catalogue_memory_tools import preference_change
 
 from study_abroad.application.browser import BrowserWorkspace
+from study_abroad.application.workspace_archive import backup, restore
 from study_abroad.domain.models import ApplicationDraft
+
+EDUCATION = "Completed a synthetic degree. Then took a year of independent study."
+SCHOOL = {"kind": "reference", "entity_id": "school:fixture", "label": "Synthetic University"}
+PRIOR_MAJOR = {"kind": "custom", "label": "Synthetic history"}
+SUBJECT = {"kind": "reference", "entity_id": "subject:fixture", "label": "Synthetic computing"}
+DESTINATIONS = [{"code": "ZZ", "label": "Synthetic destination"}]
+STRUCTURED = {
+    "school": SCHOOL,
+    "prior_major": PRIOR_MAJOR,
+    "intended_subject": SUBJECT,
+    "destination_choices": DESTINATIONS,
+    "intake_choice": {"kind": "month", "year": 2027, "month": 9},
+}
+LEGACY_GOALS = {
+    "subject_goal": SUBJECT["label"],
+    "destinations": ["Synthetic destination"],
+    "intake_goal": "September 2027",
+}
 
 
 def save(c, version=0, **fields):
@@ -226,3 +247,193 @@ def test_profile_input_validation_and_document_version(tmp_path):
         )
         assert result.json()["error"]["code"] == "document_conflict"
         assert not c.get("/api/documents").json()["data"][0]["profile_associated"]
+
+
+def test_old_client_full_save_preserves_choices_until_legacy_values_change(tmp_path):
+    with client(runtime(tmp_path)) as c:
+        _, first = save(c, education=EDUCATION, **STRUCTURED)
+        fields = first["data"]["fields"]
+        assert {key: fields[key] for key in STRUCTURED} == STRUCTURED
+        assert {key: fields[key] for key in LEGACY_GOALS} == LEGACY_GOALS
+        body, second = save(c, version=1, education=EDUCATION, **LEGACY_GOALS)
+        assert second["data"]["fields"] == fields
+        body.update(action_id=str(uuid4()))
+        body["fields"]["subject_goal"] = "Stale synthetic subject"
+        conflict = c.put("/api/profile", json=body)
+        assert conflict.status_code == 409
+        assert conflict.json()["error"]["code"] == "profile_conflict"
+        assert c.get("/api/profile").json()["data"] == second["data"]
+
+        _, third = save(
+            c,
+            version=2,
+            education=EDUCATION,
+            subject_goal="Legacy subject edit",
+            destinations=["Legacy destination edit"],
+            intake_goal="Flexible after graduation",
+        )
+        fields = third["data"]["fields"]
+        assert fields["education"] == EDUCATION
+        assert fields["school"] == SCHOOL
+        assert fields["prior_major"] == PRIOR_MAJOR
+        assert not {"intended_subject", "destination_choices", "intake_choice"} & fields.keys()
+        assert fields["subject_goal"] == "Legacy subject edit"
+        assert fields["destinations"] == ["Legacy destination edit"]
+        assert fields["intake_goal"] == "Flexible after graduation"
+
+
+def test_full_save_handles_echoed_values_and_explicit_clears(tmp_path):
+    rt = runtime(tmp_path)
+    with client(rt) as c:
+        _, first = save(c, education=EDUCATION, **STRUCTURED)
+        echoed = {**first["data"]["fields"], "subject_goal": "Legacy subject edit"}
+        _, second = save(c, version=1, **echoed)
+        fields = second["data"]["fields"]
+        assert "intended_subject" not in fields
+        assert fields["subject_goal"] == "Legacy subject edit"
+        assert fields["intake_choice"] == STRUCTURED["intake_choice"]
+
+        # Omitted legacy text and deliberately cleared choices have different meanings.
+        profile = BrowserWorkspace(rt).profile
+        fields = profile.save(
+            {"school": None, "destination_choices": [], "intake_choice": None}, 2
+        )["fields"]
+        assert fields["education"] == EDUCATION
+        assert fields["school"] is None
+        assert fields["prior_major"] == PRIOR_MAJOR
+        assert fields["subject_goal"] == "Legacy subject edit"
+        assert fields["destination_choices"] == fields["destinations"] == []
+        assert fields["intake_choice"] is None
+        assert fields["intake_goal"] == ""
+
+
+@pytest.mark.parametrize(
+    ("intake", "label"),
+    [
+        ({"kind": "undecided"}, ""),
+        ({"kind": "year", "year": 2027}, "2027"),
+        ({"kind": "term", "year": 2027, "term": "autumn"}, "Autumn 2027"),
+        ({"kind": "month", "year": 2027, "month": 1}, "January 2027"),
+        ({"kind": "academic_year", "year": 2027, "end_year": 2028}, "2027/2028"),
+    ],
+)
+def test_structured_intakes_keep_legacy_display(tmp_path, intake, label):
+    with client(runtime(tmp_path)) as c:
+        _, result = save(c, intake_choice=intake, intake_goal="Stale legacy text")
+        assert result["data"]["fields"]["intake_choice"] == intake
+        assert result["data"]["fields"]["intake_goal"] == label
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"school": {"kind": "reference", "label": "Synthetic University"}},
+        {"prior_major": {"kind": "custom", "entity_id": "synthetic", "label": "History"}},
+        {"intended_subject": {"kind": "custom", "label": "  "}},
+        {"destination_choices": [{"code": " ", "label": "Synthetic destination"}]},
+        {"destination_choices": [*DESTINATIONS, {"code": "zz", "label": "Duplicate"}]},
+        {"intake_choice": {"kind": "undecided", "year": 2027}},
+        {"intake_choice": {"kind": "year", "year": 27}},
+        {"intake_choice": {"kind": "year", "year": "2027"}},
+        {"intake_choice": {"kind": "term", "year": 2027}},
+        {"intake_choice": {"kind": "month", "year": 2027, "month": 13}},
+        {"intake_choice": {"kind": "month", "year": 2027, "month": True}},
+        {"intake_choice": {"kind": "academic_year", "year": 2027, "end_year": 2029}},
+    ],
+)
+def test_incoherent_structured_choices_rejected(tmp_path, fields):
+    with client(runtime(tmp_path)) as c:
+        result = c.put(
+            "/api/profile",
+            json={
+                "action_id": str(uuid4()),
+                "expected_version": 0,
+                "confirmed": True,
+                "fields": fields,
+            },
+        )
+        assert result.status_code == 422
+        assert c.get("/api/profile").json()["data"]["version"] == 0
+
+
+def test_assistant_patch_and_forget_reconcile_choices_without_rewriting_snapshot(tmp_path):
+    rt = runtime(tmp_path)
+    identifier = UUID(application(rt))
+    workspace = BrowserWorkspace(rt)
+    profile = workspace.profile
+    profile.save({**STRUCTURED, "intake_choice": {"kind": "undecided"}}, 0)
+    preview = profile.preview(identifier)
+    proposed = {change["key"]: change["proposed"] for change in preview["changes"]}
+    assert proposed == {
+        "profile.school": SCHOOL["label"],
+        "profile.prior_major": PRIOR_MAJOR["label"],
+        "profile.subject_goal": SUBJECT["label"],
+        "profile.destinations": DESTINATIONS[0]["label"],
+    }
+    profile.apply(identifier, 1, preview["expected_application_version"])
+    before = workspace.application_detail(str(identifier))
+    chat = rt.create()["session_id"]
+
+    # Reconfirming the same label retains the reference.
+    assert preference_change(rt, chat, {"subject_goal": SUBJECT["label"]}, 1)["ok"]
+    assert profile.get()["fields"]["intended_subject"] == SUBJECT
+    assert preference_change(rt, chat, {"subject_goal": "Synthetic correction"}, 2)["ok"]
+    assert "intended_subject" not in profile.get()["fields"]
+    assert preference_change(rt, chat, ["destinations", "intake_goal"], 3, "forget_preferences")[
+        "ok"
+    ]
+    current = profile.get()["fields"]
+    assert current["subject_goal"] == "Synthetic correction"
+    assert current["destinations"] == []
+    assert current["intake_goal"] == ""
+    assert "destination_choices" not in current and "intake_choice" not in current
+    assert current["school"] == SCHOOL and current["prior_major"] == PRIOR_MAJOR
+    assert workspace.application_detail(str(identifier)) == before
+
+
+def test_old_and_new_profile_snapshots_survive_restore(tmp_path):
+    source = tmp_path / "source"
+    rt = runtime(source)
+    identifier = UUID(application(rt))
+    workspace = BrowserWorkspace(rt)
+    profile = workspace.profile
+    old_fields = profile.save(
+        {
+            "education": EDUCATION,
+            "subject_goal": "Free-form synthetic interest",
+            "intake_goal": "After finishing my current degree",
+        },
+        0,
+    )["fields"]
+    assert not STRUCTURED.keys() & old_fields.keys()
+    version = profile.preview(identifier)["expected_application_version"]
+    old_snapshot = profile.apply(identifier, 1, version)["profile_snapshot"]
+
+    old_zip = tmp_path / "legacy.zip"
+    backup(source, old_zip, stopped=True)
+    old_restored = tmp_path / "legacy-restored"
+    restore(old_zip, old_restored)
+    restored = BrowserWorkspace(runtime(old_restored))
+    profile = restored.profile
+    assert profile.get()["fields"] == old_fields
+    assert profile.preview(identifier)["previous_snapshot"] == old_snapshot
+
+    current = profile.save(STRUCTURED, 1)
+    assert current["fields"]["education"] == EDUCATION
+    preview = profile.preview(identifier)
+    assert preview["previous_snapshot"] == old_snapshot
+    new_snapshot = profile.apply(identifier, 2, preview["expected_application_version"])[
+        "profile_snapshot"
+    ]
+    assert new_snapshot["fields"] == current["fields"]
+
+    new_zip = tmp_path / "structured.zip"
+    backup(old_restored, new_zip, stopped=True)
+    new_restored = tmp_path / "structured-restored"
+    restore(new_zip, new_restored)
+    reopened = BrowserWorkspace(runtime(new_restored))
+    assert reopened.profile.get() == current
+    assert reopened.profile.preview(identifier)["previous_snapshot"] == new_snapshot
+    with reopened.workflow() as service, service.records.transaction(write=False) as tx:
+        history = tx.preparation(identifier).history
+        assert history[-1]["previous"]["profile_snapshot"] == old_snapshot

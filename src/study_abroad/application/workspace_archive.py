@@ -6,7 +6,7 @@ An explicit stopped acknowledgement is therefore required, even when the lock is
 free. SQLite snapshots include committed WAL data; cross-database consistency
 depends on the stopped-workspace contract, not on pretending copies are atomic.
 
-Archives contain private application/chat data and originals, without encryption.
+Archives contain private application/chat data, originals and fixed exports, without encryption.
 Credentials, environment files, unregistered inbox files and process locks are
 excluded. Unknown application state is refused rather than silently omitted.
 """
@@ -24,6 +24,16 @@ import zipfile
 from contextlib import ExitStack, closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
+from uuid import UUID
+
+from study_abroad.infrastructure.documents import (
+    EXPORT_FORMATS,
+    export_document_id,
+    export_filename,
+)
+from study_abroad.infrastructure.documents import (
+    MAX_BYTES as MAX_DOCUMENT_BYTES,
+)
 
 FORMAT = "lumio-offline-workspace-v1"
 MANIFEST = "manifest.json"
@@ -43,6 +53,7 @@ DATABASES = frozenset(
     }
 )
 ORIGINAL = re.compile(r"originals/[a-fA-F0-9-]{36}\.(?:pdf|docx|jpg|jpeg|png)\Z")
+EXPORT = re.compile(r"exports/[a-f0-9-]{36}\.(?:docx|pdf|txt)\Z")
 RECOVERY = re.compile(r"\.registration-recovery/[a-fA-F0-9-]{36}\.json\Z")
 CACHE = re.compile(r"programme-evidence/[a-f0-9]{64}\.json\Z")
 
@@ -77,6 +88,8 @@ def _kind(name):
         return "sqlite"
     if ORIGINAL.fullmatch(name):
         return "original"
+    if EXPORT.fullmatch(name):
+        return "export"
     if RECOVERY.fullmatch(name):
         return "registration"
     if CACHE.fullmatch(name):
@@ -138,6 +151,7 @@ def _files(workspace):
         LOCK,
         "research-worker.lock",
         "inbox",
+        "exports/.staging",
         "chats/locks",
         ".browser-action-locks",
         ".git",
@@ -148,7 +162,7 @@ def _files(workspace):
         "credentials.json",
         "secrets",
     }
-    directories = {"chats", "originals", ".registration-recovery", "programme-evidence"}
+    directories = {"chats", "originals", "exports", ".registration-recovery", "programme-evidence"}
 
     def visit(directory):
         for path in sorted(directory.iterdir()):
@@ -259,36 +273,111 @@ def _document_records(directory, manifest):
             if db.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='workflow_records'"
             ).fetchone():
+                columns = {row[1] for row in db.execute("PRAGMA table_info(workflow_records)")}
+                record_id = "record_id" if "record_id" in columns else "NULL"
                 records.extend(
-                    json.loads(row[0])
-                    for row in db.execute(
-                        "SELECT payload FROM workflow_records WHERE kind='document'"
+                    (identifier, json.loads(payload), False)
+                    for identifier, payload in db.execute(
+                        f"SELECT {record_id}, payload FROM workflow_records WHERE kind='document'"
                     )
                 )
     for name, entry in manifest.items():
         if entry["kind"] == "registration":
-            records.append(json.loads((directory / name).read_text()))
+            records.append(
+                (PurePosixPath(name).stem, json.loads((directory / name).read_text()), True)
+            )
     return records
 
 
-def _documents(directory, manifest):
+def _export_link(identifier, record, recovery):
+    try:
+        draft_id = UUID(record["draft_id"])
+        version, format = record["draft_version"], record["format"]
+        edition = record["renderer_edition"]
+        if type(version) is not int or not 0 < version <= 2**63 - 1 or format not in EXPORT_FORMATS:
+            raise ValueError
+        expected = export_document_id(draft_id, version, format)
+        if (
+            recovery
+            or UUID(identifier) != expected
+            or UUID(record["document_id"]) != expected
+            or record["relative_path"] != f"exports/{expected}.{format}"
+            or record["filename"] != export_filename(draft_id, version, format)
+            or type(record["version"]) is not int
+            or record["version"] != 1
+            or record["kind"] != "statement"
+            or record["mode"] != "local"
+            or not isinstance(edition, str)
+            or not re.fullmatch(r"[a-z][a-z0-9._-]{0,63}", edition)
+        ):
+            raise ValueError
+    except (AttributeError, KeyError, TypeError, ValueError):
+        raise ArchiveError("A generated export has invalid saved revision linkage.") from None
+    return str(draft_id), version
+
+
+def _documents(directory, manifest, *, allow_unpublished_exports=False):
     try:
         records = _document_records(directory, manifest)
     except (sqlite3.Error, json.JSONDecodeError, UnicodeDecodeError):
         raise ArchiveError("Stored document metadata cannot be validated.") from None
-    for record in records:
+    exports = {}
+    for identifier, record, recovery in records:
         if not isinstance(record, dict):
             raise ArchiveError("Invalid stored document metadata.")
+        metadata_version = record.get("metadata_version", 1)
+        display_name = record.get("display_name")
+        if (
+            type(metadata_version) is not int
+            or metadata_version < 1
+            or (
+                display_name is not None
+                and (not isinstance(display_name, str) or not 0 < len(display_name.strip()) <= 200)
+            )
+        ):
+            raise ArchiveError("Invalid stored document display metadata.")
         name = record.get("relative_path")
-        if not isinstance(name, str) or not ORIGINAL.fullmatch(name):
+        export_fields = ("draft_id", "draft_version", "format", "renderer_edition")
+        if any(record.get(field) is not None for field in export_fields):
+            link = _export_link(identifier, record, recovery)
+            if name in exports:
+                raise ArchiveError("Duplicate generated export records.")
+            exports[name] = link
+            kind = "export"
+        elif not isinstance(name, str) or not ORIGINAL.fullmatch(name):
             raise ArchiveError("A document reference has an unsafe original path.")
+        else:
+            kind = "original"
         entry = manifest.get(name)
+        size = record.get("size")
         if (
             not entry
+            or entry["kind"] != kind
             or entry["sha256"] != record.get("sha256")
-            or entry["size"] != record.get("size")
+            or type(size) is not int
+            or not 0 < size <= MAX_DOCUMENT_BYTES
+            or entry["size"] != size
         ):
-            raise ArchiveError("A registered original is missing or its checksum does not match.")
+            raise ArchiveError(f"A registered {kind} is missing or its checksum does not match.")
+    if exports:
+        if "writing.sqlite3" not in manifest:
+            raise ArchiveError("A generated export is missing its writing database.")
+        try:
+            with closing(_connect(directory / "writing.sqlite3")) as db:
+                for link in set(exports.values()):
+                    if not db.execute(
+                        "SELECT 1 FROM revisions JOIN drafts ON drafts.id=revisions.draft_id "
+                        "WHERE draft_id=? AND revisions.version=?",
+                        link,
+                    ).fetchone():
+                        raise ArchiveError("A generated export has no matching saved revision.")
+        except sqlite3.Error:
+            raise ArchiveError("Generated export links could not be validated.") from None
+    export_files = {name for name, entry in manifest.items() if entry["kind"] == "export"}
+    unpublished = export_files - exports.keys()
+    if unpublished and not allow_unpublished_exports:
+        raise ArchiveError("Archive contains a generated file without a committed export row.")
+    return unpublished
 
 
 def backup(workspace, archive, *, stopped=False):
@@ -314,9 +403,12 @@ def backup(workspace, archive, *, stopped=False):
                 else:
                     _copy_file(source, destination)
                 manifest[name] = {**_digest(destination), "kind": kind}
-            if sum(entry["size"] for entry in manifest.values()) > MAX_BYTES:
-                raise ArchiveError("Workspace exceeds the archive size limit.")
-            _documents(snapshot, manifest)
+            for name in _documents(snapshot, manifest, allow_unpublished_exports=True):
+                # A crash can publish bytes immediately before rolling back the
+                # workflow row. Only committed exports belong in the archive.
+                del manifest[name]
+            if not manifest:
+                raise ArchiveError("Workspace has no committed state to back up.")
             metadata = {
                 "format": FORMAT,
                 "created_at": datetime.now(UTC).isoformat(),

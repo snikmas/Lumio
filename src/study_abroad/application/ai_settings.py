@@ -176,7 +176,15 @@ class RuntimeSettings:
             )
         return runtime
 
-    def new_chat(self, title):
+    def new_chat(self, title, *, reservation_id=None):
+        if reservation_id is not None:
+            try:
+                saved = self.initial.store.get(reservation_id)
+            except ChatError as error:
+                if error.code != "session_not_found":
+                    raise
+            else:
+                return {"session_id": saved["session_id"], "route": saved["route"]}
         default = self.get()
         choice = next(
             (item for item in default["choices"] if item["route"] == default["route"]), None
@@ -189,5 +197,5 @@ class RuntimeSettings:
                 "The selected default is unavailable. "
                 "Choose an available route; no fallback was used.",
             )
-        result = self.for_route(default["route"]).create(title)
+        result = self.for_route(default["route"]).create(title, reservation_id=reservation_id)
         return {"session_id": result["session_id"], "route": result["route"]}

@@ -521,8 +521,11 @@ class WorkflowService:
                 saved = tx.maybe("document", pending.document_id, Document)
             if saved is None:
                 self.documents.discard(pending)
-            elif saved != pending:
-                raise WorkflowConflict("Stored document and recovery metadata do not match.")
+            else:
+                # An alias can change after registration without invalidating the copy.
+                mutable = {"display_name", "metadata_version"}
+                if saved.model_dump(exclude=mutable) != pending.model_dump(exclude=mutable):
+                    raise WorkflowConflict("Stored document and recovery metadata do not match.")
             self.documents.clear_registration_recovery(pending)
         document = self.documents.register(Path(path), kind=kind, mode=mode)
         try:

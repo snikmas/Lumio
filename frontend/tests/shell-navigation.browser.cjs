@@ -265,12 +265,16 @@ test('Saved retains its note while catalogue context fails and recovers on expli
     : route.continue())
   await nav(page, '收藏').click()
   const row = page.locator('.opportunity-row').filter({has: heading(page, programme.name)})
+  const noteToggle = row.locator('summary').filter({hasText: /^个人备注/})
   const noteEditor = textbox(row, '个人备注')
   const error = page.getByRole('alert').filter({hasText: '暂时无法读取补充目录信息'})
   await error.waitFor()
+  await noteToggle.click()
   assert.equal(await noteEditor.inputValue(), note)
   const draft = `${note} Still being edited.`
   await noteEditor.fill(draft)
+  await noteToggle.click()
+  await noteEditor.waitFor({state: 'hidden'})
 
   unavailable = false
   const recovered = page.waitForResponse(response => catalogueUrl(new URL(response.url())) && response.ok())
@@ -278,5 +282,6 @@ test('Saved retains its note while catalogue context fails and recovers on expli
   await (await recovered).finished()
   await error.waitFor({state: 'hidden'})
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  await noteToggle.click()
   assert.equal(await noteEditor.inputValue(), draft)
 }))

@@ -202,60 +202,166 @@ def _style_map(styles):
     return {node.get(WORD + "styleId"): node for node in styles.findall(WORD + "style")}
 
 
+def _number(value):
+    if value is not None and re.fullmatch(r"[+-]?[0-9]{1,10}", value.strip()):
+        return int(value)
+    return None
+
+
+def _numbering_entries(root, tag, attr):
+    entries = {}
+    for node in root.findall(WORD + tag):
+        key = _number(node.get(WORD + attr))
+        if key is not None:
+            entries[key] = None if key in entries else node
+    return entries
+
+
+def _simple_level(abstract):
+    levels = abstract.findall(WORD + "lvl")
+    tags = {child.tag.removeprefix(WORD) for child in abstract if child.tag.startswith(WORD)}
+    if (
+        len(tags) != len(abstract)
+        or not tags <= {"nsid", "multiLevelType", "tmpl", "name", "lvl"}
+        or len(levels) != 1
+        or _number(levels[0].get(WORD + "ilvl")) != 0
+        or _value(abstract, "multiLevelType") not in {None, "singleLevel"}
+    ):
+        return None
+
+    fields = {}
+    for child in levels[0]:
+        kind = child.tag.removeprefix(WORD)
+        if (
+            not child.tag.startswith(WORD)
+            or kind in fields
+            or kind not in {"start", "numFmt", "lvlText", "suff", "lvlJc", "pPr", "rPr"}
+        ):
+            return None
+        if kind in {"start", "numFmt", "lvlText", "suff"}:
+            if set(child.attrib) != {WORD + "val"} or len(child):
+                return None
+        fields[kind] = child.get(WORD + "val")
+
+    if fields.get("suff", "tab") != "tab":
+        return None
+    start = _number(fields.get("start"))
+    if "start" in fields and start is None:
+        return None
+    if fields.get("numFmt") == "decimal" and fields.get("lvlText") == "%1.":
+        return "ordered", start
+    if fields.get("numFmt") == "bullet" and fields.get("lvlText") == "•":
+        return "bullet", start
+    return None
+
+
 def _numbering_map(numbering):
     if numbering is None or numbering.tag != WORD + "numbering":
-        return {}
-    definitions = {}
-    for node in numbering.findall(WORD + "abstractNum"):
-        identifier = node.get(WORD + "abstractNumId")
-        for level in node.findall(WORD + "lvl"):
+        return {}, set()
+    linked_styles = {node.get(WORD + "val") for node in numbering.iter(WORD + "pStyle")}
+    linked_styles.discard(None)
+    levels = {
+        key: _simple_level(node)
+        for key, node in _numbering_entries(numbering, "abstractNum", "abstractNumId").items()
+        if node is not None
+    }
+    instances = {}
+    for identifier, node in _numbering_entries(numbering, "num", "numId").items():
+        if identifier <= 0 or node is None or not len(node):
+            continue
+        reference = node[0]
+        if (
+            reference.tag != WORD + "abstractNumId"
+            or len(reference)
+            or set(reference.attrib) != {WORD + "val"}
+        ):
+            continue
+        definition = levels.get(_number(reference.get(WORD + "val")))
+        if definition is None:
+            continue
+        kind, start = definition
+        # Lumio emits this exact start override for each ordered sequence. Level
+        # overrides can change the format, label or restart rules and need the original.
+        if len(node) == 2:
+            override = node[1]
             if (
-                level.get(WORD + "ilvl") != "0"
-                or _find(level, "lvlPicBulletId") is not None
-                or _value(level, "start") not in {None, "1"}
+                override.tag != WORD + "lvlOverride"
+                or _number(override.get(WORD + "ilvl")) != 0
+                or len(override) != 1
+                or override[0].tag != WORD + "startOverride"
+                or len(override[0])
+                or set(override[0].attrib) != {WORD + "val"}
+                or _number(override[0].get(WORD + "val")) != 1
             ):
                 continue
-            fmt = _value(level, "numFmt")
-            label = _value(level, "lvlText")
-            if fmt == "bullet" and label in {None, "•", "●", "○", "◦", "▪", "\uf0b7"}:
-                definitions[identifier] = "bullet"
-            elif fmt == "decimal" and label in {None, "%1."}:
-                definitions[identifier] = "ordered"
-    instances = {}
-    for number in numbering.findall(WORD + "num"):
-        identifier = number.get(WORD + "numId")
-        kind = definitions.get(_value(number, "abstractNumId"))
-        if kind and not any(
-            _find(override, "lvl") is not None or _value(override, "startOverride") != "1"
-            for override in number.findall(WORD + "lvlOverride")
-            if override.get(WORD + "ilvl") == "0"
-        ):
+            start = 1
+        elif len(node) != 1:
+            continue
+        if kind == "bullet" or start == 1:
             instances[identifier] = kind
-    return instances
+    return instances, linked_styles
 
 
-def _block_type(paragraph_properties, style_properties, style_key, style, numbers):
-    for properties in (paragraph_properties, style_properties):
-        level = _value(properties, "outlineLvl")
+def _style_may_number(style_key, styles, linked_styles):
+    visited = set()
+    while style_key is not None:
+        if style_key in visited or len(visited) >= 32:
+            return True
+        visited.add(style_key)
+        style = styles.get(style_key)
+        names = (style_key, _value(style, "name") or "")
+        if (
+            style_key in linked_styles
+            or _find(style, "pPr/numPr") is not None
+            or any(
+                name.casefold().replace(" ", "").startswith(("listbullet", "listnumber"))
+                for name in names
+            )
+        ):
+            return True
+        style_key = _value(style, "basedOn")
+    return False
+
+
+def _block_type(properties, style_key, style, numbers, style_numbering):
+    style_properties = _find(style, "pPr")
+    heading = None
+    for paragraph_properties in (properties, style_properties):
+        level = _value(paragraph_properties, "outlineLvl")
         if level in {"0", "1"}:
-            return f"heading{int(level) + 1}"
-        identifier = _value(properties, "numPr/numId")
-        if identifier == "0":
-            return "paragraph"
-        if identifier is not None:
-            kind = numbers.get(identifier)
-            if kind is None or _value(properties, "numPr/ilvl") not in {None, "0"}:
-                raise ValueError("The document contains unsupported numbering.")
-            return kind
-    for name in (style_key, _value(style, "name")):
-        key = (name or "").casefold().replace(" ", "")
-        if key in {"heading1", "heading2"}:
-            return key
-        if key.startswith("listbullet"):
-            return "bullet"
-        if key.startswith("listnumber"):
-            return "ordered"
-    return "paragraph"
+            heading = f"heading{int(level) + 1}"
+            break
+    if heading is None:
+        for name in (style_key, _value(style, "name")):
+            key = (name or "").casefold().replace(" ", "")
+            if key in {"heading1", "heading2"}:
+                heading = key
+                break
+
+    direct = properties.findall(WORD + "numPr") if properties is not None else []
+    if not direct:
+        if style_numbering:
+            raise ValueError("The document contains style-based numbering.")
+        return heading or "paragraph", None
+    if len(direct) != 1:
+        raise ValueError("The document contains ambiguous numbering.")
+    markers = direct[0]
+    identifiers = markers.findall(WORD + "numId")
+    levels = markers.findall(WORD + "ilvl")
+    if len(identifiers) != 1 or len(levels) > 1:
+        raise ValueError("The document contains ambiguous numbering.")
+    identifier = _number(identifiers[0].get(WORD + "val"))
+    if identifier == 0:
+        return heading or "paragraph", None
+    kind = numbers.get(identifier)
+    if (
+        kind is None
+        or heading is not None
+        or (levels and _number(levels[0].get(WORD + "val")) != 0)
+        or (not levels and style_numbering)
+    ):
+        raise ValueError("The document contains unsupported numbering.")
+    return kind, identifier
 
 
 def _inline_runs(paragraph):
@@ -302,27 +408,48 @@ def _read_docx(content):
             raise ValueError("The document has no supported body.")
         _validate_docx_content(root)
         body = root[0]
-        styles = _style_map(_xml_part(archive, "word/styles.xml"))
-        numbers = _numbering_map(_xml_part(archive, "word/numbering.xml"))
+        style_part = _xml_part(archive, "word/styles.xml")
+        styles = _style_map(style_part)
+        numbers, linked_styles = _numbering_map(_xml_part(archive, "word/numbering.xml"))
+
+    style_numbering = {key: _style_may_number(key, styles, linked_styles) for key in styles}
+    default_numbering = _find(style_part, "docDefaults/pPrDefault/pPr/numPr") is not None or any(
+        style_numbering[key]
+        for key, style in styles.items()
+        if style.get(WORD + "type") == "paragraph"
+        and style.get(WORD + "default") in {"true", "1", "on"}
+    )
 
     blocks = []
     page_breaks = set()
     pending_break = False
+    ordered_ids = set()
+    active_ordered_id = None
     for paragraph in body.findall(WORD + "p"):
-        properties = _find(paragraph, "pPr")
+        paragraph_properties = paragraph.findall(WORD + "pPr")
+        if len(paragraph_properties) > 1:
+            raise ValueError("The document contains ambiguous paragraph properties.")
+        properties = paragraph_properties[0] if paragraph_properties else None
         key = _value(properties, "pStyle")
         style = styles.get(key)
         style_properties = _find(style, "pPr")
-        kind = _block_type(properties, style_properties, key, style, numbers)
+        if key not in style_numbering:
+            style_numbering[key] = _style_may_number(key, styles, linked_styles)
+        kind, number_id = _block_type(
+            properties, key, style, numbers, default_numbering or style_numbering[key]
+        )
         pending_break |= _mark(
             properties, "pageBreakBefore", _mark(style_properties, "pageBreakBefore")
         )
+        start = len(blocks)
         runs = []
         inline_break = False
         for run in _paragraph_content(paragraph, styles, style):
             if run is not None:
                 runs.append(run)
                 continue
+            if number_id is not None:
+                raise ValueError("The document contains a page break inside a list item.")
             if runs:
                 if pending_break and blocks:
                     page_breaks.add(len(blocks))
@@ -335,6 +462,16 @@ def _read_docx(content):
                 page_breaks.add(len(blocks))
             blocks.append(RichTextBlock(type=kind, runs=runs))
             pending_break = False
+        if len(blocks) > start:
+            # The writer creates an ordered list for each contiguous run of
+            # ordered blocks. Each original ordered ID must map to one such run.
+            ordered_id = number_id if kind == "ordered" else None
+            if ordered_id != active_ordered_id:
+                if ordered_id is not None:
+                    if active_ordered_id is not None or ordered_id in ordered_ids:
+                        raise ValueError("The document contains unsupported list continuation.")
+                    ordered_ids.add(ordered_id)
+                active_ordered_id = ordered_id
     document = RichText(schema_version=1, blocks=blocks)
     text = document.as_text()
     if not text.strip() or len(page_breaks) >= MAX_PAGES:

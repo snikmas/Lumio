@@ -116,6 +116,37 @@ def _word_body(content):
     return f'<w:document xmlns:w="{WORD_NS}"><w:body>{content}</w:body></w:document>'
 
 
+def _numbered_paragraph(identifier, text, *, level=0):
+    return (
+        f'<w:p><w:pPr><w:numPr><w:ilvl w:val="{level}"/><w:numId w:val="{identifier}"/>'
+        f"</w:numPr></w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>"
+    )
+
+
+def _decimal_numbering(*identifiers, override=""):
+    instances = "".join(
+        f'<w:num w:numId="{identifier}"><w:abstractNumId w:val="1"/>{override}</w:num>'
+        for identifier in identifiers
+    )
+    return (
+        f'<w:numbering xmlns:w="{WORD_NS}"><w:abstractNum w:abstractNumId="1">'
+        '<w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/>'
+        '<w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/>'
+        f"</w:lvl></w:abstractNum>{instances}</w:numbering>"
+    )
+
+
+def _numbering_docx(body, numbering, *, styles=None):
+    # Start with a genuine package including the document-to-numbering relationship.
+    original = render_revision({"text": "Synthetic fixture"}, "docx")
+    with ZipFile(BytesIO(original)) as archive:
+        entries = {name: archive.read(name) for name in archive.namelist()}
+    entries.update({"word/document.xml": _word_body(body), "word/numbering.xml": numbering})
+    if styles is not None:
+        entries["word/styles.xml"] = styles
+    return _zip(entries)
+
+
 def _chunk(kind, content):
     return (
         struct.pack(">I", len(content)) + kind + content + struct.pack(">I", crc32(kind + content))
@@ -358,6 +389,136 @@ def test_docx_rejects_unsupported_list_markers(monkeypatch, level_markup):
     assert preview_document(data, "docx") is None
 
 
+@pytest.mark.parametrize(
+    "ids",
+    [
+        pytest.param((4, None, 4), id="same-id-resumes-after-paragraph"),
+        pytest.param((4, 3), id="adjacent-ids-would-merge"),
+        pytest.param((4, None, 3, None, 4), id="nonmonotonic-id-reappears"),
+        pytest.param((4, "break", 3), id="page-break-only-paragraph-would-merge"),
+        pytest.param((4, "inline"), id="break-inside-numbered-item-would-add-counter"),
+    ],
+)
+def test_docx_rejects_numbering_the_writer_cannot_replay(ids, monkeypatch):
+    def reject_conversion(*args, **options):
+        pytest.fail("The converter received a list whose numbering would change")
+
+    monkeypatch.setattr(document_preview, "_render_pdf", reject_conversion)
+    paragraphs = []
+    for index, identifier in enumerate(ids):
+        if identifier is None:
+            paragraphs.append(COVER)
+        elif identifier == "break":
+            paragraphs.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
+        elif identifier == "inline":
+            paragraphs.append(
+                _numbered_paragraph(4, "Before").replace(
+                    "</w:t>", '</w:t><w:br w:type="page"/><w:t>After</w:t>'
+                )
+            )
+        else:
+            paragraphs.append(_numbered_paragraph(identifier, f"Synthetic item {index}"))
+    content = _numbering_docx("".join(paragraphs), _decimal_numbering(4, 3))
+    assert preview_document(content, "docx") is None
+
+
+def test_docx_allows_new_simple_number_ids_in_any_order():
+    body = (
+        _numbered_paragraph(4, "First")
+        + _numbered_paragraph("04", "Second")
+        + COVER
+        + _numbered_paragraph(3, "Restart")
+    )
+    document, _ = document_preview._read_docx(_numbering_docx(body, _decimal_numbering(3, 4)))
+    assert [block.type for block in document.blocks] == [
+        "ordered",
+        "ordered",
+        "paragraph",
+        "ordered",
+    ]
+    assert document.as_text() == "First\nSecond\nSynthetic cover letter\nRestart"
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        pytest.param('<w:start w:val="1"/>', '<w:start w:val="5"/>', id="base-start-five"),
+        pytest.param('<w:start w:val="1"/>', "", id="unspecified-base-start"),
+        pytest.param('w:val="decimal"', 'w:val="upperRoman"', id="roman"),
+        pytest.param('w:val="%1."', 'w:val="Part %1:"', id="number-label"),
+        pytest.param('<w:lvlText w:val="%1."/>', "", id="missing-label"),
+        pytest.param('w:val="%1."', 'w:val="%1." w:null="1"', id="hidden-label"),
+        pytest.param("</w:lvl>", '<w:suff w:val="space"/></w:lvl>', id="space-suffix"),
+        pytest.param("</w:lvl>", '<w:suff w:val="nothing"/></w:lvl>', id="no-suffix"),
+        pytest.param("</w:lvl>", '<w:lvlRestart w:val="0"/></w:lvl>', id="restart-rule"),
+        pytest.param(
+            "</w:lvl>",
+            '</w:lvl><w:lvl w:ilvl="1"><w:start w:val="1"/><w:numFmt w:val="decimal"/>'
+            '<w:lvlText w:val="%1.%2."/></w:lvl>',
+            id="nested-definition",
+        ),
+    ],
+)
+def test_docx_rejects_unrepresentable_abstract_numbering(old, new):
+    body = _numbered_paragraph(4, "Synthetic item")
+    numbering = _decimal_numbering(4).replace(old, new, 1)
+    with pytest.raises(ValueError, match="unsupported numbering"):
+        document_preview._read_docx(_numbering_docx(body, numbering))
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        pytest.param(
+            '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="5"/></w:lvlOverride>',
+            id="start-five",
+        ),
+        pytest.param(
+            '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/><w:lvl w:ilvl="0">'
+            '<w:numFmt w:val="upperLetter"/></w:lvl></w:lvlOverride>',
+            id="level-override",
+        ),
+        pytest.param(
+            '<w:lvlOverride w:ilvl="1"><w:startOverride w:val="1"/></w:lvlOverride>',
+            id="nested-override",
+        ),
+    ],
+)
+def test_docx_rejects_unrepresentable_numbering_overrides(override):
+    body = _numbered_paragraph(4, "Synthetic item")
+    with pytest.raises(ValueError, match="unsupported numbering"):
+        document_preview._read_docx(_numbering_docx(body, _decimal_numbering(4, override=override)))
+
+
+def test_docx_accepts_simple_start_one_override_and_tab_suffix():
+    body = _numbered_paragraph(4, "Synthetic item")
+    override = '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride>'
+    numbering = _decimal_numbering(4, override=override).replace(
+        '<w:start w:val="1"/>', '<w:start w:val="5"/><w:suff w:val="tab"/>'
+    )
+    document, _ = document_preview._read_docx(_numbering_docx(body, numbering))
+    assert document.blocks[0].type == "ordered"
+
+
+def test_docx_rejects_nested_paragraph_level_and_inherited_style_numbering():
+    numbering = _decimal_numbering(4)
+    with pytest.raises(ValueError, match="unsupported numbering"):
+        body = _numbered_paragraph(4, "Nested item", level=1)
+        document_preview._read_docx(_numbering_docx(body, numbering))
+
+    numbered_style = (
+        '<w:style w:type="paragraph" w:styleId="Numbered"><w:pPr>'
+        '<w:numPr><w:numId w:val="4"/></w:numPr></w:pPr></w:style>'
+    )
+    derived_style = (
+        '<w:style w:type="paragraph" w:styleId="Derived"><w:basedOn w:val="Numbered"/></w:style>'
+    )
+    styles = f'<w:styles xmlns:w="{WORD_NS}">{numbered_style}{derived_style}</w:styles>'
+    body = '<w:p><w:pPr><w:pStyle w:val="Derived"/></w:pPr><w:r><w:t>Inherited</w:t></w:r></w:p>'
+    with pytest.raises(ValueError, match="style-based numbering"):
+        document_preview._read_docx(_numbering_docx(body, numbering, styles=styles))
+
+
 def test_cover_and_qualification_table_offer_exact_original_over_http(tmp_path, monkeypatch):
     original = render_revision({"text": "Synthetic cover letter"}, "docx")
     with ZipFile(BytesIO(original)) as archive:
@@ -366,10 +527,22 @@ def test_cover_and_qualification_table_offer_exact_original_over_http(tmp_path, 
         b"<w:sectPr>", QUALIFICATION_TABLE.encode() + b"<w:sectPr>", 1
     )
     assert b"Qualification: MSc" in entries["word/document.xml"]
-    original_with_table = _zip(entries)
+    _assert_exact_original_fallback(tmp_path, monkeypatch, _zip(entries), "qualifications.docx")
 
+
+def test_resumed_numbering_offers_exact_original_over_http(tmp_path, monkeypatch):
+    body = (
+        _numbered_paragraph(4, "First item")
+        + "<w:p><w:r><w:t>Intervening normal paragraph</w:t></w:r></w:p>"
+        + _numbered_paragraph(4, "Second item")
+    )
+    original = _numbering_docx(body, _decimal_numbering(4))
+    _assert_exact_original_fallback(tmp_path, monkeypatch, original, "resumed-numbering.docx")
+
+
+def _assert_exact_original_fallback(tmp_path, monkeypatch, original, filename):
     def reject_conversion(*args, **options):
-        pytest.fail("The library attempted to render the cover without the qualification table")
+        pytest.fail("The library attempted to convert a document it cannot preview faithfully")
 
     monkeypatch.setattr(document_preview, "_render_pdf", reject_conversion)
     app = create_browser_app(runtime(tmp_path), origins={ORIGIN})
@@ -384,8 +557,8 @@ def test_cover_and_qualification_table_offer_exact_original_over_http(tmp_path, 
             )
             upload = await http.post(
                 "/api/documents",
-                content=original_with_table,
-                headers={"x-action-id": str(uuid4()), "x-document-name": "qualifications.docx"},
+                content=original,
+                headers={"x-action-id": str(uuid4()), "x-document-name": filename},
             )
             assert upload.status_code == 200, upload.text
             path = f"/api/documents/{upload.json()['data']['document_id']}"
@@ -395,7 +568,7 @@ def test_cover_and_qualification_table_offer_exact_original_over_http(tmp_path, 
             download = await http.get(f"{path}/download")
             assert download.status_code == 200
             assert download.headers["content-disposition"].startswith("attachment")
-            assert download.content == original_with_table
+            assert download.content == original
 
     asyncio.run(
         asyncio.wait_for(check_routes(), timeout=10),

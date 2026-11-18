@@ -1,0 +1,54 @@
+知渡 · 教育参考数据
+版本 2026-11-18.1
+
+资料中的搜索在本机进行，提供 6 条院校记录、14 个中国普通本科专业和 13 个意向学习方向。中学、职业院校及其他未收录的院校和专业可手动填写。
+
+中国普通高等学校
+
+三所郑州院校的名称、学校标识码、所在地和本科层次取自教育部 2024 年 6 月的名单。西安科技大学提供名单附件 PDF。院校现用名称、办学类型和所在地已与各校 2026 年招生资料核对。
+
+教育部 2024 年名单公告
+https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202406/t20240621_1136990.html?jump=true
+2024 年名单附件，西安科技大学提供
+https://ghc.xust.edu.cn/__local/F/62/C7/8890209E97774B6E07297AEE381_9E094762_9A61C.pdf
+
+郑州大学 · 郑大、ZZU、Zhengzhou University
+https://ao.zzu.edu.cn/index/zdgl.htm
+https://ao.zzu.edu.cn/info/1793/5074.htm
+https://english.zzu.edu.cn/2025-09/23/c_2254.htm
+
+郑州轻工业大学 · ZZULI、Zhengzhou University of Light Industry
+教育部于 2018 年 11 月 30 日同意将郑州轻工业学院更名为郑州轻工业大学，学校标识码仍为 4141010462。
+https://zhaosheng.zzuli.edu.cn/
+https://en.zzuli.edu.cn/_s6/2015/0512/c348a2590/page.psp
+https://www.moe.gov.cn/srcsite/A03/s181/201909/t20190910_398482.html
+
+郑州航空工业管理学院 · ZUA、Zhengzhou University of Aeronautics
+https://english.zua.edu.cn/ABOUT/About.htm
+https://zsxxw.zua.edu.cn/info/1035/2242.htm?appPrefix=zua
+
+本科专业与意向学习方向
+
+原专业的中文名称和代码取自教育部《普通高等学校本科专业目录（2026 年）》。专业的英文检索词为知渡提供的辅助译名。意向学习方向是知渡提供的建议，无官方专业代码。
+https://www.moe.gov.cn/srcsite/A08/moe_1034/s3882/202604/t20260427_1434931.html
+https://www.moe.gov.cn/srcsite/A08/moe_1034/s3882/202604/W020260427440749576927.pdf
+
+教育部网站声明限制商业性原版转载和歪曲篡改。知渡仅选录学校名称、代码、所在地和办学类型等事实，按检索用途自行编排。
+https://www.moe.gov.cn/jyb_sy/s3634/201005/t20100504_87292.html
+
+澳大利亚高等教育
+
+院校名称、代码、类别与所在地取自 Tertiary Education Quality and Standards Agency（TEQSA）国家名录，核对日期为 2026 年 11 月 18 日。知渡选录部分字段并提供中文地名。TEQSA 网站材料采用 CC BY 3.0 Australia，澳大利亚国徽及另有注明的内容除外。
+https://www.teqsa.gov.au/copyright
+https://creativecommons.org/licenses/by/3.0/au/
+https://www.teqsa.gov.au/provider/adelaide-university
+https://www.teqsa.gov.au/provider/university-adelaide
+https://www.teqsa.gov.au/provider/university-south-australia
+
+The University of Adelaide 和 University of South Australia 在名录中各有代码，以便按就读时的校名填写。合并后的 Adelaide University 于 2026 年 1 月 1 日列入联邦 Table A 院校名单。核对时，TEQSA 名录仍将两所原院校列为已注册。合并信息来自 © Commonwealth of Australia, Department of Education，适用 CC BY 4.0 International 及该部门列出的例外条款。
+https://www.education.gov.au/research-block-grants/higher-education-providers-eligible-research-block-grants
+https://www.education.gov.au/using-site/copyright
+https://creativecommons.org/licenses/by/4.0/
+
+Adelaide University 官方双语指南中的中文名称为「阿德莱德大学」。
+https://adelaide.edu.au/content/dam/adelaideuniversity/documents/about/pdfs/Marketing%20Guide%20for%20Agents%20and%20Partners_July%202025.pdf

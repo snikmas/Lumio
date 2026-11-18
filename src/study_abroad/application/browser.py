@@ -57,7 +57,7 @@ class BrowserWorkspace:
         with self.applications._open(initialize=initialize) as repository:
             yield self.applications._workflow(repository)
 
-    def mutate(self, action_id, scope, operation, payload, execute):
+    def mutate(self, action_id, scope, operation, payload, execute, *, recover_pending=False):
         def safe_execute():
             try:
                 return {"ok": True, "data": execute()}
@@ -72,6 +72,10 @@ class BrowserWorkspace:
             ) as error:
                 return safe_failure(error)
 
+        if recover_pending:
+            return self.actions.perform(
+                action_id, scope, operation, payload, safe_execute, recover_pending=True
+            )
         return self.actions.perform(action_id, scope, operation, payload, safe_execute)
 
     def application_list(self):
@@ -119,26 +123,35 @@ class BrowserWorkspace:
 
     @staticmethod
     def document_view(document):
-        return document.model_dump(mode="json", exclude={"relative_path", "sha256"})
+        excluded = {"relative_path", "sha256"}
+        if document.format is None:
+            excluded.update({"draft_id", "draft_version", "format", "renderer_edition"})
+        return {
+            **document.model_dump(mode="json", exclude=excluded),
+            "display_name": document.display_name or document.filename,
+        }
 
-    def document_list(self):
+    def document_list(self, *, include_exports=False):
         if not self.applications.path.exists():
             return []
         with self.workflow() as service, service.records.transaction(write=False) as tx:
             docs = tx.list("document", Document)
-            associations = {}
-            profile_documents = {link.document_id for link in read_profile(tx).documents}
-            for app in tx.applications():
-                for identifier in tx.preparation(app.application_id).document_ids:
-                    associations.setdefault(str(identifier), []).append(str(app.application_id))
-            return [
-                {
-                    **self.document_view(d),
-                    "application_ids": associations.get(str(d.document_id), []),
-                    "profile_associated": d.document_id in profile_documents,
-                }
-                for d in docs
-            ]
+            return self.document_rows(tx, [d for d in docs if include_exports or d.format is None])
+
+    def document_rows(self, tx, documents):
+        associations = {}
+        profile_documents = {link.document_id for link in read_profile(tx).documents}
+        for app in tx.applications():
+            for identifier in tx.preparation(app.application_id).document_ids:
+                associations.setdefault(identifier, []).append(str(app.application_id))
+        return [
+            {
+                **self.document_view(document),
+                "application_ids": sorted(associations.get(document.document_id, [])),
+                "profile_associated": document.document_id in profile_documents,
+            }
+            for document in documents
+        ]
 
     def application_detail(self, identifier):
         # Status owns the authoritative calculation. Verify its revision matches
@@ -197,6 +210,8 @@ class BrowserWorkspace:
             "selected_application_id",
             "context_revision",
             "cloud_consent",
+            "consent_revision",
+            "reservation",
             "active_workflow_id",
             "workflow_binding_revision",
             "workflow_summary",
@@ -283,11 +298,14 @@ class BrowserWorkspace:
         return self.mutate(action_id, "documents", "upload", payload, save)
 
     def download(self, identifier):
+        document, store = self.local_document(UUID(identifier))
+        store.verify(document)
+        return store.path_for(document), document.filename
+
+    def local_document(self, identifier):
+        if not self.applications.path.exists():
+            raise RecordNotFound("The document was not found.")
         with self.workflow() as service:
             with service.records.transaction(write=False) as tx:
-                document = tx.get("document", UUID(identifier), Document)
-            service.documents.verify(document)
-            path = service.documents._safe(
-                self.workspace / document.relative_path, service.documents.originals
-            )
-            return path, document.filename
+                document = tx.get("document", identifier, Document)
+            return document, service.documents

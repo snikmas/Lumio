@@ -35,7 +35,7 @@ test('catalogue preparation preserves academic years and asks for a choice for b
     assert.equal(await panel.getByRole('textbox', {name:'入学时间',exact:true}).inputValue(), 'September 2027')
     // A Canadian budget must survive a real profile save and page reload unchanged.
     await page.getByRole('button', {name:'我的资料',exact:true}).click()
-    await page.getByRole('checkbox', {name:'记录预算，比较费用时保留币种与周期'}).check()
+    await page.getByRole('checkbox', {name:'记录预算',exact:true}).check()
     await page.getByLabel('预算金额', {exact:true}).fill('50000')
     await page.getByRole('combobox', {name:'币种',exact:true}).selectOption('CAD')
     await page.getByRole('combobox', {name:'预算周期',exact:true}).selectOption('total')

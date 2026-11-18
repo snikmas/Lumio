@@ -8,6 +8,7 @@ from typing import NotRequired
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import (
     AIMessage,
+    AnyMessage,
     HumanMessage,
     SystemMessage,
     ToolMessage,
@@ -155,6 +156,7 @@ def build_chat_graph(
     workflow_context: Callable[[str], dict] | None = None,
     select_application: Callable[..., dict] | None = None,
     preference_context: Callable[[], dict] | None = None,
+    on_model_start: Callable[[list[AnyMessage]], None] | None = None,
 ):
     """Persist each node synchronously through the caller's invocation settings.
 
@@ -165,6 +167,8 @@ def build_chat_graph(
     bound_model = model.bind_tools(list(tools))
 
     def decide(state: ChatState, config: RunnableConfig):
+        if on_model_start:
+            on_model_start(state["messages"])
         context = workflow_context(config["configurable"]["thread_id"]) if workflow_context else {}
         if stop_requested():
             return {"messages": [AIMessage(content="Stopped before the next model call.")]}
@@ -211,6 +215,8 @@ def build_chat_graph(
                     data["data"].pop("current", None)
                 message = message.model_copy(update={"content": json.dumps(data)})
             model_messages.append(message)
+        if stop_requested():
+            return {"messages": [AIMessage(content="Stopped before the next model call.")]}
         reply = bound_model.invoke(
             [
                 SystemMessage(

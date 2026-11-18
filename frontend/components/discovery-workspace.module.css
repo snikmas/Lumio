@@ -1,0 +1,390 @@
+.resultCount {
+  margin: 1.25rem 0 0.7rem;
+  color: var(--muted-foreground);
+}
+
+.coverage {
+  margin-block: 1.25rem 0;
+}
+
+.coverage > summary,
+.advanced > summary {
+  min-block-size: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.filters {
+  gap: 12px;
+  margin-block: 20px 12px;
+}
+
+.advanced {
+  min-inline-size: 0;
+  color: var(--muted-foreground);
+}
+
+.advanced > div {
+  margin-top: 8px;
+}
+
+.savedPage :global(.page-heading) {
+  margin-block-end: 16px;
+}
+
+.filters.savedFilters {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  margin-block: 0 10px;
+}
+
+.savedFilters :global(.search-box) {
+  min-inline-size: 0;
+}
+
+.savedFilterDetails {
+  min-inline-size: 0;
+}
+
+.savedFilterDetails[open] {
+  grid-column: 1 / -1;
+}
+
+.savedFilterDetails > summary {
+  box-sizing: border-box;
+  width: fit-content;
+  min-block-size: 46px;
+  align-content: center;
+  padding-inline: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.savedFilterDetails > div {
+  margin-block-start: 12px;
+}
+
+.savedCount {
+  margin-block: 10px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.resetFilters,
+.removeComparison {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-block-size: 44px;
+  justify-self: start;
+}
+
+.readStatus {
+  margin-block: 1rem;
+}
+
+.readStatus button {
+  margin-top: 10px;
+}
+
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  margin-block: 24px;
+}
+
+.empty h2 {
+  color: var(--foreground);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.empty button {
+  margin-top: 14px;
+}
+
+.cardFrame:global(.university-card-open) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardBody {
+  flex: 1;
+}
+
+.cardOpen {
+  display: flex;
+  min-block-size: 44px;
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 10px 0 0;
+}
+
+.cardOpen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.campusPage :global(.back-to-results) {
+  margin-block: 0 12px;
+}
+
+.campusSections {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  margin-block: 8px 24px;
+}
+
+.itemSection {
+  min-inline-size: 0;
+}
+
+.itemSection > h2 {
+  margin-block: 0 10px;
+  font-size: 20px;
+}
+
+.campusAwards > h2 {
+  color: var(--primary);
+}
+
+.campusAwards .cardRow,
+.awardGap {
+  background: var(--muted);
+}
+
+.awardGap {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.itemList {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.row h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin-block: 8px;
+}
+
+.savedList {
+  align-items: start;
+}
+
+.row.cardRow {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.row.cardRow :global(.opportunity-actions) {
+  flex-flow: row wrap;
+  gap: 6px 8px;
+  margin-block: 8px;
+}
+
+.row.cardRow :global(.opportunity-actions) button {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  padding-inline: 10px;
+  white-space: normal;
+}
+
+.savedCard :global(.opportunity-actions) button[aria-pressed="true"]:has(svg) {
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-color: var(--border);
+}
+
+.savedCard :global(.opportunity-actions) button[aria-pressed="true"]:has(svg):hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.noteDisclosure {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.savedCard .noteDisclosure {
+  border-block-start: 1px solid var(--border);
+}
+
+.noteDisclosure > summary {
+  min-block-size: 44px;
+  align-content: center;
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.noteDisclosure > summary small {
+  color: var(--muted-foreground);
+  font-size: inherit;
+}
+
+.titleButton {
+  display: block;
+  min-block-size: 44px;
+  font: inherit;
+  text-align: start;
+}
+
+.titleButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sourceLine,
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.sourceLine a,
+.tableScroll a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.awardList {
+  padding-inline-start: 1.25rem;
+  margin: 6px 0 0;
+}
+
+.comparisonHeading {
+  flex-wrap: wrap;
+}
+
+.comparisonHeading h2 {
+  margin-inline-end: auto;
+}
+
+.compareButton[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tableScroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.tableScroll th,
+.tableScroll td {
+  overflow-wrap: anywhere;
+}
+
+.tableScroll td p {
+  margin: 4px 0 0;
+}
+
+.removeComparison {
+  display: block;
+  padding-inline: 2px;
+}
+
+.universityProfile:global(.university-profile) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 24px;
+  padding-block: 0 12px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+
+.universityProfile h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+
+.universityProfile :global(.university-profile-media > .university-visual) {
+  block-size: 164px;
+}
+
+.universityProfile :global(.university-image-credit) {
+  padding-block-end: 0;
+}
+
+.campusLocation {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.campusLinks {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.campusLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  text-decoration: underline;
+}
+
+@container workspace (min-width: 620px) {
+  .universityProfile:global(.university-profile) {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 29%);
+  }
+}
+
+@container workspace (min-width: 740px) {
+  .savedList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container workspace (min-width: 860px) {
+  .campusSections {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+}
+
+@container workspace (max-width: 660px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .row:not(.cardRow) :global(.opportunity-actions) {
+    flex-flow: row wrap;
+    align-self: start;
+  }
+
+  .row:not(.cardRow) :global(.opportunity-actions) button {
+    flex: 1 1 auto;
+  }
+}
+
+@container workspace (max-width: 450px) {
+  .filters :global(.filter-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container workspace (max-width: 340px) {
+  .filters :global(.filter-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

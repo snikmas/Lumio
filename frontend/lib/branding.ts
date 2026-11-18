@@ -1,5 +1,5 @@
-// Product and assistant share one display name across interface languages.
-// Repository, API and persisted identifiers intentionally remain stable.
-export const PRODUCT_NAME = 'Lumio'
+// Approved Chinese display names.
+export const PRODUCT_NAME = '知渡'
 export const BRAND_NAME = PRODUCT_NAME
-export const ASSISTANT_NAME = PRODUCT_NAME
+export const ASSISTANT_NAME = '小渡'
+export const ASSISTANT_LAUNCHER_LABEL = `问${ASSISTANT_NAME}`

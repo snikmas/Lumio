@@ -1,0 +1,215 @@
+.heading {
+  align-items: center;
+}
+
+.heading button {
+  flex-shrink: 0;
+}
+
+.list,
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.upload {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.upload small {
+  color: var(--muted-foreground);
+}
+
+.uploadNote {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.fileTitle {
+  padding: 0;
+  min-height: 24px;
+  background: none;
+  border: 0;
+  font-weight: 500;
+  text-align: start;
+  color: var(--primary);
+}
+
+.fileTitle:hover {
+  text-decoration: underline;
+}
+
+.actions {
+  position: relative;
+  margin-inline-start: auto;
+}
+
+.actions[open] {
+  z-index: 2;
+}
+
+.actions summary {
+  list-style: none;
+}
+
+.actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  min-width: 148px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 8px 24px #22382024;
+}
+
+.menu button,
+.menu a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  text-align: start;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.menu button:hover,
+.menu a:hover {
+  background: #eef4ec;
+}
+
+.pagination {
+  justify-content: center;
+  margin-block: 20px;
+}
+
+.dialog {
+  position: fixed;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+  color: var(--foreground);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 48px #22382030;
+}
+
+.dialog::backdrop {
+  background: #1a291e70;
+}
+
+.previewDialog {
+  width: min(720px, calc(100% - 32px));
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 16px;
+}
+
+.dialogHeader h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.dialogHeader p {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.dialogHeader button {
+  flex-shrink: 0;
+}
+
+.form,
+.form label {
+  display: grid;
+  gap: 8px;
+}
+
+.form button {
+  justify-self: start;
+  margin-block-start: 8px;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.links {
+  list-style: disc inside;
+  overflow-wrap: anywhere;
+}
+
+.links li + li {
+  margin-block-start: 8px;
+}
+
+.preview img {
+  display: block;
+  max-width: 100%;
+  max-height: min(60dvh, 680px);
+  margin: 0 auto;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+}
+
+.previewText {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.previewControls {
+  justify-content: space-between;
+  margin-block-start: 16px;
+}
+
+@media (max-width: 480px) {
+  .dialog {
+    padding: 16px;
+  }
+}

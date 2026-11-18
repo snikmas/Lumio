@@ -3,7 +3,7 @@
 from uuid import UUID, uuid4
 
 import pytest
-from test_browser_workspace import FIXTURES, TARGET, client, create, runtime
+from test_browser_workspace import FIXTURES, TARGET, client, create, grant_consent, runtime
 
 from study_abroad.api.browser import create_browser_app
 from study_abroad.application.chat_runtime import create_chat_runtime
@@ -327,7 +327,7 @@ def test_settings_default_never_changes_origin_job_route_or_policy(tmp_path, mon
             }
         )
         first = create(c)
-        c.put(f"/api/chats/{first}/consent", json={"granted": True})
+        grant_consent(c, first)
         _, a = enqueue(c, first, {"source_url": "https://example.edu/first", "intake": "Fall 2027"})
         c.put(
             "/api/settings/ai",
@@ -338,7 +338,7 @@ def test_settings_default_never_changes_origin_job_route_or_policy(tmp_path, mon
             },
         )
         second = create(c)
-        c.put(f"/api/chats/{second}/consent", json={"granted": True})
+        grant_consent(c, second)
         _, b = enqueue(
             c, second, {"source_url": "https://example.edu/second", "intake": "Fall 2027"}
         )

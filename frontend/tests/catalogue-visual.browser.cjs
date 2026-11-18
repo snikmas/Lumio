@@ -31,6 +31,21 @@ test('both Home maps navigate to real country-filtered university cards and deta
  assert.equal(await page.locator('.university-card').count(),canadian.length)
 }))
 
+test('the maintained Manchester record matches its Chinese name in Explore',{timeout:45000},async()=>run(async page=>{
+ const universities=await read(page,'/catalogue/universities')
+ const manchester=universities.find(university=>university.university_id==='63aeb941-3434-54bd-9add-4cd60040b76b')
+ assert.equal(manchester?.name_zh,'曼彻斯特大学')
+ await nav(page,'探索')
+ await page.getByLabel('搜索大学、项目、学科或资助',{exact:true}).fill(manchester.name_zh)
+ const cards=page.locator('.university-card')
+ await cards.getByText(manchester.name_zh,{exact:true}).waitFor()
+ assert.equal(await cards.count(),1)
+ await cards.getByRole('button',{name:`查看大学详情 · ${manchester.name_zh}`,exact:true}).click()
+ const profile=page.locator('.university-profile')
+ await profile.getByRole('heading',{name:manchester.name,exact:true}).waitFor()
+ await profile.getByText(manchester.name_zh,{exact:true}).waitFor()
+}))
+
 test('eight sourced dossiers expose exact date gaps and survive save and reopen',{timeout:90000},async()=>run(async page=>{
  const catalogue=await read(page,'/catalogue?limit=100')
  const dossierIds=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../src/study_abroad/infrastructure/sources/data/routes.json'),'utf8')).routes.map(route=>route.opportunity_id)
@@ -69,8 +84,8 @@ test('maps and cards fit narrow and docked layouts with keyboard navigation',{ti
    const explore=page.getByRole('button',{name:'探索大学',exact:true})
    await explore.focus();await explore.press('Enter');await page.locator('.university-card').first().waitFor()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Catalogue overflows at ${width}`)
-   await page.getByRole('button',{name:'打开 Lumio 助手',exact:true}).click()
+   await page.getByRole('button',{name:'问小渡',exact:true}).click()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Docked catalogue overflows at ${width}`)
-   await page.getByRole('button',{name:'收起 Lumio 助手',exact:true}).click()
+   await page.getByRole('button',{name:'收起 小渡 助手',exact:true}).click()
  }
 }))

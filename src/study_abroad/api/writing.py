@@ -5,9 +5,24 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query
 from fastapi.responses import Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from study_abroad.application.writing import Writing
+from study_abroad.domain.writing_rich_text import (
+    MAX_WRITING_STRUCTURE_ENTRIES,
+    MAX_WRITING_TEXT_CHARS,
+    RichText,
+)
+
+# A code point can take 12 ASCII bytes as a JSON surrogate pair in each text copy.
+# Allow 48 bytes of JSON syntax and marks per block or run, plus the title and metadata.
+MAX_WRITING_BODY_BYTES = MAX_WRITING_TEXT_CHARS * 2 * 12 + MAX_WRITING_STRUCTURE_ENTRIES * 48 + 4096
+
+EXPORT_MEDIA_TYPES = {
+    "txt": "text/plain; charset=utf-8",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "pdf": "application/pdf",
+}
 
 
 class Input(BaseModel):
@@ -15,17 +30,27 @@ class Input(BaseModel):
     action_id: UUID
 
 
-class Create(Input):
+class DraftText(Input):
+    text: str = Field(min_length=1, max_length=MAX_WRITING_TEXT_CHARS)
+    rich_text: RichText | None = None
+
+    @model_validator(mode="after")
+    def matching_text(self):
+        if self.rich_text is not None and self.rich_text.as_text() != self.text:
+            raise ValueError("Draft text must match its rich text content.")
+        return self
+
+
+class Create(DraftText):
     title: str = Field(min_length=1, max_length=120)
-    text: str = Field(min_length=1, max_length=20000)
 
 
 class AtVersion(Input):
     expected_version: int = Field(ge=1, strict=True)
 
 
-class Revise(AtVersion):
-    text: str = Field(min_length=1, max_length=20000)
+class Revise(AtVersion, DraftText):
+    pass
 
 
 class Decision(AtVersion):
@@ -37,12 +62,19 @@ def create_writing_router(workspace, respond):
     service = Writing(workspace.workspace)
 
     def mutate(body, scope, operation, execute):
+        payload = body.model_dump(mode="json", exclude={"action_id"})
+        if isinstance(body, DraftText):
+            if body.rich_text is None:
+                # Preserve the fingerprints of existing plain-text action receipts.
+                payload.pop("rich_text")
+            else:
+                payload["rich_text"] = body.rich_text.model_dump(mode="json", exclude_unset=True)
         return respond(
             workspace.mutate(
                 str(body.action_id),
                 scope,
                 operation,
-                body.model_dump(mode="json", exclude={"action_id"}),
+                payload,
                 execute,
             )
         )
@@ -53,7 +85,9 @@ def create_writing_router(workspace, respond):
 
     @router.post("/api/writing")
     def create(body: Create):
-        return mutate(body, "writing", "create", lambda: service.create(body.title, body.text))
+        return mutate(
+            body, "writing", "create", lambda: service.create(body.title, body.text, body.rich_text)
+        )
 
     @router.get("/api/writing/{identifier}")
     def detail(identifier: UUID):
@@ -65,7 +99,7 @@ def create_writing_router(workspace, respond):
             body,
             f"writing:{identifier}",
             "revise",
-            lambda: service.revise(identifier, body.text, body.expected_version),
+            lambda: service.revise(identifier, body.text, body.expected_version, body.rich_text),
         )
 
     @router.post("/api/writing/{identifier}/proposals")
@@ -95,14 +129,21 @@ def create_writing_router(workspace, respond):
     def export(
         identifier: UUID,
         version: str = Query(default="current", pattern=r"^(original|current|[1-9][0-9]{0,8})$"),
+        format: Literal["txt", "docx", "pdf"] = "txt",
     ):
         saved = service.version(identifier, version)
+        if format == "txt":
+            content = saved["text"].encode("utf-8")
+        else:
+            from study_abroad.application.writing_render import render_revision
+
+            content = render_revision(saved, format)
         return Response(
-            saved["text"],
-            media_type="text/plain; charset=utf-8",
+            content,
+            media_type=EXPORT_MEDIA_TYPES[format],
             headers={
                 "Content-Disposition": (
-                    f'attachment; filename="draft-{identifier}-v{saved["version"]}.txt"'
+                    f'attachment; filename="draft-{identifier}-v{saved["version"]}.{format}"'
                 ),
             },
         )

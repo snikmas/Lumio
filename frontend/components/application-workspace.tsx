@@ -1,28 +1,31 @@
 'use client'
 
 import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
-import {ArrowRight,Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,GraduationCap,House,Menu,PanelLeftClose,PenLine,Settings2,UserRound,X} from 'lucide-react'
+import {Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,GraduationCap,House,Menu,PanelLeftClose,PenLine,Settings2,UserRound,X} from 'lucide-react'
 import AgentChatPanel from './agent-chat-panel'
 import {useWorkspace} from '@/lib/use-workspace'
 import {BRAND_NAME} from '@/lib/branding'
+import {setExploreCountry} from '@/lib/catalogue-view-state'
 import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
-import {Applications,Documents,Plan} from './connected-workspace'
+import {useWorkspaceNavigation,type ApplicationTab,type WorkspaceDestination,type WorkspacePage} from '@/lib/use-workspace-navigation'
+import {Applications,Plan} from './connected-workspace'
 import {Discovery,Saved} from './discovery-workspace'
+import {Documents} from './documents-workspace'
+import GuidePage from './guide-page'
 import {Profile} from './profile-workspace'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
-import HomeWorkspace from './home-workspace'
+import HomeWorkspace, {initialHomeDestinationSelection} from './home-workspace'
 import WritingWorkspace from './writing-workspace'
 
-type Page='首页'|'探索'|'收藏'|'申请'|'我的资料'|'文档'|'写作'|'指南'|'设置'
-const destinations:{label:Page;icon:typeof House}[]=[{label:'首页',icon:House},{label:'探索',icon:Compass},{label:'收藏',icon:Bookmark},{label:'申请',icon:FolderCheck},{label:'我的资料',icon:UserRound},{label:'文档',icon:FileText},{label:'写作',icon:PenLine}]
+const destinations:{label:WorkspacePage;icon:typeof House}[]=[{label:'首页',icon:House},{label:'探索',icon:Compass},{label:'收藏',icon:Bookmark},{label:'申请',icon:FolderCheck},{label:'我的资料',icon:UserRound},{label:'文档',icon:FileText},{label:'写作',icon:PenLine}]
 
 export default function ApplicationWorkspace() {
   const w=useWorkspace()
   const appearance=useAssistantAppearance()
-  const [page,setPage]=useState<Page>('首页')
-  const [pageDirty,setPageDirty]=useState(false)
-  const [applicationTab,setApplicationTab]=useState<'records'|'plan'>('records')
+  const [homeDestinationSelection,setHomeDestinationSelection]=useState(initialHomeDestinationSelection)
+  const navigation=useWorkspaceNavigation(w.applicationId,w.selectApplication)
+  const {page,applicationTab,setApplicationTab,restoreEditorFocus}=navigation
   const [assistantOpen,setAssistantOpen]=useState(false)
   const layout=useWorkspaceLayout(assistantOpen)
   const [mobileOpen,setMobileOpen]=useState(false)
@@ -31,6 +34,7 @@ export default function ApplicationWorkspace() {
   const mainRef=useRef<HTMLElement>(null)
   const menuRef=useRef<HTMLButtonElement>(null)
   const accountRef=useRef<HTMLDetailsElement>(null)
+  const returningToEditor=useRef(false)
   const mobileNavOpen=mobileOpen&&layout.mobile
   const modalOpen=assistantOpen&&layout.assistant.compact
   const collapsed=layout.collapsed&&!mobileNavOpen
@@ -47,6 +51,7 @@ export default function ApplicationWorkspace() {
     const sidebar=sidebarRef.current
     sidebar?.querySelector<HTMLButtonElement>('.mobile-nav-close')?.focus()
     const handleKey=(event:globalThis.KeyboardEvent)=>{
+      if(event.defaultPrevented)return
       if(event.key==='Escape'){event.preventDefault();setMobileOpen(false)}
       if(event.key!=='Tab'||!sidebar)return
       const controls=[...sidebar.querySelectorAll<HTMLElement>('button:not([disabled]),summary')].filter(el=>el.getClientRects().length>0)
@@ -55,13 +60,58 @@ export default function ApplicationWorkspace() {
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
     }
     document.addEventListener('keydown',handleKey)
-    return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',handleKey);menuRef.current?.focus()}
-  },[mobileNavOpen])
-  function changePage(next:Page){if(next!==page&&pageDirty&&!window.confirm('这份文稿还有未保存的编辑。放弃本次编辑并离开？'))return;setPage(next);setMobileOpen(false);if(accountRef.current)accountRef.current.open=false;requestAnimationFrame(()=>{window.scrollTo(0,0);mainRef.current?.focus({preventScroll:true})})}
+    return()=>{
+      document.body.style.overflow=previousOverflow
+      document.removeEventListener('keydown',handleKey)
+      const restoreEditor=returningToEditor.current
+      returningToEditor.current=false
+      if(!restoreEditor||!restoreEditorFocus())menuRef.current?.focus()
+    }
+  },[mobileNavOpen,restoreEditorFocus])
+  function changePage(next:WorkspacePage,destination?:WorkspaceDestination) {
+    if(!navigation.navigate(next,destination)){
+      if(mobileNavOpen){
+        returningToEditor.current=true
+        setMobileOpen(false)
+        if(accountRef.current)accountRef.current.open=false
+      }else if(!modalOpen){
+        restoreEditorFocus()
+      }
+      return false
+    }
+    setMobileOpen(false)
+    if(accountRef.current)accountRef.current.open=false
+    const changingTab=next==='申请'&&destination?.applicationTab&&destination.applicationTab!==applicationTab
+    const changingRecord=next==='申请'&&destination?.applicationId&&destination.applicationId!==w.applicationId
+    if(next!==page||changingTab||changingRecord)requestAnimationFrame(()=>{
+      if(next!=='探索'&&next!=='收藏')window.scrollTo(0,0)
+      mainRef.current?.focus({preventScroll:true})
+    })
+    return true
+  }
+  function openApplication(tab:ApplicationTab,applicationId?:string) {
+    return changePage('申请',{applicationTab:tab,applicationId})
+  }
+  function openApplicationRecord(applicationId?:string) {
+    return openApplication('records',applicationId)
+  }
+  function openAssistantSettings() {
+    if(!changePage('设置'))return false
+    setAssistantOpen(false)
+    return true
+  }
+  function openCountry(country:string) {
+    if(changePage('探索'))setExploreCountry(country)
+  }
+  function resumeFromHome(applicationId?:string) {
+    if(typeof applicationId==='string'&&applicationId)openApplicationRecord(applicationId)
+    else if(changePage('探索'))setAssistantOpen(true)
+  }
   function resizeSidebar(event:KeyboardEvent<HTMLDivElement>){
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return
     event.preventDefault();layout.setSidebarWidth(event.key==='Home'?192:event.key==='End'?layout.maxSidebar:layout.sidebarPreference+(event.key==='ArrowRight'?16:-16))
   }
+  const openExplore=()=>changePage('探索')
   const openAssistant=()=>setAssistantOpen(true)
   return <div className={`workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${resizing?'sidebar-resizing':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label="关闭导航" onClick={()=>setMobileOpen(false)}/>}
@@ -74,24 +124,19 @@ export default function ApplicationWorkspace() {
       </div>
       {!layout.mobile&&!collapsed&&<div className="sidebar-resize-handle" role="separator" aria-label="调整导航宽度；方向键调整，Home 最窄，End 最宽" aria-orientation="vertical" aria-controls="workspace-navigation" aria-valuemin={192} aria-valuemax={layout.maxSidebar} aria-valuenow={layout.sidebarWidth} tabIndex={0} onDoubleClick={()=>layout.setSidebarWidth(224)} onKeyDown={resizeSidebar} onPointerDown={event=>{if(event.button!==0)return;event.currentTarget.setPointerCapture(event.pointerId);event.preventDefault();setResizing(true)}} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))layout.setSidebarWidth(event.clientX-16)}} onPointerUp={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);setResizing(false)}} onPointerCancel={()=>setResizing(false)} onLostPointerCapture={()=>setResizing(false)}/>}
     </aside>
-    <main ref={mainRef} tabIndex={-1} aria-label={page} inert={modalOpen||mobileNavOpen} className="main-area">
+    <main ref={mainRef} tabIndex={-1} aria-label={page} inert={modalOpen||mobileNavOpen} className="main-area" onFocusCapture={navigation.rememberEditorControl} onBlurCapture={navigation.rememberEditorSelection} onSelectCapture={navigation.rememberEditorSelection}>
       <header className="topbar"><div className="crumb"><span>工作台</span><span className="crumb-slash">/</span><strong>{page}</strong></div><div className="topbar-actions">{w.connection?.mode==='fixture'&&<span className="sample-marker">离线样例</span>}<button className="guide-link" onClick={()=>changePage('指南')}>指南与帮助 <BookOpen size={16}/></button><button ref={menuRef} className="mobile-menu" aria-controls="workspace-navigation" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="切换侧栏" aria-expanded={mobileOpen}><Menu size={21}/></button></div></header>
       {w.error&&<div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={()=>{w.clearError();void w.refresh()}}>重新读取记录</button>{w.uncertain&&<><button className="outline-button" disabled={w.busy} onClick={()=>void w.retry()}>重试同一请求</button><button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>已检查记录，结束重试</button></>}<details><summary>恢复选项</summary><button className="outline-button" onClick={()=>{w.selectChat(null);w.selectApplication(null)}} disabled={w.busy||w.uncertain}>清除页面选择</button></details></div>}
       {w.busy&&<div className="connection-notice" role="status">正在处理请求，成功的工作会保存在本地。<button className="outline-button" onClick={()=>void w.stop()}>请求停止</button></div>}
-      {page==='首页'?<HomeWorkspace workspace={w} onNavigate={changePage} onCountry={country=>{sessionStorage.setItem('jingdong-discovery-filters',JSON.stringify({country,group:true}));changePage('探索')}} onContinue={()=>{if(w.detail){setApplicationTab('records');changePage('申请')}else{changePage('探索');openAssistant()}}}/>:
-       page==='探索'?<Discovery workspace={w} onPrepare={()=>{setApplicationTab('records');changePage('申请')}} onAsk={openAssistant}/>:
-       page==='收藏'?<Saved workspace={w} onPrepare={()=>{setApplicationTab('records');changePage('申请')}} onAsk={openAssistant}/>:
-       page==='我的资料'?<Profile workspace={w}/>:
-       page==='文档'?<Documents workspace={w}/>:
-       page==='写作'?<WritingWorkspace workspace={w} onDirtyChange={setPageDirty}/>:
-       page==='申请'?<><div className="application-tabs" role="group" aria-label="申请视图"><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>setApplicationTab('records')}>申请记录</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>setApplicationTab('plan')}>计划与下一步</button></div>{applicationTab==='records'?<Applications workspace={w} openAssistant={openAssistant}/>:<Plan workspace={w} openApplication={()=>setApplicationTab('records')}/>}</>:
-       page==='设置'?<WorkspaceSettings appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset}/>:<GuidePage setPage={changePage}/>}
+      {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} destinationSelection={homeDestinationSelection} onDestinationSelectionChange={setHomeDestinationSelection} onNavigate={changePage} onCountry={openCountry} onContinue={resumeFromHome} onOpenApplication={openApplication}/>:
+       page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={openAssistant}/>:
+       page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={openAssistant} onExplore={openExplore}/>:
+       page==='我的资料'?<Profile workspace={w} onDirtyChange={navigation.onProfileDirtyChange}/>:
+       page==='文档'?<Documents workspace={w} openDraft={draftId=>changePage('写作',{draftId})}/>:
+       page==='写作'?<WritingWorkspace workspace={w} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange}/>:
+       page==='申请'?<><div className="application-tabs" role="group" aria-label="申请视图"><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>setApplicationTab('records')}>申请记录</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>setApplicationTab('plan')}>计划与下一步</button></div>{applicationTab==='records'?<Applications workspace={w} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:<Plan workspace={w} openApplication={openApplicationRecord} onExplore={openExplore}/>}</>:
+       page==='设置'?<WorkspaceSettings appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset}/>:<GuidePage workspace={w} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>
-    <div className="assistant-host" inert={mobileNavOpen}><AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen} layout={layout.assistant} page={page} onOpenApplication={()=>{setApplicationTab('records');changePage('申请')}}/></div>
+    <div className="assistant-host" inert={mobileNavOpen}><AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen} layout={layout.assistant} onOpenApplication={applicationId=>{if(openApplicationRecord(applicationId)&&modalOpen)setAssistantOpen(false)}} onOpenSettings={openAssistantSettings}/></div>
   </div>
-}
-
-function GuidePage({setPage}:{setPage:(page:Page)=>void}){
-  const steps:{title:string;description:string;target:Page;action:string}[]=[{title:'探索与收藏',description:'按学习目标浏览已覆盖的项目和资助。查看官方来源与核对时间，未知信息仍需确认。收藏只是感兴趣，不会创建申请。',target:'探索',action:'探索项目'},{title:'研究并保存申请',description:'选定项目与入学时间，研究要求。检查预览后明确保存；来源缺失或资格未知时，先保留待确认事项。',target:'申请',action:'查看申请'},{title:'准备资料与材料',description:'资料可以手动维护，文档原件保存在本地。关联文档不代表已经满足要求，云端处理需要另行授权。',target:'文档',action:'整理文档'},{title:'检查下一步',description:'查看申请中保留的要求、证据和未完成工作。实际提交、付款和最终确认仍需人工审阅与批准。',target:'申请',action:'查看下一步'}]
-  return <div className="page-content guide-content"><div className="page-heading"><div><h1>指南与帮助</h1><p>从探索项目开始，一步步把申请准备清楚。</p></div></div>{steps.map((step,i)=><article className="guide-row" key={step.title}><span>{i+1}</span><div><h2>{step.title}</h2><p>{step.description}</p><button onClick={()=>setPage(step.target)}>{step.action}<ArrowRight size={16}/></button></div></article>)}<section className="settings-section"><h2>使用助手</h2><p>助手的工作目标不会随浏览页面自动改变。发送消息前查看「正在处理」目标；遇到中断时先检查保留记录，再使用明确继续或同一请求重试。</p><button className="outline-button" onClick={()=>setPage('设置')}>查看隐私与连接设置</button></section></div>
 }

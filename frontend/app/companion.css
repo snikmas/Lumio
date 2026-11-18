@@ -18,7 +18,7 @@
   background: #f1e6dc;
 }
 .assistant-avatar.companion-art { width: 40px; height: 40px; }
-.assistant-message-avatar.companion-art { width: 30px; height: 30px; }
+.assistant-message-avatar.companion-art { width: 32px; height: 32px; }
 .assistant-typing > .assistant-typing-avatar { width: 28px; height: 28px; }
 .assistant-launcher-avatar { width: 36px; height: 36px; background: #f8ede3; }
 .assistant-fab:has(.assistant-launcher-avatar) { padding-left: 6px; gap: 8px; }
@@ -32,12 +32,12 @@
 .companion-art-full-portrait { position: relative; }
 .companion-art-full-portrait img { position: absolute; width: 220%; max-width: none; height: auto; left: -60%; top: -6%; }
 .assistant-welcome-avatar.companion-art { width: 48px; height: 48px; margin-bottom: 12px; }
-.assistant-message-agent { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+.assistant-message-agent { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
 .assistant-message-avatar { margin-top: 4px; }
 .avatar-picker { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
 .avatar-picker legend { font-size: 16px; font-weight: 600; }
 .avatar-picker > p { margin: 8px 0 20px; }
-.avatar-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.avatar-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
 .avatar-option { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); cursor: pointer; }
 .avatar-option:has(input:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: #eef4ec; }
 .avatar-option:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }

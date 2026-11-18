@@ -91,8 +91,19 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
             len(c.get("/api/catalogue?kind=programme&subject=Computer").json()["data"]["entries"])
             >= 1
         )
+        universities = c.get("/api/catalogue/universities").json()["data"]
+        assert len(universities) == len({row["university_id"] for row in universities}) == 50
+        manchester = next(row for row in universities if row["university_id"] == str(UNIVERSITY_ID))
+        assert manchester["name"] == "The University of Manchester"
+        assert manchester["name_zh"] == "曼彻斯特大学"
+        assert manchester["programme_ids"] == [str(PROGRAMME_ID)]
+        assert manchester["award_ids"] == [str(AWARD_ID)]
         university = c.get(f"/api/catalogue/universities/{UNIVERSITY_ID}").json()["data"]
-        assert university["programme_ids"] == [str(PROGRAMME_ID)]
+        assert {key: value for key, value in university.items() if key != "entries"} == manchester
+        assert {item["opportunity_id"] for item in university["entries"]} == {
+            str(PROGRAMME_ID),
+            str(AWARD_ID),
+        }
         assert c.get(f"/api/catalogue/{uuid4()}").status_code == 404
         assert c.get("/api/catalogue?funding=fully_funded").status_code == 422
         assert not rt.applications.path.exists()  # Browsing does not require personal data/storage.

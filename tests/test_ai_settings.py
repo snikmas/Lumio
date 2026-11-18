@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
+from test_browser_workspace import grant_consent
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import FixtureChatModel
@@ -82,7 +83,7 @@ def test_default_persists_but_each_chat_keeps_its_model_history_and_consent(tmp_
     sol, luna, settings = configured(tmp_path, monkeypatch)
     with client(sol, settings) as c:
         old = create(c)
-        c.put(f"/api/chats/{old}/consent", json={"granted": True})
+        grant_consent(c, old)
         assert send(c, old, "Original-route response").status_code == 200
         old_before = c.get(f"/api/chats/{old}").json()["data"]
         body = {"action_id": str(uuid4()), "expected_version": 0, "route": LUNA}
@@ -93,7 +94,7 @@ def test_default_persists_but_each_chat_keeps_its_model_history_and_consent(tmp_
         assert c.get(f"/api/chats/{new}").json()["data"]["route"] == LUNA
         assert not c.get(f"/api/chats/{new}").json()["data"]["cloud_consent"]
         assert send(c, new, "Not authorized").json()["error"]["code"] == "cloud_consent_required"
-        c.put(f"/api/chats/{new}/consent", json={"granted": True})
+        grant_consent(c, new)
         assert send(c, new, "New route response").status_code == 200
         assert send(c, old, "Continue the original route").status_code == 200
         old_after = c.get(f"/api/chats/{old}").json()["data"]

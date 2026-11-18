@@ -1,0 +1,458 @@
+const assert = require('node:assert/strict')
+const {test} = require('node:test')
+const {setTimeout: delay} = require('node:timers/promises')
+const {options, withAssistant, button, openAssistant, selectedChat, grant} = require('./assistant-fixture.cjs')
+
+const assistant = page => page.locator('#agent-chat-panel')
+const send = page => button(assistant(page), '发送消息')
+const approve = page => button(assistant(page), '允许并发送')
+const decline = page => button(assistant(page), '暂不发送')
+const retry = page => button(assistant(page), '重试同一请求')
+const input = page => assistant(page).locator('#assistant-input')
+const prompt = description => `Synthetic ${description} ${crypto.randomUUID()}`
+const pathOf = request => new URL(request.url()).pathname
+const submitted = (page, question) => assistant(page).getByLabel('聊天记录').getByText(question, {exact: true})
+const answer = page => assistant(page).getByText(/^Synthetic answer from /)
+
+async function start(page, question) {
+  await page.goto('/')
+  await openAssistant(page)
+  await input(page).fill(question)
+}
+
+async function callsFor(api, question) {
+  return (await api('/_test/assistant-calls')).filter(call => call.message === question)
+}
+
+async function assertOneTurn(page, api, question) {
+  await answer(page).waitFor()
+  await page.waitForFunction(() => !document.querySelector('#assistant-input').value)
+  const id = await selectedChat(page)
+  assert.ok(id)
+  const chat = await api(`/chats/${id}`)
+  assert.deepEqual(chat.messages.filter(item => item.role === 'human').map(item => item.text), [question])
+  assert.deepEqual(await callsFor(api, question), [{message: question, route: chat.route}])
+  assert.equal((await api('/chats')).filter(item => item.session_id === id).length, 1)
+  return chat
+}
+
+function observeWrites(page) {
+  const writes = []
+  page.on('request', request => {
+    const path = pathOf(request)
+    if (path.startsWith('/api/chats') && request.method() !== 'GET') {
+      writes.push({path, method: request.method(), body: request.postDataJSON()})
+    }
+  })
+  return writes
+}
+
+async function eventually(read, description) {
+  const deadline = Date.now() + 10000
+  while (Date.now() < deadline) {
+    const value = await read()
+    if (value) return value
+    await delay(100)
+  }
+  assert.fail(`Timed out waiting for ${description}`)
+}
+
+test('first Send reserves one local chat and declining keeps its draft outside history', options, async () => {
+  await withAssistant(async (page, api) => {
+    const question = prompt('first question')
+    const before = (await api('/chats')).map(chat => chat.session_id)
+    const writes = observeWrites(page)
+    await start(page, question)
+    await assistant(page).getByText('通用咨询', {exact: true}).waitFor()
+    assert.equal(await selectedChat(page), null)
+    await send(page).dblclick()
+    await approve(page).waitFor()
+    const id = await selectedChat(page)
+    const chat = await api(`/chats/${id}`)
+    const model = (await api('/settings/ai')).choices.find(choice => choice.route === chat.route)
+    const notice = assistant(page).getByRole('region', {name: '允许本次对话使用云端模型？'})
+    const disclosure = await notice.innerText()
+    for (const concept of ['消息', '工具结果', '申请偏好', '申请任务信息', '文档原件保留在本机', model.provider_label, model.model_label]) {
+      assert.ok(disclosure.includes(concept), `Expected the approval notice to disclose ${concept}`)
+    }
+    assert.equal(chat.cloud_consent, false)
+    assert.deepEqual(chat.messages, [])
+    assert.deepEqual(writes.map(write => write.path), ['/api/chats'])
+    assert.equal(writes[0].body.reservation, true)
+    assert.equal(await input(page).inputValue(), question)
+    await decline(page).click()
+    await approve(page).waitFor({state: 'hidden'})
+    assert.equal(await input(page).inputValue(), question)
+    assert.deepEqual(await callsFor(api, question), [])
+    assert.deepEqual((await api('/chats')).map(item => item.session_id), before)
+
+    await send(page).click()
+    await approve(page).dblclick()
+    assert.equal((await assertOneTurn(page, api, question)).session_id, id)
+    assert.deepEqual(writes.map(write => write.path), ['/api/chats', `/api/chats/${id}/consent`, `/api/chats/${id}/actions`])
+    assert.equal(writes[1].body.expected_route, chat.route)
+    assert.equal(writes[1].body.expected_consent_revision, chat.consent_revision)
+  })
+})
+
+for (const stage of ['reservation', 'approval']) {
+  test(`a committed ${stage} with a lost response recovers through its durable receipt`, options, async () => {
+    await withAssistant(async (page, api) => {
+      const question = prompt(`lost ${stage}`)
+      const writes = observeWrites(page)
+      let receiptPath
+      let lostAction
+      let allowReceipt = false
+      let receiptReads = 0
+      await page.route(/\/api\/chats(?:\/|$)/, async route => {
+        const request = route.request()
+        const path = pathOf(request)
+        if (request.method() === 'GET') {
+          if (path === receiptPath) {
+            receiptReads++
+            return allowReceipt ? route.continue() : route.abort('connectionreset')
+          }
+          return route.continue()
+        }
+
+        const target = {
+          reservation: request.method() === 'POST' && path === '/api/chats',
+          approval: request.method() === 'PUT' && path.endsWith('/consent'),
+        }[stage]
+        if (!target || lostAction) return route.continue()
+        lostAction = request.postDataJSON().action_id
+        const scope = stage === 'approval' ? path.replace(/\/consent$/, '') : path
+        receiptPath = `${scope}/actions/${lostAction}`
+        const response = await route.fetch()
+        if (!response.ok()) return route.fulfill({response})
+        return route.abort('connectionreset')
+      })
+
+      await start(page, question)
+      await send(page).click()
+      if (stage !== 'reservation') await approve(page).click()
+      await retry(page).waitFor()
+      assert.equal(await input(page).inputValue(), question)
+      assert.ok(lostAction)
+      assert.equal((await api(receiptPath.replace(/^\/api/, ''))).id, lostAction)
+      assert.deepEqual(await callsFor(api, question), [])
+      allowReceipt = true
+      await retry(page).click()
+      if (stage === 'reservation') await approve(page).click()
+      await assertOneTurn(page, api, question)
+      assert.ok(receiptReads > 0, 'the browser recovered from the action receipt')
+      assert.equal(writes.filter(write => write.body?.action_id === lostAction).length, 1)
+      assert.equal(writes.length, 3)
+    })
+  })
+}
+
+async function loseMessageAcknowledgement(page, question, withholdInlineReceipt) {
+  let messageAction
+  let inlineReceiptAvailable = !withholdInlineReceipt
+  await page.route(/\/api\/chats\/[^/]+(?:\/actions(?:\/[^/]+)?)?$/, async route => {
+    const request = route.request()
+    const path = pathOf(request)
+    if (!messageAction && request.method() === 'POST' && path.endsWith('/actions')) {
+      const body = request.postDataJSON()
+      if (body.operation === 'message' && body.message === question) {
+        messageAction = {id: body.action_id, chatPath: path.replace(/\/actions$/, ''), receiptPath: `${path}/${body.action_id}`}
+        const response = await route.fetch()
+        if (!response.ok()) return route.fulfill({response})
+        return route.abort('connectionreset')
+      }
+    }
+    if (!messageAction || inlineReceiptAvailable || request.method() !== 'GET') return route.continue()
+    if (path === messageAction.chatPath) {
+      const response = await route.fetch()
+      if (!response.ok()) return route.fulfill({response})
+      const envelope = await response.json()
+      envelope.data.actions = envelope.data.actions.filter(item => item.id !== messageAction.id)
+      return route.fulfill({response, json: envelope})
+    }
+    if (path === messageAction.receiptPath) {
+      // Keep the chat projection stale until the retry or reload has obtained
+      // its exact receipt. Otherwise an ordinary refresh can win the race.
+      const response = await route.fetch()
+      await route.fulfill({response})
+      if (response.ok()) inlineReceiptAvailable = true
+      return
+    }
+    return route.continue()
+  })
+}
+
+function findMessageWrite(writes, question) {
+  return writes.find(write => write.body?.operation === 'message' && write.body.message === question)
+}
+
+async function assertRecoveredMessage(page, api, question, writes) {
+  const chat = await assertOneTurn(page, api, question)
+  const path = `/api/chats/${chat.session_id}`
+  assert.deepEqual(writes.map(({method, path}) => `${method} ${path}`), [
+    'POST /api/chats', `PUT ${path}/consent`, `POST ${path}/actions`,
+  ])
+  const ids = writes.map(write => write.body.action_id)
+  assert.ok(ids.every(id => typeof id === 'string' && id))
+  assert.equal(new Set(ids).size, 3)
+  assert.equal(findMessageWrite(writes, question)?.body.action_id, ids[2])
+  const receipt = chat.actions.find(item => item.id === ids[2])
+  assert.equal(receipt?.operation, 'message')
+  assert.equal(receipt?.result?.ok, true)
+  await retry(page).waitFor({state: 'hidden'})
+  return chat
+}
+
+test('ordinary chat refresh reconciles a lost message acknowledgement without another write', options, async () => {
+  await withAssistant(async (page, api) => {
+    const question = prompt('automatic recovery after lost send')
+    const writes = observeWrites(page)
+    const reads = []
+    page.on('request', request => {if (request.method() === 'GET') reads.push(pathOf(request))})
+    await loseMessageAcknowledgement(page, question, false)
+    await start(page, question)
+    await send(page).click()
+    const lostResponse = page.waitForEvent('requestfailed', request => {
+      const write = findMessageWrite(writes, question)
+      return write && request.method() === 'POST' && pathOf(request) === write.path &&
+        request.postDataJSON().action_id === write.body.action_id
+    })
+    const readChatReceipt = page.waitForResponse(async response => {
+      const write = findMessageWrite(writes, question)
+      if (!write || !response.ok() || response.request().method() !== 'GET' ||
+          pathOf(response.request()) !== write.path.replace(/\/actions$/, '')) return false
+      const {data: {actions}} = await response.json()
+      return actions.some(item => item.id === write.body.action_id && item.result?.ok)
+    })
+    await approve(page).click()
+    await lostResponse
+    await readChatReceipt
+    await assertRecoveredMessage(page, api, question, writes)
+    const write = findMessageWrite(writes, question)
+    assert.ok(!reads.includes(`${write.path}/${write.body.action_id}`), 'ordinary refresh should use the inline receipt')
+  })
+})
+
+for (const recovery of ['retry', 'reload']) {
+  test(`${recovery} reads the exact lost-message receipt without dispatching again`, options, async () => {
+    await withAssistant(async (page, api) => {
+      const question = prompt(`${recovery} after lost send`)
+      const writes = observeWrites(page)
+      await loseMessageAcknowledgement(page, question, true)
+      await start(page, question)
+      await send(page).click()
+      await approve(page).click()
+      await retry(page).waitFor()
+      assert.equal(await input(page).inputValue(), question)
+      assert.equal((await callsFor(api, question)).length, 1)
+      const write = findMessageWrite(writes, question)
+      assert.ok(write)
+      const receiptPath = `${write.path}/${write.body.action_id}`
+      const id = await selectedChat(page)
+      const readReceipt = page.waitForResponse(response => response.ok() && response.request().method() === 'GET' && pathOf(response.request()) === receiptPath)
+      if (recovery === 'retry') {
+        await retry(page).click()
+      } else {
+        await page.reload()
+        await openAssistant(page)
+      }
+      const {data: receipt} = await (await readReceipt).json()
+      assert.equal(receipt.id, write.body.action_id)
+      assert.equal(receipt.result?.ok, true)
+      assert.equal((await assertRecoveredMessage(page, api, question, writes)).session_id, id)
+    })
+  })
+}
+
+test('a recovered approval remains revocable and requires confirmation before a newly entered question', options, async () => {
+  await withAssistant(async (page, api) => {
+    const question = prompt('reloaded approval')
+    const writes = observeWrites(page)
+    await page.route('**/api/chats/*/consent', async route => {
+      const response = await route.fetch()
+      if (!response.ok()) return route.fulfill({response})
+      return route.abort('connectionreset')
+    }, {times: 1})
+
+    await start(page, question)
+    await send(page).click()
+    await approve(page).click()
+    await retry(page).waitFor()
+    const id = await selectedChat(page)
+    const firstGrant = writes.find(write => write.path.endsWith('/consent'))
+    assert.equal((await api(`/chats/${id}`)).cloud_consent, true)
+    assert.deepEqual(await callsFor(api, question), [])
+
+    const receiptPath = `/api/chats/${id}/actions/${firstGrant.body.action_id}`
+    const readReceipt = page.waitForResponse(response => pathOf(response.request()) === receiptPath && response.ok())
+    await page.reload()
+    await readReceipt
+    await page.locator('.workspace-menu > summary').click()
+    await button(page, '设置').click()
+    const privacy = page.locator('.settings-section').filter({has: page.getByRole('heading', {name: '对话隐私', exact: true})})
+    await privacy.getByText('当前对话：已允许云端处理', {exact: true}).waitFor()
+    await privacy.getByText('继续发送前需再次确认授权。', {exact: true}).waitFor()
+    const revoke = button(privacy, '撤销此对话授权')
+    await revoke.waitFor()
+    assert.equal(await revoke.isEnabled(), true)
+
+    await openAssistant(page)
+    await input(page).fill(question)
+    await send(page).click()
+    await approve(page).waitFor()
+    assert.deepEqual(await callsFor(api, question), [])
+    assert.equal(writes.filter(write => write.path.endsWith('/consent')).length, 1)
+    await approve(page).click()
+    assert.equal((await assertOneTurn(page, api, question)).session_id, id)
+    const grants = writes.filter(write => write.path.endsWith('/consent'))
+    assert.equal(grants.length, 2)
+    assert.notEqual(grants[0].body.action_id, grants[1].body.action_id)
+  })
+})
+
+test('retrying an undelivered reservation sends the same action ID once more', options, async () => {
+  await withAssistant(async (page, api) => {
+    const question = prompt('undelivered reservation')
+    const writes = observeWrites(page)
+    let missing = true
+    await page.route('**/api/chats', route => {
+      if (route.request().method() !== 'POST' || !missing) return route.continue()
+      missing = false
+      return route.abort('connectionreset')
+    })
+    await start(page, question)
+    await send(page).click()
+    await retry(page).waitFor()
+    assert.equal(await input(page).inputValue(), question)
+    await retry(page).click()
+    await approve(page).click()
+    await assertOneTurn(page, api, question)
+    const reservations = writes.filter(write => write.path === '/api/chats')
+    assert.equal(reservations.length, 2)
+    assert.deepEqual(reservations[0].body, reservations[1].body)
+  })
+})
+
+test('a lost approval invalidated by revocation cannot dispatch the draft on recovery', options, async () => {
+  await withAssistant(async (page, api) => {
+    const question = prompt('revoked approval')
+    const writes = observeWrites(page)
+    let drop = true
+    await page.route('**/api/chats/*/consent', async route => {
+      if (!drop || route.request().postDataJSON()?.granted !== true) return route.continue()
+      drop = false
+      const response = await route.fetch()
+      if (!response.ok()) return route.fulfill({response})
+      const id = await selectedChat(page)
+      await api(`/chats/${id}/consent`, 'PUT', {granted: false})
+      return route.abort('connectionreset')
+    })
+    await start(page, question)
+    await send(page).click()
+    await approve(page).click()
+    await retry(page).click()
+    await retry(page).waitFor({state: 'hidden'})
+    assert.equal(await input(page).inputValue(), question)
+    assert.deepEqual(await callsFor(api, question), [])
+    assert.equal(writes.filter(write => write.path.endsWith('/actions')).length, 0)
+    await send(page).click()
+    await approve(page).click()
+    await assertOneTurn(page, api, question)
+    const grants = writes.filter(write => write.path.endsWith('/consent'))
+    assert.equal(grants.length, 2)
+    assert.notEqual(grants[0].body.action_id, grants[1].body.action_id)
+    assert.ok(grants[1].body.expected_consent_revision > grants[0].body.expected_consent_revision)
+  })
+})
+
+for (const control of ['停止生成', '撤销此对话授权']) {
+  test(`${control} remains operable while a model turn is in progress`, options, async () => {
+    await withAssistant(async (page, api) => {
+      const question = prompt('delayed question')
+      await start(page, question)
+      await send(page).click()
+      await approve(page).click()
+      await eventually(async () => (await callsFor(api, question)).length === 1, 'synthetic inference to start')
+      const id = await selectedChat(page)
+      const path = `/chats/${id}`
+      try {
+        const endpoint = control === '停止生成' ? `${path}/stop` : `${path}/consent`
+        const response = page.waitForResponse(result => new URL(result.url()).pathname === `/api${endpoint}` && result.request().method() !== 'GET')
+        await button(assistant(page), control).click()
+        assert.equal((await response).ok(), true)
+        if (control === '撤销此对话授权') assert.equal((await api(path)).cloud_consent, false)
+      } finally {
+        await api('/_test/assistant-release', 'POST', {message: question})
+      }
+      await eventually(async () => {
+        const chat = await api(path)
+        return chat.actions.find(item => item.operation === 'message' && item.state !== 'pending')
+      }, 'the original action to settle')
+      assert.equal((await callsFor(api, question)).length, 1)
+      const view = await api(path)
+      assert.equal(view.messages.filter(item => item.text === question).length, 1)
+      assert.equal(view.cloud_consent, false)
+      assert.ok(view.consent_revision >= 2)
+    })
+  })
+}
+
+for (const failure of [
+  {name: 'quota', code: 'subscription_quota_exceeded', text: '所选模型的额度已用完'},
+  {name: 'unavailable', code: 'subscription_model_unavailable', text: '当前模型不可用'},
+]) {
+  test(`${failure.name} preserves the question and exposes a recovery control`, options, async () => {
+    await withAssistant(async (page, api) => {
+      const question = prompt(`${failure.name} question`)
+      await start(page, question)
+      await send(page).click()
+      await approve(page).click()
+      await assistant(page).getByText(failure.text, {exact: false}).first().waitFor()
+      const view = await api(`/chats/${await selectedChat(page)}`)
+      assert.equal(view.error_code, failure.code)
+      assert.equal(await input(page).inputValue(), question)
+      await submitted(page, question).waitFor()
+      await button(assistant(page), '停止生成').waitFor()
+      await button(assistant(page), failure.name === 'quota' ? '明确继续' : '打开模型设置').waitFor()
+      assert.deepEqual(await callsFor(api, question), [{message: question, route: view.route}])
+    })
+  })
+}
+
+test('browsing other universities preserves the explicitly prepared programme and intake', options, async () => {
+  await withAssistant(async (page, api) => {
+    const {session_id: id} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic selected programme'})
+    const path = `/chats/${id}`
+    await grant(api, id)
+    const {context_revision} = await api(path)
+    await api(`${path}/actions`, 'POST', {
+      action_id: crypto.randomUUID(), expected_context: context_revision, operation: 'preparation', preparation_operation: 'start',
+      arguments: {
+        source_url: 'https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/',
+        intake: 'September 2027',
+      },
+    })
+    const original = await api(path)
+    assert.match(original.workflow_summary.label, /Manchester/)
+    assert.equal(original.preparation.data.draft.target.intake, 'September 2027')
+    await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
+    await page.goto('/')
+    await openAssistant(page)
+    const selected = assistant(page).locator('.assistant-target')
+    await selected.getByText(/Manchester/).first().waitFor()
+    const target = await selected.innerText()
+    await page.getByRole('navigation', {name: '主导航'}).getByRole('button', {name: '探索', exact: true}).click()
+    const cards = page.locator('.university-card').filter({hasNotText: 'Manchester'}).locator('.university-card-open')
+    const titles = new Set()
+    for (const index of [0, 1]) {
+      await cards.nth(index).click()
+      const heading = page.locator('.university-profile').getByRole('heading').first()
+      titles.add(await heading.innerText())
+      assert.equal(await selected.innerText(), target)
+      assert.equal(await selectedChat(page), id)
+      assert.equal((await api(path)).context_revision, original.context_revision)
+      await button(page, '返回大学列表').click()
+    }
+    assert.equal(titles.size, 2)
+  })
+})

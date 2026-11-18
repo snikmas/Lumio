@@ -45,6 +45,23 @@ def view(c, chat):
     return response.json()["data"]
 
 
+def consent_payload(c, chat):
+    current = view(c, chat)
+    return {
+        "granted": True,
+        "action_id": str(uuid4()),
+        "expected_route": current["route"],
+        "expected_consent_revision": current["consent_revision"],
+        "expected_context": current["context_revision"],
+    }
+
+
+def grant_consent(c, chat):
+    response = c.put(f"/api/chats/{chat}/consent", json=consent_payload(c, chat))
+    assert response.status_code == 200, response.text
+    return response.json()["data"]
+
+
 def payload(c, chat, operation, **fields):
     return {
         "action_id": str(uuid4()),
@@ -197,7 +214,7 @@ def test_consent_can_be_revoked_while_a_model_request_is_running(tmp_path):
     with client(rt) as c, ThreadPoolExecutor() as pool:
         chat = create(c)
         path = f"/api/chats/{chat}"
-        assert c.put(f"{path}/consent", json={"granted": True}).status_code == 200
+        grant_consent(c, chat)
         body = payload(c, chat, "message", message="list")
         future = pool.submit(c.post, f"{path}/actions", json=body)
         try:

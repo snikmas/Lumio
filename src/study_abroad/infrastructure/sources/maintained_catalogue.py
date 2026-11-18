@@ -251,6 +251,7 @@ def universities() -> list[UniversityProfile]:
     manchester = UniversityProfile(
         university_id=UNIVERSITY_ID,
         name="The University of Manchester",
+        name_zh="曼彻斯特大学",
         country="United Kingdom",
         city="Manchester",
         official_url="https://www.manchester.ac.uk/",

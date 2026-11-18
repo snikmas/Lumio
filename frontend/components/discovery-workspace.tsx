@@ -1,118 +1,539 @@
 'use client'
 
-import {useEffect, useRef, useState} from 'react'
-import {Bookmark, Search, ArrowLeft, ArrowRight, ExternalLink, MapPin} from 'lucide-react'
-import type {Workspace} from '@/lib/use-workspace'
-import {api, json, type Target, type Evidence} from '@/lib/workspace-api'
-import {Heading, PreparationPanel} from './connected-workspace'
+import {useEffect, useRef, useState, type MouseEvent, type ReactNode} from 'react'
+import {ArrowLeft, ArrowRight, Bookmark, ExternalLink, MapPin, Search} from 'lucide-react'
+import {
+  benefitLabels, benefitTerms, checkDate, countryLabel, degreeLabels, feeTerms, filterOpportunities, filters,
+  fundingLabels, providerLabels, savedOpportunity, staleDate, unknown, type CatalogueFilters, type Opportunity,
+  type SavedItem, type University,
+} from '@/lib/catalogue'
+import {useCatalogue} from '@/lib/use-catalogue'
+import {useCatalogueComparison} from '@/lib/use-catalogue-comparison'
+import {useCatalogueLocation} from '@/lib/use-catalogue-location'
 import {universityMedia} from '@/lib/university-media'
+import type {Workspace} from '@/lib/use-workspace'
+import {Heading, PreparationPanel} from './connected-workspace'
 import {ResearchJobsPanel} from './research-jobs'
+import styles from './discovery-workspace.module.css'
 
-type SourcedDeadline={label:string;event:string;source_text:string;date:string|null;time:string|null;timezone:string|null;applicable_scope:string;evidence_ids:string[];evidence_state:string}
-type Fee={description:string;money:{amount:string|null;currency:string};period:string;note:string}
-type Opportunity={opportunity_id:string;university_id:string|null;kind:'programme'|'scholarship';name:string;target:Target&{qualification:string;study_mode:string};fees:Fee[];evidence:Evidence[];unknowns:string[];mode:string;scholarship?:{conditions:string[];note:string;benefits:{description:string;tuition_percent:string|null}[]}|null;catalogue:{deadlines?:SourcedDeadline[];applicable_scope?:string;funding_note?:string;provider_category?:string|null;benefit_type?:string;verification_level?:string;subject:string;checked_at:string;funding_state:string;funding_ids:string[];scope:string;programme_ids:string[];costs:Fee[];requirements:{text:string}[];application_method:string;deadline:string|null;coverage_note:string}}
-type Capability={available:boolean;reason:string|null;mode:string;intake?:string|null;intake_note?:string|null}
-type University={university_id:string;name:string;name_zh:string|null;country:string;city:string|null;programme_directory_url:string;funding_directory_url:string;checked_at:string;coverage_note:string;funding_coverage:string;programme_count:number;award_count:number}
-type Catalogue={entries:Opportunity[];coverage:string;updated_at:string;preparation:Capability;preparation_by_id:Record<string,Capability>;total_count:number;next_offset:number|null}
-const providerLabels:Record<string,string>={university:'校内奖学金',government:'政府奖学金',external:'外部机构资助',consortium:'联合项目资助'}
-const benefitLabels:Record<string,string>={full:'全额资助（含生活费）',partial:'部分资助',tuition_discount:'学费优惠',unknown:'资助范围待核实'}
-async function loadCatalogue(){
- const result=await api<Catalogue>('/catalogue?limit=100')
- let next=result.next_offset
- while(next!==null&&next!==undefined){const page=await api<Catalogue>(`/catalogue?limit=100&offset=${next}`);if(page.next_offset!==null&&page.next_offset<=next)throw Error('目录分页异常，请重新读取。');result.entries.push(...page.entries);Object.assign(result.preparation_by_id,page.preparation_by_id);next=page.next_offset}
- return result
-}
-type SavedItem={opportunity_id:string;snapshot:Opportunity;current:Opportunity|null;note:string;revision:number;status:string;stale:boolean}
-type Props={workspace:Workspace;onPrepare:()=>void;onAsk?:()=>void}
-const fundingLabels:Record<string,string>={unknown:'资助情况未核实',information_available:'有资助信息，资格待核实',partial_tuition:'部分学费减免',full_tuition:'全额学费',tuition_and_living:'学费与明确的生活资助'}
-const degrees:Record<string,string>={bachelor:'本科',master:'硕士',phd:'博士'}
-const fresh=(date:string)=>Number.isFinite(Date.parse(date))&&Date.now()-Date.parse(date)>30*86400000
+type Props = {workspace: Workspace; onPrepare: (applicationId?: string) => void; onAsk?: () => void}
+type DiscoveryModel = ReturnType<typeof useDiscovery>
+const noEntries: Opportunity[] = []
+const noUniversities: University[] = []
+const searchLabel = '搜索大学、项目、学科或资助'
 
-function useDiscovery(w:Workspace){
- const [universities,setUniversities]=useState<University[]>([]),[catalogue,setCatalogue]=useState<Catalogue|null>(null),[saved,setSaved]=useState<SavedItem[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(true)
- const alive=useRef(true),loadSequence=useRef(0)
- const savedReceipt=w.chat?.messages.filter(item=>item.role==='tool'&&item.name==='catalogue_bookmark').at(-1)?.id
- useEffect(()=>{if(savedReceipt)void load()},[savedReceipt])
- async function load(){const sequence=++loadSequence.current;setLoading(true);try{const [c,s,u]=await Promise.all([loadCatalogue(),api<SavedItem[]>('/saved'),api<University[]>('/catalogue/universities')]);if(alive.current&&sequence===loadSequence.current){setCatalogue(c);setUniversities(u);setSaved(s.map(item=>({...item,snapshot:normalize(item.snapshot),current:item.current?normalize(item.current):null})));setError('')}}catch(e){if(alive.current&&sequence===loadSequence.current)setError((e as Error).message)}finally{if(alive.current&&sequence===loadSequence.current)setLoading(false)}}
- useEffect(()=>{alive.current=true;void load();const focus=()=>void load();window.addEventListener('focus',focus);return()=>{alive.current=false;window.removeEventListener('focus',focus)}},[])
- async function toggle(item:Opportunity){const existing=saved.find(s=>s.opportunity_id===item.opportunity_id),action=crypto.randomUUID();const path=`/saved/${item.opportunity_id}`;await w.execute(async()=>{if(existing)await api(`${path}?expected_revision=${existing.revision}&action_id=${action}`,{method:'DELETE'});else await api(path,json({action_id:action,expected_revision:0},'PUT'));await load()})}
- async function note(item:SavedItem,value:string,revision=item.revision){const body={action_id:crypto.randomUUID(),expected_revision:revision,note:value};return w.execute(async()=>{await api(`/saved/${item.opportunity_id}/note`,json(body,'PUT'));await load()})}
- return {catalogue,universities,saved,error,loading,load,toggle,note}
-}
+function useDiscovery(name: 'explore' | 'saved', workspace: Workspace) {
+  const data = useCatalogue(workspace)
+  const navigation = useCatalogueLocation(name)
+  const comparison = useCatalogueComparison(data.context.data?.catalogue.entries ?? null, data.saved.data)
+  const [announcement, setAnnouncement] = useState('')
+  const catalogue = data.context.data?.catalogue
+  const entries = catalogue?.entries ?? noEntries
+  const universities = data.context.data?.universities ?? noUniversities
+  const selection = useRef<string | null>(null)
 
-export function Discovery(props:Props){return <DiscoveryView {...props} savedOnly={false}/>}
-export function Saved(props:Props){return <DiscoveryView {...props} savedOnly/>}
-function DiscoveryView({workspace:w,onPrepare,onAsk,savedOnly}:Props&{savedOnly:boolean}){
- const data=useDiscovery(w)
- const [uiStorageWarning,setUiStorageWarning]=useState(false)
- const [query,setQuery]=useState(''),[country,setCountry]=useState(''),[degree,setDegree]=useState(''),[subject,setSubject]=useState(''),[intake,setIntake]=useState(''),[funding,setFunding]=useState(''),[provider,setProvider]=useState(''),[benefit,setBenefit]=useState(''),[comparison,setComparisonState]=useState<string[]>([]),[group,setGroup]=useState(!savedOnly),[selectedUniversityId,setSelectedUniversityId]=useState<string|null>(null),[selected,setSelected]=useState<string|null>(null),[preparing,setPreparing]=useState<string|null>(null)
- const resultsRef=useRef<HTMLDivElement>(null)
- useEffect(()=>{try{const state=JSON.parse(sessionStorage.getItem('jingdong-discovery-filters')||'null');if(state){setQuery(state.query||'');setCountry(state.country||'');setDegree(state.degree||'');setSubject(state.subject||'');setIntake(state.intake||'');setFunding(state.funding||'');setProvider(state.provider||'');setBenefit(state.benefit||'');setGroup(state.group!==false)}}catch{}},[])
- useEffect(()=>{try{const ids=JSON.parse(localStorage.getItem('lumio-catalogue-comparison')||sessionStorage.getItem('lumio-catalogue-comparison')||'[]');if(Array.isArray(ids))setComparisonState([...new Set(ids.filter((id):id is string=>typeof id==='string'&&/^[0-9a-f-]{36}$/i.test(id)))].slice(0,4))}catch{}},[])
- function setComparison(next:string[]|((ids:string[])=>string[])){const ids=typeof next==='function'?next(comparison):next;setComparisonState(ids);try{localStorage.setItem('lumio-catalogue-comparison',JSON.stringify(ids))}catch{setUiStorageWarning(true)}}
- const selectedUniversity=data.universities.find(u=>u.university_id===selectedUniversityId)
- function universityDetail(id:string){sessionStorage.setItem('jingdong-discovery-scroll',String(window.scrollY));setSelectedUniversityId(id);setSelected(null);setPreparing(null);window.scrollTo(0,0)}
- function remember(next:object){sessionStorage.setItem('jingdong-discovery-filters',JSON.stringify({query,country,degree,subject,intake,funding,provider,benefit,group,...next}))}
- const entries=savedOnly?data.saved.map(s=>s.current||s.snapshot):(data.catalogue?.entries||[])
- const selectedItem=entries.find(e=>e.opportunity_id===selected)||data.catalogue?.entries.find(e=>e.opportunity_id===selected)
- const options=(key:'country'|'qualification'|'intake')=>[...new Set(entries.map(e=>e.target[key]).filter(Boolean))] as string[]
- const subjects=[...new Set(entries.filter(e=>e.kind==='programme').map(e=>e.catalogue.subject))]
- const all=data.catalogue?.entries||[]
- const shown=entries.filter(e=>{const awards=all.filter(a=>e.catalogue.funding_ids.includes(a.opportunity_id));const fundingMatch=[e,...awards].some(a=>(!provider||a.catalogue.provider_category===provider)&&(!benefit||a.catalogue.benefit_type===benefit)&&(!funding||a.catalogue.funding_state===funding));return `${e.name} ${e.target.institution} ${e.catalogue.subject} ${awards.map(a=>a.name).join(' ')}`.toLowerCase().includes(query.toLowerCase())&&fundingMatch&&(!country||e.target.country===country)&&(!degree||e.target.qualification===degree)&&(!subject||e.catalogue.subject===subject||e.catalogue.programme_ids.some(id=>all.find(a=>a.opportunity_id===id)?.catalogue.subject===subject))&&(!intake||e.target.intake===intake)})
- const universities=data.universities.filter(u=>shown.some(e=>e.university_id===u.university_id))
- const blocked=w.busy||w.uncertain
- const capability=(item:Opportunity)=>data.catalogue?.preparation_by_id?.[item.opportunity_id]||{available:false,reason:'此条目暂不支持自动准备',mode:item.mode}
- const compared=comparison.map(id=>all.find(item=>item.opportunity_id===id)).filter((item):item is Opportunity=>Boolean(item))
- function detail(id:string){sessionStorage.setItem('jingdong-discovery-scroll',String(window.scrollY));setSelected(id);setPreparing(null);window.scrollTo(0,0)}
- function back(){setSelected(null);setPreparing(null);requestAnimationFrame(()=>{resultsRef.current?.focus({preventScroll:true});window.scrollTo(0,Number(sessionStorage.getItem('jingdong-discovery-scroll')||0))})}
- function card(item:Opportunity){const saved=data.saved.find(s=>s.opportunity_id===item.opportunity_id);return <article className="opportunity-row" key={item.opportunity_id}><div><span className="opportunity-kind">{item.mode==='fixture'?'离线样例收藏':item.kind==='programme'?'学位项目':'资助 · 独立收藏条目'}</span><h2><button onClick={()=>detail(item.opportunity_id)}>{item.name}</button></h2><p>{item.target.institution}</p><p className="section-description">{item.target.country} · {degrees[item.target.qualification]||item.target.qualification} · {item.target.intake}</p><p>{fundingLabels[item.catalogue.funding_state]}</p><small>官方来源核对：{item.catalogue.checked_at.slice(0,10)}{fresh(item.catalogue.checked_at)?' · 信息已超过30天，准备前需复核':''}</small>{saved?.stale&&<p className="connection-notice">收藏时的来源已变化或不可用，请查看详情。</p>}</div><div className="opportunity-actions"><button className="outline-button" onClick={()=>detail(item.opportunity_id)}>查看详情</button><button className="outline-button" aria-pressed={comparison.includes(item.opportunity_id)} disabled={!comparison.includes(item.opportunity_id)&&comparison.length>=4} onClick={()=>setComparison(ids=>ids.includes(item.opportunity_id)?ids.filter(id=>id!==item.opportunity_id):[...ids,item.opportunity_id])}>{comparison.includes(item.opportunity_id)?'移出对比':'加入对比'}</button><button className="outline-button" aria-pressed={Boolean(saved)} disabled={blocked} onClick={()=>void data.toggle(item)}><Bookmark size={16}/>{saved?'取消收藏':'收藏'}</button>{item.kind==='programme'&&<button className="primary-button" disabled={!capability(item).available||blocked} onClick={()=>{detail(item.opportunity_id);setPreparing(item.opportunity_id)}}>开始准备</button>}</div>{savedOnly&&saved&&<NoteEditor key={saved.opportunity_id} item={saved} blocked={blocked} onSave={(value,revision)=>data.note(saved,value,revision)}/>}</article>}
- return <div className="page-content discovery-content"><Heading title={savedOnly?'我的收藏':'大学与资助'} description={savedOnly?'收藏是意向清单，不是申请。取消收藏不会删除申请、原件或已保存的研究。':'找到心动的大学，看看有哪些项目与资助。'}/>
- <ResearchJobsPanel workspace={w} openApplication={onPrepare}/>
- {uiStorageWarning&&<p className="section-description" role="status">浏览器未允许保存对比选择；本页仍可使用。</p>}
- <div className="coverage-note"><strong>{data.universities.length} 所大学 · {all.filter(e=>e.kind==='programme').length} 个收录项目 · {all.filter(e=>e.kind==='scholarship').length} 项资助</strong><details><summary>查看覆盖范围与核对日期</summary><p>{data.catalogue?.coverage}</p><p>收录部分课程；官方目录提供更广的课程与资助信息。未核实不代表不存在，准备前请复核。</p></details></div>
- {data.error&&<div className="connection-notice" role="alert">{data.error}<button className="outline-button" onClick={()=>void data.load()}>重新读取目录和收藏</button></div>}
- {data.loading&&<p role="status">正在读取目录与收藏…</p>}
- {selectedItem?<><button className="outline-button back-to-results" onClick={back}><ArrowLeft size={16}/>{selectedUniversity?'返回大学':'返回列表'}</button><OpportunityDetails item={selectedItem} awards={all.filter(a=>selectedItem.catalogue.funding_ids.includes(a.opportunity_id))} saved={data.saved.find(s=>s.opportunity_id===selectedItem.opportunity_id)} blocked={blocked} toggle={()=>void data.toggle(selectedItem)} onNote={(value,revision)=>{const s=data.saved.find(s=>s.opportunity_id===selectedItem.opportunity_id);return s?data.note(s,value,revision):Promise.resolve(false)}} onAward={detail}/>
- {selectedItem.kind==='programme'&&!capability(selectedItem).available&&<p className="connection-notice">{capability(selectedItem).reason}</p>}
- {selectedItem.kind==='programme'&&<div className="action-row"><button className="primary-button" disabled={blocked||!capability(selectedItem).available} onClick={()=>setPreparing(selectedItem.opportunity_id)}>开始准备这个项目</button>{onAsk&&<button className="outline-button" onClick={()=>{setPreparing(selectedItem.opportunity_id);onAsk()}}>打开助手查看准备授权</button>}</div>}
- {preparing===selectedItem.opportunity_id&&selectedItem.kind==='programme'&&capability(selectedItem).available&&<PreparationPanel workspace={w} openApplication={onPrepare} preset={{source_url:selectedItem.target.candidate_url,intake:capability(selectedItem).intake||'',intake_note:capability(selectedItem).intake_note,opportunity_id:selectedItem.opportunity_id}}/>}</>:selectedUniversity?<><button className="outline-button back-to-results" onClick={()=>{setSelectedUniversityId(null);requestAnimationFrame(()=>{resultsRef.current?.focus({preventScroll:true});window.scrollTo(0,Number(sessionStorage.getItem('jingdong-discovery-scroll')||0))})}}><ArrowLeft size={16}/>返回大学列表</button><section className="university-profile"><div className="university-profile-media"><UniversityVisual university={selectedUniversity}/><UniversityImageCredit university={selectedUniversity}/></div><div><h1>{selectedUniversity.name}</h1><UniversitySummary university={selectedUniversity}/></div></section><h2 className="section-title">已收录项目与资助</h2><p className="section-description">这是该大学的部分收录范围；更多选择请查看官方目录。</p>{all.filter(e=>e.university_id===selectedUniversity.university_id).map(card)}</>:<><div className="discovery-filters"><label className="search-box"><Search size={18}/><input aria-label="搜索大学、项目、学科或资助" value={query} onChange={e=>{setQuery(e.target.value);remember({query:e.target.value})}} placeholder="搜索大学、项目、学科或资助"/></label><div className="filter-grid">{([{key:'country',label:'国家或地区',value:country,options:options('country'),set:setCountry},{key:'degree',label:'学位',value:degree,options:options('qualification'),set:setDegree},{key:'subject',label:'学科',value:subject,options:subjects,set:setSubject},{key:'intake',label:'入学时间',value:intake,options:options('intake'),set:setIntake}]).map(f=><label key={f.key}>{f.label}<select value={f.value} onChange={e=>{f.set(e.target.value);remember({[f.key]:e.target.value})}}><option value="">全部已覆盖</option>{f.options.map(v=><option key={v} value={v}>{degrees[v]||v}</option>)}</select></label>)}<label>资助范围<select value={funding} onChange={e=>{setFunding(e.target.value);remember({funding:e.target.value})}}><option value="">全部状态</option>{Object.entries(fundingLabels).map(([v,l])=><option value={v} key={v}>{l}</option>)}</select></label>{[{label:'资助提供方',value:provider,set:setProvider,key:'provider',labels:providerLabels},{label:'资助类型',value:benefit,set:setBenefit,key:'benefit',labels:benefitLabels}].map(f=><label key={f.key}>{f.label}<select value={f.value} onChange={e=>{f.set(e.target.value);remember({[f.key]:e.target.value})}}><option value="">全部已收录</option>{Object.entries(f.labels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>)}</div>{!savedOnly&&<div className="catalogue-view-switch" role="group" aria-label="目录视图"><button aria-pressed={group} onClick={()=>{setGroup(true);remember({group:true})}}>大学卡片</button><button aria-pressed={!group} onClick={()=>{setGroup(false);remember({group:false})}}>项目与资助</button></div>}</div>
- {compared.length>0&&<section className="catalogue-comparison" aria-label="项目对比"><div className="action-row"><h2>对比（{compared.length}/4）</h2><button className="outline-button" onClick={()=>setComparison([])}>清空对比</button></div>{compared.length<2?<p>再选择一个条目开始对比。</p>:<div style={{overflowX:'auto'}}><table><thead><tr><th scope="col">项目</th>{compared.map(item=><th scope="col" key={item.opportunity_id}><button onClick={()=>detail(item.opportunity_id)}>{item.name}</button></th>)}</tr></thead><tbody>{[{label:'大学 / 机构',value:(e:Opportunity)=>e.target.institution},{label:'学位 / 入学',value:(e:Opportunity)=>`${degrees[e.target.qualification]||e.target.qualification||'未核实'} · ${e.target.intake||'入学时间未核实'}`},{label:'已知费用',value:(e:Opportunity)=>e.catalogue.costs.map(f=>`${f.money.currency} ${f.money.amount??'金额未核实'} / ${f.period}`).join('；')||'未核实'},{label:'资助',value:(e:Opportunity)=>fundingLabels[e.catalogue.funding_state]},{label:'截止日期',value:(e:Opportunity)=>e.catalogue.deadline||'未核实'},{label:'来源核对',value:(e:Opportunity)=>e.catalogue.checked_at.slice(0,10)}].map(row=><tr key={row.label}><th scope="row">{row.label}</th>{compared.map(item=><td key={item.opportunity_id}>{row.value(item)}</td>)}</tr>)}</tbody></table></div>}</section>}
- <div ref={resultsRef} tabIndex={-1} className="catalogue-results" aria-label="项目结果"><p aria-live="polite">{shown.length} 个匹配条目（项目和资助分别计数）</p>{group&&!savedOnly?<><div className="university-grid">{universities.map(u=><article className="university-card" key={u.university_id}><button className="university-card-open" onClick={()=>universityDetail(u.university_id)} aria-label={`查看${u.name}大学详情`}><UniversityVisual university={u}/><div className="university-card-body"><span className="university-location"><MapPin size={14}/>{u.city?`${u.city}, `:''}{u.country}</span><h2>{u.name}</h2>{u.name_zh&&<p>{u.name_zh}</p>}<div className="university-card-counts"><span>{shown.filter(e=>e.university_id===u.university_id&&e.kind==='programme').length} 个匹配项目</span><span>{u.award_count?`${u.award_count} 项已收录资助`:'提供官方资助目录'}</span></div><span className="university-card-footer">查看大学 <ArrowRight size={17}/></span></div></button><UniversityImageCredit university={u}/></article>)}</div>{shown.some(e=>!e.university_id)&&<section className="independent-awards"><h2>联合项目与独立资助</h2>{shown.filter(e=>!e.university_id).map(card)}</section>}</>:shown.map(card)}{!data.loading&&!shown.length&&<div className="empty-state"><h2>{savedOnly&&!data.saved.length?'还没有收藏':'已覆盖目录中没有匹配结果'}</h2><p>{savedOnly?'在探索中收藏项目或资助，再添加个人备注。':'尝试减少筛选条件。目录之外的项目尚未覆盖，不能据此判断项目不存在。'}</p><button className="outline-button" onClick={()=>{setQuery('');setCountry('');setDegree('');setSubject('');setIntake('');setFunding('');setProvider('');setBenefit('');remember({query:'',country:'',degree:'',subject:'',intake:'',funding:'',provider:'',benefit:''})}}>清除筛选</button></div>}</div>
- {!savedOnly&&<details className="manual-research"><summary>已有官方项目链接？手动准备</summary><PreparationPanel workspace={w} openApplication={onPrepare}/></details>}</>}
- </div>
-}
-function OpportunityDetails({item,awards,saved,blocked,toggle,onNote,onAward}:{item:Opportunity;awards:Opportunity[];saved?:SavedItem;blocked:boolean;toggle:()=>void;onNote:(note:string,revision:number)=>Promise<boolean>;onAward:(id:string)=>void}){
- return <article className="opportunity-detail"><p>{item.kind==='programme'?'项目详情':'资助详情 · 申请资格尚未确认'}</p><h2>{item.name}</h2><p>{item.target.institution} · {item.target.intake}</p><div className="action-row"><a className="outline-button" href={item.target.candidate_url} target="_blank" rel="noreferrer">查看官方页面 <ExternalLink size={15}/></a><button className="outline-button" disabled={blocked} onClick={toggle} aria-pressed={Boolean(saved)}>{saved?'取消收藏':'收藏这个条目'}</button></div><p className="section-description">核对日期：{item.catalogue.checked_at.slice(0,10)} · {fresh(item.catalogue.checked_at)?'需要重新核对':'准备前仍需复核最新条件'}</p><p>{item.catalogue.coverage_note}</p>
- {saved?.stale&&<div className="connection-notice"><p>来源与收藏时不同。备注保持不变；请比较后再使用。</p><details><summary>查看收藏时的项目摘要</summary><p>{saved.snapshot.name} · {saved.snapshot.target.intake}</p><p>{saved.snapshot.catalogue?.coverage_note}</p></details></div>}
- {item.catalogue.costs.length>0&&<section><h3>费用与预算边界</h3><dl className="cost-list">{item.catalogue.costs.map((fee,i)=><div key={i}><dt>{fee.description}</dt><dd>{fee.money.amount===null?'金额未核实':`${fee.money.currency} ${Number(fee.money.amount).toLocaleString('en-US')}`} · {({academic_year:'每学年',semester:'每学期',once:'一次性',subject:'每学科'} as Record<string,string>)[fee.period]||fee.period}</dd><dd>{fee.note}</dd></div>)}</dl><p>已知学费不包含生活、住宿、保险或旅行，不能视为总预算。</p></section>}
- {item.catalogue.requirements.length>0&&<section><h3>初步要求</h3><ul>{item.catalogue.requirements.map((r,i)=><li key={i}>{r.text}</li>)}</ul><p>完整要求、材料和个人资格仍需在准备流程中核对。</p></section>}
- <section><h3>资助与申请边界</h3><p>{fundingLabels[item.catalogue.funding_state]}</p>{item.scholarship&&<><p>{item.scholarship.note}</p><ul>{item.scholarship.conditions.map((c,i)=><li key={i}>{c}</li>)}</ul></>}{awards.map(a=><button className="funding-link" key={a.opportunity_id} onClick={()=>onAward(a.opportunity_id)}>{a.name} · {fundingLabels[a.catalogue.funding_state]}</button>)}<p>{item.catalogue.funding_note}</p><p>{item.catalogue.application_method}</p>{item.catalogue.deadlines?.length?<div className="sourced-deadlines"><h3>日期与适用范围</h3>{item.catalogue.deadlines.map((deadline,index)=><article key={index}><h4>{deadline.label}</h4><p><strong>{deadline.date||'完整日期待核实'}</strong>{deadline.time?` · ${deadline.time}`:' · 具体时间未提供'}{deadline.timezone?` · ${deadline.timezone}`:' · 时区未提供'}</p><p>{deadline.applicable_scope}</p><details><summary>查看日期原文与来源</summary><p>{deadline.source_text}</p>{item.evidence.filter(e=>deadline.evidence_ids.includes(e.evidence_id)).map(e=><a key={e.evidence_id} href={e.url} target="_blank" rel="noreferrer">官方日期来源</a>)}</details></article>)}</div>:<p>截止日期：{item.catalogue.deadline||'尚未核实'}</p>}<p>录取与资助有不同的条件和确认边界。存在资助记录不等于全额资助或获奖保证。</p></section>
- <section><h3>来源与尚待核实的信息</h3><ul>{item.unknowns.map((text,i)=><li key={i}>{text}</li>)}</ul>{item.evidence.map(e=><details className="source-evidence" key={e.evidence_id}><summary>官方来源 · {e.checked_at.slice(0,10)}</summary><p>{e.excerpt}</p><a href={e.url} target="_blank" rel="noreferrer">打开来源</a></details>)}</section>
- {saved&&<NoteEditor key={saved.opportunity_id} item={saved} blocked={blocked} onSave={onNote}/>}</article>
-}
-function NoteEditor({item,blocked,onSave}:{item:SavedItem;blocked:boolean;onSave:(value:string,revision:number)=>Promise<boolean>}){
- const [value,setValue]=useState(item.note),[baseline,setBaseline]=useState({note:item.note,revision:item.revision}),[saved,setSaved]=useState(false)
- const changed=item.revision!==baseline.revision
- useEffect(()=>{if(item.revision!==baseline.revision&&value===baseline.note){setValue(item.note);setBaseline({note:item.note,revision:item.revision})}},[item.revision,item.note,baseline,value])
- return <form className="saved-note" onSubmit={e=>{e.preventDefault();void onSave(value,baseline.revision).then(ok=>{setSaved(ok);if(ok)setBaseline({note:value,revision:item.revision})})}}><label>个人备注<textarea maxLength={5000} rows={3} value={value} disabled={blocked} onChange={e=>{setValue(e.target.value);setSaved(false)}}/></label>{changed&&value!==baseline.note&&<div className="connection-notice" role="status"><p>备注已在其他页面更新。你的未保存文字仍保留在上方。</p><p>最新已保存备注：{item.note||'空白'}</p><button type="button" className="outline-button" onClick={()=>{setValue(item.note);setBaseline({note:item.note,revision:item.revision})}}>采用最新备注</button><button type="button" className="outline-button" onClick={()=>setBaseline({note:item.note,revision:item.revision})}>保留我的文字并准备覆盖最新版本</button></div>}<button className="outline-button" disabled={blocked||changed||value===item.note}>保存备注</button>{saved&&<span role="status">备注已保存</span>}</form>
+  useEffect(() => {
+    selection.current = navigation.view.selected
+    return () => {selection.current = null}
+  }, [navigation.view.selected])
+
+  function savedItem(id: string) {
+    return data.saved.data?.find(item => item.opportunity_id === id)
+  }
+
+  async function bookmark(item: Opportunity) {
+    const previous = savedItem(item.opportunity_id)
+    if (!await data.bookmark(item)) return
+    if (previous && name === 'saved' && selection.current === item.opportunity_id) navigation.back()
+    setAnnouncement(previous ? `已取消收藏 ${item.name}` : `已收藏 ${item.name}`)
+  }
+
+  return {
+    ...data,
+    navigation,
+    comparison,
+    announcement,
+    catalogue,
+    entries,
+    universities,
+    savedItem,
+    bookmark,
+    capability: (item: Opportunity) => catalogue?.preparation_by_id[item.opportunity_id],
+  }
 }
 
-function normalize(item:Opportunity):Opportunity {return {...item,catalogue:item.catalogue||{subject:item.target.programme||'未分类',checked_at:item.evidence[0]?.checked_at||'',funding_state:'unknown',funding_ids:[],scope:'programme',programme_ids:[],costs:item.fees||[],requirements:[],application_method:'旧版样例收藏；请通过明确标记的手动样例流程准备。',deadline:null,coverage_note:'此条目来自旧版样例，不是已核对的真实项目目录。'}}}
+export function Discovery({workspace, onPrepare, onAsk}: Props) {
+  const model = useDiscovery('explore', workspace)
+  const {context, entries, universities, navigation} = model
+  const {view, location, body, openUniversity, back, clearFilters} = navigation
+  const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId)
+  const selected = view.selected && (entries.find(item => item.opportunity_id === view.selected) ?? model.savedItem(view.selected)?.snapshot)
+  const shown = filterOpportunities(entries, entries, universities, view)
+  const knownUniversities = universities.filter(university => shown.some(item => item.university_id === university.university_id))
+  const indexedUniversities = new Set(knownUniversities.map(university => university.university_id))
+  const ungrouped = shown.filter(item => !indexedUniversities.has(item.university_id ?? ''))
+  const grid = view.group && universities.length > 0
+  const campusPage = currentUniversity && location === 'university'
 
-function UniversitySummary({university:u}:{university?:University}){
- if(!u)return null
- return <div className="university-summary"><p>{u.name_zh&&`${u.name_zh} · `}{u.city?`${u.city} · `:''}{u.country}</p><div className="action-row"><a href={u.programme_directory_url} target="_blank" rel="noreferrer">官方课程信息</a><a href={u.funding_directory_url} target="_blank" rel="noreferrer">官方资助信息</a><span>{u.funding_coverage==='directory_only'?'已收录资助来源；具体奖项待核实':`${u.award_count} 项已收录资助`}</span></div><details><summary>收录范围 · {u.checked_at.slice(0,10)}</summary><p>{u.coverage_note}</p></details></div>
+  return <div className="page-content discovery-content">
+    {!campusPage && <Heading title="大学与资助" description="按目的地、学位与资助查找项目，了解官方要求。"/>}
+    <ReadStatus resource={context} label="大学目录"/>
+    {model.saved.error && <ReadStatus resource={model.saved} label="收藏"/>}
+    <MutationStatus model={model}/>
+    <ResearchJobsPanel workspace={workspace} openApplication={onPrepare}/>
+    {context.data && <div ref={body} tabIndex={-1} className="catalogue-results" aria-label="探索内容">
+      {selected ? <>
+        <BackButton onClick={back}>{currentUniversity ? '返回大学' : '返回列表'}</BackButton>
+        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk}/>
+      </> : campusPage ? <div className={styles.campusPage}>
+        <BackButton onClick={back}>返回大学列表</BackButton>
+        <UniversityDetail university={currentUniversity} model={model}/>
+      </div> : location === 'list' ? <>
+        <CoverageNote model={model}/>
+        <CatalogueFiltersPanel model={model} entries={entries}/>
+        <div className="catalogue-view-switch" role="group" aria-label="目录视图">
+          <button aria-pressed={view.group} onClick={() => navigation.update({group: true})}>大学卡片</button>
+          <button aria-pressed={!view.group} onClick={() => navigation.update({group: false})}>项目与资助</button>
+        </div>
+        <Comparison model={model}/>
+        <p className={styles.resultCount} aria-live="polite">{grid
+          ? `${knownUniversities.length} 所匹配大学 · ${shown.filter(item => item.kind === 'programme').length} 个匹配项目 · ${shown.filter(item => item.kind === 'scholarship').length} 项匹配资助`
+          : `${shown.length} 个匹配条目（项目和资助分别计数）`}</p>
+        {shown.length === 0 ? entries.length > 0 ? <Empty title="已覆盖目录中没有匹配结果" action="清除筛选" onAction={clearFilters}>可以减少筛选条件，或查看大学官方目录了解更多项目。</Empty>
+          : <p className="empty-state">目录中还没有可浏览的项目与资助。</p>
+          : grid ? <>
+            <div className="university-grid">{knownUniversities.map(university => <UniversityCard key={university.university_id} university={university} programmeCount={shown.filter(item => item.university_id === university.university_id && item.kind === 'programme').length} onOpen={openUniversity}/>)}</div>
+            {ungrouped.length > 0 && <section className="independent-awards"><h2 className="section-title">联合项目与独立资助</h2><OpportunityList items={ungrouped} model={model}/></section>}
+          </> : <OpportunityList items={shown} model={model}/>}
+        <details className="manual-research"><summary>已有官方项目链接？手动准备</summary><PreparationPanel workspace={workspace} openApplication={onPrepare}/></details>
+      </> : <UnavailableSelection model={model}/>}
+    </div>}
+  </div>
 }
 
-function UniversityVisual({university:u}:{university:University}){
- const [failed,setFailed]=useState<string|null>(null)
- const media=universityMedia[u.name]
- const photograph=media?.image&&failed!==media.image?media.image:null
- const initials=u.name.split(/\s+/).filter(word=>!['of','the','and'].includes(word.toLowerCase())).slice(0,3).map(word=>word[0]).join('')
- return <div className={`university-visual ${photograph?'has-photo':'university-visual-fallback'}`}><img src={photograph||'/illustrations/world-land.svg'} alt={photograph?media.imageAlt||u.name:''} onError={()=>{if(photograph)setFailed(photograph)}} loading="lazy"/>{!photograph&&<span className="university-cover-country">{u.country}</span>}<span className="university-initials" aria-label="大学名称缩写">{initials}</span>{!photograph&&<small>地理示意 · 暂无校园图片</small>}</div>
+export function Saved({workspace, onPrepare, onAsk, onExplore}: Props & {onExplore: () => void}) {
+  const model = useDiscovery('saved', workspace)
+  const {saved, entries, universities, navigation} = model
+  const {view, location, body, back, clearFilters} = navigation
+  const savedEntries = saved.data?.map(savedOpportunity) ?? []
+  const shown = filterOpportunities(savedEntries, entries, universities, view)
+  const selected = view.selected && (savedEntries.find(item => item.opportunity_id === view.selected) ?? entries.find(item => item.opportunity_id === view.selected))
+
+  return <div className={`page-content discovery-content ${styles.savedPage}`}>
+    <Heading title="我的收藏" description="整理有意向的项目与资助，添加备注并对比。"/>
+    <ReadStatus resource={saved} label="收藏"/>
+    {model.context.error && savedEntries.length > 0 && <ReadStatus resource={model.context} label="补充目录信息"/>}
+    <MutationStatus model={model}/>
+    {saved.data && <div className="catalogue-results" ref={body} tabIndex={-1} aria-label="收藏内容">
+      {selected ? <>
+        <BackButton onClick={back}>返回列表</BackButton>
+        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} shortlisted/>
+      </> : location !== 'list' ? <UnavailableSelection model={model}/>
+        : saved.data.length === 0 && !saved.error && !saved.loading ? <Empty title="还没有收藏" action="去探索大学" onAction={onExplore}>在探索中收藏感兴趣的学位项目或资助。</Empty>
+        : saved.data.length > 0 && <>
+          <CatalogueFiltersPanel model={model} entries={savedEntries} shortlist/>
+          <Comparison model={model}/>
+          <p className={styles.savedCount} aria-live="polite">已收藏 {saved.data.length} 项{shown.length !== saved.data.length && ` · ${shown.length} 个匹配收藏`}</p>
+          {shown.length ? <OpportunityList items={shown} model={model} shortlist/>
+            : <Empty title="没有符合筛选条件的收藏" action="清除筛选" onAction={clearFilters}/>}
+        </>}
+    </div>}
+  </div>
 }
-function UniversityImageCredit({university:u}:{university:University}){
- const media=universityMedia[u.name]
- if(!media?.image)return null
- return <details className="university-image-credit"><summary>图片来源与许可</summary><p><a href={media.creatorUrl||media.sourceUrl} target="_blank" rel="noreferrer">{media.credit||'图片作者'}</a> · <a href={media.sourceUrl} target="_blank" rel="noreferrer">原始图片</a>{media.licenseUrl&&<> · <a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.license}</a></>}</p></details>
+
+function ReadStatus({resource, label}: {resource: DiscoveryModel['context'] | DiscoveryModel['saved']; label: string}) {
+  if (resource.error) return <div className={`connection-notice ${styles.readStatus}`} role="alert">
+    <p>暂时无法读取{label}。{resource.data && '正在显示上次读取的内容。'}</p>
+    <button className="outline-button" onClick={() => void resource.load()}>重试</button>
+  </div>
+  const hasContent = resource.data !== null && (!Array.isArray(resource.data) || resource.data.length > 0)
+  return resource.loading && !hasContent ? <p role="status" className={styles.readStatus}>正在读取{label}…</p> : null
+}
+
+function MutationStatus({model}: {model: DiscoveryModel}) {
+  return <>
+    <p className="sr-only" role="status">{model.announcement}</p>
+    {model.comparison.storageWarning && <p className="section-description" role="status">对比选择将保留在当前页面。</p>}
+  </>
+}
+
+function Empty({title, action, onAction, children}: {title: string; action: string; onAction: () => void; children?: ReactNode}) {
+  return <div className={`empty-state ${styles.empty}`}><h2>{title}</h2>{children && <p>{children}</p>}<button className="primary-button" onClick={onAction}>{action}</button></div>
+}
+
+function BackButton({onClick, children}: {onClick: () => void; children: ReactNode}) {
+  return <button className="outline-button back-to-results" onClick={onClick}><ArrowLeft aria-hidden size={16}/>{children}</button>
+}
+
+function UnavailableSelection({model}: {model: DiscoveryModel}) {
+  return <>
+    <BackButton onClick={model.navigation.back}>{model.navigation.location === 'opportunity' && model.navigation.view.selectedUniversityId ? '返回大学' : '返回列表'}</BackButton>
+    <p role="status">{model.navigation.location === 'university' ? '目录中暂时找不到这所大学。' : '列表中暂时找不到这个条目。'}</p>
+  </>
+}
+
+function CoverageNote({model}: {model: DiscoveryModel}) {
+  return <details className={`coverage-note ${styles.coverage}`}>
+    <summary>目录覆盖 · {model.universities.length} 所大学 · {model.entries.filter(item => item.kind === 'programme').length} 个项目 · {model.entries.filter(item => item.kind === 'scholarship').length} 项资助</summary>
+    <p>{model.catalogue?.coverage}</p>
+    <p>目前收录部分项目与资助。准备前请在官方目录核对最新信息。</p>
+  </details>
+}
+
+function CatalogueFiltersPanel({model, entries, shortlist = false}: {model: DiscoveryModel; entries: Opportunity[]; shortlist?: boolean}) {
+  const {view, update} = model.navigation
+  const [showAdvanced, setShowAdvanced] = useState(Boolean(view.intake || view.funding || view.provider || view.benefit))
+  const options = (key: 'country' | 'qualification' | 'intake') => entries.map(item => item.target[key])
+  const select = (label: string, field: keyof CatalogueFilters, values: (string | null | undefined)[], display = (value: string) => value) => {
+    const distinct = [...new Set([view[field], ...values].filter((value): value is string => Boolean(value)))]
+    return <label>{label}<select value={view[field]} onChange={event => update({[field]: event.target.value})}>
+      <option value="">全部</option>
+      {distinct.map(value => <option key={value} value={value}>{display(value)}</option>)}
+    </select></label>
+  }
+
+  const search = <label className="search-box"><Search aria-hidden size={18}/><input aria-label={searchLabel} value={view.query} onChange={event => update({query: event.target.value})} placeholder={shortlist ? '搜索已收藏的项目或资助' : searchLabel}/></label>
+  const basicFilters = <>
+    {select('国家或地区', 'country', options('country'), countryLabel)}
+    {select('学位', 'degree', options('qualification'), value => degreeLabels[value] || value)}
+    {select('学科', 'subject', entries.map(item => item.catalogue.subject))}
+  </>
+  const advancedFilters = <>
+    {select('入学时间', 'intake', options('intake'))}
+    {select('资助范围', 'funding', Object.keys(fundingLabels), value => fundingLabels[value] || value)}
+    {select('资助提供方', 'provider', Object.keys(providerLabels), value => providerLabels[value] || value)}
+    {select('资助类型', 'benefit', Object.keys(benefitLabels), value => benefitLabels[value] || value)}
+  </>
+  const activeFilters = (Object.keys(filters) as (keyof CatalogueFilters)[]).filter(key => view[key])
+  const reset = activeFilters.length > 0 && <button className={styles.resetFilters} onClick={model.navigation.clearFilters}>重置当前筛选</button>
+
+  if (shortlist) {
+    const activeCount = activeFilters.filter(key => key !== 'query').length
+    return <div className={`discovery-filters ${styles.filters} ${styles.savedFilters}`}>
+      {search}
+      <details className={styles.savedFilterDetails}>
+        <summary>筛选{activeCount > 0 && `（${activeCount}）`}</summary>
+        <div className="filter-grid">{basicFilters}{advancedFilters}</div>
+        {reset}
+      </details>
+    </div>
+  }
+
+  return <div className={`discovery-filters ${styles.filters}`}>
+    {search}
+    <div className="filter-grid">{basicFilters}</div>
+    <details className={styles.advanced} open={showAdvanced} onToggle={event => setShowAdvanced(event.currentTarget.open)}>
+      <summary>更多筛选</summary>
+      <div className="filter-grid">{advancedFilters}</div>
+    </details>
+    {reset}
+  </div>
+}
+
+function UniversityCard({university, programmeCount, onOpen}: {university: University; programmeCount: number; onOpen: (id: string, target: HTMLElement) => void}) {
+  return <article className="university-card">
+    <div className={`university-card-open ${styles.cardFrame}`}>
+      <UniversityVisual university={university}/>
+      <div className={`university-card-body ${styles.cardBody}`}>
+        <span className="university-location"><MapPin aria-hidden size={14}/>{university.city && `${university.city} · `}{countryLabel(university.country)}</span>
+        <h2>{university.name}</h2>
+        {university.name_zh && <p>{university.name_zh}</p>}
+        <div className="university-card-counts">
+          <span>{programmeCount} 个匹配项目</span>
+          <span>{university.award_count ? `${university.award_count} 项已收录资助` : '提供官方资助目录'}</span>
+        </div>
+        <button id={`university-${university.university_id}`} className={`university-card-footer ${styles.cardOpen}`} onClick={event => onOpen(university.university_id, event.currentTarget)} aria-label={`查看大学详情 · ${university.name_zh || university.name}`}>查看大学 <ArrowRight aria-hidden size={17}/></button>
+      </div>
+    </div>
+    <UniversityImageCredit university={university}/>
+  </article>
+}
+
+function UniversityDetail({university, model}: {university: University; model: DiscoveryModel}) {
+  const items = model.entries.filter(item => item.university_id === university.university_id)
+  const programmes = items.filter(item => item.kind === 'programme')
+  const awards = items.filter(item => item.kind === 'scholarship')
+  return <>
+    <section className={`university-profile ${styles.universityProfile}`}>
+      <div>
+        <h1 tabIndex={-1} data-catalogue-title>{university.name}</h1>
+        {university.name_zh && <p>{university.name_zh}</p>}
+        <div className="university-summary">
+          <p className={styles.campusLocation}>{university.city && `${university.city} · `}{countryLabel(university.country)}</p>
+          <div className={`action-row ${styles.campusLinks}`}>
+            {university.programme_directory_url && <a href={university.programme_directory_url} target="_blank" rel="noreferrer">官方课程信息</a>}
+            {university.funding_directory_url && <a href={university.funding_directory_url} target="_blank" rel="noreferrer">官方资助信息</a>}
+          </div>
+          <details><summary>收录范围 · 核对日期 {checkDate(university.checked_at)}</summary><p>{university.coverage_note}</p></details>
+        </div>
+      </div>
+      <div className="university-profile-media"><UniversityVisual university={university}/><UniversityImageCredit university={university}/></div>
+    </section>
+    <div className={styles.campusSections}>
+      <section className={styles.itemSection}>
+        <h2 className="section-title">学位项目（{programmes.length}）</h2>
+        <OpportunityList items={programmes} model={model} campus/>
+      </section>
+      <section className={`${styles.itemSection} ${styles.campusAwards}`}>
+        <h2 className="section-title">资助（{awards.length}）</h2>
+        {awards.length > 0 ? <OpportunityList items={awards} model={model} campus/> : <p className={`section-description ${styles.awardGap}`}>具体资助待核实。请查阅上方的官方资助信息。</p>}
+      </section>
+    </div>
+    <Comparison model={model}/>
+  </>
+}
+
+function OpportunityList({items, model, shortlist = false, campus = false}: {items: Opportunity[]; model: DiscoveryModel; shortlist?: boolean; campus?: boolean}) {
+  const HeadingTag = campus ? 'h3' : 'h2'
+  const cardLayout = campus || shortlist
+  return <div className={shortlist ? `${styles.itemList} ${styles.savedList}` : styles.itemList}>{items.map(item => {
+    const saved = model.savedItem(item.opportunity_id)
+    const capability = model.capability(item)
+    const open = (event: MouseEvent<HTMLButtonElement>) => model.navigation.openOpportunity(item.opportunity_id, event.currentTarget)
+    const actions = <div className="opportunity-actions">
+      <BookmarkButton item={item} model={model}/>
+      <CompareButton item={item} model={model}/>
+      <button id={`details-${item.opportunity_id}`} className="outline-button" onClick={open}>查看详情</button>
+      {item.kind === 'programme' && capability && <button id={`prepare-${item.opportunity_id}`} className="primary-button" disabled={model.actionsBlocked || !capability.available} aria-describedby={!capability.available ? `preparation-reason-${item.opportunity_id}` : undefined} onClick={event => model.navigation.openOpportunity(item.opportunity_id, event.currentTarget, true)}>开始准备</button>}
+    </div>
+    return <article className={`opportunity-row ${styles.row}${cardLayout ? ` ${styles.cardRow}` : ''}${shortlist ? ` ${styles.savedCard}` : ''}`} key={item.opportunity_id}>
+      <div>
+        <span className="opportunity-kind">{kindLabel(item)}{item.mode === 'fixture' && ' · 离线样例'}</span>
+        <HeadingTag><button className={styles.titleButton} id={`title-${item.opportunity_id}`} onClick={open}>{item.name}</button></HeadingTag>
+        {!campus && <p>{item.target.institution || unknown}</p>}
+        <p className="section-description">{[item.target.country && countryLabel(item.target.country), degreeLabel(item), `入学 ${item.target.intake || unknown}`].filter(Boolean).join(' · ')}</p>
+        {cardLayout && actions}
+        {campus && <p>校区 {item.target.campus || unknown}</p>}
+        {campus && item.kind === 'scholarship' ? <AwardTerms item={item}/> : <p>{fundingLabels[item.catalogue.funding_state] || unknown}</p>}
+        <p className={styles.sourceLine}>{cardLayout && <SourceLink item={item}/>}<small>核对日期 {checkDate(item.catalogue.checked_at)}{staleDate(item.catalogue.checked_at) ? ' · 准备前需复核' : ''}</small></p>
+        {saved?.stale && <p className="connection-notice">{saved.status === 'unavailable' ? '当前目录无此条目，已保留收藏时的记录。' : '收藏来源有变动或已过核对期，请查看详情。'}</p>}
+        {item.kind === 'programme' && capability?.available === false && <p id={`preparation-reason-${item.opportunity_id}`} className="section-description">{capability.reason || '此项目暂不可自动准备。'}</p>}
+      </div>
+      {!cardLayout && actions}
+      {shortlist && saved && <NoteEditor key={item.opportunity_id} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
+    </article>
+  })}</div>
+}
+
+function BookmarkButton({item, model, detailed = false}: {item: Opportunity; model: DiscoveryModel; detailed?: boolean}) {
+  const saved = Boolean(model.savedItem(item.opportunity_id))
+  return <button className="outline-button" aria-pressed={saved} disabled={model.blocked} onClick={() => void model.bookmark(item)}>
+    <Bookmark aria-hidden size={16} fill={saved ? 'currentColor' : 'none'}/>{saved ? '取消收藏' : detailed ? '收藏这个条目' : '收藏'}
+  </button>
+}
+
+function CompareButton({item, model}: {item: Opportunity; model: DiscoveryModel}) {
+  const selected = model.comparison.selected.includes(item.opportunity_id)
+  return <button className={`outline-button ${styles.compareButton}`} aria-pressed={selected} disabled={!selected && model.comparison.full} title={!selected && model.comparison.full ? '最多对比四项' : undefined} onClick={() => model.comparison.toggle(item.opportunity_id)}>
+    {selected ? '移出对比' : '加入对比'}
+  </button>
+}
+
+function kindLabel(item: Opportunity) {
+  return item.kind === 'programme' ? '学位项目' : '资助'
+}
+
+function degreeLabel(item: Opportunity) {
+  const value = item.target.qualification
+  return value ? degreeLabels[value] || value : unknown
+}
+
+function SourceLink({item}: {item: Opportunity}) {
+  return <a href={item.target.candidate_url} target="_blank" rel="noreferrer">{item.mode === 'fixture' ? '查看样例项目链接' : '查看官方页面'} <ExternalLink aria-hidden size={14}/></a>
+}
+
+function AwardTerms({item}: {item: Opportunity}) {
+  const award = item.scholarship
+  if (!award) return <p>{fundingLabels[item.catalogue.funding_state] || unknown}</p>
+  return <>
+    <ul className={styles.awardList}>{award.benefits.map((benefit, index) => <li key={index}>{benefit.description} · {benefitTerms(benefit)}</li>)}</ul>
+    <ul className={styles.awardList}>{award.conditions.map((condition, index) => <li key={index}>{condition}</li>)}</ul>
+  </>
+}
+
+function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted}: Props & {item: Opportunity; model: DiscoveryModel; shortlisted?: boolean}) {
+  const saved = model.savedItem(item.opportunity_id)
+  const capability = model.capability(item)
+  const preparing = model.navigation.view.preparing === item.opportunity_id
+  const awards = item.catalogue.funding_ids.flatMap(id => model.entries.find(candidate => candidate.opportunity_id === id) ?? [])
+  const preparation = useRef<HTMLDivElement>(null)
+  const canPrepare = item.kind === 'programme' && Boolean(capability?.available)
+  useEffect(() => {
+    if (preparing && canPrepare) {
+      preparation.current?.focus({preventScroll: true})
+      preparation.current?.scrollIntoView({block: 'start'})
+    }
+  }, [preparing, canPrepare])
+
+  const prepare = () => {
+    if (preparing) {
+      preparation.current?.focus()
+      return
+    }
+    model.navigation.update({preparing: item.opportunity_id})
+  }
+
+  return <>
+    <article className="opportunity-detail">
+      <p className="opportunity-kind">{kindLabel(item)}{item.mode === 'fixture' && ' · 离线样例'}</p>
+      <h2 tabIndex={-1} data-catalogue-title>{item.name}</h2>
+      {shortlisted && !saved && <p className="section-description">尚未收藏</p>}
+      <p>{item.target.institution || unknown} · {degreeLabel(item)} · 入学 {item.target.intake || unknown}</p>
+      <p>校区 {item.target.campus || unknown}</p>
+      <div className={`action-row ${styles.detailActions}`}>
+        <BookmarkButton item={item} model={model} detailed/>
+        <CompareButton item={item} model={model}/>
+        {item.kind === 'programme' && capability?.available && <button className="primary-button" disabled={model.actionsBlocked} onClick={prepare}>开始准备这个项目</button>}
+      </div>
+      <p className={styles.sourceLine}><SourceLink item={item}/><span>核对日期 {checkDate(item.catalogue.checked_at)}{staleDate(item.catalogue.checked_at) ? ' · 请重新核对' : ''}</span></p>
+      <p>{item.catalogue.coverage_note}</p>
+      {saved?.stale && <div className="connection-notice">
+        <p>{saved.status === 'unavailable' ? '当前目录无此条目，已保留收藏时的记录。' : '请复核当前来源与收藏时的记录。'}</p>
+        <details><summary>查看收藏时的项目摘要</summary><p>{saved.snapshot.name} · {saved.snapshot.target.intake || unknown}</p><p>{saved.snapshot.catalogue.coverage_note}</p></details>
+      </div>}
+      {item.catalogue.costs.length > 0 && <section>
+        <h3>费用与预算边界</h3>
+        <dl className="cost-list">{item.catalogue.costs.map((fee, index) => <div key={index}><dt>{fee.description}</dt><dd>{feeTerms(fee)}</dd><dd>{fee.note}</dd></div>)}</dl>
+        <p>生活、住宿、保险和旅行费用请另行核对。</p>
+      </section>}
+      {item.catalogue.requirements.length > 0 && <section>
+        <h3>初步要求</h3>
+        <ul>{item.catalogue.requirements.map((requirement, index) => <li key={index}>{requirement.text}</li>)}</ul>
+      </section>}
+      <section>
+        <h3>{item.kind === 'scholarship' ? '资助金额与资格条件' : '资助与申请'}</h3>
+        <p>{fundingLabels[item.catalogue.funding_state] || unknown}</p>
+        {item.kind === 'scholarship' && <><AwardTerms item={item}/>{item.scholarship?.note && <p>{item.scholarship.note}</p>}</>}
+        {awards.map(award => <button className="funding-link" key={award.opportunity_id} onClick={() => model.navigation.openOpportunity(award.opportunity_id)}>{award.name} · {fundingLabels[award.catalogue.funding_state] || unknown}</button>)}
+        {item.catalogue.funding_note && <p>{item.catalogue.funding_note}</p>}
+        <p>{item.catalogue.application_method}</p>
+        <Deadlines item={item}/>
+      </section>
+      {(item.unknowns.length > 0 || item.evidence.length > 0) && <section>
+        <h3>来源与待核实信息</h3>
+        {item.unknowns.length > 0 && <ul>{item.unknowns.map((value, index) => <li key={index}>{value}</li>)}</ul>}
+        {item.evidence.map(evidence => <details className="source-evidence" key={evidence.evidence_id}><summary>{evidence.mode === 'fixture' ? '样例来源' : '官方来源'} · {checkDate(evidence.checked_at)}</summary><p>{evidence.excerpt}</p><a href={evidence.url} target="_blank" rel="noreferrer">打开来源</a></details>)}
+      </section>}
+      {saved && <NoteEditor key={saved.opportunity_id} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
+    </article>
+    <Comparison model={model}/>
+    {item.kind === 'programme' && <>
+      {!capability?.available && (model.context.error ? <ReadStatus resource={model.context} label="准备选项"/> : <p className="connection-notice">{model.context.loading ? '正在读取准备选项…' : capability?.reason || '此项目暂不可自动准备。'}</p>)}
+      {preparing && capability?.available && <div ref={preparation} tabIndex={-1}>
+        <PreparationPanel key={item.opportunity_id} workspace={workspace} openApplication={onPrepare} preset={{source_url: item.target.candidate_url, intake: capability.intake || '', intake_note: capability.intake_note, opportunity_id: item.opportunity_id}}/>
+        {onAsk && <button className="outline-button" onClick={onAsk}>打开助手</button>}
+      </div>}
+    </>}
+  </>
+}
+
+function Deadlines({item}: {item: Opportunity}) {
+  if (!item.catalogue.deadlines?.length) return <p>截止日期 {item.catalogue.deadline || unknown}</p>
+  return <div className="sourced-deadlines">
+    <h3>日期与适用范围</h3>
+    {item.catalogue.deadlines.map((deadline, index) => <article key={index}>
+      <h4>{deadline.label}</h4>
+      <p><strong>{deadline.date || '完整日期待核实'}</strong>{deadline.time ? ` · ${deadline.time}` : ' · 具体时间未提供'}{deadline.timezone ? ` · ${deadline.timezone}` : ' · 时区未提供'}</p>
+      <p>{deadline.applicable_scope}</p>
+      <details><summary>查看日期原文与来源</summary><p>{deadline.source_text}</p>
+        {item.evidence.filter(evidence => deadline.evidence_ids.includes(evidence.evidence_id)).map(evidence => <a key={evidence.evidence_id} href={evidence.url} target="_blank" rel="noreferrer">官方日期来源</a>)}
+      </details>
+    </article>)}
+  </div>
+}
+
+const comparisonRows: {label: string; value: (item: Opportunity) => ReactNode}[] = [
+  {label: '条目类型', value: kindLabel},
+  {label: '大学 / 机构', value: item => item.target.institution || unknown},
+  {label: '学位 / 入学', value: item => `${degreeLabel(item)} · ${item.target.intake || unknown}`},
+  {label: '校区', value: item => item.target.campus || unknown},
+  {label: '费用', value: item => item.catalogue.costs.length ? item.catalogue.costs.map((fee, index) => <p key={index}>{fee.description} · {feeTerms(fee)}</p>) : unknown},
+  {label: '资助', value: item => <>{fundingLabels[item.catalogue.funding_state] || unknown}{item.scholarship?.benefits.map((benefit, index) => <p key={index}>{benefitTerms(benefit)}</p>)}</>},
+  {label: '截止日期', value: item => item.catalogue.deadlines?.length ? item.catalogue.deadlines.map((deadline, index) => <p key={index}>{deadline.label} · {deadline.date || unknown}</p>) : item.catalogue.deadline || unknown},
+  {label: '来源核对', value: item => <>{checkDate(item.catalogue.checked_at)} <SourceLink item={item}/></>},
+]
+
+function Comparison({model}: {model: DiscoveryModel}) {
+  const {entries, clear, full, toggle, unavailable} = model.comparison
+  if (!entries.length && !unavailable) return null
+  return <section className="catalogue-comparison" aria-label="项目对比">
+    <div className={`action-row ${styles.comparisonHeading}`}><h2>对比（{entries.length}/4）</h2><button className="outline-button" onClick={clear}>清空对比</button></div>
+    {unavailable > 0 && <p className="section-description">{unavailable} 个选择暂时无法读取。</p>}
+    {entries.length === 1 && <p>再选择一个条目开始对比。</p>}
+    {entries.length >= 2 && <>
+      <p className="section-description">{full && '已选满四项。'}费用按来源中的币种及计费周期显示。</p>
+      <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="收藏对比表">
+        <table><thead><tr><th scope="col">对比项</th>{entries.map(item => <th scope="col" key={item.opportunity_id}>
+          <button id={`compared-${item.opportunity_id}`} className={styles.titleButton} onClick={event => model.navigation.openOpportunity(item.opportunity_id, event.currentTarget)}>{item.name}</button>
+          {model.savedItem(item.opportunity_id)?.stale && <small> · 来源需复核</small>}
+          <button className={styles.removeComparison} aria-label={`移出对比 ${item.name}`} onClick={() => toggle(item.opportunity_id)}>移出</button>
+        </th>)}</tr></thead>
+        <tbody>{comparisonRows.map(row => <tr key={row.label}><th scope="row">{row.label}</th>{entries.map(item => <td key={item.opportunity_id}>{row.value(item)}</td>)}</tr>)}</tbody></table>
+      </div>
+    </>}
+  </section>
+}
+
+function NoteEditor({item, blocked, onSave}: {item: SavedItem; blocked: boolean; onSave: (value: string, revision: number) => Promise<boolean>}) {
+  const [value, setValue] = useState(item.note)
+  const [baseline, setBaseline] = useState({note: item.note, revision: item.revision})
+  const [didSave, setDidSave] = useState(false)
+  const saving = useRef(false)
+  const changed = item.revision !== baseline.revision
+
+  function loadLatest() {
+    setValue(item.note)
+    setBaseline({note: item.note, revision: item.revision})
+  }
+
+  useEffect(() => {
+    if (changed && !saving.current && (value === baseline.note || value === item.note)) {
+      setValue(item.note)
+      setBaseline({note: item.note, revision: item.revision})
+    }
+  }, [changed, item.note, item.revision, baseline.note, value])
+
+  return <details className={styles.noteDisclosure}>
+    <summary>个人备注{item.note && <small> · 已有备注</small>}{value !== item.note && <small> · 有未保存的修改</small>}</summary>
+    <form className="saved-note" onSubmit={event => {
+      event.preventDefault()
+      if (blocked || changed || value === item.note || saving.current) return
+      saving.current = true
+      void onSave(value, baseline.revision).then(ok => {
+        saving.current = false
+        setDidSave(ok)
+        if (ok) setBaseline({note: value, revision: baseline.revision})
+      })
+    }}>
+      <label>个人备注<textarea maxLength={5000} rows={3} value={value} disabled={blocked} onChange={event => {setValue(event.target.value); setDidSave(false)}}/></label>
+      {changed && value !== baseline.note && value !== item.note && <div className="connection-notice" role="status">
+        <p>备注已在其他页面更新。你的未保存文字仍保留在上方。</p>
+        <p>最新已保存备注 · {item.note || '空白'}</p>
+        <button type="button" className="outline-button" onClick={loadLatest}>采用最新备注</button>
+        <button type="button" className="outline-button" onClick={() => setBaseline({note: item.note, revision: item.revision})}>保留我的文字，确认覆盖</button>
+      </div>}
+      <button className="outline-button" disabled={blocked || changed || value === item.note}>保存备注</button>
+      {didSave && <span role="status">备注已保存</span>}
+    </form>
+  </details>
+}
+
+function UniversityVisual({university}: {university: University}) {
+  const [failed, setFailed] = useState<string | null>(null)
+  const media = universityMedia[university.university_id]
+  const photograph = media?.image && failed !== media.image ? media.image : undefined
+  const initials = university.name.split(/\s+/).filter(word => !['of', 'the', 'and'].includes(word.toLowerCase())).slice(0, 3).map(word => word[0]).join('')
+  return <div className={`university-visual ${photograph ? 'has-photo' : 'university-visual-fallback'}`}>
+    <img src={photograph || '/illustrations/world-land.svg'} alt={photograph ? media?.imageAlt || university.name : ''} onError={() => {if (photograph) setFailed(photograph)}} loading="lazy"/>
+    {!photograph && <><span className="university-cover-country">{countryLabel(university.country)}</span><span className="university-initials" aria-hidden>{initials}</span><small>暂无校园照片</small></>}
+  </div>
+}
+
+function UniversityImageCredit({university}: {university: University}) {
+  const media = universityMedia[university.university_id]
+  if (!media?.image) return null
+  return <details className="university-image-credit"><summary>图片来源与许可</summary><p>
+    <a href={media.creatorUrl || media.sourceUrl} target="_blank" rel="noreferrer">{media.credit || '图片作者'}</a> · <a href={media.sourceUrl} target="_blank" rel="noreferrer">原始图片</a>
+    {media.licenseUrl && <> · <a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.license}</a></>}
+  </p></details>
 }

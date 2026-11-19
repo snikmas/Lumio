@@ -557,6 +557,43 @@ def test_departmental_source_can_fill_only_the_catalogued_degree(tmp_path):
     assert service.preview(chat, job_id, body)["draft"]["target"]["qualification"] == "phd"
 
 
+def test_wrong_legacy_degree_has_no_review_affordance(tmp_path):
+    from study_abroad.application.preparation_workflows import PreparationArtifact
+    from study_abroad.infrastructure.sources.maintained_catalogue import entries
+
+    _, chat, job_id, app_id = seed(tmp_path, saved=True, provisional=True)
+    service = ManualSourceReviews(tmp_path)
+    item = next(
+        i
+        for i in entries()
+        if i.kind == "programme" and i.target.institution == "Princeton University"
+    )
+    retarget_job(service, job_id, str(item.target.candidate_url), ["gradschool.princeton.edu"])
+    with service.jobs.repository.transaction() as tx:
+        job = service.jobs._load(tx, job_id)
+        tx.put_artifact(
+            PreparationArtifact(
+                artifact_id=job.result_ref,
+                workflow_id=job.workflow_id,
+                chat_id=job.chat_id,
+                request=job.request,
+                request_revision=job.request_revision,
+                workflow_revision=job.workflow_revision,
+                preview={
+                    "draft": tx.application(app_id).draft,
+                    "provenance": {"mode": "live"},
+                    "context": {"source_url": job.request.source_url, "provisional": True},
+                },
+            )
+        )
+        app = tx.application(app_id)
+        app.draft.target = item.target.model_copy(update={"qualification": Qualification.MASTER})
+        tx.save_preparation(tx.preparation(app_id), app.version, app.draft)
+        assert not service.jobs._status(tx, service.jobs._load(tx, job_id))["data"][
+            "manual_review_available"
+        ]
+
+
 def test_month_alias_does_not_duplicate_an_existing_preparation(tmp_path):
     _, chat, job_id, _ = seed(tmp_path)
     service = ManualSourceReviews(tmp_path)

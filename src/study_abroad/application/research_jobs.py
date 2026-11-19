@@ -366,7 +366,7 @@ class ResearchJobs:
             from study_abroad.application.manual_source_review import review_scope
 
             try:
-                bound_application, _ = review_scope(tx, job, workflow)
+                bound_application, _, _ = review_scope(tx, job, workflow)
             except (ApplicationNotFound, PreparationWorkflowError):
                 pass
             else:

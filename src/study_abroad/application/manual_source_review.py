@@ -229,6 +229,7 @@ def review_scope(tx, job, workflow):
     if len(proof) > 1:
         error("scope_conflict", "The retained job has conflicting application ownership.")
     app = tx.application(next(iter(proof))) if proof else None
+    bound_catalogue = None
     if app:
         source = job.request.source_url
         if source and source_identity(app.draft.target.candidate_url) != source_identity(source):
@@ -242,7 +243,11 @@ def review_scope(tx, job, workflow):
                     predates_correction = True
                 if predates_correction:
                     error("scope_conflict", "This research predates a saved target correction.")
-    return app, reviews
+        bound_catalogue = catalogue_source(
+            job, source or app.draft.target.candidate_url, app.draft.target
+        )
+        check_catalogue_identity(app.draft.target, bound_catalogue)
+    return app, reviews, bound_catalogue
 
 
 class ManualSourceReviews:
@@ -263,7 +268,7 @@ class ManualSourceReviews:
             )
         if tx.active_job(job.workflow_id):
             error("job_conflict", "Wait for the active research attempt before reviewing sources.")
-        app, reviews = review_scope(tx, job, workflow)
+        app, reviews, bound_catalogue = review_scope(tx, job, workflow)
         if not manual_review_available(job, workflow, app):
             error(
                 "manual_review_unavailable",
@@ -274,9 +279,7 @@ class ManualSourceReviews:
         source = str(job.request.source_url or (app.draft.target.candidate_url if app else ""))
         host = (urlsplit(source).hostname or "").lower()
 
-        catalogue = catalogue_source(job, source, app.draft.target if app else None)
-        if app:
-            check_catalogue_identity(app.draft.target, catalogue)
+        catalogue = bound_catalogue if app else catalogue_source(job, source)
         official_hosts = {host}
         if catalogue:
             official_hosts.update(urlsplit(str(e.url)).hostname for e in catalogue.evidence)

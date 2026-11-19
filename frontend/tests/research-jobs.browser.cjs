@@ -77,6 +77,7 @@ test('JOB-01/02 worker results wait for matching chat context, then answer and s
   const first = await enqueue(page)
   await page.reload()
   await page.getByRole('button', {name:'探索',exact:true}).click()
+  await page.locator('summary').filter({hasText: /^保留的项目研究/}).click()
   await page.locator(`.research-result[data-job-id="${first.job_id}"][data-job-state="queued"]`).waitFor()
   assert.equal((await read(page, `/chats/${first.chat_id}/research-jobs/${first.job_id}`)).state, 'queued', 'reads must not dispatch')
   const chatPath = `/chats/${first.chat_id}`
@@ -146,6 +147,7 @@ test('JOB-01/02 worker results wait for matching chat context, then answer and s
   await page.unrouteAll({behavior:'wait'})
   await page.reload()
   await page.getByRole('button', {name:'探索',exact:true}).click()
+  await page.locator('summary').filter({hasText: /^保留的项目研究/}).click()
   await page.locator(`.research-result[data-job-id="${continuation.job_id}"][data-job-state="completed"]`).waitFor()
   assert.equal(await result.locator('.research-status [role=status]').textContent(), '研究预览 · 待确认保存')
   await page.screenshot({path:'/tmp/lumio-research-preview-final.png'})
@@ -284,6 +286,7 @@ test('JOB-01 selected retained job survives reload and a delayed different-job r
   await page.locator(`.research-result[data-job-id="${first.job_id}"]`).waitFor()
   await page.reload()
   await page.getByRole('button', {name:'探索',exact:true}).click()
+  await page.locator('summary').filter({hasText: /^保留的项目研究/}).click()
   await page.locator(`.research-result[data-job-id="${first.job_id}"]`).waitFor()
   await page.getByRole('button', {name:'取消这次研究',exact:true}).click()
   await page.locator(`.research-result[data-job-id="${first.job_id}"][data-job-state="cancelled"]`).waitFor()
@@ -430,7 +433,7 @@ test('JOB-01/02 Saved opens the enqueue receipt immediately and assistant opens 
     const warning = page.getByText('申请已保存，研究详情需要刷新。', {exact:true})
     await warning.waitFor()
     assert.equal(await exact.getByRole('button', {name:'确认保存申请',exact:true}).count(), 0)
-    assert.equal(await exact.getByRole('button', {name:'明确重试研究',exact:true}).count(), 0)
+    assert.equal(await exact.getByRole('button', {name:'重新研究',exact:true}).count(), 0)
     assert.equal(await exact.getByRole('button', {name:'查看已保存的申请',exact:true}).isEnabled(), true)
     assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-application-id')), applicationId)
     assert.equal(enqueueCount, 1)
@@ -611,6 +614,7 @@ test('JOB-01/02 retained preview omitted from 50 workflows requires exact activa
   assert.ok(capped.workflows.every(item => item.workflow_id !== first.workflow_id))
   assert.equal(capped.workflow_summary.workflow_id, other.workflow_id)
   await page.getByRole('button', {name:'探索',exact:true}).click()
+  await page.locator('summary').filter({hasText: /^保留的项目研究/}).click()
 
   const result = await selectResearchResult(page, first)
   const target = preview.preview.draft.target

@@ -48,6 +48,8 @@ export function useWorkspace() {
   const [connection, setConnection] = useState<Connection | null>(null)
   const [aiSettings, setAiSettings] = useState<AISettings | null>(null)
   const [applications, setApplications] = useState<Application[]>([])
+  const [recordsLoaded, setRecordsLoaded] = useState(false)
+  const [recordsReadError, setRecordsReadError] = useState(false)
   const [documents, setDocuments] = useState<Document[]>([])
   const [chats, setChats] = useState<ChatSummary[]>([])
   const [chatId, setChatId] = useState<string | null>(null)
@@ -105,6 +107,7 @@ export function useWorkspace() {
   const refresh = useCallback(async () => {
     const {chatId, applicationId} = identity.current
     const request = ++generation.current
+    let recordsSettled = false
     try {
       const link = await bootstrap()
       if (mounted.current && request === generation.current) setConnection(link)
@@ -117,6 +120,8 @@ export function useWorkspace() {
       ] as const)
       if (!mounted.current || request !== generation.current) return
       const [apps, docs, conversations, currentChat, currentApp, settings, jobs] = results
+      recordsSettled = true
+      setRecordsReadError(apps.status === 'rejected' || docs.status === 'rejected')
       if (jobs.status === 'fulfilled') setResearch(jobs.value)
       setConnection(link)
       if (settings.status === 'fulfilled') {
@@ -125,6 +130,7 @@ export function useWorkspace() {
       }
       if (apps.status === 'fulfilled') setApplications(apps.value)
       if (docs.status === 'fulfilled') setDocuments(docs.value)
+      if (apps.status === 'fulfilled' && docs.status === 'fulfilled') setRecordsLoaded(true)
       if (conversations.status === 'fulfilled') setChats(conversations.value)
       setResearchChatCurrent(currentChat.status === 'fulfilled' && currentChat.value?.session_id === chatId)
       if (currentChat.status === 'fulfilled') {
@@ -164,6 +170,7 @@ export function useWorkspace() {
       setReadError('')
     } catch (failure) {
       if (mounted.current && request === generation.current) {
+        if (!recordsSettled) setRecordsReadError(true)
         setReadError((failure as Error).message)
       }
     }
@@ -576,12 +583,15 @@ export function useWorkspace() {
   async function controlChat(target: string, operation: 'stop' | 'revoke' | 'cancel-work') {
     chatControls.current++
     setChatControlCount(chatControls.current)
+    if (identity.current.chatId === target) setAssistantError('')
     try {
       if (operation === 'revoke') await api(`/chats/${target}/consent`, json({granted: false}, 'PUT'))
       else await api(`/chats/${target}/${operation}`, json({}))
       if (identity.current.chatId === target) await refresh()
+      return true
     } catch (failure) {
       if (identity.current.chatId === target) setAssistantError(assistantFailureMessage(failure))
+      return false
     } finally {
       chatControls.current--
       setChatControlCount(chatControls.current)
@@ -598,7 +608,7 @@ export function useWorkspace() {
     temporarilyDenied.current.add(target)
     cancelAssistantRequest()
     // Revocation must remain available while a turn owns the action gate.
-    await controlChat(target, 'revoke')
+    return controlChat(target, 'revoke')
   }
   async function upload(file: File, kind: string, onStored?: () => void) {
     const actionId = crypto.randomUUID()
@@ -624,7 +634,7 @@ export function useWorkspace() {
   const assistantUnlistedDraftId = Object.entries(assistantDrafts).findLast(([id, draft]) =>
     id && id !== chatId && draft.trim() && !chats.some(item => item.session_id === id)
   )?.[0]
-  return {connection, aiSettings, saveAiSettings, applications, documents, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, busy,
+  return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, busy,
     research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
     uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, cancelWork, canStopAssistant, consent, upload,
     assistantDraft: assistantDrafts[chatId ?? ''] ?? '', assistantUnlistedDraftId, setAssistantDraft,

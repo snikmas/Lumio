@@ -4,9 +4,11 @@ import {useEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from '
 import {ArrowUp, ChevronDown, CircleHelp, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
+import AssistantReply from './assistant-reply'
 import PreferenceReceipt, {preferenceProposal, preferenceToolDetails} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
+import {assistantHistoryLabel, assistantHistoryPreview} from '@/lib/assistant-history'
 import {applicationLabel, selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
@@ -69,9 +71,9 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const activeProposal = w.chat?.messages.findLastIndex((item, i) => i > lastHuman && Boolean(preferenceProposal(item))) ?? -1
 
   function conversationLabel(chat: Workspace['chats'][number]) {
-    const sameTitle = w.chats.filter(item => item.title === chat.title)
-      .sort((a, b) => (a.created_at || '').localeCompare(b.created_at || '') || a.session_id.localeCompare(b.session_id))
-    return sameTitle.length > 1 ? `${chat.title}（${sameTitle.findIndex(item => item.session_id === chat.session_id) + 1}）` : chat.title
+    const preview = chat.session_id === w.chat?.session_id
+      ? assistantHistoryPreview(w.chat.messages) : undefined
+    return assistantHistoryLabel(chat, w.chats, preview)
   }
 
   useEffect(() => {
@@ -282,7 +284,9 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             {item.role !== 'human' && <><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{ASSISTANT_NAME}：</span></>}
-            <div className="assistant-message-body"><p>{display}</p>
+            <div className="assistant-message-body">{item.role === 'ai'
+              ? <AssistantReply text={display} citations={item.citations}/>
+              : <p>{display}</p>}
               {item.role === 'ai' && <>
                 <AnswerCitations citations={item.citations}/>
                 {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>打开此回复中的研究</button>}
@@ -306,16 +310,27 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           {error && onOpenSettings && <button className="outline-button" onClick={openSettings}>打开模型设置</button>}
         </div>}
         {w.chatId && <details className={`assistant-details ${styles.details}`}>
-          <summary>对话详情{toolMessages.length > 0 ? ` · ${toolMessages.length} 条工具记录` : ''}</summary>
+          <summary>对话详情</summary>
           <div>
-            <dl>
-              <dt>模型路线</dt><dd>{route || '尚未读取'}</dd>
-              <dt>对话标识</dt><dd>{w.chatId || '尚未选择'}</dd>
-              {task && <><dt>准备任务</dt><dd>{task.label} · {task.workflow_id} · {task.phase}</dd></>}
-              {selected && <><dt>已选申请</dt><dd>{selectedLabel} · {selected.application_id}</dd></>}
+            <dl className={styles.summary}>
+              <dt>当前状态</dt><dd>{w.busy ? '正在处理请求' : w.pendingTurn ? '有未完成的工作，等待明确继续' : w.chat?.status === 'stopped' ? '工作已停止，记录已保留' : error ? '需要检查连接或保留记录' : '可以继续对话'}</dd>
+              <dt>使用模型</dt><dd>{offline ? '离线体验' : model?.model_label || '模型信息暂不可用'}</dd>
+              {!offline && <><dt>云端授权</dt><dd>{w.assistantConsentRecorded ? '已允许此对话使用云端模型' : w.assistantMayHaveConsent ? '正在核实授权状态' : '此对话尚未授权'}</dd></>}
+              {task && <><dt>准备任务</dt><dd>{task.label}</dd></>}
+              {selected && <><dt>已选申请</dt><dd>{selectedLabel}</dd></>}
             </dl>
-            {w.chat?.actions.length ? <details><summary>原始操作回执</summary><pre>{JSON.stringify(w.chat.actions, null, 2)}</pre></details> : null}
-            {toolMessages.map((item, i) => <details className="tool-receipt" key={item.id || i}><summary>工具结果 · {item.name}</summary><pre>{preferenceToolDetails(item)}</pre></details>)}
+            <details className={styles.diagnostics}>
+              <summary>技术诊断（原始记录）</summary>
+              <p>用于排查问题，包含内部标识和操作记录。</p>
+              <dl>
+                <dt>模型路线</dt><dd>{route || '尚未读取'}</dd>
+                <dt>对话标识</dt><dd>{w.chatId}</dd>
+                {task && <><dt>准备任务标识与阶段</dt><dd>{task.workflow_id} · {task.phase}</dd></>}
+                {selected && <><dt>申请标识</dt><dd>{selected.application_id}</dd></>}
+              </dl>
+              {w.chat?.actions.length ? <details><summary>原始操作回执</summary><pre>{JSON.stringify(w.chat.actions, null, 2)}</pre></details> : null}
+              {toolMessages.map((item, i) => <details className="tool-receipt" key={item.id || i}><summary>工具结果 · {item.name}</summary><pre>{preferenceToolDetails(item)}</pre></details>)}
+            </details>
             {offline && <details><summary>离线命令参考</summary><p>也可输入：list（列出申请）、status（查看进度）、preview（查看准备预览）、save（明确保存预览）。已有英文命令仍可使用。</p></details>}
           </div>
         </details>}

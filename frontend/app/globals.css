@@ -115,6 +115,13 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
   border-radius: 16px;
   background: #f4ecdd;
 }
+.home-resume { margin-block:24px 20px;padding:20px 24px;border:1px solid var(--home-line);border-radius:14px;background:var(--home-paper); }
+.home-resume-item { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px; }
+.home-resume-item + .home-resume-item { border-top:1px solid var(--home-line);margin-top:16px;padding-top:16px; }
+.home-resume-item > div:first-child { flex:1 1 340px; }
+.home-resume-item span { color:var(--home-meta);font-size:14px; }
+.home-resume-item h2 { margin:5px 0;font-size:20px;line-height:1.5; }
+.home-resume-item p { margin:4px 0;color:var(--home-meta);font-size:14px; }
 .home-hero-artwork {
   position: absolute;
   inset: 0 0 0 auto;

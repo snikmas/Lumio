@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict')
-const {createHash} = require('node:crypto')
+const {createHash, randomUUID} = require('node:crypto')
 
 const checkedAt = '2026-11-17T09:30:00Z'
 const intake = 'September 2027'
@@ -130,7 +130,9 @@ function assertResearchSave(payload, job, chat) {
   assert.match(payload.action_id, /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/)
 }
 
-function workspaceFixture({bookmarks = [], applications = [], activeJob = null} = {}) {
+function workspaceFixture({bookmarks = [], applications = [], activeJob = null, watched = []} = {}) {
+  const watchedIds = new Set(watched)
+  const removals = new Map()
   const saved = new Map(bookmarks.map(item => [item.opportunity_id, snapshot(item)]))
   const records = new Map(applications.map(detail => [detail.application.application_id, detail]))
   const remaining = activeJob === previewJob ? blockedJob : previewJob
@@ -163,7 +165,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       if (failing.has(path)) return fail(503, 'fixture_read_error', '合成读取失败，请重试')
       if (path === '/bootstrap') return ok({csrf: 'synthetic-navigation-token', route: fixtureRoute, mode: 'fixture'})
       if (path === '/settings/ai') return ok({version: 1, route: fixtureRoute, scope: 'new_chats_only', choices: []})
-      if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [], quiet_now: false,
+      if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
         settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
       if (path === '/catalogue') return ok(catalogue)
       if (path === '/catalogue/universities') return ok(universities)
@@ -189,19 +191,48 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       if (job) return ok(job)
     }
 
+    const watchedItem = entries.find(item => path === `/deadline-notifications/watch/${item.opportunity_id}`)
+    if (watchedItem && method === 'PATCH') {
+      assert(saved.has(watchedItem.opportunity_id))
+      if (payload.watch) watchedIds.add(watchedItem.opportunity_id)
+      else watchedIds.delete(watchedItem.opportunity_id)
+      return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
+        settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
+    }
     const item = entries.find(item => path === `/saved/${item.opportunity_id}`)
     if (item && method === 'PUT') {
       assert.equal(payload.expected_revision, 0)
       assert.ok(payload.action_id)
       assert.equal(saved.has(item.opportunity_id), false)
+      removals.delete(item.opportunity_id)
       saved.set(item.opportunity_id, snapshot(item))
       return ok(saved.get(item.opportunity_id))
     }
     if (item && method === 'DELETE') {
       assert.equal(searchParams.get('expected_revision'), String(saved.get(item.opportunity_id)?.revision))
       assert.ok(searchParams.get('action_id'))
+      const undo_id = randomUUID()
+      removals.set(item.opportunity_id, {undo_id, item: structuredClone(saved.get(item.opportunity_id)), watched: watchedIds.has(item.opportunity_id)})
       assert.ok(saved.delete(item.opportunity_id))
-      return ok({})
+      watchedIds.delete(item.opportunity_id)
+      return ok({undo_id, undo_expires_at: new Date(Date.now() + 300_000).toISOString()})
+    }
+    const noteItem = entries.find(item => path === `/saved/${item.opportunity_id}/note`)
+    if (noteItem && method === 'PUT') {
+      const current = saved.get(noteItem.opportunity_id)
+      if (!current || current.revision !== payload.expected_revision) return fail(409, 'saved_conflict', 'Synthetic note conflict')
+      Object.assign(current, {note: payload.note, revision: current.revision + 1})
+      return ok(current)
+    }
+    const undoItem = entries.find(item => path === `/saved/${item.opportunity_id}/undo`)
+    if (undoItem && method === 'POST') {
+      const removal = removals.get(undoItem.opportunity_id)
+      if (saved.has(undoItem.opportunity_id) || !removal || removal.undo_id !== payload.undo_id) return fail(409, 'saved_conflict', 'Synthetic Undo conflict')
+      const restored = {...removal.item, revision: removal.item.revision + 1}
+      saved.set(undoItem.opportunity_id, restored)
+      if (removal.watched) watchedIds.add(undoItem.opportunity_id)
+      removals.delete(undoItem.opportunity_id)
+      return ok(restored)
     }
     if (activeJob && method === 'POST' && path === `/chats/${chatId}/research-jobs/${previewJob.job_id}/save`) {
       const job = jobs.find(item => item.job_id === previewJob.job_id)

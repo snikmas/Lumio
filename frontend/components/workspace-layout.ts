@@ -11,11 +11,12 @@ const clamp = (value:number, minimum:number, maximum:number) => Math.max(minimum
 export function useWorkspaceLayout(assistantOpen:boolean) {
   const [viewport, setViewport] = useState(0)
   const [preferences, setPreferences] = useState(DEFAULTS)
+  const [storageUnavailable, setStorageUnavailable] = useState(false)
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE) || 'null')
       if (saved) setPreferences({sidebar:Number.isFinite(saved.sidebar)?clamp(saved.sidebar,192,300):224, assistant:Number.isFinite(saved.assistant)?clamp(saved.assistant,320,620):380, collapsed:saved.collapsed===true, motion:saved.motion===true})
-    } catch { /* Layout still works when storage is unavailable. */ }
+    } catch { setStorageUnavailable(true) }
     const resize = () => setViewport(window.innerWidth)
     resize(); window.addEventListener('resize',resize)
     return () => window.removeEventListener('resize',resize)
@@ -23,10 +24,14 @@ export function useWorkspaceLayout(assistantOpen:boolean) {
   function update(patch:Partial<typeof DEFAULTS>) {
     setPreferences(current => {
       const next = {...current,...patch}
-      try {localStorage.setItem(STORAGE,JSON.stringify(next))} catch { /* Optional preference. */ }
       return next
     })
   }
+  useEffect(() => {
+    if (!viewport) return
+    try { localStorage.setItem(STORAGE, JSON.stringify(preferences)); setStorageUnavailable(false) }
+    catch { setStorageUnavailable(true) }
+  }, [preferences, viewport])
   const mobile = viewport <= 855
   const automaticallyCollapsed = !mobile && assistantOpen && viewport < preferences.sidebar + 560 + 320 + 72
   const collapsed = preferences.collapsed || automaticallyCollapsed
@@ -36,7 +41,7 @@ export function useWorkspaceLayout(assistantOpen:boolean) {
   const assistantWidth = clamp(preferences.assistant,320,maxAssistant)
   const maxSidebar = Math.max(192,Math.min(300,viewport-560-72-(assistantOpen&&!compact?assistantWidth:0)))
   return {
-    mobile, collapsed, automaticallyCollapsed, sidebarWidth, sidebarPreference:preferences.sidebar, maxSidebar,
+    mobile, collapsed, automaticallyCollapsed, sidebarWidth, sidebarPreference:preferences.sidebar, maxSidebar, storageUnavailable,
     setSidebarWidth:(width:number) => update({sidebar:clamp(width,192,maxSidebar)}),
     toggleSidebar:() => update({collapsed:!collapsed}),
     assistant:{width:assistantWidth,compact,maxWidth:maxAssistant,setWidth:(width:number) => update({assistant:clamp(width,320,maxAssistant)})},

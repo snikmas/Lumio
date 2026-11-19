@@ -643,7 +643,7 @@ def test_saved_open_close_excludes_unknown_and_irrelevant_dates(tmp_path, clock,
         assert closed["kind"] == "opportunity_closed" and closed["days_remaining"] == -1
     with client(runtime(tmp_path)) as restarted:
         assert data(restarted.get(BASE))["items"] == [closed]
-        data(
+        removal = data(
             restarted.delete(
                 f"/api/saved/{opportunity_id}",
                 params={
@@ -653,6 +653,21 @@ def test_saved_open_close_excludes_unknown_and_irrelevant_dates(tmp_path, clock,
             )
         )
         assert restarted.patch(watch, json={"watch": True}).status_code == 404
+        restored = data(
+            restarted.post(
+                f"/api/saved/{opportunity_id}/undo",
+                json={"action_id": str(uuid4()), "undo_id": removal["undo_id"]},
+            )
+        )
+        # Undo restores the watch, then derives current events again; it must not
+        # resurrect the superseded opening or seven-day reminder after closing.
+        assert data(restarted.get(BASE))["items"] == [closed]
+        data(
+            restarted.delete(
+                f"/api/saved/{opportunity_id}",
+                params={"action_id": str(uuid4()), "expected_revision": restored["revision"]},
+            )
+        )
         save_opportunity(restarted, opportunity_id)
         inbox = data(restarted.get(BASE))
         assert inbox["items"] == [] and inbox["watched_saved_ids"] == []

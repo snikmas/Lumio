@@ -22,6 +22,12 @@ class SaveInput(BaseModel):
     note: str | None = Field(default=None, max_length=5000)
 
 
+class UndoSaveInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    action_id: UUID
+    undo_id: UUID
+
+
 class NoteInput(SaveInput):
     note: str = Field(max_length=5000)
 
@@ -281,6 +287,18 @@ def create_discovery_router(runtime):
     @router.put("/api/saved/{opportunity_id}/note")
     def note(opportunity_id: UUID, data: NoteInput):
         return save_action(opportunity_id, data, note_only=True)
+
+    @router.post("/api/saved/{opportunity_id}/undo")
+    def undo_unsave(opportunity_id: UUID, data: UndoSaveInput):
+        return result_response(
+            workspace.mutate(
+                str(data.action_id),
+                f"saved:{opportunity_id}",
+                "undo_unsave",
+                {"undo_id": str(data.undo_id)},
+                lambda: service.undo_unsave(opportunity_id, undo_id=data.undo_id),
+            )
+        )
 
     @router.delete("/api/saved/{opportunity_id}")
     def unsave(opportunity_id: UUID, action_id: UUID, expected_revision: int = Query(ge=0)):

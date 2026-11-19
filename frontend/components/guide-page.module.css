@@ -62,3 +62,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.help { border-top: 1px solid var(--border); padding-block: 20px; max-width: 48rem; }
+.help h2 { margin: 0 0 8px; font-size: 20px; }
+.help details { border-bottom: 1px solid var(--border); }
+.help summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.help p { margin: 0 0 16px; line-height: 1.7; color: var(--muted-foreground); }

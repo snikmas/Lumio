@@ -120,12 +120,9 @@ export function ProfileLookup({label, placeholder, value, search, onChange, manu
         if (event.currentTarget.value !== value.query) type(event.currentTarget.value)
       }}
     />
-    {query && !value.selected && !compositionActive && <button
-      type="button" className="outline-button" onClick={() => choose({kind: 'custom', label: query})}
-    >{manualLabel}</button>}
     {value.selected && <small>{value.selected.kind === 'custom' ? '手动填写' : selectedDetail ?? '已选参考条目'}</small>}
     {error && <small role="alert" id={`${id}-error`} className={styles.fieldError}>{error}</small>}
-    <div className={styles.lookupPopup} data-open={optionsVisible || Boolean(resultStatus)}>
+    <div className={styles.lookupPopup} data-open={visible}>
       <small role="status" aria-atomic="true" className={resultStatus ? undefined : 'sr-only'}>{resultStatus}</small>
       {visible && suggestionsVisible && <small>根据原有教育背景找到的候选学校。请选择要保留的学校。</small>}
       <ul id={`${id}-results`} role="listbox" aria-label={`${label}匹配结果`} className={styles.listbox} hidden={!optionsVisible}>
@@ -139,6 +136,12 @@ export function ProfileLookup({label, placeholder, value, search, onChange, manu
           onClick={() => chooseMatch(match)}
         ><span>{match.label}</span>{match.detail && <small>{match.detail}</small>}</li>)}
       </ul>
+      {visible && query && <div className={styles.manualChoice}>
+        <small>{matches.length ? '没有合适的结果？可保留你输入的内容。' : '可保留你输入的内容，无需从索引中选择。'}</small>
+        <button type="button" className="outline-button" onClick={() => choose({kind: 'custom', label: query})}>
+          {manualLabel}
+        </button>
+      </div>}
     </div>
   </div>
 }

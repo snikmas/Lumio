@@ -201,6 +201,14 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
     {!profile && !readError && <p role="status">正在读取资料…</p>}
     {profile && fields && <>
       <form className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
+        <div className={styles.saveBar}>
+          <div className={`action-row ${styles.actions}`}>
+            <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>确认并保存资料</button>
+            <button type="button" className="outline-button" disabled={blocked} onClick={() => void reset()}>重新读取已保存版本</button>
+            <span role="status">{reloading ? '正在读取已保存资料…' : external ? '资料有更新，请先核对上方的最新资料' : notice || (dirty ? '有未保存的修改' : '所有修改已保存')}</span>
+          </div>
+          <p className={styles.help}>保存即确认这份资料。在申请中预览并确认后，才会用于该申请。</p>
+        </div>
         <fieldset disabled={inputsBlocked}>
           <legend>我的教育经历</legend>
           <div className={styles.grid}>
@@ -211,14 +219,20 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
               placeholder="搜索中国本科专业名称或代码" selectedDetail={selectedMajor ? `专业代码 ${selectedMajor.source.code}` : undefined}
               manualLabel="手动保留原专业" error={errors.prior_major} onChange={value => edit('prior_major', value)}/>
             <small className={styles.wide}><a href="/profile-reference-sources.txt" target="_blank" rel="noopener noreferrer">参考数据来源</a></small>
-            <label className={styles.wide}>{labels.education}
-              <textarea value={fields.education} rows={3} maxLength={4000}
-                onChange={event => edit('education', event.target.value)}/>
-            </label>
-            <label className={styles.wide}>{labels.background}
-              <textarea value={fields.background} rows={3} maxLength={4000}
-                onChange={event => edit('background', event.target.value)}/>
-            </label>
+            <div className={styles.wide}>
+              <label>{labels.education}
+                <textarea value={fields.education} rows={3} maxLength={4000} aria-describedby="profile-education-help"
+                  onChange={event => edit('education', event.target.value)}/>
+              </label>
+              <small id="profile-education-help" className={styles.help}>例如：目前本科大三，预计 2028 年 6 月毕业；也可补充交换或其他学习经历。</small>
+            </div>
+            <div className={styles.wide}>
+              <label>{labels.background}
+                <textarea value={fields.background} rows={3} maxLength={4000} aria-describedby="profile-background-help"
+                  onChange={event => edit('background', event.target.value)}/>
+              </label>
+              <small id="profile-background-help" className={styles.help}>例如：GPA 3.6/4.0、雅思 7.0，以及相关课程、项目、科研或实习。成绩请注明满分或评分标准。</small>
+            </div>
           </div>
         </fieldset>
         <fieldset disabled={inputsBlocked}>
@@ -260,10 +274,13 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
                 <button type="button" className="outline-button" onClick={() => edit('intake_goal', '')}>清除原有入学时间</button>
               </div>}
             </div>
-            <label className={styles.wide}>{labels.study_preferences}
-              <textarea value={fields.study_preferences} rows={3} maxLength={4000}
-                onChange={event => edit('study_preferences', event.target.value)}/>
-            </label>
+            <div className={styles.wide}>
+              <label>{labels.study_preferences}
+                <textarea value={fields.study_preferences} rows={3} maxLength={4000} aria-describedby="profile-preferences-help"
+                  onChange={event => edit('study_preferences', event.target.value)}/>
+              </label>
+              <small id="profile-preferences-help" className={styles.help}>例如：偏好英语授课、实践课程或研究方向；毕业后希望从事什么工作，也可写下尚在考虑的问题。</small>
+            </div>
           </div>
         </fieldset>
         <fieldset disabled={inputsBlocked}>
@@ -275,17 +292,10 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
           </label>
           {fields.budget && <BudgetFields budget={fields.budget} onChange={value => edit('budget', value)}/>}
         </fieldset>
-        <p className="section-description">保存即确认这份资料。你可在申请中预览需要复用的资料。</p>
-        <div className={`action-row ${styles.actions}`}>
-          <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>确认并保存资料</button>
-          <button type="button" className="outline-button" disabled={blocked} onClick={() => void reset()}>重新读取已保存版本</button>
-          <span role="status">{reloading ? '正在读取已保存资料…' : notice || (dirty ? '有未保存的修改' : '所有修改已保存')}</span>
-        </div>
       </form>
       <ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
         reloadProfile={load}
         onProfile={value => setEditor(previous => receiveProfile(previous, value))}/>
-      <section className="availability-note"><h2>上传后自动填写：尚未提供</h2><p>目前只保存和关联原件。请先手动填写资料。</p></section>
     </>}
   </div>
 }
@@ -370,7 +380,7 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
 
   return <section className={`profile-documents ${styles.documents}`}>
     <h2>关联资料原件</h2>
-    <p>通过文档库保存原件。请手动填写表单中的资料。</p>
+    <p>上传的原件会保存在文档库并关联到资料。目前不会自动填写上方表单，请手动填写需要使用的信息。</p>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void upload()}}>
       <label>上传原件（最多 20 MiB）
         <input ref={fileRef} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked || Boolean(stored)}
@@ -429,7 +439,7 @@ export function ProfileSnapshot({workspace:w}:{workspace:Workspace}) {
   useEffect(()=>{request.current++;setPreview(null);setError('');setDone(false);return()=>{request.current++}},[w.applicationId,w.detail?.application.version])
   async function review(){if(!w.detail)return;const id=w.detail.application.application_id,version=w.detail.application.version,sequence=++request.current;try{const result=await api<SnapshotPreview>(`/applications/${id}/profile-snapshot`);if(sequence!==request.current||identity.current.id!==id||identity.current.version!==version)return;setPreview({...result,target_id:id});setError('')}catch(e){if(sequence===request.current)setError((e as Error).message)}}
   async function apply(){if(!w.detail||!preview||preview.target_id!==w.detail.application.application_id||preview.expected_application_version!==w.detail.application.version)return;const id=preview.target_id,body={action_id:crypto.randomUUID(),expected_profile_version:preview.expected_profile_version,expected_application_version:preview.expected_application_version,confirmed:true};await w.execute(async()=>{await api(`/applications/${id}/profile-snapshot`,json(body));setPreview(null);setDone(true)})}
-  return <section className="profile-snapshot"><h2>使用已确认的个人资料</h2><p>先查看资料快照，再明确应用到这份申请。以后修改资料不会自动改写本申请。</p><button className="outline-button" disabled={w.busy||w.uncertain} onClick={()=>void review()}>预览个人资料快照</button>{error&&<p role="alert">{error}</p>}{done&&<p role="status">资料快照已保存到当前申请。</p>}{preview&&<div className="snapshot-review"><p>资料版本 {preview.expected_profile_version} · 申请版本 {preview.expected_application_version}</p><h3>将使用的资料字段</h3><dl className="snapshot-fields">{preview.changes.map(c=><div key={c.key}><dt>{labels[c.key.replace(/^profile\./, '') as keyof ProfileFields] || c.key}</dt><dd>已保存：{formatValue(c.previous)}</dd><dd>拟使用：{formatValue(c.proposed)}</dd><dd>{c.status==='unchanged'?'无变化':'请核对变更'}</dd></div>)}</dl><h3>将关联的资料原件</h3>{preview.profile.documents.length?<ul>{preview.profile.documents.map(doc=><li key={doc.document_id}>{doc.filename} · 版本 {doc.version} · {w.detail?.documents.some(d=>d.document_id===doc.document_id)?'已关联到本申请':'确认后新增关联'}</li>)}</ul>:<p>这份资料没有关联原件。</p>}{preview.warnings.map((text,i)=><p className="connection-notice" key={i}>{text}</p>)}<p>仅复用已确认事实，不确认录取资格或材料满足情况。</p><button className="primary-button" disabled={w.busy||w.uncertain} onClick={()=>void apply()}>确认应用这份资料快照</button><button className="outline-button" onClick={()=>setPreview(null)}>取消</button></div>}</section>
+  return <section className="profile-snapshot"><h2>使用已确认的个人资料</h2><p>先预览将用于本申请的资料，核对后再确认。以后修改个人资料不会自动改写本申请。</p><button className="outline-button" disabled={w.busy||w.uncertain} onClick={()=>void review()}>预览将用于本申请的资料</button>{error&&<p role="alert">{error}</p>}{done&&<p role="status">这些资料已用于当前申请。</p>}{preview&&<div className="snapshot-review"><p>资料版本 {preview.expected_profile_version} · 申请版本 {preview.expected_application_version}</p><h3>将使用的个人资料</h3><dl className="snapshot-fields">{preview.changes.map(c=><div key={c.key}><dt>{labels[c.key.replace(/^profile\./, '') as keyof ProfileFields] || c.key}</dt><dd>已保存：{formatValue(c.previous)}</dd><dd>将使用：{formatValue(c.proposed)}</dd><dd>{c.status==='unchanged'?'无变化':'请核对变更'}</dd></div>)}</dl><h3>将关联的资料原件</h3>{preview.profile.documents.length?<ul>{preview.profile.documents.map(doc=><li key={doc.document_id}>{doc.filename} · 版本 {doc.version} · {w.detail?.documents.some(d=>d.document_id===doc.document_id)?'已关联到本申请':'确认后新增关联'}</li>)}</ul>:<p>这份资料没有关联原件。</p>}{preview.warnings.map((text,i)=><p className="connection-notice" key={i}>{text}</p>)}<p>这里只使用你已确认的资料。是否符合录取条件、材料是否齐全，仍需逐项核对。</p><button className="primary-button" disabled={w.busy||w.uncertain} onClick={()=>void apply()}>确认使用这些资料</button><button className="outline-button" onClick={()=>setPreview(null)}>取消</button></div>}</section>
 }
 
 function formatValue(value: unknown): string {

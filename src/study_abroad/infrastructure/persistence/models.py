@@ -133,7 +133,7 @@ class WorkflowRecordRow(Base):
             "kind IN ('bookmark', 'document', 'preparation', 'package', 'approval', "
             "'submission', 'target_resolution', 'funding_preparation', "
             "'deadline_notification_settings', 'deadline_notification_disposition', "
-            "'manual_source_review')",
+            "'manual_source_review', 'bookmark_undo')",
             name="record_kind",
         ),
     )

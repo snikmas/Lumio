@@ -126,6 +126,27 @@ async function selectAfterComposition(page, input, text, option, label) {
 
 const profileBrowserOptions = {skip: !origin, timeout: 90000}
 
+test('desktop Profile keeps explicit save and draft status visible while editing the long form', profileBrowserOptions, async () => fixturePage(async page => {
+  const original = await readProfile(page)
+  const preference = textbox(page, '学习偏好与个人目标')
+  const text = 'Synthetic desktop preference edited below education'
+  await preference.fill(text)
+  await preference.evaluate(element => element.scrollIntoView({block: 'start'}))
+  const save = saveButton(page)
+  const saveRect = await save.boundingBox()
+  const editorRect = await preference.boundingBox()
+  assert.ok(saveRect && saveRect.y >= 0 && saveRect.y + saveRect.height < 1000, 'save stays in the desktop viewport')
+  assert.ok(editorRect && editorRect.y > saveRect.y + saveRect.height, 'sticky controls do not cover the editor')
+  const status = page.locator('.profile-form').getByRole('status').filter({hasText: '有未保存的修改'})
+  assert.equal(await status.evaluate(element => {
+    const rect = element.getBoundingClientRect()
+    return rect.top >= 0 && rect.bottom <= innerHeight
+  }), true)
+  assert.equal((await readProfile(page)).version, original.version, 'typing must not save automatically')
+  const fields = await saveProfile(page)
+  assert.equal(fields.study_preferences, text)
+}))
+
 test('upload and link retains its first receipt through a second-tab profile edit', profileBrowserOptions, async () => fixturePage(async page => {
   const secondTab = await page.context().newPage()
   const filename = `synthetic-profile-conflict-${randomUUID()}.pdf`
@@ -226,6 +247,9 @@ test('profile references, custom choices, and structured targets survive save an
   await schools.getByRole('option', {name: /郑州轻工业大学/}).waitFor()
   await schools.getByRole('option', {name: /郑州航空工业管理学院/}).waitFor()
   assert.match(await schoolOption.innerText(), /河南.*郑州/)
+  const manualSchool = button(page, '手动保留校名')
+  assert.ok((await manualSchool.boundingBox()).y >= (await schools.boundingBox()).y + (await schools.boundingBox()).height,
+    'matching schools appear before the manual retain action')
   assert.equal(await resultStatus.textContent(), `找到 ${await schools.getByRole('option').count()} 条匹配结果。`)
   assert.equal(await resultStatus.evaluate((element, original) => element === original, statusElement), true)
   await school.fill(unknownSchool)
@@ -310,7 +334,11 @@ test('profile references, custom choices, and structured targets survive save an
   await school.fill(`${unknownSchool} `)
   await schoolError.waitFor({state: 'hidden'})
   assert.equal(await resultStatus.textContent(), '本地索引中没有匹配结果。')
-  await button(page, '手动保留校名').click()
+  const customVersion = (await readProfile(page)).version
+  await school.press('Tab')
+  await manualSchool.and(page.locator(':focus')).waitFor()
+  await manualSchool.press('Enter')
+  assert.equal((await readProfile(page)).version, customVersion, 'explicit manual selection must not submit the profile')
   await subject.fill(customSubject)
   await button(page, '手动保留意向专业').click()
   await intake.selectOption('undecided')
@@ -367,6 +395,7 @@ test('first chat uses offline replies and an explicit preference proposal can be
   assert.equal(await transcript.getByText(/Proposed preference change:/).count(), 0)
   assert.equal((await readProfile(page)).version, original.version)
   await transcript.getByText(/^对话详情/).click()
+  await transcript.getByText('技术诊断（原始记录）', {exact: true}).click()
   await transcript.getByText('工具结果 · update_preferences', {exact: true}).click()
   await transcript.getByText(/"operation":\s*"update_preferences"/).waitFor()
   assert.equal(await transcript.getByText(/confirm preference [a-f0-9]{20}/).count(), 0)

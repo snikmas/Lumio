@@ -81,3 +81,27 @@ test('legacy bookmark retains its snapshot and source terms when the catalogue i
   assert.equal(snapshot.catalogue.funding_state, 'unknown')
   assert.deepEqual(snapshot.catalogue.funding_ids, [])
 })
+
+test('keyword search combines country, subject aliases and university names across fields', () => {
+  for (const query of ['英国 数据科学', 'UK data science', '英国 CS', '海汐大学 英国 data-science']) {
+    const item = query.includes('CS') ? {...programme, catalogue: {...programme.catalogue, subject: 'Computer Science'}} : programme
+    assert.deepEqual(filterOpportunities([item], [item], [university], {...filters, query}), [item], query)
+  }
+  assert.deepEqual(filterOpportunities([programme], [programme], [university], {...filters, query: '英国 护理'}), [])
+  const finance = {...programme, name: 'Financial Studies', catalogue: {...programme.catalogue, subject: 'Economics and Finance'}}
+  assert.deepEqual(filterOpportunities([finance], [finance], [university], {...filters, query: 'AI'}), [])
+})
+
+test('shortlist date ordering uses sourced calendar dates and puts unknown dates last', () => {
+  const {nextCatalogueDeadline, sortByCatalogueDeadline} = require('../lib/catalogue.ts')
+  const evidence = [{evidence_id: 'date-source', mode: 'live'}]
+  const deadline = (date, evidence_ids = ['date-source']) => ({label: 'Application', date, evidence_ids})
+  const dated = (name, deadlines) => ({...programme, name, evidence, catalogue: {...programme.catalogue, deadlines}})
+  const earliest = dated('Earliest', [deadline('2027-01-01'), deadline('2026-10-01'), deadline('2027-09-01')])
+  const next = dated('Next', [deadline('2027-02-01')])
+  const invalid = dated('Unknown', [deadline('2027-02-30'), deadline('2026-12-01', []), deadline(null)])
+  assert.equal(nextCatalogueDeadline(earliest, '2026-11-19').date, '2027-01-01')
+  assert.equal(nextCatalogueDeadline(earliest, '2028-01-01').date, '2027-09-01')
+  assert.equal(nextCatalogueDeadline(invalid, '2026-11-19'), null)
+  assert.deepEqual(sortByCatalogueDeadline([invalid, next, earliest], '2026-11-19'), [earliest, next, invalid])
+})

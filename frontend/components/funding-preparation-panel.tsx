@@ -1,5 +1,6 @@
 'use client'
 
+import {intakeLabel} from '../lib/catalogue-display'
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
 import {checkDate, type CatalogueRequirement, type Opportunity} from '@/lib/catalogue'
 import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
@@ -196,7 +197,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
       <p>暂时停用清单编辑和申请入口。{record && '可查看保存时的来源与本地材料。'}</p>
     </div>}
     {record && showDetails ? <>
-      <p>入学 {record.snapshot.target.intake} · 保存记录中的来源核对日期 {checkDate(record.snapshot.catalogue.checked_at)}</p>
+      <p>入学 {intakeLabel(record.snapshot.target.intake)} · 保存记录中的来源核对日期 {checkDate(record.snapshot.catalogue.checked_at)}</p>
       <p>准备记录编号 <code>{record.funding_preparation_id}</code></p>
       <p>勾选只记录你的复核进度。实际申请资格和资助结果由官方审核。</p>
       <p role="status">{sourceCurrent ? '已复核' : '原记录已复核'} {record.reviewed_requirement_ids.length} / {requirements.length} 项</p>
@@ -226,7 +227,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
       {record.history?.length ? <details className={styles.history}>
         <summary>查看以前的准备记录（{record.history.length}）</summary>
         {[...record.history].reverse().map(entry => <details key={entry.revision}>
-          <summary>第 {entry.revision} 版 · {entry.snapshot.target.intake} · 替换于 {checkDate(entry.replaced_at)}</summary>
+          <summary>第 {entry.revision} 版 · {intakeLabel(entry.snapshot.target.intake)} · 替换于 {checkDate(entry.replaced_at)}</summary>
           <p>来源核对日期 {checkDate(entry.snapshot.catalogue.checked_at)}</p>
           <p>原申请公告地址 <code>{entry.handoff_url}</code></p>
           {entry.snapshot.catalogue.applicable_scope && <p>适用范围　{entry.snapshot.catalogue.applicable_scope}</p>}

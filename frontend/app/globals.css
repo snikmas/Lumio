@@ -644,3 +644,12 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 .research-source {display: inline-block; margin-bottom: 12px; text-decoration: underline; text-underline-offset: 3px;}
 .research-result {min-width: 0; overflow-wrap: anywhere;}
 .research-jobs .task-selector select {max-width: 100%;}
+
+
+.academic-originals {
+  margin-block: 4px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.academic-originals > summary { width: fit-content; cursor: pointer; padding-block: 4px; }
+.academic-originals > p { margin-block: 2px; overflow-wrap: anywhere; }

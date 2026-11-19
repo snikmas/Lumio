@@ -1,3 +1,4 @@
+import {intakeLabel} from './catalogue-display'
 import type {ApplicationKind, Draft, Target} from './workspace-api'
 
 export function selectedAwardName(draft: Draft) {
@@ -14,7 +15,7 @@ export function applicationLabel(target: Target, kind?: ApplicationKind, awardNa
   return [
     label(target.institution),
     label(target.programme),
-    target.intake || '入学时间待确认',
+    intakeLabel(target.intake),
     applicationKindLabel(kind, label(awardName)),
   ].filter(Boolean).join(' · ')
 }

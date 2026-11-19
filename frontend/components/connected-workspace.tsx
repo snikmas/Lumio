@@ -1,5 +1,6 @@
 'use client'
 
+import {intakeLabel} from '../lib/catalogue-display'
 import {useApplicationLabel, useWorkflowLabel, AcademicName, useAcademicLabel} from '@/lib/academic-names'
 import {ManualReviewHistory} from './manual-source-review'
 
@@ -115,7 +116,7 @@ export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedR
       : draft.evidence.every(item => item.mode === 'manual') ? '操作人手动添加的来源'
         : draft.evidence.some(item => item.mode === 'manual') ? '自动抓取候选与手动补充来源' : '自动抓取的候选来源'
   return <section><h2 className="section-title">{savedRecord ? '申请要求与来源' : programmeTitle(draft.target)}</h2>
-    <p className="section-description">{!savedRecord && `${draft.target.intake || '入学时间待确认'} · `}{sourceMode} · 要求可能不完整，尚未确认申请资格</p>
+    <p className="section-description">{!savedRecord && `${intakeLabel(draft.target.intake)} · `}{sourceMode} · 要求可能不完整，尚未确认申请资格</p>
     {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}>{applicationStatusText(gap)}</p>)}</div>}
     <DraftRequirementList draft={draft} needsReview={false}/>
     <DraftRequirementList draft={draft} needsReview/>
@@ -173,7 +174,7 @@ export function Universities({workspace: w, openApplication}: {workspace: Worksp
     [label(target.institution), label(target.programme), target.country].join(' ').toLowerCase().includes(query.toLowerCase()))
   return <div className="page-content"><Heading title="大学与项目" description="从官方项目要求开始，建立你的申请名单。"/><PreparationPanel workspace={w} openApplication={openApplication}/>
     <div className="university-tools"><label className="search-box"><Search size={17}/><input aria-label="搜索已保存项目" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索已保存的大学或项目…"/></label><span>已保存 {w.applications.length} 个项目</span></div>
-    <div className="university-grid">{shown.map(app => <article className="university-card" key={app.application_id}><div className="university-image" style={{backgroundImage:'url("/campus-banner.png")'}}><span>{app.draft.target.country || '地区待确认'}</span></div><div className="university-info"><small>已保存 · 版本 {app.version}</small><h2>{label(app.draft.target.institution) || '院校待确认'}</h2><p><AcademicName value={app.draft.target.programme}/></p><div className="university-footer"><span>{app.draft.target.intake || '入学时间待确认'}</span><button onClick={() => openApplication(app.application_id)}>查看申请 <ArrowRight size={13}/></button></div></div></article>)}</div>
+    <div className="university-grid">{shown.map(app => <article className="university-card" key={app.application_id}><div className="university-image" style={{backgroundImage:'url("/campus-banner.png")'}}><span>{app.draft.target.country || '地区待确认'}</span></div><div className="university-info"><small>已保存 · 版本 {app.version}</small><h2>{label(app.draft.target.institution) || '院校待确认'}</h2><p><AcademicName value={app.draft.target.programme}/></p><div className="university-footer"><span>{intakeLabel(app.draft.target.intake)}</span><button onClick={() => openApplication(app.application_id)}>查看申请 <ArrowRight size={13}/></button></div></div></article>)}</div>
     {shown.length === 0 && <div className="empty-state">还没有匹配的已保存项目。研究并确认保存后，项目会出现在这里。</div>}
   </div>
 }
@@ -223,7 +224,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
         <div>
           <p className="status-badge">{applicationKindLabel(application.draft.application_kind, selectedAwardName(application.draft))}</p>
           <h2>{programmeTitle(target)}</h2>
-          <p className="section-description">{target.intake || '入学时间待确认'}</p>
+          <p className="section-description">{intakeLabel(target.intake)}</p>
         </div>
         <div className={styles.nextAction}>
           <h2 className="section-title">下一步</h2>
@@ -348,7 +349,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
         <div className={styles.planTarget}>
           {selected && <span className="status-badge">当前申请</span>}
           <h2><AcademicName value={item.target.institution || '院校待确认'}/></h2>
-          <p><AcademicName value={item.target.programme || '项目待确认'}/> · {item.target.intake || '入学时间待确认'} · {applicationKindLabel(item.application_kind, item.scholarship_name)}</p>
+          <p><AcademicName value={item.target.programme || '项目待确认'}/> · {intakeLabel(item.target.intake)} · {applicationKindLabel(item.application_kind, item.scholarship_name)}</p>
           <p className={styles.planAction}>{applicationStatusText(item.next_action.description)}</p>
           {item.blocker_count > 0 && <small>{item.blocker_count} 项阻碍继续准备</small>}
           {item.deadline_source

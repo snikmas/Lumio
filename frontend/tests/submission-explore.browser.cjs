@@ -126,7 +126,7 @@ test('EXP-02 compares sourced IELTS thresholds and an unknown with a separate pe
   await compare(page).locator('summary').filter({hasText: /^展开详细对比/}).click()
   const row = comparisonRow(page, '语言要求')
   const southampton = row.getByRole('cell').nth(0)
-  await southampton.getByText(/overall 7\.0; reading\/listening\/speaking 7\.0; writing 6\.5/).waitFor()
+  await southampton.getByText(/雅思总分 7\.0，阅读、听力及口语各 7\.0，写作 6\.5/).waitFor()
   const programmeHeaders = compare(page).getByRole('columnheader').getByRole('button', {name: /（(?:Nursing \(Adult\) BSc|Bachelor of Nursing)）$/})
   assert.deepEqual(await programmeHeaders.allTextContents(), ['Nursing (Adult) BSc', 'Bachelor of Nursing'].map(bilingual))
   const evidence = southampton.locator('summary')
@@ -158,7 +158,7 @@ test('EXP-03 puts the assigned Southampton application and Princeton funding evi
   assert.equal(refs.length, 2)
   const funding = detail(page).getByRole('link', {name: /^官方资助参考/})
   assert.deepEqual(await funding.evaluateAll(links => links.map(link => link.href).sort()), refs.map(ref => ref.url).sort())
-  await detail(page).getByText(/No 2027\/28 gross tuition or stipend amount/).waitFor()
+  await detail(page).getByText(/不能用于推定 2027\/28 学年的减免前学费或津贴/).waitFor()
 }))
 
 test('EXP-04 compares confirmed budget with supported tuition and retains the award condition and unpriced costs', options, async () => run(async (page, context) => {
@@ -182,14 +182,14 @@ test('EXP-04 compares confirmed budget with supported tuition and retains the aw
   assert.equal(await fundingCells.count(), 2)
   for (const cell of await fundingCells.all()) {
     await cell.getByText(/学费 10%/).waitFor()
-    const condition = cell.locator('li').filter({hasText: /Qualifying undergraduate study at Manchester or Manchester Metropolitan/}).first()
+    const condition = cell.locator('li').filter({hasText: /在曼彻斯特大学或曼彻斯特都会大学的本科学习经历/}).first()
     const disclosure = condition.locator('summary')
     if (await disclosure.count()) await disclosure.click()
     await condition.waitFor()
-    assert.match(await condition.innerText(), /Qualifying undergraduate study at Manchester or Manchester Metropolitan/)
+    assert.match(await condition.innerText(), /在曼彻斯特大学或曼彻斯特都会大学的本科学习经历/)
   }
   await openProgramme(page, msc)
-  for (const text of [/GBP 41400 · 每学年/, /GBP 0 · 一次性/, /Living and accommodation/, /Insurance and immigration health charges/, /^Travel$/, /超出预算 GBP 11,400（资助前/]) {
+  for (const text of [/GBP 41400 · 每学年/, /GBP 0 · 一次性/, /生活与住宿/, /保险费与移民医疗附加费/, /^交通与旅行$/, /超出预算 GBP 11,400（资助前/]) {
     await detail(page).getByText(text).first().waitFor()
   }
   for (const [change, expected] of [[{currency: 'CNY'}, '学费与预算币种不同，无法直接比较。'], [{period: 'month'}, '学费与预算周期无法直接比较。']]) {
@@ -210,8 +210,8 @@ test('EXP-05 retains Melbourne February and alternative July deadline scope afte
   await compare(page).locator('summary').filter({hasText: /^展开详细对比/}).click()
   const melbourne = comparisonRow(page, '截止日期').getByRole('cell').first()
   const dates = [
-    ['Start-year direct application closes', '2026-11-30', 'February 2027'],
-    ['Mid-year alternative direct application closes', '2027-05-31', 'July 2027 alternative intake'],
+    ['年初入学直接申请截止', '2026-11-30', '2027 年 2 月'],
+    ['年中入学直接申请截止', '2027-05-31', '2027 年 7 月'],
   ]
   for (const [label, date, scope] of dates) {
     const deadline = melbourne.locator(':scope > div').filter({has: page.getByText(`${label} · ${date}`, {exact: true})})
@@ -328,7 +328,7 @@ test('EXP-08 retains per-record note drafts, saves explicitly and shows a concur
   if (original.note) original = await put(notePath, {action_id: randomUUID(), expected_revision: original.revision, note: ''})
 
   await nav(page, '收藏')
-  await button(programmeRow(page, programme.name), '查看详情').click()
+  await button(page.locator('.opportunity-row').filter({has: page.getByRole('heading', {name: names[programme.name], exact: true})}), '查看详情').click()
   const disclosure = detail(page).locator('summary').filter({hasText: /^个人备注/})
   await disclosure.press('Enter')
   const editor = detail(page).getByRole('textbox', {name: '个人备注', exact: true})
@@ -352,11 +352,11 @@ test('EXP-08 retains per-record note drafts, saves explicitly and shows a concur
   await nav(page, '收藏')
   assert.equal(await editor.inputValue(), localEdit)
   await button(page, '返回列表').click()
-  const otherCard = programmeRow(page, other.name)
+  const otherCard = page.locator('.opportunity-row').filter({has: page.getByRole('heading', {name: names[other.name], exact: true})})
   const otherNote = otherCard.locator('summary').filter({hasText: /^个人备注/})
   await otherNote.press('Enter')
   assert.notEqual(await otherCard.getByRole('textbox', {name: '个人备注', exact: true}).inputValue(), localEdit)
-  await button(programmeRow(page, programme.name), '查看详情').click()
+  await button(page.locator('.opportunity-row').filter({has: page.getByRole('heading', {name: names[programme.name], exact: true})}), '查看详情').click()
   assert.equal(await editor.inputValue(), localEdit)
 
   const secondTab = 'Synthetic: Ask the department about summer funding.'

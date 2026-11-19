@@ -484,6 +484,78 @@ class GroundedScript:
         }
 
 
+@pytest.mark.parametrize("selection", ["pinned", "foreign", "none", "ordinary"])
+def test_contextual_saved_read_preserves_selection_and_binding(tmp_path, monkeypatch, selection):
+    rt = runtime(tmp_path)
+    opportunity = next(
+        item for item in DiscoveryService(BrowserWorkspace(rt)).catalogue.values()
+        if item.kind == "programme"
+    )
+    with client(rt) as c:
+        pinned, fresh = create(c), create(c)
+        _, job = enqueue(c, pinned)
+        assert ResearchJobs(tmp_path).run_once()["data"]["state"] == "completed"
+        detail = shown(c, pinned, job)
+        _, saved = control(
+            c, pinned, detail, "save", workflow_revision=detail["workflow_revision"],
+            result_ref=detail["result_ref"],
+        )
+        application_id = saved.json()["data"]["application_id"]
+        requested = str(uuid4()) if selection == "foreign" else application_id
+        chat = pinned if selection in {"pinned", "foreign"} else fresh
+        before = rt.preparation_tasks.context(chat)
+        selected_before = view(c, chat)["selected_application_id"]
+        selections = []
+        select_application = rt.preparation_tasks.select_application
+
+        def select(*args, **kwargs):
+            selections.append(args[1])
+            return select_application(*args, **kwargs)
+
+        monkeypatch.setattr(rt.preparation_tasks, "select_application", select)
+
+        class ReadScript:
+            def complete(self, *, payload, **kwargs):
+                last = payload["messages"][-1]
+                if last["role"] == "human" and payload["catalogue_reference"]:
+                    name, arguments = "get_catalogue_detail", {
+                        "opportunity_id": str(opportunity.opportunity_id)
+                    }
+                elif last["role"] == "human" or last.get("name") == "get_catalogue_detail":
+                    name, arguments = "get_application", {"application_id": requested}
+                else:
+                    return {"message": "Read completed.", "tool_call": None}
+                return {
+                    "message": "", "tool_call": {
+                        "name": name, "arguments_json": json.dumps(arguments),
+                    },
+                }
+
+        rt.model = SubscriptionChatModel(client=ReadScript())
+        fields = (
+            {} if selection == "ordinary" else {
+                "catalogue_reference": {"opportunity_id": str(opportunity.opportunity_id)}
+            }
+        )
+        act(
+            c, chat, "message", message="Compare this programme with my saved application.",
+            **fields,
+        )
+        result = tool_result(rt.view(chat))
+        if selection in {"pinned", "ordinary"}:
+            assert result["ok"], result
+            assert result["data"]["application_id"] == application_id
+        else:
+            assert result["error"]["code"] == "catalogue_reference_read_only"
+        if selection == "ordinary":
+            assert selections == [application_id]
+            assert view(c, chat)["selected_application_id"] == application_id
+        else:
+            assert selections == []
+            assert rt.preparation_tasks.context(chat) == before
+            assert view(c, chat)["selected_application_id"] == selected_before
+
+
 def test_context_reference_cites_current_record_and_preserves_pinned_application(tmp_path):
     rt = runtime(tmp_path)
     discovery = DiscoveryService(BrowserWorkspace(rt))

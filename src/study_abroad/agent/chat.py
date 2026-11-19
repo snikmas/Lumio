@@ -157,8 +157,12 @@ def current_human_message(messages):
     )
 
 
-def contextual_read(call):
+def contextual_read(call, selected_application_id=None):
     name, args = call["name"], call["args"]
+    if name == "get_application":
+        return bool(
+            selected_application_id and args.get("application_id") == selected_application_id
+        )
     return name in {
         "search_catalogue",
         "get_catalogue_detail",
@@ -396,14 +400,15 @@ def build_chat_graph(
     def call_tool(state: ChatState, config: RunnableConfig):
         call = state["messages"][-1].tool_calls[0]
         human = current_human_message(state["messages"])
+        contextual = bool(human and human.additional_kwargs.get("catalogue_reference"))
+        permitted_contextual_read = contextual_read(call, state.get("selected_application_id"))
+        pinned_application_read = (
+            contextual and call["name"] == "get_application" and permitted_contextual_read
+        )
         result = None
         if stop_requested():
             result = {"ok": False, "error": {"code": "cancelled"}}
-        elif (
-            human
-            and human.additional_kwargs.get("catalogue_reference")
-            and not contextual_read(call)
-        ):
+        elif contextual and not permitted_contextual_read:
             result = {
                 "ok": False,
                 "error": {
@@ -479,9 +484,11 @@ def build_chat_graph(
                 trace.result(json.loads(response.content))
         update = {"messages": [response]}
         # Only committed/loaded authoritative records establish selection.
-        if call["name"] in {"save_application", "get_application"} or (
+        selects_application = call["name"] in {"save_application", "get_application"} or (
             call["name"] == "research_job" and call["args"].get("action") == "save"
-        ):
+        )
+        # A contextual read of the existing selection must not retarget its task.
+        if selects_application and not pinned_application_read:
             result = json.loads(response.content)
             if result.get("ok"):
                 update["selected_application_id"] = result["data"]["application_id"]

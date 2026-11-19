@@ -76,7 +76,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   useEffect(() => () => onDirtyChange?.(false), [onDirtyChange])
 
   return <div className="page-content settings-content">
-    <header className="settings-heading">
+    <header className="campus-heading settings-heading">
       <h1>工作台设置</h1>
       <p>设置默认模型、对话隐私和{ASSISTANT_NAME}的外观。</p>
     </header>

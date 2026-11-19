@@ -397,6 +397,80 @@ def save_opportunity(api, opportunity_id):
     )
 
 
+@pytest.mark.parametrize("confirmed", [False, True])
+def test_princeton_catalogue_date_does_not_confirm_or_replace_personal_deadline(
+    tmp_path, clock, monkeypatch, confirmed
+):
+    rt = runtime(tmp_path)
+    current = next(o for o in entries() if o.name == "PhD Mathematics")
+    assert current.catalogue.deadlines[0].date == date(2026, 12, 15)
+    draft = preview_preparation(fixture_data("manchester"))
+    draft.target = current.target.model_copy(deep=True)
+    source = draft.evidence[0]
+    source.checked_at = clock[0]
+    source.mode = SourceMode.LIVE
+    application_id = rt.applications.save(draft)
+    workspace = BrowserWorkspace(rt)
+    personal_deadline = NOW + timedelta(days=3)
+    if confirmed:
+        confirm(workspace, application_id, source, personal_deadline)
+    before = rt.applications.get(application_id).model_dump(mode="json")
+    monkeypatch.setattr(discovery, "entries", lambda: [current])
+    with client(rt) as api:
+        save_opportunity(api, str(current.opportunity_id))
+        # Merely saving or viewing public route evidence never opts into reminders.
+        notices = data(api.get(BASE))["items"]
+        assert all(row["application_id"] == str(application_id) for row in notices)
+        if confirmed:
+            assert notices and all(
+                row["due_at"] == personal_deadline.isoformat() for row in notices
+            )
+        else:
+            assert notices == []
+        (plan,) = data(api.get("/api/plan"))
+        assert plan["deadline"] == (personal_deadline.isoformat() if confirmed else None)
+        assert rt.applications.get(application_id).model_dump(mode="json") == before
+
+
+def test_existing_monash_watch_survives_faculty_evidence_refresh(tmp_path, clock, monkeypatch):
+    rt = runtime(tmp_path)
+    current = next(o for o in entries() if o.target.institution == "Monash University")
+    assert current.target.intake == "2027 R1: July–December commencement window"
+    previous = current.model_copy(deep=True)
+    cutoff = previous.catalogue.deadlines[0]
+    cutoff.label = "InternationalR1scholarship application closes"
+    cutoff.source_text = "28 February 2027 — international R1; faculty commencement to confirm."
+    cutoff.evidence_ids = [
+        row.evidence_id
+        for row in previous.evidence
+        if str(row.url) == "https://www.monash.edu/graduate-research/study/apply"
+    ]
+    clock[0] = datetime(2027, 2, 26, 12, tzinfo=UTC)
+    # Only advance source dates here to isolate watch identity from source ageing.
+    freshen_catalogue(previous, clock[0])
+    freshen_catalogue(current, clock[0])
+    monkeypatch.setattr(discovery, "entries", lambda: [previous])
+    identifier = str(current.opportunity_id)
+    with client(rt) as api:
+        saved = save_opportunity(api, identifier)
+        old_inbox = data(api.patch(f"{BASE}/watch/{identifier}", json={"watch": True}))
+        assert old_inbox["items"][0]["due_at"] == "2027-02-28"
+    monkeypatch.setattr(discovery, "entries", lambda: [current])
+    with client(runtime(tmp_path)) as api:
+        inbox = data(api.get(BASE))
+        (notice,) = inbox["items"]
+        assert inbox["watched_saved_ids"] == [identifier]
+        assert notice["saved_id"] == identifier and notice["application_id"] is None
+        assert notice["event"] == "funding_application" and notice["due_at"] == "2027-02-28"
+        assert notice["source_url"] == (
+            "https://www.monash.edu/law/future-students/research-degrees/scholarships"
+        )
+        (history,) = data(api.get("/api/saved"))
+        assert history["status"] == "changed"
+        assert history["snapshot"] == saved["snapshot"]
+        assert history["revision"] == saved["revision"]
+
+
 def test_programme_funding_dates_distinguish_admission_and_require_fresh_sources(
     tmp_path, clock, monkeypatch
 ):

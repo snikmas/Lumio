@@ -12,7 +12,7 @@ from test_browser_workspace import runtime
 
 from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.discovery import DiscoveryService
-from study_abroad.domain.models import SourceEvidence
+from study_abroad.domain.models import Application, SourceEvidence
 from study_abroad.infrastructure.sources.catalogue_routes import (
     ROUTES_PATH,
     RouteSnapshot,
@@ -60,8 +60,16 @@ def test_source_dates_and_historical_costs_are_not_silently_reinterpreted():
     records = entries()
     princeton = next(row for row in records if row.name == "PhD Mathematics")
     deadline = princeton.catalogue.deadlines[0]
-    assert deadline.date is None  # Page specifies month/day and fall2027, not deadline year.
+    assert deadline.date == date(2026, 12, 15)
     assert deadline.time.hour == 23 and deadline.timezone == "EST"
+    sources = {row.evidence_id: row for row in princeton.evidence}
+    schedule = next(
+        sources[key]
+        for key in deadline.evidence_ids
+        if str(sources[key].url).endswith("/prepare/application-deadlines")
+    )
+    assert schedule.checked_at.date() == date(2026, 11, 19)
+    assert "2026" in schedule.excerpt and "Mathematics" in schedule.excerpt
     ubc = next(
         row
         for row in records
@@ -96,6 +104,27 @@ def test_current_language_and_non_guaranteed_award_boundaries():
         for requirement in monash.catalogue.requirements
     )
     assert monash.catalogue.funding_state == "information_available"
+    # Keep the established round identity used by saved preparations and watches.
+    assert monash.target.intake == "2027 R1: July–December commencement window"
+    assert "2 August–26 November 2027" in monash.catalogue.application_method
+    assert "approved date is on the offer" in monash.catalogue.application_method
+    sources = {row.evidence_id: row for row in monash.evidence}
+    preferred = next(
+        sources[key]
+        for key in monash.catalogue.identity_evidence_ids
+        if str(sources[key].url).endswith("/accept/commencement-date")
+    )
+    assert preferred.checked_at.date() == date(2026, 11, 19)
+    assert "offer of admission" in preferred.excerpt
+    deadline = monash.catalogue.deadlines[0]
+    assert deadline.date == date(2027, 2, 28)
+    assert deadline.label == "International R1 scholarship application closes"
+    assert any(
+        str(sources[key].url).endswith("/research-degrees/scholarships")
+        and sources[key].checked_at.date() == date(2026, 11, 19)
+        for key in deadline.evidence_ids
+    )
+    assert "myApp within" in monash.catalogue.application_method
     nursing_award = next(
         row for row in records if row.name == "Global Talent in Adult Nursing Scholarship"
     )
@@ -224,3 +253,48 @@ def test_reimport_is_idempotent_and_saved_snapshot_keeps_notes(tmp_path):
     assert reopened["status"] == "current"
     assert again.get(PROGRAMME_ID).catalogue.funding_ids == [AWARD_ID]
     assert Path(ROUTES_PATH).name == "routes.json"
+
+
+@pytest.mark.parametrize(
+    "identifier,old_intake",
+    [
+        ("732fd66c-c133-59ea-837b-f7aea813419e", "Fall 2027"),
+        ("9d01fced-fa0a-532c-8eac-a9e172a8b2b6", "2027 R1: July–December commencement window"),
+    ],
+)
+def test_degree_evidence_refresh_preserves_saved_history_and_per_source_dates(
+    tmp_path, identifier, old_intake
+):
+    current = next(row for row in entries() if str(row.opportunity_id) == identifier)
+    assert current.catalogue.checked_at.date() == date(2026, 11, 19)
+    retained = [source for source in current.evidence if source.checked_at.day != 19]
+    assert retained and all(source.checked_at.date() == date(2026, 11, 17) for source in retained)
+    assert all("2026-11-17" in source.source_version for source in retained)
+    previous = current.model_copy(deep=True)
+    previous.target.intake = old_intake
+    previous.evidence = retained
+    previous.catalogue.checked_at = retained[0].checked_at
+    retained_ids = {source.evidence_id for source in retained}
+    previous.catalogue.identity_evidence_ids = [
+        key for key in previous.catalogue.identity_evidence_ids if key in retained_ids
+    ]
+    previous.catalogue.application_evidence_ids = [
+        key for key in previous.catalogue.application_evidence_ids if key in retained_ids
+    ]
+    for deadline in previous.catalogue.deadlines:
+        deadline.evidence_ids = [key for key in deadline.evidence_ids if key in retained_ids]
+    if identifier.startswith("732fd66c"):
+        previous.catalogue.deadlines[0].date = None
+    workspace = BrowserWorkspace(runtime(tmp_path))
+    historical = DiscoveryService(workspace, catalogue=[previous])
+    saved = historical.save(UUID(identifier), expected_revision=0, note="Retain my route review")
+    view = DiscoveryService(workspace).saved()[0]
+    assert view["status"] == "changed" and view["stale"] is True
+    assert view["revision"] == saved["revision"] and view["note"] == saved["note"]
+    assert view["snapshot"] == saved["snapshot"]
+    assert view["current"] == current.model_dump(
+        mode="json",
+        exclude={"bookmark_note", "bookmark_saved_at", "bookmark_revision", "bookmark_watched"},
+    )
+    with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+        assert tx.list("application", Application) == []

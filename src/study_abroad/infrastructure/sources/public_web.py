@@ -2,6 +2,7 @@
 
 import http.client
 import ipaddress
+import re
 import socket
 import ssl
 import time
@@ -19,6 +20,18 @@ class PublicWebError(RuntimeError):
     def __init__(self, message, *, code="source_unavailable"):
         super().__init__(message)
         self.code = code
+
+
+def is_access_denial_notice(text: str) -> bool:
+    """Some official handbooks return an incident notice with HTTP 200."""
+    return (
+        re.fullmatch(
+            r"\s*Request\s+unsuccessful\.\s+Incapsula\s+incident\s+ID:\s*[\w-]+\s*",
+            text,
+            re.IGNORECASE,
+        )
+        is not None
+    )
 
 
 def public_url(url: str, allowed_hosts: frozenset[str]) -> tuple[str, str]:
@@ -245,6 +258,10 @@ class PublicWebFetcher:
                 links = tuple(resolved_links)
             if not text:
                 raise PublicWebError("Source contains no readable text.")
+            if is_access_denial_notice(text):
+                raise PublicWebError(
+                    "Access to the public source was denied.", code="source_access_denied"
+                )
             return PublicPage(
                 url=url,
                 text=text[: self.max_text],

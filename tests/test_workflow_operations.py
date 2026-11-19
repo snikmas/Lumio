@@ -20,6 +20,7 @@ from sqlalchemy.exc import OperationalError
 
 from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.runtime import open_workflow
+from study_abroad.domain.models import EvidenceState, PreparationState
 from study_abroad.domain.workflow import ReviewPackage
 from study_abroad.infrastructure.persistence.models import WorkflowRecordRow
 from study_abroad.infrastructure.persistence.workflow import RecordNotFound, WorkflowConflict
@@ -788,3 +789,17 @@ def test_registration_rejects_oversize_invalid_metadata_and_original_symlinks(se
     with pytest.raises(ValueError, match="Symlink"):
         service.register_document(path, kind="transcript", mode="fixture")
     assert list(outside.iterdir()) == []
+
+
+def test_readiness_requests_source_review_before_applicant_fulfilment(service, draft):
+    draft.preparation_state = PreparationState.NEEDS_EVIDENCE_REVIEW
+    uncertain, supported = draft.requirements[:2]
+    uncertain.evidence_state = EvidenceState.UNCERTAIN
+    uncertain.text = "Complete the dissertation after enrolment."
+    supported.evidence_state = EvidenceState.SUPPORTED
+    application_id = service.save_application(draft)
+    readiness = service.check_application_readiness(application_id)
+    assert not readiness.ready_for_review
+    assert f"Requirement evidence needs review: {uncertain.text}" in readiness.blockers
+    assert f"Applicant fulfilment is unconfirmed: {uncertain.text}" not in readiness.blockers
+    assert f"Applicant fulfilment is unconfirmed: {supported.text}" in readiness.blockers

@@ -32,6 +32,13 @@ def normalize_intake(value):
     value = " ".join(unicodedata.normalize("NFKC", value).split())
     if not 1 <= len(value) <= 100:
         raise ValueError("Supply a bounded year, season, term or admissions round.")
+    if re.match(r"academic\s+year\b", value, re.IGNORECASE):
+        # Source labels can be retained verbatim and reused after saving. Only
+        # an explicit consecutive range establishes an academic year; a lone
+        # calendar year, concatenated digits or surrounding prose does not.
+        if re.fullmatch(r"\d{4}/\d{4}", intake_identity(value)):
+            return value
+        raise ValueError("Supply a bounded, consecutive academic-year range.")
     year = r"(?:19|20|21)\d{2}"
     academic_range = rf"{year}(?:(?:\s*[-/]\s*|\s+to\s+)(?:{year}|\d{{2}}))?"
     named = (
@@ -62,12 +69,17 @@ def intake_identity(value):
     value = re.sub(r"^ay\s*(?=\d{4})", "", value)
     value = re.sub(r"(?<=\d)\s+to\s+(?=\d)", "/", value)
     value = re.sub(r"\s*[-/]\s*", "/", value)
-    academic = re.fullmatch(r"(\d{4})/(\d{2}|\d{4})(?: (?:intake|entry|admission))?", value)
+    academic = re.fullmatch(
+        r"(academic year )?((?:19|20|21)\d{2})/(\d{2}|(?:19|20|21)\d{2})"
+        r"(?: (?:intake|entry|admission))?", value
+    )
     if academic:
-        start, end = academic.groups()
+        explicit_label, start, end = academic.groups()
         if len(end) == 2:
             expanded = int(start) // 100 * 100 + int(end)
             end = str(expanded + 100 if expanded < int(start) else expanded)
+        if explicit_label and int(end) != int(start) + 1:
+            return value
         return start + "/" + end
     numbered = re.fullmatch(r"((?:round|term|semester|trimester) [1-9])\s*[/,]?\s*(\d{4})", value)
     if numbered:

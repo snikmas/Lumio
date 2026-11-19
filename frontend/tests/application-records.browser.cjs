@@ -27,10 +27,17 @@ const draft = {
   ...firstApplication.application.draft,
   target: {...firstApplication.application.draft.target, programme: 'Synthetic PhD Mathematics', qualification: 'phd'},
   application_kind: 'admission', scholarship_target_id: null, scholarships: [award],
+  requirements: [
+    {requirement_id: 'transcript', text: 'Supply an application transcript.', applicable_scope: 'Prospective applicants',
+      evidence_state: 'supported', evidence_ids: ['admissions-source']},
+    {requirement_id: 'exam', text: 'Pass the doctoral general examination.', applicable_scope: 'Enrolled students',
+      evidence_state: 'uncertain', evidence_ids: ['admissions-source']},
+  ],
   fees: [{fee_id: 'fee', description: 'Application fee', money: {currency: 'USD', amount: '90'}, period: 'once',
     academic_year: null, student_category: 'International applicants', fee_category: null, note: 'Synthetic application fee.',
     applicable_scope: scope, evidence_state: 'supported', evidence_ids: ['fee-source']}],
   evidence: [
+    {evidence_id: 'admissions-source', url: 'https://example.invalid/math', excerpt: 'Applicants provide a transcript. Enrolled students take the general examination.'},
     {evidence_id: 'fee-source', url: feeURL, excerpt: 'A USD 90 application fee applies.'},
     {evidence_id: 'funding', url: fundingURL, excerpt: 'A stipend may be included when progression conditions apply.'},
   ].map(source => ({...source, mode: 'fixture', applicable_scope: scope, checked_at: '2026-11-19T08:00:00Z'})),
@@ -209,7 +216,13 @@ test('a named scholarship is the only attachment and assistant write target', op
   assert.equal(writes[1].input.application_id, scholarshipId)
 }, {savedPair: true}))
 
-async function verifyCosts(view) {
+async function verifyDraft(view) {
+  const supported = view.getByRole('region', {name: '有来源支持的要求', exact: true})
+  const uncertain = view.getByRole('region', {name: '适用范围或证据待核对', exact: true})
+  await supported.getByText('Supply an application transcript.', {exact: true}).waitFor()
+  await uncertain.getByText('Pass the doctoral general examination.', {exact: true}).waitFor()
+  await uncertain.getByText('适用范围：Enrolled students', {exact: true}).waitFor()
+  assert.equal(await uncertain.getByText(/材料满足情况尚待确认/).count(), 0)
   await view.getByText(/Application fee · USD 90/).waitFor()
   const funding = view.getByRole('region', {name: '候选资助'})
   await funding.getByText(awardName, {exact: true}).waitFor()
@@ -223,23 +236,23 @@ async function verifyCosts(view) {
   assert.equal(await funding.getByRole('link', {name: '官方来源', exact: true}).count(), 0)
 }
 
-test('a job preview and reopened application render the same cited fees and funding terms', options, async () => appFixture(async (page, writes) => {
+test('a job preview and reopened application retain requirement scope, fees and funding terms', options, async () => appFixture(async (page, writes) => {
   await nav(page, '探索').click()
   const preview = page.locator(`[data-job-id="${previewJob.job_id}"]`)
-  await verifyCosts(preview)
+  await verifyDraft(preview)
   const confirmSave = button(preview, '确认保存申请')
   await confirmSave.and(preview.locator('button:enabled')).waitFor()
   assert.deepEqual(writes, [], 'Loading the matching preview must not submit the save')
   await confirmSave.click()
   await button(preview, '查看已保存的申请').click()
-  await verifyCosts(page.locator('.application-layout'))
+  await verifyDraft(page.locator('.application-layout'))
   await page.reload()
   await nav(page, '申请').click()
   await select(page, '选择申请').selectOption(thirdId)
   const unaliased = page.getByRole('link', {name: /funding-only\.pdf/})
   assert.equal(await unaliased.getAttribute('href'), `/api/documents/${fundingOnly.document_id}/download`)
   await unaliased.getByText('版本 1', {exact: true}).waitFor()
-  await verifyCosts(page.locator('.application-layout'))
+  await verifyDraft(page.locator('.application-layout'))
   assert.deepEqual(writes.map(({path}) => path), [`/chats/${chatId}/research-jobs/${previewJob.job_id}/save`])
 }))
 

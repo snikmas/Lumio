@@ -26,7 +26,10 @@ from uuid import UUID
 from study_abroad.application import preparation
 from study_abroad.application.errors import ApplicationStorageError, DraftConflict, WorkflowConflict
 from study_abroad.application.preparation_contracts import PreparationResult
-from study_abroad.application.preparation_inspection import prepare_programme
+from study_abroad.application.preparation_inspection import (
+    has_requested_intake_evidence_task,
+    prepare_programme,
+)
 from study_abroad.application.source_dates import source_timezone
 from study_abroad.application.target_resolution import (
     CORE_FIELDS,
@@ -501,12 +504,19 @@ class WorkflowService:
         )
         status.blockers = list(dict.fromkeys([*status.blockers, *readiness.blockers]))
         status.unknowns = list(dict.fromkeys([*status.unknowns, *readiness.unknowns]))
+        next_action = app.draft.next_action
+        owner = "applicant"
+        reason = "Derived from the durable preparation state."
         if state.paused:
             description = "Resume this paused application before starting preparation work."
         elif state.refresh_error:
             description = (
                 "Recheck the official source or provide an allowed excerpt for human review."
             )
+        elif not unresolved_target and has_requested_intake_evidence_task(app.draft):
+            description = next_action.description
+            owner = next_action.owner
+            reason = next_action.reason
         elif not app.draft.target.has_core_identity or unresolved_target:
             description = (
                 "Resolve the consequential target choice before route-specific preparation."
@@ -520,8 +530,8 @@ class WorkflowService:
         status.next_action = NextAction(
             action_id=app.draft.next_action.action_id,
             description=description,
-            owner="applicant",
-            reason="Derived from the durable preparation state.",
+            owner=owner,
+            reason=reason,
             blocker=status.blockers[0] if status.blockers else None,
         )
         return status
@@ -1067,6 +1077,7 @@ class WorkflowService:
                 )
             if requirement.evidence_state != EvidenceState.SUPPORTED:
                 blockers.append(f"Requirement evidence needs review: {requirement.text}")
+                continue
             if str(requirement.requirement_id) not in state.confirmations:
                 blockers.append(f"Applicant fulfilment is unconfirmed: {requirement.text}")
             confirmation = state.confirmations.get(str(requirement.requirement_id))

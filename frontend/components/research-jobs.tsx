@@ -136,6 +136,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
   const answerInactive = w.chat?.workflow_selection_required || w.chat?.workflow_summary?.workflow_id !== job.workflow_id
   const answerBlocked = blocked || syncing || answerInactive
   const canRetry = job.allowed_actions.includes('retry')
+  const canRevalidateIntake = canRetry && job.error_code === 'source_intake_mismatch'
   const canSave = job.allowed_actions.includes('save')
   // An exact retained job may outlive the bounded workflow list. Selecting
   // it explicitly makes its summary available as the active workflow.
@@ -165,10 +166,10 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
     {job.state === 'interrupted' && <p className="connection-notice">已完成的阶段仍保留。确认重试后才会继续，不会自动重新发送请求。</p>}
     {job.state === 'cancelled' && <p className="section-description">后续研究已停止。已经发送的请求可能仍在结束，结果不会自动保存为申请。</p>}
     {(job.failure || job.error_code) && <p className="connection-notice">{job.failure?.message || job.error_code}</p>}
-    {job.state === 'failed' && <p className="section-description">
+    {job.state === 'failed' && (canRevalidateIntake ? <p className="section-description">可以用这次已保留的官方来源重新核对入学年份。</p> : <p className="section-description">
       {job.request.source_url ? '先核对上方的官方项目链接。' : '先从大学的官方目录核对该项目。'}
       {job.allowed_actions.includes('retry') ? '确认来源可用后，可明确重试研究。' : '如果找到可用的官方链接，可手动开始准备。'}
-    </p>}
+    </p>)}
     {cancelError && <p className="connection-notice" role="alert">{cancelError}</p>}
     {conflict && <div className="connection-notice" role="alert"><p>对话或研究已更新。请核对最新内容，再确认一次。</p><button className="outline-button" disabled={w.busy} onClick={() => {reload(); void w.refresh()}}>重新读取对话和研究</button></div>}
     {canReview && syncing && (clarification || canSave || canRetry) && !selectWorkflow && <p className="section-description" role="status">正在同步对话和研究进度…</p>}
@@ -181,7 +182,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
     {job.preview?.draft && <DraftDetails draft={job.preview.draft}/>}
     <div className="action-row">
       {!applicationId && job.allowed_actions.includes('cancel') && <button className="outline-button" disabled={cancelling} onClick={() => void cancel()}>{cancelling ? '正在取消…' : '取消这次研究'}</button>}
-      {canReview && canRetry && <button className="outline-button" disabled={blocked || syncing} onClick={() => void w.researchAction('retry', job)}>明确重试研究</button>}
+      {canReview && canRetry && <button className="outline-button" disabled={blocked || syncing} onClick={() => void w.researchAction('retry', job)}>{canRevalidateIntake ? '用已保留的证据重新核对' : '明确重试研究'}</button>}
       {canReview && canSave && <button className="primary-button" disabled={blocked || syncing || !job.result_ref} onClick={() => void w.researchAction('save', job, {workflow_revision: job.workflow_revision, result_ref: job.result_ref})}>确认保存申请</button>}
       {applicationId && <button className="outline-button" onClick={() => openApplication(applicationId)}>查看已保存的申请</button>}
     </div>

@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from study_abroad.application.errors import (
     ApplicationNotFound,
+    ApplicationStorageBusy,
     ApplicationStorageError,
     RecordNotFound,
     WorkflowConflict,
@@ -17,6 +18,7 @@ from study_abroad.application.errors import (
 from study_abroad.domain.models import Application, ApplicationDraft
 from study_abroad.domain.workflow import PreparationRecord, utcnow
 from study_abroad.infrastructure.persistence.applications import _to_application
+from study_abroad.infrastructure.persistence.database import sqlite_storage_busy
 from study_abroad.infrastructure.persistence.mapping import draft_to_row
 from study_abroad.infrastructure.persistence.models import (
     ApplicationRow,
@@ -163,7 +165,9 @@ class SQLiteWorkflowRepository:
             with Session(self.engine.execution_options(sqlite_immediate=write)) as session:
                 with session.begin():
                     yield WorkflowTransaction(session)
-        except SQLAlchemyError:
+        except SQLAlchemyError as error:
+            if sqlite_storage_busy(error):
+                raise ApplicationStorageBusy("Application storage is temporarily busy.") from None
             message = (
                 "Workflow transaction failed; no success recorded."
                 if write

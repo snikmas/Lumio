@@ -333,7 +333,7 @@ class PreparationTasks:
                 candidate.result.draft.target.intake is None
                 or resolved.intake is None
                 or intake_evidence_relation(candidate.result.draft.target.intake, resolved.intake)
-                != "unestablished"
+                not in {"unestablished", "established"}
             ):
                 return False
             if workflow.request.application_id and (

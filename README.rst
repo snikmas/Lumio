@@ -3,8 +3,9 @@
 
 知渡 is a local study-abroad preparation workspace. Browse a sourced catalogue,
 save programmes and funding options, and keep preparation checklists, documents
-and writing revisions in one Linux workspace. This walkthrough uses synthetic
-application data and needs no model account.
+and writing revisions in one Linux workspace. The demo below uses synthetic
+application data and needs no model account. For your own programme, see
+“Prepare with live university sources” below.
 
 Install and open the demo
 -------------------------
@@ -66,6 +67,39 @@ Prepare a synthetic Manchester BSc application
 5. Open **我的申请**, or click **查看已保存的申请**, and reopen the BSc
    preparation. The MSc and the award are still in **收藏**.
 
+Prepare with live university sources
+------------------------------------
+
+After setup, start a separate workspace for your own preparation. The following
+example uses the Southampton course site and the existing Codex subscription
+provider. It requires an authorized local Codex sign-in and internet access.
+Open the printed local URL.
+
+.. code-block:: sh
+
+   python3 scripts/lumio.py run --workspace ./my-applications --provider codex-subscription-sol --source-host www.southampton.ac.uk
+
+1. In **探索**, open the university and programme. Check the degree, intake,
+   fees and funding conditions. The catalogue shows when its sources were
+   checked. **收藏** bookmarks the entry.
+2. Open the preparation panel, create or select your chat, and review the
+   cloud-context consent for that chat. Start research only after checking the
+   programme URL and desired intake. Keep Lumio running while the job works.
+3. Open the result in **项目研究**. Check the official sources and any
+   unresolved requirements. **确认保存申请** creates a local preparation.
+   You can reopen it from **我的申请**, link a document and record a next action.
+   The university's own portal handles submission.
+4. If an official page denies access, the job retains the failure. Check the
+   link yourself. If you have another official page for this programme, you can
+   start a separate inspection from **已有官方项目链接？手动准备**. Review the
+   new result and its intake before saving. An unsupported intake can stay open.
+
+For another university, use its exact official host with ``--source-host``.
+Repeat the flag for an official department or handbook host you need.
+A source host grants permission to attempt a fetch. It cannot guarantee access
+or confirm that a page applies to a particular applicant. Reopen a live
+workspace with the same launcher command and source hosts.
+
 Stop, restart and recover
 -------------------------
 
@@ -89,7 +123,8 @@ supports exclusive directory rename.
    python3 scripts/lumio.py run --workspace ./judge-restored --provider fixture --fixtures-dir tests/fixtures/programmes
 
 Reopen **收藏** and **我的申请** in the restored workspace. Backups can contain
-application data and original documents. Keep them private.
+application data, chat and original documents. The ZIP is unencrypted. Store
+it in a private location, preferably on encrypted storage.
 
 See the `local research worker guide <docs/research-jobs.md>`_ for offline
 queue controls and retaining a queued job across a move.

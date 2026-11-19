@@ -550,7 +550,7 @@ for (const pinned of [false, true]) {
 }
 
 
-test('first-use prompts explain general scope and prepare an editable draft before consent', options, async () => {
+test('a first-use starter sends after cloud consent without using the composer', options, async () => {
   await withAssistant(async (page, api) => {
     await page.goto('/')
     await openAssistant(page)
@@ -558,16 +558,47 @@ test('first-use prompts explain general scope and prepare an editable draft befo
     await panel.getByRole('heading', {name: '你好，我是小渡', exact: true}).waitFor()
     await panel.getByText('通用咨询', {exact: true}).waitFor()
     await panel.getByText('可以聊选校与申请规划。要处理具体申请，请先明确选择目标。', {exact: true}).waitFor()
-    const writes = observeWrites(page)
-    await button(panel, '帮我规划选校').click()
-    assert.equal(await input(page).inputValue(), '我想规划留学申请，请先问我需要了解哪些背景信息。')
-    assert.equal(await input(page).evaluate(element => element === document.activeElement), true)
-    assert.deepEqual(writes, [], 'a live starter only drafts text; it never sends or grants consent')
     assert.equal(await selectedChat(page), null)
     assert.equal(await panel.getByText('新对话默认模型', {exact: true}).isVisible(), false)
-    await panel.locator('summary').filter({hasText: '模型与授权'}).click()
+    const modelMenu = panel.locator('summary').filter({hasText: '模型与授权'})
+    await modelMenu.click()
     await panel.getByText('新对话默认模型', {exact: true}).waitFor()
-    assert.deepEqual(await callsFor(api, await input(page).inputValue()), [])
+
+    const question = '我想规划留学申请，请先问我需要了解哪些背景信息。'
+    const writes = observeWrites(page)
+    await button(panel, '帮我规划选校').click()
+    await approve(page).waitFor()
+    assert.equal(await modelMenu.evaluate(summary => summary.parentElement.open), false)
+    assert.equal(await input(page).inputValue(), '')
+    assert.deepEqual(writes.map(write => write.path), ['/api/chats'])
+    assert.deepEqual(await callsFor(api, question), [])
+
+    await approve(page).click()
+    await assertOneTurn(page, api, question)
+  })
+})
+
+test('an authorized chat sends a starter immediately and keeps a separate draft', options, async () => {
+  await withAssistant(async (page, api) => {
+    const {session_id: id, route} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic authorized chat'})
+    await grant(api, id)
+    await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
+    await page.goto('/')
+    await openAssistant(page)
+
+    const draft = prompt('unsent draft')
+    const question = '我还没有选定项目，想先了解申请材料通常有哪些，以及哪些要求必须按项目核实。'
+    const writes = observeWrites(page)
+    await input(page).fill(draft)
+    await button(assistant(page), '我需要准备哪些材料？').click()
+    await submitted(page, question).waitFor()
+    await answer(page).waitFor()
+
+    assert.equal(await input(page).inputValue(), draft)
+    assert.equal(await selectedChat(page), id)
+    assert.deepEqual(writes.map(write => write.path), [`/api/chats/${id}/actions`])
+    assert.deepEqual(await callsFor(api, question), [{message: question, route}])
+    assert.deepEqual(await callsFor(api, draft), [])
   })
 })
 

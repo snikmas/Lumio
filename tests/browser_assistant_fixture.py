@@ -54,7 +54,13 @@ class AssistantBrowserModel(FixtureChatModel):
         text = next(
             message.content for message in reversed(messages) if isinstance(message, HumanMessage)
         )
-        if not isinstance(text, str) or not text.startswith("Synthetic "):
+        starter_prompts = {
+            "我想规划留学申请，请先问我需要了解哪些背景信息。",
+            "我还没有选定项目，想先了解申请材料通常有哪些，以及哪些要求必须按项目核实。",
+        }
+        if not isinstance(text, str) or (
+            not text.startswith("Synthetic ") and text not in starter_prompts
+        ):
             raise AssertionError("Only synthetic assistant acceptance requests are permitted.")
         self.calls.record(text, self.recorded_route)
         failures = {

@@ -194,7 +194,7 @@
 
 .profile {
   width: min(100%, 60rem);
-  margin-inline: 0 auto;
+  margin-inline: auto;
 }
 
 .form fieldset,

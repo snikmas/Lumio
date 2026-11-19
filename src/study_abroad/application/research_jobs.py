@@ -20,6 +20,7 @@ from sqlalchemy import select
 
 from study_abroad.application.errors import (
     ApplicationNotFound,
+    ApplicationStorageBusy,
     ApplicationStorageError,
     SourceNotFound,
     WorkflowConflict,
@@ -986,8 +987,8 @@ class ResearchJobs:
         with self.worker_lock():
             return self._run_once_locked()
 
-    def _run_once_locked(self, *, on_running=None):
-        """Internal worker loop; caller must hold the workspace process lock."""
+    def _claim_next(self):
+        """Recover and claim before any provider work; failed transactions roll back."""
         self._recover()
         with self.repository.transaction() as tx:
             row = tx.session.scalar(
@@ -997,7 +998,7 @@ class ResearchJobs:
                 .limit(1)
             )
             if row is None:
-                return {"ok": True, "data": {"idle": True}}
+                return None
             try:
                 job = self._load(tx, row.job_id)
             except PreparationWorkflowError:
@@ -1007,6 +1008,31 @@ class ResearchJobs:
                 )
             job.state, job.owner_token, job.started_at = "running", uuid4(), now()
             self._put(tx, job)
+        return job
+
+    def _poll_storage_operation(self, operation, *, poll_retry_wait=None, on_poll_retry=None):
+        """Bound contention recovery to operations that precede provider dispatch."""
+        for attempt in range(3):
+            try:
+                return operation()
+            except ApplicationStorageBusy:
+                if poll_retry_wait is None or attempt == 2:
+                    raise
+                if on_poll_retry is not None:
+                    on_poll_retry(attempt + 1)
+                poll_retry_wait(1 + attempt)
+                if self.shutdown_requested:
+                    return None
+
+    def _run_once_locked(self, *, on_running=None, poll_retry_wait=None, on_poll_retry=None):
+        """Retry only pre-dispatch contention, never in-flight provider work."""
+        job = self._poll_storage_operation(
+            self._claim_next, poll_retry_wait=poll_retry_wait, on_poll_retry=on_poll_retry
+        )
+        if job is None:
+            return {"ok": True, "data": {"idle": True}}
+        if isinstance(job, dict):
+            return job
         if on_running is not None:
             on_running()
         return self._execute(job)

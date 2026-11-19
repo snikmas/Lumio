@@ -69,6 +69,20 @@ def _supervised_status(state, code=None):
     print(json.dumps(event), flush=True)
 
 
+def _poll_retry(attempt):
+    print(
+        json.dumps(
+            {
+                "research_worker": "waiting",
+                "error_code": "storage_busy",
+                "retry": attempt,
+                "max_retries": 2,
+            }
+        ),
+        flush=True,
+    )
+
+
 def run_research_jobs(args):
     fixtures = getattr(args, "fixtures", None)
     if fixtures is None:
@@ -100,7 +114,11 @@ def run_research_jobs(args):
         try:
             # Hold one ownership lock across polling as well as execution.
             with jobs.worker_lock():
-                jobs._recover()
+                jobs._poll_storage_operation(
+                    jobs._recover, poll_retry_wait=stop.wait, on_poll_retry=_poll_retry
+                )
+                if stop.is_set():
+                    return
                 if ready_fd is not None:
                     os.write(ready_fd, b"ready\n")
                     os.close(ready_fd)
@@ -108,10 +126,14 @@ def run_research_jobs(args):
                 while not stop.is_set():
                     if supervised:
                         result = jobs._run_once_locked(
-                            on_running=lambda: _supervised_status("running")
+                            on_running=lambda: _supervised_status("running"),
+                            poll_retry_wait=stop.wait,
+                            on_poll_retry=_poll_retry,
                         )
                     else:
-                        result = jobs._run_once_locked()
+                        result = jobs._run_once_locked(
+                            poll_retry_wait=stop.wait, on_poll_retry=_poll_retry
+                        )
                     data = result.get("data", {})
                     if not supervised:
                         print(json.dumps(result, ensure_ascii=False), flush=True)

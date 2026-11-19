@@ -8,13 +8,14 @@ from alembic.util.exc import CommandError
 from sqlalchemy.exc import SQLAlchemyError
 
 from study_abroad.agent.tools import build_tools
-from study_abroad.application.errors import ApplicationStorageError
+from study_abroad.application.errors import ApplicationStorageBusy, ApplicationStorageError
 from study_abroad.application.programme_inspection import LiveProgrammeInspectionService
 from study_abroad.domain.models import ApplicationDraft
 from study_abroad.infrastructure.persistence.applications import SQLiteApplicationRepository
 from study_abroad.infrastructure.persistence.database import (
     create_sqlite_engine,
     initialize_database,
+    sqlite_storage_busy,
 )
 from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 
@@ -42,7 +43,9 @@ class WorkspaceApplications:
                 raise ApplicationStorageError("No workspace database exists at the selected path.")
             initialize_database(self.path, require_existing=not initialize)
             engine = create_sqlite_engine(self.path)
-        except (OSError, SQLAlchemyError, CommandError, ValueError):
+        except (OSError, SQLAlchemyError, CommandError, ValueError) as error:
+            if sqlite_storage_busy(error):
+                raise ApplicationStorageBusy("Application storage is temporarily busy.") from None
             raise ApplicationStorageError("Application storage could not be opened.") from None
         try:
             yield SQLiteApplicationRepository(engine)

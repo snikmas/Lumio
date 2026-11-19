@@ -165,8 +165,8 @@ function DeadlinePreferences({settings, pending, save, clearError}: {
   save: (settings: Partial<DeadlineSettings>) => Promise<boolean>
   clearError: () => void
 }) {
-  const [draft, setDraft] = useState<Partial<DeadlineSettings>>({})
-  const [quiet, setQuiet] = useState<boolean | null>(null)
+  const [draft, setDraft] = useState<Partial<Pick<DeadlineSettings, 'timezone' | 'urgent_override'>>>({})
+  const [quiet, setQuiet] = useState<{enabled: boolean; start: string; end: string} | null>(null)
   const [feedback, setFeedback] = useState('')
   const [invalidZone, setInvalidZone] = useState(false)
   const [invalidHours, setInvalidHours] = useState(false)
@@ -174,41 +174,56 @@ function DeadlinePreferences({settings, pending, save, clearError}: {
   const end = useRef<HTMLInputElement>(null)
   const [zones] = useState(() => Intl.supportedValuesOf('timeZone'))
   const value = {...settings, ...draft}
-  const quietEnabled = quiet ?? settings.quiet_hours_start !== null
-  const startValue = value.quiet_hours_start ?? '22:00'
-  const endValue = value.quiet_hours_end ?? '07:00'
+  const quietValue = quiet ?? {
+    enabled: settings.quiet_hours_start !== null,
+    start: settings.quiet_hours_start ?? '22:00',
+    end: settings.quiet_hours_end ?? '07:00',
+  }
 
-  function edit(patch: Partial<DeadlineSettings>) {
-    setDraft(current => ({...current, ...patch}))
+  function clearFeedback() {
     setFeedback('')
     setInvalidHours(false)
     clearError()
+  }
+
+  function edit(patch: typeof draft) {
+    setDraft(current => ({...current, ...patch}))
+    clearFeedback()
+  }
+
+  function editQuiet(patch: Partial<typeof quietValue>) {
+    setQuiet({...quietValue, ...patch})
+    clearFeedback()
   }
 
   return <form className={styles.form} aria-label="提醒设置" onSubmit={async event => {
     event.preventDefault()
     if (pending) return
     setFeedback('')
-    const timezone = value.timezone.trim()
-    try {
-      // A fixed offset is not an IANA time zone.
-      if (/^[+-]/.test(timezone)) throw new RangeError()
-      new Intl.DateTimeFormat('zh-CN', {timeZone: timezone})
-    } catch {
-      setInvalidZone(true)
-      zone.current?.focus()
-      return
+    const next: Partial<DeadlineSettings> = {...draft}
+    if (draft.timezone !== undefined) {
+      const timezone = draft.timezone.trim()
+      try {
+        // A fixed offset is not an IANA time zone.
+        if (/^[+-]/.test(timezone)) throw new RangeError()
+        new Intl.DateTimeFormat('zh-CN', {timeZone: timezone})
+      } catch {
+        setInvalidZone(true)
+        zone.current?.focus()
+        return
+      }
+      next.timezone = timezone
     }
-    if (quietEnabled && startValue === endValue) {
-      setInvalidHours(true)
-      end.current?.focus()
-      return
+    if (quiet) {
+      if (quiet.enabled && quiet.start === quiet.end) {
+        setInvalidHours(true)
+        end.current?.focus()
+        return
+      }
+      next.quiet_hours_start = quiet.enabled ? quiet.start : null
+      next.quiet_hours_end = quiet.enabled ? quiet.end : null
     }
-    const next = {
-      ...draft, timezone,
-      quiet_hours_start: quietEnabled ? startValue : null,
-      quiet_hours_end: quietEnabled ? endValue : null,
-    }
+    if (Object.keys(next).length === 0) return
     if (await save(next)) {
       setDraft({})
       setQuiet(null)
@@ -229,18 +244,14 @@ function DeadlinePreferences({settings, pending, save, clearError}: {
       }}>使用设备时区</button>
     </div>
     {invalidZone && <p id="deadline-timezone-error" role="alert">请选择有效的时区，例如 Asia/Shanghai。</p>}
-    <label className={styles.check}><input type="checkbox" checked={quietEnabled} disabled={pending} onChange={event => {
-      setQuiet(event.target.checked)
-      setFeedback('')
-      setInvalidHours(false)
-      clearError()
-    }}/>启用免打扰时段</label>
-    {quietEnabled && <div className={styles.times}>
-      <label>开始时间<input type="time" required value={startValue} disabled={pending}
-        onChange={event => edit({quiet_hours_start: event.target.value})}/></label>
-      <label>结束时间<input ref={end} type="time" required value={endValue} disabled={pending}
+    <label className={styles.check}><input type="checkbox" checked={quietValue.enabled} disabled={pending}
+      onChange={event => editQuiet({enabled: event.target.checked})}/>启用免打扰时段</label>
+    {quietValue.enabled && <div className={styles.times}>
+      <label>开始时间<input type="time" required value={quietValue.start} disabled={pending}
+        onChange={event => editQuiet({start: event.target.value})}/></label>
+      <label>结束时间<input ref={end} type="time" required value={quietValue.end} disabled={pending}
         aria-invalid={invalidHours || undefined} aria-describedby={invalidHours ? 'deadline-quiet-error' : undefined}
-        onChange={event => edit({quiet_hours_end: event.target.value})}/></label>
+        onChange={event => editQuiet({end: event.target.value})}/></label>
     </div>}
     {invalidHours && <p id="deadline-quiet-error" role="alert">开始时间和结束时间必须不同。</p>}
     <label className={styles.check}><input type="checkbox" checked={value.urgent_override} disabled={pending}

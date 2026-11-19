@@ -124,17 +124,28 @@ test('university breadth, funding classification and comparison use current cata
  assert.equal(await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).inputValue(),'University of Toronto')
 }))
 
-test('preference receipt reviews and sends explicit confirmation without exposing opaque command', {timeout:45000},async()=>run(async page=>{
+test('preference receipt submits the displayed proposal directly to the host', {timeout:45000},async()=>run(async page=>{
  const chat=(await request(page,'/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic preference UI'})).data
  const token='abcdef1234567890abcd',command=`confirm preference ${token}`
- let submitted=false,commandSeen=false
+ let submitted=false
  // Presentation/dispatch fixture; persistence and consent are covered by backend graph tests.
  await page.route(`**/api/chats/${chat.session_id}`,async route=>{
   const response=await route.fetch(),body=await response.json()
-  if(!submitted)body.data.messages=[{id:'ui-user',role:'human',text:'Please remember Canada'},{id:'ui-proposal',role:'tool',name:'update_preferences',text:JSON.stringify({ok:true,data:{saved:false,proposal:{token,operation:'update_preferences',patch:{destinations:['Canada']},expected_version:0,confirmation:command}}})}]
+  body.data.messages=[
+   {id:'ui-user',role:'human',text:'Please remember Canada'},
+   {id:'ui-proposal',role:'tool',name:'update_preferences',preference_review_status:submitted?'confirmed':'pending',text:JSON.stringify({ok:true,data:{saved:false,proposal:{token,operation:'update_preferences',patch:{destinations:['Canada']},expected_version:0,confirmation:command}}})},
+   ...(submitted?[{id:'ui-receipt',role:'ai',text:'偏好已更新。'}]:[]),
+  ]
   await route.fulfill({json:body})
  })
- await page.route(`**/api/chats/${chat.session_id}/actions`,async route=>{const body=route.request().postDataJSON();if(body.operation==='message'){commandSeen=body.message===command;submitted=true}await route.continue()})
+ await page.route(`**/api/chats/${chat.session_id}/actions`,async route=>{
+  const body=route.request().postDataJSON()
+  assert.equal(body.operation,'confirm_preference')
+  assert.deepEqual(body.arguments,{token,proposal_message_id:'ui-proposal'})
+  assert.equal(body.message,undefined)
+  submitted=true
+  await route.fulfill({json:{ok:true,data:{status:'confirmed',version:1}}})
+ })
  await page.reload();await chooseChat(page,chat.session_id)
  const receipt=page.getByRole('region',{name:'确认偏好变更'})
  await receipt.getByText('Canada',{exact:true}).waitFor()
@@ -142,9 +153,40 @@ test('preference receipt reviews and sends explicit confirmation without exposin
  const refreshed=page.waitForResponse(r=>r.url().endsWith(`/chats/${chat.session_id}`)&&submitted)
  await receipt.getByRole('button',{name:'确认保存偏好'}).click()
  await refreshed
- assert.equal(commandSeen,true)
- await page.getByText('确认保存偏好变更',{exact:true}).waitFor()
+ assert.equal(submitted,true)
+ await page.getByText('偏好已更新。',{exact:true}).waitFor()
  assert.equal(await page.getByRole('button',{name:'确认保存偏好'}).count(),0)
+}))
+
+test('programme opener sends a one-question reference and renders retained evidence', {timeout:60000},async()=>run(async page=>{
+ const {data:catalogue}=await request(page,'/catalogue?limit=100')
+ const item=catalogue.entries.find(row=>row.name==='MSc Advanced Computer Science'&&row.target.institution==='The University of Manchester')
+ assert.ok(item)
+ await nav(page,'探索')
+ await page.getByRole('button',{name:'项目与资助',exact:true}).click()
+ await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill(item.name)
+ const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:item.name,exact:true})})
+ await row.getByRole('button',{name:'查看详情'}).click()
+ await page.getByRole('button',{name:'打开助手',exact:true}).click()
+ const assistant=page.locator('#agent-chat-panel')
+ const compose=assistant.getByRole('textbox',{name:'给小渡发送消息'})
+ const dispatch=page.waitForRequest(req=>req.method()==='POST'&&/\/chats\/[^/]+\/actions$/.test(req.url()))
+ await compose.fill('这个项目的要求是什么？')
+ await assistant.getByRole('button',{name:'发送消息',exact:true}).click()
+ const call=(await dispatch).postDataJSON()
+ assert.deepEqual(call.catalogue_reference,{opportunity_id:item.opportunity_id,filters:{query:item.name}})
+ const sources=assistant.getByText(/本次回答查阅的来源/).locator('..')
+ await sources.locator('summary').click()
+ await sources.getByText(/IELTS/).first().waitFor()
+ await sources.getByText(/核对日期/).first().waitFor()
+ await sources.getByText(/适用范围/).first().waitFor()
+ assert.equal(await sources.getByRole('link',{name:'打开原始来源'}).first().getAttribute('href'),item.evidence[0].url)
+ await assistant.getByRole('button',{name:'收起 小渡 助手',exact:true}).click()
+ await page.getByRole('button',{name:'问小渡',exact:true}).click()
+ const general=page.waitForRequest(req=>req.method()==='POST'&&/\/chats\/[^/]+\/actions$/.test(req.url()))
+ await compose.fill('如何开始准备申请？')
+ await assistant.getByRole('button',{name:'发送消息',exact:true}).click()
+ assert.equal((await general).postDataJSON().catalogue_reference,undefined)
 }))
 
 test('chat catalogue write refreshes mounted discovery and confirmed preferences preserve a dirty profile', {timeout:60000,skip:process.env.JINGDONG_SCRIPTED_CHAT!=='1'},async()=>run(async page=>{

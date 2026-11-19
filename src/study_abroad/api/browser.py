@@ -23,6 +23,7 @@ from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
+from study_abroad.application.chat_reference import CatalogueReference
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
@@ -45,14 +46,30 @@ class CreateChat(Input):
 class ChatAction(Input):
     action_id: UUID
     expected_context: str = Field(pattern=r"^[a-f0-9]{64}$")
-    operation: Literal["message", "continue", "select", "preparation", "attach"]
+    operation: Literal[
+        "message",
+        "continue",
+        "select",
+        "preparation",
+        "attach",
+        "confirm_preference",
+        "dismiss_preference",
+    ]
     message: str | None = Field(default=None, min_length=1, max_length=20000)
+    catalogue_reference: CatalogueReference | None = None
     application_id: UUID | None = None
     preparation_operation: (
         Literal["start", "activate", "answer", "retry", "save", "revise", "continue", "refresh"]
         | None
     ) = None
     arguments: dict = Field(default_factory=dict)
+
+    @field_validator("arguments")
+    @classmethod
+    def validate_preference_arguments(cls, value, info):
+        if info.data.get("operation") in {"confirm_preference", "dismiss_preference"}:
+            return PreferenceReview.model_validate(value).model_dump()
+        return value
 
 
 class Consent(Input):
@@ -61,6 +78,11 @@ class Consent(Input):
     expected_route: str | None = Field(default=None, min_length=1, max_length=120)
     expected_consent_revision: int | None = Field(default=None, ge=0, le=2**63 - 1, strict=True)
     expected_context: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+
+
+class PreferenceReview(Input):
+    token: str = Field(pattern=r"^[a-f0-9]{20}$")
+    proposal_message_id: str = Field(min_length=1, max_length=128)
 
 
 class ConfirmedInput(Input):
@@ -373,6 +395,11 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     def act(identifier: UUID, body: ChatAction):
         payload = body.model_dump(mode="json")
         operation = payload.pop("operation")
+        # Omit the new optional field for unchanged request fingerprints.
+        if body.catalogue_reference is None:
+            payload.pop("catalogue_reference")
+        elif operation != "message":
+            raise ChatError("invalid_catalogue_reference", "Only messages carry catalogue context.")
         if operation == "message" and body.message is None:
             raise ChatError("invalid_message", "Supply a message.")
         if operation == "select" and body.application_id is None:
@@ -381,6 +408,8 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             if body.preparation_operation is None:
                 raise ChatError("invalid_request", "Supply a preparation operation.")
             payload["operation"] = body.preparation_operation
+        if operation in {"confirm_preference", "dismiss_preference"} and not body.arguments:
+            raise ChatError("invalid_request", "Supply the exact preference proposal.")
         return response(
             workspace.mutate(
                 str(body.action_id),
@@ -396,6 +425,15 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     @app.post("/api/chats/{identifier}/stop")
     def stop(identifier: UUID):
         # Stopping is a repeatable control and must remain reachable during a turn.
+        stopped = settings.for_chat(str(identifier)).stop_turn(str(identifier))
+        if stopped["status"] != "stopping":
+            workspace.actions.interrupt_abandoned(
+                str(identifier), operations=("message", "continue")
+            )
+        return {"ok": True, "data": {"session_id": str(identifier)}}
+
+    @app.post("/api/chats/{identifier}/cancel-work")
+    def cancel_work(identifier: UUID):
         stopped = settings.for_chat(str(identifier)).stop(str(identifier))
         if stopped["status"] != "stopping":
             workspace.actions.interrupt_abandoned(str(identifier))

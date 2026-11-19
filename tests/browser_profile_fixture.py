@@ -1,13 +1,12 @@
 """Isolated browser profile QA with real records and a deterministic assistant."""
 
 import argparse
-import json
 from collections.abc import Callable
 from pathlib import Path
 from uuid import uuid4
 
 import uvicorn
-from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 from pydantic import Field
 from test_catalogue_memory_tools import runtime
@@ -28,41 +27,18 @@ class ProfileFixtureModel(FixtureChatModel):
 
     def _generate(self, messages, **kwargs):
         latest = messages[-1]
-        if not isinstance(latest, HumanMessage):
+        if not isinstance(latest, HumanMessage) or latest.content.strip() != PREFERENCE_REQUEST:
             return super()._generate(messages, **kwargs)
-        prompt = latest.content.strip()
-        if prompt == PREFERENCE_REQUEST:
-            version = self.preference_version()
-        else:
-            previous = next(
-                (
-                    message
-                    for message in reversed(messages[:-1])
-                    if isinstance(message, (ToolMessage, HumanMessage))
-                ),
-                None,
-            )
-            if not isinstance(previous, ToolMessage) or previous.name != "update_preferences":
-                return super()._generate(messages, **kwargs)
-            proposal = json.loads(previous.content).get("data", {}).get("proposal")
-            if (
-                not proposal
-                or proposal["patch"] != PREFERENCE_PATCH
-                or prompt
-                not in {
-                    proposal["confirmation"],
-                    "cancel preference change",
-                }
-            ):
-                return super()._generate(messages, **kwargs)
-            version = proposal["expected_version"]
 
         reply = AIMessage(
             content="",
             tool_calls=[
                 {
                     "name": "update_preferences",
-                    "args": {"patch": PREFERENCE_PATCH, "expected_version": version},
+                    "args": {
+                        "patch": PREFERENCE_PATCH,
+                        "expected_version": self.preference_version(),
+                    },
                     "id": str(uuid4()),
                 }
             ],

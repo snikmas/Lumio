@@ -5,6 +5,8 @@ import type {Workspace} from './use-workspace'
 import {api, json} from './workspace-api'
 import {normalizeOpportunity, normalizeSaved, type Catalogue, type Opportunity, type SavedItem, type University} from './catalogue'
 
+export const SOURCE_STATUS_REFRESH_MS = 30_000
+
 async function readCatalogue() {
   const catalogue = await api<Catalogue>('/catalogue?limit=100')
   let offset = catalogue.next_offset
@@ -27,7 +29,10 @@ async function readSaved() {
   return (await api<SavedItem[]>('/saved')).map(normalizeSaved)
 }
 
-export function useCatalogueRead<T>(read: () => Promise<T>) {
+export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, revisionKey}: {
+  refreshInterval?: number
+  revisionKey?: string
+} = {}) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -53,12 +58,21 @@ export function useCatalogueRead<T>(read: () => Promise<T>) {
     active.current = true
     void load()
     window.addEventListener('focus', load)
+    const loadVisible = () => {if (document.visibilityState === 'visible') void load()}
+    const timer = refreshInterval ? window.setInterval(loadVisible, refreshInterval) : undefined
+    if (refreshInterval) {
+      document.addEventListener('visibilitychange', loadVisible)
+      window.addEventListener('pageshow', loadVisible)
+    }
     return () => {
       active.current = false
       ++sequence.current
       window.removeEventListener('focus', load)
+      document.removeEventListener('visibilitychange', loadVisible)
+      window.removeEventListener('pageshow', loadVisible)
+      window.clearInterval(timer)
     }
-  }, [load])
+  }, [load, refreshInterval, revisionKey])
 
   function replace(update: (current: T | null) => T) {
     if (!active.current) return

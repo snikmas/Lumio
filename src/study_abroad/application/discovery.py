@@ -6,6 +6,16 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.catalogue_matching import (
+    country_key,
+    country_label,
+    intake_matches,
+    query_matches,
+    search_key,
+    subject_key,
+    subject_matches,
+    university_matches,
+)
 from study_abroad.application.preparation_contracts import normalize_intake
 from study_abroad.domain.workflow import Opportunity, utcnow
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
@@ -38,6 +48,7 @@ class DiscoveryService:
         *,
         q="",
         country=None,
+        countries=(),
         qualification=None,
         subject=None,
         intake=None,
@@ -48,45 +59,64 @@ class DiscoveryService:
         benefit_type=None,
     ):
         matches = []
-        needle = q.strip().casefold()
+        needle = search_key(q)
+        destination_keys = {country_key(country)} if country else set(map(country_key, countries))
         for item in self.catalogue.values():
             target, details = item.target, item.catalogue
+            if destination_keys and country_key(target.country) not in destination_keys:
+                continue
+            if qualification and target.qualification != qualification:
+                continue
+            if intake and not intake_matches(intake, target.intake):
+                continue
+            if kind and item.kind != kind:
+                continue
+            if university_id and item.university_id != university_id:
+                continue
             related_awards = (
                 [self.catalogue.get(key) for key in details.funding_ids] if details else []
             )
             related_programmes = (
                 [self.catalogue.get(key) for key in details.programme_ids] if details else []
             )
-            text = " ".join(
-                [
-                    item.name,
-                    target.institution or "",
-                    target.programme or "",
-                    target.major or "",
-                    details.subject if details else "",
-                    *[award.name for award in related_awards if award is not None],
-                ]
-            ).casefold()
-            if needle and needle not in text:
+            subjects = [
+                details.subject if details else None,
+                target.major,
+                *[
+                    programme.catalogue.subject
+                    for programme in related_programmes
+                    if programme is not None and programme.catalogue is not None
+                ],
+            ]
+            if subject and not any(subject_matches(subject, value) for value in subjects):
                 continue
-            if country and (target.country or "").casefold() != country.casefold():
-                continue
-            if qualification and target.qualification != qualification:
-                continue
-            if subject and not any(
-                subject.casefold() in value.casefold()
-                for value in [
-                    details.subject if details else "",
-                    target.major or "",
-                    *[
-                        programme.catalogue.subject
-                        for programme in related_programmes
-                        if programme is not None and programme.catalogue is not None
+            university = self.university_profiles.get(item.university_id)
+            if needle and not (
+                (
+                    university
+                    and university_matches(
+                        needle, university.name, university.name_zh, university.aliases
+                    )
+                )
+                or query_matches(
+                    needle,
+                    [
+                        item.name,
+                        target.institution,
+                        target.programme,
+                        target.campus,
+                        target.country,
+                        country_label(target.country),
+                        *subjects,
+                        *[award.name for award in related_awards if award is not None],
                     ],
-                ]
+                )
+                or country_key(needle) == country_key(target.country)
+                or (
+                    subject_key(needle) != needle
+                    and any(subject_matches(needle, value) for value in subjects)
+                )
             ):
-                continue
-            if intake and target.intake != intake:
                 continue
             funding_candidates = [
                 candidate.catalogue
@@ -101,10 +131,6 @@ class DiscoveryService:
                 and (not benefit_type or candidate.benefit_type == benefit_type)
                 for candidate in funding_candidates
             ):
-                continue
-            if kind and item.kind != kind:
-                continue
-            if university_id and item.university_id != university_id:
                 continue
             matches.append(item.model_copy(deep=True))
         return matches
@@ -144,6 +170,8 @@ class DiscoveryService:
         return list(results.values())
 
     def preparation_capability(self, opportunity_id=None):
+        from study_abroad.application.funding_preparation import reviewed_handoff
+
         runtime = self.workspace.chat
         fixture = runtime.route == "fixture"
         hosts = {host.casefold() for host in runtime.policy.get("source_hosts", [])}
@@ -152,11 +180,15 @@ class DiscoveryService:
             if opportunity_id is not None
             else list(self.catalogue.values())
         )
+        programme_only = bool(selected) and all(item.kind == "programme" for item in selected)
+        funding_checklist_available = (
+            opportunity_id is not None and reviewed_handoff(selected[0]) is not None
+        )
         # A global hint may be true only if every record is permitted. Selecting
         # the first entry here would authorize other universities by accident.
         available = (
             not fixture
-            and bool(selected)
+            and programme_only
             and all(urlsplit(str(item.target.candidate_url)).hostname in hosts for item in selected)
         )
         intake = selected[0].target.intake if opportunity_id is not None else None
@@ -166,18 +198,26 @@ class DiscoveryService:
             # A catalogue may describe a round/window in prose. Keep that source
             # label visible, but require an explicit applicant choice before use.
             preparation_intake = None
+        reason = None
+        if not available:
+            if opportunity_id is not None and not programme_only:
+                reason = "Programme research is available for programme records."
+            elif fixture:
+                reason = (
+                    "离线样例模式无法研究目录中的真实项目。"
+                    "可在「探索」的「手动准备」中试用标注的样例。"
+                )
+            elif not programme_only:
+                reason = "Select an individual programme to check its research availability."
+            else:
+                reason = "The programme's official source host is not enabled for this runtime."
         return {
             "available": available,
+            "funding_checklist_available": funding_checklist_available,
             "mode": "fixture" if fixture else "live",
             "intake": preparation_intake,
             "intake_note": intake if intake and preparation_intake is None else None,
-            "reason": None
-            if available
-            else (
-                "离线样例模式无法研究目录中的真实项目。可在「探索」的「手动准备」中试用标注的样例。"
-                if fixture
-                else "The programme's official source host is not enabled for this runtime."
-            ),
+            "reason": reason,
         }
 
     def stale(self, item):

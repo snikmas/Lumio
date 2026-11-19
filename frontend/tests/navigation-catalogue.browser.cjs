@@ -274,12 +274,21 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
     assert.equal(await requirements.getAttribute('aria-selected'), 'true')
     const guidePanel = page.getByRole('tabpanel', {name: '查要求', exact: true})
     await guidePanel.getByText(secondApplication.application.draft.target.programme, {exact: false}).waitFor()
+    const planResponse = status => page.waitForResponse(response =>
+      response.url() === `${origin}/api/plan` && response.request().method() === 'GET' && response.status() === status)
     fixture.failing.add('/plan')
+    const failedRead = planResponse(503)
     await button(guidePanel, '查看下一步').click()
-    const failed = page.getByRole('alert').filter({hasText: '合成读取失败'})
+    await failedRead
+    const failed = main(page, '申请').getByRole('alert').filter({hasText: '暂时无法读取最新计划。'})
     await failed.waitFor()
+    assert.equal(await selectedApplication(page), currentId)
+    assert.equal(await button(tabs, '计划与下一步').getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.locator('.plan-row').count(), 0)
     fixture.failing.delete('/plan')
+    const retriedRead = planResponse(200)
     await button(failed, '重新读取计划').click()
+    await retriedRead
     await requireCurrentPlan()
     const planRow = page.locator('.plan-row').filter({hasText: firstApplication.application.draft.target.programme})
     await planRow.waitFor()
@@ -290,6 +299,50 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
     assert.equal(await selectedApplication(page), firstApplication.application.application_id)
     assert.equal(await button(tabs, '申请记录').getAttribute('aria-pressed'), 'true')
   }, {'jingdong-application-id': currentId})
+})
+
+test('Research fixture projects the inactive preview and binds its save to the current chat context', async () => {
+  const fixture = workspaceFixture({activeJob: blockedJob})
+  const chatPath = `/chats/${chatId}`
+  const jobPath = `${chatPath}/research-jobs/${previewJob.job_id}`
+  const api = (path, payload) => fixture.handle({
+    request: () => ({
+      url: () => `http://127.0.0.1/api${path}`,
+      method: () => payload ? 'POST' : 'GET',
+      postDataJSON: () => payload ?? null,
+    }),
+    fulfill: ({json}) => {
+      assert.equal(json.ok, true)
+      return json.data
+    },
+  })
+
+  const before = await api(chatPath)
+  assert.equal(before.active_workflow_id, blockedJob.workflow_id)
+  assert.equal(before.workflow_summary.workflow_id, blockedJob.workflow_id)
+  const secondary = before.workflows.find(workflow => workflow.workflow_id === previewJob.workflow_id)
+  assert.equal(secondary.active, false)
+  assert.equal(secondary.phase, previewJob.workflow_phase)
+  assert.equal(secondary.workflow_revision, previewJob.current_workflow_revision)
+  assert.deepEqual(secondary.progress.allowed_actions, ['show', 'activate'])
+  assert.deepEqual((await api(jobPath)).allowed_actions, ['show', 'save'])
+  const {jobs} = await api(`${chatPath}/research-jobs`)
+  assert.ok(jobs.every(job => !('preview' in job)))
+  assert.match(before.context_revision, /^[a-f0-9]{64}$/)
+
+  const payload = {action_id: previewJob.job_id, expected_context: before.context_revision,
+    expected_attempt: previewJob.attempts, workflow_revision: previewJob.workflow_revision, result_ref: previewJob.result_ref}
+  await assert.rejects(api(`${jobPath}/save`, {...payload, expected_context: '0'.repeat(64)}), {code: 'ERR_ASSERTION'})
+  assert.deepEqual(await api('/applications'), [])
+  const saved = await api(`${jobPath}/save`, payload)
+  const after = await api(chatPath)
+  assert.equal(after.active_workflow_id, previewJob.workflow_id)
+  assert.equal(after.workflow_binding_revision, before.workflow_binding_revision + 1)
+  assert.equal(after.selected_application_id, saved.application_id)
+  assert.equal(after.workflow_summary.workflow_revision, saved.current_workflow_revision)
+  assert.equal(saved.workflow_revision, previewJob.workflow_revision)
+  assert.notEqual(after.context_revision, before.context_revision)
+  assert.deepEqual(saved.allowed_actions, ['show'])
 })
 
 test('Blocked and preview research stay outside Plan until the student explicitly saves a preview', options, async () => {
@@ -318,7 +371,10 @@ test('Blocked and preview research stay outside Plan until the student explicitl
     assert.equal(await selectedApplication(page), null)
 
     await side(page, '探索').click()
-    await button(preview, '确认保存申请').click()
+    const confirmSave = button(preview, '确认保存申请')
+    await confirmSave.and(preview.locator('button:enabled')).waitFor()
+    assert.equal(fixture.requests.some(({method}) => method !== 'GET'), false, 'Selecting a secondary preview must not activate or save it')
+    await confirmSave.click()
     await preview.getByText('已保存申请', {exact: true}).waitFor()
     await button(preview, '查看已保存的申请').click()
     await heading(page, recordTitle(previewApplication)).waitFor()
@@ -331,6 +387,7 @@ test('Blocked and preview research stay outside Plan until the student explicitl
     await research.selectOption(retainedPreviewJob.job_id)
     const historical = page.locator(`[data-job-id="${retainedPreviewJob.job_id}"]`)
     await historical.getByText('历史研究预览', {exact: true}).waitFor()
+    assert.equal(await button(historical, '确认保存申请').count(), 0)
     assert.equal(await button(historical, '查看已保存的申请').count(), 0)
     assert.deepEqual(fixture.requests.filter(({method}) => method !== 'GET').map(({method, path}) => [method, path]), [
       ['POST', `/chats/${chatId}/research-jobs/${previewJob.job_id}/save`],

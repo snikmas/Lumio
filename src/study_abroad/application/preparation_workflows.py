@@ -200,7 +200,7 @@ def control_arguments_error() -> PreparationError:
             "and only revise accepts request. Refresh accepts no request and cannot "
             "change a completed task. For an unsaved fresh recheck of a saved application, "
             "use inspect_programme with its explicit application_id and refresh=true; "
-            "save_application updates that record only after an explicit save request. "
+            "Use the direct Save control to apply a reviewed preview to that record. "
             "List/show/activate never research or save."
         ),
     )

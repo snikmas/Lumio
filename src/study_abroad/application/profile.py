@@ -1,6 +1,7 @@
 """Manual profile operations and explicit, version-checked application reuse."""
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.catalogue_matching import COUNTRY_KEYS, SUBJECT_KEYS, search_key
 from study_abroad.domain.profile import (
     STRUCTURED_FIELDS,
     ApplicationProfileSnapshot,
@@ -22,6 +23,7 @@ PREFERENCE_PAIRS = {
 PROFILE_FACT_KEYS = {
     f"profile.{key}" for key in ProfileFields.model_fields if key not in PREFERENCE_PAIRS
 }
+CATALOGUE_PREFERENCES = {"destinations", "degree_goal", "subject_goal", "intake_goal", "budget"}
 
 
 def preference_label(key, choice):
@@ -135,25 +137,52 @@ class BrowserProfile:
             store_profile(tx, profile)
             return self._view(profile, tx)
 
-    def preferences(self, fields=None):
-        """Read only requested confirmed preferences, without private facts or originals."""
-        selected = PREFERENCE_FIELDS if fields is None else set(fields)
-        if not selected <= PREFERENCE_FIELDS:
-            raise ChatError("invalid_preference", "Only reusable study preferences are available.")
+    def _confirmed(self):
         if not self.workspace.applications.path.exists():
-            profile = ManualProfile()
-        else:
-            with (
-                self.workspace.workflow() as service,
-                service.records.transaction(write=False) as tx,
-            ):
-                profile = read_profile(tx)
+            return ManualProfile()
+        with self.workspace.workflow() as service, service.records.transaction(write=False) as tx:
+            return read_profile(tx)
+
+    @staticmethod
+    def _preferences_view(profile, selected):
         values = profile.fields.model_dump(mode="json")
         return {
             "version": profile.version,
             "fields": {key: values[key] for key in sorted(selected)},
             "confirmed_at": profile.confirmed_at.isoformat() if profile.confirmed_at else None,
             "provenance": {"source": "applicant_confirmed_workspace_profile", "scope": "private"},
+        }
+
+    def preferences(self, fields=None):
+        """Read only requested confirmed preferences, without private facts or originals."""
+        selected = PREFERENCE_FIELDS if fields is None else set(fields)
+        if not selected <= PREFERENCE_FIELDS:
+            raise ChatError("invalid_preference", "Only reusable study preferences are available.")
+        return self._preferences_view(self._confirmed(), selected)
+
+    def catalogue_preferences(self):
+        """Use picker identities for search and keep the confirmed labels for readback."""
+        profile = self._confirmed()
+        fields = profile.fields
+        destinations = fields.destinations
+        if fields.destination_choices is not None:
+            destinations = [
+                choice.code if search_key(choice.code) in COUNTRY_KEYS else choice.label
+                for choice in fields.destination_choices
+            ]
+        subject = fields.intended_subject
+        subject_value = fields.subject_goal
+        if subject:
+            subject_value = (
+                subject.entity_id
+                if search_key(subject.entity_id) in SUBJECT_KEYS
+                else subject.label
+            )
+        return self._preferences_view(profile, CATALOGUE_PREFERENCES), {
+            "countries": destinations,
+            "qualification": fields.degree_goal,
+            "subject": subject_value,
+            "intake": fields.intake_choice.label() if fields.intake_choice else fields.intake_goal,
         }
 
     def patch_preferences(self, patch, expected_version):

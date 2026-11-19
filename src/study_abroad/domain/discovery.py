@@ -48,6 +48,7 @@ class UniversityProfile(DomainModel):
     university_id: UUID
     name: NonEmptyText
     name_zh: NonEmptyText | None = None
+    aliases: list[NonEmptyText] = Field(default_factory=list)
     country: NonEmptyText
     city: NonEmptyText | None = None
     official_url: HttpUrl

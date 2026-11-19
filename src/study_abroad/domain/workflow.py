@@ -171,6 +171,7 @@ class PreparationRecord(DomainModel):
     last_refresh_succeeded_at: AwareDatetime | None = None
     refresh_error: NonEmptyText | None = None
     deadline: AwareDatetime | None = None
+    deadline_timezone: NonEmptyText | None = None
     deadline_evidence_id: UUID | None = None
     deadline_needs_review: bool = False
     archived: bool = False

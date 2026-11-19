@@ -153,7 +153,7 @@ def test_metadata_fallback_does_not_borrow_another_applications_next_action(tmp_
 
 @pytest.mark.parametrize("barrier", ["failure", "mutation", "new_user"])
 def test_metadata_fallback_does_not_cross_a_barrier_to_earlier_status(tmp_path, barrier):
-    rt, chat, app, _, _ = two_tasks(tmp_path)
+    rt, chat, app, first, _ = two_tasks(tmp_path)
     expected = rt.applications.status(UUID(app)).next_action.description
     status = tool_call("get_application_status", application_id=app)
     metadata = tool_call("list_application_documents", application_id=app)
@@ -165,7 +165,14 @@ def test_metadata_fallback_does_not_cross_a_barrier_to_earlier_status(tmp_path, 
             unavailable(),
         ]
     elif barrier == "mutation":
-        steps = [status, tool_call("save_application"), metadata, unavailable()]
+        steps = [
+            status,
+            tool_call(
+                "preparation_workflow", action="activate", selector=identity(first)["workflow_id"]
+            ),
+            metadata,
+            unavailable(),
+        ]
     else:
         steps = [
             status,
@@ -177,13 +184,14 @@ def test_metadata_fallback_does_not_cross_a_barrier_to_earlier_status(tmp_path, 
     rt.model = SubscriptionChatModel(client=script)
     if barrier == "new_user":
         rt.send(chat, "Read status only")
-    done = rt.send(chat, "Save the active preview if requested, then read document metadata")
+    done = rt.send(chat, "Review the retained task and read document metadata")
     text = done["messages"][-1]["data"]["content"]
     assert "Next: open the saved application status" in text
     assert f"Next: {expected}" not in text
     assert len(script.calls) == 4
     if barrier == "mutation":
-        assert len(rt.applications.list()) == 2  # authoritative earlier save remains committed
+        assert done["active_workflow_id"] == identity(first)["workflow_id"]
+        assert len(rt.applications.list()) == 1
 
 
 def test_prior_turn_metadata_does_not_enable_status_only_failure_fallback(tmp_path):

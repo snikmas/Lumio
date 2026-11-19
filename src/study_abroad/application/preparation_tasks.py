@@ -528,8 +528,8 @@ class PreparationTasks:
                 "effect": (
                     "On an explicit fresh-research request, start a separate unsaved research "
                     "task for this application, not a new application. The saved record and "
-                    "documents stay unchanged until applicant review and an explicit "
-                    "save_application request update this same record. Completed tasks cannot "
+                    "documents stay unchanged until the applicant reviews the preview and "
+                    "uses the direct Save control. Completed tasks cannot "
                     "refresh or revise."
                 ),
             }

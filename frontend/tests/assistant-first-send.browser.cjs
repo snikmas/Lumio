@@ -365,7 +365,11 @@ test('a lost approval invalidated by revocation cannot dispatch the draft on rec
   })
 })
 
-for (const control of ['停止生成', '撤销此对话授权']) {
+for (const {control, endpoint, preservesConsent} of [
+  {control: '停止生成', endpoint: 'stop', preservesConsent: true},
+  {control: '撤销此对话授权', endpoint: 'consent', preservesConsent: false},
+  {control: '取消此对话全部工作并撤销授权', endpoint: 'cancel-work', preservesConsent: false},
+]) {
   test(`${control} remains operable while a model turn is in progress`, options, async () => {
     await withAssistant(async (page, api) => {
       const question = prompt('delayed question')
@@ -375,12 +379,12 @@ for (const control of ['停止生成', '撤销此对话授权']) {
       await eventually(async () => (await callsFor(api, question)).length === 1, 'synthetic inference to start')
       const id = await selectedChat(page)
       const path = `/chats/${id}`
+      const before = await api(path)
       try {
-        const endpoint = control === '停止生成' ? `${path}/stop` : `${path}/consent`
-        const response = page.waitForResponse(result => new URL(result.url()).pathname === `/api${endpoint}` && result.request().method() !== 'GET')
+        const response = page.waitForResponse(result => new URL(result.url()).pathname === `/api${path}/${endpoint}` && result.request().method() !== 'GET')
         await button(assistant(page), control).click()
         assert.equal((await response).ok(), true)
-        if (control === '撤销此对话授权') assert.equal((await api(path)).cloud_consent, false)
+        assert.equal((await api(path)).cloud_consent, preservesConsent)
       } finally {
         await api('/_test/assistant-release', 'POST', {message: question})
       }
@@ -391,8 +395,28 @@ for (const control of ['停止生成', '撤销此对话授权']) {
       assert.equal((await callsFor(api, question)).length, 1)
       const view = await api(path)
       assert.equal(view.messages.filter(item => item.text === question).length, 1)
-      assert.equal(view.cloud_consent, false)
-      assert.ok(view.consent_revision >= 2)
+      assert.equal(view.cloud_consent, preservesConsent)
+      if (preservesConsent) assert.equal(view.consent_revision, before.consent_revision)
+      else assert.ok(view.consent_revision > before.consent_revision)
+
+      await page.reload()
+      await openAssistant(page)
+      const nextQuestion = prompt('after stop')
+      if (!preservesConsent && view.pending.length) {
+        // Revocation can retain an interrupted reply for deliberate recovery.
+        await button(assistant(page), '明确继续').click()
+      } else {
+        await input(page).fill(nextQuestion)
+        await send(page).click()
+      }
+      if (preservesConsent) {
+        await eventually(async () => (await callsFor(api, nextQuestion)).length === 1, 'next turn to use retained consent')
+        assert.equal(await approve(page).count(), 0)
+      } else {
+        await button(assistant(page), view.pending.length ? '允许并继续' : '允许并发送').waitFor()
+        assert.deepEqual(await callsFor(api, nextQuestion), [])
+        assert.equal((await callsFor(api, question)).length, 1)
+      }
     })
   })
 }
@@ -442,7 +466,7 @@ test('browsing other universities preserves the explicitly prepared programme an
     await selected.getByText(/Manchester/).first().waitFor()
     const target = await selected.innerText()
     await page.getByRole('navigation', {name: '主导航'}).getByRole('button', {name: '探索', exact: true}).click()
-    const cards = page.locator('.university-card').filter({hasNotText: 'Manchester'}).locator('.university-card-open')
+    const cards = page.locator('.university-card').filter({hasNotText: 'Manchester'}).getByRole('button', {name: /查看大学详情/})
     const titles = new Set()
     for (const index of [0, 1]) {
       await cards.nth(index).click()
@@ -456,6 +480,74 @@ test('browsing other universities preserves the explicitly prepared programme an
     assert.equal(titles.size, 2)
   })
 })
+
+for (const pinned of [false, true]) {
+  test(`programme context is visible and sent once ${pinned ? 'with a different pinned application' : 'in a new chat'}`, options, async () => {
+    await withAssistant(async (page, api) => {
+      const catalogue = await api('/catalogue?limit=100')
+      const programme = catalogue.entries.find(item => item.name === 'MSc Advanced Computer Science' && item.target.institution.includes('Manchester'))
+      assert.ok(programme)
+      let applicationId = null
+      if (pinned) {
+        const create = async title => (await api('/chats', 'POST', {action_id: crypto.randomUUID(), title})).session_id
+        const action = async (id, operation, fields) => api(`/chats/${id}/actions`, 'POST', {
+          action_id: crypto.randomUUID(), operation, expected_context: (await api(`/chats/${id}`)).context_revision, ...fields,
+        })
+        const seed = await create('Synthetic BSc application seed')
+        await grant(api, seed)
+        await action(seed, 'preparation', {preparation_operation: 'start', arguments: {
+          source_url: 'https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/',
+          intake: 'September 2027',
+        }})
+        const workflow = (await api(`/chats/${seed}`)).workflow_summary
+        const saved = await action(seed, 'preparation', {preparation_operation: 'save', arguments: {
+          workflow_id: workflow.workflow_id, workflow_revision: workflow.workflow_revision,
+        }})
+        applicationId = saved.result.data.application_id
+        const id = await create('Synthetic pinned admission')
+        await action(id, 'select', {application_id: applicationId})
+        assert.equal((await api(`/chats/${id}`)).selected_application_id, applicationId)
+        await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
+      }
+
+      const writes = observeWrites(page)
+      await page.goto('/')
+      await button(page.getByRole('navigation', {name: '主导航'}), '探索').click()
+      await page.getByRole('textbox', {name: '搜索大学、项目、学科或资助'}).fill('Manchester')
+      await button(page, '项目与资助').click()
+      await button(page, programme.name).click()
+      const contextual = button(page, '打开助手').first()
+      await contextual.click()
+      const panel = assistant(page)
+      const reference = panel.locator('.assistant-read-scope')
+      await reference.getByText(programme.name, {exact: true}).waitFor()
+      if (pinned) await panel.locator('.assistant-session').getByText(/录取申请/).waitFor()
+      const question = prompt('requirements for this programme')
+      await input(page).fill(question)
+      await send(page).click()
+      await panel.getByRole('region', {name: '允许本次对话使用云端模型？'}).getByText(new RegExp(programme.name)).waitFor()
+      await approve(page).click()
+      await assertOneTurn(page, api, question)
+      await reference.waitFor({state: 'hidden'})
+      const id = await selectedChat(page)
+      const sent = writes.find(write => write.body.operation === 'message')
+      assert.deepEqual(sent.body.catalogue_reference, {opportunity_id: programme.opportunity_id, filters: {query: 'Manchester'}})
+      assert.equal((await api(`/chats/${id}`)).selected_application_id, applicationId)
+
+      await button(panel, '收起 小渡 助手').click()
+      await contextual.click()
+      await reference.waitFor()
+      await button(panel, '收起 小渡 助手').click()
+      await openAssistant(page)
+      assert.equal(await reference.count(), 0)
+      const unrelated = prompt('unrelated question')
+      await input(page).fill(unrelated)
+      await send(page).click()
+      await eventually(async () => (await callsFor(api, unrelated)).length === 1, 'unrelated turn')
+      assert.equal(writes.find(write => write.body.message === unrelated).body.catalogue_reference, undefined)
+    })
+  })
+}
 
 
 test('first-use prompts explain general scope and prepare an editable draft before consent', options, async () => {
@@ -478,3 +570,95 @@ test('first-use prompts explain general scope and prepare an editable draft befo
     assert.deepEqual(await callsFor(api, await input(page).inputValue()), [])
   })
 })
+
+test('retained answer sources stay with their own reply and ignore prose URLs', options, async () => {
+  await withAssistant(async (page, api) => {
+    const {session_id: id} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic citation UI'})
+    const snapshot = await api(`/chats/${id}`)
+    const proof = (evidence_id, title, provenance) => ({
+      evidence_id, title, provenance, opportunity_id: null, applicability: 'Synthetic requirement',
+      url: 'https://source.example.invalid/retained', excerpt: 'Synthetic retained excerpt.',
+      checked_at: '2026-11-17T09:30:00Z', intake: 'September 2027',
+    })
+    const replies = [
+      {id: 'a1', role: 'ai', text: 'Synthetic sourced answer', citations: [proof('s1', 'Synthetic official requirement', 'maintained')]},
+      {id: 'a2', role: 'ai', text: 'Synthetic fixture answer', citations: [proof('s2', 'Synthetic fixture requirement', 'fixture')]},
+      {id: 'a3', role: 'ai', text: 'Synthetic other answer https://unsupported.example.invalid/'},
+    ]
+    await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
+    await page.route(url => url.pathname === `/api/chats/${id}`, route =>
+      route.fulfill({json: {ok: true, data: {...snapshot, messages: replies}}}))
+    await page.goto('/')
+    await openAssistant(page)
+    const messages = assistant(page).locator('article.assistant-message-agent')
+    for (let i = 0; i < 2; i++) {
+      const reply = messages.filter({hasText: replies[i].text})
+      await reply.getByText('本次回答查阅的来源（1）', {exact: true}).click()
+      await reply.getByText(replies[i].citations[0].title, {exact: true}).waitFor()
+      await reply.getByText('Synthetic retained excerpt.', {exact: true}).waitFor()
+      await reply.getByText('适用范围 Synthetic requirement', {exact: true}).waitFor()
+      await reply.getByText('入学时间 September 2027', {exact: true}).waitFor()
+      await reply.getByText('核对日期 2026-11-17', {exact: false}).waitFor()
+    }
+    const sourced = messages.filter({hasText: replies[0].text})
+    assert.equal(await sourced.getByRole('link', {name: '打开原始来源'}).getAttribute('href'), replies[0].citations[0].url)
+    const sample = messages.filter({hasText: replies[1].text})
+    await sample.getByText('离线演示资料', {exact: false}).waitFor()
+    assert.equal(await sample.getByRole('link').count(), 0)
+    const unsupported = messages.filter({hasText: replies[2].text})
+    await unsupported.waitFor()
+    assert.equal(await unsupported.locator('a, details').count(), 0)
+  })
+})
+
+for (const conflict of [false, true]) {
+  test(`a reviewed preference calls the host directly${conflict ? ' and shows a profile conflict' : ''}`, options, async () => {
+    await withAssistant(async (page, api) => {
+      const {session_id: id} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic preference UI'})
+      const token = '0123456789abcdefabcd'
+      const proposalMessageId = 'synthetic-proposal-message'
+      const snapshot = await api(`/chats/${id}`)
+      let reviewStatus = 'pending'
+      await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
+      await page.route(url => url.pathname === `/api/chats/${id}`, route => {
+        const messages = [{id: proposalMessageId, role: 'tool', name: 'update_preferences', preference_review_status: reviewStatus,
+          text: JSON.stringify({ok: true, data: {saved: false, proposal: {
+            token, operation: 'update_preferences', patch: {destinations: ['Canada']},
+            confirmation: `confirm preference ${token}`, expected_version: 0,
+          }}}),
+        }]
+        return route.fulfill({json: {ok: true, data: {...snapshot, messages}}})
+      })
+      const changes = []
+      await page.route(url => url.pathname === `/api/chats/${id}/actions`, async route => {
+        const request = route.request()
+        const body = request.postDataJSON()
+        changes.push(body)
+        if (body.operation !== 'confirm_preference') return route.abort()
+        if (conflict) return route.fulfill({status: 409, json: {ok: false, error: {code: 'profile_conflict', message: 'Synthetic intervening edit'}}})
+        reviewStatus = 'confirmed'
+        return route.fulfill({json: {ok: true, data: {profile_version: 1}}})
+      })
+      await page.goto('/')
+      await openAssistant(page)
+      const panel = assistant(page)
+      const confirm = button(panel, '确认保存偏好')
+      await panel.getByText('Canada', {exact: true}).waitFor()
+      await confirm.click()
+      if (conflict) await panel.getByRole('alert').getByText(/资料已在别处更新/).waitFor()
+      else await confirm.waitFor({state: 'hidden'})
+      assert.equal(changes.length, 1)
+      assert.ok(changes[0].action_id)
+      assert.equal(changes[0].expected_context, snapshot.context_revision)
+      assert.deepEqual(changes[0].arguments, {token, proposal_message_id: proposalMessageId})
+      assert.deepEqual((await api('/_test/assistant-calls')).filter(call => call.message.includes(token)), [])
+      if (!conflict) {
+        await page.reload()
+        await openAssistant(page)
+        await panel.getByText('Canada', {exact: true}).waitFor()
+        await panel.getByText('偏好已更新', {exact: true}).waitFor()
+        assert.equal(await confirm.count(), 0)
+      }
+    })
+  })
+}

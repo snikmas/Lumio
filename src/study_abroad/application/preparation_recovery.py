@@ -20,6 +20,15 @@ class RecoveryRule:
 
 
 def rule_for(code):
+    if code == "fixture_snapshot_unavailable":
+        return RecoveryRule(
+            "input",
+            "The recorded fixture files are missing, unreadable or changed. "
+            "Restore the matching fixture set before retrying.",
+            "Restore the original fixture files, or run with the matching shipped fixtures "
+            "before retrying this job.",
+            retry=True,
+        )
     if code == "research_job_busy":
         return RecoveryRule(
             "pending",

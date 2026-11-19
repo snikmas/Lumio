@@ -1,0 +1,20 @@
+import type {ApplicationKind, Draft, Target} from './workspace-api'
+
+export function selectedAwardName(draft: Draft) {
+  if (draft.application_kind !== 'scholarship') return null
+  return draft.scholarships.find(award => award.scholarship_id === draft.scholarship_target_id)?.name ?? null
+}
+
+export function applicationKindLabel(kind?: ApplicationKind, awardName?: string | null) {
+  if (kind !== 'scholarship') return '录取申请'
+  return awardName ? `奖学金申请：${awardName}` : '奖学金申请'
+}
+
+export function applicationLabel(target: Target, kind?: ApplicationKind, awardName?: string | null) {
+  return [
+    target.institution,
+    target.programme,
+    target.intake || '入学时间待确认',
+    applicationKindLabel(kind, awardName),
+  ].filter(Boolean).join(' · ')
+}

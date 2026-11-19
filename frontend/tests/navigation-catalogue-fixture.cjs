@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict')
+const {createHash} = require('node:crypto')
 
 const checkedAt = '2026-11-17T09:30:00Z'
 const intake = 'September 2027'
@@ -76,21 +77,57 @@ const previewApplication = application(203, third, '核对现场机器人的官�
 const chatId = id(211)
 const fixtureRoute = 'fixture'
 const previewJob = {
-  job_id: id(212), chat_id: chatId, workflow_id: id(214), workflow_revision: 3, current_workflow_revision: 3,
+  job_id: id(212), chat_id: chatId, workflow_id: id(214), workflow_revision: 5, current_workflow_revision: 5,
   workflow_phase: 'preview_ready', request_revision: 2, request: {source_url: third.target.candidate_url, intake}, state: 'completed', attempts: 1,
-  session_route: fixtureRoute, current_stage: 'present_preview', last_committed_stage: 'present_preview',
+  session_route: fixtureRoute, current_stage: null, last_committed_stage: null,
   allowed_actions: ['show', 'save'], error_code: null, result_ref: id(217), preview: {draft: previewApplication.application.draft},
   result_application_id: null,
 }
 const blockedJob = {
   ...previewJob, job_id: id(213), workflow_id: id(215), workflow_phase: 'failed', request: {source_url: `${source}/blocked`, intake},
-  state: 'failed', current_stage: 'gather_sources', last_committed_stage: 'resolve_target', allowed_actions: ['show', 'retry'],
+  state: 'failed', allowed_actions: ['show'],
   error_code: 'source_unavailable', failure: {message: '合成官方来源无法访问'}, result_ref: null, preview: undefined,
 }
 const retainedPreviewJob = {
-  ...previewJob, job_id: id(216), workflow_revision: 1, request_revision: 1,
+  ...previewJob, job_id: id(216), workflow_revision: 3, request_revision: 1,
   request: {...previewJob.request, intake: 'September 2026'}, result_ref: id(218), allowed_actions: ['show'],
   preview: {draft: {...previewJob.preview.draft, target: {...third.target, intake: 'September 2026'}}},
+}
+
+function researchChatProjection(jobs, activeWorkflowId, bindingRevision, selectedApplicationId) {
+  const workflows = jobs.map(job => {
+    const active = job.workflow_id === activeWorkflowId
+    const workflowActions = job.workflow_phase === 'preview_ready' ? ['show', 'save', 'refresh'] : ['show']
+    return {
+      workflow_id: job.workflow_id, chat_id: job.chat_id, active,
+      workflow_revision: job.current_workflow_revision, request_revision: job.request_revision,
+      phase: job.workflow_phase, request: job.request, artifact_ref: job.result_ref,
+      label: '合成项目研究任务', pending_clarification: job.clarification ?? null,
+      result_application_id: job.result_application_id, saved: Boolean(job.result_application_id),
+      progress: {allowed_actions: active ? workflowActions : ['show', 'activate'],
+        current_stage: null, execution_state: 'legacy', error_code: job.error_code},
+    }
+  })
+  const summary = workflows.find(workflow => workflow.active) ?? null
+  // The server hashes the selection, binding and active summary revision. This synthetic chat has no turns or consent changes.
+  const context = [selectedApplicationId, false, activeWorkflowId, bindingRevision, summary?.workflow_revision ?? null, null, 0]
+  const contextRevision = createHash('sha256').update(`[${context.map(value => JSON.stringify(value)).join(', ')}]`).digest('hex')
+  return {context_revision: contextRevision, active_workflow_id: activeWorkflowId, workflow_binding_revision: bindingRevision,
+    selected_application_id: selectedApplicationId, workflow_selection_required: false,
+    workflow_summary: summary, workflows}
+}
+
+function researchJobList(jobs) {
+  return {jobs: jobs.map(({preview, ...job}) => job), limit: 50, has_more: false}
+}
+
+function assertResearchSave(payload, job, chat) {
+  assert.ok(job.allowed_actions.includes('save'))
+  assert.equal(payload.expected_context, chat.context_revision)
+  assert.equal(payload.expected_attempt, job.attempts)
+  assert.equal(payload.workflow_revision, job.workflow_revision)
+  assert.equal(payload.result_ref, job.result_ref)
+  assert.match(payload.action_id, /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/)
 }
 
 function workspaceFixture({bookmarks = [], applications = [], activeJob = null} = {}) {
@@ -102,10 +139,11 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
   const unexpected = []
   const failing = new Set()
   const chatSummary = {session_id: chatId, title: 'Synthetic navigation chat', route: fixtureRoute, status: 'idle'}
-  const workflow = activeJob && {workflow_id: activeJob.workflow_id, workflow_revision: activeJob.workflow_revision, label: '合成项目研究任务',
-    phase: activeJob.workflow_phase, result_application_id: null, pending_clarification: null,
-    progress: {allowed_actions: activeJob.allowed_actions, current_stage: activeJob.current_stage,
-      execution_state: activeJob.state, error_code: activeJob.error_code}}
+  let activeWorkflowId = activeJob?.workflow_id ?? null
+  let bindingRevision = activeJob ? 2 : 0
+  let selectedApplicationId = null
+  // The retained preview is a previous job for the same workflow.
+  const researchChat = () => researchChatProjection(jobs.slice(0, 2), activeWorkflowId, bindingRevision, selectedApplicationId)
 
   function snapshot(item) {
     return {opportunity_id: item.opportunity_id, snapshot: item, current: item, note: '', revision: 1, status: 'saved', stale: false}
@@ -130,6 +168,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       if (path === '/catalogue') return ok(catalogue)
       if (path === '/catalogue/universities') return ok(universities)
       if (path === '/saved') return ok([...saved.values()])
+      if (path === '/funding-preparations') return ok([])
       if (path === '/documents') return ok([])
       if (path === '/library') return ok({entries: [], total_count: 0})
       if (path === '/profile') return ok(emptyProfile)
@@ -141,11 +180,11 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       })))
       if (path.startsWith('/applications/') && records.has(path.split('/').at(-1))) return ok(records.get(path.split('/').at(-1)))
       if (path === '/chats') return ok(activeJob ? [chatSummary] : [])
-      if (activeJob && path === `/chats/${chatId}`) return ok({...chatSummary, context_revision: 'synthetic-context',
-        reservation: false, error_code: null, pending: [], selected_application_id: null, workflow_selection_required: false,
-        cloud_consent: false, consent_revision: 0, workflow_summary: workflow, messages: [], workflows: [workflow], preparation: null, actions: [],
+      if (activeJob && path === `/chats/${chatId}`) return ok({...chatSummary, ...researchChat(),
+        reservation: false, error_code: null, pending: [], cloud_consent: false, consent_revision: 0,
+        messages: [], preparation: null, actions: [],
       })
-      if (activeJob && path === `/chats/${chatId}/research-jobs`) return ok({jobs, limit: 50, has_more: false})
+      if (activeJob && path === `/chats/${chatId}/research-jobs`) return ok(researchJobList(jobs))
       const job = jobs.find(item => path === `/chats/${chatId}/research-jobs/${item.job_id}`)
       if (job) return ok(job)
     }
@@ -165,22 +204,18 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       return ok({})
     }
     if (activeJob && method === 'POST' && path === `/chats/${chatId}/research-jobs/${previewJob.job_id}/save`) {
-      assert.equal(payload.result_ref, previewJob.result_ref)
-      assert.equal(payload.workflow_revision, previewJob.workflow_revision)
-      assert.equal(payload.expected_attempt, previewJob.attempts)
-      assert.ok(payload.action_id)
       const job = jobs.find(item => item.job_id === previewJob.job_id)
+      assertResearchSave(payload, job, researchChat())
       const applicationId = previewApplication.application.application_id
       records.set(applicationId, previewApplication)
       for (const item of jobs.filter(item => item.workflow_id === job.workflow_id)) {
         Object.assign(item, {allowed_actions: ['show'], workflow_phase: 'completed',
           current_workflow_revision: job.workflow_revision + 1, result_application_id: applicationId})
       }
-      if (workflow.workflow_id === job.workflow_id) Object.assign(workflow, {
-        phase: job.workflow_phase, result_application_id: applicationId, workflow_revision: job.current_workflow_revision,
-      })
-      job.application_id = applicationId
-      return ok(job)
+      activeWorkflowId = job.workflow_id
+      bindingRevision++
+      selectedApplicationId = applicationId
+      return ok({...job, application_id: applicationId})
     }
 
     unexpected.push(`${method} ${path}`)
@@ -193,4 +228,5 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
 module.exports = {
   award, blockedJob, chatId, checkedAt, degree, firstApplication, fourth, institution,
   otherUniversities, previewApplication, previewJob, retainedPreviewJob, second, secondApplication, third, workspaceFixture,
+  assertResearchSave, researchChatProjection, researchJobList,
 }

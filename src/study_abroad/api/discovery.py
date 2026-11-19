@@ -155,6 +155,24 @@ def create_discovery_router(runtime):
             },
         )
 
+    @router.get("/api/funding-preparations")
+    def list_funding():
+        return {"ok": True, "data": jsonable_encoder(funding.list_preparations())}
+
+    @router.get("/api/funding-preparations/{opportunity_id}/handoff")
+    def open_funding_handoff(
+        opportunity_id: UUID, funding_preparation_id: UUID, expected_revision: int = Query(ge=1)
+    ):
+        try:
+            destination = funding.handoff(
+                opportunity_id,
+                funding_preparation_id=funding_preparation_id,
+                expected_revision=expected_revision,
+            )
+        except ChatError as error:
+            return result_response(safe_failure(error))
+        return {"ok": True, "data": {"handoff_url": destination}}
+
     @router.get("/api/funding-preparations/{opportunity_id}")
     def read_funding(opportunity_id: UUID):
         view = funding.read(opportunity_id)

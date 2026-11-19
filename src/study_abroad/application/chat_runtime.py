@@ -9,6 +9,7 @@ from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
 from study_abroad.agent.preparation_task_tools import build_preparation_task_tools
 from study_abroad.agent.saved_preparation_tools import build_saved_preparation_tools
+from study_abroad.application.chat_reference import CatalogueReference
 from study_abroad.application.preparation_tasks import PreparationTasks
 from study_abroad.application.sessions import ChatSessions
 from study_abroad.application.tool_runtime import (
@@ -133,6 +134,9 @@ def create_chat_runtime(
 
     browser = BrowserWorkspace(runtime)
     discovery = DiscoveryService(browser)
+    runtime.catalogue_reference_resolver = lambda reference: CatalogueReference.model_validate(
+        reference
+    ).resolve(discovery)
     runtime.tools.extend(
         [
             *build_catalogue_tools(browser, discovery),

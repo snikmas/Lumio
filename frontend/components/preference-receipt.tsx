@@ -1,5 +1,6 @@
 'use client'
 
+import {useState} from 'react'
 import {degreeLabels} from '@/lib/catalogue'
 import type {Chat} from '@/lib/workspace-api'
 
@@ -37,11 +38,39 @@ function display(value:unknown):string {
   return String(value)
 }
 
-export default function PreferenceReceipt({proposal,active,blocked,onConfirm}:{proposal:Proposal;active:boolean;blocked:boolean;onConfirm:(command:string)=>Promise<void>}){
+type ReviewStatus = 'pending' | 'confirmed' | 'dismissed' | 'expired'
+
+type Props = {
+  proposal: Proposal
+  active: boolean
+  blocked: boolean
+  status?: ReviewStatus
+  onConfirm: () => Promise<boolean>
+  onDismiss: () => Promise<boolean>
+}
+
+export default function PreferenceReceipt({proposal,active,blocked,status,onConfirm,onDismiss}: Props) {
+  const [decision,setDecision]=useState<'confirmed' | 'dismissed' | null>(null)
+  const [pending,setPending]=useState(false)
+  const outcome = decision ?? status
+
+  async function review(confirm: boolean) {
+    setPending(true)
+    try {
+      const saved = await (confirm ? onConfirm() : onDismiss())
+      if (saved) setDecision(confirm ? 'confirmed' : 'dismissed')
+    } finally {
+      setPending(false)
+    }
+  }
+
   return <section className="tool-receipt preference-review" aria-label="确认偏好变更">
     <strong>{proposal.operation==='forget_preferences'?'忘记这些偏好？':'保存这些偏好？'}</strong>
     <dl>{Object.entries(proposal.patch).map(([key,value])=><div key={key}><dt>{labels[key]}</dt><dd>{key==='degree_goal'&&typeof value==='string' ? degreeLabels[value]??display(value) : display(value)}</dd></div>)}</dl>
     <p>用于后续对话。已有申请和历史消息保持原样。</p>
-    {active?<div className="action-row"><button className="primary-button" disabled={blocked} onClick={()=>void onConfirm(proposal.confirmation)}>{proposal.operation==='forget_preferences'?'确认忘记':'确认保存偏好'}</button><button className="outline-button" disabled={blocked} onClick={()=>void onConfirm('cancel preference change')}>暂不保存</button></div>:<small>此提议已结束。如需修改，请重新提出。</small>}
+    {active && (!outcome || outcome === 'pending') ? <div className="action-row">
+      <button type="button" className="primary-button" disabled={blocked || pending} onClick={() => void review(true)}>{proposal.operation === 'forget_preferences' ? '确认忘记' : '确认保存偏好'}</button>
+      <button type="button" className="outline-button" disabled={blocked || pending} onClick={() => void review(false)}>暂不保存</button>
+    </div> : <small>{outcome === 'confirmed' ? '偏好已更新' : outcome === 'dismissed' ? '未保存' : '此提议已结束。如需修改，请重新提出。'}</small>}
   </section>
 }

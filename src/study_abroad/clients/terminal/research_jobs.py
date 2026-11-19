@@ -7,6 +7,7 @@ import signal
 import threading
 from pathlib import Path
 
+from study_abroad.application.preparation_recovery import rule_for
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.research_jobs import ResearchConfiguration, ResearchJobs
 
@@ -42,11 +43,38 @@ def add_research_job_commands(commands):
         "--once", action="store_true", help="Reconcile recovery and execute at most one queued job"
     )
     worker.add_argument("--poll-seconds", type=float, default=2)
+    worker.add_argument(
+        "--fixtures", type=Path, help="Matching shipped fixture directory for a relocated workspace"
+    )
     worker.add_argument("--supervised-ready-fd", type=int, help=argparse.SUPPRESS)
 
 
+def _supervised_status(state, code=None):
+    if state not in (
+        "running",
+        "completed",
+        "awaiting_clarification",
+        "failed",
+        "interrupted",
+        "cancelled",
+    ):
+        state = "failed"
+    event = {"research_worker": state}
+    if code:
+        event["error_code"] = (
+            code
+            if code in ("job_corrupt", "worker_busy") or rule_for(code).category != "unknown"
+            else "unknown_error"
+        )
+    print(json.dumps(event), flush=True)
+
+
 def run_research_jobs(args):
-    jobs = ResearchJobs(args.workspace)
+    fixtures = getattr(args, "fixtures", None)
+    if fixtures is None:
+        jobs = ResearchJobs(args.workspace)
+    else:
+        jobs = ResearchJobs(args.workspace, fixtures_dir=fixtures)
     if args.command == "research-worker":
         if not 0.1 <= args.poll_seconds <= 60:
             raise ValueError("Worker poll interval must be between 0.1 and 60 seconds.")
@@ -68,6 +96,7 @@ def run_research_jobs(args):
 
         previous = {s: signal.signal(s, shutdown) for s in (signal.SIGINT, signal.SIGTERM)}
         ready_fd = getattr(args, "supervised_ready_fd", None)
+        supervised = ready_fd is not None
         try:
             # Hold one ownership lock across polling as well as execution.
             with jobs.worker_lock():
@@ -77,9 +106,21 @@ def run_research_jobs(args):
                     os.close(ready_fd)
                     ready_fd = None
                 while not stop.is_set():
-                    result = jobs._run_once_locked()
-                    print(json.dumps(result, ensure_ascii=False), flush=True)
-                    if result.get("data", {}).get("idle"):
+                    if supervised:
+                        result = jobs._run_once_locked(
+                            on_running=lambda: _supervised_status("running")
+                        )
+                    else:
+                        result = jobs._run_once_locked()
+                    data = result.get("data", {})
+                    if not supervised:
+                        print(json.dumps(result, ensure_ascii=False), flush=True)
+                    elif not data.get("idle"):
+                        _supervised_status(
+                            data.get("state"),
+                            data.get("error_code") or result.get("error", {}).get("code"),
+                        )
+                    if data.get("idle"):
                         stop.wait(args.poll_seconds)
         except PreparationWorkflowError as error:
             if ready_fd is not None and error.code == "worker_busy":

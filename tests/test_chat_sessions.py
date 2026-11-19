@@ -160,7 +160,8 @@ def test_cloud_context_consent_is_session_scoped_and_rechecked_before_tools(tmp_
     with pytest.raises(ChatError) as error:
         service.send(identifier, f"inspect {URL} --provisional")
     assert error.value.code == "cloud_consent_required"
-    assert service.view(identifier)["pending"] == ["tools"]
+    # A decision returned after revocation never reaches the tool checkpoint.
+    assert service.view(identifier)["pending"] == ["model"]
     assert not any(m["type"] == "tool" for m in service.view(identifier)["messages"])
     fresh = service.create()["session_id"]
     assert not service.store.get(fresh)["cloud_consent"]
@@ -301,6 +302,7 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "research_job",
         "get_catalogue_detail",
         "compare_catalogue",
+        "get_funding_progress",
         "list_saved_catalogue",
         "catalogue_bookmark",
         "get_preferences",

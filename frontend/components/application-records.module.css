@@ -48,6 +48,29 @@
   overflow-wrap: anywhere;
 }
 
+.draftSection {
+  margin-block-start: 24px;
+}
+
+.draftSection li,
+.draftSection p {
+  margin-block: 6px;
+}
+
+.draftSection ul {
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+
+.documentLink svg {
+  flex-shrink: 0;
+}
+
+.documentLink small {
+  display: block;
+  color: var(--muted-foreground);
+}
+
 .planRow:global(.plan-row) {
   grid-template-columns: 130px 28px minmax(0, 1fr) 44px;
   overflow-wrap: anywhere;

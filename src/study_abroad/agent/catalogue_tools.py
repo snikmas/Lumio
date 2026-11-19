@@ -11,7 +11,14 @@ from study_abroad.agent.chat import ChatError
 from study_abroad.agent.preference_tools import Arguments, trusted_context
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application.browser import safe_failure
+from study_abroad.application.catalogue_matching import (
+    country_key,
+    intake_matches,
+    subject_key,
+    university_matches,
+)
 from study_abroad.application.discovery import BOOKMARK_FIELDS
+from study_abroad.application.funding_preparation import FundingPreparationService
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
 
 
@@ -59,6 +66,46 @@ class Bookmark(CatalogueDetail):
 
 
 def build_catalogue_tools(workspace, discovery):
+    funding_preparations = FundingPreparationService(workspace, discovery)
+
+    def compact(item):
+        details = item.catalogue
+        return {
+            "record": {
+                "opportunity_id": str(item.opportunity_id),
+                "university_id": str(item.university_id) if item.university_id else None,
+                "kind": item.kind,
+                "name": item.name,
+                "mode": item.mode,
+                "target": item.target.model_dump(
+                    mode="json",
+                    include={
+                        "institution",
+                        "programme",
+                        "qualification",
+                        "intake",
+                        "country",
+                        "campus",
+                        "study_mode",
+                    },
+                ),
+                "catalogue": {
+                    "subject": details.subject,
+                    "funding_state": details.funding_state,
+                    "benefit_type": details.benefit_type,
+                    "funding_ids": [str(key) for key in details.funding_ids],
+                    "programme_ids": [str(key) for key in details.programme_ids],
+                }
+                if details
+                else None,
+            },
+            "source_refs": [
+                {"evidence_id": str(evidence.evidence_id), "url": str(evidence.url)}
+                for evidence in item.evidence
+            ],
+            "stale": discovery.stale(item),
+        }
+
     def detail(item):
         return {
             "record": item.model_dump(mode="json", exclude=BOOKMARK_FIELDS),
@@ -75,49 +122,44 @@ def build_catalogue_tools(workspace, discovery):
         try:
             trusted_context(config)
             preferences = None
-            destinations = []
             if use_preferences:
-                preferences = workspace.profile.preferences(
-                    ["destinations", "degree_goal", "subject_goal", "intake_goal", "budget"]
-                )
-                values = preferences["fields"]
-                destinations = values["destinations"]
-                for field, key in {
-                    "qualification": "degree_goal",
-                    "subject": "subject_goal",
-                    "intake": "intake_goal",
-                }.items():
-                    if values[key]:
-                        if filters.get(field) and filters[field] != values[key]:
-                            raise ChatError(
-                                "preference_choice_required",
-                                "This filter differs from "
-                                "the current saved preference. Ask which to use.",
-                            )
-                        filters[field] = values[key]
+                preferences, saved = workspace.profile.catalogue_preferences()
+                destinations = saved.pop("countries")
+                country = filters.get("country")
                 if (
-                    filters.get("country")
+                    country
                     and destinations
-                    and not any(
-                        filters["country"].casefold() == value.casefold() for value in destinations
-                    )
+                    and country_key(country) not in map(country_key, destinations)
                 ):
                     raise ChatError(
                         "preference_choice_required",
                         "Destination differs from the current saved preference. Ask which to use.",
                     )
+                filters["countries"] = destinations
+                for field, value in saved.items():
+                    if not value:
+                        continue
+                    explicit = filters.get(field)
+                    if not explicit:
+                        filters[field] = value
+                    elif field == "intake" and intake_matches(explicit, value):
+                        # The explicit choice can be broader than the saved choice.
+                        filters[field] = value
+                    elif not (
+                        (field == "intake" and intake_matches(value, explicit))
+                        or (field == "subject" and subject_key(explicit) == subject_key(value))
+                        or explicit == value
+                    ):
+                        raise ChatError(
+                            "preference_choice_required",
+                            f"The {field} filter differs from the current saved preference. "
+                            "Ask which to use.",
+                        )
             found = discovery.search(**filters)
-            if destinations and not filters.get("country"):
-                found = [
-                    item
-                    for item in found
-                    if (item.target.country or "").casefold()
-                    in {country.casefold() for country in destinations}
-                ]
             return {
                 "ok": True,
                 "data": {
-                    "entries": [detail(item) for item in found[offset : offset + limit]],
+                    "entries": [compact(item) for item in found[offset : offset + limit]],
                     "total_count": len(found),
                     "offset": offset,
                     "limit": limit,
@@ -139,8 +181,10 @@ def build_catalogue_tools(workspace, discovery):
                 item
                 for item in discovery.universities()
                 if (university_id is None or item["university_id"] == str(university_id))
-                and (not q or q.casefold() in item["name"].casefold())
-                and (not country or country.casefold() == item["country"].casefold())
+                and university_matches(
+                    q, item["name"], item.get("name_zh"), item.get("aliases", ())
+                )
+                and (not country or country_key(country) == country_key(item["country"]))
             ]
             if university_id and not found:
                 raise ChatError("opportunity_not_found", "University is not in this catalogue.")
@@ -161,6 +205,36 @@ def build_catalogue_tools(workspace, discovery):
         try:
             trusted_context(config)
             return {"ok": True, "data": detail(discovery.get(opportunity_id))}
+        except ChatError as error:
+            return safe_failure(error)
+
+    def get_funding_progress(config: RunnableConfig, opportunity_id):
+        try:
+            trusted_context(config)
+            view = funding_preparations.read(opportunity_id)
+            record = view["record"]
+            reviewed = set(record.reviewed_requirement_ids) if record else set()
+            return {
+                "ok": True,
+                "data": {
+                    "opportunity_id": str(opportunity_id),
+                    "available": view["available"],
+                    "source_status": view["source_status"],
+                    "revision": record.revision if record else None,
+                    "requirements": [
+                        {
+                            "requirement_id": str(requirement.requirement_id),
+                            "text": requirement.text,
+                            "status": (
+                                "reviewed" if requirement.requirement_id in reviewed else "pending"
+                            ),
+                        }
+                        for requirement in record.snapshot.catalogue.requirements
+                    ]
+                    if record
+                    else [],
+                },
+            }
         except ChatError as error:
             return safe_failure(error)
 
@@ -267,13 +341,23 @@ def build_catalogue_tools(workspace, discovery):
             search_catalogue,
             "Search shared sourced catalogue before web research. Bounded paging. Set "
             "use_preferences=true only when asked to use/recall saved preferences; reads current "
-            "profile every time. False explores without them. No eligibility/budget claim.",
+            "profile every time. False explores without them. Compact rows include stable "
+            "opportunity IDs and source references. Use get_catalogue_detail for specific "
+            "requirements, costs, award conditions, preparation capability or cited evidence.",
         ),
         (
             "get_catalogue_detail",
             CatalogueDetail,
             get_catalogue_detail,
             "Read exact shared catalogue record, evidence, freshness and preparation capability.",
+        ),
+        (
+            "get_funding_progress",
+            CatalogueDetail,
+            get_funding_progress,
+            "When asked about existing funding checklist progress, read one exact scholarship "
+            "opportunity ID. Includes current source status, saved revision and which items "
+            "were reviewed. A null revision means there is no retained checklist. Read-only.",
         ),
         (
             "compare_catalogue",

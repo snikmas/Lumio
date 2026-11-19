@@ -4,6 +4,7 @@ import hashlib
 import json
 from typing import Literal
 
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -16,6 +17,7 @@ from study_abroad.domain.profile import ProfileFields
 PreferenceKey = Literal[
     "degree_goal", "subject_goal", "destinations", "intake_goal", "study_preferences", "budget"
 ]
+PREFERENCE_OPERATIONS = {"update_preferences", "forget_preferences"}
 
 
 class Arguments(BaseModel):
@@ -33,6 +35,45 @@ class UpdatePreferences(Arguments):
 
 class ForgetPreferences(ReadPreferences):
     expected_version: int = Field(ge=0, strict=True)
+
+
+def preference_proposal(chat_id, operation, patch, expected_version):
+    if operation not in PREFERENCE_OPERATIONS or not patch or not set(patch) <= PREFERENCE_FIELDS:
+        raise ChatError("invalid_preference", "Choose reusable study preferences only.")
+    checked = ProfileFields.model_validate(patch).model_dump(mode="json")
+    payload = {"patch": {key: checked[key] for key in patch}, "expected_version": expected_version}
+    token = hashlib.sha256(
+        json.dumps([chat_id, operation, payload], sort_keys=True).encode()
+    ).hexdigest()[:20]
+    return {
+        "token": token,
+        "operation": operation,
+        **payload,
+        "confirmation": f"confirm preference {token}",
+    }
+
+
+def active_preference_proposal(chat_id, messages):
+    """Resolve a retained active proposal using only the chat checkpoint."""
+    for message in reversed(messages):
+        if isinstance(message, HumanMessage) or (
+            isinstance(message, AIMessage) and message.additional_kwargs.get("preference_review")
+        ):
+            break
+        if isinstance(message, ToolMessage) and message.name in PREFERENCE_OPERATIONS:
+            data = json.loads(message.content)
+            proposal = data.get("data", {}).get("proposal")
+            if data.get("ok") and isinstance(proposal, dict):
+                version = proposal.get("expected_version")
+                if (
+                    type(version) is int
+                    and version >= 0
+                    and proposal
+                    == preference_proposal(chat_id, message.name, proposal.get("patch"), version)
+                ):
+                    return message.id, proposal
+            break
+    return None, None
 
 
 def trusted_context(config):
@@ -69,26 +110,13 @@ def build_preference_tools(workspace):
                         "message": "Preference change cancelled. Nothing was saved.",
                     },
                 }
-            if not patch or not set(patch) <= PREFERENCE_FIELDS:
-                raise ChatError("invalid_preference", "Choose reusable study preferences only.")
-            # Validate in the full existing domain schema, but expose no facts or originals.
-            checked = ProfileFields.model_validate(patch).model_dump(mode="json")
-            patch = {key: checked[key] for key in patch}
+            proposal = preference_proposal(context["thread_id"], operation, patch, expected_version)
+            patch = proposal["patch"]
             payload = {"patch": patch, "expected_version": expected_version}
-            token = hashlib.sha256(
-                json.dumps([context["thread_id"], operation, payload], sort_keys=True).encode()
-            ).hexdigest()[:20]
-            confirmation = f"confirm preference {token}"
-            proposal = {
-                "token": token,
-                "operation": operation,
-                **payload,
-                "confirmation": confirmation,
-            }
             # Only an exact new user confirmation of a trusted, retained proposal authorizes
             # a write. Source text, tool arguments, old user turns and model booleans do not.
             if not (
-                context.get("current_user_message", "").strip() == confirmation
+                context.get("current_user_message", "").strip() == proposal["confirmation"]
                 and context.get("preference_proposal") == proposal
             ):
                 if (

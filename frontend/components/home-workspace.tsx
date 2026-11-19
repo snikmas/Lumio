@@ -4,18 +4,10 @@ import {useEffect, useState} from 'react'
 import {ArrowRight, Compass, ExternalLink, FileCheck2, Files, GraduationCap, UserRound} from 'lucide-react'
 import {avatarSource, type AssistantAvatar} from '@/lib/assistant-avatars'
 import {api} from '@/lib/workspace-api'
+import {universityCoverageSummary, universityResourceLinks, type UniversityResources} from '@/lib/catalogue-resource-links'
 import type {Workspace} from '@/lib/use-workspace'
 
 type DestinationPage = '探索' | '收藏' | '我的资料' | '文档'
-type University = {
-  university_id: string
-  country: string
-  name: string
-  name_zh?: string | null
-  checked_at?: string
-  programme_directory_url?: string
-}
-
 const regions = [
   {id: 'europe', label: '欧洲', x: 51, y: 20, countries: ['United Kingdom','Ireland','Netherlands','Germany','Switzerland','Italy','Sweden','Finland']},
   {id: 'america', label: '北美', x: 22, y: 25, countries: ['United States','Canada']},
@@ -48,14 +40,14 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
   onContinue: (applicationId?:string) => void
   onOpenApplication: (tab:'records'|'plan', applicationId?:string) => void
 }) {
-  const [universities,setUniversities] = useState<University[]|null>(null)
+  const [universities,setUniversities] = useState<UniversityResources[]|null>(null)
   const [savedCount,setSavedCount] = useState<number|null>(null)
   const [error,setError] = useState(false)
   const welcomeArt = avatarSource(avatar,'welcome')
 
   useEffect(() => {
     let alive = true
-    void api<University[]>('/catalogue/universities').then(items => {
+    void api<UniversityResources[]>('/catalogue/universities').then(items => {
       if (alive) setUniversities(items)
     }).catch(() => {
       if (alive) setError(true)
@@ -83,10 +75,10 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
     countryCounts.set(university.country, (countryCounts.get(university.country) ?? 0) + 1)
   }
   const sourceChecks = (universities ?? []).flatMap(university => {
-    const {checked_at:checkedAt, programme_directory_url:url} = university
-    return checkedAt && Number.isFinite(Date.parse(checkedAt)) && url?.startsWith('https://')
-      ? [{id:university.university_id, name:university.name_zh || university.name, lang:university.name_zh ? 'zh-CN' : 'en', url, checkedAt}]
-      : []
+    const checkedAt = university.checked_at
+    const links = universityResourceLinks(university).filter(link => link.url.startsWith('https://'))
+    return checkedAt && Number.isFinite(Date.parse(checkedAt)) && links.length
+      ? [{university, links, checkedAt, coverage: universityCoverageSummary(university)}] : []
   }).sort((a,b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt)).slice(0,2)
   const steps = [
     {title:'找到方向', detail:'填写学位和入学季', open:()=>onNavigate('我的资料'), icon:UserRound},
@@ -181,8 +173,12 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
 
       {sourceChecks.length > 0 && <section className="home-source-checks" aria-label="近期来源核查">
         <div><h2>近期来源核查</h2><time dateTime={sourceChecks[0].checkedAt}>{sourceChecks[0].checkedAt.slice(0,10)}</time></div>
-        <ul role="list">{sourceChecks.map(({id,name,lang,url})=><li key={id}>
-          <a href={url} target="_blank" rel="noreferrer"><span lang={lang}>{name}</span> <span>官方目录</span> <ExternalLink size={14} aria-hidden="true"/></a>
+        <ul role="list">{sourceChecks.map(({university, links, coverage}) => <li key={university.university_id}>
+          {links.map(({url, label, scope}) => <div key={url}>
+            <a href={url} target="_blank" rel="noreferrer"><span lang={university.name_zh ? 'zh-CN' : 'en'}>{university.name_zh || university.name}</span> <span>{label}</span> <ExternalLink size={14} aria-hidden="true"/></a>
+            {scope && <p className="section-description">{scope}</p>}
+          </div>)}
+          {coverage && <p className="section-description">{coverage}</p>}
         </li>)}</ul>
       </section>}
     </div>

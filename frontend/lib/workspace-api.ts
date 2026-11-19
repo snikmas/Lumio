@@ -1,15 +1,35 @@
+import type {AnswerCitation} from '@/components/answer-citations'
+
 export type Target = { institution: string | null; programme: string | null; country: string | null; intake: string | null; candidate_url: string }
-export type Evidence = { evidence_id: string; url: string; excerpt: string; mode: string; checked_at: string }
+export type Evidence = { evidence_id: string; url: string; excerpt: string; mode: string; checked_at: string; applicable_scope?: string }
 export type Requirement = { requirement_id: string; text: string; evidence_ids: string[]; evidence_state: string }
-export type Scholarship = { scholarship_id: string; name: string; note: string; application_url: string | null; evidence_state: string }
-export type Draft = { target: Target; requirements: Requirement[]; evidence: Evidence[]; source_gaps: string[]; requirements_complete: boolean; scholarships: Scholarship[]; next_action: { description: string; reason: string; blocker: string | null } }
+type SourcedDraftDetail = { applicable_scope: string; evidence_ids: string[]; evidence_state: string }
+type Money = { amount: string | null; currency: string }
+export type DraftFee = SourcedDraftDetail & {
+  fee_id: string; description: string; money: Money; period: 'academic_year' | 'semester' | 'subject' | 'once'
+  academic_year: string | null; student_category: string; fee_category: string | null; note: string
+}
+export type Scholarship = SourcedDraftDetail & {
+  scholarship_id: string; name: string; note: string; application_url: string | null; application_method: string
+  benefits: { description: string; money: Money | null; tuition_percent: string | null; period: 'academic_year' | 'once' | 'programme' }[]
+  conditions: string[]; consideration_state: 'unassessed' | 'needs_review' | 'not_applicable' | 'applicable'
+}
+export type ApplicationKind = 'admission' | 'scholarship'
+export type Draft = { target: Target; requirements: Requirement[]; evidence: Evidence[]; source_gaps: string[]; requirements_complete: boolean; fees: DraftFee[]; scholarships: Scholarship[]; application_kind: ApplicationKind; scholarship_target_id: string | null; next_action: { description: string; reason: string; blocker: string | null } }
 export type Application = { application_id: string; version: number; draft: Draft }
 export type Document = { document_id: string; filename: string; kind: string; size: number; version: number; display_name?: string | null; metadata_version?: number; profile_associated?: boolean; application_ids?: string[] }
 export type Detail = { application: Application; documents: Document[]; status: { progress: string; blockers: string[]; unknowns: string[]; next_action: Draft['next_action']; source_modes: string[] } }
 export type Workflow = { workflow_id: string; workflow_revision: number; label: string; phase: string; result_application_id: string | null; pending_clarification: { question_revision: number; clarification: { question: string } } | null; progress?: { allowed_actions: string[]; current_stage: string; execution_state: string; error_code: string | null } }
 export type Preparation = { ok: boolean; kind?: string; error?: {code: string; message: string}; data?: { draft?: Draft; application?: Application; application_id?: string; historical_preview?: {draft: Draft}; workflow?: Workflow } }
 export type ActionReceipt<T = unknown> = {id: string; operation: string; state: string; created_at: string; result: {ok: true; data: T} | {ok: false; error: {code: string; message: string}} | null}
-export type Chat = { session_id: string; title: string; route: string; reservation: boolean; status: string; error_code: string | null; pending: string[]; selected_application_id: string | null; workflow_selection_required: boolean; context_revision: string; cloud_consent: boolean; consent_revision: number; workflow_summary: Workflow | null; messages: {id: string; role: string; text: string; name?: string; preference_reply?: 'proposal' | 'cancelled' | 'forgotten' | 'saved'}[]; workflows: Workflow[]; preparation: Preparation | null; actions: ActionReceipt[] }
+type ChatMessage = {
+  id: string; role: string; text: string; name?: string
+  citations?: AnswerCitation[]
+  preference_reply?: 'proposal' | 'cancelled' | 'forgotten' | 'saved'
+  preference_review_status?: 'pending' | 'confirmed' | 'dismissed' | 'expired'
+  research_job_id?: string
+}
+export type Chat = { session_id: string; title: string; route: string; reservation: boolean; status: string; error_code: string | null; pending: string[]; selected_application_id: string | null; workflow_selection_required: boolean; context_revision: string; cloud_consent: boolean; consent_revision: number; workflow_summary: Workflow | null; messages: ChatMessage[]; workflows: Workflow[]; preparation: Preparation | null; actions: ActionReceipt[] }
 export type ReservedChat = Pick<Chat, 'session_id' | 'route'>
 export type ConsentGrant = Pick<Chat, 'route' | 'context_revision' | 'consent_revision'> & {granted: boolean}
 export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status'> & {created_at?: string}

@@ -112,6 +112,102 @@ def test_browser_auth_validation_and_new_workspace(tmp_path, clock):
         assert response.status_code == 413
 
 
+def test_browser_can_confirm_reopen_and_repair_exact_sourced_deadline(tmp_path, clock, monkeypatch):
+    rt = runtime(tmp_path)
+    application_id, source = save_application(rt)
+    path = f"{BASE}/applications/{application_id}"
+    with client(rt) as api:
+        original = data(api.get(path))
+        assert original["deadline"] is None and original["application_id"] == str(application_id)
+        assert original["evidence"][0]["evidence_id"] == str(source.evidence_id)
+        body = {
+            "expected_version": original["version"],
+            "evidence_id": str(source.evidence_id),
+            "date": "2026-11-20",
+            "time": "23:15:30",
+            "timezone": "Asia/Shanghai",
+            "applicant_confirmed": True,
+        }
+        assert api.put(path, json=body, headers={"X-CSRF-Token": "bad"}).status_code == 403
+        for invalid in (
+            {"applicant_confirmed": False},
+            {"evidence_id": str(uuid4())},
+            {"timezone": "Invented/Zone"},
+            {"date": "2026-03-08", "time": "02:30", "timezone": "America/New_York"},
+            {"date": "2026-11-01", "time": "01:30", "timezone": "America/New_York"},
+        ):
+            assert api.put(path, json={**body, **invalid}).status_code == 422
+        assert data(api.get(path))["version"] == original["version"]
+        assert data(api.put(path, json=body))["application_id"] == str(application_id)
+        assert api.put(path, json=body).status_code == 409
+
+    with client(runtime(tmp_path)) as reopened:
+        confirmed = data(reopened.get(path))
+        (plan,) = data(reopened.get("/api/plan"))
+        (notice,) = data(reopened.get(BASE))["items"]
+        assert plan["application_id"] == notice["application_id"] == str(application_id)
+        assert plan["deadline"] == notice["due_at"] == "2026-11-20T23:15:30+08:00"
+        assert confirmed["deadline_timezone"] == plan["deadline_timezone"] == "Asia/Shanghai"
+        assert notice["kind"] == "deadline_due"
+
+        # A clock change alone ages the deadline's retained source in both views.
+        clock[0] += timedelta(hours=24, seconds=1)
+        assert data(reopened.get("/api/plan"))[0]["deadline_source_needs_review"] is True
+        assert data(reopened.get(BASE))["items"][0]["kind"] == "source_review"
+
+        refreshed_draft = preview_preparation(fixture_data("manchester"))
+        refreshed_source = refreshed_draft.evidence[0]
+        refreshed_source.checked_at = clock[0]
+        refreshed_source.mode = SourceMode.LIVE
+        refreshed_source.excerpt = "Synthetic revised source deadline: November 21 at 21:30 UTC+8."
+        with BrowserWorkspace(rt).workflow() as workflow:
+            monkeypatch.setattr(
+                workflow, "_inspect_programme_draft", lambda *a, **kw: refreshed_draft
+            )
+            workflow.refresh_requirements(application_id, expected_version=confirmed["version"])
+
+        assert data(reopened.get("/api/plan"))[0]["deadline_needs_review"] is True
+        assert data(reopened.get(BASE))["items"] == []
+        assert (
+            reopened.put(path, json={**body, "expected_version": confirmed["version"]}).status_code
+            == 409
+        )
+        newest = data(reopened.get(path))
+        assert newest["deadline_needs_review"] is True
+        data(
+            reopened.put(
+                path,
+                json={
+                    **body,
+                    "expected_version": newest["version"],
+                    "evidence_id": str(refreshed_source.evidence_id),
+                    "date": "2026-11-21",
+                    "time": "21:30",
+                    "timezone": "+08:00",
+                },
+            )
+        )
+        assert not data(reopened.get("/api/plan"))[0]["deadline_needs_review"]
+        assert data(reopened.get(BASE))["items"][0]["due_at"] == "2026-11-21T21:30:00+08:00"
+
+
+def test_independent_browser_notification_settings_edits_merge(tmp_path, clock):
+    rt = runtime(tmp_path)
+    path = f"{BASE}/settings"
+    with client(rt) as first, client(rt) as second:
+        assert data(second.get(BASE))["settings"]["timezone"] == "UTC"
+        data(first.patch(path, json={"timezone": "Asia/Shanghai"}))
+        data(second.patch(path, json={"urgent_override": True}))
+        data(second.patch(path, json={"quiet_hours_start": "21:00", "quiet_hours_end": "06:30"}))
+    with client(runtime(tmp_path)) as reopened:
+        assert data(reopened.get(BASE))["settings"] == {
+            "timezone": "Asia/Shanghai",
+            "quiet_hours_start": "21:00",
+            "quiet_hours_end": "06:30",
+            "urgent_override": True,
+        }
+
+
 def test_application_windows_durable_actions_and_overdue_wake_catchup(tmp_path, clock):
     rt = runtime(tmp_path)
     workspace = BrowserWorkspace(rt)

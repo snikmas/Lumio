@@ -38,6 +38,38 @@ from study_abroad.application.target_resolution import (
 )
 from study_abroad.domain.models import NextAction, PreparationState, ProgrammeTarget
 
+_INTAKE_EVIDENCE_ACTION = "Find official evidence establishing the requested intake."
+_INTAKE_GAP_PREFIX = "Requested intake "
+_INTAKE_GAP_SUFFIX = " is not established by the source evidence."
+
+
+def requested_intake_evidence_gap(intake):
+    return f"{_INTAKE_GAP_PREFIX}{intake}{_INTAKE_GAP_SUFFIX}"
+
+
+def has_requested_intake_evidence_task(draft):
+    """Recognize the assembler's durable task without inferring a sourced intake."""
+    action = draft.next_action
+    if not (
+        draft.preparation_state == PreparationState.NEEDS_TARGET_CLARIFICATION
+        and all(
+            getattr(draft.target, key) is not None
+            for key in ("institution", "programme", "qualification")
+        )
+        and action.description == _INTAKE_EVIDENCE_ACTION
+        and action.owner == "agent"
+        and action.reason == action.blocker
+        and action.reason in draft.source_gaps
+        and action.reason.startswith(_INTAKE_GAP_PREFIX)
+        and action.reason.endswith(_INTAKE_GAP_SUFFIX)
+    ):
+        return False
+    requested = action.reason[len(_INTAKE_GAP_PREFIX) : -len(_INTAKE_GAP_SUFFIX)]
+    return (
+        bool(requested)
+        and intake_evidence_relation(draft.target.intake, requested) == "unestablished"
+    )
+
 
 class ResolvedPreparation(ContractModel):
     request: InspectProgrammeRequest
@@ -225,7 +257,7 @@ def assemble_preparation_preview(resolved, draft, provenance):
         gap = (
             "Applicant intake is undecided; source dates do not select an applicant intake."
             if intake is None
-            else f"Requested intake {intake} is not established by the source evidence."
+            else requested_intake_evidence_gap(intake)
         )
         # Preserve an explicitly sourced year, while the requested month remains
         # unverified. An undecided applicant still must not inherit a source intake.
@@ -236,7 +268,7 @@ def assemble_preparation_preview(resolved, draft, provenance):
             description=(
                 "Choose your intended intake, or continue exploring provisionally."
                 if intake is None
-                else "Find official evidence establishing the requested intake."
+                else _INTAKE_EVIDENCE_ACTION
             ),
             owner="applicant" if intake is None else "agent",
             reason=gap,

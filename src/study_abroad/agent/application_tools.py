@@ -15,7 +15,7 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository
-from study_abroad.domain.models import Application, ApplicationStatus
+from study_abroad.domain.models import Application, ApplicationStatus, SourceMode
 
 
 class ApplicationIdInput(BaseModel):
@@ -58,6 +58,7 @@ def build_application_tools(
     *,
     repository: ApplicationRepository,
     status_reader: Callable[[UUID], ApplicationStatus] | None = None,
+    review_reader: Callable[[UUID, int], list[dict]] | None = None,
 ) -> list[BaseTool]:
     """Bind trusted storage once; model inputs cannot choose a workspace or repository.
 
@@ -80,6 +81,11 @@ def build_application_tools(
         try:
             application = preparation.get_application(application_id, repository=repository)
             status = current_status(application)
+            reviews = []
+            if review_reader and any(
+                item.mode == SourceMode.MANUAL for item in application.draft.evidence
+            ):
+                reviews = review_reader(application_id, application.version)
         except ApplicationNotFound:
             return _failure("application_not_found", "The saved application was not found.")
         except ApplicationStorageError:
@@ -87,6 +93,8 @@ def build_application_tools(
         except WorkflowConflict:
             return _failure("application_conflict", "Application changed; reload its saved status.")
         data = application.model_dump(mode="json")
+        if reviews:
+            data["manual_reviews"] = reviews
         if status is not None:
             data["status"] = preparation.application_status_view(status)
         return {"ok": True, "data": data}

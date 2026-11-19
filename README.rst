@@ -89,10 +89,17 @@ Open the printed local URL.
    unresolved requirements. **确认保存申请** creates a local preparation.
    You can reopen it from **我的申请**, link a document and record a next action.
    The university's own portal handles submission.
-4. If an official page denies access, the job retains the failure. Check the
-   link yourself. If you have another official page for this programme, you can
-   start a separate inspection from **已有官方项目链接？手动准备**. Review the
-   new result and its intake before saving. An unsupported intake can stay open.
+4. If an official page blocks the research worker, open the blocked job in
+   **项目研究** and expand **自动研究受阻或范围不全？补充官方来源核对**. A saved
+   provisional result can also accept a review. Open the official source
+   yourself and select how you checked it. For each finding, enter its URL,
+   a short supporting excerpt, its scope and the date you checked it. Record
+   any unresolved questions. Use an intake finding when the source identifies
+   an intake or a window.
+5. Choose **预览这次来源核对**. Check the programme, destination and evidence,
+   then confirm the save. Reopen **我的申请** to see the source record, method
+   and remaining questions. This saves a local preparation record. The
+   original research attempt keeps its outcome.
 
 For another university, use its exact official host with ``--source-host``.
 Repeat the flag for an official department or handbook host you need.

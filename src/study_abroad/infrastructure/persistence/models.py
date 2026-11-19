@@ -132,7 +132,8 @@ class WorkflowRecordRow(Base):
         CheckConstraint(
             "kind IN ('bookmark', 'document', 'preparation', 'package', 'approval', "
             "'submission', 'target_resolution', 'funding_preparation', "
-            "'deadline_notification_settings', 'deadline_notification_disposition')",
+            "'deadline_notification_settings', 'deadline_notification_disposition', "
+            "'manual_source_review')",
             name="record_kind",
         ),
     )

@@ -95,6 +95,31 @@ class WorkspaceApplications:
         with self._open() as repository:
             return self._workflow(repository).get_application_status(application_id)
 
+    def review_findings(self, application_id: UUID, version: int):
+        from study_abroad.application.errors import WorkflowConflict
+        from study_abroad.application.manual_source_review import application_reviews
+        from study_abroad.infrastructure.persistence.preparation_workflows import (
+            WorkspacePreparationRepository,
+        )
+
+        with WorkspacePreparationRepository(self).transaction(write=False) as tx:
+            if tx.application(application_id).version != version:
+                raise WorkflowConflict("Application changed while reading its source reviews.")
+            # Only applicant-facing evidence is needed in this contextual tool result.
+            return [
+                {
+                    key: review[key]
+                    for key in (
+                        "operator_kind",
+                        "checked_on",
+                        "findings",
+                        "unknowns",
+                        "reviewed_intakes",
+                    )
+                }
+                for review in application_reviews(tx, application_id)
+            ]
+
     def saved_preparation(self, operation, arguments, **context):
         from study_abroad.application.saved_preparation import SavedPreparationAccess, failure
         from study_abroad.infrastructure.persistence.preparation_workflows import (
@@ -120,6 +145,7 @@ def fixture_tools(*, database: Path, fixtures: Path):
         source_adapter=source,
         save_handler=repository.safe_save,
         status_reader=repository.status,
+        review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
     )
 
@@ -215,5 +241,6 @@ def live_tools(
         inspection_service=service,
         save_handler=repository.safe_save,
         status_reader=repository.status,
+        review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
     )

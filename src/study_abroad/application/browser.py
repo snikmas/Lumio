@@ -210,6 +210,9 @@ class BrowserWorkspace:
                 with service.records.transaction(write=False) as tx:
                     app = tx.application(UUID(identifier))
                     state = tx.preparation(app.application_id)
+                    from study_abroad.application.manual_source_review import application_reviews
+
+                    manual_reviews = application_reviews(tx, app.application_id)
                     docs = [
                         self.document_view(tx.get("document", d, Document))
                         for d in state.document_ids
@@ -219,6 +222,7 @@ class BrowserWorkspace:
                         "application": app.model_dump(mode="json"),
                         "status": status.model_dump(mode="json"),
                         "documents": docs,
+                        "manual_reviews": manual_reviews,
                         "profile_snapshot": (
                             state.profile_snapshot.model_dump(mode="json")
                             if state.profile_snapshot

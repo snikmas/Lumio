@@ -110,7 +110,7 @@ function DeadlineFields({view, path, close, confirmed, reload}: {
       {source && <div className="source-evidence">
         <p>{source.excerpt}</p>
         <a href={source.url} target="_blank" rel="noreferrer">查看所选日期来源</a>
-        <p>核对时间 {source.checked_at} · {source.mode === 'fixture' ? '离线样例来源' : '公开来源'}</p>
+        <p>核对时间 {source.checked_at} · {source.mode === 'fixture' ? '离线样例来源' : source.mode === 'manual' ? '操作人手动添加的来源' : '自动抓取的候选来源'}</p>
       </div>}
       <div className={styles.times}>
         <label>截止日期<input type="date" required value={date} onChange={event => {setDate(event.target.value); setApproved(false)}}/></label>

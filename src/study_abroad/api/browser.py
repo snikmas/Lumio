@@ -19,6 +19,7 @@ from study_abroad.api.application_documents import create_application_documents_
 from study_abroad.api.deadline_notifications import create_deadline_notifications_router
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.api.document_library import create_document_library_router
+from study_abroad.api.manual_source_review import create_manual_source_review_router
 from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
@@ -154,6 +155,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     app.state.runtime_settings = settings
     app.include_router(create_settings_router(settings, workspace, response))
     app.include_router(create_research_jobs_router(settings, workspace, response))
+    app.include_router(create_manual_source_review_router(settings, workspace, response))
 
     def chat_workspace(identifier):
         return BrowserWorkspace(settings.for_chat(identifier))

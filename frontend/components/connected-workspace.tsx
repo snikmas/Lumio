@@ -1,5 +1,7 @@
 'use client'
 
+import {ManualReviewHistory} from './manual-source-review'
+
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
 import {applicationKindLabel, applicationLabel, selectedAwardName} from '@/lib/application-label'
@@ -43,7 +45,7 @@ function DraftSources({draft, ids}: {draft: Draft; ids: string[]}) {
     const fixture = source.mode === 'fixture'
     const excerpt = source.excerpt.length > 1200 ? `${source.excerpt.slice(0, 1200)}…` : source.excerpt
     return <details className="source-evidence" key={source.evidence_id}>
-      <summary>{fixture ? '样例来源' : '公开来源'}{source.applicable_scope && ` · ${source.applicable_scope}`}</summary>
+      <summary>{fixture ? '样例来源' : source.mode === 'manual' ? '操作人手动添加的来源' : '自动抓取的候选来源'}{source.applicable_scope && ` · ${source.applicable_scope}`}</summary>
       <p>{excerpt}</p>
       <a href={source.url} target="_blank" rel="noreferrer">{fixture ? '样例来源链接' : '官方来源'}</a>
       <small>核对时间：{source.checked_at}</small>
@@ -104,7 +106,9 @@ function DraftRequirementList({draft, needsReview}: {draft: Draft; needsReview: 
 
 export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedRecord?: boolean}) {
   const sourceMode = draft.evidence.length === 0 ? '暂无保留的来源'
-    : draft.evidence.some(item => item.mode === 'fixture') ? '离线样例来源' : '公开来源研究'
+    : draft.evidence.some(item => item.mode === 'fixture') ? '离线样例来源'
+      : draft.evidence.every(item => item.mode === 'manual') ? '操作人手动添加的来源'
+        : draft.evidence.some(item => item.mode === 'manual') ? '自动抓取候选与手动补充来源' : '自动抓取的候选来源'
   return <section><h2 className="section-title">{savedRecord ? '申请要求与来源' : programmeTitle(draft.target)}</h2>
     <p className="section-description">{!savedRecord && `${draft.target.intake || '入学时间待确认'} · `}{sourceMode} · 要求可能不完整，尚未确认申请资格</p>
     {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}>{gap}</p>)}</div>}
@@ -216,6 +220,7 @@ export function Applications({workspace: w, openAssistant, openPlan, onExplore}:
       </div>
       <div className="application-layout">
         <div>
+          <ManualReviewHistory reviews={detail.manual_reviews || []}/>
           <DraftDetails draft={application.draft} savedRecord />
           <details className={styles.reviews}>
             <summary>人工核对与待处理事项</summary>

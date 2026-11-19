@@ -33,6 +33,8 @@ class Qualification(StrEnum):
 class SourceMode(StrEnum):
     FIXTURE = "fixture"
     LIVE = "live"
+    # Operator-entered source text; the review record carries any human signoff.
+    MANUAL = "manual"
 
 
 class EvidenceState(StrEnum):

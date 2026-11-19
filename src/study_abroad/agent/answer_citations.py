@@ -1,11 +1,12 @@
 """Project retained evidence from trusted tool results in the current turn."""
 
 import json
+from uuid import UUID
 
 from langchain_core.messages import HumanMessage, ToolMessage
 from pydantic import ValidationError
 
-from study_abroad.domain.models import SourceEvidence
+from study_abroad.domain.models import SourceEvidence, SourceMode
 
 
 def answer_citations(messages):
@@ -46,6 +47,7 @@ def answer_citations(messages):
                     "checked_at": evidence.checked_at.isoformat(),
                     "applicability": evidence.applicable_scope,
                     "intake": target.get("intake"),
+                    **_manual_attribution(evidence),
                     "provenance": (
                         "maintained"
                         if opportunity_id
@@ -57,9 +59,27 @@ def answer_citations(messages):
     return list(citations.values())
 
 
+def _manual_attribution(evidence):
+    if evidence.mode != SourceMode.MANUAL:
+        return {}
+    method = "unspecified"
+    parts = evidence.source_version.split(":")
+    if len(parts) == 3 and parts[0] == "operator-review":
+        try:
+            UUID(parts[1])
+        except ValueError:
+            pass
+        else:
+            method = {"human": "human_checked", "ai_assisted_operator": "ai_assisted"}.get(
+                parts[2], "unspecified"
+            )
+    return {"source_version": evidence.source_version, "review_method": method}
+
+
 def _evidence_records(message):
     if message.name not in {
         "get_catalogue_detail",
+        "get_application",
         "compare_catalogue",
         "inspect_programme",
         "preview_preparation",

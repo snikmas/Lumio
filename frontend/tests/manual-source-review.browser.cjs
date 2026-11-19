@@ -71,9 +71,17 @@ for (const scenario of [
     const page = await contextBrowser.newPage()
     page.setDefaultTimeout(12_000)
     page.on('pageerror', error => errors.push(error.message))
-    async function open() {
+    async function openRetainedJob() {
       await button(page.getByRole('navigation', {name: '主导航'}), '探索').click()
+      const summary = page.locator('summary').filter({hasText: /^保留的项目研究/})
+      await summary.waitFor()
+      if (await summary.locator('..').getAttribute('open') === null) await summary.click()
       const card = page.locator(`.research-result[data-job-id="${job.job_id}"]`)
+      await card.waitFor()
+      return card
+    }
+    async function open() {
+      const card = await openRetainedJob()
       const review = card.locator('details').filter({has: page.locator('summary').filter({hasText: '补充官方来源核对'})}).first()
       await review.locator('summary').click()
       await review.getByText('允许的官方域名：', {exact: false}).waitFor()
@@ -81,9 +89,7 @@ for (const scenario of [
     }
     await page.goto(origin)
     if (scenario.eligible === false) {
-      await button(page.getByRole('navigation', {name: '主导航'}), '探索').click()
-      const card = page.locator(`.research-result[data-job-id="${job.job_id}"]`)
-      await card.waitFor()
+      const card = await openRetainedJob()
       assert.equal(await card.locator('summary').filter({hasText: '补充官方来源核对'}).count(), 0)
       assert.equal(state.previews.length, 0)
       assert.equal(state.saves.length, 0)
@@ -161,8 +167,7 @@ for (const scenario of [
     await history.getByText(scenario.method === 'human' ? '本人已查阅官方原文' : 'AI 辅助录入，未作人工核验声明', {exact: true}).waitFor()
     await history.getByText('Exact intake not established', {exact: true}).waitFor()
     assert.equal(await history.locator(`a[href="${source}"]`).count(), scenario.existing ? 2 : 1)
-    await button(page.getByRole('navigation', {name: '主导航'}), '探索').click()
-    await page.locator('.research-result[data-job-state="failed"]').waitFor()
+    assert.equal(await (await openRetainedJob()).getAttribute('data-job-state'), 'failed')
     assert.deepEqual(fixture.unexpected, [])
     assert.deepEqual(errors, [])
     assert.equal(fixture.requests.some(r => r.method === 'POST' && r.path.endsWith('/actions')), false, 'Form must not invoke model')

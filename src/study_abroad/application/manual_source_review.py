@@ -19,6 +19,7 @@ from pydantic import (
     model_validator,
 )
 
+from study_abroad.application.manual_source_review_eligibility import manual_review_available
 from study_abroad.application.preparation_contracts import (
     ContractModel,
     intake_identity,
@@ -196,22 +197,6 @@ class ManualSourceReviews:
             error(
                 "manual_review_unavailable", "Manual review is for live official-source research."
             )
-        eligible_failure = job.state in {"failed", "interrupted"} and job.error_code in {
-            "source_access_denied",
-            "source_timeout",
-            "provider_timeout",
-            "subscription_timeout",
-            "source_network_error",
-            "source_unavailable",
-            "fetch_failed",
-            "source_not_found",
-        }
-        provisional_saved = job.state == "completed" and workflow.result_application_id is not None
-        if not eligible_failure and not provisional_saved:
-            error(
-                "manual_review_unavailable",
-                "This job has no blocked or saved provisional review path.",
-            )
         if workflow.request_revision != job.request_revision or workflow.request != job.request:
             error(
                 "scope_conflict",
@@ -225,15 +210,10 @@ class ManualSourceReviews:
         if len(proof) > 1:
             error("scope_conflict", "The retained job has conflicting application ownership.")
         app = tx.application(next(iter(proof))) if proof else None
-        if (
-            provisional_saved
-            and app
-            and app.draft.target.intake is not None
-            and app.draft.requirements_complete
-        ):
+        if not manual_review_available(job, workflow, app):
             error(
                 "manual_review_unavailable",
-                "This saved preparation does not need the provisional fallback.",
+                "This job has no blocked or saved provisional review path.",
             )
         source = str(job.request.source_url or (app.draft.target.candidate_url if app else ""))
         host = (urlsplit(source).hostname or "").lower()

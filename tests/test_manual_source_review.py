@@ -122,7 +122,15 @@ def test_read_only_preview_normal_save_receipt_restart_and_no_research_rewrite(t
     reviews = ManualSourceReviews(tmp_path)
     jobs = reviews.jobs
     with jobs.repository.transaction(write=False) as tx:
-        before = jobs._load(tx, job_id).model_dump()
+        job = jobs._load(tx, job_id)
+        before = job.model_dump()
+        assert jobs._status(tx, job)["data"]["manual_review_available"]
+        fixture_job = job.model_copy(
+            update={"configuration": job.configuration.model_copy(update={"provider": "fixture"})}
+        )
+        assert not jobs._status(tx, fixture_job)["data"]["manual_review_available"]
+        other_failure = job.model_copy(update={"error_code": "source_intake_mismatch"})
+        assert not jobs._status(tx, other_failure)["data"]["manual_review_available"]
     body = request()
     preview = reviews.preview(chat, job_id, body)
     assert preview == reviews.preview(chat, job_id, body)
@@ -139,6 +147,25 @@ def test_read_only_preview_normal_save_receipt_restart_and_no_research_rewrite(t
     detail = BrowserWorkspace(rt).application_detail(str(app.application_id))
     assert detail["manual_reviews"] == [receipt]
     assert detail["status"]["source_modes"] == ["manual"]
+    from study_abroad.agent.application_tools import build_application_tools
+    from study_abroad.application.errors import WorkflowConflict
+
+    tools = {
+        tool.name: tool
+        for tool in build_application_tools(
+            repository=rt.applications,
+            status_reader=rt.applications.status,
+            review_reader=rt.applications.review_findings,
+        )
+    }
+    agent_record = tools["get_application"].invoke({"application_id": str(app.application_id)})
+    assert agent_record["ok"]
+    agent_review = agent_record["data"]["manual_reviews"][0]
+    assert agent_review["findings"][0]["text"] == body.findings[0].text
+    assert agent_review["operator_kind"] == "ai_assisted_operator"
+    assert "action_id" not in agent_review
+    with pytest.raises(WorkflowConflict):
+        rt.applications.review_findings(app.application_id, app.version + 1)
     with jobs.repository.transaction(write=False) as tx:
         assert jobs._load(tx, job_id).model_dump() == before
         state = tx.preparation(app.application_id)

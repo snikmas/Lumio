@@ -51,7 +51,7 @@ export type ResearchJob = {
   workflow_phase?: Workflow['phase'];
   request_revision: number; request: ResearchRequest; state: 'queued' | 'running' | 'completed' | 'awaiting_clarification' | 'failed' | 'interrupted' | 'cancelled';
   attempts: number; session_route: string | null; current_stage: string | null; last_committed_stage: string | null;
-  allowed_actions: string[]; error_code: string | null; failure?: {message: string}; result_ref: string | null;
+  manual_review_available?: boolean; allowed_actions: string[]; error_code: string | null; failure?: {message: string}; result_ref: string | null;
   clarification?: Workflow['pending_clarification']; preview?: {draft: Draft}; result_application_id?: string | null;
   application_id?: string; preparation?: Preparation; dispatched_work_may_finish?: boolean;
 }

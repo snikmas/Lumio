@@ -181,7 +181,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
       void w.researchAction('answer', job, {workflow_revision: job.workflow_revision, question_revision: clarification.question_revision, answer: answerText})
     }}><label>{clarification.clarification.question}<input value={answerText} maxLength={2000} onChange={event => setAnswer({questionRevision: clarification.question_revision, text: event.target.value})} required/></label><button className="primary-button" disabled={answerBlocked}>确认回答</button></form>}
     {job.preview?.draft && <DraftDetails draft={job.preview.draft}/>}
-    {detailCurrent && ['failed', 'interrupted', 'completed'].includes(job.state) && <ManualSourceReview job={job} workspace={w} openApplication={openApplication}/>}
+    {detailCurrent && job.manual_review_available && <ManualSourceReview job={job} workspace={w} openApplication={openApplication}/>}
     <div className="action-row">
       {!applicationId && job.allowed_actions.includes('cancel') && <button className="outline-button" disabled={cancelling} onClick={() => void cancel()}>{cancelling ? '正在取消…' : '取消这次研究'}</button>}
       {canReview && canRetry && <button className="outline-button" disabled={blocked || syncing} onClick={() => void w.researchAction('retry', job)}>{canRevalidateIntake ? '用已保留的证据重新核对' : '明确重试研究'}</button>}

@@ -25,6 +25,7 @@ from study_abroad.application.errors import (
     SourceNotFound,
     WorkflowConflict,
 )
+from study_abroad.application.manual_source_review_eligibility import manual_review_available
 from study_abroad.application.preparation_contracts import ContractModel, InspectProgrammeRequest
 from study_abroad.application.preparation_inspection import prepare_programme
 from study_abroad.application.preparation_recovery import rule_for, safe_error
@@ -355,6 +356,17 @@ class ResearchJobs:
 
     def _status(self, tx, job):
         workflow = tx.load(job.chat_id, job.workflow_id)
+        bound_id = workflow.result_application_id
+        bound_application = None
+        if job.state == "completed" and job.configuration.provider != "fixture" and bound_id:
+            try:
+                bound_application = tx.application(bound_id)
+            except ApplicationNotFound:
+                pass
+        active_job = tx.active_job(job.workflow_id)
+        manual_available = manual_review_available(
+            job, workflow, bound_application, active=bool(active_job)
+        )
         stages = tx.stages(workflow.model_copy(update={"request_revision": job.request_revision}))
         ordered = (
             "resolve_target",
@@ -368,6 +380,7 @@ class ResearchJobs:
         data = job.model_dump(mode="json", exclude={"owner_token", "session_policy"})
         data.update(
             request=job.request.model_dump(mode="json"),
+            manual_review_available=manual_available,
             current_stage=(
                 unfinished[0]
                 if unfinished
@@ -396,7 +409,7 @@ class ResearchJobs:
             ),
             dispatched_work_may_finish=job.state == "cancelled" and job.started_at is not None,
         )
-        if tx.active_job(job.workflow_id) and job.state not in ACTIVE:
+        if active_job and job.state not in ACTIVE:
             data["allowed_actions"] = ["show"]
         if job.error_code:
             data["failure"] = safe_error(job.error_code).model_dump(mode="json")

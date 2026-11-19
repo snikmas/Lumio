@@ -11,20 +11,22 @@ const reviewId = '2a5be909-18bc-4773-8c62-000000000802'
 const source = 'https://navigation-fixture.example.invalid/official-admissions'
 
 for (const scenario of [
+  {name: 'unsupported retained job has no manual entry', eligible: false},
   {name: 'undergraduate lost receipt recovered after reload', qualification: 'bachelor', method: 'ai_assisted_operator', recover: true},
   {name: 'doctoral explicit human review and idempotent retry', qualification: 'phd', method: 'human'},
+  {name: 'partial saved identity only fills missing core fields', qualification: 'phd', method: 'ai_assisted_operator', existing: true, partial: true},
   {name: 'Princeton provisional exact version conflict and repreview', qualification: 'phd', method: 'ai_assisted_operator', existing: true},
 ]) test(`manual review: ${scenario.name}`, options, async () => {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
-  const job = {...blockedJob, request: {...blockedJob.request, source_url: source, application_id: scenario.existing ? applicationId : null}}
+  const job = {...blockedJob, manual_review_available: scenario.eligible !== false, request: {...blockedJob.request, source_url: source, application_id: scenario.existing ? applicationId : null}}
   const fixture = workspaceFixture({activeJob: job})
   const target = {institution: 'Synthetic University', programme: 'Computer Science', qualification: scenario.qualification, intake: null}
   const state = {version: scenario.existing ? 3 : null, receipts: [], previews: [], saves: [], record: null}
   const manualPath = `/api/chats/${chatId}/research-jobs/${job.job_id}/manual-review`
   const nextAction = {description: '当期申请资格未确认', reason: '有限记录', blocker: null}
   const draft = () => ({target: {...target, country: 'Synthetic', candidate_url: source}, requirements: [], evidence: [], fees: [], scholarships: [], source_gaps: ['Exact intake unknown'], requirements_complete: false, application_kind: 'admission', scholarship_target_id: null, next_action: nextAction})
-  const context = () => ({job_id: job.job_id, expected_attempt: job.attempts, target_application_id: scenario.existing ? applicationId : null, target_application_version: scenario.existing ? state.version : null, target: scenario.existing ? {...target, target_id: 'must-not-leak', candidate_url: source, country: 'Synthetic'} : null, allowed_source_hosts: ['navigation-fixture.example.invalid'], manual_reviews: state.receipts, warnings: []})
+  const context = () => ({job_id: job.job_id, expected_attempt: job.attempts, target_application_id: scenario.existing ? applicationId : null, target_application_version: scenario.existing ? state.version : null, target: scenario.existing ? {...target, ...(scenario.partial ? {institution: null, qualification: null} : {}), target_id: 'must-not-leak', candidate_url: source, country: 'Synthetic'} : null, allowed_source_hosts: ['navigation-fixture.example.invalid'], manual_reviews: state.receipts, warnings: [], target_identity_source: scenario.existing ? 'saved_application' : 'operator_entered_unverified'})
   const errors = []
   try {
     const contextBrowser = await browser.newContext({viewport: {width: 1280, height: 900}, serviceWorkers: 'block'})
@@ -78,13 +80,30 @@ for (const scenario of [
       return review
     }
     await page.goto(origin)
+    if (scenario.eligible === false) {
+      await button(page.getByRole('navigation', {name: '主导航'}), '探索').click()
+      const card = page.locator(`.research-result[data-job-id="${job.job_id}"]`)
+      await card.waitFor()
+      assert.equal(await card.locator('summary').filter({hasText: '补充官方来源核对'}).count(), 0)
+      assert.equal(state.previews.length, 0)
+      assert.equal(state.saves.length, 0)
+      return
+    }
     let review = await open()
     assert.equal(await review.getByLabel('请选择实际核对方式').inputValue(), '', 'No human signoff default')
     if (!scenario.existing) {
       await review.getByLabel('大学名称', {exact: true}).fill(target.institution)
       await review.getByLabel('项目名称', {exact: true}).fill(target.programme)
       await review.getByLabel('学位层次', {exact: true}).selectOption(scenario.qualification)
-    } else await review.getByText('当前版本 3', {exact: false}).waitFor()
+    } else {
+      await review.getByText('当前版本 3', {exact: false}).waitFor()
+      assert.equal(await review.getByLabel('项目名称', {exact: true}).getAttribute('readonly'), '')
+      if (scenario.partial) {
+        assert.equal(await review.getByLabel('大学名称', {exact: true}).isEditable(), true)
+        await review.getByLabel('大学名称', {exact: true}).fill(target.institution)
+        await review.getByLabel('学位层次', {exact: true}).selectOption('phd')
+      } else assert.equal(await review.getByLabel('大学名称', {exact: true}).getAttribute('readonly'), '')
+    }
     await review.getByLabel('请选择实际核对方式').selectOption(scenario.method)
     await review.getByLabel('查阅官方页面的日期').fill('2026-11-19')
     await review.getByLabel('该条事实或要求').fill('Official overview only; exact intake remains unknown.')

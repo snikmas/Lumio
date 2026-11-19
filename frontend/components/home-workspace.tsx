@@ -117,9 +117,6 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
             <button className="text-action" onClick={()=>onNavigate('收藏')}>我的收藏</button>
           </div>
           <div className="journey-landscape">
-            <svg className="journey-trail" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M100 44 C200 44 200 29 300 29 S400 44 500 44 S600 29 700 29 S800 44 900 44" vectorEffect="non-scaling-stroke"/>
-            </svg>
             <ol className="journey-stops" role="list">{steps.map(({title,detail,open,icon:Icon})=><li key={title}>
               <button onClick={open}>
                 <span className="journey-stop-icon"><Icon size={18} aria-hidden="true"/></span>

@@ -112,7 +112,11 @@ def create_chat_runtime(
     applications.inspection_service = tasks.inspection_service
     tools = [
         *build_preparation_task_tools(tasks),
-        *build_application_tools(repository=applications, status_reader=applications.status),
+        *build_application_tools(
+            repository=applications,
+            status_reader=applications.status,
+            review_reader=applications.review_findings,
+        ),
         *build_saved_preparation_tools(applications.saved_preparation),
     ]
     runtime = ChatSessions(

@@ -2,7 +2,7 @@
 
 from contextlib import contextmanager
 from pathlib import Path
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from alembic.util.exc import CommandError
 from sqlalchemy.exc import SQLAlchemyError
@@ -95,6 +95,40 @@ class WorkspaceApplications:
         with self._open() as repository:
             return self._workflow(repository).get_application_status(application_id)
 
+    def review_findings(self, application_id: UUID, version: int):
+        from study_abroad.application.errors import WorkflowConflict
+        from study_abroad.application.manual_source_review import application_reviews
+        from study_abroad.infrastructure.persistence.preparation_workflows import (
+            WorkspacePreparationRepository,
+        )
+
+        with WorkspacePreparationRepository(self).transaction(write=False) as tx:
+            application = tx.application(application_id)
+            if application.version != version:
+                raise WorkflowConflict("Application changed while reading its source reviews.")
+            evidence_ids = {e.evidence_id for e in application.draft.evidence}
+            reviews = []
+            for receipt in application_reviews(tx, application_id):
+                review_id = UUID(receipt["review_id"])
+                findings = [
+                    {
+                        **finding,
+                        "in_current_draft": uuid5(review_id, f"evidence:{index}") in evidence_ids,
+                    }
+                    for index, finding in enumerate(receipt["findings"])
+                ]
+                reviews.append(
+                    {
+                        "operator_kind": receipt["operator_kind"],
+                        "checked_on": receipt["checked_on"],
+                        "reviewed_at_application_version": receipt["application_version"],
+                        "findings": findings,
+                        "unknowns_at_review": receipt["unknowns"],
+                        "reviewed_intakes": receipt["reviewed_intakes"],
+                    }
+                )
+            return reviews
+
     def saved_preparation(self, operation, arguments, **context):
         from study_abroad.application.saved_preparation import SavedPreparationAccess, failure
         from study_abroad.infrastructure.persistence.preparation_workflows import (
@@ -120,6 +154,7 @@ def fixture_tools(*, database: Path, fixtures: Path):
         source_adapter=source,
         save_handler=repository.safe_save,
         status_reader=repository.status,
+        review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
     )
 
@@ -215,5 +250,6 @@ def live_tools(
         inspection_service=service,
         save_handler=repository.safe_save,
         status_reader=repository.status,
+        review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
     )

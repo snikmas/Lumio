@@ -32,6 +32,7 @@ def build_tools(
     inspection_service: LiveProgrammeInspectionService | None = None,
     save_handler: Callable[[ApplicationDraft], UUID | TargetResolution] | None = None,
     status_reader: Callable[[UUID], ApplicationStatus] | None = None,
+    review_reader: Callable[[UUID, int], list[dict]] | None = None,
     saved_preparation_access: Callable | None = None,
 ) -> list[BaseTool]:
     """Select a source mode once; tool arguments cannot switch provider or storage."""
@@ -44,7 +45,9 @@ def build_tools(
             inspection_service=inspection_service,
             save_handler=save_handler,
         ),
-        *build_application_tools(repository=repository, status_reader=status_reader),
+        *build_application_tools(
+            repository=repository, status_reader=status_reader, review_reader=review_reader
+        ),
         *(
             build_saved_preparation_tools(saved_preparation_access)
             if saved_preparation_access is not None

@@ -9,10 +9,13 @@ export type AnswerCitation = {
   checked_at: string
   applicability: string | null
   intake: string | null
-  provenance: 'maintained' | 'live' | 'fixture'
+  review_method?: 'human_checked' | 'ai_assisted' | 'unspecified'
+  source_version?: string | null
+  provenance: 'maintained' | 'live' | 'fixture' | 'manual'
 }
 
 const provenanceLabels: Record<AnswerCitation['provenance'], string> = {
+  manual: '操作人手动添加的来源（核对方式见申请记录）',
   maintained: '已维护的目录来源',
   live: '已保留的查询来源',
   fixture: '离线演示资料',
@@ -37,7 +40,7 @@ export default function AnswerCitations({citations}: {citations?: AnswerCitation
         const href = sourceLink(citation)
         return <li key={`${citation.opportunity_id ?? ''}/${citation.evidence_id}`}>
           <strong>{citation.title}</strong>
-          <span>{provenanceLabels[citation.provenance]} · 核对日期 {citation.checked_at.slice(0, 10)}</span>
+          <span>{citation.provenance === 'manual' && citation.review_method === 'human_checked' ? '操作人声明已查阅官方原文' : citation.provenance === 'manual' && citation.review_method === 'ai_assisted' ? 'AI 辅助录入，未作人工核验声明' : provenanceLabels[citation.provenance]} · 核对日期 {citation.checked_at.slice(0, 10)}</span>
           {citation.intake && <span>入学时间 {citation.intake}</span>}
           {citation.applicability && <span>适用范围 {citation.applicability}</span>}
           <blockquote>{citation.excerpt}</blockquote>

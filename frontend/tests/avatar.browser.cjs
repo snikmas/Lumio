@@ -64,6 +64,7 @@ test('知渡 and 小渡 defaults, keyboard selection, all identity surfaces, per
   await choice(page, '红发相机女孩').focus()
   await choice(page, '红发相机女孩').press('ArrowRight')
   assert.equal(await choice(page, '眼镜书本女孩').isChecked(), true)
+  await imageSource(page, '.studio-character img', '/avatars/girl-01-v2.webp')
   assert.equal(await page.locator('.avatar-option:has(input:checked)').evaluate(el => getComputedStyle(el).outlineStyle), 'solid')
   assert.equal(await page.locator('.avatar-default-badge').textContent(), '默认')
   assert.equal(await page.locator('.avatar-option:has(input:checked) .avatar-default-badge').count(), 0)

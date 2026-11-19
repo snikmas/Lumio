@@ -110,6 +110,8 @@
 .settings-details { margin-top: 6px; }
 .settings-details summary { width: fit-content; padding: 4px 0; color: var(--primary); font-size: 14px; }
 .settings-details p { margin-block: 4px; }
+.settings-connection-help { margin-top: 12px; font-size: 14px; }
+.settings-connection-help > p { margin: 0; color: var(--muted-foreground); }
 .settings-save { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
 .settings-save span { color: var(--muted-foreground); font-size: 13px; }
 .settings-chat { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
@@ -171,6 +173,10 @@
 .settings-privacy .privacy-note, .privacy-permission { padding: 10px 12px; background: var(--muted); border-radius: 8px; color: var(--primary); }
 .privacy-permission { margin-top: 12px; }
 .privacy-permission .privacy-note { padding: 0; }
+.privacy-permission strong, .privacy-permission span { display: block; }
+.privacy-receipt { flex-basis: 100%; margin: 0; }
+.privacy-error { color: #8a3b29; }
+.settings-browser-notice { color: var(--primary); font-size: 14px; }
 .setting-toggle small { display: block; margin-top: 2px; }
 .setting-toggle input { width: 20px; height: 20px; }
 .layout-reset { border-top: 1px solid var(--border); padding-top: 14px; }

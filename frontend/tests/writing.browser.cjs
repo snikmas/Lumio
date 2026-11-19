@@ -352,3 +352,47 @@ test('Writing IME finishes Chinese input before save and stays editable with ass
   await options.waitFor({state: 'hidden'})
   assert.equal(await exportSummary.evaluate(element => element === document.activeElement), true)
 }))
+
+test('Writing explains missing save fields and keeps the empty body cue out of saved text', {timeout: 60000}, async () => run(async page => {
+  const titleInput = page.getByRole('textbox', {name: '文稿标题', exact: true})
+  const save = button(page, '保存原稿')
+  await page.getByText('填写文稿标题并输入正文后，即可保存原稿。', {exact: true}).waitFor()
+  await page.getByText('点击这里开始写作，或粘贴已有正文…', {exact: true}).waitFor()
+  await page.getByText('文稿内容不会自动发送给小渡。需要讨论时，请在对话中主动提供相关文字，并核对对话中的申请目标。', {exact: true}).waitFor()
+  const title = 'Synthetic save guidance ' + crypto.randomUUID()
+  await titleInput.fill(title)
+  await page.getByText('请在下方输入正文后保存。', {exact: true}).waitFor()
+  assert.equal(await save.isDisabled(), true)
+  await editor(page).fill('Synthetic body kept separate from the empty cue.')
+  assert.equal(await page.getByText('点击这里开始写作，或粘贴已有正文…', {exact: true}).count(), 0)
+  assert.equal(await save.isEnabled(), true)
+  await editor(page).fill('x'.repeat(20001))
+  await page.getByText('正文超出 20000 字符，请至少减少 1 个字符。', {exact: true}).waitFor()
+  assert.equal(await save.isDisabled(), true)
+  await editor(page).fill('Synthetic body kept separate from the empty cue.')
+  await save.click()
+  await heading(page, `${title} · v1`).waitFor()
+  assert.equal((await draftByTitle(page, title)).text, 'Synthetic body kept separate from the empty cue.')
+  await page.getByText('当前版本已保存；修改正文后可保存新修订。', {exact: true}).waitFor()
+}))
+
+test('Writing draft-library failure has a visible retry that preserves the current editor', {timeout: 60000}, async () => run(async page => {
+  await button(page.getByRole('navigation', {name: '主导航'}), '首页').click()
+  let fail = true
+  await page.route('**/api/writing?limit=20&offset=0', route => fail
+    ? route.fulfill({status: 503, json: {ok: false, error: {code: 'writing_storage_error', message: 'Synthetic draft library unavailable'}}})
+    : route.continue())
+  await openWriting(page)
+  await page.getByText('暂时无法读取我的文稿。当前编辑内容已保留，请检查本地服务后重试。', {exact: true}).waitFor()
+  const title = 'Synthetic retained editor'
+  const text = 'Synthetic unsaved words survive the library retry.'
+  await page.getByRole('textbox', {name: '文稿标题', exact: true}).fill(title)
+  await editor(page).fill(text)
+  fail = false
+  await button(page, '重新读取我的文稿').click()
+  await button(page, '重新读取我的文稿').waitFor({state: 'hidden'})
+  assert.equal(await page.getByRole('textbox', {name: '文稿标题', exact: true}).inputValue(), title)
+  assert.equal(await editorText(page), text)
+  assert.equal(await button(page, '保存原稿').isEnabled(), true)
+  await button(page, '放弃未保存编辑').click()
+}))

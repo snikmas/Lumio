@@ -118,7 +118,7 @@ test('clarification, explicit save, upload, association, download and chat survi
   await page.getByRole('button', {name: '创建准备对话', exact: true}).click()
   await page.locator('input[type=url]').fill('https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/')
   await page.getByRole('button', {name: '研究项目要求'}).click()
-  await page.locator('.preparation-result input').fill('September 2027')
+  await page.locator('.research-result input').fill('September 2027')
   await page.getByRole('button', {name: '确认回答', exact: true}).click()
   await page.getByRole('button', {name: '确认保存申请', exact: true}).click()
   await page.getByRole('button', {name: '查看已保存的申请', exact: true}).click()
@@ -340,7 +340,8 @@ test('read failures recover automatically while operation failures remain visibl
   message = 'Synthetic read still unavailable'
   await page.getByRole('alert').filter({hasText: message}).waitFor({timeout: 10000})
   await page.unroute('**/api/documents')
-  await page.locator('.connection-notice[role=alert]').waitFor({state: 'hidden', timeout: 10000})
+  await page.getByRole('alert').filter({hasText: message}).waitFor({state: 'hidden', timeout: 10000})
+  await page.getByRole('button', {name: '重新读取申请和文档'}).waitFor({state: 'hidden', timeout: 10000})
   await navigate(page, '文档')
   await page.route('**/api/documents', route => route.request().method() === 'POST'
     ? route.fulfill({status: 415, json: {ok: false, error: {code: 'unsupported_document', message: 'Synthetic upload refused'}}})

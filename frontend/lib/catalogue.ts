@@ -302,13 +302,41 @@ export function filterOpportunities(entries: Opportunity[], catalogue: Opportuni
     const university = byUniversityId.get(item.university_id ?? '')
     const searchValues = [
       item.name, target.institution, target.programme, target.campus,
-      target.country, countryLabel(target.country ?? ''), ...subjects, ...awards.map(award => award.name),
+      university?.name, university?.name_zh, ...(university?.aliases ?? []),
+      target.country, ...(countryTerms[countryKey(target.country)] ?? []),
+      ...subjects.flatMap(subject => {
+        const canonical = subjectAliases.get(normalizedSearch(subject))
+        return [subject, ...(canonical ? [canonical, ...subjectTerms[canonical]] : [])]
+      }),
+      ...awards.map(award => award.name),
     ]
-    return !query ||
-      Boolean(university && universityMatchesQuery(university, query)) ||
-      queryMatches(query, searchValues) ||
-      countryKey(query) === countryKey(target.country) ||
-      (subjectKey(query) !== query && subjects.some(subject => subjectMatches(query, subject)))
+    const haystack = searchValues.filter(Boolean).map(normalizedSearch).join(' ')
+    // Each typed word can match a different field or its indexed aliases.
+    // Bound short Latin aliases (AI, CS, UK) so they do not match inside words.
+    return !query || query.split(' ').every(term => /^[a-z]{1,3}$/.test(term)
+      ? new RegExp(`(^|[^a-z0-9])${term}($|[^a-z0-9])`).test(haystack)
+      : haystack.includes(term))
+  })
+}
+
+// Only dated events tied to retained source evidence can drive shortlist ordering.
+export function nextCatalogueDeadline(item: Opportunity, today = new Date().toISOString().slice(0, 10)) {
+  const dated = (item.catalogue.deadlines ?? []).filter(deadline => {
+    const date = deadline.date
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false
+    const parsed = new Date(`${date}T00:00:00Z`)
+    return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date
+      && deadline.evidence_ids.some(id => item.evidence?.some(source => source.evidence_id === id))
+  }).sort((a, b) => a.date!.localeCompare(b.date!))
+  return dated.find(deadline => deadline.date! >= today) ?? dated.at(-1) ?? null
+}
+
+export function sortByCatalogueDeadline(items: Opportunity[], today?: string) {
+  return [...items].sort((a, b) => {
+    const left = nextCatalogueDeadline(a, today)?.date
+    const right = nextCatalogueDeadline(b, today)?.date
+    return left && right ? left.localeCompare(right) || a.name.localeCompare(b.name)
+      : left ? -1 : right ? 1 : a.name.localeCompare(b.name)
   })
 }
 

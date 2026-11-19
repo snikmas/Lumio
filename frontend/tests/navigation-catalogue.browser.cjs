@@ -182,6 +182,8 @@ test('Compare two to four saved options with currencies, fee periods and unknown
     await heading(comparison, '对比（1/4）').waitFor()
     assert.equal(await table.count(), 0)
     await compare(second).click()
+    assert.equal(await table.isVisible(), false)
+    await comparison.locator('summary').filter({hasText: /^展开详细对比/}).click()
     await table.waitFor()
     await table.getByRole('columnheader').filter({hasText: degree.name}).waitFor()
     await table.getByRole('columnheader').filter({hasText: second.name}).waitFor()
@@ -238,8 +240,8 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
   const currentId = secondApplication.application.application_id
   await withWorkspace(fixture, async page => {
     const home = main(page, '首页')
-    const resume = home.locator('.journey-current').filter({hasText: secondApplication.application.draft.target.programme})
-    await button(resume, /^(继续申请|查看申请)$/).click()
+    const resume = home.locator('.home-resume-item').filter({hasText: secondApplication.application.draft.target.programme})
+    await button(resume, '继续准备这份申请').click()
     await heading(page, recordTitle(secondApplication)).waitFor()
     assert.equal(await selectedApplication(page), currentId)
 
@@ -252,12 +254,12 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
       await currentPlan.getByText('当前申请', {exact: true}).waitFor()
     }
 
-    await button(main(page, '申请'), '查看下一步').click()
+    await button(main(page, '申请'), '查看全部申请计划').click()
     await requireCurrentPlan()
 
     await side(page, '首页').click()
     await resume.waitFor()
-    const homeNextSteps = home.getByRole('button', {name: /查看下一步|核对下一步/})
+    const homeNextSteps = home.getByRole('button', {name: /查看下一步|核对下一步|查看申请计划/})
     const homeNextStepCount = await homeNextSteps.count()
     assert.ok(homeNextStepCount > 0, 'Home offers a Plan action')
     for (let index = 0; index < homeNextStepCount; index += 1) {
@@ -278,7 +280,7 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
       response.url() === `${origin}/api/plan` && response.request().method() === 'GET' && response.status() === status)
     fixture.failing.add('/plan')
     const failedRead = planResponse(503)
-    await button(guidePanel, '查看下一步').click()
+    await button(guidePanel, '查看申请计划').click()
     await failedRead
     const failed = main(page, '申请').getByRole('alert').filter({hasText: '暂时无法读取最新计划。'})
     await failed.waitFor()
@@ -294,7 +296,7 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
     await planRow.waitFor()
     await planRow.getByText('日期待核对', {exact: true}).waitFor()
     await failed.waitFor({state: 'hidden'})
-    await button(planRow, '查看申请下一步').click()
+    await planRow.getByRole('button', {name: /^查看申请要求与材料：/}).click()
     await heading(page, recordTitle(firstApplication)).waitFor()
     assert.equal(await selectedApplication(page), firstApplication.application.application_id)
     assert.equal(await button(tabs, '申请记录').getAttribute('aria-pressed'), 'true')
@@ -349,6 +351,9 @@ test('Blocked and preview research stay outside Plan until the student explicitl
   const fixture = workspaceFixture({activeJob: blockedJob})
   await withWorkspace(fixture, async page => {
     await side(page, '探索').click()
+    const retained = page.locator('details').filter({has: page.locator('summary').filter({hasText: /^保留的项目研究/})}).first()
+    assert.equal(await retained.getAttribute('open'), null)
+    await retained.locator(':scope > summary').click()
     const blocked = page.locator(`[data-job-id="${blockedJob.job_id}"]`)
     await blocked.getByText('研究受阻', {exact: true}).waitFor()
     await blocked.getByText(blockedJob.failure.message, {exact: true}).waitFor()
@@ -371,6 +376,7 @@ test('Blocked and preview research stay outside Plan until the student explicitl
     assert.equal(await selectedApplication(page), null)
 
     await side(page, '探索').click()
+    await retained.locator(':scope > summary').click()
     const confirmSave = button(preview, '确认保存申请')
     await confirmSave.and(preview.locator('button:enabled')).waitFor()
     assert.equal(fixture.requests.some(({method}) => method !== 'GET'), false, 'Selecting a secondary preview must not activate or save it')
@@ -384,6 +390,7 @@ test('Blocked and preview research stay outside Plan until the student explicitl
     assert.equal(await page.locator('.plan-row').count(), 1)
 
     await side(page, '探索').click()
+    await retained.locator(':scope > summary').click()
     await research.selectOption(retainedPreviewJob.job_id)
     const historical = page.locator(`[data-job-id="${retainedPreviewJob.job_id}"]`)
     await historical.getByText('历史研究预览', {exact: true}).waitFor()
@@ -393,4 +400,162 @@ test('Blocked and preview research stay outside Plan until the student explicitl
       ['POST', `/chats/${chatId}/research-jobs/${previewJob.job_id}/save`],
     ])
   }, {'jingdong-chat-id': chatId})
+})
+
+test('Saved cancellation explicitly protects saved notes, unsaved text and watched dates', options, async () => {
+  const fixture = workspaceFixture({bookmarks: [degree], watched: [degree.opportunity_id]})
+  fixture.saved.get(degree.opportunity_id).note = 'Keep my funding questions'
+  await withWorkspace(fixture, async page => {
+    await side(page, '收藏').click()
+    const item = row(page, degree)
+    await item.getByText('备注 · Keep my funding questions', {exact: true}).waitFor()
+    await item.getByText('已开启。仅提醒有来源的开放和截止日期。', {exact: true}).waitFor()
+    await item.locator('summary').filter({hasText: /^个人备注/}).click()
+    const editor = item.getByRole('textbox', {name: '个人备注', exact: true})
+    const draft = 'My unsaved scholarship questions'
+    await editor.fill(draft)
+    await button(item, '取消收藏').click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByText('Keep my funding questions', {exact: true}).waitFor()
+    await dialog.getByText(draft, {exact: true}).waitFor()
+    await dialog.getByText(/关闭它的日期提醒/).waitFor()
+    assert.equal(fixture.requests.some(request => request.method === 'DELETE'), false)
+    await button(dialog, '保留收藏').click()
+    assert.equal(await editor.inputValue(), draft)
+    assert.equal(fixture.saved.size, 1)
+    await button(item, '取消收藏').click()
+    await button(dialog, '确认取消收藏').click()
+    await heading(page, '还没有收藏').waitFor()
+    assert.equal(fixture.saved.size, 0)
+    assert.equal(fixture.requests.filter(request => request.method === 'DELETE').length, 1)
+    await button(page, '撤销取消收藏').click()
+    await row(page, degree).waitFor()
+    await row(page, degree).getByText('已开启。仅提醒有来源的开放和截止日期。', {exact: true}).waitFor()
+    assert.equal(fixture.saved.get(degree.opportunity_id).note, 'Keep my funding questions')
+    assert.equal(await row(page, degree).getByRole('textbox', {name: '个人备注', exact: true}).inputValue(), draft)
+    await button(row(page, degree), '保存备注').click()
+    await row(page, degree).getByText('备注已保存', {exact: true}).waitFor()
+    assert.equal(fixture.saved.get(degree.opportunity_id).note, draft)
+  })
+})
+
+test('An updated Saved revision cannot be removed through an older confirmation', options, async () => {
+  const fixture = workspaceFixture({bookmarks: [degree]})
+  await withWorkspace(fixture, async page => {
+    await side(page, '收藏').click()
+    await row(page, degree).locator('summary').filter({hasText: /^个人备注/}).click()
+    await row(page, degree).getByRole('textbox', {name: '个人备注', exact: true}).fill('Preserved draft')
+    await button(row(page, degree), '取消收藏').click()
+    const updated = fixture.saved.get(degree.opportunity_id)
+    updated.note = 'Changed in another tab'
+    updated.revision = 2
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('alert').filter({hasText: /收藏已在其他页面更新/}).waitFor()
+    assert.equal(await button(dialog, '确认取消收藏').isEnabled(), false)
+    assert.equal(fixture.requests.some(request => request.method === 'DELETE'), false)
+    await button(dialog, '保留收藏').click()
+    await button(row(page, degree), '取消收藏').click()
+    await dialog.getByText(updated.note, {exact: true}).waitFor()
+    await button(dialog, '确认取消收藏').click()
+    await heading(page, '还没有收藏').waitFor()
+  })
+})
+
+test('Saved cards expose sourced dates, tuition, watch controls and deadline ordering', options, async () => {
+  const early = structuredClone(degree)
+  const late = structuredClone(second)
+  for (const [item, date] of [[early, '2027-01-03'], [late, '2027-06-01']]) {
+    item.catalogue.deadlines = [{label: 'Application close', date, time: null, timezone: null,
+      source_text: 'Synthetic calendar date', applicable_scope: 'Named intake only', evidence_ids: [item.evidence[0].evidence_id]}]
+  }
+  const fixture = workspaceFixture({bookmarks: [late, fourth, early]})
+  await withWorkspace(fixture, async page => {
+    await side(page, '收藏').click()
+    await row(page, early).getByText('GBP 12345 · 每学年', {exact: false}).waitFor()
+    await row(page, early).getByText('2027-01-03 · Application close', {exact: false}).waitFor()
+    await button(row(page, early), '日期提醒').click()
+    await row(page, early).getByText('已开启。仅提醒有来源的开放和截止日期。', {exact: true}).waitFor()
+    await page.getByRole('combobox', {name: '收藏排序', exact: true}).selectOption('deadline')
+    assert.deepEqual(await page.locator('.opportunity-row h2 button').allTextContents(), [early.name, late.name, fourth.name])
+  })
+})
+
+test('ordinary removal has one-click Undo and never replaces a newer resave', options, async () => {
+  const fixture = workspaceFixture({bookmarks: [degree], watched: [degree.opportunity_id]})
+  fixture.saved.get(degree.opportunity_id).note = 'Saved note to restore'
+  await withWorkspace(fixture, async page => {
+    await side(page, '收藏').click()
+    await button(row(page, degree), '取消收藏').click()
+    await heading(page, '还没有收藏').waitFor()
+    assert.equal(await page.getByRole('dialog').count(), 0)
+    await button(page, '撤销取消收藏').click()
+    await row(page, degree).getByText('备注 · Saved note to restore', {exact: true}).waitFor()
+    await row(page, degree).getByText('已开启。仅提醒有来源的开放和截止日期。', {exact: true}).waitFor()
+    await button(row(page, degree), '取消收藏').click()
+    await heading(page, '还没有收藏').waitFor()
+    fixture.saved.set(degree.opportunity_id, {opportunity_id: degree.opportunity_id, snapshot: degree, current: degree,
+      note: 'A newer tab saved this', revision: 99, status: 'saved', stale: false})
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await row(page, degree).getByText('备注 · A newer tab saved this', {exact: true}).waitFor()
+    assert.equal(await button(page, '撤销取消收藏').isEnabled(), false)
+    assert.equal(fixture.saved.get(degree.opportunity_id).revision, 99)
+  })
+})
+
+test('several removed bookmarks each keep a working Undo receipt', options, async () => {
+  const fixture = workspaceFixture({bookmarks: [degree, second]})
+  fixture.saved.get(degree.opportunity_id).note = 'First note'
+  fixture.saved.get(second.opportunity_id).note = 'Second note'
+  await withWorkspace(fixture, async page => {
+    await side(page, '收藏').click()
+    await button(row(page, degree), '取消收藏').click()
+    await row(page, degree).waitFor({state: 'hidden'})
+    await button(row(page, second), '取消收藏').click()
+    await heading(page, '还没有收藏').waitFor()
+    const undo = item => button(page.getByRole('status').filter({hasText: `已取消收藏 ${item.name}。`}), '撤销取消收藏')
+    await undo(degree).click()
+    await row(page, degree).getByText('备注 · First note', {exact: true}).waitFor()
+    await undo(second).click()
+    await row(page, second).getByText('备注 · Second note', {exact: true}).waitFor()
+    assert.equal(fixture.saved.size, 2)
+  })
+})
+
+test('Undo survives reload using only its handle and public label in browser storage', options, async () => {
+  const fixture = workspaceFixture({bookmarks: [degree], watched: [degree.opportunity_id]})
+  const note = 'Synthetic saved note stays on the backend'
+  fixture.saved.get(degree.opportunity_id).note = note
+  await withWorkspace(fixture, async page => {
+    await side(page, '收藏').click()
+    await button(row(page, degree), '取消收藏').click()
+    await heading(page, '还没有收藏').waitFor()
+    const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('lumio-bookmark-undo')))
+    assert.equal(stored.length, 1)
+    assert.deepEqual(Object.keys(stored[0]).sort(), ['label', 'opportunity_id', 'undo_expires_at', 'undo_id'])
+    assert.equal(JSON.stringify(stored).includes(note), false)
+    await page.reload()
+    await side(page, '收藏').click()
+    await button(page, '撤销取消收藏').click()
+    await row(page, degree).getByText(`备注 · ${note}`, {exact: true}).waitFor()
+    await row(page, degree).getByText('已开启。仅提醒有来源的开放和截止日期。', {exact: true}).waitFor()
+    assert.equal(fixture.saved.get(degree.opportunity_id).note, note)
+  })
+})
+
+test('Undo rejects malformed or expired stored handles and tolerates blocked storage', options, async () => {
+  const invalid = [null, {}, {opportunity_id: degree.opportunity_id, label: degree.name,
+    undo_id: degree.opportunity_id, undo_expires_at: '2000-01-01T00:00:00Z'},
+    {opportunity_id: 'invalid', label: degree.name, undo_id: degree.opportunity_id, undo_expires_at: '2099-01-01T00:00:00Z'}]
+  await withWorkspace(workspaceFixture({bookmarks: [degree]}), async page => {
+    await side(page, '收藏').click()
+    assert.equal(await button(page, '撤销取消收藏').count(), 0)
+    await page.evaluate(() => {
+      Object.defineProperty(window, 'sessionStorage', {configurable: true, get() {throw new Error('Synthetic blocked storage')}})
+    })
+    await button(row(page, degree), '取消收藏').click()
+    await heading(page, '还没有收藏').waitFor()
+    await button(page, '撤销取消收藏').click()
+    await row(page, degree).waitFor()
+  }, {'lumio-bookmark-undo': JSON.stringify(invalid)})
 })

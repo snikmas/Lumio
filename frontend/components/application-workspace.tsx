@@ -12,7 +12,7 @@ import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import {useWorkspaceNavigation,type ApplicationTab,type WorkspaceDestination,type WorkspacePage} from '@/lib/use-workspace-navigation'
 import {Applications,Plan} from './connected-workspace'
 import {Discovery,Saved} from './discovery-workspace'
-import {Documents} from './documents-workspace'
+import {Documents, type DocumentAttachmentRequest} from './documents-workspace'
 import GuidePage from './guide-page'
 import {Profile} from './profile-workspace'
 import {useWorkspaceLayout} from './workspace-layout'
@@ -32,7 +32,8 @@ export default function ApplicationWorkspace() {
   const appearance=useAssistantAppearance()
   const [homeDestinationSelection,setHomeDestinationSelection]=useState(initialHomeDestinationSelection)
   const navigation=useWorkspaceNavigation(w.applicationId,w.selectApplication)
-  const {page,applicationTab,setApplicationTab,restoreEditorFocus}=navigation
+  const {page,applicationTab,restoreEditorFocus}=navigation
+  const [attachmentRequest,setAttachmentRequest]=useState<DocumentAttachmentRequest|null>(null)
   const [assistantOpen,setAssistantOpen]=useState(false)
   const assistantLauncher=useRef<HTMLButtonElement>(null)
   const assistantOpener=useRef<HTMLElement|null>(null)
@@ -111,6 +112,9 @@ export default function ApplicationWorkspace() {
   function openApplicationRecord(applicationId?:string) {
     return openApplication('records',applicationId)
   }
+  function openDocuments(applicationId:string, action:DocumentAttachmentRequest['action']) {
+    if(changePage('文档'))setAttachmentRequest({applicationId,action})
+  }
   function openReminderRecord(notice:DeadlineNotification) {
     if (notice.application_id !== null) return openApplication('plan',notice.application_id)
     if (notice.funding_opportunity_id) {
@@ -179,7 +183,7 @@ export default function ApplicationWorkspace() {
         <div className="crumb"><span>工作台</span><span className="crumb-slash">/</span><strong>{page}</strong></div>
         <div className="topbar-actions">
           {w.connection?.mode==='fixture'&&<span className="sample-marker">离线样例</span>}
-          <DeadlineNotificationsButton notifications={deadlines} onOpenRecord={openReminderRecord}/>
+          <DeadlineNotificationsButton notifications={deadlines} onOpenRecord={openReminderRecord} onOpenSaved={()=>changePage('收藏')} onOpenPlan={()=>openApplication('plan')}/>
           <button className="guide-link" onClick={()=>changePage('指南')}>指南与帮助 <BookOpen size={16}/></button>
           <button ref={assistantLauncher} type="button" className="assistant-launcher" hidden={assistantOpen}
             onClick={event=>showAssistant(null,event.currentTarget)} aria-controls="agent-chat-panel" aria-expanded={assistantOpen}>
@@ -191,14 +195,14 @@ export default function ApplicationWorkspace() {
       </header>
       {w.error&&<div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={()=>{w.clearError();void w.refresh()}}>重新读取记录</button>{w.uncertain&&<><button className="outline-button" disabled={w.busy} onClick={()=>void w.retry()}>重试同一请求</button><button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>已检查记录，结束重试</button></>}<details><summary>恢复选项</summary><button className="outline-button" onClick={()=>{w.selectChat(null);w.selectApplication(null)}} disabled={w.busy||w.uncertain}>清除页面选择</button></details></div>}
       {w.busy&&<div className="connection-notice" role="status">正在处理请求，成功的工作会保存在本地。{w.canStopAssistant&&<button className="outline-button" disabled={w.chatControlBusy} onClick={()=>void w.stop()}>停止助手回复</button>}</div>}
-      {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} destinationSelection={homeDestinationSelection} onDestinationSelectionChange={setHomeDestinationSelection} onNavigate={changePage} onCountry={openCountry} onContinue={resumeFromHome} onOpenApplication={openApplication}/>:
-       page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onBookmarkChange={refreshDeadlines}/>:
+      {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} destinationSelection={homeDestinationSelection} onDestinationSelectionChange={setHomeDestinationSelection} onNavigate={changePage} onCountry={openCountry} onContinue={resumeFromHome} onOpenResearch={openAssistantResearch} onOpenApplication={openApplication}/>:
+       page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onExplore={openExplore} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} onDirtyChange={navigation.onProfileDirtyChange}/>:
-       page==='文档'?<Documents workspace={w} openDraft={draftId=>changePage('写作',{draftId})}/>:
-       page==='写作'?<WritingWorkspace workspace={w} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange}/>:
-       page==='申请'?<><div className="application-tabs" role="group" aria-label="申请视图"><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>setApplicationTab('records')}>申请记录</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>setApplicationTab('plan')}>计划与下一步</button></div>{applicationTab==='records'?<Applications workspace={w} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:<Plan workspace={w} openApplication={openApplicationRecord} onExplore={openExplore}/>}</>:
-       page==='设置'?<WorkspaceSettings appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset}/>:<GuidePage workspace={w} onNavigate={changePage} onOpenApplication={openApplication}/>}
+       page==='文档'?<Documents workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
+       page==='写作'?<WritingWorkspace key={navigation.writingEntry} workspace={w} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange}/>:
+       page==='申请'?<><div className="application-tabs" role="group" aria-label="申请视图"><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>openApplication('records')}>申请记录</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>openApplication('plan')}>计划与下一步</button></div>{applicationTab==='records'?<Applications workspace={w} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:<Plan workspace={w} openApplication={openApplicationRecord} onExplore={openExplore}/>}</>:
+       page==='设置'?<WorkspaceSettings onOpenAssistant={openAssistant} onDirtyChange={navigation.onSettingsDirtyChange} appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset} layoutStorageUnavailable={layout.storageUnavailable}/>:<GuidePage workspace={w} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>
     <div className="assistant-host" inert={mobileNavOpen}>
       <AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen}

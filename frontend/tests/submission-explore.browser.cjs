@@ -173,6 +173,7 @@ test('EXP-04 compares confirmed budget with supported tuition and retains the aw
   const award = 'Manchester Alumni Loyalty Discount'
   await chooseComparison(page, msc)
   await chooseComparison(page, award)
+  await compare(page).locator('summary').filter({hasText: /^展开详细对比/}).click()
   await search(page).fill(msc)
   const funding = comparisonRow(page, '资助')
   const tuition = comparisonRow(page, '学费与预算')
@@ -183,7 +184,11 @@ test('EXP-04 compares confirmed budget with supported tuition and retains the aw
   assert.equal(await fundingCells.count(), 2)
   for (const cell of await fundingCells.all()) {
     await cell.getByText(/学费 10%/).waitFor()
-    await cell.getByText(/Qualifying undergraduate study at Manchester or Manchester Metropolitan/).waitFor()
+    const condition = cell.locator('li').filter({hasText: /Qualifying undergraduate study at Manchester or Manchester Metropolitan/}).first()
+    const disclosure = condition.locator('summary')
+    if (await disclosure.count()) await disclosure.click()
+    await condition.waitFor()
+    assert.match(await condition.innerText(), /Qualifying undergraduate study at Manchester or Manchester Metropolitan/)
   }
   await openProgramme(page, msc)
   for (const text of [/GBP 41400 · 每学年/, /GBP 0 · 一次性/, /Living and accommodation/, /Insurance and immigration health charges/, /^Travel$/, /超出预算 GBP 11,400（资助前/]) {
@@ -204,6 +209,7 @@ test('EXP-05 retains Melbourne February and alternative July deadline scope afte
   await chooseComparison(page, 'Nursing (Adult) BSc')
   await page.reload()
   await programmes(page)
+  await compare(page).locator('summary').filter({hasText: /^展开详细对比/}).click()
   const melbourne = comparisonRow(page, '截止日期').getByRole('cell').first()
   const dates = [
     ['Start-year direct application closes', '2026-11-30', 'February 2027'],

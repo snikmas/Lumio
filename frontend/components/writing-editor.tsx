@@ -32,9 +32,13 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
   const selection = useRef<Range | null>(null)
   const composing = useRef(false)
   const [toolbar, setToolbar] = useState<Toolbar>({active: [], canUndo: false, canRedo: false})
+  const [emptyBody, setEmptyBody] = useState(true)
 
   useLayoutEffect(() => {
-    if (editor.current) renderWriting(editor.current, initial, true)
+    if (editor.current) {
+      renderWriting(editor.current, initial, true)
+      setEmptyBody(!readWritingEditor(editor.current).text.trim())
+    }
     selection.current = null
   }, [initial])
 
@@ -65,7 +69,9 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
 
   function publish() {
     if (!editor.current || composing.current) return
-    onChange(readWritingEditor(editor.current))
+    const snapshot = readWritingEditor(editor.current)
+    setEmptyBody(!snapshot.text.trim())
+    onChange(snapshot)
     readSelection()
   }
 
@@ -110,13 +116,17 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
         </button>
       })}
     </div>
+    <div className={styles.bodyLabel} id="writing-body-label">正文</div>
+    <div className={styles.editorBody}>
+    {emptyBody && <span className={styles.bodyPlaceholder} aria-hidden="true">点击这里开始写作，或粘贴已有正文…</span>}
     <div className={styles.paperBody} ref={editor}
-      role="textbox" aria-label="文稿内容" aria-multiline="true" aria-readonly={readOnly}
+      role="textbox" aria-label="文稿内容" aria-describedby="writing-body-label" aria-multiline="true" aria-readonly={readOnly}
       contentEditable={!readOnly} suppressContentEditableWarning tabIndex={0} spellCheck={false}
       onFocus={() => {document.execCommand('defaultParagraphSeparator', false, 'p'); readSelection()}}
       onInput={publish} onPaste={paste} onDrop={event => event.preventDefault()}
-      onCompositionStart={() => {composing.current = true; onComposingChange(true)}}
+      onCompositionStart={() => {composing.current = true; setEmptyBody(false); onComposingChange(true)}}
       onCompositionEnd={() => {composing.current = false; publish(); onComposingChange(false)}} />
+    </div>
   </>
 }
 

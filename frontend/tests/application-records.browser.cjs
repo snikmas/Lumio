@@ -61,7 +61,7 @@ const button = (view, name) => view.getByRole('button', {name, exact: true})
 const nav = (page, name) => button(page.getByRole('navigation', {name: '主导航'}), name)
 const select = (view, name) => view.getByRole('combobox', {name, exact: true})
 
-async function appFixture(run, {savedPair = false, fundingChecklist = false} = {}) {
+async function appFixture(run, {savedPair = false, fundingChecklist = false, reviewStatus = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
   try {
@@ -95,6 +95,14 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
       save(thirdId, draft)
       save(scholarshipId, {...draft, application_kind: 'scholarship', scholarship_target_id: award.scholarship_id})
     }
+    if (reviewStatus) {
+      const status = records.get(thirdId).status
+      const issue = 'Requirement evidence is uncertain: IELTS overall 7.0'
+      status.blockers = [issue]
+      status.unknowns = [issue, 'Fees have not been assessed.']
+      status.progress = 'Saved preparation; 1 of 2 supplied initial requirements have supported evidence. Applicant fulfilment and submission readiness are unassessed.'
+      status.next_action = {description: 'Review the listed source gaps and missing evidence with the applicant.', reason: '', blocker: issue}
+    }
 
     await context.route('**/*', async route => {
       const request = route.request()
@@ -105,6 +113,11 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
       const method = request.method()
       const ok = data => route.fulfill({json: {ok: true, data}})
       if (method === 'GET') {
+        if (path.startsWith('/deadline-notifications/applications/')) {
+          const application = records.get(path.split('/').at(-1)).application
+          return ok({application_id: application.application_id, version: application.version, target: application.draft.target,
+            deadline: null, deadline_timezone: null, deadline_evidence_id: null, deadline_needs_review: false, evidence: application.draft.evidence})
+        }
         if (path === '/documents') return ok(documents)
         if (path === '/library') return ok({entries: documents.map(document => ({...document, entry_type: 'original'})), total_count: documents.length})
         if (path === '/applications') return ok([...records.values()].map(detail => detail.application))
@@ -173,7 +186,7 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
     })
     const page = await context.newPage()
     page.setDefaultTimeout(8000)
-    await page.goto(origin)
+    await page.goto(origin, {waitUntil: 'domcontentloaded', timeout: 30_000})
     await page.getByText('离线样例', {exact: true}).waitFor()
     await run(page, writes)
     assert.deepEqual(fixture.unexpected, [])
@@ -197,7 +210,7 @@ test('a named scholarship is the only attachment and assistant write target', op
   const attached = page.getByRole('link', {name: /Math research proposal\.pdf/})
   assert.equal(await attached.getAttribute('href'), `/api/documents/${proposal.document_id}/download`)
   await attached.getByText(/scan-001\.pdf.*版本 1/).waitFor()
-  await button(page, '查看下一步').click()
+  await button(page, '查看全部申请计划').click()
   await page.locator('.plan-row[aria-label*="奖学金申请"]').getByText(awardName, {exact: false}).waitFor()
   await button(page, '问小渡').click()
   const assistant = page.locator('#agent-chat-panel')
@@ -209,9 +222,7 @@ test('a named scholarship is the only attachment and assistant write target', op
   await page.reload()
   await button(page, '问小渡').click()
   await selectedTarget.waitFor()
-  const details = assistant.locator('.assistant-details')
-  await details.getByText('对话详情', {exact: true}).click()
-  await details.getByText(`${scholarshipLabel} · ${scholarshipId}`, {exact: true}).waitFor()
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-application-id')), scholarshipId)
   assert.deepEqual(writes.map(({path}) => path), [`/applications/${scholarshipId}/documents`, `/chats/${chatId}/actions`])
   assert.equal(writes[1].input.application_id, scholarshipId)
 }, {savedPair: true}))
@@ -238,6 +249,7 @@ async function verifyDraft(view) {
 
 test('a job preview and reopened application retain requirement scope, fees and funding terms', options, async () => appFixture(async (page, writes) => {
   await nav(page, '探索').click()
+  await page.locator('summary').filter({hasText: '保留的项目研究'}).click()
   const preview = page.locator(`[data-job-id="${previewJob.job_id}"]`)
   await verifyDraft(preview)
   const confirmSave = button(preview, '确认保存申请')
@@ -283,3 +295,34 @@ test('Documents scopes its association status when only a funding checklist know
   assert.equal(await dialog.getByText('此文件尚无关联。', {exact: true}).count(), 0)
   assert.equal(writes.length, 1)
 }, {fundingChecklist: true}))
+
+test('application tasks open requirements, exact deadline and document destinations with consistent localized issues', options, async () => appFixture(async (page, writes) => {
+  await nav(page, '申请').click()
+  await select(page, '选择申请').selectOption(thirdId)
+  const main = page.getByRole('main', {name: '申请', exact: true})
+  await main.getByText('请逐项核对下方待处理事项，补充缺少的来源或材料。', {exact: true}).waitFor()
+  assert.equal(await main.locator('.stat').filter({hasText: '待处理事项'}).locator('strong').innerText(), '2')
+  await main.locator('summary').filter({hasText: '人工核对与待处理事项'}).click()
+  const issues = main.locator('details').filter({hasText: '人工核对与待处理事项'}).locator('li')
+  assert.deepEqual(await issues.allTextContents(), ['申请要求的来源待核对：IELTS overall 7.0', '申请费用尚未核实。'])
+  await button(main, '核对要求与来源').click()
+  assert.equal(await main.locator('[aria-label="申请要求与来源"]').evaluate(el => el === document.activeElement), true)
+  const deadlineRead = page.waitForResponse(response => response.url().endsWith(`/deadline-notifications/applications/${thirdId}`))
+  await button(main, '核对截止时间').click()
+  await deadlineRead
+  await main.getByRole('form', {name: '核对申请截止时间'}).waitFor()
+  // Switching applications must not leave the first application's editor active.
+  await select(page, '选择申请').selectOption(scholarshipId)
+  await main.getByRole('heading', {name: /Synthetic PhD Mathematics/}).waitFor()
+  assert.equal(await main.getByRole('form', {name: '核对申请截止时间'}).count(), 0)
+  await button(main, '关联已有文档').click()
+  await page.getByRole('main', {name: '文档', exact: true}).waitFor()
+  await page.getByText(awardName, {exact: false}).first().waitFor()
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-application-id')), scholarshipId)
+  await nav(page, '申请').click()
+  await button(page, '上传文档并关联').click()
+  await page.locator('#document-upload input[type="file"]').waitFor()
+  await page.getByRole('region', {name: '材料关联目标'}).getByText(awardName, {exact: false}).waitFor()
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-application-id')), scholarshipId)
+  assert.deepEqual(writes, [], 'Reading tasks and opening attachment tools must not mutate a record')
+}, {savedPair: true, reviewStatus: true}))

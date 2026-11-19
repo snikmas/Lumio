@@ -56,6 +56,12 @@ class Opportunity(DomainModel):
     bookmark_watched: bool = False
 
 
+class BookmarkRemoval(DomainModel):
+    snapshot: Opportunity
+    undo_id: UUID
+    expires_at: AwareDatetime
+
+
 class University(DomainModel):
     university_id: UUID
     name: NonEmptyText

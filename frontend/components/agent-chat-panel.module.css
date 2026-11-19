@@ -59,6 +59,22 @@
   padding: 0;
 }
 
+.reply {
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.reply ul, .reply ol { padding-inline-start: 24px; margin-block: 0; }
+.reply > :not(:first-child) { margin-block-start: 12px; }
+.reply li + li { margin-top: 6px; }
+.reply a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+
+.summary dd { color: var(--foreground); }
+.diagnostics { border-top: 1px solid var(--border); padding-top: 12px; }
+.diagnostics > summary { cursor: pointer; }
+.diagnostics > p { margin-top: 8px; }
+
 .consent {
   flex-shrink: 0;
   max-height: 42dvh;

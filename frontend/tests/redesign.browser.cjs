@@ -84,15 +84,15 @@ test('Profile reload freezes edits and application snapshot lists exact original
  await nav(page,'我的资料');await page.getByRole('textbox',{name:'教育背景',exact:true}).waitFor();let release;const gate=new Promise(r=>release=r);await page.route('**/api/profile',async route=>{if(route.request().method()==='GET'){await gate;await route.continue()}else await route.continue()});await page.getByRole('button',{name:'重新读取已保存版本'}).click();assert.equal(await page.getByRole('textbox',{name:'教育背景',exact:true}).isDisabled(),true);release();await page.getByRole('textbox',{name:'教育背景',exact:true}).waitFor();await page.unroute('**/api/profile');
  const applications=(await request(page,'/applications')).data
  if(!applications.length){const chat=(await request(page,'/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic snapshot regression'})).data;let view=(await request(page,`/chats/${chat.session_id}`)).data;await request(page,`/chats/${chat.session_id}/actions`,'POST',{action_id:crypto.randomUUID(),expected_context:view.context_revision,operation:'preparation',preparation_operation:'start',arguments:{source_url:'https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/',intake:'September 2027'}});view=(await request(page,`/chats/${chat.session_id}`)).data;const result=await request(page,`/chats/${chat.session_id}/actions`,'POST',{action_id:crypto.randomUUID(),expected_context:view.context_revision,operation:'preparation',preparation_operation:'save',arguments:{workflow_id:view.workflow_summary.workflow_id,workflow_revision:view.workflow_summary.workflow_revision}});assert.equal(result.ok,true);await page.reload()}
- await nav(page,'申请');await page.getByRole('combobox',{name:'选择申请',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'预览个人资料快照'}).click();await page.getByRole('heading',{name:'将关联的资料原件'}).waitFor();const profile=(await request(page,'/profile')).data;assert(profile.documents.length>0);for(const doc of profile.documents)await page.locator('.snapshot-review').getByText(new RegExp(doc.filename.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).waitFor()
- await page.getByRole('button',{name:'确认应用这份资料快照'}).click();await page.waitForTimeout(500);const apps=(await request(page,'/applications')).data;const id=await page.getByRole('combobox',{name:'选择申请',exact:true}).inputValue();const detail=(await request(page,`/applications/${id}`)).data;assert(detail.profile_snapshot);assert.equal(detail.profile_snapshot.profile_version,profile.version);assert(apps.length>0)
+ await nav(page,'申请');await page.getByRole('combobox',{name:'选择申请',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'预览将用于本申请的资料'}).click();await page.getByRole('heading',{name:'将关联的资料原件'}).waitFor();const profile=(await request(page,'/profile')).data;assert(profile.documents.length>0);for(const doc of profile.documents)await page.locator('.snapshot-review').getByText(new RegExp(doc.filename.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).waitFor()
+ await page.getByRole('button',{name:'确认使用这些资料'}).click();await page.waitForTimeout(500);const apps=(await request(page,'/applications')).data;const id=await page.getByRole('combobox',{name:'选择申请',exact:true}).inputValue();const detail=(await request(page,`/applications/${id}`)).data;assert(detail.profile_snapshot);assert.equal(detail.profile_snapshot.profile_version,profile.version);assert(apps.length>0)
 }))
 
 test('delayed profile snapshot cannot be accepted after application version changes',{timeout:45000},async()=>run(async page=>{
- await nav(page,'申请');await page.getByRole('combobox',{name:'选择申请',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'预览个人资料快照'}).waitFor();const id=await page.getByRole('combobox',{name:'选择申请',exact:true}).inputValue();const before=(await request(page,`/applications/${id}`)).data;let release,intercepted;const gate=new Promise(r=>release=r),started=new Promise(r=>intercepted=r)
+ await nav(page,'申请');await page.getByRole('combobox',{name:'选择申请',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'预览将用于本申请的资料'}).waitFor();const id=await page.getByRole('combobox',{name:'选择申请',exact:true}).inputValue();const before=(await request(page,`/applications/${id}`)).data;let release,intercepted;const gate=new Promise(r=>release=r),started=new Promise(r=>intercepted=r)
  await page.route(`**/api/applications/${id}/profile-snapshot`,async route=>{const response=await route.fetch();const body=await response.json();intercepted();await gate;await route.fulfill({json:body})})
- await page.getByRole('button',{name:'预览个人资料快照'}).click();await started
- await page.route(`**/api/applications/${id}`,route=>route.fulfill({json:{ok:true,data:{...before,application:{...before.application,version:before.application.version+1}}}}));const polled=page.waitForResponse(r=>r.url().endsWith(`/api/applications/${id}`));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await polled;await page.waitForTimeout(100);release();await page.waitForTimeout(300);assert.equal(await page.getByRole('button',{name:'确认应用这份资料快照'}).count(),0)
+ await page.getByRole('button',{name:'预览将用于本申请的资料'}).click();await started
+ await page.route(`**/api/applications/${id}`,route=>route.fulfill({json:{ok:true,data:{...before,application:{...before.application,version:before.application.version+1}}}}));const polled=page.waitForResponse(r=>r.url().endsWith(`/api/applications/${id}`));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await polled;await page.waitForTimeout(100);release();await page.waitForTimeout(300);assert.equal(await page.getByRole('button',{name:'确认使用这些资料'}).count(),0)
 }))
 
 test('university breadth, funding classification and comparison use current catalogue', {timeout:45000},async()=>run(async page=>{
@@ -110,10 +110,12 @@ test('university breadth, funding classification and comparison use current cata
  await rows.nth(0).getByRole('button',{name:'加入对比',exact:true}).click()
  await rows.nth(1).getByRole('button',{name:'加入对比',exact:true}).click()
  const comparison=page.getByRole('region',{name:'项目对比'})
- await comparison.getByRole('table').waitFor()
+ const expandComparison=async()=>{await comparison.locator('summary').filter({hasText:/^展开详细对比/}).click();await comparison.getByRole('table').waitFor()}
+ assert.equal(await comparison.getByRole('table').isVisible(),false)
+ await expandComparison()
  assert.equal(await comparison.getByRole('columnheader').count(),3)
- await nav(page,'文档');await nav(page,'探索');await comparison.getByRole('table').waitFor();assert.equal(await comparison.getByRole('columnheader').count(),3)
- await page.evaluate(()=>sessionStorage.clear());await page.reload();await nav(page,'探索');await comparison.getByRole('table').waitFor();assert.equal(await comparison.getByRole('columnheader').count(),3)
+ await nav(page,'文档');await nav(page,'探索');await expandComparison();assert.equal(await comparison.getByRole('columnheader').count(),3)
+ await page.evaluate(()=>sessionStorage.clear());await page.reload();await nav(page,'探索');await expandComparison();assert.equal(await comparison.getByRole('columnheader').count(),3)
  await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await comparison.getByRole('button',{name:'清空对比'}).click()
  assert.equal(await comparison.count(),0)

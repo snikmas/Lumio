@@ -3,7 +3,7 @@
 from datetime import timedelta
 from secrets import randbelow
 from urllib.parse import urlsplit
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.catalogue_matching import (
@@ -17,9 +17,10 @@ from study_abroad.application.catalogue_matching import (
     university_matches,
 )
 from study_abroad.application.preparation_contracts import normalize_intake
-from study_abroad.domain.workflow import Opportunity, utcnow
+from study_abroad.domain.workflow import BookmarkRemoval, Opportunity, utcnow
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
 
+BOOKMARK_UNDO_WINDOW = timedelta(minutes=5)
 SNAPSHOT_MAX_AGE = timedelta(days=30)
 BOOKMARK_FIELDS = {"bookmark_note", "bookmark_saved_at", "bookmark_revision", "bookmark_watched"}
 
@@ -251,10 +252,16 @@ class DiscoveryService:
             "stale": status != "current" or self.stale(snapshot),
         }
 
+    def prune_removals(self, tx):
+        for removal in tx.list("bookmark_undo", BookmarkRemoval):
+            if removal.expires_at <= self.clock():
+                tx.remove_record("bookmark_undo", removal.snapshot.opportunity_id)
+
     def saved(self):
         if not self.workspace.applications.path.exists():
             return []
-        with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+        with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
+            self.prune_removals(tx)
             return [
                 self.view(item)
                 for item in sorted(tx.list("bookmark", Opportunity), key=lambda item: item.name)
@@ -275,6 +282,7 @@ class DiscoveryService:
             self.workspace.workflow(initialize=True) as workflow,
             workflow.records.transaction() as tx,
         ):
+            self.prune_removals(tx)
             existing = tx.maybe("bookmark", opportunity_id, Opportunity)
             self.check_revision(existing, expected_revision)
             if note_only and existing is None:
@@ -292,6 +300,7 @@ class DiscoveryService:
                 }
             )
             tx.put("bookmark", opportunity_id, snapshot)
+            tx.remove_record("bookmark_undo", opportunity_id)
             return self.view(snapshot)
 
     def unsave(self, opportunity_id, *, expected_revision):
@@ -299,10 +308,47 @@ class DiscoveryService:
             self.check_revision(None, expected_revision)
             return {"opportunity_id": str(opportunity_id), "saved": False}
         with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
+            self.prune_removals(tx)
             existing = tx.maybe("bookmark", opportunity_id, Opportunity)
             self.check_revision(existing, expected_revision)
+            removal = (
+                BookmarkRemoval(
+                    snapshot=existing,
+                    undo_id=uuid4(),
+                    expires_at=self.clock() + BOOKMARK_UNDO_WINDOW,
+                )
+                if existing
+                else None
+            )
             tx.remove_bookmark(opportunity_id)
-        return {"opportunity_id": str(opportunity_id), "saved": False}
+            if removal:
+                tx.put("bookmark_undo", opportunity_id, removal)
+        return {
+            "opportunity_id": str(opportunity_id),
+            "saved": False,
+            "undo_id": str(removal.undo_id) if removal else None,
+            "undo_expires_at": removal.expires_at.isoformat() if removal else None,
+        }
+
+    def undo_unsave(self, opportunity_id, *, undo_id):
+        with (
+            self.workspace.workflow(initialize=True) as workflow,
+            workflow.records.transaction() as tx,
+        ):
+            # A later save, including another tab's note/watch, always wins.
+            self.check_revision(tx.maybe("bookmark", opportunity_id, Opportunity), 0)
+            removal = tx.maybe("bookmark_undo", opportunity_id, BookmarkRemoval)
+            if not removal or removal.undo_id != undo_id or removal.expires_at <= self.clock():
+                raise ChatError(
+                    "saved_undo_expired",
+                    "This removal can no longer be undone. Reload Saved before saving again.",
+                )
+            restored = removal.snapshot.model_copy(
+                update={"bookmark_revision": randbelow(2**53 - 1) + 1}
+            )
+            tx.put("bookmark", opportunity_id, restored)
+            tx.remove_record("bookmark_undo", opportunity_id)
+            return self.view(restored)
 
     def listing(self, *, offset=0, limit=25, **filters):
         if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:

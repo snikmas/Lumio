@@ -36,9 +36,11 @@ function sourceLink(value: string) {
   }
 }
 
-export function DeadlineNotificationsButton({notifications: n, onOpenRecord}: {
+export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onOpenSaved, onOpenPlan}: {
   notifications: DeadlineNotifications
   onOpenRecord: (notice: DeadlineNotification) => boolean
+  onOpenSaved?: () => boolean
+  onOpenPlan?: () => boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -67,6 +69,12 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord}: {
 
   function closeAfterNavigation(notice: DeadlineNotification) {
     if (n.pending || !onOpenRecord(notice)) return
+    navigating.current = true
+    dialog.current?.close()
+  }
+
+  function openDestination(navigate?: () => boolean) {
+    if (n.pending || !navigate || !navigate()) return
     navigating.current = true
     dialog.current?.close()
   }
@@ -109,7 +117,13 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord}: {
               {inbox.unread_count ? `${inbox.unread_count} 条未读` : '没有未读提醒'}
               {inbox.quiet_now && ' · 当前为免打扰时段'}
             </p>
-            {inbox.items.length === 0 ? <p>目前没有截止提醒。你可以在收藏中开启日期提醒。</p>
+            {inbox.items.length === 0 ? <div className={styles.empty}>
+              <p>目前没有截止提醒。你可以在收藏中开启日期提醒，或在申请计划中核对截止日期。</p>
+              <div className={styles.actions}>
+                {onOpenSaved && <button type="button" className="outline-button" onClick={() => openDestination(onOpenSaved)}>去收藏开启提醒</button>}
+                {onOpenPlan && <button type="button" className="outline-button" onClick={() => openDestination(onOpenPlan)}>去申请计划核对日期</button>}
+              </div>
+            </div>
               : <ul className={styles.list} aria-label="提醒列表">
                 {inbox.items.map(notice => {
                   const dateOnly = calendarDatePattern.test(notice.due_at)
@@ -149,12 +163,12 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord}: {
                 })}
               </ul>}
           </>}
-        {inbox && <details className={styles.settings}>
+      </div>}
+      {open && inbox && <details className={styles.settings}>
           <summary>提醒设置</summary>
           <DeadlinePreferences settings={inbox.settings} pending={n.pending || n.readError || checking}
             save={n.saveSettings} clearError={n.clearWriteError}/>
         </details>}
-      </div>}
     </dialog>
   </>
 }
@@ -180,6 +194,11 @@ function DeadlinePreferences({settings, pending, save, clearError}: {
     end: settings.quiet_hours_end ?? '07:00',
   }
 
+  const changed = value.timezone.trim() !== settings.timezone
+    || value.urgent_override !== settings.urgent_override
+    || (quietValue.enabled ? quietValue.start : null) !== settings.quiet_hours_start
+    || (quietValue.enabled ? quietValue.end : null) !== settings.quiet_hours_end
+
   function clearFeedback() {
     setFeedback('')
     setInvalidHours(false)
@@ -198,7 +217,7 @@ function DeadlinePreferences({settings, pending, save, clearError}: {
 
   return <form className={styles.form} aria-label="提醒设置" onSubmit={async event => {
     event.preventDefault()
-    if (pending) return
+    if (pending || !changed) return
     setFeedback('')
     const next: Partial<DeadlineSettings> = {...draft}
     if (draft.timezone !== undefined) {
@@ -259,8 +278,8 @@ function DeadlinePreferences({settings, pending, save, clearError}: {
       在免打扰时段显示紧急提醒</label>
     <p className={styles.meta} id="deadline-urgent-note">包括已过记录截止日期和一天内截止的提醒。所有提醒均可在此查看。</p>
     <div className={styles.actions}>
-      <button type="submit" className="primary-button" aria-disabled={pending}>保存提醒设置</button>
-      <span role="status">{feedback}</span>
+      <button type="submit" className="primary-button" disabled={pending || !changed}>保存提醒设置</button>
+      <span role="status">{feedback || (!changed ? '当前设置已保存，修改后可保存。' : '有未保存的设置修改。')}</span>
     </div>
   </form>
 }
@@ -269,17 +288,21 @@ export function SavedDeadlineWatch({id, notifications: n}: {id: string; notifica
   const [failed, setFailed] = useState(false)
   const available = n.inbox !== null && !n.readError
   const watching = n.inbox?.watched_saved_ids.includes(id) ?? false
+  const tracked = n.inbox?.items.find(notice => notice.saved_id === id)
+  const trackedDate = tracked && n.inbox ? notificationDate(tracked.due_at, n.inbox.settings.timezone) : null
+  const trackedSource = tracked ? sourceLink(tracked.source_url) : null
   return <div className={styles.watch}>
-    {available ? <button type="button" className="outline-button" aria-pressed={watching}
+    {available ? <button type="button" className="outline-button" aria-label="日期提醒" aria-pressed={watching}
       aria-disabled={n.pending} onClick={async () => {
         if (n.pending) return
         setFailed(false)
         setFailed(!await n.watch(id, !watching))
-      }}><Bell size={16} aria-hidden="true"/>日期提醒</button>
+      }}><Bell size={16} aria-hidden="true"/>日期提醒：{watching ? '已开启' : '已关闭'}</button>
       : n.readError ? <button type="button" className="outline-button" onClick={() => void n.refresh()}>重新读取日期提醒</button>
       : <p className={styles.meta} role="status">正在读取日期提醒…</p>}
     {available && <p className={styles.meta} role="status">{n.pending ? '正在更新日期提醒…'
       : watching ? '已开启。仅提醒有来源的开放和截止日期。' : '日期提醒已关闭。'}</p>}
+    {available && watching && trackedDate && <p className={styles.meta}>{tracked?.kind === 'source_review' ? '上次记录日期，需复核' : '当前提醒日期'} · {trackedDate}{trackedSource && <> · <a href={trackedSource} target="_blank" rel="noreferrer">日期来源</a></>}</p>}
     {failed && <p role="alert">无法确认提醒设置，请查看当前状态后重试。</p>}
   </div>
 }

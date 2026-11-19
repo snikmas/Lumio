@@ -22,8 +22,8 @@ const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
 const drawerTitles: Record<Drawer, string> = {drafts: '本地文稿', history: '历史版本', review: '本地检查'}
 const versionName = (kind: string) => kind === 'original' ? '原稿' : kind === 'accepted' ? '接受的格式建议' : '手动修订'
 
-export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}: {
-  workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null
+export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange}: {
+  workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null; onDraftChange?: (id: string | null, replace?: boolean) => void
 }) {
   const [listing, setListing] = useState<Listing>({entries: [], total_count: 0, next_offset: null})
   const [offset, setOffset] = useState(0)
@@ -137,6 +137,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}:
       const result = await api<Draft>(`/writing/${id}`)
       if (!mounted.current || request !== generation.current) return
       setDraft(result)
+      onDraftChange?.(result.draft_id)
       setTitle(result.title)
       setExportVersion(result.version)
       clearHistory()
@@ -159,6 +160,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}:
   function fresh() {
     generation.current++
     setDraft(null)
+    onDraftChange?.(null)
     setTitle('')
     resetEditor(empty)
     clearHistory()
@@ -182,6 +184,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}:
         if (!current()) return
         setRecoveringMutation(false)
         setDraft(result)
+        onDraftChange?.(result.draft_id, true)
         setTitle(result.title)
         if (operation === 'save' || operation === 'accept') {
           setExportVersion(result.version)
@@ -267,15 +270,32 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}:
   const proposal = draft?.proposal
   const saveDisabled = blocked || !dirty || !editor.text.trim() || characters > 20000 || !title.trim() || Boolean(conflict)
   const status = loading ? '正在读取文稿…' : mutating ? '正在保存…' : dirty ? '有未保存的编辑' : draft ? '已保存在本地' : '尚未保存'
+  const saveHint = loading ? '文稿读取完成后可继续编辑。'
+    : mutating ? '正在保存当前版本，请稍候。'
+    : composing ? '完成当前文字输入后即可保存。'
+    : w.uncertain ? '请先在页面上方检查记录并处理待确认的请求。'
+    : w.busy ? '当前请求处理完成后即可保存。'
+    : conflict ? '请先对照并处理下方保存冲突。'
+    : characters > 20000 ? `正文超出 20000 字符，请至少减少 ${characters - 20000} 个字符。`
+    : !title.trim() && !editor.text.trim() ? '填写文稿标题并输入正文后，即可保存原稿。'
+    : !title.trim() ? '请填写文稿标题后保存。'
+    : !editor.text.trim() ? '请在下方输入正文后保存。'
+    : !dirty ? '当前版本已保存；修改正文后可保存新修订。'
+    : draft ? '保存后会新增一个修订版本，保留先前版本。' : '可以保存原稿，随后继续修订或导出。'
 
   return <div className={`page-content ${styles.workspace}`}>
     <header className={styles.pageHeader}>
       <h1>写作</h1>
       <div className={styles.actions}>
-        <button type="button" className="outline-button" onClick={() => setDrawer('drafts')}><FileText size={16} aria-hidden="true" />我的文稿</button>
+        <button type="button" className="outline-button" disabled={loading} onClick={() => setDrawer('drafts')}><FileText size={16} aria-hidden="true" />我的文稿</button>
         <button type="button" className="outline-button" disabled={blocked} onClick={() => {if (canSwitch()) fresh()}}><Plus size={16} aria-hidden="true" />新文稿</button>
       </div>
     </header>
+    <p className={styles.contextNote}>文稿内容不会自动发送给小渡。需要讨论时，请在对话中主动提供相关文字，并核对对话中的申请目标。</p>
+    {listError && <div className={styles.libraryError} role="alert">
+      <p>暂时无法读取我的文稿。当前编辑内容已保留，请检查本地服务后重试。</p>
+      <button type="button" className="outline-button" disabled={listLoading} onClick={() => void loadList()}>重新读取我的文稿</button>
+    </div>}
     {readError && <p className="connection-notice" role="alert">{readError}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     <section className={styles.document} aria-label="文稿编辑" aria-busy={loading || mutating}>
@@ -311,8 +331,9 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}:
               </div>
             </div>
           </details>}
-          <button type="button" className="primary-button" disabled={saveDisabled} onClick={() => void save()}>{draft ? '保存新修订' : '保存原稿'}</button>
+          <button type="button" className="primary-button" aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={() => void save()}>{draft ? '保存新修订' : '保存原稿'}</button>
         </div>
+        <p id="writing-save-hint" className={styles.saveHint} role="status">{saveHint}</p>
       </div>
       {exportError && <p className="connection-notice" role="alert">{exportError}</p>}
       {conflict && draft && <div className={styles.conflict}>
@@ -344,7 +365,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId}:
           <button className={styles.close} type="button" aria-label="关闭写作面板" onClick={() => setDrawer(null)} autoFocus><X size={22} aria-hidden="true" /></button>
         </header>
         {drawer === 'drafts' && <section aria-label="本地文稿" aria-busy={listLoading || loading}>
-          {listError && <p role="alert">{listError} <button type="button" className={styles.textButton} onClick={() => void loadList()}>重新读取</button></p>}
+          {listError && <p role="alert">暂时无法读取我的文稿。当前编辑内容已保留。 <button type="button" className={styles.textButton} onClick={() => void loadList()}>重新读取</button></p>}
           {listLoading && <p role="status">正在读取文稿…</p>}
           {!listLoading && !listError && !listing.total_count && <p>保存文稿后，可以在这里继续写作。</p>}
           <ul className={styles.draftList}>{listing.entries.map(item => <li key={item.draft_id}><button type="button"

@@ -6,6 +6,7 @@ import {applicationLabel, selectedAwardName} from '@/lib/application-label'
 import {api, ApiError, json, type Application, type Document} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import styles from './documents-workspace.module.css'
+import {DocumentDownload} from './document-download'
 
 type DraftEntry = {entry_type: 'draft'; draft_id: string; title: string; version: number; updated_at: string}
 type FileEntry = Document & {display_name: string | null; metadata_version: number}
@@ -15,7 +16,8 @@ type LibraryFile = FileEntry & (
 )
 type LibraryEntry = DraftEntry | LibraryFile
 type FileAction = 'preview' | 'rename' | 'attach' | 'links'
-type Selection = {action: FileAction; file: LibraryFile}
+type Selection = {action: FileAction; file: LibraryFile; applicationId?: string}
+export type DocumentAttachmentRequest = {applicationId: string; action: 'associate' | 'upload'}
 type UpdateFile = (file: LibraryFile) => LibraryFile
 
 const PAGE_SIZE = 20
@@ -53,7 +55,10 @@ function downloadName(file: LibraryFile) {
   return file.entry_type === 'export' ? '下载此版本' : '下载原件'
 }
 
-export function Documents({workspace: w, openDraft}: {workspace: Workspace; openDraft: (draftId: string) => void}) {
+export function Documents({workspace: w, openDraft, onStartWriting, attachmentRequest, onAttachmentRequestHandled}: {
+  workspace: Workspace; openDraft: (draftId: string) => void; onStartWriting?: () => void
+  attachmentRequest?: DocumentAttachmentRequest | null; onAttachmentRequestHandled?: () => void
+}) {
   const [entries, setEntries] = useState<LibraryEntry[] | null>(null)
   const [readError, setReadError] = useState(false)
   const [reload, setReload] = useState(0)
@@ -61,6 +66,19 @@ export function Documents({workspace: w, openDraft}: {workspace: Workspace; open
   const [page, setPage] = useState(0)
   const [uploadOpen, setUploadOpen] = useState(false)
   const [selection, setSelection] = useState<Selection | null>(null)
+  const [attachmentTargetId, setAttachmentTargetId] = useState<string | null>(null)
+  const handledRequest = useRef<DocumentAttachmentRequest | null>(null)
+  const attachmentTarget = w.applications.find(app => app.application_id === attachmentTargetId)
+  useEffect(() => {
+    if (!attachmentRequest || handledRequest.current === attachmentRequest) return
+    handledRequest.current = attachmentRequest
+    setAttachmentTargetId(attachmentRequest.applicationId)
+    setUploadOpen(attachmentRequest.action === 'upload')
+    setSelection(null)
+    setQuery('')
+    setPage(0)
+    onAttachmentRequestHandled?.()
+  }, [attachmentRequest, onAttachmentRequestHandled])
   const docRevisions = w.documents.map(doc =>
     [doc.document_id, doc.version, doc.metadata_version, doc.display_name, doc.application_ids, doc.profile_associated],
   )
@@ -118,7 +136,16 @@ export function Documents({workspace: w, openDraft}: {workspace: Workspace; open
       <button className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
         onClick={() => setUploadOpen(open => !open)}><Upload size={16} aria-hidden="true"/>上传文档</button>
     </header>
-    {uploadOpen && <UploadForm workspace={w} onStored={refreshLibrary}/>}
+    {attachmentTargetId && <section className={styles.attachmentTarget} aria-label="材料关联目标">
+      <div><strong>{attachmentTarget ? applicationLabel(attachmentTarget.draft.target, attachmentTarget.draft.application_kind,
+        selectedAwardName(attachmentTarget.draft)) : '原申请暂时无法读取'}</strong>
+        <p>选择已有文件，或上传新原件后确认关联。保存文件不会自动关联申请。</p></div>
+      <button type="button" className="outline-button" onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>取消关联目标</button>
+    </section>}
+    {uploadOpen && <UploadForm workspace={w} onStored={file => {
+      refreshLibrary()
+      if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
+    }}/>}
     <div className="document-toolbar">
       <label className="search-box">
         <Search size={17} aria-hidden="true"/>
@@ -139,9 +166,12 @@ export function Documents({workspace: w, openDraft}: {workspace: Workspace; open
           <span className="document-title"><strong>{entry.title}</strong><small>可编辑文稿 · v{entry.version}</small></span>
           <button className="outline-button" onClick={() => openDraft(entry.draft_id)}>继续写作</button>
         </li>
-        : <FileRow key={entry.document_id} file={entry} show={action => setSelection({file: entry, action})}/>)}
+        : <FileRow key={entry.document_id} file={entry} attachmentTargetId={attachmentTargetId}
+          show={action => setSelection({file: entry, action, applicationId: action === 'attach' ? attachmentTargetId || undefined : undefined})}/>)}
     </ul>
-    {entries && !shown.length && <p className="empty-state">{search ? '没有匹配的文档。' : '文档库为空。上传文档或保存一份写作文稿即可开始。'}</p>}
+    {entries && !shown.length && <div className="empty-state"><p>{search ? '没有匹配的文档。' : '文档库为空。上传文档或保存一份写作文稿即可开始。'}</p>
+      {!search && onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>开始写作</button>}
+    </div>}
     {pageCount > 1 && <nav className={`action-row ${styles.pagination}`} aria-label="文档库分页">
       <button className="outline-button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>上一页</button>
       <span>第 {currentPage + 1} 页 / 共 {pageCount} 页</span>
@@ -157,39 +187,54 @@ function FileIcon() {
   return <span className="document-icon" aria-hidden="true"><FileText size={18}/></span>
 }
 
-function UploadForm({workspace: w, onStored}: {workspace: Workspace; onStored: () => void}) {
+function UploadForm({workspace: w, onStored}: {workspace: Workspace; onStored: (file: LibraryFile) => void}) {
   const [file, setFile] = useState<File | null>(null)
   const [kind, setKind] = useState('other')
   const [stored, setStored] = useState(false)
+  const [validationError, setValidationError] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const blocked = w.busy || w.uncertain
 
   function submit() {
     if (!file) return
-    void w.upload(file, kind, () => {
+    if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name) || file.size === 0 || file.size > MAX_PREVIEW_BYTES) {
+      setValidationError('请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。')
+      return
+    }
+    const actionId = crypto.randomUUID()
+    void w.execute(async () => {
+      const document = await api<Document>('/documents', {method: 'POST', body: file, headers: {
+        'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
+        'X-Document-Kind': kind, 'X-Action-ID': actionId,
+      }})
       setFile(null)
       setStored(true)
       if (input.current) input.current.value = ''
-      onStored()
+      onStored({...document, entry_type: 'original', display_name: document.display_name || null,
+        metadata_version: document.metadata_version || 1})
     })
   }
 
   return <form id="document-upload" className={`preparation-form ${styles.upload}`}
     onSubmit={event => {event.preventDefault(); submit()}}>
     <label>选择文档 <small>PDF / DOCX / JPEG / PNG，最多 20 MiB</small>
-      <input ref={input} type="file" required accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked}
-        onChange={event => {setFile(event.target.files?.[0] || null); setStored(false)}}/>
+      <span className={styles.fileChooser}>
+        <span>选择文件</span><span className={styles.chosenName}>{file?.name || '尚未选择文件'}</span>
+        <input ref={input} type="file" required accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked}
+          onChange={event => {setFile(event.target.files?.[0] || null); setStored(false); setValidationError('')}}/>
+      </span>
     </label>
     <label>文档类型<select value={kind} disabled={blocked} onChange={event => setKind(event.target.value)}>
       {Object.entries(CATEGORIES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
     </select></label>
     <button className="primary-button" disabled={!file || blocked}>保存本地原件</button>
+    {validationError && <p className={styles.uploadNote} role="alert">{validationError}</p>}
     {stored && <p className={`section-description ${styles.uploadNote}`} role="status">原件已保存。</p>}
-    <p className={`section-description ${styles.uploadNote}`}>原件保存在本地。上传和关联仅记录材料，不验证其是否满足申请要求。</p>
+    <p className={`section-description ${styles.uploadNote}`}>原件保存在本机文档库，不会提交给学校。保存后可预览、下载，或手动关联到申请。上传和关联不验证材料是否满足申请要求。</p>
   </form>
 }
 
-function FileRow({file, show}: {file: LibraryFile; show: (action: FileAction) => void}) {
+function FileRow({file, show, attachmentTargetId}: {file: LibraryFile; show: (action: FileAction) => void; attachmentTargetId: string | null}) {
   const menu = useRef<HTMLDetailsElement>(null)
   function closeMenu() {
     if (menu.current) {
@@ -212,6 +257,10 @@ function FileRow({file, show}: {file: LibraryFile; show: (action: FileAction) =>
         {file.profile_associated && ' · 已关联我的资料'}
       </small>
     </span>
+    {attachmentTargetId && <button type="button" className="outline-button"
+      disabled={file.application_ids?.includes(attachmentTargetId)} onClick={() => show('attach')}>
+      {file.application_ids?.includes(attachmentTargetId) ? '已关联此申请' : '关联到此申请'}
+    </button>}
     <details ref={menu} className={styles.actions} onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
     }} onKeyDown={event => {
@@ -222,8 +271,8 @@ function FileRow({file, show}: {file: LibraryFile; show: (action: FileAction) =>
         <li><button type="button" aria-haspopup="dialog" onClick={() => select('rename')}>重命名</button></li>
         <li><button type="button" aria-haspopup="dialog" onClick={() => select('attach')}>关联到申请</button></li>
         <li><button type="button" aria-haspopup="dialog" onClick={() => select('links')}>查看关联</button></li>
-        <li><a href={`/api${documentPath(file.document_id, 'download')}`}
-          onClick={closeMenu}>{downloadName(file)}</a></li>
+        <li><DocumentDownload documentId={file.document_id} filename={file.filename}
+          onDownloaded={closeMenu}>{downloadName(file)}</DocumentDownload></li>
       </ul>
     </details>
   </li>
@@ -254,7 +303,7 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
 }) {
   const {action, file} = selection
   const [name, setName] = useState(fileName(file))
-  const [applicationId, setApplicationId] = useState('')
+  const [applicationId, setApplicationId] = useState(selection.applicationId || '')
   const [submitted, setSubmitted] = useState(false)
   const [staleMetadataVersion, setStaleMetadataVersion] = useState<number | null>(null)
   const target = w.applications.find(app => app.application_id === applicationId)
@@ -322,7 +371,9 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
         ...previous, application_ids: [...new Set([...(previous.application_ids || []), result.application_id])],
       }))
     }}>
-      <label>文档关联目标<select value={applicationId} required disabled={blocked}
+      {selection.applicationId && <p>请核对下方申请后确认。本次关联目标已固定；如需更换，请关闭并取消关联目标。</p>}
+      {selection.applicationId && !target && <p role="alert">原申请暂时无法读取。请关闭后重新读取记录，不会改为关联其他申请。</p>}
+      <label>文档关联目标<select value={applicationId} required disabled={blocked || Boolean(selection.applicationId)}
         onChange={event => setApplicationId(event.target.value)}>
         <option value="">选择已保存的申请</option>
         {available.map(app => <option key={app.application_id} value={app.application_id}>
@@ -422,7 +473,7 @@ function DocumentPreview({file}: {file: LibraryFile}) {
         <span>第 {page} 页 / 共 {total} 页</span>
         <button className="outline-button" disabled={page >= total} onClick={() => setPage(page + 1)}>下一页</button>
       </nav>}
-      <a className="outline-button" href={`/api${documentPath(file.document_id, 'download')}`}>{downloadName(file)}</a>
+      <DocumentDownload className="outline-button" documentId={file.document_id} filename={file.filename}>{downloadName(file)}</DocumentDownload>
     </div>
   </div>
 }

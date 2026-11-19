@@ -1,6 +1,6 @@
 'use client'
 
-import {useState, type KeyboardEvent} from 'react'
+import {useEffect, useState, type KeyboardEvent} from 'react'
 import {ArrowRight, ClipboardList, Compass, Files, GraduationCap} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
@@ -21,6 +21,16 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   onOpenApplication: OpenApplication
 }) {
   const [chosenStage, setChosenStage] = useState<Stage | null>(null)
+  useEffect(() => {
+    try {
+      const previous = sessionStorage.getItem('lumio-guide-stage')
+      setChosenStage(stages.find(stage => stage.id === previous)?.id ?? null)
+    } catch { /* Help also works with browser storage disabled. */ }
+  }, [])
+  function selectStage(stage: Stage) {
+    setChosenStage(stage)
+    try { sessionStorage.setItem('lumio-guide-stage', stage) } catch {}
+  }
   const {applications, applicationId, documents} = workspace
   const application = applications.find(item => item.application_id === applicationId)
     ?? (applications.length === 1 ? applications[0] : undefined)
@@ -29,13 +39,13 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   const content: Record<Stage, {question: string; answer: string; context?: string; label: string; open: () => void}> = {
     direction: {
       question: '还没定学校，资料从哪里填起？',
-      answer: '先填现在就读或毕业的学校和专业。比如从软件工程本科申请计算机硕士，可以把「已学专业」和「意向专业」分开填。目的地可以多选，入学时间拿不准就选「尚未确定」。',
+      answer: '先填现在就读或毕业的学校和专业。比如从软件工程本科申请计算机硕士，可以把「原专业」和「意向专业」分开填。目的地可以多选，入学时间拿不准就选「尚未确定」。',
       label: '填写申请意向',
       open: () => onNavigate('我的资料'),
     },
     programme: {
-      question: '同名的硕士项目，怎么选？',
-      answer: '在「探索」里按目的地和学位筛选，打开大学的项目目录。想走研究方向，重点看有没有论文或导师要求；想直接就业，可以先看课程和实习安排。把感兴趣的项目放进收藏，再回来看。',
+      question: '同一方向的项目，怎么比较？',
+      answer: '在「探索」里按目的地和学位筛选。本科先对照入学资格和课程，硕士可以比较课程、论文和实习安排，博士先看导师方向、研究条件和资助期限。把想进一步了解的项目加入收藏，即可并排比较。',
       label: '去探索大学',
       open: () => onNavigate('探索'),
     },
@@ -45,7 +55,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       context: target
         ? [target.institution, target.programme, target.intake || '入学时间待确认'].filter(Boolean).join(' · ')
         : applications.length > 0 ? '在计划中选择要继续核对的申请。' : undefined,
-      label: applications.length ? '查看下一步' : '查找项目要求',
+      label: applications.length ? '查看申请计划' : '查找项目要求',
       open: () => {
         if (applications.length) onOpenApplication('plan', application?.application_id)
         else onNavigate('探索')
@@ -53,7 +63,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
     },
     materials: {
       question: '两所学校都要成绩单，需要上传两遍吗？',
-      answer: '同一份原件在文档库上传一次，再分别关联到两份申请。先看各校是否要求英文版、盖章件或指定格式；材料要求不同，就保留各自需要的版本。',
+      answer: '先保存两份申请。在「文档」上传一次成绩单，然后选择「关联到申请」，分别确认这两份申请。先核对各校的语言、盖章和格式要求；需要不同版本时，分别上传。',
       context: documents.length ? `文档库有 ${documents.length} 份本地文件。` : undefined,
       label: '打开文档库',
       open: () => onNavigate('文档'),
@@ -70,7 +80,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       default: return
     }
     event.preventDefault()
-    setChosenStage(stages[next].id)
+    selectStage(stages[next].id)
     event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus()
   }
 
@@ -85,7 +95,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
         aria-selected={activeStage === id}
         aria-controls={`guide-panel-${id}`}
         tabIndex={activeStage === id ? 0 : -1}
-        onClick={() => setChosenStage(id)}
+        onClick={() => selectStage(id)}
         onKeyDown={event => moveStage(event, index)}
       >
         <Icon size={21} aria-hidden="true" />
@@ -108,5 +118,12 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
         <button type="button" className="primary-button" onClick={item.open}>{item.label}<ArrowRight size={16} aria-hidden="true" /></button>
       </section>
     })}
+    <section className={styles.help} aria-label="常见操作">
+      <h2>常见操作</h2>
+      <details><summary>如何判断自己是否符合要求？</summary><p>打开项目的官方来源，逐项核对学历、成绩、语言和材料要求。申请条件可能因入学季和申请人类别而异。两个来源不一致时，先保留待核对状态，再向招生办公室确认。</p></details>
+      <details><summary>收藏项目后，怎样建立申请？</summary><p>在收藏中打开项目，开始准备并核对要求，再确认保存申请。收藏只留下候选项目，保存申请后才能关联材料和核对截止时间。</p></details>
+      <details><summary>研究中断后，如何继续？</summary><p>在「探索」打开原来的研究任务，查看已完成的部分和中断原因。核对官方项目链接后，再按任务里提供的操作继续。</p></details>
+      <details><summary>小渡能看到我的哪些资料？</summary><p>上传的原件保存在本机。使用云端模型前，请在当前对话查看授权说明和会发送的内容。可在设置中撤销该对话的授权。</p></details>
+    </section>
   </div>
 }

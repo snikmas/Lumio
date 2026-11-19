@@ -111,6 +111,8 @@ class WorkflowTransaction:
         self, kind: str, record_id: UUID, value: BaseModel, application_id: UUID | None = None
     ) -> None:
         payload = type(value).model_validate(value.model_dump()).model_dump(mode="json")
+        if kind == "bookmark":
+            self.remove_record("bookmark_undo", record_id)
         row = self.session.get(WorkflowRecordRow, (kind, record_id))
         if row is None:
             self.session.add(
@@ -123,10 +125,15 @@ class WorkflowTransaction:
                 raise WorkflowConflict("A record cannot change application ownership.")
             row.payload = payload
 
-    def remove_bookmark(self, record_id: UUID) -> None:
-        row = self.session.get(WorkflowRecordRow, ("bookmark", record_id))
+    def remove_record(self, kind: str, record_id: UUID) -> None:
+        row = self.session.get(WorkflowRecordRow, (kind, record_id))
         if row:
             self.session.delete(row)
+            self.session.flush()
+
+    def remove_bookmark(self, record_id: UUID) -> None:
+        self.remove_record("bookmark_undo", record_id)
+        self.remove_record("bookmark", record_id)
 
     def preparation(self, application_id: UUID) -> PreparationRecord:
         self.application(application_id)

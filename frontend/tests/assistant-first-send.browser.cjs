@@ -611,6 +611,57 @@ test('retained answer sources stay with their own reply and ignore prose URLs', 
   })
 })
 
+test('assistant formatting keeps sources bounded and diagnostics separate from the summary', options, async () => {
+  await withAssistant(async (page, api) => {
+    const {session_id: id} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic readable history'})
+    const snapshot = await api(`/chats/${id}`)
+    const url = 'https://source.example.invalid/retained'
+    const messages = [
+      {id: 'human', role: 'human', text: 'Latest synthetic question'},
+      {id: 'tool', role: 'tool', name: 'synthetic_tool', text: '{"synthetic_debug":"raw tool record"}'},
+      {id: 'reply', role: 'ai', text: `Please check **requirements**.\n\n- *Transcript*\n- Language evidence\n\n1. Review [the source](${url}).\n2. Keep [unsupported](https://unsupported.example.invalid/) as text.\n\n<img src=x onerror="window.syntheticMarkupExecuted=true">`, citations: [{
+        evidence_id: 'source', opportunity_id: null, title: 'Synthetic retained source', url,
+        excerpt: 'Synthetic source excerpt', checked_at: '2026-11-19T09:35:00Z',
+        applicability: null, intake: null, provenance: 'maintained',
+      }]},
+    ]
+    await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
+    await page.route(url => url.pathname === `/api/chats/${id}`, route =>
+      route.fulfill({json: {ok: true, data: {...snapshot, messages}}}))
+    await page.route(url => url.pathname === '/api/chats', route => route.request().method() === 'GET'
+      ? route.fulfill({json: {ok: true, data: [{session_id: id, title: snapshot.title, route: snapshot.route, status: 'idle', created_at: '2026-11-18T09:35:00Z', updated_at: '2026-11-19T09:35:00Z'}]}})
+      : route.continue())
+    await page.goto('/')
+    await openAssistant(page)
+    const panel = assistant(page)
+    const reply = panel.locator('article.assistant-message-agent')
+    const formatted = reply.locator('.assistant-message-body > div').first()
+    await reply.locator('strong').filter({hasText: 'requirements'}).waitFor()
+    assert.equal(await formatted.locator('ul > li').count(), 2)
+    assert.equal(await formatted.locator('ol > li').count(), 2)
+    assert.equal(await reply.locator('em').innerText(), 'Transcript')
+    assert.equal(await reply.getByRole('link', {name: 'the source', exact: true}).getAttribute('href'), url)
+    assert.equal(await reply.getByRole('link', {name: 'unsupported', exact: true}).count(), 0)
+    assert.equal(await formatted.locator('img, script').count(), 0)
+    await reply.getByText('<img src=x onerror="window.syntheticMarkupExecuted=true">', {exact: true}).waitFor()
+    assert.equal(await page.evaluate(() => window.syntheticMarkupExecuted), undefined)
+
+    await panel.getByText('对话历史', {exact: true}).click()
+    const historyLabel = await panel.locator(`#assistant-chat option[value="${id}"]`).innerText()
+    assert.match(historyLabel, /最近活动 2026\/11\/19/)
+    assert.match(historyLabel, /Latest synthetic question/)
+    await panel.getByText('对话历史', {exact: true}).click()
+    await panel.getByText('对话详情', {exact: true}).click()
+    await panel.getByText('可以继续对话', {exact: true}).waitFor()
+    assert.equal(await panel.getByText(id, {exact: true}).isVisible(), false)
+    assert.equal(await panel.getByText('工具结果 · synthetic_tool', {exact: true}).isVisible(), false)
+    await panel.getByText('技术诊断（原始记录）', {exact: true}).click()
+    await panel.getByText(id, {exact: true}).waitFor()
+    await panel.getByText('工具结果 · synthetic_tool', {exact: true}).click()
+    await panel.getByText('{"synthetic_debug":"raw tool record"}', {exact: true}).waitFor()
+  })
+})
+
 for (const conflict of [false, true]) {
   test(`a reviewed preference calls the host directly${conflict ? ' and shows a profile conflict' : ''}`, options, async () => {
     await withAssistant(async (page, api) => {

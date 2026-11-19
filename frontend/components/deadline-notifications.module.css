@@ -37,7 +37,7 @@
   max-block-size: calc(100dvh - 32px);
   margin: auto;
   padding: 0;
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--card);
@@ -45,11 +45,17 @@
   box-shadow: 0 12px 40px #25312d26;
 }
 
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .dialog::backdrop {
   background: #25312d5c;
 }
 
 .header {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -71,6 +77,9 @@
 
 .content {
   display: grid;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 12px;
   padding: 16px 20px 20px;
 }
@@ -157,7 +166,19 @@
   text-underline-offset: 3px;
 }
 
+.settings {
+  flex: none;
+  max-block-size: min(50dvh, 28rem);
+  overflow-y: auto;
+  padding-inline: 20px;
+  border-block-start: 1px solid var(--border);
+}
+
 .settings summary {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--card);
   cursor: pointer;
   min-block-size: 44px;
   padding-block: 10px;
@@ -216,4 +237,8 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   margin-block: 8px;
+}
+
+.empty {
+  padding-block: 8px;
 }

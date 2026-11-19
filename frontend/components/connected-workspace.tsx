@@ -5,11 +5,13 @@ import {ManualReviewHistory} from './manual-source-review'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
 import {applicationKindLabel, applicationLabel, selectedAwardName} from '@/lib/application-label'
+import {applicationIssues, applicationStatusText, preparationStateText} from '@/lib/application-status-text'
 import type {Workspace} from '@/lib/use-workspace'
 import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
 import {ProfileSnapshot} from './profile-workspace'
 import {ApplicationDeadlineForm} from './application-deadline-form'
 import {FundingPreparationList} from './funding-preparation-panel'
+import {DocumentDownload} from './document-download'
 import type {Draft, Workflow} from '@/lib/workspace-api'
 import {api} from '@/lib/workspace-api'
 import styles from './application-records.module.css'
@@ -111,7 +113,7 @@ export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedR
         : draft.evidence.some(item => item.mode === 'manual') ? '自动抓取候选与手动补充来源' : '自动抓取的候选来源'
   return <section><h2 className="section-title">{savedRecord ? '申请要求与来源' : programmeTitle(draft.target)}</h2>
     <p className="section-description">{!savedRecord && `${draft.target.intake || '入学时间待确认'} · `}{sourceMode} · 要求可能不完整，尚未确认申请资格</p>
-    {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}>{gap}</p>)}</div>}
+    {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}>{applicationStatusText(gap)}</p>)}</div>}
     <DraftRequirementList draft={draft} needsReview={false}/>
     <DraftRequirementList draft={draft} needsReview/>
     {draft.requirements.length === 0 && <p className="empty-state">尚无已保存的要求条目。</p>}
@@ -147,14 +149,14 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
     {!w.chat && <p className="section-description">先创建或在助手中选择一个对话。</p>}
     {w.connection?.mode === 'fixture' && <p className="section-description">离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/</p>}
     {w.chat && w.connection?.mode === 'live' && !w.chat.cloud_consent && <p className="connection-notice">请在助手面板查看模型说明并允许此对话使用云端模型。</p>}
-    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">已保留的准备任务<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>请明确选择准备任务</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{task.label} · {task.phase}</option>)}</select></label>}
+    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">继续准备的项目<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>请选择要继续准备的项目</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{task.label} · {preparationStateText(task.phase)}</option>)}</select></label>}
     {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。</p>}
-    {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">之前保留的准备任务 · {current.phase} · {current.progress?.current_stage || '准备任务'} · {current.workflow_id.slice(0,8)}</p>
-      {w.chat?.preparation?.error && <p className="connection-notice">{w.chat.preparation.error.message}</p>}
+    {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">之前的准备进度 · {preparationStateText(current.phase)}{current.progress?.current_stage && ` · ${preparationStateText(current.progress.current_stage)}`}</p>
+      {w.chat?.preparation?.error && <p className="connection-notice">{applicationStatusText(w.chat.preparation.error.message)}</p>}
       {current.pending_clarification && <form className="preparation-form" onSubmit={e => {e.preventDefault(); void control('answer', current, {question_revision:current.pending_clarification!.question_revision, answer})}}><label>{current.pending_clarification.clarification.question}<input value={answer} onChange={e => setAnswer(e.target.value)} required/></label><button className="primary-button" disabled={taskBlocked}>确认回答</button></form>}
       {preview?.draft && <><p className="status-badge">{savedApplicationId ? '已保存申请' : '研究预览 · 待确认保存'}</p><DraftDetails draft={preview.draft}/></>}
       {preview?.historical_preview && <p className="connection-notice">之前的结果已保留。当前操作未成功，不能将旧结果视为本次研究结果。</p>}
-      <div className="action-row">{['save','retry','continue','refresh'].filter(action => current.progress?.allowed_actions.includes(action)).map(action => <button key={action} className={action === 'save' ? 'primary-button' : 'outline-button'} disabled={taskBlocked} onClick={() => void control(action,current)}>{{save:'确认保存申请',retry:'明确重试研究',continue:'继续保留的工作',refresh:'重新核对来源'}[action]}</button>)}
+      <div className="action-row">{['save','retry','continue','refresh'].filter(action => current.progress?.allowed_actions.includes(action)).map(action => <button key={action} className={action === 'save' ? 'primary-button' : 'outline-button'} disabled={taskBlocked} onClick={() => void control(action,current)}>{{save:'确认保存申请',retry:'重新研究',continue:'继续准备',refresh:'重新核对来源'}[action]}</button>)}
       {savedApplicationId && <button className="outline-button" onClick={() => openApplication(savedApplicationId)}>查看已保存的申请</button>}</div>
     </div>}
   </section>
@@ -170,19 +172,30 @@ export function Universities({workspace: w, openApplication}: {workspace: Worksp
   </div>
 }
 
-export function Applications({workspace: w, openAssistant, openPlan, onExplore}: {
+export function Applications({workspace: w, openAssistant, openPlan, openDocuments, onExplore, onSelectApplication}: {
   workspace: Workspace
   openAssistant: () => void
   openPlan: (applicationId: string) => void
+  openDocuments: (applicationId: string, action: 'associate' | 'upload') => void
   onExplore: () => void
+  onSelectApplication?: (applicationId: string | null) => void
 }) {
   const detail = w.detail?.application.application_id === w.applicationId ? w.detail : null
   const application = detail?.application
   const target = application?.draft.target
+  const issues = detail ? applicationIssues(detail.status) : []
+  const requirements = useRef<HTMLDivElement>(null)
+  const deadlineButton = useRef<HTMLButtonElement>(null)
+  const [deadlineApplicationId, setDeadlineApplicationId] = useState<string | null>(null)
+  useEffect(() => {setDeadlineApplicationId(null)}, [w.applicationId])
+  function closeDeadline() {
+    setDeadlineApplicationId(null)
+    deadlineButton.current?.focus()
+  }
   return <div className="page-content">
     <Heading title="我的申请" description="查看已保存的项目、官方要求和下一步。" />
     {w.applications.length > 0 && <label className="task-selector">选择申请
-      <select value={w.applicationId || ''} onChange={event => w.selectApplication(event.target.value || null)}>
+      <select value={w.applicationId || ''} onChange={event => (onSelectApplication ?? w.selectApplication)(event.target.value || null)}>
         <option value="">请选择</option>
         {w.applications.map(app => <option key={app.application_id} value={app.application_id}>
           {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
@@ -206,45 +219,52 @@ export function Applications({workspace: w, openAssistant, openPlan, onExplore}:
         </div>
         <div className={styles.nextAction}>
           <h2 className="section-title">下一步</h2>
-          <p>{detail.status.next_action.description}</p>
-          {detail.status.next_action.blocker && <p className="section-description">{detail.status.next_action.blocker}</p>}
+          <p>{applicationStatusText(detail.status.next_action.description)}</p>
+          {detail.status.next_action.blocker && <p className="section-description">{applicationStatusText(detail.status.next_action.blocker)}</p>}
           <div className="action-row">
-            <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">核对官方项目页面</a>
-            <button type="button" className="outline-button" onClick={() => openPlan(application.application_id)}>查看下一步 <ArrowRight size={16} aria-hidden="true" /></button>
+            <button type="button" className="primary-button" onClick={() => {requirements.current?.scrollIntoView({block: 'start'}); requirements.current?.focus({preventScroll: true})}}>核对要求与来源 <ArrowRight size={16} aria-hidden="true" /></button>
+            <button ref={deadlineButton} type="button" className="outline-button" aria-expanded={deadlineApplicationId === application.application_id} onClick={() => deadlineApplicationId === application.application_id ? closeDeadline() : setDeadlineApplicationId(application.application_id)}>核对截止时间</button>
+            <button type="button" className="outline-button" onClick={() => openPlan(application.application_id)}>查看全部申请计划</button>
           </div>
+          {deadlineApplicationId === application.application_id && <ApplicationDeadlineForm key={application.application_id} applicationId={application.application_id} close={closeDeadline} confirmed={() => {closeDeadline(); void w.refresh()}}/>}
         </div>
       </section>
       <div className="application-stats">
         <div className="stat"><strong>{application.draft.requirements.length}</strong><span>已收集要求</span></div>
         <div className="stat"><strong>{detail.documents.length}</strong><span>已关联文档</span></div>
-        <div className="stat"><strong>{detail.status.blockers.length}</strong><span>待处理事项</span></div>
+        <div className="stat"><strong>{issues.length}</strong><span>待处理事项</span></div>
       </div>
       <div className="application-layout">
-        <div>
+        <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label="申请要求与来源">
+          <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">核对官方项目页面</a>
           <ManualReviewHistory reviews={detail.manual_reviews || []}/>
           <DraftDetails draft={application.draft} savedRecord />
           <details className={styles.reviews}>
             <summary>人工核对与待处理事项</summary>
-            <p>{detail.status.progress}</p>
-            <ul>{[...detail.status.blockers, ...detail.status.unknowns].map((message, index) => <li key={index}>{message}</li>)}</ul>
+            <p>{applicationStatusText(detail.status.progress)}</p>
+            {issues.length > 0 ? <ul>{issues.map(message => <li key={message}>{message}</li>)}</ul> : <p>当前记录没有列出待处理事项，仍需你核对官网要求和申请材料。</p>}
           </details>
         </div>
         <aside className="related-docs">
           <h2 className="section-title">关联文档</h2>
           {detail.documents.length === 0 && <p className="section-description">尚未关联文档。</p>}
-          {detail.documents.map(doc => <a className={`document-download ${styles.documentLink}`} key={doc.document_id}
-            href={`/api/documents/${doc.document_id}/download`}>
+          <div className={`action-row ${styles.documentActions}`}>
+            <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'associate')}>关联已有文档</button>
+            <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'upload')}>上传文档并关联</button>
+          </div>
+          {detail.documents.map(doc => <DocumentDownload className={`document-download ${styles.documentLink}`} key={doc.document_id}
+            documentId={doc.document_id} filename={doc.filename}>
             <FileText size={16} aria-hidden="true" />
             <span>{doc.display_name || doc.filename}<small>
               {doc.display_name && doc.display_name !== doc.filename && `原文件：${doc.filename} · `}
               版本 {doc.version}
             </small></span>
-          </a>)}
+          </DocumentDownload>)}
           <p className="section-description">关联文档后，仍需核对它是否满足项目要求。</p>
           {w.chat
             ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>用于当前助手对话</button>
             : <button type="button" className="outline-button" onClick={openAssistant}>打开助手并创建对话</button>}
-          <p className="section-description">使用该申请后，助手会切换到唯一关联的准备任务。有多项准备任务时，请在探索页面选择。</p>
+          <p className="section-description">需要帮助时，可让助手使用这份申请。若有多个准备项目，请在探索页面选择要继续的项目。</p>
         </aside>
       </div>
       <ProfileSnapshot workspace={w} />
@@ -320,8 +340,8 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
           {selected && <span className="status-badge">当前申请</span>}
           <h2>{item.target.institution || '院校待确认'}</h2>
           <p>{item.target.programme || '项目待确认'} · {item.target.intake || '入学时间待确认'} · {applicationKindLabel(item.application_kind, item.scholarship_name)}</p>
-          <p className={styles.planAction}>{item.next_action.description}</p>
-          {item.blocker_count > 0 && <small>{item.blocker_count} 项待处理</small>}
+          <p className={styles.planAction}>{applicationStatusText(item.next_action.description)}</p>
+          {item.blocker_count > 0 && <small>{item.blocker_count} 项阻碍继续准备</small>}
           {item.deadline_source
             ? <a className="plan-source" href={item.deadline_source} target="_blank" rel="noreferrer">查看日期来源</a>
             : <a className="plan-source" href={item.target.candidate_url} target="_blank" rel="noreferrer">核对官方项目页面</a>}
@@ -341,7 +361,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
               onDeadlineConfirmed?.()
             }}/>}
         </div>
-        <button type="button" className="icon-button" aria-label="查看申请下一步" onClick={() => openApplication(item.application_id)}><ArrowRight size={16} aria-hidden="true" /></button>
+        <button type="button" className="icon-button" aria-label={`查看申请要求与材料：${applicationLabel(item.target, item.application_kind, item.scholarship_name)}`} title="查看申请要求与材料" onClick={() => openApplication(item.application_id)}><ArrowRight size={16} aria-hidden="true" /></button>
       </article>
     })}</div>
     {!loading && !error && !items.length && <div className="empty-state">

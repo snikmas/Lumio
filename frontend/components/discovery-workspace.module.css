@@ -334,8 +334,56 @@
 }
 
 .savedList {
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
+
+.savedIdentity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  min-inline-size: 0;
+}
+
+.savedIdentity:has(> .savedPhoto) {
+  grid-template-columns: minmax(0, 1fr) clamp(86px, 13cqi, 150px);
+  column-gap: clamp(12px, 2cqi, 24px);
+}
+
+.savedIdentity > :global(.opportunity-actions),
+.savedIdentity > p,
+.savedCard > .noteDisclosure {
+  grid-column: 1 / -1;
+}
+
+.savedPhoto {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.savedPhoto > div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+
+.savedPhoto .campusVisual::after { display: none; }
+.savedPhoto .imageCredit:global(.university-image-credit) { padding: 0; font-size: 12px; }
+.savedPhoto .imageCredit > summary { min-block-size: 30px; }
+
+.savedCard .shortlistSummary {
+  align-self: start;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--muted);
+}
+
+.savedCard :global(.opportunity-kind) { font-weight: 600; }
+.savedCard .titleButton { min-block-size: 0; text-wrap: balance; }
 
 .row.cardRow {
   grid-template-columns: minmax(0, 1fr);
@@ -596,8 +644,10 @@
 }
 
 @container workspace (min-width: 740px) {
-  .savedList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .row.savedCard {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 14px clamp(20px, 3cqi, 40px);
+    padding: clamp(18px, 2.1cqi, 28px);
   }
 }
 
@@ -624,6 +674,11 @@
 
 @container workspace (max-width: 450px) {
   .filters :global(.filter-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row.savedCard :global(.opportunity-actions) {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

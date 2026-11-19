@@ -62,7 +62,7 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
    await detail.getByRole('heading',{name:title,exact:true}).waitFor()
    assert.equal(await detail.locator('.sourced-deadlines article').count(),item.catalogue.deadlines.length)
    for(const deadline of item.catalogue.deadlines){
-     const event=detail.locator('.sourced-deadlines article').filter({has:page.getByRole('heading',{name:deadline.label,exact:true})})
+     const event=detail.locator('.sourced-deadlines article').filter({has:page.getByRole('heading',{name:require('../lib/catalogue-copy.zh.json')[deadline.label] || deadline.label,exact:true})})
      if(!deadline.date)await event.getByText('完整日期待核实',{exact:true}).waitFor()
      else assert((await event.textContent()).includes(deadline.date))
      if(!deadline.timezone)assert((await event.textContent()).includes('时区未提供'))

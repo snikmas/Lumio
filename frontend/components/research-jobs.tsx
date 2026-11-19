@@ -1,5 +1,6 @@
 'use client'
 
+import {intakeLabel} from '../lib/catalogue-display'
 import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useRef, useState} from 'react'
 import {researchJobMatchesChat, type Workspace} from '@/lib/use-workspace'
@@ -112,7 +113,7 @@ export function ResearchJobsPanel({workspace: w, openApplication}: {workspace: W
     <div className="section-toolbar"><div><h2 ref={heading} tabIndex={-1} className="section-title">项目研究</h2><p className="section-description">离开页面后仍会保留进度。研究完成后，由你确认保存申请。</p></div><span className="status-badge">{jobs.filter(job => ['queued', 'running'].includes(job.state)).length} 项进行中</span></div>
     <label className="task-selector">当前对话的研究<select aria-label="当前对话的研究" value={jobId} onChange={event => w.selectResearchJob(event.target.value)}>
       {!summary && <option value={jobId}>{detail ? jobLabel(detail, label) : '正在读取所选研究…'}</option>}
-      {jobs.map((job, index) => <option key={job.job_id} value={job.job_id}>{jobLabel(job, label)} · {job.request.intake || '入学时间待确认'} · {jobStatus(job, w.researchSaveReceipts[job.job_id]?.applicationId)} · 研究 {jobs.length - index}</option>)}
+      {jobs.map((job, index) => <option key={job.job_id} value={job.job_id}>{jobLabel(job, label)} · {intakeLabel(job.request.intake)} · {jobStatus(job, w.researchSaveReceipts[job.job_id]?.applicationId)} · 研究 {jobs.length - index}</option>)}
     </select></label>
     {w.research.has_more && <p className="section-description">显示最近 {w.research.limit} 项研究。</p>}
     {refreshRequired && <div className="connection-notice"><span role="status">申请已保存，研究详情需要刷新。</span><button className="outline-button" onClick={refreshDetails}>重新读取研究</button></div>}
@@ -163,7 +164,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
   }
   return <div className="preparation-result research-result" data-job-id={job.job_id} data-job-state={job.state}>
     <div className="research-status"><strong role="status">{jobStatus(job, applicationId)}</strong><span>{job.current_stage ? stages[job.current_stage] || '正在处理' : ''}</span></div>
-    <p className="section-description">{job.request.intake || '入学时间待确认'} · {modelChoice(w.aiSettings, job.session_route)?.model_label ?? (job.session_route === 'fixture' ? '离线样例' : '当前对话模型')} · 第 {job.attempts} 次尝试</p>
+    <p className="section-description">{intakeLabel(job.request.intake)} · {modelChoice(w.aiSettings, job.session_route)?.model_label ?? (job.session_route === 'fixture' ? '离线样例' : '当前对话模型')} · 第 {job.attempts} 次尝试</p>
     {job.request.source_url && <a className="research-source" href={job.request.source_url} target="_blank" rel="noreferrer">研究的官方项目链接</a>}
     {job.state === 'queued' && <p className="section-description">等待本地研究服务处理。请保持启动程序运行。</p>}
     {job.state === 'interrupted' && <p className="connection-notice">已完成的阶段仍保留。确认重试后才会继续，不会自动重新发送请求。</p>}

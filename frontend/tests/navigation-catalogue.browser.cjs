@@ -71,7 +71,7 @@ test('Save the exact degree and its discount independently and retain both acros
     const details = page.locator('.opportunity-detail')
     await heading(details, degree.name).waitFor()
     await details.getByText(degree.target.campus, {exact: false}).first().waitFor()
-    await details.getByText(degree.target.intake, {exact: false}).first().waitFor()
+    await details.getByText('2027 年 9 月', {exact: false}).first().waitFor()
     await details.getByText(checkedAt.slice(0, 10), {exact: false}).first().waitFor()
     await details.locator(`a[href="${degree.target.candidate_url}"]`).first().waitFor()
     await button(details, '收藏这个条目').click()
@@ -466,14 +466,14 @@ test('Saved cards expose sourced dates, tuition, watch controls and deadline ord
   const early = structuredClone(degree)
   const late = structuredClone(second)
   for (const [item, date] of [[early, '2027-01-03'], [late, '2027-06-01']]) {
-    item.catalogue.deadlines = [{label: 'Application close', date, time: null, timezone: null,
+    item.catalogue.deadlines = [{label: 'Stage2 application receipt', date, time: null, timezone: null,
       source_text: 'Synthetic calendar date', applicable_scope: 'Named intake only', evidence_ids: [item.evidence[0].evidence_id]}]
   }
   const fixture = workspaceFixture({bookmarks: [late, fourth, early]})
   await withWorkspace(fixture, async page => {
     await side(page, '收藏').click()
     await row(page, early).getByText('GBP 12345 · 每学年', {exact: false}).waitFor()
-    await row(page, early).getByText('2027-01-03 · Application close', {exact: false}).waitFor()
+    await row(page, early).getByText('2027-01-03 · 第二阶段申请接收截止', {exact: false}).waitFor()
     await button(row(page, early), '日期提醒').click()
     await row(page, early).getByText('已开启。仅提醒有来源的开放和截止日期。', {exact: true}).waitFor()
     await page.getByRole('combobox', {name: '收藏排序', exact: true}).selectOption('deadline')
@@ -486,6 +486,16 @@ test('ordinary removal has one-click Undo and never replaces a newer resave', op
   fixture.saved.get(degree.opportunity_id).note = 'Saved note to restore'
   await withWorkspace(fixture, async page => {
     await side(page, '收藏').click()
+    const onlyCard = row(page, degree)
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({width, height: 1000})
+      await onlyCard.waitFor()
+      const card = await onlyCard.boundingBox()
+      const list = await onlyCard.locator('..').boundingBox()
+      assert(Math.abs(card.width - list.width) < 2, 'A single saved card spans the available list width')
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    }
+    await page.setViewportSize({width: 1440, height: 1000})
     await button(row(page, degree), '取消收藏').click()
     await heading(page, '还没有收藏').waitFor()
     assert.equal(await page.getByRole('dialog').count(), 0)

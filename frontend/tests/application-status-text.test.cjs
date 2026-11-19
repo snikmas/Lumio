@@ -3,9 +3,10 @@ const {test} = require('node:test')
 const fs = require('node:fs')
 const ts = require('typescript')
 const source = fs.readFileSync(require.resolve('../lib/application-status-text.ts'), 'utf8')
-const compiled = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText
+const compiled = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true}}).outputText
 const target = {exports: {}}
-new Function('module', 'exports', compiled)(target, target.exports)
+const localRequire = require('node:module').createRequire(require.resolve('../lib/application-status-text.ts'))
+new Function('module', 'exports', 'require', compiled)(target, target.exports, localRequire)
 const {applicationStatusText, applicationIssues, preparationStateText} = target.exports
 
 test('generated readiness messages are Chinese while requirement quotations and unknown text stay intact', () => {
@@ -14,6 +15,7 @@ test('generated readiness messages are Chinese while requirement quotations and 
   assert.equal(applicationStatusText('Saved preparation; 1 of 2 supplied initial requirements have supported evidence. Applicant fulfilment and submission readiness are unassessed.'), '已保存准备记录，2 项初步要求中有 1 项具备来源支持。尚未确认材料是否满足要求，也未确认可以提交。')
   assert.equal(applicationStatusText('Applicants must provide an official transcript.'), 'Applicants must provide an official transcript.')
   assert.equal(applicationStatusText('A human supplied this unusual warning'), 'A human supplied this unusual warning')
+  assert.equal(applicationStatusText('Choose the academic qualification route and review its remaining requirements before preparing a UCAS application.'), '请先确认用于申请的学历，并核对该学历对应的其余要求，再准备 UCAS 申请。')
   assert.equal(applicationStatusText('constructor'), 'constructor')
 })
 

@@ -11,7 +11,7 @@ async function visit(run, {returning = false, failRecords = false, failCatalogue
   const browser = await chromium.launch({headless: true})
   try {
     const application = structuredClone(F.firstApplication)
-    application.status.next_action.description = 'Review the listed source gaps and missing evidence with the applicant.'
+    application.status.next_action.description = 'Choose the academic qualification route and review its remaining requirements before preparing a UCAS application.'
     const fixture = F.workspaceFixture({applications: [application], activeJob: returning ? F.previewJob : null})
     const context = await browser.newContext({viewport: {width: 1440, height: 950}, serviceWorkers: 'block'})
     if (returning) await context.addInitScript(({app, chat}) => {
@@ -38,7 +38,8 @@ async function visit(run, {returning = false, failRecords = false, failCatalogue
 
 test('Home elevates the selected application and exact retained research above exploration', options, async () => visit(async page => {
   const resume = page.getByRole('region', {name: '继续当前准备', exact: true})
-  await resume.getByText('请逐项核对下方待处理事项，补充缺少的来源或材料。', {exact: true}).waitFor()
+  await resume.getByText('请先确认用于申请的学历，并核对该学历对应的其余要求，再准备 UCAS 申请。', {exact: true}).waitFor()
+  await resume.getByText('2027 年 9 月', {exact: true}).waitFor()
   assert((await resume.boundingBox()).y < (await page.locator('.home-hero').boundingBox()).y)
   await resume.getByText('研究结果待确认', {exact: false}).waitFor()
   await button(resume, '继续准备这份申请').click()

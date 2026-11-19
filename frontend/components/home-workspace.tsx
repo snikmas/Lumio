@@ -1,6 +1,7 @@
 'use client'
 
-import {AcademicName, useWorkflowLabel} from '@/lib/academic-names'
+import {intakeLabel} from '../lib/catalogue-display'
+import {OriginalAcademicNames, useAcademicLabel, useWorkflowLabel} from '@/lib/academic-names'
 import {useEffect, useState} from 'react'
 import {ArrowRight, Compass, FileCheck2, Files, GraduationCap, UserRound} from 'lucide-react'
 import {avatarSource, type AssistantAvatar} from '@/lib/assistant-avatars'
@@ -43,6 +44,7 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
   onOpenApplication: (tab:'records'|'plan', applicationId?:string) => void
   onOpenResearch?: (jobId:string) => void
 }) {
+  const chineseName = useAcademicLabel(false)
   const workflowLabel = useWorkflowLabel()
   const [universities,setUniversities] = useState<UniversityResources[]|null>(null)
   const [savedCount,setSavedCount] = useState<number|null>(null)
@@ -98,8 +100,9 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
     <div className="dashboard content-wrap">
       {(application || unfinishedResearch) && <section className="home-resume" aria-label="继续当前准备">
         {application && <div className="home-resume-item">
-          <div><span>继续你的申请</span><h2><AcademicName value={current?.institution}/> · <AcademicName value={current?.programme}/></h2><p>{current?.intake || '入学时间待确认'}</p>
-            {nextAction && <p>{applicationStatusText(nextAction)}</p>}</div>
+          <div><span>继续你的申请</span><h2>{[chineseName(current?.institution), chineseName(current?.programme)].filter(Boolean).join(' · ')}</h2><p>{intakeLabel(current?.intake)}</p>
+            {nextAction && <p>{applicationStatusText(nextAction)}</p>}
+            <OriginalAcademicNames values={[current?.institution, current?.programme]}/></div>
           <div className="action-row"><button className="primary-button" onClick={()=>onContinue(application.application_id)}>继续准备这份申请 <ArrowRight size={16}/></button>
             <button className="outline-button" onClick={()=>onOpenApplication('plan',application.application_id)}>查看申请计划</button></div>
         </div>}

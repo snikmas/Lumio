@@ -16,6 +16,7 @@ const origin = process.env.JINGDONG_PROFILE_QA_URL
 const education = 'Synthetic legacy education'
 const initialPreference = 'Synthetic initial preference'
 const assistantPreference = 'Synthetic assistant preference'
+const preferenceRequest = `Please remember that my degree goal is PhD and my study preference is ${assistantPreference}.`
 const unknownSchool = '合成测试中学'
 const customSubject = '计算语言学与教育测量'
 
@@ -258,6 +259,70 @@ async function leaveProfile(page, accept) {
   await Promise.all([confirmed, button(navigation(page), '首页').click()])
 }
 
+test('first chat uses offline replies and an explicit preference proposal can be dismissed', profileBrowserOptions, async () => fixturePage(async page => {
+  const original = await readProfile(page)
+  await button(page, '问小渡').click()
+  const transcript = page.getByRole('region', {name: '聊天记录'})
+  const proposal = transcript.getByRole('region', {name: '确认偏好变更', exact: true})
+  async function send(text) {
+    await page.locator('#assistant-input').fill(text)
+    await button(page, '发送消息').click()
+  }
+
+  await send('hi')
+  await transcript.getByText(/^你好，我是小渡。这里是离线体验/).waitFor()
+  await send('我第一次准备申请国外硕士，还没选国家，应该先做什么？')
+  await transcript.getByText(/离线体验暂时无法回答.*按目标学位和学科筛选本地项目/).waitFor()
+  await send('查看已保存的申请')
+  await transcript.getByText(/^本机还没有保存的申请/).waitFor()
+  assert.equal(await proposal.count(), 0)
+  assert.equal((await readProfile(page)).version, original.version)
+
+  await send(preferenceRequest)
+  await proposal.getByText('博士', {exact: true}).waitFor()
+  await proposal.getByText(assistantPreference, {exact: true}).waitFor()
+  assert.equal(await proposal.count(), 1)
+  assert.equal(await transcript.getByText(/Proposed preference change:/).count(), 0)
+  assert.equal((await readProfile(page)).version, original.version)
+  await transcript.getByText(/^对话详情/).click()
+  await transcript.getByText('工具结果 · update_preferences', {exact: true}).click()
+  await transcript.getByText(/"operation":\s*"update_preferences"/).waitFor()
+  assert.equal(await transcript.getByText(/confirm preference [a-f0-9]{20}/).count(), 0)
+  await transcript.getByText(/^对话详情/).click()
+
+  await button(proposal, '暂不保存').click()
+  await transcript.getByText('暂不保存偏好变更', {exact: true}).waitFor()
+  await transcript.getByText('已取消偏好变更。', {exact: true}).waitFor()
+  assert.equal(await button(proposal, '确认保存偏好').count(), 0)
+  const unchanged = await readProfile(page)
+  assert.equal(unchanged.version, original.version)
+  assert.equal(unchanged.fields.study_preferences, initialPreference)
+  assert.equal(unchanged.fields.degree_goal, 'master')
+}))
+
+test('a retained preference summary remains visible when its review card cannot be rendered', profileBrowserOptions, async () => fixturePage(async page => {
+  await page.route(/\/api\/chats\/[^/?]+$/, async route => {
+    if (route.request().method() !== 'GET') return route.continue()
+    const response = await route.fetch()
+    const result = await response.json()
+    const tool = result.data?.messages.find(item => item.role === 'tool' && item.name === 'update_preferences')
+    if (tool) {
+      const receipt = JSON.parse(tool.text)
+      delete receipt.data.proposal.token
+      delete receipt.data.proposal.expected_version
+      delete receipt.data.proposal.confirmation
+      tool.text = JSON.stringify(receipt)
+    }
+    await route.fulfill({response, json: result})
+  })
+  await button(page, '问小渡').click()
+  await page.locator('#assistant-input').fill(preferenceRequest)
+  await button(page, '发送消息').click()
+  const transcript = page.getByRole('region', {name: '聊天记录'})
+  await transcript.getByText(/^Proposed preference change:.*"degree_goal": "phd"/).waitFor()
+  assert.equal(await transcript.getByRole('region', {name: '确认偏好变更'}).count(), 0)
+}))
+
 test('profile stay and assistant conflict preserve the local draft until explicit save', profileBrowserOptions, async () => fixturePage(async page => {
   const draft = textbox(page, '学习偏好与个人目标')
   const degree = combo(page, '目标学位')
@@ -274,12 +339,13 @@ test('profile stay and assistant conflict preserve the local draft until explici
 
   await button(page, '问小渡').click()
   const assistantInput = page.locator('#assistant-input')
-  await assistantInput.fill('Please remember a synthetic preference')
+  await assistantInput.fill(preferenceRequest)
   await button(page, '发送消息').click()
   const proposal = page.getByRole('region', {name: '确认偏好变更', exact: true})
   await proposal.getByText(assistantPreference, {exact: true}).waitFor()
   assert.equal((await readProfile(page)).fields.study_preferences, initialPreference)
   await button(proposal, '确认保存偏好').click()
+  await page.getByText('偏好已保存。', {exact: true}).waitFor()
   await button(page, '收起 小渡 助手').click()
 
   const conflict = page.getByRole('region', {name: '资料更新冲突', exact: true})

@@ -145,6 +145,14 @@ class ChatState(MessagesState):
     workflow_selection_required: NotRequired[bool]
 
 
+def preference_review_text(patch: dict) -> str:
+    return (
+        "Proposed preference change: "
+        + json.dumps(patch, ensure_ascii=False)
+        + ". Confirm to save this change."
+    )
+
+
 def build_chat_graph(
     *,
     model: BaseChatModel,
@@ -449,11 +457,7 @@ def build_chat_graph(
             data = result["data"]
             proposal = data.get("proposal")
             if proposal:
-                text = (
-                    "Proposed preference change: "
-                    + json.dumps(proposal["patch"], ensure_ascii=False)
-                    + ". Confirm to save this change."
-                )
+                text = preference_review_text(proposal["patch"])
             elif state["messages"][-1].name == "research_job":
                 if data.get("application_id"):
                     text = "Application saved: " + data["application_id"] + "."

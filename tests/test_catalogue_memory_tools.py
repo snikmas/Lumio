@@ -133,6 +133,37 @@ def test_model_or_source_suggestion_never_authorizes_memory_write(tmp_path, text
     assert BrowserWorkspace(rt).profile.preferences()["version"] == 0
 
 
+def test_reopened_browser_chat_keeps_structured_review_and_other_replies(tmp_path):
+    rt = runtime(tmp_path)
+    chat = rt.create()["session_id"]
+    proposal = send(
+        rt,
+        chat,
+        "Remember Canada",
+        "update_preferences",
+        {"patch": {"destinations": ["Canada"]}, "expected_version": 0},
+    )
+
+    rt = runtime(tmp_path)
+    persisted = rt.view(chat)["messages"]
+    assert persisted[-1]["data"]["content"] == (
+        'Proposed preference change: {"destinations": ["Canada"]}. Confirm to save this change.'
+    )
+    rt.send(chat, "hi")
+    browser_messages = BrowserWorkspace(rt).chat_view(chat)["messages"]
+    assert [message["role"] for message in browser_messages] == [
+        "human",
+        "tool",
+        "ai",
+        "human",
+        "ai",
+    ]
+    assert json.loads(browser_messages[1]["text"]) == proposal
+    assert browser_messages[2]["preference_reply"] == "proposal"
+    assert browser_messages[2]["text"] == persisted[-1]["data"]["content"]
+    assert "你好，我是小渡" in browser_messages[-1]["text"]
+
+
 def test_stale_cancelled_and_wrong_patch_confirmation_do_not_write(tmp_path):
     rt = runtime(tmp_path)
     chat = rt.create()["session_id"]
@@ -151,6 +182,7 @@ def test_stale_cancelled_and_wrong_patch_confirmation_do_not_write(tmp_path):
     BrowserWorkspace(rt).profile.patch_preferences({"destinations": ["UK"]}, 0)
     stale = send(rt, chat, proposed["data"]["proposal"]["confirmation"], "update_preferences", args)
     assert stale["error"]["code"] == "profile_conflict"
+    assert BrowserWorkspace(rt).chat_view(chat)["messages"][-1]["text"] == stale["error"]["message"]
     args["expected_version"] = 1
     proposed = send(rt, chat, "Remember Canada", "update_preferences", args)
     rt.model = FixtureChatModel()

@@ -1,11 +1,12 @@
 """Browser projections and replay-safe adapters over the existing application services."""
 
 import hashlib
+import json
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import UUID, uuid4
 
-from study_abroad.agent.chat import ChatError
+from study_abroad.agent.chat import ChatError, preference_review_text
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
@@ -43,6 +44,37 @@ def safe_failure(error):
             ),
         },
     }
+
+
+def _preference_reply_kind(entry, text: str) -> str | None:
+    if entry["type"] != "tool":
+        return None
+    message = entry["data"]
+    if message.get("name") not in {"update_preferences", "forget_preferences"}:
+        return None
+    try:
+        result = json.loads(message.get("content", ""))
+        data = result["data"]
+        if result["ok"] is not True:
+            return None
+        proposal = data.get("proposal")
+        if (
+            proposal
+            and data["saved"] is False
+            and proposal["operation"] == message["name"]
+            and isinstance(proposal["patch"], dict)
+            and proposal["patch"]
+            and text == preference_review_text(proposal["patch"])
+        ):
+            return "proposal"
+        if text == data.get("message"):
+            if data.get("cancelled") is True:
+                return "cancelled"
+            if data.get("saved") is True and data.get("operation") == message["name"]:
+                return "forgotten" if message["name"] == "forget_preferences" else "saved"
+    except (AttributeError, KeyError, TypeError, ValueError):
+        pass  # Keep malformed or historical receipts available for readback.
+    return None
 
 
 class BrowserWorkspace:
@@ -186,13 +218,17 @@ class BrowserWorkspace:
     def chat_view(self, identifier):
         view = self.chat.view(identifier)
         messages = []
-        for entry in view["messages"]:
+        for index, entry in enumerate(view["messages"]):
             data = entry["data"]
             if entry["type"] in {"human", "ai"} and isinstance(data.get("content"), str):
                 if data["content"]:
-                    messages.append(
-                        {"role": entry["type"], "text": data["content"], "id": data.get("id")}
-                    )
+                    message = {"role": entry["type"], "text": data["content"], "id": data.get("id")}
+                    if entry["type"] == "ai" and index:
+                        # Match the adjacent generated fallback, including old checkpoints.
+                        kind = _preference_reply_kind(view["messages"][index - 1], message["text"])
+                        if kind:
+                            message["preference_reply"] = kind
+                    messages.append(message)
             elif entry["type"] == "tool":
                 # The human-visible transcript gets the tool result, never the
                 # graph's raw checkpoint/configuration or model call metadata.

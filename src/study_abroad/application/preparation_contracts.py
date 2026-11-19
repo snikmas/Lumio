@@ -71,7 +71,8 @@ def intake_identity(value):
     value = re.sub(r"\s*[-/]\s*", "/", value)
     academic = re.fullmatch(
         r"(academic year )?((?:19|20|21)\d{2})/(\d{2}|(?:19|20|21)\d{2})"
-        r"(?: (?:intake|entry|admission))?", value
+        r"(?: (?:intake|entry|admission))?",
+        value,
     )
     if academic:
         explicit_label, start, end = academic.groups()

@@ -1,10 +1,10 @@
 'use client'
 
 import {useEffect, useState} from 'react'
-import {ArrowRight, Compass, ExternalLink, FileCheck2, Files, GraduationCap, UserRound} from 'lucide-react'
+import {ArrowRight, Compass, FileCheck2, Files, GraduationCap, UserRound} from 'lucide-react'
 import {avatarSource, type AssistantAvatar} from '@/lib/assistant-avatars'
 import {api} from '@/lib/workspace-api'
-import {universityCoverageSummary, universityResourceLinks, type UniversityResources} from '@/lib/catalogue-resource-links'
+import type {UniversityResources} from '@/lib/catalogue-resource-links'
 import type {Workspace} from '@/lib/use-workspace'
 import {applicationStatusText, preparationStateText} from '@/lib/application-status-text'
 
@@ -84,12 +84,6 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
   for (const university of universities ?? []) {
     countryCounts.set(university.country, (countryCounts.get(university.country) ?? 0) + 1)
   }
-  const sourceChecks = (universities ?? []).flatMap(university => {
-    const checkedAt = university.checked_at
-    const links = universityResourceLinks(university).filter(link => link.url.startsWith('https://'))
-    return checkedAt && Number.isFinite(Date.parse(checkedAt)) && links.length
-      ? [{university, links, checkedAt, coverage: universityCoverageSummary(university)}] : []
-  }).sort((a,b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt)).slice(0,2)
   const steps = [
     {title:'找到方向', detail:'填写学位和入学季', open:()=>onNavigate('我的资料'), icon:UserRound},
     {title:'探索与收藏', detail:savedError ? '收藏暂未读到' : savedCount === null ? '正在读取收藏…' : savedCount ? `${savedCount} 个已收藏条目` : '收藏想申请的项目', open:()=>openDestination(''), icon:Compass},
@@ -183,17 +177,6 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
           </div>
         </section>
       </div>
-
-      {sourceChecks.length > 0 && <section className="home-source-checks" aria-label="近期来源核查">
-        <div><h2>近期来源核查</h2><time dateTime={sourceChecks[0].checkedAt}>{sourceChecks[0].checkedAt.slice(0,10)}</time></div>
-        <ul role="list">{sourceChecks.map(({university, links, coverage}) => <li key={university.university_id}>
-          {links.map(({url, label, scope}) => <div key={url}>
-            <a href={url} target="_blank" rel="noreferrer"><span lang={university.name_zh ? 'zh-CN' : 'en'}>{university.name_zh || university.name}</span> <span>{label}</span> <ExternalLink size={14} aria-hidden="true"/></a>
-            {scope && <p className="section-description">{scope}</p>}
-          </div>)}
-          {coverage && <p className="section-description">{coverage}</p>}
-        </li>)}</ul>
-      </section>}
     </div>
   </div>
 }

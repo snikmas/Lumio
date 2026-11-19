@@ -19,7 +19,10 @@ from pydantic import (
     model_validator,
 )
 
-from study_abroad.application.manual_source_review_eligibility import manual_review_available
+from study_abroad.application.manual_source_review_eligibility import (
+    manual_review_available,
+    manual_review_edit_block,
+)
 from study_abroad.application.preparation_contracts import (
     ContractModel,
     intake_identity,
@@ -40,7 +43,6 @@ from study_abroad.domain.models import (
     SourceEvidence,
     SourceMode,
 )
-from study_abroad.domain.workflow import Submission
 from study_abroad.infrastructure.sources.public_web import PublicWebError, public_url
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
@@ -77,12 +79,12 @@ class ManualFinding(ContractModel):
         "exact_programme_intake", "general_background", "uncertain", "conflicting"
     ]
     applicable_scope: Text
-    observed_intake: str | None = Field(default=None, max_length=100)
-
-    @field_validator("observed_intake")
-    @classmethod
-    def valid_intake(cls, value):
-        return normalize_intake(value) if value else None
+    # Universities also publish commencement windows. Preserve their bounded
+    # label verbatim, separately from the applicant's narrower intake choice.
+    observed_intake: (
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+        | None
+    ) = None
 
     @model_validator(mode="after")
     def intake_field(self):
@@ -146,13 +148,16 @@ class ManualReviewReceipt(ContractModel):
     filled_identity_fields: list[Literal["institution", "programme", "qualification"]]
     saved_at: AwareDatetime
     action_id: UUID
+    replayed_action_ids: list[UUID] = Field(default_factory=list)
     request_fingerprint: str
     original_job_state: str
     original_error_code: str | None
 
 
 def review_view(review):
-    return review.model_dump(mode="json", exclude={"request_fingerprint", "action_id"})
+    return review.model_dump(
+        mode="json", exclude={"request_fingerprint", "action_id", "replayed_action_ids"}
+    )
 
 
 def application_reviews(tx, application_id):
@@ -186,6 +191,16 @@ def error(code, message):
     raise PreparationWorkflowError(code, message)
 
 
+def review_scope(tx, job, workflow):
+    reviews = [r for r in tx.list(KIND, ManualReviewReceipt) if r.job_id == job.job_id]
+    proof = {i for i in (job.request.application_id, workflow.result_application_id) if i}
+    proof.update(r.application_id for r in reviews)
+    if len(proof) > 1:
+        error("scope_conflict", "The retained job has conflicting application ownership.")
+    app = tx.application(next(iter(proof))) if proof else None
+    return app, reviews
+
+
 class ManualSourceReviews:
     def __init__(self, workspace):
         self.jobs = ResearchJobs(workspace)
@@ -204,17 +219,14 @@ class ManualSourceReviews:
             )
         if tx.active_job(job.workflow_id):
             error("job_conflict", "Wait for the active research attempt before reviewing sources.")
-        reviews = [r for r in tx.list(KIND, ManualReviewReceipt) if r.job_id == job.job_id]
-        proof = {i for i in (job.request.application_id, workflow.result_application_id) if i}
-        proof.update(r.application_id for r in reviews)
-        if len(proof) > 1:
-            error("scope_conflict", "The retained job has conflicting application ownership.")
-        app = tx.application(next(iter(proof))) if proof else None
+        app, reviews = review_scope(tx, job, workflow)
         if not manual_review_available(job, workflow, app):
             error(
                 "manual_review_unavailable",
                 "This job has no blocked or saved provisional review path.",
             )
+        if app and (blocked := manual_review_edit_block(tx, app.application_id)):
+            error("application_conflict", blocked)
         source = str(job.request.source_url or (app.draft.target.candidate_url if app else ""))
         host = (urlsplit(source).hostname or "").lower()
 
@@ -310,21 +322,6 @@ class ManualSourceReviews:
                         "scope_conflict",
                         "Existing course and intake identity cannot be replaced by a review.",
                     )
-            state = tx.preparation(app.application_id)
-            submissions = tx.list("submission", Submission, app.application_id)
-            if state.paused or any(
-                s.state in {"dispatching", "outcome_unknown", "simulated_success"}
-                for s in submissions
-            ):
-                error(
-                    "application_conflict",
-                    "Resume or reconcile the saved application before editing it.",
-                )
-            if state.archived or tx.pending_saved_refresh(app.application_id):
-                error(
-                    "application_conflict",
-                    "The application is archived or has an unresolved saved refresh.",
-                )
         else:
             trusted_target = catalogue_target(job, source)
             if trusted_target:
@@ -370,12 +367,13 @@ class ManualSourceReviews:
                     "A matching saved application exists; this unlinked job cannot silently "
                     "select or duplicate it.",
                 )
+        intended_intake = job.request.intake
         reviewed_intakes = []
         applicability_gaps = []
-        typed_exact_intake = bool(supplied.intake) and any(
+        typed_exact_intake = bool(intended_intake) and any(
             item.kind == "intake"
             and item.applicability == "exact_programme_intake"
-            and intake_identity(item.observed_intake) == intake_identity(supplied.intake)
+            and intake_identity(item.observed_intake) == intake_identity(intended_intake)
             for item in request.findings
         )
         for index, finding in enumerate(request.findings):
@@ -388,14 +386,14 @@ class ManualSourceReviews:
                 )
             if (
                 finding.kind == "intake"
-                and supplied.intake
-                and intake_identity(finding.observed_intake) != intake_identity(supplied.intake)
+                and intended_intake
+                and intake_identity(finding.observed_intake) != intake_identity(intended_intake)
             ):
                 applicability_gaps.append(
                     "Observed official intake "
                     + finding.observed_intake
                     + " does not confirm the applicant-intended intake "
-                    + supplied.intake
+                    + intended_intake
                     + "."
                 )
             if finding.applicability != "exact_programme_intake":
@@ -438,9 +436,9 @@ class ManualSourceReviews:
                         "applicability": finding.applicability,
                         "applicable_scope": finding.applicable_scope,
                         "evidence_id": str(evidence_id),
-                        "applicant_intended_intake": supplied.intake,
-                        "matches_applicant_intention": bool(supplied.intake)
-                        and intake_identity(supplied.intake)
+                        "applicant_intended_intake": intended_intake,
+                        "matches_applicant_intention": bool(intended_intake)
+                        and intake_identity(intended_intake)
                         == intake_identity(finding.observed_intake),
                     }
                 )
@@ -492,13 +490,18 @@ class ManualSourceReviews:
         request = ManualReviewInput.model_validate(
             body.model_dump(exclude={"action_id", "preview_token"})
         )
-        digest = fingerprint({"job_id": str(job_id), "request": request.model_dump(mode="json")})
         with self.jobs.repository.transaction() as tx:
             # Authorize the origin chat even on replay, without requiring current preview/version.
             job = self.jobs._load(tx, UUID(str(job_id)), UUID(str(chat_id)))
+            digest = fingerprint(
+                {"job_id": str(job.job_id), "request": request.model_dump(mode="json")}
+            )
             all_reviews = tx.list(KIND, ManualReviewReceipt)
             for review in all_reviews:
-                if review.action_id == body.action_id:
+                if (
+                    review.action_id == body.action_id
+                    or body.action_id in review.replayed_action_ids
+                ):
                     if review.job_id != job.job_id or review.request_fingerprint != digest:
                         error(
                             "action_conflict",
@@ -507,6 +510,8 @@ class ManualSourceReviews:
                     return review_view(review)
             for review in all_reviews:
                 if review.job_id == job.job_id and review.request_fingerprint == digest:
+                    review.replayed_action_ids.append(body.action_id)
+                    tx.put(KIND, review.review_id, review, review.application_id)
                     return review_view(review)
             preview, draft, _digest = self._preview(tx, chat_id, job_id, request)
             if preview["preview_token"] != body.preview_token:

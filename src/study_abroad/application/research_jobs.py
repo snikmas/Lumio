@@ -25,7 +25,11 @@ from study_abroad.application.errors import (
     SourceNotFound,
     WorkflowConflict,
 )
-from study_abroad.application.manual_source_review_eligibility import manual_review_available
+from study_abroad.application.manual_source_review_eligibility import (
+    manual_review_available,
+    manual_review_candidate,
+    manual_review_edit_block,
+)
 from study_abroad.application.preparation_contracts import ContractModel, InspectProgrammeRequest
 from study_abroad.application.preparation_inspection import prepare_programme
 from study_abroad.application.preparation_recovery import rule_for, safe_error
@@ -356,17 +360,20 @@ class ResearchJobs:
 
     def _status(self, tx, job):
         workflow = tx.load(job.chat_id, job.workflow_id)
-        bound_id = workflow.result_application_id
-        bound_application = None
-        if job.state == "completed" and job.configuration.provider != "fixture" and bound_id:
-            try:
-                bound_application = tx.application(bound_id)
-            except ApplicationNotFound:
-                pass
         active_job = tx.active_job(job.workflow_id)
-        manual_available = manual_review_available(
-            job, workflow, bound_application, active=bool(active_job)
-        )
+        manual_available = False
+        if manual_review_candidate(job, workflow, active=bool(active_job)):
+            from study_abroad.application.manual_source_review import review_scope
+
+            try:
+                bound_application, _ = review_scope(tx, job, workflow)
+            except (ApplicationNotFound, PreparationWorkflowError):
+                pass
+            else:
+                manual_available = manual_review_available(job, workflow, bound_application) and (
+                    bound_application is None
+                    or manual_review_edit_block(tx, bound_application.application_id) is None
+                )
         stages = tx.stages(workflow.model_copy(update={"request_revision": job.request_revision}))
         ordered = (
             "resolve_target",

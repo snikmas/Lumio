@@ -138,7 +138,8 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
     <div className="section-toolbar"><div><h2 className="section-title">准备一个项目</h2><p className="section-description">{preset ? '已带入所选项目的官方链接和入学时间，研究后由你确认保存。' : '输入官方项目链接，研究要求后由你确认保存。'}</p></div>{!w.chat && <button className="outline-button" disabled={w.busy || w.uncertain} onClick={() => void w.newChat()}><Plus size={15}/>创建准备对话</button>}</div>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void w.enqueueResearch({source_url:url, intake:intake || null, allow_provisional:provisional}, preset?.opportunity_id)}}>
       <label>官方项目链接<input type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
-      <label>入学时间<input value={intake} onChange={event => setIntake(event.target.value)} placeholder="September 2027"/></label>
+      <label>入学时间<input value={intake} onChange={event => setIntake(event.target.value)} maxLength={100} aria-describedby="research-intake-hint" placeholder="September 2027"/></label>
+      <p id="research-intake-hint" className="section-description">填写一个入学时间，例如 September 2027 或 Round 1 2027。其他偏好可写入个人资料。</p>
       {preset?.intake_note && <p className="section-description">目录时间范围：{preset.intake_note}。请填写你的入学时间；留空会先询问，不会替你选择。</p>}
       <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>入学时间未定，先做暂定探索</label>
       <button className="primary-button" disabled={blocked}>研究项目要求 <ArrowRight size={15}/></button>

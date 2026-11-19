@@ -156,7 +156,7 @@ export function ManualSourceReview({job, workspace: w, openApplication}: {job: R
         {context.target_identity_source === 'operator_entered_unverified' && <p>项目名称由操作人填写，尚未独立验证。</p>}<p>允许的官方域名：{context.allowed_source_hosts.join('、')}</p></div>
       {context.warnings?.map((warning, i) => <p className="connection-notice" key={i}>{warning}</p>)}
       {preview ? <section className={styles.preview} aria-label="来源核对保存预览">
-        <h3>保存前核对</h3><p>{preview.input.target.institution} · {preview.input.target.programme} · {preview.input.target.intake || '意向入学批次未定'}</p>
+        <h3>保存前核对</h3><p>{preview.input.target.institution} · {preview.input.target.programme} · 研究意向：{job.request.intake || '未定'}</p>
         <p>{methodLabels[preview.input.operator_kind]} · 核对日期 {preview.input.checked_on}</p>
         <p>{preview.input.target_application_id ? `将追加到申请 ${preview.input.target_application_id}，要求版本 ${preview.input.expected_application_version}` : '将创建新申请'}</p>
         {preview.view.findings.map((finding, i) => <div key={i} className={styles.finding}><strong>{finding.text}</strong><p>{scopeLabels[finding.applicability]} · {finding.applicable_scope}</p><blockquote>{finding.excerpt}</blockquote>{finding.observed_intake && <p>来源明确记载的批次：{finding.observed_intake}</p>}<a href={sourceHref(finding.url)} target="_blank" rel="noreferrer">{finding.url}</a></div>)}
@@ -170,7 +170,7 @@ export function ManualSourceReview({job, workspace: w, openApplication}: {job: R
           <label>大学名称<input required maxLength={200} value={target.institution} readOnly={lockedTarget && Boolean(context.target?.institution)} onChange={event => setTarget({...target, institution: event.target.value})}/></label>
           <label>项目名称<input required maxLength={200} value={target.programme} readOnly={lockedTarget && Boolean(context.target?.programme)} onChange={event => setTarget({...target, programme: event.target.value})}/></label>
           <label>学位层次<select required aria-label="学位层次" disabled={lockedTarget && Boolean(context.target?.qualification)} value={target.qualification} onChange={event => setTarget({...target, qualification: event.target.value as TargetFields['qualification']})}><option value="" disabled>请选择层次</option><option value="bachelor">本科</option><option value="master">硕士</option><option value="phd">博士</option></select></label>
-          <label>原研究的意向入学批次（可留空）<input maxLength={100} value={target.intake || ''} readOnly onChange={event => setTarget({...target, intake: event.target.value || null})}/></label>
+          <label>原研究的意向入学批次（可留空）<input maxLength={100} value={job.request.intake || ''} readOnly/></label>
         </div><p>此处保留原研究的意向批次，不会改写原申请。意向批次不代表来源已确认。请将官方记载的批次单独录入发现条目。</p></fieldset>
         <fieldset disabled={busy}><legend>核对方式</legend>
           <label>请选择实际核对方式<select required value={method} onChange={event => setMethod(event.target.value as typeof method)}><option value="" disabled>尚未选择，不默认人工签核</option><option value="human">{methodLabels.human}</option><option value="ai_assisted_operator">{methodLabels.ai_assisted_operator}</option></select></label>

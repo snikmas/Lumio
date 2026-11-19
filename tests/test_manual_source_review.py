@@ -28,7 +28,7 @@ from study_abroad.domain.models import (
 URL = "https://example.edu/arts"
 
 
-def seed(path, *, saved=False, provisional=False):
+def seed(path, *, saved=False, provisional=False, requested_intake=None):
     rt, chat = origin(path)
     jobs = staged_jobs(path)
     result = jobs.perform(
@@ -37,7 +37,7 @@ def seed(path, *, saved=False, provisional=False):
         action_id="seed",
         request={
             "source_url": URL,
-            "intake": None if provisional else "September 2027",
+            "intake": requested_intake or (None if provisional else "September 2027"),
             "allow_provisional": provisional,
         },
     )
@@ -170,6 +170,15 @@ def test_read_only_preview_normal_save_receipt_restart_and_no_research_rewrite(t
         assert jobs._load(tx, job_id).model_dump() == before
         state = tx.preparation(app.application_id)
         assert state.deadline is None and not state.confirmations
+    with jobs.repository.transaction() as tx:
+        refreshed = app.draft.model_copy(update={"evidence": [], "requirements": []})
+        tx.save_preparation(tx.preparation(app.application_id), app.version, refreshed)
+    historical = tools["get_application"].invoke({"application_id": str(app.application_id)})
+    retained = historical["data"]["manual_reviews"][0]
+    assert retained["reviewed_at_application_version"] == app.version
+    assert not retained["findings"][0]["in_current_draft"]
+    assert retained["unknowns_at_review"] == receipt["unknowns"]
+    assert agent_review["findings"][0]["in_current_draft"]
 
 
 def test_exact_saved_application_additive_preserves_ids_versions_and_history(tmp_path):
@@ -279,6 +288,16 @@ def test_browser_authority_and_cross_chat_scope(tmp_path):
     other_chat = rt.create(cloud_consent=True)["session_id"]
     base = f"/api/chats/{chat}/research-jobs/{job_id}/manual-review"
     with client(rt) as c:
+        invalid_intake = c.post(
+            f"/api/chats/{chat}/research-jobs",
+            json={
+                "action_id": str(uuid4()),
+                "expected_context": c.get(f"/api/chats/{chat}").json()["data"]["context_revision"],
+                "request": {"source_url": URL, "intake": "Round 1 (September 2027 preferred)"},
+            },
+        )
+        assert invalid_intake.status_code == 422
+        assert invalid_intake.json()["error"]["code"] == "invalid_intake"
         context = c.get(base)
         assert context.status_code == 200, context.text
         assert c.get(base.replace(chat, other_chat)).status_code == 404
@@ -297,7 +316,8 @@ def test_browser_authority_and_cross_chat_scope(tmp_path):
         assert saved.json()["data"]["operator_kind"] == "ai_assisted_operator"
 
 
-def test_broad_official_intake_saves_without_claiming_exact_applicant_month(tmp_path):
+@pytest.mark.parametrize("label", ["2027", "2 August - 26 November 2027"])
+def test_broad_official_intake_saves_without_claiming_exact_applicant_month(tmp_path, label):
     rt, chat, job_id, _ = seed(tmp_path)
     service = ManualSourceReviews(tmp_path)
     body = request()
@@ -305,11 +325,12 @@ def test_broad_official_intake_saves_without_claiming_exact_applicant_month(tmp_
         body.findings[0].model_copy(
             update={
                 "kind": "intake",
-                "observed_intake": "2027",
-                "text": "2027 entry",
+                "observed_intake": label,
+                "text": "Published start date window",
             }
         )
     )
+    body = ManualReviewInput.model_validate(body.model_dump(mode="json"))
     preview = service.preview(chat, job_id, body)
     assert not preview["reviewed_intakes"][0]["matches_applicant_intention"]
     assert preview["draft"]["requirements"][0]["evidence_state"] == "uncertain"
@@ -458,3 +479,25 @@ def test_existing_partial_core_identity_can_only_fill_blanks_with_durable_operat
     assert app.draft.target.programme == "Arts" and app.draft.target.qualification == "bachelor"
     assert app.draft.target.intake is None and app.application_id == app_id
     assert ManualSourceReviews(tmp_path).context(chat, job_id)["manual_reviews"][0] == receipt
+
+
+def test_saved_target_can_be_provisional_while_original_request_specifies_intake(tmp_path):
+    rt, chat, job_id, app_id = seed(
+        tmp_path, saved=True, provisional=True, requested_intake="Fall 2027"
+    )
+    service = ManualSourceReviews(tmp_path)
+    body = request(app_id=app_id, provisional=True)
+    body.findings.append(
+        body.findings[0].model_copy(
+            update={
+                "kind": "intake",
+                "observed_intake": "Fall 2027",
+                "applicability": "exact_programme_intake",
+            }
+        )
+    )
+    preview = service.preview(chat, job_id, body)
+    receipt = service.save(chat, job_id, save_input(body, preview))
+    assert rt.applications.get(app_id).draft.target.intake is None
+    assert receipt["reviewed_intakes"][0]["applicant_intended_intake"] == "Fall 2027"
+    assert receipt["reviewed_intakes"][0]["matches_applicant_intention"]

@@ -15,7 +15,7 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository
-from study_abroad.domain.models import Application, ApplicationStatus, SourceMode
+from study_abroad.domain.models import Application, ApplicationStatus
 
 
 class ApplicationIdInput(BaseModel):
@@ -81,11 +81,7 @@ def build_application_tools(
         try:
             application = preparation.get_application(application_id, repository=repository)
             status = current_status(application)
-            reviews = []
-            if review_reader and any(
-                item.mode == SourceMode.MANUAL for item in application.draft.evidence
-            ):
-                reviews = review_reader(application_id, application.version)
+            reviews = review_reader(application_id, application.version) if review_reader else []
         except ApplicationNotFound:
             return _failure("application_not_found", "The saved application was not found.")
         except ApplicationStorageError:

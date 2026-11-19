@@ -1,12 +1,16 @@
 """Real HTTP/queue/checkpoint acceptance with public fixtures and controlled dispatch."""
 
+import sqlite3
 from uuid import UUID, uuid4
 
 import pytest
+from langgraph.checkpoint.sqlite import SqliteSaver
 from test_browser_workspace import FIXTURES, TARGET, client, create, grant_consent, runtime
 
 from study_abroad.api.browser import create_browser_app
 from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.application.errors import ApplicationStorageError
+from study_abroad.application.preparation_tasks import PreparationTasks
 from study_abroad.application.research_jobs import ResearchJobs
 
 REQUEST = {"source_url": TARGET["candidate_url"], "intake": TARGET["intake"]}
@@ -188,6 +192,8 @@ def test_enqueue_no_dispatch_preview_explicit_scoped_save_replay_and_restart(tmp
         assert saved.status_code == 200, saved.text
         data = saved.json()["data"]
         assert data["job_id"] == job["job_id"] and data["application_id"]
+        assert data["state"] == "completed" and data["preview"] == detail["preview"]
+        assert "job_details_refresh_required" not in data
         assert (
             c.post(f"/api/chats/{chat}/research-jobs/{job['job_id']}/save", json=body).json()
             == saved.json()
@@ -202,6 +208,128 @@ def test_enqueue_no_dispatch_preview_explicit_scoped_save_replay_and_restart(tmp
         assert retained["preview"] == detail["preview"]
         assert retained["result_application_id"] == data["application_id"]
         assert "preview" not in c.get(f"/api/chats/{chat}/research-jobs").json()["data"]["jobs"][0]
+
+
+def test_committed_save_receipt_survives_failed_job_read_and_http_replay(tmp_path, monkeypatch):
+    rt = runtime(tmp_path)
+    with client(rt) as c:
+        chat = create(c)
+        _, job = enqueue(c, chat)
+        assert ResearchJobs(tmp_path).run_once()["data"]["state"] == "completed"
+        detail = shown(c, chat, job)
+        fields = {
+            "workflow_revision": detail["workflow_revision"],
+            "result_ref": detail["result_ref"],
+        }
+        bad_body, rejected = control(
+            c, chat, detail, "save", **{**fields, "result_ref": str(uuid4())}
+        )
+        assert rejected.json()["error"]["code"] == "artifact_unavailable"
+        save_path = f"/api/chats/{chat}/research-jobs/{job['job_id']}/save"
+        assert c.post(save_path, json=bad_body).json() == rejected.json()
+        stale_context = c.post(
+            save_path,
+            json={
+                "action_id": str(uuid4()),
+                "expected_context": "0" * 64,
+                "expected_attempt": detail["attempts"],
+                **fields,
+            },
+        )
+        assert stale_context.status_code == 409, stale_context.text
+        assert not rt.applications.list()
+
+        # Installed after the worker completes and the preview is read. Save uses
+        # the durable preview directly; only its job readback uses this projection.
+        calls = []
+
+        def unavailable(self, tx, record):
+            calls.append(record.job_id)
+            raise ApplicationStorageError("synthetic post-commit read failure")
+
+        with monkeypatch.context() as failed_read:
+            failed_read.setattr(ResearchJobs, "_status", unavailable)
+            body, response = control(c, chat, detail, "save", **fields)
+            assert response.status_code == 200, response.text
+            receipt = response.json()["data"]
+            assert receipt["job_id"] == job["job_id"]
+            assert receipt["job_details_refresh_required"] is True
+            assert receipt["preparation"]["application_id"] == receipt["application_id"]
+            assert calls == [UUID(job["job_id"])]
+            assert c.post(save_path, json=body).json() == response.json()
+            changed = c.post(save_path, json={**body, "result_ref": str(uuid4())})
+            assert changed.json()["error"]["code"] == "action_conflict"
+            assert calls == [UUID(job["job_id"])], "HTTP replay must reuse the saved receipt"
+
+        assert [str(app.application_id) for app in rt.applications.list()] == [
+            receipt["application_id"]
+        ]
+        restored = shown(c, chat, job)
+        assert restored["result_application_id"] == receipt["application_id"]
+        assert "save" not in restored["allowed_actions"]
+
+    with client(runtime(tmp_path)) as c:
+        assert c.post(save_path, json=body).json() == response.json()
+
+
+@pytest.mark.parametrize("failed_projection", ["context", "checkpoint"])
+def test_committed_save_receipt_survives_failed_chat_projection(
+    tmp_path, monkeypatch, failed_projection
+):
+    rt = runtime(tmp_path)
+    with client(rt) as c:
+        chat = create(c)
+        _, job = enqueue(c, chat)
+        assert ResearchJobs(tmp_path).run_once()["data"]["state"] == "completed"
+        detail = shown(c, chat, job)
+        faults = []
+        original_context = PreparationTasks.context
+        original_put = SqliteSaver.put
+
+        def read_context(self, *args, **kwargs):
+            apps = rt.applications.list()
+            if apps:
+                faults.append(str(apps[0].application_id))
+                raise ApplicationStorageError("synthetic post-commit context failure")
+            return original_context(self, *args, **kwargs)
+
+        def write_checkpoint(self, *args, **kwargs):
+            apps = rt.applications.list()
+            if apps:
+                faults.append(str(apps[0].application_id))
+                raise sqlite3.OperationalError("synthetic post-commit checkpoint failure")
+            return original_put(self, *args, **kwargs)
+
+        with monkeypatch.context() as fault:
+            if failed_projection == "context":
+                fault.setattr(PreparationTasks, "context", read_context)
+            else:
+                fault.setattr(SqliteSaver, "put", write_checkpoint)
+            assert not rt.applications.list()
+            body, response = control(
+                c,
+                chat,
+                detail,
+                "save",
+                workflow_revision=detail["workflow_revision"],
+                result_ref=detail["result_ref"],
+            )
+            assert response.status_code == 200, response.text
+            receipt = response.json()["data"]
+            assert receipt["job_id"] == job["job_id"]
+            assert receipt["job_details_refresh_required"] is True
+            application_id = receipt["application_id"]
+            assert receipt["preparation"]["application_id"] == application_id
+            assert faults == [application_id]
+            path = f"/api/chats/{chat}/research-jobs/{job['job_id']}/save"
+            assert c.post(path, json=body).json() == response.json()
+            assert faults == [application_id]
+
+        assert [str(app.application_id) for app in rt.applications.list()] == [application_id]
+        assert shown(c, chat, job)["result_application_id"] == application_id
+
+    with client(runtime(tmp_path)) as c:
+        assert c.post(path, json=body).json() == response.json()
 
 
 def test_clarification_answer_enqueues_same_workflow_without_dispatch(tmp_path, monkeypatch):

@@ -283,6 +283,7 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
         </div>
       </form>
       <ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
+        reloadProfile={load}
         onProfile={value => setEditor(previous => receiveProfile(previous, value))}/>
       <section className="availability-note"><h2>上传后自动填写：尚未提供</h2><p>目前只保存和关联原件。请先手动填写资料。</p></section>
     </>}
@@ -307,44 +308,63 @@ function BudgetFields({budget, onChange}: {
 
 const documentKinds = {other: '其他', transcript: '成绩单', language_test: '语言成绩', cv: '简历', statement: '个人陈述'}
 
-function ProfileDocuments({workspace: w, profile, reloading, onProfile}: {
-  workspace: Workspace; profile: ProfileData; reloading: boolean; onProfile: (profile: ProfileData) => void
+function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onProfile}: {
+  workspace: Workspace; profile: ProfileData; reloading: boolean
+  reloadProfile: () => Promise<void>; onProfile: (profile: ProfileData) => void
 }) {
   const [file, setFile] = useState<File | null>(null)
   const [kind, setKind] = useState('other')
   const [chosen, setChosen] = useState('')
   const [notice, setNotice] = useState('')
+  const [stored, setStored] = useState<Document | null>(null)
+  const [conflictVersion, setConflictVersion] = useState<number | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const blocked = w.busy || w.uncertain || reloading
+  const needsRefresh = conflictVersion !== null && profile.version <= conflictVersion
   const linked = new Set(profile.documents.map(document => document.document_id))
 
-  async function associate(documentId: string, version: number) {
-    const body = {action_id: crypto.randomUUID(), expected_version: profile.version, document_id: documentId, document_version: version}
-    await w.execute(async () => {
-      onProfile(await api<ProfileData>('/profile/documents', json(body)))
-      setChosen('')
-      setNotice('已关联同一份本地原件。')
-    })
+  async function link(original: Document, actionId: string, expectedVersion: number, uploaded: boolean) {
+    try {
+      onProfile(await api<ProfileData>('/profile/documents', json({
+        action_id: actionId, expected_version: expectedVersion,
+        document_id: original.document_id, document_version: original.version,
+      })))
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.code !== 'profile_conflict') throw error
+      setConflictVersion(expectedVersion)
+      await reloadProfile()
+      return
+    }
+    setConflictVersion(null)
+    if (uploaded) setStored(null)
+    setChosen('')
+    setNotice(uploaded ? '原件已保存到文档库并关联资料。' : '已关联同一份本地原件。')
   }
 
   async function upload() {
+    if (blocked || needsRefresh || (!file && !stored)) return
+    setNotice('')
+    if (stored) {
+      const linkId = crypto.randomUUID()
+      await w.execute(() => link(stored, linkId, profile.version, true))
+      return
+    }
     if (!file) return
     const uploadId = crypto.randomUUID(), linkId = crypto.randomUUID(), expectedVersion = profile.version
-    let stored: Document | null = null
+    // An uncertain response replays the same action IDs. Once upload returns,
+    // both replay and a new association attempt use its original receipt.
+    let receipt: Document | null = null
     await w.execute(async () => {
-      if (!stored) stored = await api<Document>('/documents', {
+      if (!receipt) receipt = await api<Document>('/documents', {
         method: 'POST', body: file, headers: {
           'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
           'X-Document-Kind': kind, 'X-Action-ID': uploadId,
         },
       })
-      onProfile(await api<ProfileData>('/profile/documents', json({
-        action_id: linkId, expected_version: expectedVersion,
-        document_id: stored.document_id, document_version: stored.version,
-      })))
+      setStored(receipt)
       setFile(null)
       if (fileRef.current) fileRef.current.value = ''
-      setNotice('原件已保存到文档库并关联资料。')
+      await link(receipt, linkId, expectedVersion, true)
     })
   }
 
@@ -353,26 +373,46 @@ function ProfileDocuments({workspace: w, profile, reloading, onProfile}: {
     <p>通过文档库保存原件。请手动填写表单中的资料。</p>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void upload()}}>
       <label>上传原件（最多 20 MiB）
-        <input ref={fileRef} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked}
+        <input ref={fileRef} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked || Boolean(stored)}
           onChange={event => setFile(event.target.files?.[0] ?? null)}/>
       </label>
-      <label>文档类型<select value={kind} onChange={event => setKind(event.target.value)}>
+      <label>文档类型<select value={kind} disabled={blocked || Boolean(stored)} onChange={event => setKind(event.target.value)}>
         {Object.entries(documentKinds).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
       </select></label>
-      <button className="primary-button" disabled={!file || blocked}>上传并关联资料</button>
+      {stored && <p role="status">「{stored.display_name || stored.filename}」原件已保存在文档库。</p>}
+      <button className="primary-button" disabled={(!file && !stored) || blocked || needsRefresh}>
+        {stored ? '重试关联此原件' : '上传并关联资料'}
+      </button>
+      {stored && <button type="button" className="outline-button" disabled={blocked} onClick={() => {
+        setNotice('原件已保留在文档库。')
+        setStored(null)
+        setConflictVersion(null)
+      }}>稍后关联</button>}
     </form>
+    {conflictVersion !== null && <div className="connection-notice">
+      <p role="status">{needsRefresh ? '已保存的资料有更新。请读取最新版本后再关联。'
+        : `已读取最新资料（版本 ${profile.version}）。请核对后重试关联。`}</p>
+      {needsRefresh ? <button type="button" className="outline-button" disabled={blocked}
+        onClick={() => void reloadProfile()}>读取最新资料以关联原件</button>
+        : <details><summary>核对最新资料</summary><dl className={styles.changedFields}>
+          {savedFields(profile.fields).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl></details>}
+    </div>}
     <form className="preparation-form" onSubmit={event => {
       event.preventDefault()
       const document = w.documents.find(item => item.document_id === chosen)
-      if (document) void associate(document.document_id, document.version)
+      if (!document || blocked || stored || needsRefresh || linked.has(document.document_id)) return
+      const actionId = crypto.randomUUID()
+      setNotice('')
+      void w.execute(() => link(document, actionId, profile.version, false))
     }}>
-      <label>从文档库选择已有原件<select value={chosen} disabled={blocked} onChange={event => setChosen(event.target.value)}>
+      <label>从文档库选择已有原件<select value={chosen} disabled={blocked || Boolean(stored)} onChange={event => setChosen(event.target.value)}>
         <option value="">选择原件</option>
         {w.documents.filter(document => !linked.has(document.document_id)).map(document => <option key={document.document_id} value={document.document_id}>
           {document.filename} · 版本 {document.version}
         </option>)}
       </select></label>
-      <button className="outline-button" disabled={!chosen || blocked}>关联已有原件</button>
+      <button className="outline-button" disabled={!chosen || blocked || Boolean(stored) || needsRefresh || linked.has(chosen)}>关联已有原件</button>
     </form>
     {notice && <p role="status" className="success-notice">{notice}</p>}
     {profile.documents.length ? <ul className="profile-document-list">{profile.documents.map(document => <li key={document.document_id}>

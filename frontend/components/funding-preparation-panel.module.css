@@ -1,3 +1,20 @@
+.list {
+  margin-block: 1rem;
+}
+
+.list > ul {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.list > ul > li {
+  margin-block: 8px;
+}
+
+.list > ul > li > span {
+  margin-inline-start: 8px;
+}
+
 .panel fieldset {
   min-inline-size: 0;
   margin-block: 1rem;

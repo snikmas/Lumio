@@ -274,12 +274,21 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
     assert.equal(await requirements.getAttribute('aria-selected'), 'true')
     const guidePanel = page.getByRole('tabpanel', {name: '查要求', exact: true})
     await guidePanel.getByText(secondApplication.application.draft.target.programme, {exact: false}).waitFor()
+    const planResponse = status => page.waitForResponse(response =>
+      response.url() === `${origin}/api/plan` && response.request().method() === 'GET' && response.status() === status)
     fixture.failing.add('/plan')
+    const failedRead = planResponse(503)
     await button(guidePanel, '查看下一步').click()
-    const failed = page.getByRole('alert').filter({hasText: '合成读取失败'})
+    await failedRead
+    const failed = main(page, '申请').getByRole('alert').filter({hasText: '暂时无法读取最新计划。'})
     await failed.waitFor()
+    assert.equal(await selectedApplication(page), currentId)
+    assert.equal(await button(tabs, '计划与下一步').getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.locator('.plan-row').count(), 0)
     fixture.failing.delete('/plan')
+    const retriedRead = planResponse(200)
     await button(failed, '重新读取计划').click()
+    await retriedRead
     await requireCurrentPlan()
     const planRow = page.locator('.plan-row').filter({hasText: firstApplication.application.draft.target.programme})
     await planRow.waitFor()

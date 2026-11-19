@@ -57,6 +57,71 @@ def review(browser, record, key):
     )
 
 
+def test_funding_history_list_and_guarded_handoff_recheck_withdrawal_and_cutoff(
+    tmp_path, catalogue, monkeypatch
+):
+    clock = [datetime(2027, 1, 22, 22, tzinfo=UTC)]
+    initialize = discovery.DiscoveryService.__init__
+
+    def initialize_with_clock(service, *args, **kwargs):
+        initialize(service, *args, **{**kwargs, "clock": lambda: clock[0]})
+
+    monkeypatch.setattr(discovery.DiscoveryService, "__init__", initialize_with_clock)
+    catalogue.catalogue.checked_at = clock[0]
+    for source in catalogue.evidence:
+        source.checked_at = clock[0]
+    rt = runtime(tmp_path)
+    path = "/api/funding-preparations"
+    with client(rt) as browser:
+        assert data(browser.get(path)) == []
+        record = data(browser.put(FUNDING_PATH, json=action()))
+        assert data(browser.get("/api/saved")) == []
+        requirement = requirement_for(record, "transcript")
+        original = upload(browser, "synthetic-funding-original.pdf", "transcript")
+        linked = data(
+            browser.put(
+                link_path(requirement, original["document_id"]), json=link_body(record, original)
+            )
+        )
+        params = {
+            "funding_preparation_id": linked["funding_preparation_id"],
+            "expected_revision": linked["revision"],
+        }
+        handoff = f"{FUNDING_PATH}/handoff"
+        assert data(browser.get(handoff, params=params))["handoff_url"] == record["handoff_url"]
+        assert (
+            browser.get(
+                handoff, params={**params, "expected_revision": record["revision"]}
+            ).status_code
+            == 409
+        )
+        assert (
+            browser.get(
+                handoff, params={**params, "funding_preparation_id": str(uuid4())}
+            ).status_code
+            == 409
+        )
+
+        # A browser can retain a current read as the source's closing minute passes.
+        clock[0] += timedelta(hours=1)
+        assert browser.get(handoff, params=params).status_code == 409
+        assert data(browser.get(FUNDING_PATH))["source_status"] == "closed"
+
+    monkeypatch.setattr(discovery, "entries", lambda: [])
+    with client(runtime(tmp_path)) as fresh_browser:
+        (summary,) = data(fresh_browser.get(path))
+        assert summary == {
+            "opportunity_id": str(CDE_AWARD_ID),
+            "name": record["snapshot"]["name"],
+            "intake": record["snapshot"]["target"]["intake"],
+            "catalogue_present": False,
+        }
+        historical = data(fresh_browser.get(FUNDING_PATH))
+        assert historical["record"] == linked and historical["catalogue_present"] is False
+        assert historical["handoff_url"] is None
+        assert fresh_browser.get(handoff, params=params).status_code == 409
+
+
 def test_refresh_keeps_only_unchanged_progress_and_archives_prior_revision(tmp_path, catalogue):
     rt = runtime(tmp_path)
     with client(rt) as browser:

@@ -43,9 +43,9 @@ class SessionStore:
             with closing(sqlite3.connect(self.database, timeout=5)) as connection, connection:
                 connection.row_factory = sqlite3.Row
                 version = connection.execute("PRAGMA user_version").fetchone()[0]
-                if version not in (0, 1, 2):
+                if version not in (0, 1, 2, 3):
                     raise ChatError("session_schema", "This chat store version is unsupported.")
-                if version < 2:
+                if version < 3:
                     self._migrate(connection)
                 yield connection
             private_sidecars(self.database)
@@ -84,7 +84,16 @@ class SessionStore:
                 connection.execute(
                     "ALTER TABLE chat_sessions ADD COLUMN reservation INTEGER NOT NULL DEFAULT 0"
                 )
-            connection.execute("PRAGMA user_version=2")
+        if version < 3:
+            columns = {
+                row["name"] for row in connection.execute("PRAGMA table_info(chat_sessions)")
+            }
+            if "turn_stop_requested" not in columns:
+                connection.execute(
+                    "ALTER TABLE chat_sessions ADD COLUMN "
+                    "turn_stop_requested INTEGER NOT NULL DEFAULT 0"
+                )
+            connection.execute("PRAGMA user_version=3")
         connection.commit()
 
     def create(
@@ -183,14 +192,15 @@ class SessionStore:
             if updated.rowcount != 1:
                 raise ChatError("consent_conflict", "Chat permission changed before dispatch.")
 
-    def clear_stop(self, identifier: str, *, expected_updated_at: str) -> bool:
+    def clear_stop(self, identifier: str, *, expected_updated_at: str, include_turn=False) -> bool:
         """Clear only the preexisting stop an explicit new action observed."""
         identifier = session_id(identifier)
         with self.connection() as connection:
             result = connection.execute(
                 "UPDATE chat_sessions SET status='idle',error_code=NULL,stop_requested=0,"
+                "turn_stop_requested=CASE WHEN ? THEN 0 ELSE turn_stop_requested END,"
                 "updated_at=? WHERE session_id=? AND stop_requested=1 AND updated_at=?",
-                (datetime.now(UTC).isoformat(), identifier, expected_updated_at),
+                (include_turn, datetime.now(UTC).isoformat(), identifier, expected_updated_at),
             )
             return result.rowcount == 1
 
@@ -198,10 +208,11 @@ class SessionStore:
         with self.connection() as connection:
             connection.execute(
                 "UPDATE chat_sessions SET status=CASE WHEN ? THEN 'pending' "
-                "WHEN stop_requested THEN 'stopped' ELSE 'idle' END,error_code=NULL,"
-                "stop_requested=CASE WHEN ? THEN stop_requested ELSE 0 END,updated_at=? "
+                "WHEN stop_requested OR turn_stop_requested THEN 'stopped' ELSE 'idle' END,"
+                "error_code=NULL,stop_requested=CASE WHEN ? THEN stop_requested ELSE 0 END,"
+                "turn_stop_requested=CASE WHEN ? THEN turn_stop_requested ELSE 0 END,updated_at=? "
                 "WHERE session_id=?",
-                (pending, pending, datetime.now(UTC).isoformat(), session_id(identifier)),
+                (pending, pending, pending, datetime.now(UTC).isoformat(), session_id(identifier)),
             )
 
     def consent(
@@ -288,12 +299,25 @@ class SessionStore:
                 ),
             )
 
-    def request_stop(self, identifier: str, *, route: str, policy: dict):
+    def clear_turn_stop(self, identifier: str, *, expected_updated_at: str) -> bool:
+        with self.connection() as connection:
+            cleared = connection.execute(
+                "UPDATE chat_sessions SET turn_stop_requested=0,updated_at=? "
+                "WHERE session_id=? AND turn_stop_requested=1 AND updated_at=?",
+                (datetime.now(UTC).isoformat(), session_id(identifier), expected_updated_at),
+            )
+            return cleared.rowcount == 1
+
+    def request_stop(self, identifier: str, *, route: str, policy: dict, foreground=False):
         """Record cancellation intent before waiting for workspace/job locks."""
+        update = (
+            "turn_stop_requested=1"
+            if foreground
+            else "stop_requested=1,cloud_consent=0,consent_revision=consent_revision+1"
+        )
         with self.connection() as connection:
             result = connection.execute(
-                "UPDATE chat_sessions SET status='stopping',stop_requested=1,cloud_consent=0,"
-                "consent_revision=consent_revision+1,updated_at=? "
+                f"UPDATE chat_sessions SET status='stopping',{update},updated_at=? "
                 "WHERE session_id=? AND route=? AND policy=?",
                 (
                     datetime.now(UTC).isoformat(),

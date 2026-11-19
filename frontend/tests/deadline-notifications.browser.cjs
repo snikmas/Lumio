@@ -62,7 +62,7 @@ function fixture() {
     settings: {timezone: 'Asia/Shanghai', quiet_hours_start: null, quiet_hours_end: null, urgent_override: false},
     watched: new Set(), dispositions: new Map(), writes: [], unexpected: [],
     notices: [], savedNotice: null, failRead: false, obsoleteWrite: false,
-    apps: [earlier, review, later, unknown],
+    apps: [earlier, review, later, unknown], frozenSettings: new Map(), sources: new Map(), confirmations: new Map(),
     rows: [plan(unknown, null), plan(later, '2026-11-25T23:30:00-05:00'), plan(earlier, '2026-11-19T15:00:00Z'),
       plan(review, '2026-11-22T20:00:00+08:00', true)],
     award, awardSaved: true, fundingRecord: null,
@@ -76,7 +76,17 @@ function inbox(state) {
   }).format(state.now)
   const {quiet_hours_start: start, quiet_hours_end: end} = settings
   const quiet = Boolean(start && end && (start < end ? time >= start && time < end : time >= start || time < end))
-  const items = state.notices.concat(state.savedNotice && state.watched.has(awardId) ? [state.savedNotice] : [])
+  const confirmed = [...state.confirmations.entries()].flatMap(([id, entry]) => {
+    const retained = state.sources.get(id)
+    if (entry.source.evidence_id !== retained.evidence_id) return []
+    const stale = state.now - Date.parse(retained.checked_at) > 86_400_000
+    return [reminder(`confirmed-${id}-${stale}`, {
+      application_id: id, title: state.apps.find(app => app.application_id === id).draft.target.institution,
+      due_at: entry.deadline, days_remaining: stale ? null : 2, kind: stale ? 'source_review' : 'deadline_due',
+      source_url: retained.url,
+    })]
+  })
+  const items = state.notices.concat(confirmed, state.savedNotice && state.watched.has(awardId) ? [state.savedNotice] : [])
     .filter(item => state.dispositions.get(item.id) !== 'dismiss')
     .map(item => ({
       ...item, read: state.dispositions.get(item.id) === 'read',
@@ -93,6 +103,31 @@ async function serveApi(route, state) {
   const method = request.method()
   const success = data => route.fulfill({json: {ok: true, data}})
   const failure = (status, code) => route.fulfill({status, json: {ok: false, error: {code, message: code}}})
+  if (path.startsWith(`${paths}/applications/`)) {
+    const application_id = path.split('/').at(-1)
+    const app = state.apps.find(app => app.application_id === application_id)
+    const evidence = state.sources.get(application_id)
+    const saved = state.confirmations.get(application_id)
+    if (!app || !evidence) return failure(404, 'application_not_found')
+    if (method === 'GET') return success({
+      application_id, target: app.draft.target, version: app.version,
+      deadline: saved?.deadline ?? null, deadline_timezone: saved?.timezone ?? null,
+      deadline_evidence_id: saved?.source.evidence_id ?? null,
+      deadline_needs_review: Boolean(saved && saved.source.evidence_id !== evidence.evidence_id), evidence: [evidence],
+    })
+    assert.equal(method, 'PUT')
+    assert.equal(request.headers()['x-csrf-token'], 'deadline-fixture-csrf')
+    const body = request.postDataJSON()
+    state.writes.push({path, body})
+    if (body.expected_version !== app.version) return failure(409, 'application_conflict')
+    assert.equal(body.applicant_confirmed, true)
+    assert.equal(body.evidence_id, evidence.evidence_id)
+    assert.equal(body.timezone, 'Asia/Shanghai')
+    const time = body.time.length === 5 ? `${body.time}:00` : body.time
+    state.confirmations.set(application_id, {deadline: `${body.date}T${time}+08:00`, timezone: body.timezone, source: evidence})
+    app.version++
+    return success({application_id})
+  }
   if (method === 'PATCH' && path.startsWith(`${paths}/`)) {
     assert.equal(request.headers()['x-csrf-token'], 'deadline-fixture-csrf')
     const body = request.postDataJSON()
@@ -114,10 +149,22 @@ async function serveApi(route, state) {
     return success(inbox(state))
   }
   if (method === 'GET') {
-    if (path === paths) return state.failRead ? failure(503, 'offline') : success(inbox(state))
+    if (path === paths) {
+      const settings = state.frozenSettings.get(request.frame().page()) ?? state.settings
+      return state.failRead ? failure(503, 'offline') : success(inbox({...state, settings}))
+    }
     if (path === '/api/bootstrap') return success({mode: 'fixture', route: 'fixture', csrf: 'deadline-fixture-csrf'})
     if (path === '/api/applications') return success(state.apps)
-    if (path === '/api/plan') return success(state.rows)
+    if (path === '/api/plan') return success(state.rows.map(row => {
+      const confirmed = state.confirmations.get(row.application_id)
+      if (!confirmed) return row
+      const retained = state.sources.get(row.application_id)
+      return {...row, version: state.apps.find(app => app.application_id === row.application_id).version,
+        deadline: confirmed.deadline, deadline_timezone: confirmed.timezone,
+        deadline_needs_review: confirmed.source.evidence_id !== retained.evidence_id,
+        deadline_source_needs_review: state.now - Date.parse(retained.checked_at) > 86_400_000,
+        deadline_source: confirmed.source.url, deadline_passed: state.now >= Date.parse(confirmed.deadline)}
+    }))
     if (path.startsWith('/api/applications/')) {
       const selected = state.apps.find(app => path === `/api/applications/${app.application_id}`)
       if (selected) return success({
@@ -131,6 +178,7 @@ async function serveApi(route, state) {
     if (path === '/api/saved') return success(state.awardSaved ? [{
       opportunity_id: awardId, snapshot: state.award, current: state.award, revision: 1, note: '', status: 'current', stale: false,
     }] : [])
+    if (path === '/api/funding-preparations') return success([])
     if (path === `/api/funding-preparations/${awardId}`) return success({record: state.fundingRecord, available: true, source_status: 'current', handoff_url: state.fundingRecord?.handoff_url ?? null})
   }
   state.unexpected.push(`${method} ${path}`)
@@ -149,7 +197,8 @@ async function visit(state, run, viewport = {width: 1280, height: 900}) {
     const page = await context.newPage()
     page.on('pageerror', error => errors.push(error.message))
     page.setDefaultTimeout(6000)
-    await page.clock.setFixedTime(state.now)
+    if (state.timerTest) await page.clock.install({time: state.now})
+    else await page.clock.setFixedTime(state.now)
     await page.goto(origin)
     await page.getByText('离线样例', {exact: true}).waitFor()
     await run(page)
@@ -172,6 +221,121 @@ async function openInbox(page) {
   await dialog.waitFor()
   return dialog
 }
+
+test('Plan confirms an exact source through the browser, refreshes with time, and repairs a stale version', options, async () => {
+  const state = fixture()
+  state.timerTest = true
+  const evidence = {
+    evidence_id: '10000000-0000-4000-8000-000000000021', url: source,
+    checked_at: state.now.toISOString(), excerpt: 'Synthetic application deadline: 23:15:30 on 20 November, Asia/Shanghai.',
+    applicable_scope: 'Synthetic degree · 2027', mode: 'live',
+  }
+  state.sources.set(unknownId, evidence)
+  await visit(state, async page => {
+    const openPlan = async () => {
+      await button(page.getByRole('navigation', {name: '主导航'}), '申请').click()
+      await button(page, '计划与下一步').click()
+      await heading(page, '我的计划').waitFor()
+    }
+    const row = page.getByRole('article', {name: /合成未知日期申请/})
+    const editor = row.getByRole('form', {name: '核对申请截止时间'})
+    const approve = editor.getByRole('checkbox', {name: '我已核对所选来源、截止日期、时间和时区'})
+    const submit = button(editor, '保存已核对的截止时间')
+    async function enterSource(sourceRow, day, time) {
+      await editor.getByLabel('日期来源').selectOption(sourceRow.evidence_id)
+      await editor.getByText(sourceRow.excerpt, {exact: true}).waitFor()
+      assert.equal(await editor.getByRole('link', {name: '查看所选日期来源'}).getAttribute('href'), sourceRow.url)
+      await editor.getByLabel('截止日期', {exact: true}).fill(day)
+      await editor.getByLabel('截止时间', {exact: true}).fill(time)
+      await editor.getByLabel('来源时区', {exact: true}).fill('Asia/Shanghai')
+      assert.equal(await submit.isDisabled(), true)
+      await approve.check()
+    }
+    await openPlan()
+    await button(row, '确认截止时间').click()
+    await editor.getByText(/申请版本 1/).waitFor()
+    await enterSource(evidence, '2026-11-20', '23:15:30')
+    await submit.click()
+    await row.locator('time[datetime="2026-11-20T23:15:30+08:00"]').waitFor()
+    await row.getByText('23:15:30 Asia/Shanghai', {exact: true}).waitFor()
+    assert.deepEqual(state.writes.at(-1).body, {
+      expected_version: 1, evidence_id: evidence.evidence_id, applicant_confirmed: true,
+      date: '2026-11-20', time: '23:15:30', timezone: 'Asia/Shanghai',
+    })
+    await page.reload()
+    const dialog = await openInbox(page)
+    await button(dialog, '查看计划：合成未知日期申请').click()
+    await row.locator('time[datetime="2026-11-20T23:15:30+08:00"]').waitFor()
+    await row.getByText('23:15:30 Asia/Shanghai', {exact: true}).waitFor()
+    await row.getByText('当前申请', {exact: true}).waitFor()
+
+    state.now = new Date(state.now.valueOf() + 86_400_001)
+    await page.clock.runFor(30_100)
+    await row.getByText('记录时间，来源需核对', {exact: true}).waitFor()
+    await openInbox(page)
+    await dialog.getByText('上次记录的日期，来源需核对', {exact: false}).waitFor()
+    await button(dialog, '关闭截止提醒').click()
+
+    await button(row, '重新核对截止时间').click()
+    await editor.getByText(/申请版本 2/).waitFor()
+    await approve.check()
+    const replacement = {...evidence, checked_at: state.now.toISOString(),
+      evidence_id: '10000000-0000-4000-8000-000000000022', excerpt: 'Synthetic revised deadline: 21:30 on 21 November, Asia/Shanghai.'}
+    state.sources.set(unknownId, replacement)
+    state.apps.find(app => app.application_id === unknownId).version++
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true})))
+    await row.getByText('来源变化，需复核', {exact: true}).waitFor()
+    await submit.click()
+    await editor.getByRole('alert').filter({hasText: '读取最新申请'}).waitFor()
+    assert.equal(state.writes.at(-1).body.expected_version, 2)
+    await button(editor, '读取最新申请').click()
+    await editor.getByText(/申请版本 3/).waitFor()
+    await enterSource(replacement, '2026-11-21', '21:30')
+    await submit.click()
+    await row.locator('time[datetime="2026-11-21T21:30:00+08:00"]').waitFor()
+    await row.getByText('21:30 Asia/Shanghai', {exact: true}).waitFor()
+    assert.equal(state.writes.at(-1).body.expected_version, 3)
+    await openInbox(page)
+    await dialog.locator('time[datetime="2026-11-21T21:30:00+08:00"]').waitFor()
+  })
+})
+
+test('two tabs preserve independent settings fields and save quiet hours as a pair', options, async () => {
+  const state = fixture()
+  state.settings = {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}
+  await visit(state, async tabA => {
+    const tabB = await tabA.context().newPage()
+    tabB.setDefaultTimeout(6000)
+    await tabB.goto(origin)
+    state.frozenSettings.set(tabB, {...state.settings})
+    const first = await openInbox(tabA)
+    const second = await openInbox(tabB)
+    for (const dialog of [first, second]) await dialog.getByText('提醒设置', {exact: true}).click()
+    async function save(dialog) {
+      await button(dialog, '保存提醒设置').click()
+      await dialog.getByText('提醒设置已保存。', {exact: true}).waitFor()
+    }
+    await first.getByLabel('提醒时区').fill('Asia/Shanghai')
+    await save(first)
+    assert.equal(await second.getByLabel('提醒时区').inputValue(), 'UTC')
+    await second.getByRole('checkbox', {name: '在免打扰时段显示紧急提醒'}).check()
+    await save(second)
+    assert.deepEqual(state.writes.slice(-2).map(row => row.body), [
+      {timezone: 'Asia/Shanghai'}, {urgent_override: true},
+    ])
+    await second.getByLabel('开始时间').fill('21:00')
+    await save(second)
+    assert.deepEqual(state.writes.at(-1).body, {quiet_hours_start: '21:00', quiet_hours_end: '07:00'})
+    state.frozenSettings.delete(tabB)
+    await tabB.reload()
+    const reopened = await openInbox(tabB)
+    await reopened.getByText('提醒设置', {exact: true}).click()
+    assert.equal(await reopened.getByLabel('提醒时区').inputValue(), 'Asia/Shanghai')
+    assert.equal(await reopened.getByLabel('开始时间').inputValue(), '21:00')
+    assert.equal(await reopened.getByLabel('结束时间').inputValue(), '07:00')
+    assert.equal(await reopened.getByRole('checkbox', {name: '在免打扰时段显示紧急提醒'}).isChecked(), true)
+  })
+})
 
 test('inbox replaces earlier thresholds and opens the exact Plan record while retaining date semantics', options, async () => {
   const state = fixture()
@@ -296,12 +460,12 @@ test('active funding reminders open the Explore checklist without a Saved entry'
     assert.equal(await dialog.getByText('今天截止', {exact: false}).count(), 0)
     await button(dialog, '查看资助准备：合成独立资助').click()
     await dialog.waitFor({state: 'hidden'})
-    await heading(page, '大学与资助').waitFor()
+    await page.getByRole('main', {name: '探索', exact: true}).waitFor()
     await heading(page, state.award.name).waitFor()
     const panel = page.getByRole('region', {name: '资助申请准备'})
     await panel.getByText('准备记录编号', {exact: false}).waitFor()
     assert.equal(await panel.locator('code').textContent(), state.fundingRecord.funding_preparation_id)
-    await panel.getByRole('link', {name: '打开官方申请公告（新标签页）'}).waitFor()
+    await button(panel, '打开官方申请公告（新标签页）').waitFor()
     assert.deepEqual(state.writes, [])
   })
 })

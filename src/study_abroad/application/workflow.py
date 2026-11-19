@@ -19,7 +19,7 @@ based on unchanged confirmed fact versions survive requirement changes.
 import hashlib
 import json
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from uuid import UUID
 
@@ -27,6 +27,7 @@ from study_abroad.application import preparation
 from study_abroad.application.errors import ApplicationStorageError, DraftConflict, WorkflowConflict
 from study_abroad.application.preparation_contracts import PreparationResult
 from study_abroad.application.preparation_inspection import prepare_programme
+from study_abroad.application.source_dates import source_timezone
 from study_abroad.application.target_resolution import (
     CORE_FIELDS,
     IDENTITY_FIELDS,
@@ -654,7 +655,14 @@ class WorkflowService:
         return self.get_application_status(application_id)
 
     def confirm_application_deadline(
-        self, application_id, deadline, evidence_id, *, applicant_confirmed, expected_version=None
+        self,
+        application_id,
+        deadline,
+        evidence_id,
+        *,
+        applicant_confirmed,
+        expected_version=None,
+        timezone_label=None,
     ):
         from pydantic import AwareDatetime, TypeAdapter
 
@@ -674,12 +682,45 @@ class WorkflowService:
                     "actor": self.actor,
                     "at": self.clock().isoformat(),
                     "previous_deadline": (state.deadline.isoformat() if state.deadline else None),
+                    "previous_deadline_timezone": state.deadline_timezone,
                 }
             )
             state.deadline, state.deadline_evidence_id = deadline, evidence_id
+            state.deadline_timezone = timezone_label
             state.deadline_needs_review = False
             tx.save_preparation(state, app.version)
         return self.get_application_status(application_id)
+
+    def confirm_local_application_deadline(
+        self,
+        application_id,
+        *,
+        date_text,
+        time_text,
+        timezone,
+        evidence_id,
+        applicant_confirmed,
+        expected_version,
+    ):
+        zone = source_timezone(timezone)
+        if zone is None:
+            raise ValueError("Use an IANA zone or the source's explicit UTC offset.")
+        deadline = datetime.combine(
+            date.fromisoformat(date_text), time.fromisoformat(time_text), zone
+        )
+        if deadline.utcoffset() != deadline.replace(fold=1).utcoffset():
+            raise ValueError("This local time needs an explicit offset from the source.")
+        # Preserve the source offset through serialization. Comparing instants across a
+        # repeated hour must not use Python's same-ZoneInfo wall-clock comparison.
+        deadline = datetime.fromisoformat(deadline.isoformat())
+        return self.confirm_application_deadline(
+            application_id,
+            deadline,
+            evidence_id,
+            applicant_confirmed=applicant_confirmed,
+            expected_version=expected_version,
+            timezone_label=timezone,
+        )
 
     def attach_document(
         self, application_id, document_id, *, expected_version=None, expected_document_version=None

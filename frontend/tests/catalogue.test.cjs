@@ -1,6 +1,9 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const {benefitTerms, feeTerms, filterOpportunities, filters, normalizeOpportunity, savedOpportunity} = require('../lib/catalogue.ts')
+const {
+  benefitTerms, feeTerms, filterOpportunities, filters, normalizeOpportunity,
+  savedOpportunity, subjectLabel, universityMatchesQuery,
+} = require('../lib/catalogue.ts')
 
 const university = {university_id: 'university', name: 'Tideline College', name_zh: '海汐大学', aliases: ['旧港学院']}
 const programme = {
@@ -28,7 +31,33 @@ test('catalogue search matches the displayed Chinese name and sourced aliases', 
   for (const query of ['海汐大学', '旧港学院', ' ＴＩＤＥＬＩＮＥ ＣＯＬＬＥＧＥ ', '英国']) {
     assert.deepEqual(filterOpportunities(catalogue, catalogue, [university], {...filters, query}), catalogue)
   }
+  for (const query of ['海汐大学', '旧港学院', ' ＴＩＤＥＬＩＮＥ ＣＯＬＬＥＧＥ ']) {
+    assert.equal(universityMatchesQuery(university, query), true)
+  }
   assert.deepEqual(filterOpportunities(catalogue, catalogue, [university], {...filters, query: 'MSc Data Science'}), [programme])
+})
+
+test('structured picker values match existing labels without establishing unknown intake', () => {
+  const undated = {...programme, opportunity_id: 'undated', target: {...programme.target, intake: null}}
+  const both = [programme, undated]
+  const found = update => filterOpportunities(both, both, [university], {...filters, ...update})
+  for (const country of ['GB', '英国', 'United Kingdom']) assert.deepEqual(found({country}), both)
+  for (const intake of ['2027', 'September 2027', '2027年9月']) {
+    assert.deepEqual(found({country: 'GB', subject: 'data-science', intake}), [programme])
+  }
+  assert.deepEqual(found({intake: 'October 2027'}), [])
+  assert.deepEqual(found({intake: '待核实'}), [])
+  assert.equal(subjectLabel('Computer Science'), '计算机科学')
+  assert.equal(subjectLabel('Nursing'), '护理')
+})
+
+test('specific intake labels preserve edition identity', () => {
+  const edition = {...discount, target: {...discount.target, intake: 'September 2027 (edition 4)'}}
+  const both = [programme, edition]
+  const found = intake => filterOpportunities(both, both, [university], {...filters, intake})
+  assert.deepEqual(found('2027'), both)
+  assert.deepEqual(found('September 2027'), both)
+  assert.deepEqual(found('September 2027 (edition 4)'), [edition])
 })
 
 test('linked programme and award filters do not mix terms across different awards', () => {

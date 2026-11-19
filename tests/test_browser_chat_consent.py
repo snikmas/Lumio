@@ -175,8 +175,8 @@ def test_reserve_decline_and_same_send_replay_have_one_turn(tmp_path):
         assert c.get(f"{path}/actions/{body['action_id']}").status_code == 404
 
 
-@pytest.mark.parametrize("control", ["stop", "revoke"])
-def test_stop_and_revoke_prevent_replay_and_old_messages_after_regrant(tmp_path, control):
+@pytest.mark.parametrize("control", ["cancel-work", "revoke"])
+def test_cancel_work_and_revoke_prevent_replay_after_regrant(tmp_path, control):
     rt = live(tmp_path)
     with client(rt) as c:
         _, result = reserve(c, title="Named reservation")
@@ -188,8 +188,8 @@ def test_stop_and_revoke_prevent_replay_and_old_messages_after_regrant(tmp_path,
         assert approval["ok"]
         unsent = send_body(approval["data"]["context_revision"])
 
-        if control == "stop":
-            assert c.post(f"{path}/stop").status_code == 200
+        if control == "cancel-work":
+            assert c.post(f"{path}/cancel-work").status_code == 200
         else:
             assert c.put(f"{path}/consent", json={"granted": False}).status_code == 200
         revoked = view(c, chat)

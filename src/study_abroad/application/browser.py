@@ -95,12 +95,24 @@ class BrowserWorkspace:
                     (e for e in app.draft.evidence if e.evidence_id == state.deadline_evidence_id),
                     None,
                 )
+                award_name = next(
+                    (
+                        award.name
+                        for award in app.draft.scholarships
+                        if award.scholarship_id == app.draft.scholarship_target_id
+                    ),
+                    None,
+                )
                 result.append(
                     {
                         "application_id": str(app.application_id),
                         "version": app.version,
                         "target": app.draft.target.model_dump(mode="json"),
+                        "application_kind": app.draft.application_kind,
+                        "scholarship_name": award_name,
                         "deadline": state.deadline.isoformat() if state.deadline else None,
+                        "deadline_timezone": state.deadline_timezone,
+                        "deadline_passed": state.deadline is not None and state.deadline <= now,
                         "deadline_needs_review": state.deadline_needs_review,
                         "deadline_source_needs_review": state.deadline is not None
                         and deadline_source_needs_review(state, source, now),
@@ -184,15 +196,29 @@ class BrowserWorkspace:
         raise ChatError("application_conflict", "Application changed while loading; reload it.")
 
     def chat_view(self, identifier):
+        from study_abroad.agent.preference_tools import PREFERENCE_OPERATIONS
+
         view = self.chat.view(identifier)
         messages = []
+        reviewed = {}
+        active_proposal = None
         for entry in view["messages"]:
             data = entry["data"]
             if entry["type"] in {"human", "ai"} and isinstance(data.get("content"), str):
+                meta = data.get("additional_kwargs", {})
+                if entry["type"] == "human":
+                    active_proposal = None
+                elif receipt := meta.get("preference_review"):
+                    reviewed[receipt["proposal_message_id"]] = receipt["status"]
+                    active_proposal = None
                 if data["content"]:
-                    messages.append(
-                        {"role": entry["type"], "text": data["content"], "id": data.get("id")}
-                    )
+                    item = {"role": entry["type"], "text": data["content"], "id": data.get("id")}
+                    if entry["type"] == "ai" and not data.get("tool_calls"):
+                        if citations := meta.get("citations"):
+                            item["citations"] = citations
+                        if job_id := meta.get("research_job_id"):
+                            item["research_job_id"] = job_id
+                    messages.append(item)
             elif entry["type"] == "tool":
                 # The human-visible transcript gets the tool result, never the
                 # graph's raw checkpoint/configuration or model call metadata.
@@ -203,6 +229,13 @@ class BrowserWorkspace:
                         "name": data.get("name"),
                         "id": data.get("id"),
                     }
+                )
+                if data.get("name") in PREFERENCE_OPERATIONS:
+                    active_proposal = data.get("id")
+        for item in messages:
+            if item.get("name") in PREFERENCE_OPERATIONS:
+                item["preference_review_status"] = reviewed.get(
+                    item["id"], "pending" if item["id"] == active_proposal else "expired"
                 )
         keys = (
             "session_id",
@@ -236,7 +269,12 @@ class BrowserWorkspace:
         expected = payload["expected_context"]
         args = payload.get("arguments", {})
         if operation == "message":
-            self.chat.send(identifier, payload["message"], expected_context=expected)
+            self.chat.send(
+                identifier,
+                payload["message"],
+                expected_context=expected,
+                catalogue_reference=payload.get("catalogue_reference"),
+            )
         elif operation == "continue":
             self.chat.continue_pending(identifier, expected_context=expected)
         elif operation == "select":
@@ -260,6 +298,14 @@ class BrowserWorkspace:
                 expected_context=expected,
             )
             return {"result": result}
+        elif operation in {"confirm_preference", "dismiss_preference"}:
+            return self.chat.review_preference(
+                identifier,
+                **args,
+                confirmed=operation == "confirm_preference",
+                expected_context=expected,
+                action_id=payload["action_id"],
+            )
         return {"session_id": identifier}
 
     def register_upload(self, action_id, content, filename, kind):

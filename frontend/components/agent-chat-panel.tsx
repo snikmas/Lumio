@@ -1,12 +1,13 @@
 'use client'
 
 import {useEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
-import {createPortal} from 'react-dom'
 import {ArrowUp, ChevronDown, CircleHelp, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
+import AnswerCitations from './answer-citations'
 import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
-import {ASSISTANT_LAUNCHER_LABEL, ASSISTANT_NAME} from '@/lib/branding'
+import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
+import {applicationLabel, selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {Workspace} from '@/lib/use-workspace'
@@ -14,31 +15,35 @@ import type {useWorkspaceLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
 
 type Props = {
-  launcherSlot?: HTMLElement | null
   avatar: AssistantAvatar
   workspace: Workspace
   open: boolean
   onOpenChange: (open: boolean) => void
   layout: ReturnType<typeof useWorkspaceLayout>['assistant']
   onOpenApplication: (applicationId: string) => void
+  onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
 }
 
-export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenSettings}: Props) {
+export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
   const {width, compact, maxWidth, setWidth} = layout
   const [resizing, setResizing] = useState(false)
   const [changingTarget, setChangingTarget] = useState(false)
   const panel = useRef<HTMLElement>(null)
-  const launcher = useRef<HTMLButtonElement>(null)
   const composer = useRef<HTMLTextAreaElement>(null)
   const declineButton = useRef<HTMLButtonElement>(null)
   const form = useRef<HTMLFormElement>(null)
   const transcript = useRef<HTMLDivElement>(null)
   const modelMenu = useRef<HTMLDetailsElement>(null)
   const followMessages = useRef(true)
-  const navigatingToSettings = useRef(false)
   const selected = w.applications.find(app => app.application_id === w.chat?.selected_application_id)
+  const selectedLabel = selected && applicationLabel(selected.draft.target, selected.draft.application_kind, selectedAwardName(selected.draft))
   const task = w.chat?.workflow_summary
+  const matchingJob = task && !w.chat?.workflow_selection_required ? w.research.jobs.find(job =>
+    job.chat_id === w.chat?.session_id && job.workflow_id === task.workflow_id &&
+    job.workflow_revision === job.current_workflow_revision && job.workflow_revision === task.workflow_revision &&
+    (task.phase !== 'preview_ready' || job.state === 'completed')
+  ) : undefined
   const recordedRoute = w.chat?.route ?? w.chats.find(chat => chat.session_id === w.chatId)?.route
   const route = w.chatId ? recordedRoute : w.aiSettings?.route ?? w.connection?.route
   const model = modelChoice(w.aiSettings, route)
@@ -46,15 +51,17 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
   const toolMessages = w.chat?.messages.filter(item => item.role === 'tool' && !preferenceProposal(item)) ?? []
   const blocked = !w.connection || Boolean(w.chatId && !w.chat) || w.busy || w.uncertain || w.pendingTurn ||
     w.chatControlBusy || Boolean(w.assistantApproval) || w.assistantReadbackRequired
-  const activeRequest = w.busy || w.chatControlBusy || Boolean(w.chat?.actions.some(action => action.state === 'pending'))
-  const showStop = activeRequest || Boolean(w.chat?.pending.length) || Boolean(w.uncertain && w.chatId)
-  const showRevoke = (activeRequest || w.uncertain) && w.assistantMayHaveConsent && route !== 'fixture'
+  const showStop = w.canStopAssistant
+  const showCancelWork = Boolean(w.chatId && (showStop || w.research.jobs.some(job =>
+    job.chat_id === w.chatId && job.allowed_actions.includes('cancel')
+  )))
+  const showRevoke = (showCancelWork || w.uncertain) && w.assistantMayHaveConsent && route !== 'fixture'
   const targetLabel = w.chat?.workflow_selection_required
     ? '请明确选择准备任务'
-    : task?.label || (selected ? [selected.draft.target.institution, selected.draft.target.programme, selected.draft.target.intake].filter(Boolean).join(' · ') : '通用咨询')
+    : task?.label || selectedLabel || '通用咨询'
   const savedId = task?.result_application_id || w.chat?.preparation?.data?.application_id
   const chatFailure = w.chat?.error_code
-  const error = w.assistantError || assistantRecoveryMessage(chatFailure) || w.error
+  const error = w.assistantError || w.error || assistantRecoveryMessage(chatFailure)
   const approvalOpen = Boolean(w.assistantApproval)
   const lastHuman = w.chat?.messages.findLastIndex(item => item.role === 'human') ?? -1
   const activeProposal = w.chat?.messages.findLastIndex((item, i) => i > lastHuman && Boolean(preferenceProposal(item))) ?? -1
@@ -70,16 +77,16 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
     followMessages.current = true
   }, [w.chatId])
   useEffect(() => {
-    if (open) navigatingToSettings.current = false
     const frame = open ? requestAnimationFrame(() => panel.current?.focus()) : null
     if (!open) setResizing(false)
+    return () => {if (frame !== null) cancelAnimationFrame(frame)}
+  }, [open])
+  useEffect(() => {
+    if (!open || !compact) return
     const previousOverflow = document.body.style.overflow
-    if (open && compact) document.body.style.overflow = 'hidden'
-    return () => {
-      if (frame !== null) cancelAnimationFrame(frame)
-      if (open && compact) document.body.style.overflow = previousOverflow
-      if (open && !navigatingToSettings.current) launcher.current?.focus()
-    }
+    document.body.style.overflow = 'hidden'
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus()
+    return () => {document.body.style.overflow = previousOverflow}
   }, [open, compact])
   useEffect(() => {
     if (open && followMessages.current && transcript.current) {
@@ -94,7 +101,6 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
   }, [open, approvalOpen])
 
   function closePanel() {
-    navigatingToSettings.current = false
     w.declineAssistant()
     onOpenChange(false)
   }
@@ -111,6 +117,7 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
   }
 
   function panelKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.defaultPrevented) return
     if (event.key === 'Escape') {
       event.preventDefault()
       if (approvalOpen) decline()
@@ -152,15 +159,9 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
       event.currentTarget.focus({preventScroll: true})
       return
     }
-    navigatingToSettings.current = true
     w.declineAssistant()
     if (modelMenu.current) modelMenu.current.open = false
   }
-
-  const launcherButton = <button ref={launcher} inert={open} className={`assistant-fab ${open ? 'assistant-fab-hidden' : ''}`} tabIndex={open ? -1 : 0}
-      aria-hidden={open} onClick={() => onOpenChange(true)} aria-label={ASSISTANT_LAUNCHER_LABEL} aria-expanded={open} aria-controls="agent-chat-panel">
-      <CompanionArt avatar={avatar} className="assistant-launcher-avatar"/><span>{ASSISTANT_LAUNCHER_LABEL}</span>
-    </button>
 
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={`关闭 ${ASSISTANT_NAME} 助手`} tabIndex={-1}/>}
@@ -196,11 +197,20 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
 
       <div className={`assistant-session ${styles.session}`}>
         <div className={`assistant-target ${styles.target}`}>
-          <span><small>{task ? '准备任务' : selected ? '当前申请' : '对话范围'}</small><strong>{targetLabel}</strong></span>
+          <span><small>{task ? '准备任务' : selected ? '当前申请' : '对话范围'}</small>
+            <strong className={selected && !task ? 'assistant-selected-application' : undefined} title={targetLabel}>{targetLabel}</strong>
+          </span>
           {w.chat && <button disabled={w.busy || w.uncertain || w.pendingTurn || w.chatControlBusy || w.assistantReadbackRequired}
             onClick={() => setChangingTarget(!changingTarget)} aria-expanded={changingTarget} aria-controls="assistant-target-choice">更换</button>}
         </div>
-        <p className={styles.scopeNote}>{task || selected ? '仅围绕已选任务或申请处理；浏览其他学校不会切换目标。' : '可以聊选校与申请规划。要处理具体申请，请先明确选择目标。'}</p>
+        <div className={styles.scopeNote}>
+          <p>{task || selected ? '浏览其他学校不会切换已选任务或申请。' : '可以聊选校与申请规划。要处理具体申请，请先明确选择目标。'}</p>
+          {(task || w.chat?.workflow_selection_required) && selectedLabel && <p>已选申请 · {selectedLabel}</p>}
+          {w.assistantReference && <div className="assistant-read-scope" aria-label="本次提问的目录参考">
+            <span><small>本次提问的目录参考 · 只读</small><strong>{w.assistantReference.label}</strong></span>
+            <button type="button" disabled={approvalOpen || w.busy || w.uncertain} onClick={() => w.setAssistantReference(null)}>移除参考</button>
+          </div>}
+        </div>
         <details className={styles.history}>
           <summary>对话历史</summary>
           <label className="sr-only" htmlFor="assistant-chat">选择对话</label>
@@ -221,7 +231,7 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
             <option value="">请选择项目或准备任务</option>
             {w.chat?.workflows.length ? <optgroup label="已保留的准备任务">{w.chat.workflows.map(item => <option key={item.workflow_id} value={`workflow:${item.workflow_id}`}>{item.label}</option>)}</optgroup> : null}
             {w.applications.length ? <optgroup label="已保存的申请">{w.applications.map(app => <option key={app.application_id} value={`application:${app.application_id}`}>
-              {[app.draft.target.institution, app.draft.target.programme, app.draft.target.intake].filter(Boolean).join(' · ')}
+              {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
             </option>)}</optgroup> : null}
           </select>
           <p>{!w.chat?.workflows.length && !w.applications.length ? '还没有可选任务。请先到探索页面选择项目并开始准备。' : '请选择要继续的任务或申请。浏览页面不会改变此目标；通用咨询可开始新对话。'}</p>
@@ -252,16 +262,31 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
         </div>}
         {w.chat?.messages.map((item, i) => {
           const proposal = item.role === 'tool' ? preferenceProposal(item) : null
-          if (proposal) return <PreferenceReceipt key={item.id || i} proposal={proposal} active={i === activeProposal} blocked={blocked} onConfirm={submitMessage}/>
+          if (proposal) {
+            const args = {token: proposal.token, proposal_message_id: item.id}
+            return <PreferenceReceipt key={item.id || i} proposal={proposal}
+              active={i === activeProposal && (!item.preference_review_status || item.preference_review_status === 'pending')}
+              status={item.preference_review_status}
+              blocked={blocked || !item.id}
+              onConfirm={() => w.action('confirm_preference', {arguments: args})}
+              onDismiss={() => w.action('dismiss_preference', {arguments: args})}/>
+          }
           if (item.role === 'tool') return null
           const display = item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
             ? '确认保存偏好变更' : item.role === 'human' && item.text === 'cancel preference change' ? '暂不保存偏好变更' : item.text
+          const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             {item.role !== 'human' && <><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{ASSISTANT_NAME}：</span></>}
-            <p>{display}</p>
+            <div className="assistant-message-body"><p>{display}</p>
+              {item.role === 'ai' && <>
+                <AnswerCitations citations={item.citations}/>
+                {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>打开此回复中的研究</button>}
+              </>}
+            </div>
           </article>
         })}
-        {task?.phase === 'preview_ready' && <p className="assistant-preview-status" role="status">预览尚未保存。请在探索页面检查要求后，明确确认保存申请。</p>}
+        {task?.phase === 'preview_ready' && <p className="assistant-preview-status" role="status">预览尚未保存。{matchingJob ? '请检查要求，再确认保存申请。' : '请在探索页面检查要求后，确认保存申请。'}</p>}
+        {matchingJob && <div className="assistant-outcome"><button className="outline-button" onClick={() => onOpenResearch(matchingJob.job_id)}>{matchingJob.state === 'completed' ? '查看这项研究预览' : '查看这项研究'}</button></div>}
         {savedId && <div className="assistant-outcome"><strong>已保存申请</strong><button className="outline-button" onClick={() => onOpenApplication(savedId)}>查看已保存的申请</button></div>}
         {w.busy && <div className="assistant-typing" role="status"><span className="loading-dot"/><span>正在处理请求…</span></div>}
         {w.assistantStatus && <p className="connection-notice" role="status">{w.assistantStatus}</p>}
@@ -282,7 +307,7 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
               <dt>模型路线</dt><dd>{route || '尚未读取'}</dd>
               <dt>对话标识</dt><dd>{w.chatId || '尚未选择'}</dd>
               {task && <><dt>准备任务</dt><dd>{task.label} · {task.workflow_id} · {task.phase}</dd></>}
-              {selected && <><dt>已选申请</dt><dd>{selected.draft.target.institution} · {selected.application_id}</dd></>}
+              {selected && <><dt>已选申请</dt><dd>{selectedLabel} · {selected.application_id}</dd></>}
             </dl>
             {w.chat?.actions.length ? <details><summary>原始操作回执</summary><pre>{JSON.stringify(w.chat.actions, null, 2)}</pre></details> : null}
             {toolMessages.map((item, i) => <details className="tool-receipt" key={item.id || i}><summary>工具结果 · {item.name}</summary><pre>{item.text}</pre></details>)}
@@ -294,6 +319,7 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
       {approvalOpen && <section className={`consent-notice ${styles.consent}`} aria-labelledby="assistant-consent-title">
         <strong id="assistant-consent-title">允许本次对话使用云端模型？</strong>
         <p>本对话的消息、工具结果、已保存的申请偏好及已选择的申请任务信息将发送给 {model?.provider_label ?? route}。文档原件保留在本机。</p>
+        {w.assistantApprovalReference && <p>本次还将发送项目「{w.assistantApprovalReference.label}」的目录参考与所选筛选条件。</p>}
         <p className={styles.consentRoute}>{model?.model_label ?? route}{model?.reasoning && ` · 推理强度${reasoningLabel(model.reasoning)}`}</p>
         <div className={styles.consentActions}>
           <button className="outline-button" ref={declineButton} onClick={decline}>暂不发送</button>
@@ -303,9 +329,10 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
         </div>
       </section>}
 
-      {(showStop || showRevoke) && <div className={styles.turnControls}>
-        {showStop && <button type="button" className="assistant-stop" onClick={() => void w.stop()} aria-label="停止生成"><Square size={16}/>停止</button>}
-        {showRevoke && <button type="button" className={styles.revoke} onClick={() => void w.consent(false)}>撤销此对话授权</button>}
+      {(showStop || showCancelWork || showRevoke) && <div className={styles.turnControls}>
+        {showStop && <button type="button" className="assistant-stop" disabled={w.chatControlBusy} onClick={() => void w.stop()}><Square aria-hidden size={16}/>停止生成</button>}
+        {showCancelWork && <button type="button" className={styles.revoke} disabled={w.chatControlBusy} onClick={() => void w.cancelWork()}>取消此对话全部工作{route !== 'fixture' && '并撤销授权'}</button>}
+        {showRevoke && <button type="button" className={styles.revoke} disabled={w.chatControlBusy} onClick={() => void w.consent(false)}>撤销此对话授权</button>}
       </div>}
       <form className={`assistant-composer ${styles.composer}`} ref={form} onSubmit={event => {
         event.preventDefault()
@@ -332,7 +359,7 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
                 : w.assistantMayHaveConsent ? '正在核实授权状态' : '此对话尚未授权'}</p>}
               {w.assistantConsentNeedsReview && <p>继续发送前需再次确认授权。</p>}
               {w.chat && route !== 'fixture' && w.assistantMayHaveConsent && !showRevoke &&
-                <button type="button" className="outline-button" onClick={() => void w.consent(false)}>撤销此对话授权</button>}
+                <button type="button" className="outline-button" disabled={w.chatControlBusy} onClick={() => void w.consent(false)}>撤销此对话授权</button>}
               {w.chat && route !== 'fixture' && !w.chat.cloud_consent &&
                 <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.chatControlBusy || approvalOpen || w.assistantReadbackRequired}
                   onClick={() => {if (modelMenu.current) modelMenu.current.open = false; void w.consent(true)}}>允许此对话使用云端模型</button>}
@@ -343,6 +370,5 @@ export default function AgentChatPanel({launcherSlot, avatar, workspace: w, open
         </div>
       </form>
     </aside>
-    {launcherSlot ? createPortal(launcherButton, launcherSlot) : launcherButton}
   </>
 }

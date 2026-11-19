@@ -44,8 +44,12 @@ async function fixturePage(run) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
   try {
-    const page = await browser.newPage({viewport: {width: 1440, height: 1000}})
-    page.setDefaultTimeout(10000)
+    const context = await browser.newContext({viewport: {width: 1440, height: 1000}, serviceWorkers: 'block'})
+    context.setDefaultTimeout(10000)
+    await context.route('**/*', route => route.request().url().startsWith(`${origin}/`)
+      ? route.continue()
+      : route.abort())
+    const page = await context.newPage()
     const response = await page.request.get(`${origin}/api/bootstrap`)
     assert.equal(response.headers()['x-lumio-test-fixture'], 'profile-offline')
     const bootstrap = await data(response)
@@ -62,9 +66,6 @@ async function fixturePage(run) {
         },
       },
     }))
-    await page.route('**/*', route => route.request().url().startsWith(`${origin}/`)
-      ? route.continue()
-      : route.abort())
     await page.goto(origin)
     await openProfile(page)
     await run(page)
@@ -98,6 +99,62 @@ async function selectAfterComposition(page, input, text, option, label) {
 }
 
 const profileBrowserOptions = {skip: !origin, timeout: 90000}
+
+test('upload and link retains its first receipt through a second-tab profile edit', profileBrowserOptions, async () => fixturePage(async page => {
+  const secondTab = await page.context().newPage()
+  const filename = `synthetic-profile-conflict-${randomUUID()}.pdf`
+  const text = 'Synthetic edit made after the original was uploaded'
+  try {
+    await secondTab.goto(origin)
+    await openProfile(secondTab)
+    await textbox(secondTab, '教育背景').fill(text)
+    const initial = await readProfile(page)
+    let originalUploads = 0
+    const linkRequests = []
+    page.on('request', request => {
+      if (request.method() !== 'POST') return
+      if (request.url() === `${origin}/api/documents`) originalUploads++
+      if (request.url() === `${origin}/api/profile/documents`) linkRequests.push(request.postDataJSON())
+    })
+    await page.route(`${origin}/api/profile/documents`, async route => {
+      if (route.request().method() === 'POST') {
+        await saveButton(secondTab).click()
+        await secondTab.getByText('资料已保存。已有申请不会自动改写。', {exact: true}).waitFor()
+        const edit = await readProfile(secondTab)
+        assert.equal(edit.version, initial.version + 1)
+      }
+      await route.continue()
+    }, {times: 1})
+    await page.locator('.profile-documents input[type=file]').setInputFiles({
+      name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\nSynthetic profile original\n%%EOF'),
+    })
+    const rejected = page.waitForResponse(response => response.request().method() === 'POST' &&
+      response.url().endsWith('/api/profile/documents') && response.status() === 409)
+    await button(page, '上传并关联资料').click()
+    assert.equal((await (await rejected).json()).error.code, 'profile_conflict')
+    await page.getByText(`「${filename}」原件已保存在文档库。`, {exact: true}).waitFor()
+    await page.getByText(`已读取最新资料（版本 ${initial.version + 1}）。请核对后重试关联。`, {exact: true}).waitFor()
+    assert.equal(await textbox(page, '教育背景').inputValue(), text)
+    const originals = async () => (await data(await page.request.get(`${origin}/api/documents`))).filter(doc => doc.filename === filename)
+    const [first] = await originals()
+    assert.ok(first?.document_id)
+
+    await button(page, '重试关联此原件').click()
+    await page.getByText('原件已保存到文档库并关联资料。', {exact: true}).waitFor()
+    await page.reload()
+    await openProfile(page)
+    await page.getByRole('link', {name: filename, exact: true}).waitFor()
+    assert.equal((await readProfile(page)).fields.education, text)
+    assert.deepEqual((await originals()).map(doc => doc.document_id), [first.document_id])
+    assert.deepEqual((await readProfile(page)).documents.filter(doc => doc.filename === filename)
+      .map(doc => [doc.document_id, doc.version]), [[first.document_id, first.version]])
+    assert.equal(originalUploads, 1)
+    assert.deepEqual(linkRequests.map(body => [body.document_id, body.expected_version]), [
+      [first.document_id, initial.version], [first.document_id, initial.version + 1],
+    ])
+    assert.notEqual(linkRequests[0].action_id, linkRequests[1].action_id)
+  } finally {await secondTab.close()}
+}))
 
 test('profile references, custom choices, and structured targets survive save and reopen', profileBrowserOptions, async () => fixturePage(async page => {
   const sources = page.getByRole('link', {name: '参考数据来源', exact: true})

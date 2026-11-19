@@ -2,6 +2,7 @@
 
 import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react'
 import {FileText, Search, Upload} from 'lucide-react'
+import {applicationLabel, selectedAwardName} from '@/lib/application-label'
 import {api, ApiError, json, type Application, type Document} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import styles from './documents-workspace.module.css'
@@ -50,11 +51,6 @@ function documentPath(id: string, action: string) {
 
 function downloadName(file: LibraryFile) {
   return file.entry_type === 'export' ? '下载此版本' : '下载原件'
-}
-
-function applicationLabel(app: Application) {
-  const {institution, programme, intake} = app.draft.target
-  return [institution, programme, intake].filter(Boolean).join(' · ') || '未命名申请'
 }
 
 export function Documents({workspace: w, openDraft}: {workspace: Workspace; openDraft: (draftId: string) => void}) {
@@ -212,7 +208,7 @@ function FileRow({file, show}: {file: LibraryFile; show: (action: FileAction) =>
         aria-haspopup="dialog" aria-label={fileLabel(file)}>{fileName(file)}</button>
       <small>
         {file.entry_type === 'export' ? `导出文件 · v${file.draft_version} · ${file.format.toUpperCase()}` : `上传原件 · ${CATEGORIES[file.kind] || CATEGORIES.other}`}
-        {' · '}{Math.ceil(file.size / 1024)} KB · {file.application_ids?.length || 0} 个关联申请
+        {' · '}{Math.ceil(file.size / 1024)} KB · {file.application_ids?.length || 0} 个关联申请（项目）
         {file.profile_associated && ' · 已关联我的资料'}
       </small>
     </span>
@@ -262,7 +258,7 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
   const [submitted, setSubmitted] = useState(false)
   const [staleMetadataVersion, setStaleMetadataVersion] = useState<number | null>(null)
   const target = w.applications.find(app => app.application_id === applicationId)
-  const available = w.applications.filter(app => !file.application_ids?.includes(app.application_id))
+  const available = w.applications.filter(app => !latestFile.application_ids?.includes(app.application_id))
   const aliasChanged = latestFile.metadata_version > file.metadata_version
   const checkingAlias = staleMetadataVersion !== null && latestFile.metadata_version <= staleMetadataVersion
   const canRename = !blocked && !checkingAlias && Boolean(name.trim()) && name.trim() !== fileName(latestFile)
@@ -317,7 +313,7 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
     </form>}
     {action === 'attach' && (available.length ? <form ref={submitDialog} className={styles.form} onSubmit={event => {
       event.preventDefault()
-      if (!target) return
+      if (!target || !available.includes(target)) return
       submit<{application_id: string}>(`/applications/${encodeURIComponent(target.application_id)}/documents`, {
         document_id: file.document_id,
         expected_document_version: file.version,
@@ -329,9 +325,11 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
       <label>文档关联目标<select value={applicationId} required disabled={blocked}
         onChange={event => setApplicationId(event.target.value)}>
         <option value="">选择已保存的申请</option>
-        {available.map(app => <option key={app.application_id} value={app.application_id}>{applicationLabel(app)}</option>)}
+        {available.map(app => <option key={app.application_id} value={app.application_id}>
+          {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
+        </option>)}
       </select></label>
-      <button className="primary-button" disabled={blocked || !target}>确认关联</button>
+      <button className="primary-button" disabled={blocked || !target || !available.includes(target)}>确认关联</button>
     </form> : <p>{w.applications.length ? '此文件已关联到所有已保存的申请。' : '请先保存要关联的申请。'}</p>)}
     {submitted && w.error && staleMetadataVersion === null && <div className="connection-notice">
       <p role="alert">{w.error}</p>
@@ -342,12 +340,12 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
 
 function DocumentLinks({file, applications}: {file: LibraryFile; applications: Application[]}) {
   const applicationIds = file.application_ids || []
-  if (!applicationIds.length && !file.profile_associated) return <p>此文件尚无关联。</p>
+  if (!applicationIds.length && !file.profile_associated) return <p>此文件尚未关联我的资料或已保存的项目申请。独立资助材料的关联请在对应的资助清单中查看。</p>
   return <ul className={styles.links}>
     {file.profile_associated && <li>我的资料</li>}
     {applicationIds.map(id => {
       const app = applications.find(item => item.application_id === id)
-      return <li key={id}>{app ? applicationLabel(app) : '已保存的申请'}</li>
+      return <li key={id}>{app ? applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft)) : '已保存的申请'}</li>
     })}
   </ul>
 }

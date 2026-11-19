@@ -1,10 +1,29 @@
 .resultCount {
-  margin: 1.25rem 0 0.7rem;
+  margin: 0;
   color: var(--muted-foreground);
+  font-size: 14px;
 }
 
-.coverage {
-  margin-block: 1.25rem 0;
+.resultsSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-block: 8px;
+}
+
+.coverage:global(.coverage-note) {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+}
+
+.coverage[open] {
+  flex-basis: 100%;
+  padding-block-end: 12px;
 }
 
 .coverage > summary,
@@ -36,6 +55,10 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   margin-block: 0 10px;
+}
+
+.filters.savedFilters .resetFilters {
+  grid-column: 1 / -1;
 }
 
 .savedFilters :global(.search-box) {
@@ -211,6 +234,12 @@
 .cardBody :global(.university-card-counts) span {
   padding: 0;
   background: none;
+}
+
+.cardGap {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-block: 0 8px;
 }
 
 .cardOpen:global(.university-card-footer) {
@@ -423,6 +452,28 @@
   margin: 4px 0 0;
 }
 
+.comparedDeadline + .comparedDeadline,
+.budgetLine + .budgetLine {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 8px;
+  margin-block-start: 8px;
+}
+
+.evidence {
+  overflow-wrap: anywhere;
+}
+
+.evidence > a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.evidence > a svg {
+  display: inline;
+  vertical-align: middle;
+}
+
 .removeComparison {
   display: block;
   padding-inline: 2px;
@@ -531,6 +582,16 @@
 
   .campusHeroBody {
     padding: 24px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .explorePage :global(.page-heading) {
+    margin-block-end: 16px;
+  }
+
+  .explorePage :global(.catalogue-view-switch) {
+    margin-block-start: 8px;
   }
 }
 

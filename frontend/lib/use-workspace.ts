@@ -2,10 +2,13 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {assistantMutation, assistantReceiptPath, assistantRecoveryMessage, receiptResult, rememberAssistantReceipt, restoreAssistantReceipt, type AssistantReceiptMarker} from './assistant-actions'
+import type {CatalogueFilters} from './catalogue'
 import {api, ApiError, bootstrap, json, type ActionReceipt, type AISettings, type Application, type Chat, type ChatSummary, type Connection, type ConsentGrant, type Detail, type Document, type Preparation, type ResearchJob, type ResearchJobList, type ResearchRequest, type ReservedChat} from './workspace-api'
 
+export type CatalogueReference = {opportunity_id: string; label: string; filters: Partial<CatalogueFilters>}
+
 type AssistantIntent =
-  | {operation: 'message'; message: string; draft?: string}
+  | {operation: 'message'; message: string; draft?: string; reference: CatalogueReference | null}
   | {operation: 'continue'; draft?: string}
   | {operation: 'consent'}
 
@@ -28,6 +31,19 @@ function restoredSelection(key: string) {
   return null
 }
 
+export function researchJobMatchesChat(chat: Chat | null, job: ResearchJob) {
+  if (!chat || chat.session_id !== job.chat_id || job.workflow_revision !== job.current_workflow_revision) return false
+  // The context token was computed with the active summary. The separate
+  // workflow list may already reflect a newer worker transition.
+  const active = chat.workflow_summary
+  const workflow = active?.workflow_id === job.workflow_id
+    ? active : chat.workflows.find(item => item.workflow_id === job.workflow_id)
+  if (!workflow) return false
+  return workflow.workflow_revision === job.workflow_revision && workflow.phase === job.workflow_phase
+    && (job.state !== 'awaiting_clarification'
+      || workflow.pending_clarification?.question_revision === job.clarification?.question_revision)
+}
+
 export function useWorkspace() {
   const [connection, setConnection] = useState<Connection | null>(null)
   const [aiSettings, setAiSettings] = useState<AISettings | null>(null)
@@ -39,6 +55,10 @@ export function useWorkspace() {
   const [chat, setChat] = useState<Chat | null>(null)
   const [research, setResearch] = useState<ResearchJobList>({jobs: [], limit: 50, has_more: false})
   const [researchSelection, setResearchSelection] = useState<string | null>(null)
+  const [researchFocus, setResearchFocus] = useState<{chatId: string; jobId: string} | null>(null)
+  const [researchSaveReceipts, setResearchSaveReceipts] = useState<Record<string, {chatId: string; applicationId: string; refreshRequired: boolean}>>({})
+  const [researchChatCurrent, setResearchChatCurrent] = useState(false)
+  const [researchConflict, setResearchConflict] = useState<{chatId: string; jobId: string} | null>(null)
   const [detail, setDetail] = useState<Detail | null>(null)
   const [error, setError] = useState('')
   const [assistantError, setAssistantError] = useState('')
@@ -46,6 +66,7 @@ export function useWorkspace() {
   const [busy, setBusy] = useState(false)
   const [uncertain, setUncertain] = useState(false)
   const [assistantDrafts, setAssistantDrafts] = useState<Record<string, string>>({})
+  const [assistantReference, setAssistantReference] = useState<CatalogueReference | null>(null)
   const [assistantApproval, setAssistantApproval] = useState<AssistantAttempt | null>(null)
   const [assistantReadback, setAssistantReadback] = useState<AssistantReceiptMarker | null>(null)
   const [assistantStatus, setAssistantStatus] = useState('')
@@ -105,6 +126,7 @@ export function useWorkspace() {
       if (apps.status === 'fulfilled') setApplications(apps.value)
       if (docs.status === 'fulfilled') setDocuments(docs.value)
       if (conversations.status === 'fulfilled') setChats(conversations.value)
+      setResearchChatCurrent(currentChat.status === 'fulfilled' && currentChat.value?.session_id === chatId)
       if (currentChat.status === 'fulfilled') {
         setChat(currentChat.value)
         const offered = approval.current?.snapshot
@@ -128,6 +150,7 @@ export function useWorkspace() {
               finishAssistantDraft(attempt)
               setAssistantError('')
             } catch (failure) {
+              clearAssistantReference(attempt)
               setAssistantError(assistantFailureMessage(failure))
             }
           }
@@ -168,6 +191,8 @@ export function useWorkspace() {
     }
     identity.current = {...identity.current, chatId: id}
     generation.current++; setChat(null); setChatId(id); setResearch({jobs: [], limit: 50, has_more: false})
+    setResearchChatCurrent(false)
+    setResearchConflict(null)
     setResearchSelection(id ? restoredSelection(`lumio-research-job:${id}`) : null)
     try {
       if (id) sessionStorage.setItem('jingdong-chat-id', id)
@@ -189,6 +214,17 @@ export function useWorkspace() {
     }
   }
 
+  function focusResearchJob(jobId: string) {
+    const chatId = identity.current.chatId
+    if (!chatId) return
+    selectResearchJob(jobId)
+    setResearchFocus({chatId, jobId})
+  }
+
+  const clearResearchFocus = useCallback((request: NonNullable<typeof researchFocus>) => {
+    setResearchFocus(current => current === request ? null : current)
+  }, [])
+
   async function execute(run: () => Promise<unknown>) {
     if (running.current || (pending.current && pending.current !== run)) return false
     const attempt = assistantRequest.current?.run === run ? assistantRequest.current : null
@@ -200,6 +236,7 @@ export function useWorkspace() {
     } catch (failure) {
       const unknown = !attempt?.cancelled && (!(failure instanceof ApiError) || ['outcome_unknown', 'connection_failed'].includes(failure.code))
       setUncertain(unknown); if (!unknown) pending.current = null
+      if (attempt?.dispatch && !unknown) clearAssistantReference(attempt)
       if (attempt && !attempt.cancelled) setAssistantError(assistantFailureMessage(failure))
       if (!attempt) setError((failure as Error).message)
       await refresh()
@@ -238,7 +275,12 @@ export function useWorkspace() {
     const body = {action_id: crypto.randomUUID(), expected_context: chat.context_revision, operation, ...fields}
     const target = {...identity.current}
     return execute(async () => {
-      const result = await api<{result?: Preparation}>(path, json(body))
+      const result = await api<{result?: Preparation}>(path, json(body)).catch(failure => {
+        if (operation === 'confirm_preference' && failure instanceof ApiError && failure.code === 'profile_conflict') {
+          throw new ApiError(failure.code, '资料已在别处更新。请检查最新资料后，重新提出要保存的偏好。')
+        }
+        throw failure
+      })
       if (result.result?.data?.application_id && target.chatId === identity.current.chatId && target.applicationId === identity.current.applicationId) selectApplication(result.result.data.application_id)
       if (result.result && !result.result.ok && result.result.kind !== 'clarification') {
         throw new ApiError(result.result.error?.code || 'operation_failed', result.result.error?.message || '操作未完成。')
@@ -248,21 +290,57 @@ export function useWorkspace() {
 
   async function stop() {
     const target = identity.current.chatId
-    if (target && assistantRequest.current?.granting) temporarilyDenied.current.add(target)
-    cancelAssistantRequest()
+    cancelAssistantRequest(true)
     if (target) await controlChat(target, 'stop')
+  }
+
+  async function cancelWork() {
+    const target = identity.current.chatId
+    if (!target) return
+    temporarilyDenied.current.add(target)
+    cancelAssistantRequest()
+    await controlChat(target, 'cancel-work')
   }
   function researchAction(operation: 'enqueue' | 'retry' | 'answer' | 'save', job: ResearchJob | null, fields: object = {}) {
     if (!chat) {setError('请先创建或选择一个对话。'); return Promise.resolve(false)}
     const origin = chat.session_id
     const target = {...identity.current}
-    if (job && job.chat_id !== origin) return Promise.resolve(false)
+    if (origin !== target.chatId) return Promise.resolve(false)
+    if (job && (!researchChatCurrent || !researchJobMatchesChat(chat, job) || !job.allowed_actions.includes(operation)
+        || (operation === 'answer' && (chat.workflow_selection_required || chat.workflow_summary?.workflow_id !== job.workflow_id)))) {
+      return Promise.resolve(false)
+    }
     const path = `/chats/${origin}/research-jobs${job ? `/${job.job_id}/${operation}` : ''}`
     const body = {action_id: crypto.randomUUID(), expected_context: chat.context_revision, ...(job ? {expected_attempt: job.attempts} : {}), ...fields}
     return execute(async () => {
-      const result = await api<ResearchJob>(path, json(body))
+      if (job) setResearchConflict(current => current?.chatId === origin && current.jobId === job.job_id ? null : current)
+      const result = await api<ResearchJob | {job_id: string; application_id: string; job_details_refresh_required: true}>(path, json(body)).catch(failure => {
+        if (job && identity.current.chatId === origin && failure instanceof ApiError
+            && ['context_conflict', 'active_workflow_conflict', 'workflow_conflict', 'question_conflict', 'job_attempt_conflict'].includes(failure.code)) {
+          setResearchChatCurrent(false)
+          setResearchConflict({chatId: origin, jobId: job.job_id})
+        }
+        throw failure
+      })
+      if (operation === 'save' && result.application_id) {
+        const applicationId = result.application_id
+        setResearchSaveReceipts(previous => ({
+          ...previous,
+          [result.job_id]: {chatId: origin, applicationId, refreshRequired: 'job_details_refresh_required' in result},
+        }))
+      }
       if (identity.current.chatId !== origin) return
-      selectResearchJob(result.job_id)
+      if ('state' in result) {
+        setResearch(previous => {
+          const existing = previous.jobs.some(item => item.job_id === result.job_id)
+          const jobs = existing
+            ? previous.jobs.map(item => item.job_id === result.job_id ? result : item)
+            : [result, ...previous.jobs]
+          return {...previous, jobs: jobs.slice(0, previous.limit), has_more: previous.has_more || jobs.length > previous.limit}
+        })
+      }
+      if (operation === 'enqueue') focusResearchJob(result.job_id)
+      else selectResearchJob(result.job_id)
       if (result.application_id && target.applicationId === identity.current.applicationId) selectApplication(result.application_id)
     })
   }
@@ -328,8 +406,17 @@ export function useWorkspace() {
     await refresh()
   }
 
+  function clearAssistantReference(attempt: AssistantAttempt) {
+    if (attempt.intent.operation === 'message' && attempt.intent.reference) {
+      const {reference} = attempt.intent
+      setAssistantReference(current => current === reference ? null : current)
+    }
+  }
+
   function finishAssistantDraft(attempt: AssistantAttempt) {
-    if (attempt.cancelled || attempt.intent.operation === 'consent' || attempt.intent.draft === undefined) return
+    if (attempt.cancelled || attempt.intent.operation === 'consent') return
+    clearAssistantReference(attempt)
+    if (attempt.intent.draft === undefined) return
     const {draft} = attempt.intent
     const key = attempt.chatId ?? ''
     setAssistantDrafts(previous => previous[key] === draft ? {...previous, [key]: ''} : previous)
@@ -340,12 +427,13 @@ export function useWorkspace() {
     setAssistantApproval(null)
   }
 
-  function cancelAssistantRequest() {
+  function cancelAssistantRequest(preserveConsent = false) {
     dismissAssistantApproval()
     const attempt = assistantRequest.current
     if (!attempt) return
     attempt.cancelled = true
-    if (attempt.granting && attempt.chatId) temporarilyDenied.current.add(attempt.chatId)
+    if (attempt.dispatch) clearAssistantReference(attempt)
+    if (!preserveConsent && attempt.granting && attempt.chatId) temporarilyDenied.current.add(attempt.chatId)
     if (!running.current) {
       if (pending.current === attempt.run) {
         pending.current = null
@@ -375,10 +463,12 @@ export function useWorkspace() {
       if (!target || !context) throw new ApiError('context_conflict', '')
       const path = `/chats/${target}/actions`
       const id = crypto.randomUUID()
+      const reference = attempt.intent.operation === 'message' ? attempt.intent.reference : null
       attempt.dispatch = assistantMutation(path, `${path}/${id}`, id, {
         operation: attempt.intent.operation,
         expected_context: context,
         ...(attempt.intent.operation === 'message' ? {message: attempt.intent.message} : {}),
+        ...(reference ? {catalogue_reference: {opportunity_id: reference.opportunity_id, filters: reference.filters}} : {}),
       })
       rememberAssistantReceipt({stage: 'dispatch', id, chatId: target})
     }
@@ -483,12 +573,12 @@ export function useWorkspace() {
     void execute(attempt.run)
   }
 
-  async function controlChat(target: string, operation: 'stop' | 'revoke') {
+  async function controlChat(target: string, operation: 'stop' | 'revoke' | 'cancel-work') {
     chatControls.current++
     setChatControlCount(chatControls.current)
     try {
-      if (operation === 'stop') await api(`/chats/${target}/stop`, json({}))
-      else await api(`/chats/${target}/consent`, json({granted: false}, 'PUT'))
+      if (operation === 'revoke') await api(`/chats/${target}/consent`, json({granted: false}, 'PUT'))
+      else await api(`/chats/${target}/${operation}`, json({}))
       if (identity.current.chatId === target) await refresh()
     } catch (failure) {
       if (identity.current.chatId === target) setAssistantError(assistantFailureMessage(failure))
@@ -521,6 +611,11 @@ export function useWorkspace() {
     })
   }
   const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
+  const canStopAssistant = Boolean(
+    (assistantRequest.current && running.current && !assistantRequest.current.cancelled) ||
+    chat?.pending.length || chat?.actions.some(a => a.state === 'pending' && ['message', 'continue'].includes(a.operation)) ||
+    (assistantReadback?.stage === 'dispatch' && assistantReadback.chatId === chatId),
+  )
   const assistantConsentRecorded = Boolean(chat?.cloud_consent)
   const assistantConsentNeedsReview = Boolean(chat?.cloud_consent && temporarilyDenied.current.has(chat.session_id))
   const assistantMayHaveConsent = Boolean(assistantConsentRecorded || assistantRequest.current?.granting ||
@@ -530,11 +625,13 @@ export function useWorkspace() {
     id && id !== chatId && draft.trim() && !chats.some(item => item.session_id === id)
   )?.[0]
   return {connection, aiSettings, saveAiSettings, applications, documents, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, busy,
-    research, researchSelection, selectResearchJob, researchAction, enqueueResearch,
-    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, consent, upload,
+    research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
+    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, cancelWork, canStopAssistant, consent, upload,
     assistantDraft: assistantDrafts[chatId ?? ''] ?? '', assistantUnlistedDraftId, setAssistantDraft,
+    assistantReference, setAssistantReference,
+    assistantApprovalReference: assistantApproval?.intent.operation === 'message' ? assistantApproval.intent.reference : null,
     sendAssistantMessage: (message: string, fromDraft = false) => {
-      if (message.trim()) startAssistant({operation: 'message', message: message.trim(), draft: fromDraft ? message : undefined})
+      if (message.trim()) startAssistant({operation: 'message', message: message.trim(), draft: fromDraft ? message : undefined, reference: assistantReference})
     },
     continueAssistant: () => {
       const draft = assistantDrafts[chatId ?? '']

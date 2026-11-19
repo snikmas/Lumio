@@ -102,10 +102,13 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
   const unexpected = []
   const failing = new Set()
   const chatSummary = {session_id: chatId, title: 'Synthetic navigation chat', route: fixtureRoute, status: 'idle'}
-  const workflow = activeJob && {workflow_id: activeJob.workflow_id, workflow_revision: activeJob.workflow_revision, label: '合成项目研究任务',
-    phase: activeJob.workflow_phase, result_application_id: null, pending_clarification: null,
-    progress: {allowed_actions: activeJob.allowed_actions, current_stage: activeJob.current_stage,
-      execution_state: activeJob.state, error_code: activeJob.error_code}}
+  let activeWorkflowId = activeJob?.workflow_id
+  const workflows = jobs.slice(0, 2).map(job => ({
+    workflow_id: job.workflow_id, workflow_revision: job.current_workflow_revision, label: '合成项目研究任务',
+    phase: job.workflow_phase, result_application_id: null, pending_clarification: null,
+    progress: {allowed_actions: job.allowed_actions, current_stage: job.current_stage,
+      execution_state: job.state, error_code: job.error_code},
+  }))
 
   function snapshot(item) {
     return {opportunity_id: item.opportunity_id, snapshot: item, current: item, note: '', revision: 1, status: 'saved', stale: false}
@@ -130,6 +133,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       if (path === '/catalogue') return ok(catalogue)
       if (path === '/catalogue/universities') return ok(universities)
       if (path === '/saved') return ok([...saved.values()])
+      if (path === '/funding-preparations') return ok([])
       if (path === '/documents') return ok([])
       if (path === '/library') return ok({entries: [], total_count: 0})
       if (path === '/profile') return ok(emptyProfile)
@@ -143,7 +147,8 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       if (path === '/chats') return ok(activeJob ? [chatSummary] : [])
       if (activeJob && path === `/chats/${chatId}`) return ok({...chatSummary, context_revision: 'synthetic-context',
         reservation: false, error_code: null, pending: [], selected_application_id: null, workflow_selection_required: false,
-        cloud_consent: false, consent_revision: 0, workflow_summary: workflow, messages: [], workflows: [workflow], preparation: null, actions: [],
+        cloud_consent: false, consent_revision: 0, workflow_summary: workflows.find(item => item.workflow_id === activeWorkflowId),
+        messages: [], workflows, preparation: null, actions: [],
       })
       if (activeJob && path === `/chats/${chatId}/research-jobs`) return ok({jobs, limit: 50, has_more: false})
       const job = jobs.find(item => path === `/chats/${chatId}/research-jobs/${item.job_id}`)
@@ -176,7 +181,8 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
         Object.assign(item, {allowed_actions: ['show'], workflow_phase: 'completed',
           current_workflow_revision: job.workflow_revision + 1, result_application_id: applicationId})
       }
-      if (workflow.workflow_id === job.workflow_id) Object.assign(workflow, {
+      activeWorkflowId = job.workflow_id
+      Object.assign(workflows.find(item => item.workflow_id === activeWorkflowId), {
         phase: job.workflow_phase, result_application_id: applicationId, workflow_revision: job.current_workflow_revision,
       })
       job.application_id = applicationId

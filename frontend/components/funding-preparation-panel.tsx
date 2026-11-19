@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
 import {checkDate, type CatalogueRequirement, type Opportunity} from '@/lib/catalogue'
-import {useCatalogueRead} from '@/lib/use-catalogue'
+import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
 import type {Workspace} from '@/lib/use-workspace'
 import {api, json, type Document} from '@/lib/workspace-api'
 import styles from './funding-preparation-panel.module.css'
@@ -30,10 +30,45 @@ type FundingRefresh = {
 }
 type FundingPreparation = {
   available: boolean
+  catalogue_present?: boolean
   record: FundingRecord | null
   source_status: 'current' | 'changed' | 'stale' | 'closed' | 'stale_last_known_closed' | 'unavailable'
   handoff_url: string | null
   refresh?: FundingRefresh
+}
+
+type FundingListItem = {
+  opportunity_id: string
+  name: string
+  intake: string | null
+  catalogue_present: boolean
+}
+
+function readFundingList() {
+  return api<FundingListItem[]>('/funding-preparations')
+}
+
+export function FundingPreparationList({workspace}: {workspace: Workspace}) {
+  const list = useCatalogueRead(readFundingList, {refreshInterval: SOURCE_STATUS_REFRESH_MS})
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  if (!list.data?.length && !list.error) return null
+  return <section className={styles.list} aria-labelledby="plan-funding-heading">
+    <h2 id="plan-funding-heading" className="section-title">资助申请准备记录</h2>
+    {list.error && <div role="alert" className="connection-notice">
+      <p>暂时无法读取最新资助准备记录。</p>
+      <button type="button" className="outline-button" onClick={() => void list.load()}>重新读取资助准备记录</button>
+    </div>}
+    <ul>{list.data?.map(item => {
+      const open = item.opportunity_id === selectedId
+      return <li key={item.opportunity_id}>
+        <button type="button" className="outline-button" aria-expanded={open} onClick={() => setSelectedId(open ? null : item.opportunity_id)}>
+          {item.name}{item.intake && ` · ${item.intake}`}
+        </button>
+        {!item.catalogue_present && <span>已从目录撤下</span>}
+        {open && <FundingPreparationPanel opportunityId={item.opportunity_id} workspace={workspace} openDetails/>}
+      </li>
+    })}</ul>
+  </section>
 }
 
 export function FundingPreparationPanel({opportunityId, workspace, openDetails = false}: {
@@ -41,8 +76,11 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
 }) {
   const path = `/funding-preparations/${opportunityId}`
   const read = useCallback(() => api<FundingPreparation>(path), [path])
-  const resource = useCatalogueRead(read)
+  const resource = useCatalogueRead(read, {refreshInterval: SOURCE_STATUS_REFRESH_MS})
   const [opened, setOpened] = useState(false)
+  const [checkingHandoff, setCheckingHandoff] = useState(false)
+  const [handoffError, setHandoffError] = useState('')
+  const headingId = useId()
   const heading = useRef<HTMLHeadingElement>(null)
   const record = resource.data?.record
   const preview = resource.data?.refresh
@@ -51,6 +89,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
   const sourceCurrent = sourceStatus === 'current'
   const actionBlocked = workspace.busy || workspace.uncertain || resource.error || resource.loading
   const blocked = actionBlocked || !sourceCurrent
+  const handoffDestination = !resource.error && !resource.loading && sourceCurrent ? resource.data?.handoff_url : null
 
   useEffect(() => {
     if (showDetails) heading.current?.focus()
@@ -62,6 +101,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
       const next = await api<FundingRecord>(path, json({...payload, action_id: actionId}, 'PUT'))
       resource.replace(current => ({
         available: current?.available ?? false, source_status: current?.source_status ?? 'unavailable',
+        catalogue_present: current?.catalogue_present,
         handoff_url: current?.handoff_url ?? null, record: next,
       }))
       if (open) setOpened(true)
@@ -99,6 +139,41 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
     if (!saved) void resource.load()
   }
 
+  async function openHandoff() {
+    if (!record || !handoffDestination || checkingHandoff) return
+    setHandoffError('')
+    // Reserve the tab within the click gesture so even a slow check can open
+    // the verified destination. An unsuccessful check closes this empty tab.
+    const popup = window.open('about:blank', '_blank')
+    if (!popup) {
+      setHandoffError('浏览器已阻止新标签页。请允许此页面打开新标签页后重试。')
+      return
+    }
+    popup.opener = null
+    setCheckingHandoff(true)
+    const query = new URLSearchParams({
+      funding_preparation_id: record.funding_preparation_id, expected_revision: String(record.revision),
+    })
+    try {
+      const {handoff_url: destination} = await api<{handoff_url: string}>(`${path}/handoff?${query}`)
+      const url = new URL(destination)
+      if (url.protocol !== 'https:' || destination !== handoffDestination) throw new Error()
+      if (!popup.closed) {
+        const link = popup.document.createElement('a')
+        link.href = url.href
+        link.rel = 'noreferrer'
+        popup.document.body.append(link)
+        link.click()
+      }
+    } catch {
+      popup.close()
+      setHandoffError('暂时无法确认当前申请入口。请核对最新的来源和截止时间。')
+      void resource.load()
+    } finally {
+      setCheckingHandoff(false)
+    }
+  }
+
   if (resource.error && !record) return <section role="alert">
     <p>暂时无法读取资助准备记录。</p>
     <button className="outline-button" onClick={() => void resource.load()}>重新读取</button>
@@ -109,9 +184,10 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
   const requirements = record?.snapshot.catalogue.requirements ?? []
   const documentRequirements = requirements.filter(item => item.document_kind !== null)
   const localOriginals = workspace.documents.filter(document => 'mode' in document && document.mode === 'local')
-  return <section aria-labelledby="funding-preparation-heading" className={styles.panel}>
-    <h3 id="funding-preparation-heading" ref={heading} tabIndex={-1}>资助申请准备</h3>
+  return <section aria-labelledby={headingId} className={styles.panel}>
+    <h3 id={headingId} ref={heading} tabIndex={-1}>资助申请准备</h3>
     {!sourceCurrent && <div className="connection-notice" role="alert">
+      {record && resource.data?.catalogue_present === false && <p>此资助已从当前目录撤下。</p>}
       <p>{sourceStatus === 'changed' ? '当前来源、申请入口或适用范围已变化。以下保留的是原准备记录，勾选不代表已复核新要求。'
         : sourceStatus === 'stale' ? '来源核对已过期，请先重新核对当期官方要求。'
         : sourceStatus === 'stale_last_known_closed' ? '上次记录的截止日期已过，请到官网核实当前申请状态。'
@@ -142,7 +218,11 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
       </fieldset>
       <p>{record.snapshot.catalogue.application_method}</p>
       <p>请先在官网核对当期开放状态，再通过官方入口自行申请。</p>
-      {!resource.error && !resource.loading && sourceCurrent && resource.data?.handoff_url && <a className="outline-button" href={resource.data.handoff_url} target="_blank" rel="noreferrer">打开官方申请公告（新标签页）</a>}
+      {handoffDestination &&
+        <button className="outline-button" type="button" disabled={checkingHandoff}
+          onClick={() => void openHandoff()}>打开官方申请公告（新标签页）</button>}
+      {checkingHandoff && <p role="status">正在核对当前申请入口…</p>}
+      {handoffError && <p role="alert">{handoffError}</p>}
       {record.history?.length ? <details className={styles.history}>
         <summary>查看以前的准备记录（{record.history.length}）</summary>
         {[...record.history].reverse().map(entry => <details key={entry.revision}>

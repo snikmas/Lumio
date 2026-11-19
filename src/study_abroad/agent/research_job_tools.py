@@ -20,6 +20,11 @@ def build_research_job_tools(runtime):
             if not callable(permission):
                 raise ChatError("session_required", "A current chat permission check is required.")
             permission()
+            if action in {"save", "retry"}:
+                raise ChatError(
+                    "research_review_required",
+                    "Open this research job and use its reviewed Save or Retry control.",
+                )
             return BrowserResearchJobs(runtime).perform(
                 context["thread_id"],
                 {
@@ -41,10 +46,10 @@ def build_research_job_tools(runtime):
             "returns queued, never an application save. request requires explicit source/intake or "
             "provisional choice; opportunity_id binds a catalogue programme. Saved rechecks "
             "also require expected_application_version. list/show read retained progress without "
-            "research. job_id and expected_attempt are required for cancel/retry/answer/save. "
+            "research. job_id and expected_attempt are required for cancel and answer. "
             "Answer needs workflow_revision, question_revision and answer; it returns a "
-            "new queued continuation job on the same workflow. Save requires workflow_revision and "
-            "result_ref from the reviewed completed preview; save ONLY on user request. "
+            "new queued continuation job on the same workflow. For save or retry, show the exact "
+            "job and direct the applicant to its local review controls. "
             "Preserve origin chat/model/policy, unknowns and coverage. Never auto-retry quota, "
             "balance or auth failures. Synchronous tools remain only for legacy tasks.",
         )

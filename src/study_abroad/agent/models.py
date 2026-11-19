@@ -76,6 +76,14 @@ class SubscriptionChatModel(BaseChatModel):
                 ),
                 {},
             ),
+            "catalogue_reference": next(
+                (
+                    m.additional_kwargs.get("catalogue_reference")
+                    for m in messages
+                    if isinstance(m, SystemMessage)
+                ),
+                None,
+            ),
             "messages": [
                 {
                     "role": m.type,
@@ -306,7 +314,15 @@ class FixtureChatModel(BaseChatModel):
             prompt = next(
                 (m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), ""
             )
-            if isinstance(prompt, str) and prompt.strip() in self._starter_commands:
+            if latest.name == "get_catalogue_detail" and result.get("ok"):
+                record = result["data"]["record"]
+                requirements = (record.get("catalogue") or {}).get("requirements", [])
+                answer = "[离线体验] " + record["name"]
+                if requirements:
+                    answer += "\n" + "\n".join(item["text"] for item in requirements)
+                else:
+                    answer += "\n当前目录没有核对过的具体要求。请查看来源与适用范围。"
+            elif isinstance(prompt, str) and prompt.strip() in self._starter_commands:
                 answer = self._starter_result(latest.name, result)
             elif not result.get("ok"):
                 answer = f"[fixture] Tool failed: {result['error']['code']}."
@@ -349,10 +365,15 @@ class FixtureChatModel(BaseChatModel):
                 "你好，我是小渡。这里是离线体验，不会调用云端模型或查询最新招生信息。"
                 "输入「查看已保存的申请」可以看看本机记录。第一次选校，可以先去探索页面，打开大学，再查看感兴趣的项目。"
             )
+            reference = messages[0].additional_kwargs.get("catalogue_reference")
             task_decision = (
-                self._task_decision(messages, text) if self.durable_preparation else None
+                self._task_decision(messages, text)
+                if self.durable_preparation and not reference
+                else None
             )
-            if task_decision is not None:
+            if reference:
+                call = ("get_catalogue_detail", {"opportunity_id": reference["opportunity_id"]})
+            elif task_decision is not None:
                 call, task_answer = task_decision
                 if task_answer:
                     answer = task_answer

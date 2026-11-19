@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState, type SyntheticEvent} from 'react'
 import {ChevronDown, LayoutPanelLeft, MessageSquare, RefreshCw, ShieldCheck} from 'lucide-react'
 import './workspace-settings.css'
 import type {Workspace} from '@/lib/use-workspace'
@@ -19,6 +19,9 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
 }) {
   const [selectedRoute, setSelectedRoute] = useState(() => w.aiSettings?.route ?? '')
   const [savedNotice, setSavedNotice] = useState('')
+  const appearancePanel = useRef<HTMLElement>(null)
+  const retryButton = useRef<HTMLButtonElement>(null)
+  const [artworkFailed, setArtworkFailed] = useState(false)
   useEffect(() => {
     setSelectedRoute(w.aiSettings?.route ?? '')
   }, [w.aiSettings?.version, w.aiSettings?.route])
@@ -33,6 +36,29 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   const chatRoute = w.chat?.route ?? w.chats.find(chat => chat.session_id === w.chatId)?.route
   const currentChoice = modelChoice(w.aiSettings, chatRoute)
   const blocked = w.busy || w.uncertain
+
+  function updateArtwork(event: SyntheticEvent<HTMLElement>) {
+    const image = event.target
+    if (!(image instanceof HTMLImageElement)) return
+    image.toggleAttribute('data-load-failed', event.type === 'error')
+    const failed = Boolean(event.currentTarget.querySelector('img[data-load-failed]'))
+    if (!failed && retryButton.current && document.activeElement === retryButton.current) {
+      event.currentTarget.querySelector<HTMLInputElement>('input:checked')?.focus({preventScroll: true})
+    }
+    setArtworkFailed(failed)
+  }
+
+  function retryArtwork() {
+    for (const image of appearancePanel.current?.querySelectorAll<HTMLImageElement>('img[data-load-failed]') ?? []) {
+      const source = image.getAttribute('src')
+      if (source) image.src = source
+    }
+  }
+
+  function refreshSettings() {
+    retryArtwork()
+    void w.refresh()
+  }
 
   function chooseRoute(route: string) {
     setSelectedRoute(route)
@@ -60,7 +86,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       <section className="settings-section settings-models" aria-labelledby="settings-models">
         <div className="settings-title-row">
           <h2 id="settings-models">模型与连接</h2>
-          <button className="settings-text-button" onClick={() => void w.refresh()} aria-label="刷新连接与记录"><RefreshCw aria-hidden="true"/>刷新连接</button>
+          <button className="settings-text-button" onClick={refreshSettings} aria-label="刷新连接与记录"><RefreshCw aria-hidden="true"/>刷新连接</button>
         </div>
         {!w.aiSettings ? <p role="status">{w.error ? '暂时无法读取模型设置。' : '正在读取模型设置…'}</p> : <>
           <div className="settings-default">
@@ -115,8 +141,10 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         </>}
       </section>
 
-      <section className="settings-section settings-appearance" aria-labelledby="settings-appearance">
+      <section ref={appearancePanel} className="settings-section settings-appearance" aria-labelledby="settings-appearance"
+        onLoadCapture={updateArtwork} onErrorCapture={updateArtwork}>
         <div className="avatar-studio">
+          <img className="avatar-studio-backdrop" src="/illustrations/campus-autumn-background.webp" alt=""/>
           <div className="avatar-studio-copy">
             <h2 id="settings-appearance">助手外观</h2>
             <p>{ASSISTANT_NAME}</p>
@@ -127,6 +155,10 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         <fieldset className="avatar-picker" aria-describedby="avatar-description">
           <legend className="sr-only">助手形象</legend>
           <p id="avatar-description">选择{ASSISTANT_NAME}在此浏览器中的形象。</p>
+          {artworkFailed && <div className="artwork-recovery">
+            <span role="status">部分外观图片未能加载。</span>
+            <button ref={retryButton} className="settings-text-button" onClick={retryArtwork}>重试图片</button>
+          </div>}
           <div className="avatar-options">{ASSISTANT_AVATARS.map(option => <label className="avatar-option" key={option.id}>
             <input type="radio" name="assistant-avatar" value={option.id} checked={appearance.avatar === option.id} onChange={() => appearance.selectAvatar(option.id)}/>
             <CompanionArt avatar={option.id} variant="welcome" className="avatar-choice-art"/>

@@ -8,7 +8,7 @@ const storageKey = 'jingdong-assistant-avatar-v1'
 let browser
 before(async () => {browser = await chromium.launch({headless: true})})
 after(async () => {await browser?.close()})
-async function run(fn, options = {}) {
+async function run(fn, options = {}, beforeOpen) {
   const context = await browser.newContext({viewport: {width: 1440, height: 1000}, ...options})
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
@@ -17,11 +17,26 @@ async function run(fn, options = {}) {
   try {
     const bootstrap = (await (await context.request.get(`${origin}/api/bootstrap`)).json()).data
     assert.equal(bootstrap.mode, 'fixture', 'never run against a live workspace')
+    if (beforeOpen) await beforeOpen(page)
     await page.goto(origin)
     await page.getByText('离线样例', {exact: true}).waitFor()
     await fn(page, context)
     assert.deepEqual(errors, [])
   } finally {await context.close()}
+}
+const settingsArtwork = {
+  'girl-02': '/avatars/girl-02.png',
+  'girl-01': '/avatars/girl-01-v2.webp',
+  'boy-01': '/avatars/boy-01.png',
+  'boy-02': '/avatars/boy-02.webp',
+}
+const studioBackdrop = '/illustrations/campus-autumn-background.webp'
+async function checkDefaultArtwork(page) {
+  await imageSource(page, '.studio-character img', settingsArtwork['girl-02'])
+  await imageSource(page, '.avatar-studio-backdrop', studioBackdrop)
+  for (const [id, source] of Object.entries(settingsArtwork)) {
+    await imageSource(page, `.avatar-option:has(input[value="${id}"]) img`, source)
+  }
 }
 async function settings(page) {
   const mobileMenu = page.getByRole('button', {name: '切换侧栏'})
@@ -58,8 +73,7 @@ test('知渡 and 小渡 defaults, keyboard selection, all identity surfaces, per
   await imageSource(page, '.home-hero-avatar', '/avatars/girl-02-hero.webp')
   await settings(page)
   assert.deepEqual(await page.locator('input[name="assistant-avatar"]').evaluateAll(options => options.map(option => option.value)), ['girl-02', 'girl-01', 'boy-01', 'boy-02'])
-  await imageSource(page, '.avatar-option:has(input[value="girl-01"]) img', '/avatars/girl-01-v2.webp')
-  await imageSource(page, '.avatar-option:has(input[value="boy-02"]) img', '/avatars/boy-02.webp')
+  await checkDefaultArtwork(page)
   assert.equal(await choice(page, '红发相机女孩').isChecked(), true)
   await choice(page, '红发相机女孩').focus()
   await choice(page, '红发相机女孩').press('ArrowRight')
@@ -97,6 +111,33 @@ test('知渡 and 小渡 defaults, keyboard selection, all identity surfaces, per
   await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
   await imageSource(page, '.home-hero-avatar', '/avatars/girl-02-hero.webp')
 }))
+
+test('Settings artwork recovers after interrupted requests without leaving the page', {timeout: 60000}, async () => {
+  const unavailable = new Set([...Object.values(settingsArtwork), studioBackdrop])
+  await run(async page => {
+    await settings(page)
+    const retry = page.getByRole('button', {name: '重试图片'})
+    await retry.waitFor()
+    await page.waitForFunction(() => {
+      const images = [...document.querySelectorAll('.settings-appearance img')]
+      return images.length === 6 && images.every(img => img.complete && img.naturalWidth === 0)
+    })
+
+    unavailable.delete(settingsArtwork['girl-02'])
+    await page.getByRole('button', {name: '刷新连接与记录'}).click()
+    await imageSource(page, '.studio-character img', settingsArtwork['girl-02'])
+    assert.equal(await retry.isVisible(), true)
+
+    unavailable.clear()
+    await retry.focus()
+    await retry.press('Enter')
+    await checkDefaultArtwork(page)
+    await retry.waitFor({state: 'hidden'})
+    assert.equal(await choice(page, '红发相机女孩').evaluate(el => document.activeElement === el && el.checked), true)
+  }, {}, async page => {
+    await page.route(url => unavailable.has(url.pathname), route => route.abort('connectionrefused'))
+  })
+})
 
 test('avatar changes preserve chat, target, draft, consent, provider, profile and documents without API writes', {timeout: 60000}, async () => run(async page => {
   const chat = await api(page, '/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic avatar isolation'})

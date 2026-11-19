@@ -448,6 +448,20 @@ def test_offline_greeting_explains_limits_and_starting_flow_without_actions(tmp_
     assert service.applications.list() == []
 
 
+def test_offline_first_time_planning_question_offers_local_next_steps(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    greeting = service.send(identifier, "hi")["messages"][-1]["data"]["content"]
+    view = service.send(identifier, "我第一次准备申请国外硕士，还没选国家，应该先做什么？")
+    assert [message["type"] for message in view["messages"]] == ["human", "ai", "human", "ai"]
+    reply = view["messages"][-1]["data"]["content"]
+    assert reply != greeting
+    assert "离线体验暂时无法回答" in reply
+    assert "项目与资助" in reply
+    assert "按目标学位和学科筛选本地项目" in reply
+    assert service.applications.list() == []
+
+
 def test_chinese_offline_starters_use_existing_tools_and_preserve_selection(tmp_path):
     service = runtime(tmp_path)
     identifier = service.create()["session_id"]

@@ -346,9 +346,24 @@ class FixtureChatModel(BaseChatModel):
             verb, _, rest = text.partition(" ")
             verb = verb.casefold()
             answer = (
-                "你好，我是小渡。这里是离线体验，不会调用云端模型或查询最新招生信息。"
-                "输入「查看已保存的申请」可以看看本机记录。第一次选校，可以先去探索页面，打开大学，再查看感兴趣的项目。"
+                "离线体验暂时无法回答这类留学规划问题。"
+                "可以先到探索页面，打开「项目与资助」，按目标学位和学科筛选本地项目，"
+                "再打开感兴趣的项目核对申请要求。已有申请可以输入「查看已保存的申请」。"
             )
+            if verb == "help" or prompt.casefold().rstrip(" .!！?？。") in {
+                "hi",
+                "hello",
+                "hey",
+                "你好",
+                "您好",
+                "嗨",
+                "i want help",
+            }:
+                answer = (
+                    "你好，我是小渡。这里是离线体验，不会调用云端模型或查询最新招生信息。"
+                    "输入「查看已保存的申请」可以看看本机记录。"
+                    "第一次选校，可以先去探索页面，打开大学，再查看感兴趣的项目。"
+                )
             task_decision = (
                 self._task_decision(messages, text) if self.durable_preparation else None
             )

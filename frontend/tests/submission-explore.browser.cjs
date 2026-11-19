@@ -83,13 +83,9 @@ async function exactFocus(locator) {
 
 test('EXP-01 identifies course pages, genuine directories, shared URLs and indexed award gaps', options, async () => run(async (page, context) => {
   const universities = await data(context, '/catalogue/universities')
-  const home = page.getByRole('region', {name: '近期来源核查'})
-  for (const name of ['University of Oxford', 'University of Cambridge']) {
-    const university = universities.find(item => item.name === name)
-    const source = home.locator(`a[href="${university.programme_directory_url}"]`)
-    await source.waitFor()
-    assert.match(await source.textContent(), /官方课程页面/)
-  }
+  const map = page.getByRole('region', {name: '留学目的地地图'})
+  await map.getByText(/^收录 [1-9]\d* 所大学/).waitFor()
+  assert.equal(await page.getByRole('region', {name: '近期来源核查'}).count(), 0)
 
   await nav(page, '探索')
   const deakin = universities.find(item => item.name === 'Deakin University')

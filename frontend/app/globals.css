@@ -314,13 +314,6 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 .destination-country-grid button[aria-current=true] { border-color: #8eae97; background: #eaf0e8; font-weight: 600; }
 .destination-country-grid small { font-size: 12px; white-space: nowrap; color: var(--home-meta); }
 
-.home-source-checks { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; padding: 12px 0 0; border-top: 1px solid var(--home-line); }
-.home-source-checks h2 { margin: 0; font-size: 17px; font-weight: 700; }
-.home-source-checks time { color: var(--home-meta); font-size: 14px; }
-.home-source-checks ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
-.home-source-checks a { display: inline-block; min-height: 44px; padding: 10px 0; color: var(--home-green); font-size: 14px; font-weight: 600; }
-.home-source-checks a svg { display: inline-block; vertical-align: middle; }
-.home-source-checks a:hover { text-decoration: underline; }
 
 @container home (max-width:680px) {
   .home-hero { min-height: 210px; }

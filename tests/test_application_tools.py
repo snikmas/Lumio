@@ -79,6 +79,8 @@ def test_list_returns_compact_summaries_and_explicit_page_counts(database):
     assert [item["application_id"] for item in page["applications"]] == list(map(str, ids[:2]))
     summary = page["applications"][1]
     assert set(summary) == {
+        "institution_zh",
+        "programme_zh",
         "application_id",
         "version",
         "target",

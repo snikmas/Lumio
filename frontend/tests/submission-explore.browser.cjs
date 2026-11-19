@@ -5,11 +5,12 @@ const {chromium} = require('playwright')
 
 const origin = process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 65000}
-const button = (scope, name) => scope.getByRole('button', {name, exact: true})
+const {bilingual, names} = require('./academic-labels.cjs')
+const button = (scope, name) => scope.getByRole('button', {name: bilingual(name), exact: true})
 const search = page => page.getByRole('textbox', {name: '搜索大学、项目、学科或资助', exact: true})
 const detail = page => page.locator('.opportunity-detail')
 const programmeRow = (page, title) => page.locator('.opportunity-row').filter({has: button(page, title)})
-const universityCard = (page, title) => page.locator('.university-card').filter({has: page.getByRole('heading', {name: title, exact: true})})
+const universityCard = (page, title) => page.locator('.university-card').filter({has: page.getByRole('heading', {name: names[title] || title, exact: true})})
 const compare = page => page.getByRole('region', {name: '项目对比', exact: true})
 const comparisonRow = (page, label) => compare(page).getByRole('row').filter({has: page.getByRole('rowheader', {name: label, exact: true})})
 
@@ -69,7 +70,7 @@ async function programmes(page) {
 async function openProgramme(page, title, query = title) {
   await search(page).fill(query)
   await button(programmeRow(page, title), '查看详情').click()
-  await detail(page).getByRole('heading', {name: title, exact: true}).waitFor()
+  await detail(page).getByRole('heading', {name: bilingual(title), exact: true}).waitFor()
 }
 
 async function chooseComparison(page, title, query = title) {
@@ -126,8 +127,8 @@ test('EXP-02 compares sourced IELTS thresholds and an unknown with a separate pe
   const row = comparisonRow(page, '语言要求')
   const southampton = row.getByRole('cell').nth(0)
   await southampton.getByText(/overall 7\.0; reading\/listening\/speaking 7\.0; writing 6\.5/).waitFor()
-  const programmeHeaders = compare(page).getByRole('columnheader').getByRole('button', {name: /^(Nursing \(Adult\) BSc|Bachelor of Nursing)$/})
-  assert.deepEqual(await programmeHeaders.allTextContents(), ['Nursing (Adult) BSc', 'Bachelor of Nursing'])
+  const programmeHeaders = compare(page).getByRole('columnheader').getByRole('button', {name: /（(?:Nursing \(Adult\) BSc|Bachelor of Nursing)）$/})
+  assert.deepEqual(await programmeHeaders.allTextContents(), ['Nursing (Adult) BSc', 'Bachelor of Nursing'].map(bilingual))
   const evidence = southampton.locator('summary')
   await evidence.press('Enter')
   assert.match(await evidence.textContent(), /核对日期 \d{4}-\d{2}-\d{2}/)
@@ -238,13 +239,13 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
   await programme.focus()
   const universityScroll = await page.evaluate(() => scrollY)
   await programme.press('Enter')
-  await detail(page).getByRole('heading', {name: msc, exact: true}).waitFor()
-  const funding = detail(page).getByRole('button', {name: /^Manchester Alumni Loyalty Discount ·/})
+  await detail(page).getByRole('heading', {name: bilingual(msc), exact: true}).waitFor()
+  const funding = detail(page).getByRole('button', {name: /Manchester Alumni Loyalty Discount） ·/})
   await funding.focus()
   const programmeScroll = await page.evaluate(() => scrollY)
   assert(programmeScroll > 0)
   await funding.press('Enter')
-  await detail(page).getByRole('heading', {name: award, exact: true}).waitFor()
+  await detail(page).getByRole('heading', {name: bilingual(award), exact: true}).waitFor()
   await button(page, '返回项目').press('Enter')
   await funding.waitFor()
   await exactFocus(funding)
@@ -256,7 +257,7 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
 
   const directAward = button(page, award)
   await directAward.press('Enter')
-  await detail(page).getByRole('heading', {name: award, exact: true}).waitFor()
+  await detail(page).getByRole('heading', {name: bilingual(award), exact: true}).waitFor()
   assert.equal(await button(page, '返回项目').count(), 0)
   await button(page, '返回大学').press('Enter')
   await exactFocus(directAward)

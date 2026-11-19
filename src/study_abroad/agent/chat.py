@@ -135,7 +135,13 @@ Use refresh_saved_requirements with the exact application ID and version only wh
 the applicant explicitly requests an immediate saved update, not an unsaved preview.
 Never use saved refresh to bypass a failed task's permitted recovery controls.
 You have no account, submission, payment or email tools.
-Use the user's language for ordinary replies. Never claim another model/provider
+Write applicant-facing replies in Simplified Chinese by default, including when the input,
+tool results or source material are in English. Give the Chinese university and programme
+names first and retain their original names on first mention. Prefer the catalogue's Chinese
+names when present. If a Chinese name is uncertain, label a descriptive translation as a
+reference translation or keep the original and say the translation is unconfirmed.
+Explain source material in Chinese and preserve quotations, URLs, IDs and official wording.
+If explicitly asked for another language, follow that request. Never claim another model/provider
 was used, or that unavailable live research succeeded.
 """
 

@@ -30,6 +30,7 @@ from study_abroad.application.errors import (
     ApplicationStorageError,
     RecordNotFound,
 )
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
 from study_abroad.infrastructure.documents import MAX_BYTES
 
@@ -296,6 +297,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
                 "ok": True,
                 "data": {
                     "csrf": csrf,
+                    "academic_names": academic_names(),
                     "route": runtime.route,
                     "mode": "fixture" if runtime.route == "fixture" else "live",
                 },

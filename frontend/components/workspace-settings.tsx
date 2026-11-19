@@ -1,7 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
-import {ChevronDown, LayoutPanelLeft, MessageSquare, RefreshCw, ShieldCheck} from 'lucide-react'
+import {ChevronDown, Cloud, Cpu, Laptop, LayoutPanelLeft, MessageSquare, RefreshCw, ShieldCheck} from 'lucide-react'
 import './workspace-settings.css'
 import type {Workspace} from '@/lib/use-workspace'
 import {modelChoice, reasoningLabel} from '@/lib/workspace-api'
@@ -38,10 +38,6 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   const choices = w.aiSettings?.choices ?? []
   const selected = modelChoice(w.aiSettings, selectedRoute)
   const providers = [...new Map(choices.map(choice => [choice.provider, choice.provider_label]))]
-  const selectableProviders = new Set(choices.filter(choice => choice.selectable).map(choice => choice.provider))
-  const providerChoices = choices.filter(choice => choice.provider === selected?.provider)
-  const unavailable = choices.filter(choice => !choice.selectable)
-  const savedChoice = modelChoice(w.aiSettings, w.aiSettings?.route)
   const chatRoute = w.chat?.route ?? w.chats.find(chat => chat.session_id === w.chatId)?.route
   const currentChoice = modelChoice(w.aiSettings, chatRoute)
   const blocked = w.busy || w.uncertain
@@ -88,52 +84,47 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
           <button className="settings-text-button" onClick={() => void w.refresh()} aria-label="刷新连接与记录"><RefreshCw aria-hidden="true"/>刷新连接</button>
         </div>
         {!w.aiSettings ? <p role="status">{w.error ? '暂时无法读取模型设置。' : '正在读取模型设置…'}</p> : <>
-          <div className="settings-default">
-            <span>新对话默认模型</span>
-            <strong>{savedChoice?.model_label ?? w.aiSettings.route}</strong>
-            {savedChoice && <small>{savedChoice.provider_label}</small>}
-          </div>
-          <fieldset className="provider-picker">
-            <legend>提供方</legend>
-            <div className="provider-options">
-              {providers.map(([provider, label]) => {
-                const available = selectableProviders.has(provider)
-                return <label key={provider} className="provider-option">
-                  <input type="radio" name="ai-provider" value={provider} checked={selected?.provider === provider}
-                    disabled={blocked || !available} onChange={() => {
-                      const choice = choices.find(item => item.provider === provider && item.selectable)
-                      if (choice) chooseRoute(choice.route)
-                    }}/>
-                  <span>{label}</span><small>{available ? '已配置' : '未配置'}</small>
-                </label>
-              })}
-            </div>
-          </fieldset>
-          {unavailable.length > 0 && <div className="settings-connection-help">
-            <p>标为“未配置”的提供方暂不可用。刷新可重新检查当前连接，连接步骤见下方。</p>
-            <details className="settings-details">
-              <summary>查看连接步骤与不可用原因</summary>
-              <p>ChatGPT 订阅：在运行此工作台的电脑上安装 Codex CLI，通过其登录流程连接账号，再以在线模式启动工作台。账号权限和可用额度会在调用时核对。</p>
-              {unavailable.map(choice => <p key={choice.route}>{choice.provider_label} · {choice.model_label}：{choice.reason}</p>)}
-              <p>连接设置不会更改已有对话的模型，也不会自动授予云端处理权限。</p>
-            </details>
-          </div>}
           <div className="settings-model-fields">
-            <label htmlFor="ai-model">模型
-              <span className="settings-select"><select id="ai-model" value={selected?.route ?? ''} disabled={blocked || !selected} onChange={event => chooseRoute(event.target.value)}>
-                {!selected && <option value="" disabled>请选择模型</option>}
-                {providerChoices.map(choice => <option key={choice.route} value={choice.route} disabled={!choice.selectable}>
-                  {choice.model_label}{!choice.selectable && ' · 未配置'}
-                </option>)}
-              </select><ChevronDown aria-hidden="true"/></span>
-            </label>
-            {selected && <div><span>推理强度</span><strong>{reasoningLabel(selected.reasoning)}{selected.reasoning === 'high' && '（固定）'}</strong></div>}
+            <label htmlFor="ai-model">新对话默认模型</label>
+            <span className="settings-select"><select id="ai-model" aria-describedby="model-scope" value={selected?.route ?? ''} disabled={blocked || !choices.some(choice => choice.selectable)} onChange={event => chooseRoute(event.target.value)}>
+              {!selected && <option value="" disabled>请选择模型</option>}
+              {providers.map(([provider, name]) => {
+                const models = choices.filter(choice => choice.provider === provider && (choice.selectable || choice.route === selectedRoute))
+                return models.length > 0 && <optgroup key={provider} label={name}>{models.map(choice =>
+                  <option key={choice.route} value={choice.route} disabled={!choice.selectable}>
+                    {choice.model_label}{!choice.selectable && '（当前不可用）'}
+                  </option>)}</optgroup>
+              })}
+            </select><ChevronDown aria-hidden="true"/></span>
+            <p id="model-scope" className="settings-help">用于之后创建的对话。已有对话继续使用原模型。</p>
+            {selected?.reasoning === 'high' && <p className="settings-model-meta">推理强度 · {reasoningLabel(selected.reasoning)}（固定）</p>}
           </div>
-          {selected && <p className="settings-help">{selected.reason}</p>}
           <div className="settings-save">
             <button className="primary-button" disabled={blocked || !selected?.selectable || !defaultChanged} onClick={() => void saveDefault()}>保存默认模型</button>
             {defaultChanged && <button className="settings-text-button" disabled={blocked} onClick={() => chooseRoute(w.aiSettings!.route)}>放弃更改</button>}
             <span role="status">{savedNotice || (defaultChanged ? '有未保存的更改' : selected?.selectable ? '已是默认设置' : '')}</span>
+          </div>
+          <div className="provider-list" role="group" aria-labelledby="provider-list-title">
+            <h3 id="provider-list-title">模型提供方</h3>
+            {providers.map(([provider, name]) => {
+              const models = choices.filter(choice => choice.provider === provider)
+              const available = models.some(choice => choice.selectable)
+              const local = provider === 'fixture'
+              const Icon = local ? Laptop : provider === 'chatgpt-subscription' ? Cloud : Cpu
+              const mode = local ? '本机运行' : provider === 'chatgpt-subscription' ? '订阅账号 · Codex CLI' : 'API 服务'
+              return <details key={provider} className="provider-connection">
+                <summary>
+                  <span className="provider-icon"><Icon aria-hidden="true"/></span>
+                  <span className="provider-identity"><strong>{name}</strong><small>{mode}</small></span>
+                  <span className="connection-state" data-available={available}>{available ? '已配置' : '未配置'}</span>
+                  <ChevronDown className="provider-chevron" aria-hidden="true"/>
+                </summary>
+                <div className="provider-guidance">
+                  <p>{models.map(choice => choice.model_label).join('、')}</p>
+                  {[...new Set(models.map(choice => choice.reason))].map(reason => <p key={reason}>{reason}</p>)}
+                </div>
+              </details>
+            })}
           </div>
           {chatRoute && <div className="settings-chat" role="group" aria-labelledby="settings-current-chat">
             <div>

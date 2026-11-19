@@ -19,6 +19,7 @@ from study_abroad.application.catalogue_matching import (
 )
 from study_abroad.application.discovery import BOOKMARK_FIELDS
 from study_abroad.application.funding_preparation import FundingPreparationService
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
 
 
@@ -76,6 +77,8 @@ def build_catalogue_tools(workspace, discovery):
                 "university_id": str(item.university_id) if item.university_id else None,
                 "kind": item.kind,
                 "name": item.name,
+                "name_zh": academic_names().get(item.name),
+                "institution_zh": academic_names().get(item.target.institution),
                 "mode": item.mode,
                 "target": item.target.model_dump(
                     mode="json",
@@ -108,7 +111,11 @@ def build_catalogue_tools(workspace, discovery):
 
     def detail(item):
         return {
-            "record": item.model_dump(mode="json", exclude=BOOKMARK_FIELDS),
+            "record": {
+                **item.model_dump(mode="json", exclude=BOOKMARK_FIELDS),
+                "name_zh": academic_names().get(item.name),
+                "institution_zh": academic_names().get(item.target.institution),
+            },
             "stale": discovery.stale(item),
             "preparation": discovery.preparation_capability(item.opportunity_id),
             "coverage": "Only indexed records and their evidenced scope are covered. "

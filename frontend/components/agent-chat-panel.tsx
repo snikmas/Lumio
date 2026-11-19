@@ -1,5 +1,6 @@
 'use client'
 
+import {useApplicationLabel, useWorkflowLabel, AcademicName} from '@/lib/academic-names'
 import {useEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
 import {ArrowUp, ChevronDown, CircleHelp, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
@@ -9,7 +10,7 @@ import PreferenceReceipt, {preferenceProposal, preferenceToolDetails} from './pr
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
 import {assistantHistoryLabel, assistantHistoryPreview} from '@/lib/assistant-history'
-import {applicationLabel, selectedAwardName} from '@/lib/application-label'
+import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {Workspace} from '@/lib/use-workspace'
@@ -30,6 +31,8 @@ type Props = {
 const preferenceReplies = {cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'}
 
 export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
+  const applicationLabel = useApplicationLabel()
+  const workflowLabel = useWorkflowLabel()
   const {width, compact, maxWidth, setWidth} = layout
   const [resizing, setResizing] = useState(false)
   const [changingTarget, setChangingTarget] = useState(false)
@@ -62,7 +65,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const showRevoke = (showCancelWork || w.uncertain) && w.assistantMayHaveConsent && route !== 'fixture'
   const targetLabel = w.chat?.workflow_selection_required
     ? '请明确选择准备任务'
-    : task?.label || selectedLabel || '通用咨询'
+    : workflowLabel(task?.label) || selectedLabel || '通用咨询'
   const savedId = task?.result_application_id || w.chat?.preparation?.data?.application_id
   const chatFailure = w.chat?.error_code
   const error = w.assistantError || w.error || assistantRecoveryMessage(chatFailure)
@@ -212,7 +215,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           <p>{task || selected ? '浏览其他学校不会切换已选任务或申请。' : '可以聊选校与申请规划。要处理具体申请，请先明确选择目标。'}</p>
           {(task || w.chat?.workflow_selection_required) && selectedLabel && <p>已选申请 · {selectedLabel}</p>}
           {w.assistantReference && <div className="assistant-read-scope" aria-label="本次提问的目录参考">
-            <span><small>本次提问的目录参考 · 只读</small><strong>{w.assistantReference.label}</strong></span>
+            <span><small>本次提问的目录参考 · 只读</small><strong><AcademicName value={w.assistantReference.label}/></strong></span>
             <button type="button" disabled={approvalOpen || w.busy || w.uncertain} onClick={() => w.setAssistantReference(null)}>移除参考</button>
           </div>}
         </div>
@@ -234,7 +237,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           <label htmlFor="assistant-target-select">选择工作目标</label>
           <select id="assistant-target-select" value="" onChange={event => void changeTarget(event.target.value)} disabled={w.busy || w.uncertain || w.pendingTurn || w.chatControlBusy || w.assistantReadbackRequired}>
             <option value="">请选择项目或准备任务</option>
-            {w.chat?.workflows.length ? <optgroup label="已保留的准备任务">{w.chat.workflows.map(item => <option key={item.workflow_id} value={`workflow:${item.workflow_id}`}>{item.label}</option>)}</optgroup> : null}
+            {w.chat?.workflows.length ? <optgroup label="已保留的准备任务">{w.chat.workflows.map(item => <option key={item.workflow_id} value={`workflow:${item.workflow_id}`}>{workflowLabel(item.label)}</option>)}</optgroup> : null}
             {w.applications.length ? <optgroup label="已保存的申请">{w.applications.map(app => <option key={app.application_id} value={`application:${app.application_id}`}>
               {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
             </option>)}</optgroup> : null}
@@ -277,7 +280,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           if (item.role === 'tool') return null
           if (item.preference_reply === 'proposal' && i > 0 && preferenceProposal(messages[i - 1])) return null
           const localizedReply = item.preference_reply && item.preference_reply !== 'proposal' && preferenceReplies[item.preference_reply]
-          const display = localizedReply || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
+          const display = localizedReply || item.display_text || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
             ? '确认保存偏好变更' : item.role === 'human' && item.text === 'cancel preference change' ? '暂不保存偏好变更' : item.text
           )
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
@@ -287,6 +290,9 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               ? <AssistantReply text={display} citations={item.citations}/>
               : <p>{display}</p>}
               {item.role === 'ai' && <>
+                {item.display_text && <details className={styles.diagnostics}>
+                  <summary>查看原始回复</summary><p>{item.text}</p>
+                </details>}
                 <AnswerCitations citations={item.citations}/>
                 {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>打开此回复中的研究</button>}
               </>}
@@ -315,7 +321,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               <dt>当前状态</dt><dd>{w.busy ? '正在处理请求' : w.pendingTurn ? '有未完成的工作，等待明确继续' : w.chat?.status === 'stopped' ? '工作已停止，记录已保留' : error ? '需要检查连接或保留记录' : '可以继续对话'}</dd>
               <dt>使用模型</dt><dd>{offline ? '离线体验' : model?.model_label || '模型信息暂不可用'}</dd>
               {!offline && <><dt>云端授权</dt><dd>{w.assistantConsentRecorded ? '已允许此对话使用云端模型' : w.assistantMayHaveConsent ? '正在核实授权状态' : '此对话尚未授权'}</dd></>}
-              {task && <><dt>准备任务</dt><dd>{task.label}</dd></>}
+              {task && <><dt>准备任务</dt><dd>{workflowLabel(task.label)}</dd></>}
               {selected && <><dt>已选申请</dt><dd>{selectedLabel}</dd></>}
             </dl>
             <details className={styles.diagnostics}>
@@ -338,7 +344,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
       {approvalOpen && <section className={`consent-notice ${styles.consent}`} aria-labelledby="assistant-consent-title">
         <strong id="assistant-consent-title">允许本次对话使用云端模型？</strong>
         <p>本对话的消息、工具结果、已保存的申请偏好及已选择的申请任务信息将发送给 {model?.provider_label ?? route}。文档原件保留在本机。</p>
-        {w.assistantApprovalReference && <p>本次还将发送项目「{w.assistantApprovalReference.label}」的目录参考与所选筛选条件。</p>}
+        {w.assistantApprovalReference && <p>本次还将发送项目「<AcademicName value={w.assistantApprovalReference.label}/>」的目录参考与所选筛选条件。</p>}
         <p className={styles.consentRoute}>{model?.model_label ?? route}{model?.reasoning && ` · 推理强度${reasoningLabel(model.reasoning)}`}</p>
         <div className={styles.consentActions}>
           <button className="outline-button" ref={declineButton} onClick={decline}>暂不发送</button>

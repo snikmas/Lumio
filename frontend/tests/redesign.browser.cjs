@@ -1,3 +1,4 @@
+const {bilingual} = require('./academic-labels.cjs')
 const assert=require('node:assert/strict')
 const {test,before,after}=require('node:test')
 const {chromium}=require('playwright')
@@ -25,7 +26,7 @@ test('maintained catalogue boundaries, notes, filter return and refresh persist'
  await nav(page,'探索')
  await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill('not-covered-university');await page.getByRole('heading',{name:'已覆盖目录中没有匹配结果'}).waitFor();await page.getByRole('button',{name:'清除筛选'}).click()
- const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:manchester.name,exact:true})})
+ const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:bilingual(manchester.name),exact:true})})
  const prepare=row.getByRole('button',{name:'开始准备',exact:true})
  assert.equal(await prepare.isDisabled(),true)
  assert.ok(await prepare.getAttribute('aria-describedby'))
@@ -167,7 +168,7 @@ test('programme opener sends a one-question reference and renders retained evide
  await nav(page,'探索')
  await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill(item.name)
- const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:item.name,exact:true})})
+ const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:bilingual(item.name),exact:true})})
  await row.getByRole('button',{name:'查看详情'}).click()
  await page.getByRole('button',{name:'打开助手',exact:true}).click()
  const assistant=page.locator('#agent-chat-panel')
@@ -198,7 +199,7 @@ test('chat catalogue write refreshes mounted discovery and confirmed preferences
  const chat=(await request(page,'/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic real graph UI updates'})).data
  await page.reload();await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill(item.name)
- const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:item.name,exact:true})})
+ const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:bilingual(item.name),exact:true})})
  await row.getByRole('button',{name:'收藏',exact:true}).waitFor()
  await chooseChat(page,chat.session_id)
  async function send(text){await page.getByRole('textbox',{name:'给小渡发送消息'}).fill(text);await page.getByRole('button',{name:'发送消息',exact:true}).click()}

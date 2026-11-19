@@ -6,7 +6,7 @@ async function openSettings(page) {
   await page.locator('.workspace-menu > summary').click()
   await button(page, '设置').click()
   const region = page.getByRole('region', {name: '模型与连接'})
-  await region.getByRole('combobox', {name: '模型', exact: true}).waitFor()
+  await region.getByRole('combobox', {name: '新对话默认模型', exact: true}).waitFor()
   return region
 }
 
@@ -27,17 +27,20 @@ test('settings leads with the saved model and history retains its original route
     try {
       await page.goto('/')
       let region = await openSettings(page)
-      const model = region.getByRole('combobox', {name: '模型', exact: true})
-      const provider = region.getByRole('group', {name: '提供方', exact: true})
+      const model = region.getByRole('combobox', {name: '新对话默认模型', exact: true})
+      const provider = region.getByRole('group', {name: '模型提供方', exact: true})
       assert.equal(await page.locator('.settings-content h2').first().innerText(), '模型与连接')
       assert.equal(await model.inputValue(), sol)
-      assert.equal(await provider.getByRole('radio', {name: /ChatGPT 订阅/}).isChecked(), true)
+      assert.deepEqual(await model.locator('optgroup').evaluateAll(groups => groups.map(group => group.label)), ['ChatGPT 订阅'])
+      assert.deepEqual(await model.locator('option').evaluateAll(items => items.map(item => item.value).sort()), [sol, luna].sort())
       assert.equal(await region.getByRole('combobox', {name: '推理强度'}).count(), 0)
-      await region.getByText('高（固定）', {exact: true}).waitFor()
-      const unavailable = provider.getByRole('radio', {name: /DeepSeek/})
-      assert.equal(await unavailable.isDisabled(), true)
-      await region.getByText('查看连接步骤与不可用原因', {exact: true}).click()
-      await region.getByText(/^DeepSeek · DeepSeek Flash：未在当前服务中配置/).waitFor()
+      await region.getByText('推理强度 · 高（固定）', {exact: true}).waitFor()
+      const deepseek = provider.locator('details').filter({has: page.locator('summary', {hasText: 'DeepSeek'})})
+      const summary = deepseek.locator('summary')
+      await summary.getByText('未配置', {exact: true}).waitFor()
+      assert.equal(await deepseek.getAttribute('open'), null)
+      await summary.click()
+      await deepseek.getByText(/当前服务未启用 DeepSeek/).waitFor()
       const current = region.getByRole('group', {name: '当前对话', exact: true})
       await current.getByText(/GPT-6\.1 Sol/).waitFor()
 
@@ -66,7 +69,7 @@ test('settings leads with the saved model and history retains its original route
 
       await page.reload()
       region = await openSettings(page)
-      assert.equal(await region.getByRole('combobox', {name: '模型', exact: true}).inputValue(), luna)
+      assert.equal(await region.getByRole('combobox', {name: '新对话默认模型', exact: true}).inputValue(), luna)
       await openAssistant(page)
       const assistant = page.locator('#agent-chat-panel')
       const modelMenu = assistant.locator('summary').filter({hasText: '模型与授权'})

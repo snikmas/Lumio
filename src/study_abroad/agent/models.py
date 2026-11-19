@@ -13,6 +13,12 @@ from langchain_core.utils.function_calling import convert_to_openai_tool
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.domain.academic_display import (
+    catalogue_reply,
+    clarification_reply,
+    saved_applications_reply,
+    status_reply,
+)
 
 
 class ToolDecision(BaseModel):
@@ -173,35 +179,13 @@ class FixtureChatModel(BaseChatModel):
     def _starter_result(tool, result):
         if not result.get("ok"):
             if result.get("kind") == "clarification":
-                return result["data"]["question"]
+                return clarification_reply(result["data"])
             return "没有完成这一步。请先确认对话中选择的项目或申请，再查看操作详情。"
         data = result["data"]
         if tool == "list_applications":
-            if not data["applications"]:
-                return (
-                    "本机还没有保存的申请。到探索页面选择项目，"
-                    "开始准备并核对预览，就可以保存第一份申请。"
-                )
-            names = [
-                " · ".join(
-                    filter(
-                        None,
-                        (
-                            row["target"].get("institution"),
-                            row["target"].get("programme"),
-                            row["target"].get("intake"),
-                        ),
-                    )
-                )
-                for row in data["applications"]
-            ]
-            return (
-                f"本机已保存 {data['total_count']} 份申请。\n"
-                + "\n".join(names)
-                + "\n在「申请」页可以查看完整记录。"
-            )
+            return saved_applications_reply(data)
         if tool == "get_application_status":
-            return f"{data['progress']}\n下一步：{data['next_action']['description']}"
+            return status_reply(data)
         if tool == "save_application":
             return "已保存申请，可以在「申请」页查看。"
         if result.get("kind") == "preview":
@@ -315,13 +299,7 @@ class FixtureChatModel(BaseChatModel):
                 (m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), ""
             )
             if latest.name == "get_catalogue_detail" and result.get("ok"):
-                record = result["data"]["record"]
-                requirements = (record.get("catalogue") or {}).get("requirements", [])
-                answer = "[离线体验] " + record["name"]
-                if requirements:
-                    answer += "\n" + "\n".join(item["text"] for item in requirements)
-                else:
-                    answer += "\n当前目录没有核对过的具体要求。请查看来源与适用范围。"
+                answer = catalogue_reply(result["data"]["record"])
             elif isinstance(prompt, str) and prompt.strip() in self._starter_commands:
                 answer = self._starter_result(latest.name, result)
             elif not result.get("ok"):

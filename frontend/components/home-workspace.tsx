@@ -1,5 +1,6 @@
 'use client'
 
+import {AcademicName, useWorkflowLabel} from '@/lib/academic-names'
 import {useEffect, useState} from 'react'
 import {ArrowRight, Compass, FileCheck2, Files, GraduationCap, UserRound} from 'lucide-react'
 import {avatarSource, type AssistantAvatar} from '@/lib/assistant-avatars'
@@ -42,6 +43,7 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
   onOpenApplication: (tab:'records'|'plan', applicationId?:string) => void
   onOpenResearch?: (jobId:string) => void
 }) {
+  const workflowLabel = useWorkflowLabel()
   const [universities,setUniversities] = useState<UniversityResources[]|null>(null)
   const [savedCount,setSavedCount] = useState<number|null>(null)
   const [error,setError] = useState(false)
@@ -96,13 +98,13 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
     <div className="dashboard content-wrap">
       {(application || unfinishedResearch) && <section className="home-resume" aria-label="继续当前准备">
         {application && <div className="home-resume-item">
-          <div><span>继续你的申请</span><h2>{current?.institution} · {current?.programme}</h2><p>{current?.intake || '入学时间待确认'}</p>
+          <div><span>继续你的申请</span><h2><AcademicName value={current?.institution}/> · <AcademicName value={current?.programme}/></h2><p>{current?.intake || '入学时间待确认'}</p>
             {nextAction && <p>{applicationStatusText(nextAction)}</p>}</div>
           <div className="action-row"><button className="primary-button" onClick={()=>onContinue(application.application_id)}>继续准备这份申请 <ArrowRight size={16}/></button>
             <button className="outline-button" onClick={()=>onOpenApplication('plan',application.application_id)}>查看申请计划</button></div>
         </div>}
         {unfinishedResearch && <div className="home-resume-item">
-          <div><span>继续项目研究 · {preparationStateText(task.phase)}</span><h2>{task.label}</h2><p>查看已保存的进度，继续补充信息或核对研究结果。</p></div>
+          <div><span>继续项目研究 · {preparationStateText(task.phase)}</span><h2>{workflowLabel(task.label)}</h2><p>查看已保存的进度，继续补充信息或核对研究结果。</p></div>
           <button className="outline-button" onClick={()=>researchJob && onOpenResearch ? onOpenResearch(researchJob.job_id) : onContinue()}>继续这项研究 <ArrowRight size={16}/></button>
         </div>}
       </section>}

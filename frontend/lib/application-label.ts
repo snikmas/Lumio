@@ -10,11 +10,11 @@ export function applicationKindLabel(kind?: ApplicationKind, awardName?: string 
   return awardName ? `奖学金申请：${awardName}` : '奖学金申请'
 }
 
-export function applicationLabel(target: Target, kind?: ApplicationKind, awardName?: string | null) {
+export function applicationLabel(target: Target, kind?: ApplicationKind, awardName?: string | null, label = (value?: string | null) => value || '') {
   return [
-    target.institution,
-    target.programme,
+    label(target.institution),
+    label(target.programme),
     target.intake || '入学时间待确认',
-    applicationKindLabel(kind, awardName),
+    applicationKindLabel(kind, label(awardName)),
   ].filter(Boolean).join(' · ')
 }

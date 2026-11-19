@@ -9,6 +9,7 @@ from langchain_core.messages import AIMessage
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
+from study_abroad.application.chat_display import chinese_readback
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
 
@@ -228,6 +229,7 @@ def test_commit_before_checkpoint_crash_replays_save_without_duplicate(tmp_path)
     script = r"""
 import os, sys
 from pathlib import Path
+from study_abroad.application.chat_display import chinese_readback
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.application.preparation_tasks import PreparationTasks
 service=create_chat_runtime(
@@ -479,8 +481,32 @@ def test_chinese_offline_starters_use_existing_tools_and_preserve_selection(tmp_
     assert listed["selected_application_id"] == application_id
     rows = json.loads(listed["messages"][-2]["data"]["content"])["data"]["applications"]
     assert [row["application_id"] for row in rows] == [application_id]
-    assert rows[0]["target"]["programme"] in listed["messages"][-1]["data"]["content"]
+    answer = listed["messages"][-1]["data"]["content"]
+    assert rows[0]["target"]["programme"] in answer
+    assert rows[0]["institution_zh"] == "新加坡国立大学"
+    assert "新加坡国立大学（National University of Singapore）" in answer
     status = service.send(identifier, "查看当前申请进度")
     assert status["messages"][-2]["data"]["name"] == "get_application_status"
     assert status["selected_application_id"] == application_id
     assert len(service.applications.list()) == 1
+
+
+def test_historical_saved_list_uses_its_own_receipt():
+    rows = [
+        {"target": json.loads((FIXTURES / f"{school}.json").read_text())["target"]}
+        for school in ("manchester", "nus")
+    ]
+    data = {"total_count": 2, "applications": rows}
+    receipt = {
+        "type": "tool",
+        "data": {"name": "list_applications", "content": json.dumps({"ok": True, "data": data})},
+    }
+    old_answer = "本机已保存 2 份申请。"
+    translated = chinese_readback(old_answer, receipt, fixture=True)
+    assert "曼彻斯特大学（The University of Manchester）" in translated
+    assert "计算机科学与数学理学学士（BSc Computer Science and Mathematics）" in translated
+    assert "2027年9月" in translated and "2027/28 学年" in translated
+    assert "新加坡国立大学（National University of Singapore）" in translated
+    assert chinese_readback(old_answer, receipt, fixture=False) is None
+    assert chinese_readback(old_answer, {"type": "tool"}, fixture=True) is None
+    assert chinese_readback(old_answer, {}, fixture=True) is None

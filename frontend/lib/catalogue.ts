@@ -275,7 +275,7 @@ function intakeMatches(requested: string, indexed?: string | null) {
   ))
 }
 
-export function filterOpportunities(entries: Opportunity[], catalogue: Opportunity[], universities: University[], view: CatalogueFilters) {
+export function filterOpportunities(entries: Opportunity[], catalogue: Opportunity[], universities: University[], view: CatalogueFilters, chinese: Record<string, string> = {}) {
   const byId = new Map(catalogue.map(item => [item.opportunity_id, item]))
   const byUniversityId = new Map(universities.map(university => [university.university_id, university]))
   const query = normalizedSearch(view.query)
@@ -301,14 +301,14 @@ export function filterOpportunities(entries: Opportunity[], catalogue: Opportuni
 
     const university = byUniversityId.get(item.university_id ?? '')
     const searchValues = [
-      item.name, target.institution, target.programme, target.campus,
+      item.name, (Object.hasOwn(chinese, item.name) ? chinese[item.name] : null), target.institution, target.programme, target.campus,
       university?.name, university?.name_zh, ...(university?.aliases ?? []),
       target.country, ...(countryTerms[countryKey(target.country)] ?? []),
       ...subjects.flatMap(subject => {
         const canonical = subjectAliases.get(normalizedSearch(subject))
         return [subject, ...(canonical ? [canonical, ...subjectTerms[canonical]] : [])]
       }),
-      ...awards.map(award => award.name),
+      ...awards.flatMap(award => [award.name, (Object.hasOwn(chinese, award.name) ? chinese[award.name] : null)]),
     ]
     const haystack = searchValues.filter(Boolean).map(normalizedSearch).join(' ')
     // Each typed word can match a different field or its indexed aliases.

@@ -77,19 +77,19 @@ const previewApplication = application(203, third, '核对现场机器人的官�
 const chatId = id(211)
 const fixtureRoute = 'fixture'
 const previewJob = {
-  job_id: id(212), chat_id: chatId, workflow_id: id(214), workflow_revision: 3, current_workflow_revision: 3,
+  job_id: id(212), chat_id: chatId, workflow_id: id(214), workflow_revision: 5, current_workflow_revision: 5,
   workflow_phase: 'preview_ready', request_revision: 2, request: {source_url: third.target.candidate_url, intake}, state: 'completed', attempts: 1,
-  session_route: fixtureRoute, current_stage: 'present_preview', last_committed_stage: 'present_preview',
+  session_route: fixtureRoute, current_stage: null, last_committed_stage: null,
   allowed_actions: ['show', 'save'], error_code: null, result_ref: id(217), preview: {draft: previewApplication.application.draft},
   result_application_id: null,
 }
 const blockedJob = {
   ...previewJob, job_id: id(213), workflow_id: id(215), workflow_phase: 'failed', request: {source_url: `${source}/blocked`, intake},
-  state: 'failed', current_stage: 'gather_sources', last_committed_stage: 'resolve_target', allowed_actions: ['show', 'retry'],
+  state: 'failed', allowed_actions: ['show'],
   error_code: 'source_unavailable', failure: {message: '合成官方来源无法访问'}, result_ref: null, preview: undefined,
 }
 const retainedPreviewJob = {
-  ...previewJob, job_id: id(216), workflow_revision: 1, request_revision: 1,
+  ...previewJob, job_id: id(216), workflow_revision: 3, request_revision: 1,
   request: {...previewJob.request, intake: 'September 2026'}, result_ref: id(218), allowed_actions: ['show'],
   preview: {draft: {...previewJob.preview.draft, target: {...third.target, intake: 'September 2026'}}},
 }
@@ -97,14 +97,15 @@ const retainedPreviewJob = {
 function researchChatProjection(jobs, activeWorkflowId, bindingRevision, selectedApplicationId) {
   const workflows = jobs.map(job => {
     const active = job.workflow_id === activeWorkflowId
+    const workflowActions = job.workflow_phase === 'preview_ready' ? ['show', 'save', 'refresh'] : ['show']
     return {
       workflow_id: job.workflow_id, chat_id: job.chat_id, active,
       workflow_revision: job.current_workflow_revision, request_revision: job.request_revision,
       phase: job.workflow_phase, request: job.request, artifact_ref: job.result_ref,
       label: '合成项目研究任务', pending_clarification: job.clarification ?? null,
       result_application_id: job.result_application_id, saved: Boolean(job.result_application_id),
-      progress: {allowed_actions: active ? job.allowed_actions : ['show', 'activate'],
-        current_stage: job.current_stage, error_code: job.error_code},
+      progress: {allowed_actions: active ? workflowActions : ['show', 'activate'],
+        current_stage: null, execution_state: 'legacy', error_code: job.error_code},
     }
   })
   const summary = workflows.find(workflow => workflow.active) ?? null

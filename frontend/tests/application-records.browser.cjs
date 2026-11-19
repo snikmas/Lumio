@@ -1,7 +1,10 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
-const {award: savedAward, chatId, firstApplication, previewJob, workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
+const {
+  award: savedAward, chatId, firstApplication, previewJob, workspaceFixture,
+  assertResearchSave, researchChatProjection, researchJobList,
+} = require('./navigation-catalogue-fixture.cjs')
 
 // Run against an isolated frontend. All API data and mutations are intercepted.
 const origin = process.env.JINGDONG_APPLICATION_RECORDS_QA_URL
@@ -64,6 +67,8 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
       snapshot: {...savedAward, name: fundingName, catalogue: {...savedAward.catalogue, requirements: [requirement]}},
     }
     let assistantTarget = null
+    let bindingRevision = 1
+    const researchChat = () => researchChatProjection([currentJob], currentJob.workflow_id, bindingRevision, assistantTarget)
     const writes = []
     function save(id, data, docs = []) {
       records.set(id, {application: {application_id: id, version: 1, draft: data},
@@ -99,18 +104,12 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
         if (fundingChecklist && path === fundingPath) return ok({
           record: funding, available: true, source_status: 'current', catalogue_present: true, handoff_url: null,
         })
-        if (path === `/chats/${chatId}`) {
-          const workflow = {workflow_id: currentJob.workflow_id, workflow_revision: currentJob.current_workflow_revision,
-            phase: currentJob.workflow_phase, label: draft.target.programme, result_application_id: currentJob.result_application_id,
-            pending_clarification: null}
-          return ok({
-            session_id: chatId, title: 'Synthetic review', route: 'fixture', status: 'idle', reservation: false,
-            error_code: null, pending: [], selected_application_id: assistantTarget, workflow_selection_required: false,
-            cloud_consent: false, consent_revision: 0, context_revision: 'synthetic-context',
-            messages: [], workflows: [workflow], workflow_summary: null, preparation: null, actions: [],
-          })
-        }
-        if (path === `/chats/${chatId}/research-jobs`) return ok({jobs: [currentJob], limit: 50, has_more: false})
+        if (path === `/chats/${chatId}`) return ok({
+          session_id: chatId, title: 'Synthetic review', route: 'fixture', status: 'idle', reservation: false,
+          error_code: null, pending: [], cloud_consent: false, consent_revision: 0,
+          messages: [], preparation: null, actions: [], ...researchChat(),
+        })
+        if (path === `/chats/${chatId}/research-jobs`) return ok(researchJobList([currentJob]))
         if (path === `/chats/${chatId}/research-jobs/${currentJob.job_id}`) return ok(currentJob)
         const record = records.get(path.split('/').at(-1))
         if (path.startsWith('/applications/') && record) return ok(record)
@@ -142,8 +141,10 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
           return ok({session_id: chatId})
         }
         if (path === `/chats/${chatId}/research-jobs/${currentJob.job_id}/save`) {
-          assert.equal(input.result_ref, currentJob.result_ref)
+          assertResearchSave(input, currentJob, researchChat())
           save(thirdId, draft, [fundingOnly])
+          assistantTarget = thirdId
+          bindingRevision++
           Object.assign(currentJob, {allowed_actions: ['show'], workflow_phase: 'completed',
             current_workflow_revision: currentJob.workflow_revision + 1, result_application_id: thirdId})
           return ok({...currentJob, application_id: thirdId})
@@ -206,7 +207,10 @@ test('a job preview and reopened application render the same cited fees and fund
   await nav(page, '探索').click()
   const preview = page.locator(`[data-job-id="${previewJob.job_id}"]`)
   await verifyCosts(preview)
-  await button(preview, '确认保存申请').click()
+  const confirmSave = button(preview, '确认保存申请')
+  await confirmSave.and(preview.locator('button:enabled')).waitFor()
+  assert.deepEqual(writes, [], 'Loading the matching preview must not submit the save')
+  await confirmSave.click()
   await button(preview, '查看已保存的申请').click()
   await verifyCosts(page.locator('.application-layout'))
   await page.reload()
@@ -216,7 +220,7 @@ test('a job preview and reopened application render the same cited fees and fund
   assert.equal(await unaliased.getAttribute('href'), `/api/documents/${fundingOnly.document_id}/download`)
   await unaliased.getByText('版本 1', {exact: true}).waitFor()
   await verifyCosts(page.locator('.application-layout'))
-  assert.equal(writes.length, 1)
+  assert.deepEqual(writes.map(({path}) => path), [`/chats/${chatId}/research-jobs/${previewJob.job_id}/save`])
 }))
 
 test('Documents scopes its association status when only a funding checklist knows the link', options, async () => appFixture(async (page, writes) => {

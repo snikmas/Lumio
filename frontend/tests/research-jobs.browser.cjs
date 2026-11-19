@@ -134,10 +134,11 @@ test('JOB-01/02 worker results wait for matching chat context, then answer and s
   await confirmSave.waitFor()
   assert.equal(await confirmSave.isDisabled(), true)
   staleChat = null
+  await page.unrouteAll({behavior:'wait'})
   await page.reload()
   await page.getByRole('button', {name:'探索',exact:true}).click()
   await page.locator(`.research-result[data-job-id="${continuation.job_id}"][data-job-state="completed"]`).waitFor()
-  assert.equal(await result.getByRole('status').textContent(), '研究预览 · 待确认保存')
+  assert.equal(await result.locator('.research-status [role=status]').textContent(), '研究预览 · 待确认保存')
   await page.screenshot({path:'/tmp/lumio-research-preview-final.png'})
   assert.equal((await read(page,'/applications')).length, before.length, 'completed preview must not silently save')
   await confirmSave.click()

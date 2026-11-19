@@ -80,17 +80,26 @@ test('JOB-01/02 worker results wait for matching chat context, then answer and s
   await page.locator(`.research-result[data-job-id="${first.job_id}"][data-job-state="queued"]`).waitFor()
   assert.equal((await read(page, `/chats/${first.chat_id}/research-jobs/${first.job_id}`)).state, 'queued', 'reads must not dispatch')
   const chatPath = `/chats/${first.chat_id}`
+  const chatUrl = `${origin}/api${chatPath}`
   let staleChat = await read(page, chatPath)
-  await page.route(`${origin}/api${chatPath}`, async route => {
-    const response = await route.fetch({maxRedirects:0})
-    const envelope = await response.json()
-    // The active summary and token can predate the subsequent workflow list.
-    if (staleChat) {
-      envelope.data.workflow_summary = staleChat.workflow_summary
-      envelope.data.context_revision = staleChat.context_revision
-    }
-    await route.fulfill({response, json:envelope})
-  })
+  await page.route(chatUrl, route => staleChat ? route.fulfill({json:{ok:true,data:staleChat}}) : route.fallback())
+  async function exposeLaggingSummary() {
+    const current = await read(page, chatPath)
+    const {context_revision, workflow_summary} = staleChat
+    assert.notEqual(context_revision, current.context_revision)
+    // Use the real updated workflow list with the prior active summary and token.
+    staleChat = {...current, workflow_summary, context_revision}
+    const {workflow_id, workflow_revision} = current.workflow_summary
+    const polled = page.waitForResponse(async response => {
+      if (response.url() !== chatUrl || !response.ok()) return false
+      const {data} = await response.json()
+      return data.context_revision === context_revision && data.workflows.some(workflow =>
+        workflow.workflow_id === workflow_id && workflow.workflow_revision === workflow_revision)
+    })
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await polled
+    return current
+  }
   const answers = []
   page.on('request', request => {
     if (request.method() === 'POST' && request.url().endsWith(`/${first.job_id}/answer`)) answers.push(request.postDataJSON())
@@ -99,12 +108,11 @@ test('JOB-01/02 worker results wait for matching chat context, then answer and s
   const result = page.locator('.research-result')
   const input = result.locator('input')
   const confirmAnswer = result.getByRole('button', {name:'确认回答',exact:true})
+  const currentChat = await exposeLaggingSummary()
   await confirmAnswer.waitFor()
   const waiting = await read(page, `${chatPath}/research-jobs/${first.job_id}`)
-  const currentChat = await read(page, chatPath)
   assert.equal(currentChat.workflow_summary.workflow_revision, waiting.workflow_revision)
   assert.equal(currentChat.workflow_summary.pending_clarification.question_revision, waiting.clarification.question_revision)
-  assert.notEqual(staleChat.context_revision, currentChat.context_revision)
   assert.equal(await confirmAnswer.isDisabled(), true)
   await input.fill('September 2027')
   await input.press('Enter')
@@ -130,6 +138,7 @@ test('JOB-01/02 worker results wait for matching chat context, then answer and s
   assert.equal((await read(page,'/applications')).length, before.length)
   staleChat = await read(page, chatPath)
   await workerOnce()
+  await exposeLaggingSummary()
   const confirmSave = result.getByRole('button', {name:'确认保存申请',exact:true})
   await confirmSave.waitFor()
   assert.equal(await confirmSave.isDisabled(), true)
@@ -245,6 +254,7 @@ test('JOB-01 cancel remains available during an unresolved foreground action and
 test('JOB-01 selected retained job survives reload and a delayed different-job read cannot replace it', {timeout:45000}, async t => fixturePage(async page => {
   const first = await enqueue(page, 'September 2027')
   const second = await enqueue(page, 'September 2028')
+  const firstDetail = await read(page, `/chats/${first.chat_id}/research-jobs/${first.job_id}`)
   const picker = page.getByRole('combobox', {name:'当前对话的研究',exact:true})
   let release, captured
   const gate = new Promise(resolve => {release = resolve})
@@ -254,10 +264,9 @@ test('JOB-01 selected retained job survives reload and a delayed different-job r
     // Keep the handler registered so teardown can wait for its first invocation.
     if (delayed) return route.fallback()
     delayed = true
-    const response = await route.fetch({maxRedirects:0})
     captured(route.request())
     await gate
-    await route.fulfill({response})
+    await route.fulfill({json:{ok:true,data:firstDetail}})
   })
   try {
     await picker.selectOption(first.job_id)
@@ -289,11 +298,14 @@ test('JOB-01/02 Saved opens the enqueue receipt immediately and assistant opens 
   // The maintained catalogue and Saved routes use the fixture backend. A
   // maintained programme's capability and research lifecycle are intercepted.
   const name = 'MSc Advanced Computer Science'
-  const entry = (await read(page, '/catalogue?limit=100')).entries.find(item => item.name === name)
+  const cataloguePath = '/catalogue?limit=100'
+  const catalogue = await read(page, cataloguePath)
+  const entry = catalogue.entries.find(item => item.name === name)
   assert.ok(entry)
   const chatId = await page.evaluate(() => sessionStorage.getItem('jingdong-chat-id'))
   assert.ok(chatId)
   const prefix = `/api/chats/${chatId}`
+  const chat = await read(page, `/chats/${chatId}`)
   const model = {
     job_id: randomUUID(), chat_id: chatId, workflow_id: randomUUID(),
     workflow_revision: 1, current_workflow_revision: 1, workflow_phase: 'queued',
@@ -319,24 +331,17 @@ test('JOB-01/02 Saved opens the enqueue receipt immediately and assistant opens 
   let saveCount = 0
   let releaseRead
   const readGate = new Promise(resolve => {releaseRead = resolve})
+  let recoveryReadGate = Promise.resolve()
   const ok = (route, data) => route.fulfill({json:{ok:true,data}})
-  await page.route(url => url.origin === origin && url.pathname === '/api/catalogue', async route => {
-    const response = await route.fetch({maxRedirects:0})
-    const envelope = await response.json()
-    const capabilities = envelope.data.preparation_by_id
-    capabilities[entry.opportunity_id] = {...capabilities[entry.opportunity_id], available:true, mode:'live', reason:null}
-    await route.fulfill({response, json:envelope})
-  })
-  await page.route(`${origin}${prefix}`, async route => {
-    const response = await route.fetch({maxRedirects:0})
-    const envelope = await response.json()
-    if (job?.workflow_phase === 'preview_ready') {
-      envelope.data.workflow_summary = {
-        workflow_id:job.workflow_id, workflow_revision:job.workflow_revision, phase:'preview_ready',
-        label:name, result_application_id:null, pending_clarification:null,
-      }
-    }
-    await route.fulfill({response, json:envelope})
+  const capabilities = catalogue.preparation_by_id
+  capabilities[entry.opportunity_id] = {...capabilities[entry.opportunity_id], available:true, mode:'live', reason:null}
+  await page.route(`${origin}/api${cataloguePath}`, route => ok(route, catalogue))
+  await page.route(`${origin}${prefix}`, route => {
+    const workflow_summary = job?.workflow_phase === 'preview_ready' ? {
+      workflow_id:job.workflow_id, workflow_revision:job.workflow_revision, phase:'preview_ready',
+      label:name, result_application_id:null, pending_clarification:null,
+    } : chat.workflow_summary
+    return ok(route, {...chat, workflow_summary})
   })
   await page.route(url => url.origin === origin && ['/api/applications', `/api/applications/${applicationId}`].includes(url.pathname), async route => {
     if (!saveCount) return route.fallback()
@@ -365,11 +370,12 @@ test('JOB-01/02 Saved opens the enqueue receipt immediately and assistant opens 
       return ok(route, job)
     }
     if (method === 'GET' && !suffix) {
-      if (job) await readGate
+      if (job?.state === 'queued') await readGate
       return ok(route, {jobs:job ? [other, job] : [other], limit:50, has_more:false})
     }
     if (method === 'GET' && suffix === `/${model.job_id}`) {
-      await readGate
+      if (job?.state === 'queued') await readGate
+      await recoveryReadGate
       return readFailed
         ? route.fulfill({status:503, json:{ok:false, error:{code:'job_storage_error', message:'Synthetic read failure'}}})
         : ok(route, job)
@@ -429,10 +435,214 @@ test('JOB-01/02 Saved opens the enqueue receipt immediately and assistant opens 
     assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-application-id')), applicationId)
     assert.equal(enqueueCount, 1)
     assert.equal(saveCount, 1)
-    job = {...preview, workflow_phase:'completed', current_workflow_revision:3, result_application_id:applicationId, allowed_actions:['show']}
-    readFailed = false
-    await page.getByRole('button', {name:'重新读取研究',exact:true}).click()
+    let releaseRecoveryRead
+    recoveryReadGate = new Promise(resolve => {releaseRecoveryRead = resolve})
+    try {
+      await page.getByRole('button', {name:'重新读取研究',exact:true}).click()
+      job = {...preview, workflow_phase:'completed', current_workflow_revision:3, result_application_id:applicationId, allowed_actions:['show']}
+      readFailed = false
+    } finally {releaseRecoveryRead()}
     await warning.waitFor({state:'hidden'})
     t.diagnostic(`mode=fixture (intercepted capability, job lifecycle and application receipt) opportunity=${entry.opportunity_id} job=${model.job_id} other_job=${other.job_id} application=${applicationId}`)
   } finally {releaseRead()}
+}))
+
+function observeApiWrites(page) {
+  const writes = []
+  page.on('request', request => {
+    const url = new URL(request.url())
+    if (url.origin === origin && url.pathname.startsWith('/api/') && !['GET', 'HEAD'].includes(request.method())) {
+      writes.push({path:url.pathname, body:request.postDataJSON()})
+    }
+  })
+  return writes
+}
+
+async function selectResearchResult(page, job) {
+  const picker = page.getByRole('combobox', {name:'当前对话的研究',exact:true})
+  await picker.selectOption(job.job_id)
+  const result = page.locator(`.research-result[data-job-id="${job.job_id}"]`)
+  await result.waitFor()
+  return result
+}
+
+async function enqueueAfterWorkerRefresh(page, job, readyAction) {
+  const writes = observeApiWrites(page)
+  const chatPath = `/chats/${job.chat_id}`
+  const result = page.locator(`.research-result[data-job-id="${job.job_id}"][data-job-state="${job.state}"]`)
+  // The browser's normal poll must sync both the retained job and its active chat before setup writes again.
+  await result.getByRole('button', {name:readyAction,exact:true}).and(page.locator('button:enabled')).waitFor()
+  assert.equal(await page.getByRole('combobox', {name:'当前对话的研究',exact:true}).inputValue(), job.job_id)
+  assert.equal(await page.locator('.manual-research').getByRole('combobox').inputValue(), job.workflow_id)
+  const refreshed = await read(page, chatPath)
+  assert.equal(refreshed.workflow_summary.workflow_id, job.workflow_id)
+  assert.equal(refreshed.workflow_summary.workflow_revision, job.workflow_revision)
+  assert.equal(refreshed.workflow_selection_required, false)
+  assert.deepEqual(writes, [], 'refreshing worker progress must not write')
+
+  const other = await enqueue(page, 'September 2028')
+  assert.deepEqual(writes.map(write => write.path), [`/api${chatPath}/research-jobs`])
+  assert.equal(writes[0].body.expected_context, refreshed.context_revision)
+  return other
+}
+
+async function clickForWrite(page, button, path) {
+  const [response] = await Promise.all([
+    page.waitForResponse(r => r.request().method() === 'POST' && r.url() === `${origin}${path}`),
+    button.click(),
+  ])
+  const receipt = await response.json()
+  assert.equal(receipt.ok, true, JSON.stringify(receipt.error))
+  return receipt.data
+}
+
+async function activateSelectedWorkflow(page, button, job, inactiveChat, writes) {
+  const chatPath = `/chats/${job.chat_id}`
+  const actionsPath = `/api${chatPath}/actions`
+  const {result} = await clickForWrite(page, button, actionsPath)
+  assert.equal(result.data.workflow.workflow_id, job.workflow_id)
+  assert.equal(result.data.workflow.workflow_revision, job.workflow_revision)
+  const active = await read(page, chatPath)
+  assert.equal(active.workflow_summary.workflow_id, job.workflow_id)
+  assert.equal(active.workflow_summary.workflow_revision, job.workflow_revision)
+  assert.equal(active.workflow_selection_required, false)
+  assert.notEqual(active.context_revision, inactiveChat.context_revision)
+  assert.deepEqual(writes.map(write => write.path), [actionsPath], 'activation must be the only write so far')
+  const {action_id, ...fields} = writes[0].body
+  assert.ok(action_id)
+  assert.deepEqual(fields, {operation:'preparation', preparation_operation:'activate', arguments:{selector:job.workflow_id}, expected_context:inactiveChat.context_revision})
+  return active
+}
+
+async function cancelQueuedResearch(page, job) {
+  const result = await selectResearchResult(page, job)
+  await result.getByRole('button', {name:'取消这次研究',exact:true}).click()
+  await result.and(page.locator('[data-job-state="cancelled"]')).waitFor()
+}
+
+test('JOB-01 inactive clarification requires exact workflow activation and an explicit answer', {timeout:60000}, async () => fixturePage(async page => {
+  const first = await enqueue(page)
+  await workerOnce()
+  const chatPath = `/chats/${first.chat_id}`
+  const jobPath = `${chatPath}/research-jobs/${first.job_id}`
+  const waiting = await read(page, jobPath)
+  assert.equal(waiting.state, 'awaiting_clarification')
+  const other = await enqueueAfterWorkerRefresh(page, waiting, '确认回答')
+  const inactive = await read(page, chatPath)
+  assert.notEqual(other.workflow_id, first.workflow_id)
+  assert.equal(inactive.workflow_summary.workflow_id, other.workflow_id)
+  const workflow = inactive.workflows.find(item => item.workflow_id === first.workflow_id)
+  assert.equal(workflow?.workflow_revision, waiting.workflow_revision)
+  assert.deepEqual(workflow.pending_clarification, waiting.clarification)
+
+  const applications = await read(page, '/applications')
+  const jobs = await read(page, `${chatPath}/research-jobs`)
+  const writes = observeApiWrites(page)
+  const result = await selectResearchResult(page, first)
+  const answer = result.getByRole('textbox', {name:waiting.clarification.clarification.question,exact:true})
+  const confirm = result.getByRole('button', {name:'确认回答',exact:true})
+  const activate = result.getByRole('button', {name:'用于当前准备任务',exact:true})
+  await activate.and(page.locator('button:enabled')).waitFor()
+  assert.equal(await confirm.isDisabled(), true)
+  await answer.fill('September 2027')
+  await answer.press('Enter')
+  assert.deepEqual(writes, [], 'selecting the job and entering an answer must leave both workflows unchanged')
+
+  const active = await activateSelectedWorkflow(page, activate, waiting, inactive, writes)
+  assert.deepEqual(active.workflow_summary.pending_clarification, waiting.clarification)
+  await confirm.and(page.locator('button:enabled')).waitFor()
+  await activate.waitFor({state:'hidden'})
+  assert.equal(await answer.inputValue(), 'September 2027')
+  assert.deepEqual(await read(page, `${chatPath}/research-jobs`), jobs, 'activation must leave the question and queue unchanged')
+  assert.deepEqual(await read(page, '/applications'), applications)
+
+  const answerPath = `/api${jobPath}/answer`
+  const continuation = await clickForWrite(page, confirm, answerPath)
+  assert.equal(continuation.state, 'queued')
+  assert.notEqual(continuation.job_id, first.job_id)
+  assert.equal(continuation.workflow_id, first.workflow_id)
+  await page.locator(`.research-result[data-job-id="${continuation.job_id}"][data-job-state="queued"]`).waitFor()
+  assert.deepEqual(writes.map(write => write.path), [`/api${chatPath}/actions`, answerPath])
+  const {action_id, ...fields} = writes[1].body
+  assert.ok(action_id && action_id !== writes[0].body.action_id)
+  assert.deepEqual(fields, {expected_context:active.context_revision, expected_attempt:waiting.attempts,
+    workflow_revision:waiting.workflow_revision, question_revision:waiting.clarification.question_revision, answer:'September 2027'})
+  assert.equal((await read(page, `${chatPath}/research-jobs/${other.job_id}`)).state, 'queued')
+  assert.deepEqual(await read(page, '/applications'), applications)
+  await cancelQueuedResearch(page, continuation)
+  await cancelQueuedResearch(page, other)
+}))
+
+test('JOB-01/02 retained preview omitted from 50 workflows requires exact activation and an explicit save', {timeout:60000}, async () => fixturePage(async page => {
+  const applications = await read(page, '/applications')
+  const first = await enqueue(page, 'September 2027')
+  await workerOnce()
+  const chatPath = `/chats/${first.chat_id}`
+  const jobPath = `${chatPath}/research-jobs/${first.job_id}`
+  const preview = await read(page, jobPath)
+  assert.equal(preview.state, 'completed')
+  assert.ok(preview.allowed_actions.includes('save'))
+  const other = await enqueueAfterWorkerRefresh(page, preview, '确认保存申请')
+  const inactive = await read(page, chatPath)
+  assert.notEqual(other.workflow_id, first.workflow_id)
+  assert.equal(inactive.workflow_summary.workflow_id, other.workflow_id)
+
+  // Pad only the chat list. The active summary, context and every job/write remain real fixture data.
+  const additionalWorkflows = Array.from({length:49}, (_, index) => ({
+    ...inactive.workflow_summary, workflow_id:randomUUID(), label:`Synthetic task ${index + 1}`,
+    active:false, progress:{...inactive.workflow_summary.progress, allowed_actions:['show', 'activate']},
+  }))
+  // Stop the previous document's polling before observing reads from the reopened workspace.
+  await page.goto('about:blank')
+  const chatUrl = `${origin}/api${chatPath}`
+  await page.route(chatUrl, async route => {
+    const response = await route.fetch({maxRedirects:0})
+    const envelope = await response.json()
+    const recent = envelope.data.workflows.filter(item => item.workflow_id !== first.workflow_id)
+    envelope.data.workflows = [...recent, ...additionalWorkflows].slice(0, 50)
+    await route.fulfill({response, json:envelope})
+  })
+  const writes = observeApiWrites(page)
+  const chatResponse = page.waitForResponse(r => r.request().method() === 'GET' && r.url() === chatUrl)
+  await page.goto(origin)
+  const capped = (await (await chatResponse).json()).data
+  assert.equal(capped.workflows.length, 50)
+  assert.ok(capped.workflows.some(item => item.workflow_id === other.workflow_id))
+  assert.ok(capped.workflows.every(item => item.workflow_id !== first.workflow_id))
+  assert.equal(capped.workflow_summary.workflow_id, other.workflow_id)
+  await page.getByRole('button', {name:'探索',exact:true}).click()
+
+  const result = await selectResearchResult(page, first)
+  const target = preview.preview.draft.target
+  await result.getByRole('heading', {name:`${target.institution} · ${target.programme}`,exact:true}).waitFor()
+  const save = result.getByRole('button', {name:'确认保存申请',exact:true})
+  const activate = result.getByRole('button', {name:'用于当前准备任务',exact:true})
+  await activate.and(page.locator('button:enabled')).waitFor()
+  assert.equal(await save.isDisabled(), true)
+  assert.deepEqual(writes, [], 'reopening and reviewing the retained preview must not write')
+
+  const active = await activateSelectedWorkflow(page, activate, preview, capped, writes)
+  assert.equal(active.workflow_summary.phase, 'preview_ready')
+  await save.and(page.locator('button:enabled')).waitFor()
+  await activate.waitFor({state:'hidden'})
+  assert.deepEqual(await read(page, '/applications'), applications, 'activation must not save the preview')
+  assert.equal((await read(page, jobPath)).result_ref, preview.result_ref)
+
+  const savePath = `/api${jobPath}/save`
+  const saved = await clickForWrite(page, save, savePath)
+  assert.equal(saved.job_id, first.job_id)
+  assert.ok(saved.application_id)
+  await result.getByText('已保存申请', {exact:true}).waitFor()
+  assert.deepEqual(writes.map(write => write.path), [`/api${chatPath}/actions`, savePath])
+  const {action_id, ...fields} = writes[1].body
+  assert.ok(action_id && action_id !== writes[0].body.action_id)
+  assert.deepEqual(fields, {expected_context:active.context_revision, expected_attempt:preview.attempts,
+    workflow_revision:preview.workflow_revision, result_ref:preview.result_ref})
+  assert.equal((await read(page, jobPath)).result_application_id, saved.application_id)
+  assert.equal((await read(page, `${chatPath}/research-jobs/${other.job_id}`)).state, 'queued')
+  const afterSave = await read(page, '/applications')
+  const existing = applications.some(item => item.application_id === saved.application_id)
+  assert.equal(afterSave.length, applications.length + (existing ? 0 : 1))
+  assert.deepEqual(afterSave.find(item => item.application_id === saved.application_id)?.draft.target, target)
+  await cancelQueuedResearch(page, other)
 }))

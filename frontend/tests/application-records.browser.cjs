@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict')
+const {createHash} = require('node:crypto')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {
@@ -10,6 +11,7 @@ const {
 const origin = process.env.JINGDONG_APPLICATION_RECORDS_QA_URL
 const options = {skip: !origin, timeout: 45_000}
 const awardName = 'Synthetic Doctoral Stipend'
+const scholarshipLabel = `Tideline Institute · Synthetic PhD Mathematics · September 2027 · 奖学金申请：${awardName}`
 const scope = 'Mathematics PhD, September 2027'
 const feeURL = 'https://example.invalid/math-fees'
 const fundingURL = 'https://example.invalid/math-funding'
@@ -68,7 +70,15 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
     }
     let assistantTarget = null
     let bindingRevision = 1
-    const researchChat = () => researchChatProjection([currentJob], currentJob.workflow_id, bindingRevision, assistantTarget)
+    function researchChat() {
+      const chat = researchChatProjection([currentJob], currentJob.workflow_id, bindingRevision, assistantTarget)
+      if (!assistantTarget || assistantTarget === currentJob.result_application_id) return chat
+      // A saved record without a matching task leaves the existing workflow bound.
+      const context = [assistantTarget, true, chat.active_workflow_id, chat.workflow_binding_revision,
+        chat.workflow_summary.workflow_revision, null, 0]
+      const context_revision = createHash('sha256').update(`[${context.map(value => JSON.stringify(value)).join(', ')}]`).digest('hex')
+      return {...chat, workflow_selection_required: true, context_revision}
+    }
     const writes = []
     function save(id, data, docs = []) {
       records.set(id, {application: {application_id: id, version: 1, draft: data},
@@ -137,6 +147,8 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false} = {
           return ok({application_id: scholarshipId, application_version: record.application.version, document_id: stored.document_id})
         }
         if (path === `/chats/${chatId}/actions` && input.operation === 'select') {
+          assert.equal(input.expected_context, researchChat().context_revision)
+          assert.ok(records.has(input.application_id))
           assistantTarget = input.application_id
           return ok({session_id: chatId})
         }
@@ -167,7 +179,7 @@ test('a named scholarship is the only attachment and assistant write target', op
   await row.locator('summary').click()
   await button(row, '关联到申请').click()
   const dialog = page.getByRole('dialog', {name: '关联到申请', exact: true})
-  await select(dialog, '文档关联目标').selectOption({label: `Tideline Institute · Synthetic PhD Mathematics · September 2027 · 奖学金申请：${awardName}`})
+  await select(dialog, '文档关联目标').selectOption({label: scholarshipLabel})
   await button(dialog, '确认关联').click()
   await dialog.waitFor({state: 'hidden'})
   await page.reload()
@@ -183,9 +195,17 @@ test('a named scholarship is the only attachment and assistant write target', op
   await button(page, '问小渡').click()
   const assistant = page.locator('#agent-chat-panel')
   await button(assistant, '更换').click()
-  await select(assistant, '选择工作目标').selectOption({label: `Tideline Institute · Synthetic PhD Mathematics · September 2027 · 奖学金申请：${awardName}`})
-  await assistant.locator('.assistant-target').getByText(awardName, {exact: false}).waitFor()
-  assert.equal(writes.length, 2)
+  await select(assistant, '选择工作目标').selectOption({label: scholarshipLabel})
+  const selectedTarget = assistant.locator('.assistant-session').getByText(`已选申请 · ${scholarshipLabel}`, {exact: true})
+  await selectedTarget.waitFor()
+  await assistant.locator('.assistant-target').getByText('请明确选择准备任务', {exact: true}).waitFor()
+  await page.reload()
+  await button(page, '问小渡').click()
+  await selectedTarget.waitFor()
+  const details = assistant.locator('.assistant-details')
+  await details.getByText('对话详情', {exact: true}).click()
+  await details.getByText(`${scholarshipLabel} · ${scholarshipId}`, {exact: true}).waitFor()
+  assert.deepEqual(writes.map(({path}) => path), [`/applications/${scholarshipId}/documents`, `/chats/${chatId}/actions`])
   assert.equal(writes[1].input.application_id, scholarshipId)
 }, {savedPair: true}))
 

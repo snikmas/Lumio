@@ -488,7 +488,8 @@ class GroundedScript:
 def test_contextual_saved_read_preserves_selection_and_binding(tmp_path, monkeypatch, selection):
     rt = runtime(tmp_path)
     opportunity = next(
-        item for item in DiscoveryService(BrowserWorkspace(rt)).catalogue.values()
+        item
+        for item in DiscoveryService(BrowserWorkspace(rt)).catalogue.values()
         if item.kind == "programme"
     )
     with client(rt) as c:
@@ -497,7 +498,11 @@ def test_contextual_saved_read_preserves_selection_and_binding(tmp_path, monkeyp
         assert ResearchJobs(tmp_path).run_once()["data"]["state"] == "completed"
         detail = shown(c, pinned, job)
         _, saved = control(
-            c, pinned, detail, "save", workflow_revision=detail["workflow_revision"],
+            c,
+            pinned,
+            detail,
+            "save",
+            workflow_revision=detail["workflow_revision"],
             result_ref=detail["result_ref"],
         )
         application_id = saved.json()["data"]["application_id"]
@@ -518,27 +523,33 @@ def test_contextual_saved_read_preserves_selection_and_binding(tmp_path, monkeyp
             def complete(self, *, payload, **kwargs):
                 last = payload["messages"][-1]
                 if last["role"] == "human" and payload["catalogue_reference"]:
-                    name, arguments = "get_catalogue_detail", {
-                        "opportunity_id": str(opportunity.opportunity_id)
-                    }
+                    name, arguments = (
+                        "get_catalogue_detail",
+                        {"opportunity_id": str(opportunity.opportunity_id)},
+                    )
                 elif last["role"] == "human" or last.get("name") == "get_catalogue_detail":
                     name, arguments = "get_application", {"application_id": requested}
                 else:
                     return {"message": "Read completed.", "tool_call": None}
                 return {
-                    "message": "", "tool_call": {
-                        "name": name, "arguments_json": json.dumps(arguments),
+                    "message": "",
+                    "tool_call": {
+                        "name": name,
+                        "arguments_json": json.dumps(arguments),
                     },
                 }
 
         rt.model = SubscriptionChatModel(client=ReadScript())
         fields = (
-            {} if selection == "ordinary" else {
-                "catalogue_reference": {"opportunity_id": str(opportunity.opportunity_id)}
-            }
+            {}
+            if selection == "ordinary"
+            else {"catalogue_reference": {"opportunity_id": str(opportunity.opportunity_id)}}
         )
         act(
-            c, chat, "message", message="Compare this programme with my saved application.",
+            c,
+            chat,
+            "message",
+            message="Compare this programme with my saved application.",
             **fields,
         )
         result = tool_result(rt.view(chat))

@@ -19,8 +19,12 @@ from study_abroad.domain.models import PreparationState
 
 def test_academic_year_entry_labels_preserve_exact_year_scope():
     for label in (
-        "2027/2028 entry", "AY 2027-28 admission", "2027 / 28 intake", "2027 to 2028",
-        "academic year 2027 to 2028", "Academic year 2027/28 entry",
+        "2027/2028 entry",
+        "AY 2027-28 admission",
+        "2027 / 28 intake",
+        "2027 to 2028",
+        "academic year 2027 to 2028",
+        "Academic year 2027/28 entry",
     ):
         assert normalize_intake(label)
         assert intake_identity(label) == "2027/2028"
@@ -34,8 +38,11 @@ def test_academic_year_entry_labels_preserve_exact_year_scope():
 @pytest.mark.parametrize(
     "label",
     [
-        "academic year 2027", "academic year 202728", "academic year 2027 to 2029",
-        "academic year 2027 to 2026", "academic year 2027 to 2128",
+        "academic year 2027",
+        "academic year 202728",
+        "academic year 2027 to 2029",
+        "academic year 2027 to 2026",
+        "academic year 2027 to 2128",
         "academic year 2027 to 2028 or September 2023",
     ],
 )
@@ -50,9 +57,7 @@ def test_equivalent_source_academic_year_does_not_fail_or_resolve_separate_date_
     gap = "A September 2023 banner conflicts with this cycle; exact start date needs confirmation."
     draft.source_gaps.append(gap)
     result = prepare_programme(
-        InspectProgrammeRequest(
-            source_url=draft.target.candidate_url, intake="2027/2028 entry"
-        ),
+        InspectProgrammeRequest(source_url=draft.target.candidate_url, intake="2027/2028 entry"),
         source_adapter=Source(draft),
     )
     assert result.kind == "preview"

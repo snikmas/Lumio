@@ -242,7 +242,10 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
                     "ok": False,
                     "error": {
                         "code": "invalid_intake",
-                        "message": "请填写一个入学时间，例如 September 2027 或 Round 1 2027。其他偏好请写入个人资料。",
+                        "message": (
+                            "请填写一个入学时间，例如 September 2027 或 Round 1 2027。"
+                            "其他偏好请写入个人资料。"
+                        ),
                     },
                 },
                 status_code=422,

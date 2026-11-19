@@ -126,6 +126,7 @@ test('EXP-02 compares sourced IELTS thresholds and an unknown with a separate pe
   await chooseComparison(page, 'Bachelor of Nursing')
   await page.reload()
   await programmes(page)
+  await compare(page).locator('summary').filter({hasText: /^展开详细对比/}).click()
   const row = comparisonRow(page, '语言要求')
   const southampton = row.getByRole('cell').nth(0)
   await southampton.getByText(/overall 7\.0; reading\/listening\/speaking 7\.0; writing 6\.5/).waitFor()

@@ -1,6 +1,7 @@
 """Durable local queue, real process exclusion, cancellation and crash recovery."""
 
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -15,6 +16,7 @@ from test_preparation_graph import FIXTURES, REQUEST, counts, identity
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.application.preparation_workflows import PreparationWorkflow
 from study_abroad.application.research_jobs import ResearchConfiguration, ResearchJobs
+from study_abroad.application.workspace_archive import backup, restore
 from study_abroad.infrastructure.persistence.models import ResearchJobRow
 from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
 
@@ -72,6 +74,55 @@ def finish(proc):
 def fixture_jobs(path):
     config = ResearchConfiguration.capture(path, fixtures=FIXTURES)
     return ResearchJobs(path, config)
+
+
+@pytest.mark.parametrize("modified", [False, True])
+def test_archived_fixture_job_relocates_only_with_the_recorded_fingerprint(tmp_path, modified):
+    checkout_a = tmp_path / "checkout-a"
+    fixtures_a = checkout_a / "tests/fixtures/programmes"
+    fixtures_b = tmp_path / "checkout-b/tests/fixtures/programmes"
+    shutil.copytree(FIXTURES, fixtures_a)
+    shutil.copytree(FIXTURES, fixtures_b)
+    workspace_a = tmp_path / "workspace-a"
+    workspace_b = tmp_path / "workspace-b"
+    configuration = ResearchConfiguration.capture(workspace_a, fixtures=fixtures_a)
+    original = ResearchJobs(workspace_a, configuration)
+    queued = enqueue(original, str(uuid4()), FIXTURE_REQUEST)
+    archive = tmp_path / "backup.zip"
+    backup(workspace_a, archive, stopped=True)
+    checkout_a.rename(tmp_path / "checkout-a-offline")
+    assert not fixtures_a.exists()
+    restore(archive, workspace_b)
+
+    fixture_file = fixtures_b / "manchester.json"
+    expected_bytes = fixture_file.read_bytes()
+    if modified:
+        fixture_file.write_bytes(expected_bytes + b"\n")
+    worker = ResearchJobs(workspace_b, fixtures_dir=fixtures_b)
+    outcome = worker.run_once()["data"]
+    assert outcome["job_id"] == queued["job_id"]
+    assert outcome["workflow_id"] == queued["workflow_id"]
+    assert outcome["configuration"] == queued["configuration"]
+    assert outcome["attempts"] == queued["attempts"] == 1
+    if modified:
+        assert outcome["state"] == "failed" and outcome["result_ref"] is None
+        assert outcome["failure"]["code"] == "fixture_snapshot_unavailable"
+        assert "matching shipped fixtures" in outcome["failure"]["next_action"]
+        retry = worker.perform("retry", job_id=queued["job_id"], action_id="retry-moved")
+        assert retry["error"]["code"] == "fixture_snapshot_unavailable"
+        fixture_file.write_bytes(expected_bytes)
+        assert worker.perform("retry", job_id=queued["job_id"], action_id="retry-moved")["ok"]
+        outcome = worker.run_once()["data"]
+        assert outcome["attempts"] == 2
+    assert outcome["state"] == "completed" and outcome["result_ref"]
+    assert outcome["preview"]["draft"]["target"]["programme"] == (
+        "BSc Computer Science and Mathematics"
+    )
+    saved = worker.save_preview(queued["job_id"], action_id="relocated-explicit-save")
+    assert saved["ok"], saved
+    shown = status(ResearchJobs(workspace_b, fixtures_dir=fixtures_b), queued)
+    assert shown["result_ref"] == outcome["result_ref"]
+    assert shown["result_application_id"]
 
 
 def test_enqueue_has_no_dispatch_durable_preview_explicit_save_reopen(tmp_path, monkeypatch):

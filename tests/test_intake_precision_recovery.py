@@ -33,6 +33,11 @@ from study_abroad.infrastructure.providers.codex_subscription import Subscriptio
         ("October 2027", "September 2027", "conflict"),
         ("September 2028", "September 2027", "conflict"),
         ("2027/28", "September 2027", "conflict"),
+        ("academic year 2027 to 2028", "2027/2028 entry", "established"),
+        ("academic year 2027 to 2028", "2027", "conflict"),
+        ("academic year 2027 to 2028", "September 2027", "conflict"),
+        ("academic year 2027 to 2028", "2028/29", "conflict"),
+        ("September 2023", "2027/2028 entry", "conflict"),
         (None, "September 2027", "unestablished"),
         ("September 2027", None, "unestablished"),
     ],
@@ -65,13 +70,16 @@ def precision_runtime(path, source_intake="2027 entry"):
     return rt
 
 
-def legacy_failure(path, source_intake="2027 entry", retries_used=1):
+def legacy_failure(path, source_intake="2027 entry", retries_used=1, request=REQUEST):
     rt = precision_runtime(path, source_intake)
     service = rt.preparation_tasks.inspection_service
     validate = service._validate
 
     def strict_identity(result, url, intake, now, *, require_fresh):
-        if intake_identity(result.draft.target.intake) != intake_identity(intake):
+        source = result.draft.target.intake
+        if source.startswith("academic year ") or (
+            intake_identity(source) != intake_identity(intake)
+        ):
             raise ResearchFailure("source_intake_mismatch", "Synthetic old strict comparison")
         return validate(result, url, intake, now, require_fresh=require_fresh)
 
@@ -80,7 +88,7 @@ def legacy_failure(path, source_intake="2027 entry", retries_used=1):
     if retries_used:
         backend.client.error = SubscriptionError("subscription_timeout", "Synthetic timeout")
     chat = rt.create()["session_id"]
-    failed = rt.preparation_control(chat, "start", REQUEST)
+    failed = rt.preparation_control(chat, "start", request)
     for attempt in range(retries_used):
         if attempt == retries_used - 1:
             backend.client.error = None
@@ -105,6 +113,66 @@ def no_dispatch(rt):
 
     backend.fetcher.fetch = forbidden
     backend.client.complete = forbidden
+
+
+def test_explicit_academic_year_revalidates_same_candidate_without_new_dispatch(tmp_path):
+    label = "academic year 2027 to 2028"
+    request = {"source_url": URL, "intake": "2027/2028 entry"}
+    rt, chat, failed = legacy_failure(tmp_path, label, request=request)
+    before = stage_snapshot(rt, chat, failed["data"]["workflow"]["workflow_id"])
+    rt = precision_runtime(tmp_path, label)
+    no_dispatch(rt)
+    shown = rt.preparation_control(chat, "show")
+    assert "continue" in shown["data"]["workflow"]["progress"]["allowed_actions"]
+    done = rt.preparation_control(chat, "continue", identity(shown))
+    assert done["kind"] == "preview", done
+    assert done["data"]["draft"]["target"]["intake"] == label
+    assert done["data"]["context"]["requested_intake"] == request["intake"]
+    assert done["data"]["context"]["source_established_intake"] == label
+    assert not done["data"]["context"]["provisional"]
+    assert done["data"]["workflow"]["retry_count"] == 1
+    after = stage_snapshot(rt, chat, failed["data"]["workflow"]["workflow_id"])
+    for name in ("resolve_target", "gather_sources", "extract_requirements"):
+        assert after[name] == before[name]
+    assert counts(tmp_path) == (3, 2)
+    saved = rt.preparation_control(chat, "save", identity(done))
+    assert saved["ok"]
+    reopened = precision_runtime(tmp_path, label)
+    record = reopened.applications.get(UUID(saved["data"]["application_id"]))
+    assert record.draft.target.intake == label
+    refresh = InspectProgrammeRequest(application_id=record.application_id, intake=label)
+    assert refresh.intake == label
+
+
+@pytest.mark.parametrize("selected_intake", ["academic year 2027 to 2028", "September 2023"])
+def test_mixed_source_banner_never_relabels_an_extracted_old_intake(tmp_path, selected_intake):
+    rt = precision_runtime(tmp_path, selected_intake)
+    backend = rt.preparation_tasks.inspection_service.backend
+    fetch = backend.fetcher.fetch
+
+    def pages(url):
+        page = fetch(url)
+        return replace(
+            page,
+            text=page.text.replace(
+                selected_intake,
+                "September 2023\nFor entry in academic year 2027 to 2028",
+            ),
+        )
+
+    backend.fetcher.fetch = pages
+    chat = rt.create()["session_id"]
+    result = rt.preparation_control(
+        chat, "start", {"source_url": URL, "intake": "2027/2028 entry"}
+    )
+    if selected_intake == "September 2023":
+        assert result["error"]["code"] == "source_intake_mismatch"
+        assert "continue" not in result["data"]["workflow"]["progress"]["allowed_actions"]
+    else:
+        assert result["kind"] == "preview", result
+        assert result["data"]["draft"]["target"]["intake"] == selected_intake
+        assert not result["data"]["context"]["provisional"]
+    assert rt.applications.list() == []
 
 
 @pytest.mark.parametrize("retries_used", [0, 1, 2])

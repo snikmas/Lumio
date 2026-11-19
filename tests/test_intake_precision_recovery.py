@@ -5,6 +5,7 @@ from datetime import timedelta
 from uuid import UUID, uuid4
 
 import pytest
+from research_job_support import origin, staged_jobs
 from test_live_programme_backend import URL
 from test_preparation_graph import REQUEST, counts, identity, live_runtime
 
@@ -115,6 +116,58 @@ def no_dispatch(rt):
     backend.client.complete = forbidden
 
 
+@pytest.mark.parametrize(
+    "label,can_revalidate",
+    [
+        ("academic year 2027 to 2028", True),
+        ("September 2023", False),
+    ],
+)
+def test_job_controls_only_offer_retry_for_a_revalidatable_intake(tmp_path, label, can_revalidate):
+    jobs = staged_jobs(tmp_path)
+    _, chat = origin(tmp_path)
+    rt = precision_runtime(tmp_path, label)
+    tasks = rt.preparation_tasks
+    jobs.tasks_factory = lambda path, config: tasks
+    service = tasks.inspection_service
+    validate = service._validate
+
+    def old_validator(*args, **kwargs):
+        raise ResearchFailure("source_intake_mismatch", "Previous intake comparison failed.")
+
+    service._validate = old_validator
+    queued = jobs.perform(
+        "enqueue",
+        chat_id=chat,
+        action_id="research",
+        request={
+            "source_url": URL,
+            "intake": "2027/2028 entry",
+        },
+    )
+    assert queued["ok"], queued
+    job_id = queued["data"]["job_id"]
+    failed = jobs.run_once()["data"]
+    assert failed["error_code"] == "source_intake_mismatch"
+    assert failed["last_committed_stage"] == "extract_requirements"
+    service._validate = validate
+    no_dispatch(rt)
+    detail = jobs.perform("show", chat_id=chat, job_id=job_id)["data"]
+    assert ("retry" in detail["allowed_actions"]) == can_revalidate
+    retry = jobs.perform(
+        "retry", chat_id=chat, job_id=job_id, expected_attempt=1, action_id="review"
+    )
+    if not can_revalidate:
+        assert retry["error"]["code"] == "retry_not_allowed"
+        return
+    assert retry["ok"], retry
+    complete = jobs.run_once()["data"]
+    assert complete["job_id"] == job_id
+    assert complete["state"] == "completed"
+    assert not complete["preview"]["context"]["provisional"]
+    assert "save" in complete["allowed_actions"]
+
+
 def test_explicit_academic_year_revalidates_same_candidate_without_new_dispatch(tmp_path):
     label = "academic year 2027 to 2028"
     request = {"source_url": URL, "intake": "2027/2028 entry"}
@@ -162,9 +215,7 @@ def test_mixed_source_banner_never_relabels_an_extracted_old_intake(tmp_path, se
 
     backend.fetcher.fetch = pages
     chat = rt.create()["session_id"]
-    result = rt.preparation_control(
-        chat, "start", {"source_url": URL, "intake": "2027/2028 entry"}
-    )
+    result = rt.preparation_control(chat, "start", {"source_url": URL, "intake": "2027/2028 entry"})
     if selected_intake == "September 2023":
         assert result["error"]["code"] == "source_intake_mismatch"
         assert "continue" not in result["data"]["workflow"]["progress"]["allowed_actions"]

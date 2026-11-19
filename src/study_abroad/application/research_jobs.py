@@ -400,6 +400,11 @@ class ResearchJobs:
             data["allowed_actions"] = ["show"]
         if job.error_code:
             data["failure"] = safe_error(job.error_code).model_dump(mode="json")
+            if job.error_code == "source_intake_mismatch" and "retry" in data["allowed_actions"]:
+                data["failure"].update(
+                    message="The previous intake check failed. Its source evidence is retained.",
+                    next_action="Revalidate the saved evidence for the requested intake.",
+                )
         if job.state == "completed":
             row = tx.session.get(PreparationArtifactRow, job.result_ref)
             artifact = PreparationArtifact.model_validate(row.payload) if row else None
@@ -426,7 +431,9 @@ class ResearchJobs:
         return {"ok": True, "data": data}
 
     def _can_retry(self, tx, job):
-        if not rule_for(job.error_code).retry:
+        # A previously rejected intake may now pass local validation. The
+        # exact workflow, source stages and current policy must still match.
+        if not rule_for(job.error_code).retry and job.error_code != "source_intake_mismatch":
             return False
         try:
             self._retry_context(tx, job)

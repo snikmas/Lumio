@@ -143,6 +143,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
 
   async function submitMessage(text: string, fromDraft = false) {
     if (blocked || !text.trim()) return
+    if (modelMenu.current) modelMenu.current.open = false
     followMessages.current = true
     w.sendAssistantMessage(text, fromDraft)
   }
@@ -258,10 +259,8 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
             ] : [
               {label: selected || task ? '梳理申请下一步' : '帮我规划选校', text: selected || task ? '请根据当前已选任务或申请，帮我梳理下一步和仍需确认的信息。' : '我想规划留学申请，请先问我需要了解哪些背景信息。'},
               {label: '我需要准备哪些材料？', text: selected || task ? '请根据当前已选任务或申请，列出材料要求、已有材料和仍需核实的部分。' : '我还没有选定项目，想先了解申请材料通常有哪些，以及哪些要求必须按项目核实。'},
-            ]).map(item => <button key={item.label} type="button" disabled={blocked} onClick={() => {
-              if (offline) void submitMessage(item.text)
-              else {w.setAssistantDraft(item.text); composer.current?.focus()}
-            }}>{item.label}</button>)}
+            ]).map(item => <button key={item.label} type="button" disabled={blocked}
+              onClick={() => void submitMessage(item.text)}>{item.label}</button>)}
           </div>
         </div>}
         {w.chat?.messages.map((item, i, messages) => {

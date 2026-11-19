@@ -86,14 +86,30 @@ function DraftCostsAndFunding({draft}: {draft: Draft}) {
   </>
 }
 
+function DraftRequirementList({draft, needsReview}: {draft: Draft; needsReview: boolean}) {
+  const rows = draft.requirements.filter(item => (item.evidence_state !== 'supported') === needsReview)
+  if (!rows.length) return null
+  return <section className="requirement-list" aria-label={needsReview ? '适用范围或证据待核对' : '有来源支持的要求'}>
+    <h3 className="section-title">{needsReview ? '适用范围或证据待核对' : '有来源支持的要求'}</h3>
+    {needsReview && <p className="section-description">先核对适用对象与阶段。入学后的学习、考试或毕业规定可能不适用于当前申请。</p>}
+    {rows.map(item => <div className="requirement-row" key={item.requirement_id}><FileText size={18} aria-hidden="true"/>
+      <div><strong>{item.text}</strong>
+        <small>{requirementEvidence[item.evidence_state] || item.evidence_state}{needsReview ? '' : ' · 材料满足情况尚待确认'}</small>
+        {item.applicable_scope && <small>适用范围：{item.applicable_scope}</small>}
+        <DraftSources draft={draft} ids={item.evidence_ids}/>
+      </div>
+    </div>)}
+  </section>
+}
+
 export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedRecord?: boolean}) {
   const sourceMode = draft.evidence.length === 0 ? '暂无保留的来源'
     : draft.evidence.some(item => item.mode === 'fixture') ? '离线样例来源' : '公开来源研究'
   return <section><h2 className="section-title">{savedRecord ? '申请要求与来源' : programmeTitle(draft.target)}</h2>
     <p className="section-description">{!savedRecord && `${draft.target.intake || '入学时间待确认'} · `}{sourceMode} · 要求可能不完整，尚未确认申请资格</p>
     {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}>{gap}</p>)}</div>}
-    <div className="requirement-list">{draft.requirements.map(item => <div className="requirement-row" key={item.requirement_id}><FileText size={18} aria-hidden="true"/><div><strong>{item.text}</strong><small>{requirementEvidence[item.evidence_state] || item.evidence_state} · 材料满足情况尚待确认</small>
-      <DraftSources draft={draft} ids={item.evidence_ids}/></div></div>)}</div>
+    <DraftRequirementList draft={draft} needsReview={false}/>
+    <DraftRequirementList draft={draft} needsReview/>
     {draft.requirements.length === 0 && <p className="empty-state">尚无已保存的要求条目。</p>}
     <DraftCostsAndFunding draft={draft}/>
   </section>

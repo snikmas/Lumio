@@ -2,7 +2,7 @@ import type {AnswerCitation} from '@/components/answer-citations'
 
 export type Target = { institution: string | null; programme: string | null; country: string | null; intake: string | null; candidate_url: string }
 export type Evidence = { evidence_id: string; url: string; excerpt: string; mode: string; checked_at: string; applicable_scope?: string }
-export type Requirement = { requirement_id: string; text: string; evidence_ids: string[]; evidence_state: string }
+export type Requirement = { requirement_id: string; text: string; applicable_scope?: string; evidence_ids: string[]; evidence_state: string }
 type SourcedDraftDetail = { applicable_scope: string; evidence_ids: string[]; evidence_state: string }
 type Money = { amount: string | null; currency: string }
 export type DraftFee = SourcedDraftDetail & {

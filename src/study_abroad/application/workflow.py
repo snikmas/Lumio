@@ -1067,6 +1067,7 @@ class WorkflowService:
                 )
             if requirement.evidence_state != EvidenceState.SUPPORTED:
                 blockers.append(f"Requirement evidence needs review: {requirement.text}")
+                continue
             if str(requirement.requirement_id) not in state.confirmations:
                 blockers.append(f"Applicant fulfilment is unconfirmed: {requirement.text}")
             confirmation = state.confirmations.get(str(requirement.requirement_id))

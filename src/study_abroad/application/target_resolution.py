@@ -2,6 +2,7 @@
 
 from uuid import UUID, uuid4, uuid5
 
+from study_abroad.application.preparation_contracts import intake_identity
 from study_abroad.domain.workflow import TargetMatch
 
 IDENTITY_FIELDS = (
@@ -41,7 +42,12 @@ def target_matches(draft, applications):
             continue
         if award_identity(draft) != award_identity(other):
             continue
-        pairs = [(getattr(draft.target, k), getattr(other.target, k)) for k in IDENTITY_FIELDS]
+        pairs = [
+            (intake_identity(getattr(draft.target, k)), intake_identity(getattr(other.target, k)))
+            if k == "intake"
+            else (getattr(draft.target, k), getattr(other.target, k))
+            for k in IDENTITY_FIELDS
+        ]
         conflict = any(
             a is not None and b is not None and normalized(a) != normalized(b) for a, b in pairs
         )

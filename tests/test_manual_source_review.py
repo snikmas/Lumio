@@ -370,7 +370,7 @@ def retarget_job(service, job_id, url, hosts):
         service.jobs._put(tx, job)
 
 
-@pytest.mark.parametrize("suffix", ["co.uk", "com.au", "org.nz"])
+@pytest.mark.parametrize("suffix", ["co.uk", "com.au", "org.nz", "github.io"])
 def test_shared_country_suffix_does_not_authorize_another_institution(tmp_path, suffix):
     _, chat, job_id, _ = seed(tmp_path)
     service = ManualSourceReviews(tmp_path)
@@ -398,7 +398,7 @@ def test_unlinked_known_catalogue_url_enforces_course_identity(tmp_path):
     service = ManualSourceReviews(tmp_path)
     item = next(item for item in entries() if item.kind == "programme")
     url = str(item.target.candidate_url)
-    retarget_job(service, job_id, url, [urlsplit(url).hostname])
+    retarget_job(service, job_id, url + "#entry-requirements", [urlsplit(url).hostname])
     context = service.context(chat, job_id)
     assert context["target_identity_source"] == "catalogue_selection"
     assert context["target"]["programme"] == item.target.programme
@@ -501,3 +501,70 @@ def test_saved_target_can_be_provisional_while_original_request_specifies_intake
     assert rt.applications.get(app_id).draft.target.intake is None
     assert receipt["reviewed_intakes"][0]["applicant_intended_intake"] == "Fall 2027"
     assert receipt["reviewed_intakes"][0]["matches_applicant_intention"]
+
+
+@pytest.mark.parametrize("correction", ["url", "history"])
+def test_old_job_cannot_follow_a_corrected_application(tmp_path, correction):
+    _, chat, job_id, app_id = seed(tmp_path, saved=True, provisional=True)
+    service = ManualSourceReviews(tmp_path)
+    with service.jobs.repository.transaction() as tx:
+        app = tx.application(app_id)
+        state = tx.preparation(app_id)
+        if correction == "url":
+            app.draft.target.candidate_url = "https://example.edu/another-course"
+        else:
+            state.history.append({"kind": "target_correction", "at": datetime.now(UTC).isoformat()})
+        tx.save_preparation(state, app.version, app.draft)
+    with pytest.raises(PreparationWorkflowError) as failure:
+        service.context(chat, job_id)
+    assert failure.value.code == "scope_conflict"
+
+
+def test_departmental_source_can_fill_only_the_catalogued_degree(tmp_path):
+    _, chat, job_id, app_id = seed(tmp_path, saved=True, provisional=True)
+    service = ManualSourceReviews(tmp_path)
+    url = "https://www.math.princeton.edu/graduate/admissions"
+    retarget_job(
+        service, job_id, url, ["www.math.princeton.edu", "gradschool.princeton.edu", "other.edu"]
+    )
+    with service.jobs.repository.transaction() as tx:
+        app = tx.application(app_id)
+        app.draft.target = app.draft.target.model_copy(
+            update={
+                "institution": "Princeton University",
+                "programme": "Mathematics",
+                "candidate_url": url,
+                "qualification": None,
+            }
+        )
+        tx.save_preparation(tx.preparation(app_id), app.version, app.draft)
+    context = service.context(chat, job_id)
+    assert context["target"]["qualification"] == "phd"
+    assert set(context["allowed_source_hosts"]) == {
+        "www.math.princeton.edu",
+        "gradschool.princeton.edu",
+    }
+    body = request(app_id=app_id, provisional=True)
+    body.expected_application_version = context["target_application_version"]
+    body.target.institution = "Princeton University"
+    body.target.programme = "Mathematics"
+    body.target.qualification = Qualification.MASTER
+    body.findings[0].url = url
+    with pytest.raises(PreparationWorkflowError) as failure:
+        service.preview(chat, job_id, body)
+    assert failure.value.code == "scope_conflict"
+    body.target.qualification = Qualification.PHD
+    assert service.preview(chat, job_id, body)["draft"]["target"]["qualification"] == "phd"
+
+
+def test_month_alias_does_not_duplicate_an_existing_preparation(tmp_path):
+    _, chat, job_id, _ = seed(tmp_path)
+    service = ManualSourceReviews(tmp_path)
+    body = request()
+    draft = ApplicationDraft.model_validate(service.preview(chat, job_id, body)["draft"])
+    draft.target.intake = "Sep 2027"
+    with service.jobs.repository.transaction() as tx:
+        tx.create_application(draft)
+    with pytest.raises(PreparationWorkflowError) as failure:
+        service.preview(chat, job_id, body)
+    assert failure.value.code == "duplicate_application"

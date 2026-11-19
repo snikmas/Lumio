@@ -7,7 +7,7 @@ a save and its durable receipt share one immediate database transaction.
 import ipaddress
 from datetime import UTC, date, datetime, time
 from typing import Annotated, Literal
-from urllib.parse import urlsplit
+from urllib.parse import urldefrag, urlsplit
 from uuid import UUID, uuid5
 
 from pydantic import (
@@ -169,22 +169,53 @@ def application_reviews(tx, application_id):
     ]
 
 
-def catalogue_target(job, source):
-    """Reuse only an exact local catalogue selection or unique programme URL."""
+def source_identity(url):
+    return urldefrag(str(url))[0]
+
+
+def catalogue_source(job, source, saved_target=None):
+    """Select a course by its retained programme URL or a corroborated departmental source."""
     from study_abroad.infrastructure.sources.maintained_catalogue import entries
 
     records = [item for item in entries() if item.kind == "programme"]
+    url = source_identity(source)
     if job.opportunity_id:
-        matches = [item for item in records if item.opportunity_id == job.opportunity_id]
-        if len(matches) != 1 or str(matches[0].target.candidate_url) != source:
+        selected = next(
+            (item for item in records if item.opportunity_id == job.opportunity_id), None
+        )
+        if not selected or source_identity(selected.target.candidate_url) != url:
             error("scope_conflict", "The retained catalogue selection and official URL differ.")
-    else:
-        matches = [item for item in records if str(item.target.candidate_url) == source]
-    if len(matches) != 1:
-        return None
-    target = matches[0].target.model_copy(deep=True)
-    target.intake = job.request.intake
-    return target
+        return selected
+    matches = [item for item in records if source_identity(item.target.candidate_url) == url]
+    if not matches and saved_target and saved_target.programme and saved_target.institution:
+        matches = [
+            item
+            for item in records
+            if normalized(item.target.institution) == normalized(saved_target.institution)
+            and normalized(saved_target.programme)
+            in {normalized(item.target.programme), normalized(item.target.major)}
+            and any(source_identity(e.url) == url for e in item.evidence)
+        ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def check_catalogue_identity(target, catalogue):
+    if not catalogue:
+        return
+    known = catalogue.target
+    if (
+        target.institution
+        and normalized(target.institution) != normalized(known.institution)
+        or target.programme
+        and normalized(target.programme)
+        not in {normalized(known.programme), normalized(known.major)}
+        or target.qualification
+        and normalized(target.qualification) != normalized(known.qualification)
+    ):
+        error(
+            "scope_conflict",
+            "Keep the programme and qualification of this retained catalogue source.",
+        )
 
 
 def error(code, message):
@@ -198,6 +229,19 @@ def review_scope(tx, job, workflow):
     if len(proof) > 1:
         error("scope_conflict", "The retained job has conflicting application ownership.")
     app = tx.application(next(iter(proof))) if proof else None
+    if app:
+        source = job.request.source_url
+        if source and source_identity(app.draft.target.candidate_url) != source_identity(source):
+            error("scope_conflict", "The saved application now points to another programme page.")
+        for event in tx.preparation(app.application_id).history:
+            if event.get("kind") == "target_correction":
+                try:
+                    corrected_at = datetime.fromisoformat(event["at"])
+                    predates_correction = job.created_at <= corrected_at
+                except (TypeError, ValueError, KeyError):
+                    predates_correction = True
+                if predates_correction:
+                    error("scope_conflict", "This research predates a saved target correction.")
     return app, reviews
 
 
@@ -230,18 +274,14 @@ class ManualSourceReviews:
         source = str(job.request.source_url or (app.draft.target.candidate_url if app else ""))
         host = (urlsplit(source).hostname or "").lower()
 
-        def family(value):
-            parts = value.split(".")
-            width = (
-                3
-                if len(parts) >= 3
-                and len(parts[-1]) == 2
-                and parts[-2] in {"ac", "edu", "co", "com", "org", "net", "gov", "sch"}
-                else 2
-            )
-            return ".".join(parts[-width:])
-
-        allowed = {h for h in job.configuration.source_hosts if family(h) == family(host)}
+        catalogue = catalogue_source(job, source, app.draft.target if app else None)
+        if app:
+            check_catalogue_identity(app.draft.target, catalogue)
+        official_hosts = {host}
+        if catalogue:
+            official_hosts.update(urlsplit(str(e.url)).hostname for e in catalogue.evidence)
+            official_hosts.add(urlsplit(str(catalogue.target.candidate_url)).hostname)
+        allowed = set(job.configuration.source_hosts) & official_hosts
         try:
             ipaddress.ip_address(host)
         except ValueError:
@@ -258,16 +298,24 @@ class ManualSourceReviews:
             error(
                 "source_url_blocked", "The job source is outside its captured official-host policy."
             )
-        return job, workflow, app, source, sorted(allowed), reviews
+        return job, workflow, app, source, sorted(allowed), reviews, catalogue
 
     def _context(self, tx, chat_id, job_id):
-        job, workflow, app, source, allowed, reviews = self._load(tx, chat_id, job_id)
+        job, workflow, app, source, allowed, reviews, catalogue = self._load(tx, chat_id, job_id)
         target = app.draft.target if app else None
         identity_source = "saved_application" if app else "operator_entered_unverified"
-        if target is None:
-            target = catalogue_target(job, source)
-            if target:
+        if catalogue:
+            if target is None:
+                target = catalogue.target.model_copy(update={"intake": job.request.intake})
                 identity_source = "catalogue_selection"
+            else:
+                target = target.model_copy(
+                    update={
+                        k: getattr(catalogue.target, k)
+                        for k in ("institution", "programme", "qualification")
+                        if not getattr(target, k)
+                    }
+                )
         if target is None and workflow.artifact_ref:
             target = tx.artifact(workflow).preview.draft.target
             identity_source = "retained_research_preview"
@@ -292,7 +340,7 @@ class ManualSourceReviews:
             return self._context(tx, chat_id, job_id)
 
     def _preview(self, tx, chat_id, job_id, request):
-        job, workflow, app, source, allowed, _reviews = self._load(tx, chat_id, job_id)
+        job, workflow, app, source, allowed, _reviews, catalogue = self._load(tx, chat_id, job_id)
         if request.expected_attempt != job.attempts:
             error("job_conflict", "The research attempt changed; reload the review context.")
         if request.target_application_id != (app.application_id if app else None):
@@ -306,6 +354,7 @@ class ManualSourceReviews:
         review_id = uuid5(job.job_id, digest)
         checked = datetime.combine(request.checked_on, time.min, tzinfo=UTC)
         supplied = request.target
+        check_catalogue_identity(supplied, catalogue)
         filled_identity_fields = []
         if app:
             draft = app.draft.model_copy(deep=True)
@@ -323,15 +372,11 @@ class ManualSourceReviews:
                         "Existing course and intake identity cannot be replaced by a review.",
                     )
         else:
-            trusted_target = catalogue_target(job, source)
-            if trusted_target:
-                for key in ("institution", "programme", "qualification"):
-                    if normalized(getattr(trusted_target, key)) != normalized(
-                        getattr(supplied, key)
-                    ):
-                        error(
-                            "scope_conflict", "Keep the exact retained catalogue course identity."
-                        )
+            trusted_target = (
+                catalogue.target.model_copy(update={"intake": job.request.intake})
+                if catalogue
+                else None
+            )
             if job.request.intake and intake_identity(supplied.intake) != intake_identity(
                 job.request.intake
             ):

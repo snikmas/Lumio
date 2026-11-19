@@ -23,6 +23,12 @@ import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notific
 
 const destinations:{label:WorkspacePage;icon:typeof House}[]=[{label:'首页',icon:House},{label:'探索',icon:Compass},{label:'收藏',icon:Bookmark},{label:'申请',icon:FolderCheck},{label:'我的资料',icon:UserRound},{label:'文档',icon:FileText},{label:'写作',icon:PenLine}]
 
+const campusScenes: Record<WorkspacePage, 'quadrangle' | 'riverwalk' | 'reading-room'> = {
+  '首页': 'riverwalk', '探索': 'quadrangle', '收藏': 'riverwalk', '申请': 'quadrangle',
+  '我的资料': 'riverwalk', '文档': 'reading-room', '写作': 'reading-room',
+  '指南': 'quadrangle', '设置': 'reading-room',
+}
+
 export default function ApplicationWorkspace() {
   const w=useWorkspace()
   const deadlines=useDeadlineNotifications()
@@ -167,7 +173,7 @@ export default function ApplicationWorkspace() {
     const active=document.activeElement
     showAssistant(null,active instanceof HTMLElement&&active!==document.body ? active : null)
   }
-  return <div className={`workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${resizing?'sidebar-resizing':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
+  return <div data-campus-scene={campusScenes[page]} className={`workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${resizing?'sidebar-resizing':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label="关闭导航" onClick={()=>setMobileOpen(false)}/>}
     <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label="工作台导航" inert={modalOpen} className={`sidebar ${collapsed?'sidebar-collapsed':''} ${mobileNavOpen?'mobile-open':''}`}>
       <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label="关闭导航"><X size={20}/></button>

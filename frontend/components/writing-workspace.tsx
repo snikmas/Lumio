@@ -284,7 +284,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     : draft ? '保存后会新增一个修订版本，保留先前版本。' : '可以保存原稿，随后继续修订或导出。'
 
   return <div className={`page-content ${styles.workspace}`}>
-    <header className={styles.pageHeader}>
+    <header className={`campus-heading ${styles.pageHeader}`}>
       <h1>写作</h1>
       <div className={styles.actions}>
         <button type="button" className="outline-button" disabled={loading} onClick={() => setDrawer('drafts')}><FileText size={16} aria-hidden="true" />我的文稿</button>

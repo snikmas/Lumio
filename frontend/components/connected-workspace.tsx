@@ -1,10 +1,11 @@
 'use client'
 
+import {useApplicationLabel, useWorkflowLabel, AcademicName, useAcademicLabel} from '@/lib/academic-names'
 import {ManualReviewHistory} from './manual-source-review'
 
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
-import {applicationKindLabel, applicationLabel, selectedAwardName} from '@/lib/application-label'
+import {applicationKindLabel, selectedAwardName} from '@/lib/application-label'
 import {applicationIssues, applicationStatusText, preparationStateText} from '@/lib/application-status-text'
 import type {Workspace} from '@/lib/use-workspace'
 import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
@@ -38,8 +39,9 @@ const considerationLabels = {
   applicable: '初步符合已核对的条件',
 }
 
-function programmeTitle(target: Draft['target']) {
-  return [target.institution, target.programme].filter(Boolean).join(' · ') || '项目待确认'
+function useProgrammeTitle() {
+  const label = useAcademicLabel()
+  return (target: Draft['target']) => [label(target.institution), label(target.programme)].filter(Boolean).join(' · ') || '项目待确认'
 }
 
 function DraftSources({draft, ids}: {draft: Draft; ids: string[]}) {
@@ -75,7 +77,7 @@ function DraftCostsAndFunding({draft}: {draft: Draft}) {
       <h3 className="section-title">候选资助</h3>
       <p className="section-description">个人资助以正式录取或资助通知为准。</p>
       {draft.scholarships.map(award => <div className="requirement-row" key={award.scholarship_id}><div>
-        <strong>{award.name}</strong>
+        <strong><AcademicName value={award.name}/></strong>
         <small>{[considerationLabels[award.consideration_state], requirementEvidence[award.evidence_state], award.applicable_scope].filter(Boolean).join(' · ')}</small>
         {!!award.benefits?.length && <ul>{award.benefits.map((benefit, i) => <li key={i}>
           {benefit.description} · {benefit.money ? moneyLabel(benefit.money)
@@ -107,6 +109,7 @@ function DraftRequirementList({draft, needsReview}: {draft: Draft; needsReview: 
 }
 
 export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedRecord?: boolean}) {
+  const programmeTitle = useProgrammeTitle()
   const sourceMode = draft.evidence.length === 0 ? '暂无保留的来源'
     : draft.evidence.some(item => item.mode === 'fixture') ? '离线样例来源'
       : draft.evidence.every(item => item.mode === 'manual') ? '操作人手动添加的来源'
@@ -124,6 +127,7 @@ export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedR
 export function PreparationPanel({workspace: w, openApplication, preset}: {workspace: Workspace; openApplication: (applicationId?: string) => void; preset?: {source_url: string; intake: string; intake_note?: string | null; opportunity_id?: string}}) {
   const [url, setUrl] = useState('')
   const [intake, setIntake] = useState('')
+  const workflowLabel = useWorkflowLabel()
   const [provisional, setProvisional] = useState(false)
   const [answer, setAnswer] = useState('')
   useEffect(() => {if (preset) {setUrl(preset.source_url); setIntake(preset.intake); setProvisional(false)}}, [preset?.source_url, preset?.intake])
@@ -149,7 +153,7 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
     {!w.chat && <p className="section-description">先创建或在助手中选择一个对话。</p>}
     {w.connection?.mode === 'fixture' && <p className="section-description">离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/</p>}
     {w.chat && w.connection?.mode === 'live' && !w.chat.cloud_consent && <p className="connection-notice">请在助手面板查看模型说明并允许此对话使用云端模型。</p>}
-    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">继续准备的项目<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>请选择要继续准备的项目</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{task.label} · {preparationStateText(task.phase)}</option>)}</select></label>}
+    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">继续准备的项目<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>请选择要继续准备的项目</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{workflowLabel(task.label)} · {preparationStateText(task.phase)}</option>)}</select></label>}
     {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。</p>}
     {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">之前的准备进度 · {preparationStateText(current.phase)}{current.progress?.current_stage && ` · ${preparationStateText(current.progress.current_stage)}`}</p>
       {w.chat?.preparation?.error && <p className="connection-notice">{applicationStatusText(w.chat.preparation.error.message)}</p>}
@@ -164,10 +168,12 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
 
 export function Universities({workspace: w, openApplication}: {workspace: Workspace; openApplication: (applicationId?: string) => void}) {
   const [query, setQuery] = useState('')
-  const shown = w.applications.filter(app => `${app.draft.target.institution} ${app.draft.target.programme} ${app.draft.target.country}`.toLowerCase().includes(query.toLowerCase()))
+  const label = useAcademicLabel()
+  const shown = w.applications.filter(({draft: {target}}) =>
+    [label(target.institution), label(target.programme), target.country].join(' ').toLowerCase().includes(query.toLowerCase()))
   return <div className="page-content"><Heading title="大学与项目" description="从官方项目要求开始，建立你的申请名单。"/><PreparationPanel workspace={w} openApplication={openApplication}/>
     <div className="university-tools"><label className="search-box"><Search size={17}/><input aria-label="搜索已保存项目" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索已保存的大学或项目…"/></label><span>已保存 {w.applications.length} 个项目</span></div>
-    <div className="university-grid">{shown.map(app => <article className="university-card" key={app.application_id}><div className="university-image" style={{backgroundImage:'url("/campus-banner.png")'}}><span>{app.draft.target.country || '地区待确认'}</span></div><div className="university-info"><small>已保存 · 版本 {app.version}</small><h2>{app.draft.target.institution}</h2><p>{app.draft.target.programme}</p><div className="university-footer"><span>{app.draft.target.intake || '入学时间待确认'}</span><button onClick={() => openApplication(app.application_id)}>查看申请 <ArrowRight size={13}/></button></div></div></article>)}</div>
+    <div className="university-grid">{shown.map(app => <article className="university-card" key={app.application_id}><div className="university-image" style={{backgroundImage:'url("/campus-banner.png")'}}><span>{app.draft.target.country || '地区待确认'}</span></div><div className="university-info"><small>已保存 · 版本 {app.version}</small><h2>{label(app.draft.target.institution) || '院校待确认'}</h2><p><AcademicName value={app.draft.target.programme}/></p><div className="university-footer"><span>{app.draft.target.intake || '入学时间待确认'}</span><button onClick={() => openApplication(app.application_id)}>查看申请 <ArrowRight size={13}/></button></div></div></article>)}</div>
     {shown.length === 0 && <div className="empty-state">还没有匹配的已保存项目。研究并确认保存后，项目会出现在这里。</div>}
   </div>
 }
@@ -180,6 +186,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   onExplore: () => void
   onSelectApplication?: (applicationId: string | null) => void
 }) {
+  const programmeTitle = useProgrammeTitle()
+  const applicationLabel = useApplicationLabel()
   const detail = w.detail?.application.application_id === w.applicationId ? w.detail : null
   const application = detail?.application
   const target = application?.draft.target
@@ -274,7 +282,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
 
 export function Scholarships({workspace: w}: {workspace: Workspace}) {
   const items = w.applications.flatMap(app => app.draft.scholarships.map(s => ({...s, app})))
-  return <div className="page-content"><Heading title="奖学金" description="展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。"/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow">{s.app.draft.target.institution}</span><h2>{s.name}</h2><p>{s.note}</p><p>{s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">来源信息 <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。</p>}</div>
+  return <div className="page-content"><Heading title="奖学金" description="展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。"/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow"><AcademicName value={s.app.draft.target.institution}/></span><h2><AcademicName value={s.name}/></h2><p>{s.note}</p><p>{s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">来源信息 <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。</p>}</div>
 }
 
 export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed}: {
@@ -283,6 +291,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
   onExplore: () => void
   onDeadlineConfirmed?: () => void
 }) {
+  const applicationLabel = useApplicationLabel()
   type PlanItem = {
     application_id: string
     version: number
@@ -338,8 +347,8 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
         <span className="plan-marker" aria-hidden="true"><FileText size={14} /></span>
         <div className={styles.planTarget}>
           {selected && <span className="status-badge">当前申请</span>}
-          <h2>{item.target.institution || '院校待确认'}</h2>
-          <p>{item.target.programme || '项目待确认'} · {item.target.intake || '入学时间待确认'} · {applicationKindLabel(item.application_kind, item.scholarship_name)}</p>
+          <h2><AcademicName value={item.target.institution || '院校待确认'}/></h2>
+          <p><AcademicName value={item.target.programme || '项目待确认'}/> · {item.target.intake || '入学时间待确认'} · {applicationKindLabel(item.application_kind, item.scholarship_name)}</p>
           <p className={styles.planAction}>{applicationStatusText(item.next_action.description)}</p>
           {item.blocker_count > 0 && <small>{item.blocker_count} 项阻碍继续准备</small>}
           {item.deadline_source

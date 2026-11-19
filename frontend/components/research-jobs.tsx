@@ -1,5 +1,6 @@
 'use client'
 
+import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useRef, useState} from 'react'
 import {researchJobMatchesChat, type Workspace} from '@/lib/use-workspace'
 import {api, json, modelChoice, type ResearchJob} from '@/lib/workspace-api'
@@ -14,8 +15,8 @@ const stages: Record<string, string> = {
   resolve_target: '确认项目', gather_sources: '收集官方来源', extract_requirements: '整理要求',
   validate_evidence: '核对证据', present_preview: '保留研究结果', prepare_programme: '准备研究',
 }
-function label(job: ResearchJob) {
-  if (job.preview?.draft) return [job.preview.draft.target.institution, job.preview.draft.target.programme].filter(Boolean).join(' · ')
+function jobLabel(job: ResearchJob, label: (name: string | null) => string) {
+  if (job.preview?.draft) return [label(job.preview.draft.target.institution), label(job.preview.draft.target.programme)].filter(Boolean).join(' · ')
   try {return new URL(job.request.source_url || '').hostname}
   catch {return '项目研究'}
 }
@@ -51,6 +52,7 @@ type JobRead = {
 }
 
 export function ResearchJobsPanel({workspace: w, openApplication}: {workspace: Workspace; openApplication: (applicationId?: string) => void}) {
+  const label = useAcademicLabel()
   const [read, setRead] = useState<JobRead | null>(null)
   const [reload, setReload] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -109,8 +111,8 @@ export function ResearchJobsPanel({workspace: w, openApplication}: {workspace: W
   return <section className="research-jobs" aria-label="保留的项目研究">
     <div className="section-toolbar"><div><h2 ref={heading} tabIndex={-1} className="section-title">项目研究</h2><p className="section-description">离开页面后仍会保留进度。研究完成后，由你确认保存申请。</p></div><span className="status-badge">{jobs.filter(job => ['queued', 'running'].includes(job.state)).length} 项进行中</span></div>
     <label className="task-selector">当前对话的研究<select aria-label="当前对话的研究" value={jobId} onChange={event => w.selectResearchJob(event.target.value)}>
-      {!summary && <option value={jobId}>{detail ? label(detail) : '正在读取所选研究…'}</option>}
-      {jobs.map((job, index) => <option key={job.job_id} value={job.job_id}>{label(job)} · {job.request.intake || '入学时间待确认'} · {jobStatus(job, w.researchSaveReceipts[job.job_id]?.applicationId)} · 研究 {jobs.length - index}</option>)}
+      {!summary && <option value={jobId}>{detail ? jobLabel(detail, label) : '正在读取所选研究…'}</option>}
+      {jobs.map((job, index) => <option key={job.job_id} value={job.job_id}>{jobLabel(job, label)} · {job.request.intake || '入学时间待确认'} · {jobStatus(job, w.researchSaveReceipts[job.job_id]?.applicationId)} · 研究 {jobs.length - index}</option>)}
     </select></label>
     {w.research.has_more && <p className="section-description">显示最近 {w.research.limit} 项研究。</p>}
     {refreshRequired && <div className="connection-notice"><span role="status">申请已保存，研究详情需要刷新。</span><button className="outline-button" onClick={refreshDetails}>重新读取研究</button></div>}

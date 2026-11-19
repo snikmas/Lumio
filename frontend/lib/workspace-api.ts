@@ -24,7 +24,7 @@ export type Workflow = { workflow_id: string; workflow_revision: number; label: 
 export type Preparation = { ok: boolean; kind?: string; error?: {code: string; message: string}; data?: { draft?: Draft; application?: Application; application_id?: string; historical_preview?: {draft: Draft}; workflow?: Workflow } }
 export type ActionReceipt<T = unknown> = {id: string; operation: string; state: string; created_at: string; result: {ok: true; data: T} | {ok: false; error: {code: string; message: string}} | null}
 type ChatMessage = {
-  id: string; role: string; text: string; name?: string
+  id: string; role: string; text: string; display_text?: string; name?: string
   citations?: AnswerCitation[]
   preference_reply?: 'proposal' | 'cancelled' | 'forgotten' | 'saved'
   preference_review_status?: 'pending' | 'confirmed' | 'dismissed' | 'expired'
@@ -36,7 +36,7 @@ export type ConsentGrant = Pick<Chat, 'route' | 'context_revision' | 'consent_re
 export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status'> & {created_at?: string; updated_at?: string}
 export type AIChoice = {route:string;provider:string;provider_label:string;model:string;model_label:string;reasoning:string;selectable:boolean;availability:string;reason:string}
 export type AISettings = {version:number;route:string;scope:'new_chats_only';choices:AIChoice[]}
-export type Connection = {route: string; mode: string}
+export type Connection = {route: string; mode: string; academic_names?: Record<string, string>}
 export function modelChoice(settings: AISettings | null, route: string | null | undefined) {
   return settings?.choices.find(choice => choice.route === route)
 }
@@ -69,7 +69,7 @@ export async function bootstrap(): Promise<Connection> {
     const envelope = await response.json()
     if (!response.ok || !envelope.ok) throw new ApiError('connection_failed', '无法连接本地服务，请检查启动命令。')
     csrf = envelope.data.csrf
-    return {route: envelope.data.route, mode: envelope.data.mode}
+    return {route: envelope.data.route, mode: envelope.data.mode, academic_names: envelope.data.academic_names}
   })().catch(error => {bootstrapPromise = null; throw error})
   return bootstrapPromise
 }

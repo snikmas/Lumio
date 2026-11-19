@@ -1,3 +1,4 @@
+const {bilingual} = require('./academic-labels.cjs')
 const assert = require('node:assert/strict')
 const {after, before, test} = require('node:test')
 const {chromium} = require('playwright')
@@ -199,10 +200,10 @@ test('Guide opens Plan with selection intact, then a different Plan row opens it
   const nextApplication = plan.find(item => item.application_id === second)
   assert.ok(nextApplication, 'the second fixture application appears in Plan')
   const {target} = nextApplication
-  const row = page.locator('.plan-row[data-selected="false"]').filter({has: heading(page, target.institution)})
+  const row = page.locator('.plan-row[data-selected="false"]').filter({has: heading(page, bilingual(target.institution))})
   await row.getByRole('button', {name: /^查看申请要求与材料/}).click()
   const overview = page.getByRole('region', {name: '已保存申请'})
-  await heading(overview, `${target.institution} · ${target.programme}`).waitFor()
+  await heading(overview, `${bilingual(target.institution)} · ${bilingual(target.programme)}`).waitFor()
   assert.equal(await button(tabs, '申请记录').getAttribute('aria-pressed'), 'true')
   assert.equal(await selection.inputValue(), second)
 }))
@@ -215,7 +216,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   const exploreQuery = 'Manchester'
   const savedQuery = programme.name
   await search.fill(exploreQuery)
-  const row = page.locator('.opportunity-row').filter({has: heading(page, programme.name)})
+  const row = page.locator('.opportunity-row').filter({has: heading(page, bilingual(programme.name))})
   await row.waitFor()
   if (await button(row, '收藏').count()) await button(row, '收藏').click()
   await button(row, '取消收藏').waitFor()
@@ -223,7 +224,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   await button(row, '查看详情').click()
   const back = button(page, '返回列表')
   await back.waitFor()
-  await heading(page, programme.name).waitFor()
+  await heading(page, bilingual(programme.name)).waitFor()
 
   await nav(page, '收藏').click()
   assert.equal(await search.inputValue(), '')
@@ -231,7 +232,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   await button(row, '移出对比').waitFor()
   await nav(page, '探索').click()
   await back.waitFor()
-  await heading(page, programme.name).waitFor()
+  await heading(page, bilingual(programme.name)).waitFor()
   await back.click()
   assert.equal(await search.inputValue(), exploreQuery)
 
@@ -264,7 +265,7 @@ test('Saved retains its note while catalogue context fails and recovers on expli
     ? route.fulfill({status: 503, json: {ok: false, error: {code: 'synthetic_catalogue_failure', message: 'Catalogue unavailable'}}})
     : route.continue())
   await nav(page, '收藏').click()
-  const row = page.locator('.opportunity-row').filter({has: heading(page, programme.name)})
+  const row = page.locator('.opportunity-row').filter({has: heading(page, bilingual(programme.name))})
   const noteToggle = row.locator('summary').filter({hasText: /^个人备注/})
   const noteEditor = textbox(row, '个人备注')
   const error = page.getByRole('alert').filter({hasText: '暂时无法读取补充目录信息'})

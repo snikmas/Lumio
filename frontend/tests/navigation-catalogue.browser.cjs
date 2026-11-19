@@ -15,7 +15,7 @@ const side = (page, name) => button(page.getByRole('navigation', {name: '主导�
 const main = (page, name) => page.getByRole('main', {name, exact: true})
 const search = page => page.getByLabel('搜索大学、项目、学科或资助', {exact: true})
 const row = (page, item) => page.locator('.opportunity-row').filter({has: heading(page, item.name)})
-const card = (page, university) => page.locator('.university-card').filter({has: heading(page, university.name)}).locator('.university-card-open')
+const card = (page, university) => page.locator('.university-card').filter({has: heading(page, university.name_zh || university.name)}).locator('.university-card-open')
 const recordTitle = ({application: {draft: {target}}}) => `${target.institution} · ${target.programme}`
 const selectedApplication = page => page.evaluate(() => sessionStorage.getItem('jingdong-application-id'))
 
@@ -65,7 +65,7 @@ test('Save the exact degree and its discount independently and retain both acros
     await button(page, '去探索大学').click()
     await heading(page, '大学与资助').waitFor()
     await card(page, institution).click()
-    await page.locator('.university-profile').getByRole('heading', {name: institution.name, exact: true}).waitFor()
+    await page.locator('.university-profile').getByRole('heading', {name: institution.name_zh, exact: true}).waitFor()
 
     await button(row(page, degree), '查看详情').click()
     const details = page.locator('.opportunity-detail')
@@ -163,7 +163,7 @@ test('Chinese university-name search preserves filters and scroll when returning
     const before = await page.evaluate(() => window.scrollY)
     assert.ok(before > 600, `Expected more than 600px of scroll, got ${before}px`)
     await lastCard.click()
-    await page.locator('.university-profile').getByRole('heading', {name: last.name, exact: true}).waitFor()
+    await page.locator('.university-profile').getByRole('heading', {name: last.name_zh, exact: true}).waitFor()
     await button(page, '返回大学列表').click()
     await lastCard.waitFor()
     assert.equal(await country.inputValue(), institution.country)

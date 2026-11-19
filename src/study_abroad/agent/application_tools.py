@@ -15,6 +15,7 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.models import Application, ApplicationStatus
 
 
@@ -41,6 +42,8 @@ def _summary(application: Application, status: ApplicationStatus | None = None) 
         "application_id": str(application.application_id),
         "version": application.version,
         "target": draft.target.model_dump(mode="json"),
+        "institution_zh": academic_names().get(draft.target.institution),
+        "programme_zh": academic_names().get(draft.target.programme),
         "application_kind": draft.application_kind,
         "preparation_state": draft.preparation_state.value,
         "next_action": draft.next_action.model_dump(mode="json"),

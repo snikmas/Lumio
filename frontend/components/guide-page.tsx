@@ -1,5 +1,6 @@
 'use client'
 
+import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useState, type KeyboardEvent} from 'react'
 import {ArrowRight, ClipboardList, Compass, Files, GraduationCap} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
@@ -20,6 +21,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   onNavigate: (page: WorkspacePage) => void
   onOpenApplication: OpenApplication
 }) {
+  const label = useAcademicLabel()
   const [chosenStage, setChosenStage] = useState<Stage | null>(null)
   useEffect(() => {
     try {
@@ -53,7 +55,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       question: '学校官网上有好几个截止日期，该看哪个？',
       answer: '先确认项目名称、入学季，以及页面是否单列国际学生的日期。申请和奖学金可能分开截止。已建立申请的项目，可以在计划里继续核对。',
       context: target
-        ? [target.institution, target.programme, target.intake || '入学时间待确认'].filter(Boolean).join(' · ')
+        ? [label(target.institution), label(target.programme), target.intake || '入学时间待确认'].filter(Boolean).join(' · ')
         : applications.length > 0 ? '在计划中选择要继续核对的申请。' : undefined,
       label: applications.length ? '查看申请计划' : '查找项目要求',
       open: () => {

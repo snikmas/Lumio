@@ -42,22 +42,24 @@ test('the maintained Manchester record matches its Chinese name in Explore',{tim
  assert.equal(await cards.count(),1)
  await cards.getByRole('button',{name:`查看大学详情 · ${manchester.name_zh}`,exact:true}).click()
  const profile=page.locator('.university-profile')
- await profile.getByRole('heading',{name:manchester.name,exact:true}).waitFor()
- await profile.getByText(manchester.name_zh,{exact:true}).waitFor()
+ await profile.getByRole('heading',{name:manchester.name_zh,exact:true}).waitFor()
+ await profile.getByText(manchester.name,{exact:true}).waitFor()
 }))
 
 test('eight sourced dossiers expose exact date gaps and survive save and reopen',{timeout:90000},async()=>run(async page=>{
  const catalogue=await read(page,'/catalogue?limit=100')
  const dossierIds=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../src/study_abroad/infrastructure/sources/data/routes.json'),'utf8')).routes.map(route=>route.opportunity_id)
+ const names=(await read(page,'/bootstrap')).academic_names
  const routes=catalogue.entries.filter(item=>dossierIds.includes(item.opportunity_id))
  assert.equal(routes.length,8)
  await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  for(const item of routes){
    await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助',exact:true}).fill(item.name)
-   const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:item.name,exact:true})})
+   const title=names[item.name] ? `${names[item.name]}（${item.name}）` : item.name
+   const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:title,exact:true})})
    await row.getByRole('button',{name:'查看详情',exact:true}).click()
    const detail=page.locator('.opportunity-detail')
-   await detail.getByRole('heading',{name:item.name,exact:true}).waitFor()
+   await detail.getByRole('heading',{name:title,exact:true}).waitFor()
    assert.equal(await detail.locator('.sourced-deadlines article').count(),item.catalogue.deadlines.length)
    for(const deadline of item.catalogue.deadlines){
      const event=detail.locator('.sourced-deadlines article').filter({has:page.getByRole('heading',{name:deadline.label,exact:true})})
@@ -79,7 +81,7 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
 test('maps and cards fit narrow and docked layouts with keyboard navigation',{timeout:60000},async()=>run(async page=>{
  for(const width of [1440,1000,760,390]){
    await page.setViewportSize({width,height:1000})
-   await page.reload();await page.getByRole('region',{name:'申请旅程地图'}).waitFor()
+   await page.goto(origin);await page.getByRole('region',{name:'申请旅程地图'}).waitFor()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Home overflows at ${width}`)
    const explore=page.getByRole('button',{name:'探索大学',exact:true})
    await explore.focus();await explore.press('Enter');await page.locator('.university-card').first().waitFor()

@@ -14,6 +14,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 from pydantic import AwareDatetime, Field, HttpUrl, model_validator
 
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.discovery import CatalogueDetails, UniversityProfile
 from study_abroad.domain.models import (
     DomainModel,
@@ -118,6 +119,7 @@ def load_catalogue(path=DATA_PATH):
         profile = UniversityProfile(
             university_id=university_id,
             name=row.name,
+            name_zh=academic_names().get(row.name),
             country=row.country,
             city=row.city,
             official_url=row.official_url,

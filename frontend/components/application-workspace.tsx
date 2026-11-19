@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
 import {Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,GraduationCap,House,Menu,PanelLeftClose,PenLine,Settings2,UserRound,X} from 'lucide-react'
+import {AcademicNames} from '@/lib/academic-names'
 import AgentChatPanel from './agent-chat-panel'
 import CompanionArt from './companion-art'
 import {useWorkspace,type CatalogueReference} from '@/lib/use-workspace'
@@ -173,7 +174,7 @@ export default function ApplicationWorkspace() {
     const active=document.activeElement
     showAssistant(null,active instanceof HTMLElement&&active!==document.body ? active : null)
   }
-  return <div data-campus-scene={campusScenes[page]} className={`workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${resizing?'sidebar-resizing':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
+  return <AcademicNames.Provider value={w.connection?.academic_names}><div data-campus-scene={campusScenes[page]} className={`workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${resizing?'sidebar-resizing':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label="关闭导航" onClick={()=>setMobileOpen(false)}/>}
     <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label="工作台导航" inert={modalOpen} className={`sidebar ${collapsed?'sidebar-collapsed':''} ${mobileNavOpen?'mobile-open':''}`}>
       <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label="关闭导航"><X size={20}/></button>
@@ -217,5 +218,5 @@ export default function ApplicationWorkspace() {
           if(openApplicationRecord(applicationId)&&modalOpen){assistantOpener.current=null;setAssistantOpen(false)}
         }}/>
     </div>
-  </div>
+  </div></AcademicNames.Provider>
 }

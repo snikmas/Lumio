@@ -1,5 +1,6 @@
 'use client'
 
+import {AcademicName} from '@/lib/academic-names'
 import {useEffect, useRef, useState} from 'react'
 import {api, ApiError, json, type Draft, type ResearchJob, type Target} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
@@ -156,7 +157,7 @@ export function ManualSourceReview({job, workspace: w, openApplication}: {job: R
         {context.target_identity_source === 'operator_entered_unverified' && <p>项目名称由操作人填写，尚未独立验证。</p>}<p>允许的官方域名：{context.allowed_source_hosts.join('、')}</p></div>
       {context.warnings?.map((warning, i) => <p className="connection-notice" key={i}>{warning}</p>)}
       {preview ? <section className={styles.preview} aria-label="来源核对保存预览">
-        <h3>保存前核对</h3><p>{preview.input.target.institution} · {preview.input.target.programme} · 研究意向：{job.request.intake || '未定'}</p>
+        <h3>保存前核对</h3><p><AcademicName value={preview.input.target.institution}/> · <AcademicName value={preview.input.target.programme}/> · 研究意向：{job.request.intake || '未定'}</p>
         <p>{methodLabels[preview.input.operator_kind]} · 核对日期 {preview.input.checked_on}</p>
         <p>{preview.input.target_application_id ? `将追加到申请 ${preview.input.target_application_id}，要求版本 ${preview.input.expected_application_version}` : '将创建新申请'}</p>
         {preview.view.findings.map((finding, i) => <div key={i} className={styles.finding}><strong>{finding.text}</strong><p>{scopeLabels[finding.applicability]} · {finding.applicable_scope}</p><blockquote>{finding.excerpt}</blockquote>{finding.observed_intake && <p>来源明确记载的批次：{finding.observed_intake}</p>}<a href={sourceHref(finding.url)} target="_blank" rel="noreferrer">{finding.url}</a></div>)}

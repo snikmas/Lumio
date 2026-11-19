@@ -347,28 +347,29 @@ local.run(checkout, argparse.Namespace(workspace=workspace,
 
 
 def test_supervised_readiness_waits_for_transient_startup_contention(tmp_path):
+    import select
     import sqlite3
-    import threading
+    from contextlib import closing
 
     from study_abroad.infrastructure.persistence.database import initialize_database
 
     database = tmp_path / "applications.sqlite3"
     initialize_database(database)
-    lock = sqlite3.connect(database, check_same_thread=False)
-    lock.execute("BEGIN EXCLUSIVE")
-    release = threading.Timer(6, lock.rollback)
-    child = None
-    release.start()
-    try:
+    with closing(sqlite3.connect(database)) as lock:
+        lock.execute("BEGIN EXCLUSIVE")
         child, fd = worker(tmp_path)
-        ready(fd, child)
-        assert child.poll() is None
-    finally:
-        release.join()
-        lock.close()
-        if child is not None:
+        try:
+            # Keep the lock until the worker has actually encountered contention.
+            readable, _, _ = select.select([child.stdout], [], [], 15)
+            assert readable, "Worker did not report its first storage retry"
+            event = json.loads(child.stdout.readline())
+            assert event["error_code"] == "storage_busy"
+            assert event["retry"] == 1
+            lock.rollback()
+            local._worker_ready(fd, child, timeout=15)
+            assert child.poll() is None
+        finally:
+            os.close(fd)
             local._stop([child], worker=child, grace=2)
             output, stderr = child.communicate(timeout=3)
     assert child.returncode == 0, (output, stderr)
-    assert '"error_code": "storage_busy"' in output
-    assert '"retry": 1' in output

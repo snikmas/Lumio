@@ -7,6 +7,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 from study_abroad.agent.chat import ChatError, preference_review_text
+from study_abroad.application.chat_display import chinese_readback
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
@@ -261,6 +262,13 @@ class BrowserWorkspace:
                 if data["content"]:
                     item = {"role": entry["type"], "text": data["content"], "id": data.get("id")}
                     if entry["type"] == "ai" and not data.get("tool_calls"):
+                        display = chinese_readback(
+                            item["text"],
+                            view["messages"][index - 1] if index else {},
+                            fixture=view.get("route") == "fixture",
+                        )
+                        if display and display != item["text"]:
+                            item["display_text"] = display
                         if citations := meta.get("citations"):
                             item["citations"] = citations
                         if job_id := meta.get("research_job_id"):

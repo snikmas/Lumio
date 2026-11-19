@@ -12,6 +12,7 @@ from test_browser_workspace import client, runtime
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.discovery import DiscoveryService
+from study_abroad.domain.academic_display import academic_names, requirement_translations
 from study_abroad.domain.discovery import CatalogueDetails
 from study_abroad.domain.workflow import Opportunity
 from study_abroad.infrastructure.sources.catalogue_data import (
@@ -43,11 +44,14 @@ def test_every_profile_has_real_indexed_programme_and_checked_funding():
             if row.kind == "programme" and row.university_id == profile.university_id
         ]
         assert programmes
+        assert profile.name_zh and profile.name_zh == academic_names()[profile.name]
         assert str(profile.funding_directory_url) in {str(e.url) for e in profile.evidence}
         assert profile.coverage_status == "selected_programmes"
         assert profile.coverage_note
         for row in programmes:
             assert row.target.programme and row.evidence
+            assert row.name in academic_names()
+            assert all(r.text in requirement_translations() for r in row.catalogue.requirements)
             assert row.catalogue.coverage_note
             if row.catalogue.verification_level == "directory_snapshot":
                 assert row.target.intake is None

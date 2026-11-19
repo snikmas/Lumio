@@ -1,8 +1,9 @@
 'use client'
 
+import {useApplicationLabel} from '@/lib/academic-names'
 import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react'
 import {FileText, Search, Upload} from 'lucide-react'
-import {applicationLabel, selectedAwardName} from '@/lib/application-label'
+import {selectedAwardName} from '@/lib/application-label'
 import {api, ApiError, json, type Application, type Document} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import styles from './documents-workspace.module.css'
@@ -59,6 +60,7 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
   workspace: Workspace; openDraft: (draftId: string) => void; onStartWriting?: () => void
   attachmentRequest?: DocumentAttachmentRequest | null; onAttachmentRequestHandled?: () => void
 }) {
+  const applicationLabel = useApplicationLabel()
   const [entries, setEntries] = useState<LibraryEntry[] | null>(null)
   const [readError, setReadError] = useState(false)
   const [reload, setReload] = useState(0)
@@ -301,6 +303,7 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
   readError: boolean; refresh: () => void; close: () => void
   onUpdated: (id: string, update: UpdateFile) => void
 }) {
+  const applicationLabel = useApplicationLabel()
   const {action, file} = selection
   const [name, setName] = useState(fileName(file))
   const [applicationId, setApplicationId] = useState(selection.applicationId || '')
@@ -390,6 +393,7 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
 }
 
 function DocumentLinks({file, applications}: {file: LibraryFile; applications: Application[]}) {
+  const applicationLabel = useApplicationLabel()
   const applicationIds = file.application_ids || []
   if (!applicationIds.length && !file.profile_associated) return <p>此文件尚未关联我的资料或已保存的项目申请。独立资助材料的关联请在对应的资助清单中查看。</p>
   return <ul className={styles.links}>

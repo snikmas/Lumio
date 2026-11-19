@@ -1,5 +1,6 @@
 'use client'
 
+import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useId, useRef, useState} from 'react'
 import {api, ApiError, json, type Evidence, type Target} from '@/lib/workspace-api'
 import styles from './deadline-notifications.module.css'
@@ -55,6 +56,7 @@ export function ApplicationDeadlineForm({applicationId, close, confirmed}: {
 function DeadlineFields({view, path, close, confirmed, reload}: {
   view: Confirmation; path: string; close: () => void; confirmed: () => void; reload: () => void
 }) {
+  const label = useAcademicLabel()
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
   const zoneHint = useId()
@@ -95,7 +97,7 @@ function DeadlineFields({view, path, close, confirmed, reload}: {
 
   return <form className={styles.deadlineForm} aria-labelledby={headingId} onSubmit={event => void save(event)}>
     <h3 id={headingId} ref={heading} tabIndex={-1}>核对申请截止时间</h3>
-    <p>{[view.target.institution, view.target.programme, view.target.intake].filter(Boolean).join(' · ')} · 申请版本 {view.version}</p>
+    <p>{[label(view.target.institution), label(view.target.programme), view.target.intake].filter(Boolean).join(' · ')} · 申请版本 {view.version}</p>
     {view.deadline_needs_review && <p role="status">来源已变化。请用当前证据重新核对。</p>}
     {view.evidence.length ? <fieldset disabled={pending || conflict}>
       <label>日期来源<select required value={source?.evidence_id ?? ''} onChange={event => {

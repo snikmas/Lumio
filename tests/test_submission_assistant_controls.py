@@ -97,6 +97,7 @@ def test_retained_preference_confirmation_without_consent_or_provider(tmp_path):
     with client(reopened) as c:
         transcript = view(c, chat)["messages"]
         assert any(item.get("preference_review_status") == "confirmed" for item in transcript)
+        assert transcript[-1]["preference_reply"] == "saved"
 
 
 @pytest.mark.parametrize("operation", ["confirm_preference", "dismiss_preference"])
@@ -123,6 +124,7 @@ def test_profile_conflict_and_dismissed_proposal(tmp_path, operation):
         else:
             dismissed = c.post(path, json=review).json()
             assert dismissed["ok"] and dismissed["data"]["status"] == "dismissed"
+            assert view(c, chat)["messages"][-1]["preference_reply"] == "cancelled"
             rt.send(chat, f"confirm preference {review['arguments']['token']}")
             assert tool_result(rt.view(chat))["error"]["code"] == "preference_confirmation_expired"
             confirmation = payload(c, chat, "confirm_preference", arguments=review["arguments"])
@@ -130,6 +132,35 @@ def test_profile_conflict_and_dismissed_proposal(tmp_path, operation):
                 "preference_confirmation_expired"
             )
             assert profile.preferences()["version"] == 0
+
+
+def test_direct_forget_has_distinct_browser_receipt(tmp_path):
+    rt = runtime(tmp_path)
+    profile = BrowserWorkspace(rt).profile
+    profile.patch_preferences({"destinations": ["Canada"]}, 0)
+    rt.model = Decisions(
+        decision=lambda _: (
+            "forget_preferences",
+            {"fields": ["destinations"], "expected_version": 1},
+        )
+    )
+    with client(rt) as c:
+        chat = create(c)
+        act(c, chat, "message", message="Please forget my saved destinations.")
+        proposed = view(c, chat)["messages"]
+        tool = next(item for item in proposed if item.get("name") == "forget_preferences")
+        assert proposed[-1]["preference_reply"] == "proposal"
+        assert profile.preferences()["fields"]["destinations"] == ["Canada"]
+        token = json.loads(tool["text"])["data"]["proposal"]["token"]
+        receipt = act(
+            c,
+            chat,
+            "confirm_preference",
+            arguments={"proposal_message_id": tool["id"], "token": token},
+        )
+        assert receipt["operation"] == "forget_preferences" and receipt["status"] == "confirmed"
+        assert receipt["version"] == 2 and profile.preferences()["fields"]["destinations"] == []
+        assert view(c, chat)["messages"][-1]["preference_reply"] == "forgotten"
 
 
 def test_model_cannot_save_or_retry_reviewed_research(tmp_path):

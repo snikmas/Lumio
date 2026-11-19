@@ -4,7 +4,7 @@ import {useEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from '
 import {ArrowUp, ChevronDown, CircleHelp, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
-import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
+import PreferenceReceipt, {preferenceProposal, preferenceToolDetails} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
 import {applicationLabel, selectedAwardName} from '@/lib/application-label'
@@ -24,6 +24,8 @@ type Props = {
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
 }
+
+const preferenceReplies = {cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'}
 
 export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
   const {width, compact, maxWidth, setWidth} = layout
@@ -48,7 +50,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const route = w.chatId ? recordedRoute : w.aiSettings?.route ?? w.connection?.route
   const model = modelChoice(w.aiSettings, route)
   const offline = route === 'fixture'
-  const toolMessages = w.chat?.messages.filter(item => item.role === 'tool' && !preferenceProposal(item)) ?? []
+  const toolMessages = w.chat?.messages.filter(item => item.role === 'tool') ?? []
   const blocked = !w.connection || Boolean(w.chatId && !w.chat) || w.busy || w.uncertain || w.pendingTurn ||
     w.chatControlBusy || Boolean(w.assistantApproval) || w.assistantReadbackRequired
   const showStop = w.canStopAssistant
@@ -260,7 +262,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
             }}>{item.label}</button>)}
           </div>
         </div>}
-        {w.chat?.messages.map((item, i) => {
+        {w.chat?.messages.map((item, i, messages) => {
           const proposal = item.role === 'tool' ? preferenceProposal(item) : null
           if (proposal) {
             const args = {token: proposal.token, proposal_message_id: item.id}
@@ -272,8 +274,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               onDismiss={() => w.action('dismiss_preference', {arguments: args})}/>
           }
           if (item.role === 'tool') return null
-          const display = item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
+          if (item.preference_reply === 'proposal' && i > 0 && preferenceProposal(messages[i - 1])) return null
+          const localizedReply = item.preference_reply && item.preference_reply !== 'proposal' && preferenceReplies[item.preference_reply]
+          const display = localizedReply || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
             ? '确认保存偏好变更' : item.role === 'human' && item.text === 'cancel preference change' ? '暂不保存偏好变更' : item.text
+          )
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             {item.role !== 'human' && <><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{ASSISTANT_NAME}：</span></>}
@@ -310,7 +315,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               {selected && <><dt>已选申请</dt><dd>{selectedLabel} · {selected.application_id}</dd></>}
             </dl>
             {w.chat?.actions.length ? <details><summary>原始操作回执</summary><pre>{JSON.stringify(w.chat.actions, null, 2)}</pre></details> : null}
-            {toolMessages.map((item, i) => <details className="tool-receipt" key={item.id || i}><summary>工具结果 · {item.name}</summary><pre>{item.text}</pre></details>)}
+            {toolMessages.map((item, i) => <details className="tool-receipt" key={item.id || i}><summary>工具结果 · {item.name}</summary><pre>{preferenceToolDetails(item)}</pre></details>)}
             {offline && <details><summary>离线命令参考</summary><p>也可输入：list（列出申请）、status（查看进度）、preview（查看准备预览）、save（明确保存预览）。已有英文命令仍可使用。</p></details>}
           </div>
         </details>}

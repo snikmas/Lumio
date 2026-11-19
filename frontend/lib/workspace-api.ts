@@ -25,6 +25,7 @@ export type ActionReceipt<T = unknown> = {id: string; operation: string; state: 
 type ChatMessage = {
   id: string; role: string; text: string; name?: string
   citations?: AnswerCitation[]
+  preference_reply?: 'proposal' | 'cancelled' | 'forgotten' | 'saved'
   preference_review_status?: 'pending' | 'confirmed' | 'dismissed' | 'expired'
   research_job_id?: string
 }

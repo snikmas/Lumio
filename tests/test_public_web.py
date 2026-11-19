@@ -274,3 +274,16 @@ def test_https_connection_uses_pinned_ip_and_original_hostname_for_tls(monkeypat
     connection.connect()
     assert requests == [(("8.8.8.8", 443), 5)]
     assert connection.sock is tls_socket
+
+
+def test_http_success_with_only_access_denial_is_not_source_evidence(monkeypatch):
+    denial = b"Request unsuccessful. Incapsula incident ID: 12345-67890"
+    fake_requests(monkeypatch, [(200, {"content-type": "text/html"}, b"<p>" + denial + b"</p>")])
+    with pytest.raises(web.PublicWebError) as error:
+        web.PublicWebFetcher(allowed_hosts=HOSTS).fetch(URL)
+    assert error.value.code == "source_access_denied"
+    assert "12345" not in str(error.value)
+
+    article = b"<h1>Admissions help</h1><p>" + denial + b"</p><p>Contact the admissions office.</p>"
+    fake_requests(monkeypatch, [(200, {"content-type": "text/html"}, article)])
+    assert "Admissions help" in web.PublicWebFetcher(allowed_hosts=HOSTS).fetch(URL).text

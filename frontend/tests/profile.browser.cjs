@@ -433,7 +433,7 @@ test('a retained preference summary remains visible when its review card cannot 
   await page.locator('#assistant-input').fill(preferenceRequest)
   await button(page, '发送消息').click()
   const transcript = page.getByRole('region', {name: '聊天记录'})
-  await transcript.getByText(/^Proposed preference change:.*"degree_goal": "phd"/).waitFor()
+  await transcript.getByText('学位目标：博士', {exact: true}).waitFor()
   assert.equal(await transcript.getByRole('region', {name: '确认偏好变更'}).count(), 0)
 }))
 

@@ -1,6 +1,7 @@
 'use client'
 
 import {useCallback, useEffect, useRef, useState} from 'react'
+import {useAcademicLabel} from '@/lib/academic-names'
 import type {Workspace} from '@/lib/use-workspace'
 import {api, ApiError, json, type Document} from '@/lib/workspace-api'
 import {
@@ -33,7 +34,7 @@ function schoolOption(school: SchoolReference, query = '') {
   return {
     id: school.id,
     label: school.label,
-    detail: [school.englishName, school.location, school.type,
+    detail: [school.location, school.type,
       school.status === 'predecessor' ? '合并前院校' : '', formerName ? `曾用校名 ${formerName.label}` : '']
       .filter(Boolean).join(' · '),
   }
@@ -47,14 +48,14 @@ function majorOptions(query: string) {
   return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: `专业代码 ${major.source.code}`}))
 }
 
-function savedFields(fields: ProfileFields) {
+function savedFields(fields: ProfileFields, chinese: (value?: string | null) => string) {
   return [
-    {label: labels.school, value: formatValue(fields.school?.label)},
-    {label: labels.prior_major, value: formatValue(fields.prior_major?.label)},
+    {label: labels.school, value: formatValue(chinese(fields.school?.label))},
+    {label: labels.prior_major, value: formatValue(chinese(fields.prior_major?.label))},
     {label: labels.education, value: formatValue(fields.education)},
     {label: labels.background, value: formatValue(fields.background)},
     {label: labels.degree_goal, value: formatValue(fields.degree_goal)},
-    {label: labels.intended_subject, value: formatValue(fields.intended_subject?.label ?? fields.subject_goal)},
+    {label: labels.intended_subject, value: formatValue(chinese(fields.intended_subject?.label ?? fields.subject_goal))},
     {label: labels.destination_choices, value: formatValue(fields.destination_choices?.map(choice => choice.label) ?? fields.destinations)},
     {label: labels.intake_choice, value: fields.intake_choice ? intakeLabel(fields.intake_choice) : formatValue(fields.intake_goal)},
     {label: labels.study_preferences, value: formatValue(fields.study_preferences)},
@@ -63,6 +64,7 @@ function savedFields(fields: ProfileFields) {
 }
 
 export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void}) {
+  const chinese = useAcademicLabel()
   const [editor, setEditor] = useState<Editor | null>(null)
   const [readError, setReadError] = useState('')
   const [notice, setNotice] = useState('')
@@ -190,7 +192,7 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
     {external && <section className="connection-notice" aria-label="资料更新冲突">
       <p role="status">助手或其他窗口已更新已保存资料。你的未保存修改仍保留，请核对后再保存。</p>
       <details><summary>查看最新保存的资料</summary><dl className={styles.changedFields}>
-        {savedFields(external.fields).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        {savedFields(external.fields, chinese).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl></details>
       <div className="action-row">
         <button className="outline-button" disabled={blocked} onClick={() => adopt(false)}>采用最新资料，替换未保存修改</button>
@@ -322,6 +324,7 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
   workspace: Workspace; profile: ProfileData; reloading: boolean
   reloadProfile: () => Promise<void>; onProfile: (profile: ProfileData) => void
 }) {
+  const chinese = useAcademicLabel()
   const [file, setFile] = useState<File | null>(null)
   const [kind, setKind] = useState('other')
   const [chosen, setChosen] = useState('')
@@ -405,7 +408,7 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
       {needsRefresh ? <button type="button" className="outline-button" disabled={blocked}
         onClick={() => void reloadProfile()}>读取最新资料以关联原件</button>
         : <details><summary>核对最新资料</summary><dl className={styles.changedFields}>
-          {savedFields(profile.fields).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          {savedFields(profile.fields, chinese).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl></details>}
     </div>}
     <form className="preparation-form" onSubmit={event => {

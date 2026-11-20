@@ -173,6 +173,9 @@ class FixtureChatModel(BaseChatModel):
         "查看准备预览": "preview",
         "确认保存申请": "save",
         "如何开始准备申请？": "help",
+        "单独核对": "separate inspection",
+        "重新核对已保存的范围": "recheck saved scope",
+        "入学时间待定": "not sure",
     }
 
     @staticmethod

@@ -1,19 +1,10 @@
 'use client'
 
-import {createContext, useContext} from 'react'
+import {useChineseText} from './chinese-display'
 import type {ApplicationKind, Target} from './workspace-api'
 import {applicationLabel} from './application-label'
 
-export const AcademicNames = createContext<Readonly<Record<string, string>> | undefined>(undefined)
-
-export function useAcademicLabel(includeOriginal = true) {
-  const names = useContext(AcademicNames)
-  return (original?: string | null) => {
-    if (!original) return ''
-    const chinese = names && Object.hasOwn(names, original) ? names[original] : null
-    return chinese && chinese !== original ? (includeOriginal ? `${chinese}（${original}）` : chinese) : original
-  }
-}
+export const useAcademicLabel = useChineseText
 
 export function AcademicName({value}: {value?: string | null}) {
   const label = useAcademicLabel()
@@ -21,7 +12,7 @@ export function AcademicName({value}: {value?: string | null}) {
 }
 
 export function OriginalAcademicNames({values}: {values: (string | null | undefined)[]}) {
-  const chinese = useAcademicLabel(false)
+  const chinese = useAcademicLabel()
   const originals = [...new Set(values.filter((value): value is string => !!value && chinese(value) !== value))]
   if (!originals.length) return null
   return <details className="academic-originals"><summary>查看外文名称</summary>

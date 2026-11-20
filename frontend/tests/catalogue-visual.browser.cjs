@@ -43,7 +43,10 @@ test('the maintained Manchester record matches its Chinese name in Explore',{tim
  await cards.getByRole('button',{name:`查看大学详情 · ${manchester.name_zh}`,exact:true}).click()
  const profile=page.locator('.university-profile')
  await profile.getByRole('heading',{name:manchester.name_zh,exact:true}).waitFor()
- await profile.getByText(manchester.name,{exact:true}).waitFor()
+ const original=profile.getByText(manchester.name,{exact:true})
+ assert.equal(await original.isVisible(),false)
+ await profile.getByText('查看外文名称',{exact:true}).click()
+ await original.waitFor()
 }))
 
 test('eight sourced dossiers expose exact date gaps and survive save and reopen',{timeout:90000},async()=>run(async page=>{
@@ -55,7 +58,7 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
  await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click()
  for(const item of routes){
    await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助',exact:true}).fill(item.name)
-   const title=names[item.name] ? `${names[item.name]}（${item.name}）` : item.name
+   const title=names[item.name] || item.name
    const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:title,exact:true})})
    await row.getByRole('button',{name:'查看详情',exact:true}).click()
    const detail=page.locator('.opportunity-detail')

@@ -5,7 +5,7 @@ Then: python3 scripts/lumio.py run --workspace ./judge-demo \
       --provider fixture --fixtures-dir tests/fixtures/programmes
 
 On Linux, install Python 3.12, uv, Node.js >=22.13.0 and pnpm 11.15.1 first.
-Setup checks local document rendering and builds the production frontend.
+Setup builds the frontend and installs the 67 MiB offline English–Chinese display pack.
 Open the printed loopback URL for 知渡. Fixture mode needs no provider login.
 Ctrl+C stops the launcher. Rerun the same command to reopen your workspace.
 Stop all clients and workers before backup. Restore requires a NEW workspace path.
@@ -107,6 +107,12 @@ def setup(project):
         check=True,
     )
     subprocess.run([pnpm, "build"], cwd=project / "frontend", env=environment, check=True)
+    subprocess.run(
+        [str(project / ".venv/bin/python"), "-m", "study_abroad.clients.local_translation_setup"],
+        cwd=project,
+        env=environment,
+        check=True,
+    )
     print("Local dependencies and production frontend are ready. No provider login was performed.")
 
 

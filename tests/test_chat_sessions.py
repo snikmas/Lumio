@@ -482,9 +482,10 @@ def test_chinese_offline_starters_use_existing_tools_and_preserve_selection(tmp_
     rows = json.loads(listed["messages"][-2]["data"]["content"])["data"]["applications"]
     assert [row["application_id"] for row in rows] == [application_id]
     answer = listed["messages"][-1]["data"]["content"]
-    assert rows[0]["target"]["programme"] in answer
+    assert rows[0]["programme_zh"] in answer
+    assert rows[0]["target"]["programme"] not in answer
     assert rows[0]["institution_zh"] == "新加坡国立大学"
-    assert "新加坡国立大学（National University of Singapore）" in answer
+    assert "新加坡国立大学" in answer
     status = service.send(identifier, "查看当前申请进度")
     assert status["messages"][-2]["data"]["name"] == "get_application_status"
     assert status["selected_application_id"] == application_id
@@ -503,10 +504,11 @@ def test_historical_saved_list_uses_its_own_receipt():
     }
     old_answer = "本机已保存 2 份申请。"
     translated = chinese_readback(old_answer, receipt, fixture=True)
-    assert "曼彻斯特大学（The University of Manchester）" in translated
-    assert "计算机科学与数学理学学士（BSc Computer Science and Mathematics）" in translated
+    assert "曼彻斯特大学" in translated
+    assert "计算机科学与数学理学学士" in translated
+    assert "Manchester" not in translated and "BSc" not in translated
     assert "2027年9月" in translated and "2027/28 学年" in translated
-    assert "新加坡国立大学（National University of Singapore）" in translated
+    assert "新加坡国立大学" in translated
     assert chinese_readback(old_answer, receipt, fixture=False) is None
     assert chinese_readback(old_answer, {"type": "tool"}, fixture=True) is None
     assert chinese_readback(old_answer, {}, fixture=True) is None

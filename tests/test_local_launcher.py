@@ -66,6 +66,7 @@ def test_setup_uses_only_local_frozen_dependencies_and_build(tmp_path, monkeypat
     ]
     assert calls[2][0] == ["/synthetic/pnpm", "install", "--frozen-lockfile"]
     assert calls[3][0] == ["/synthetic/pnpm", "build"]
+    assert calls[4][0][-1] == "study_abroad.clients.local_translation_setup"
     assert all(row[1]["cwd"] in {root, root / "frontend"} for row in calls)
 
 

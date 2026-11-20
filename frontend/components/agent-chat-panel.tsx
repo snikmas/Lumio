@@ -287,12 +287,9 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             {item.role !== 'human' && <><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{ASSISTANT_NAME}：</span></>}
             <div className="assistant-message-body">{item.role === 'ai'
-              ? <AssistantReply text={display} citations={item.citations}/>
+              ? <AssistantReply text={display} original={item.display_text ? item.text : undefined} citations={item.citations}/>
               : <p>{display}</p>}
               {item.role === 'ai' && <>
-                {item.display_text && <details className={styles.diagnostics}>
-                  <summary>查看原始回复</summary><p>{item.text}</p>
-                </details>}
                 <AnswerCitations citations={item.citations}/>
                 {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>打开此回复中的研究</button>}
               </>}

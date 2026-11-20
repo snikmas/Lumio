@@ -1,6 +1,7 @@
 'use client'
 
-import {intakeLabel} from '../lib/catalogue-display'
+import {AcademicName, useAcademicLabel} from '@/lib/academic-names'
+import {catalogueText, intakeLabel} from '../lib/catalogue-display'
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
 import {checkDate, type CatalogueRequirement, type Opportunity} from '@/lib/catalogue'
 import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
@@ -63,7 +64,7 @@ export function FundingPreparationList({workspace}: {workspace: Workspace}) {
       const open = item.opportunity_id === selectedId
       return <li key={item.opportunity_id}>
         <button type="button" className="outline-button" aria-expanded={open} onClick={() => setSelectedId(open ? null : item.opportunity_id)}>
-          {item.name}{item.intake && ` · ${item.intake}`}
+          <AcademicName value={item.name}/>{item.intake && ` · ${intakeLabel(item.intake)}`}
         </button>
         {!item.catalogue_present && <span>已从目录撤下</span>}
         {open && <FundingPreparationPanel opportunityId={item.opportunity_id} workspace={workspace} openDetails/>}
@@ -217,7 +218,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
         <legend>资格核对</legend>
         <Checklist requirements={requirements.filter(item => item.document_kind === null)} record={record} review={review}/>
       </fieldset>
-      <p>{record.snapshot.catalogue.application_method}</p>
+      <p>{catalogueText(record.snapshot.catalogue.application_method)}</p>
       <p>请先在官网核对当期开放状态，再通过官方入口自行申请。</p>
       {handoffDestination &&
         <button className="outline-button" type="button" disabled={checkingHandoff}
@@ -231,7 +232,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
           <p>来源核对日期 {checkDate(entry.snapshot.catalogue.checked_at)}</p>
           <p>原申请公告地址 <code>{entry.handoff_url}</code></p>
           {entry.snapshot.catalogue.applicable_scope && <p>适用范围　{entry.snapshot.catalogue.applicable_scope}</p>}
-          <p>{entry.snapshot.catalogue.application_method}</p>
+          <p>{catalogueText(entry.snapshot.catalogue.application_method)}</p>
           {entry.snapshot.catalogue.funding_note && <p>{entry.snapshot.catalogue.funding_note}</p>}
           {entry.snapshot.scholarship?.conditions.length ? <ul>
             {entry.snapshot.scholarship.conditions.map(condition => <li key={condition}>{condition}</li>)}
@@ -288,6 +289,7 @@ function termValue(value: unknown): string {
 function SourceChanges({preview, record, disabled, confirm}: {
   preview: FundingRefresh; record: FundingRecord; disabled: boolean; confirm: () => Promise<void>
 }) {
+  const chinese = useAcademicLabel()
   const before = new Map(record.snapshot.catalogue.requirements.map(row => [row.requirement_id, row]))
   const after = new Map(preview.requirements.map(row => [row.requirement_id, row]))
   const previousSources = new Map(record.snapshot.evidence.map(row => [row.evidence_id, row]))
@@ -298,8 +300,8 @@ function SourceChanges({preview, record, disabled, confirm}: {
     {preview.changes.length > 0 && <ul>
       {preview.changes.map(({field, previous, current}, index) => <li key={`${field}-${index}`}>
         <strong>{termLabels[field] ?? field}</strong>
-        <div className={styles.term}>原记录　{termValue(previous)}</div>
-        <div className={styles.term}>当前　{termValue(current)}</div>
+        <div className={styles.term}>原记录　{chinese(termValue(previous))}</div>
+        <div className={styles.term}>当前　{chinese(termValue(current))}</div>
       </li>)}
     </ul>}
     {changed.length > 0 && <>
@@ -309,9 +311,9 @@ function SourceChanges({preview, record, disabled, confirm}: {
         const removedSources = old?.evidence_ids.filter(id => !next?.evidence_ids.includes(id)) ?? []
         const addedSources = next?.evidence_ids.filter(id => !old?.evidence_ids.includes(id)) ?? []
         return <li key={key}>
-          {old && <p>{next ? '原要求' : '已移除'}　{old.text}</p>}
-          {next && <p>{old ? '当前要求' : '新增要求'}　{next.text}</p>}
-          {old && next && old.applicable_scope !== next.applicable_scope && <p>适用范围　{old.applicable_scope} → {next.applicable_scope}</p>}
+          {old && <p>{next ? '原要求' : '已移除'}　{catalogueText(old.text)}</p>}
+          {next && <p>{old ? '当前要求' : '新增要求'}　{catalogueText(next.text)}</p>}
+          {old && next && old.applicable_scope !== next.applicable_scope && <p>适用范围　{catalogueText(old.applicable_scope)} → {catalogueText(next.applicable_scope)}</p>}
           {old && next && old.document_kind !== next.document_kind && <p>材料类别　{old.document_kind ?? '无'} → {next.document_kind ?? '无'}</p>}
           {old && next && removedSources.map(id => {
             const citation = previousSources.get(id)
@@ -336,7 +338,7 @@ function SourceChanges({preview, record, disabled, confirm}: {
 function EvidenceChange({label, source}: {label: string; source: FundingEvidence | null}) {
   return <p>{label}　{source ? <>
     <a href={source.url} target="_blank" rel="noreferrer">{source.url}</a>
-    <br/>{source.applicable_scope}<br/>{source.excerpt}
+    <br/>{catalogueText(source.applicable_scope)}<br/>{source.excerpt}
   </> : '无'}</p>
 }
 
@@ -350,8 +352,8 @@ function Checklist({requirements, record, review, documents = []}: {
     {requirements.map(requirement => <li key={requirement.requirement_id}>
       {review ? <label className="inline-label">
         <input type="checkbox" checked={record.reviewed_requirement_ids.includes(requirement.requirement_id)} onChange={event => review(requirement, event.target.checked)}/>
-        <span>{requirement.text}</span>
-      </label> : <p>{record.reviewed_requirement_ids.includes(requirement.requirement_id) ? '已复核' : '未复核'}　{requirement.text}</p>}
+        <span>{catalogueText(requirement.text)}</span>
+      </label> : <p>{record.reviewed_requirement_ids.includes(requirement.requirement_id) ? '已复核' : '未复核'}　{catalogueText(requirement.text)}</p>}
       <div className={styles.sources}>{record.snapshot.evidence.filter(source => requirement.evidence_ids.includes(source.evidence_id)).map((source, index) =>
         <a key={source.evidence_id} href={source.url} target="_blank" rel="noreferrer">官方来源 {index + 1}</a>)}</div>
       {record.document_links?.filter(link => link.requirement_id === requirement.requirement_id).map(link => {
@@ -390,7 +392,7 @@ function DocumentAssociation({requirements, documents, linkDocument}: {
       setOriginalKey('')
     }}>
       <option value="">选择一项材料要求</option>
-      {requirements.map(item => <option key={item.requirement_id} value={item.requirement_id}>{item.text}</option>)}
+      {requirements.map(item => <option key={item.requirement_id} value={item.requirement_id}>{catalogueText(item.text)}</option>)}
     </select>
     <label htmlFor={originalSelectId}>本地文档原件</label>
     <select id={originalSelectId} value={selected ? originalKey : ''} disabled={!originals.length}

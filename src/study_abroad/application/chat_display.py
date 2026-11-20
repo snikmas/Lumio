@@ -3,8 +3,8 @@
 import json
 
 from study_abroad.domain.academic_display import (
-    bilingual_name,
     catalogue_reply,
+    chinese_name,
     clarification_reply,
     intake_label,
     saved_applications_reply,
@@ -15,6 +15,8 @@ from study_abroad.domain.academic_display import (
 def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
     if not isinstance(text, str):
         return None
+    if text == "Pending work stopped.":
+        return "已停止待处理的任务。"
     if text in {"Stopped before the next model call.", "Stopped before publishing the reply."}:
         return "已停止本次回复。"
     if previous.get("type") != "tool":
@@ -49,6 +51,28 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
                 return explanations.get(
                     error.get("code"), "本次操作未完成。请展开原始回复查看原因。"
                 )
+        elif name in {"update_preferences", "forget_preferences"} and text.startswith(
+            "Proposed preference change: "
+        ):
+            labels = {
+                "degree_goal": "学位目标",
+                "subject_goal": "学科目标",
+                "destinations": "目的地",
+                "intake_goal": "入学时间",
+                "study_preferences": "学习偏好",
+                "budget": "预算",
+            }
+            patch = data["proposal"]["patch"]
+            lines = []
+            for key, value in patch.items():
+                if key == "degree_goal" and isinstance(value, str):
+                    value = {"phd": "博士", "master": "硕士", "bachelor": "本科"}.get(value, value)
+                if isinstance(value, list):
+                    value = "、".join(str(v) for v in value)
+                if isinstance(value, dict):
+                    value = json.dumps(value, ensure_ascii=False)
+                lines.append(f"- {labels.get(key, key)}：{value or '未设置'}")
+            return "\n".join(["建议修改以下偏好：", *lines])
         elif name == "research_job" and text.startswith(("Research job ", "Application saved: ")):
             if data.get("application_id"):
                 return f"已保存申请，记录编号为 {data['application_id']}。"
@@ -97,8 +121,8 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
                 target = (data.get("draft") or {}).get("target") or {}
                 context = data.get("context") or {}
                 parts = [
-                    bilingual_name(target.get("institution")),
-                    bilingual_name(target.get("programme")),
+                    chinese_name(target.get("institution")),
+                    chinese_name(target.get("programme")),
                     intake_label(context.get("requested_intake") or target.get("intake")),
                 ]
                 title = " · ".join(filter(None, parts))
@@ -113,15 +137,37 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
                         filter(
                             None,
                             (
-                                bilingual_name(target.get("institution")),
-                                bilingual_name(target.get("programme")),
+                                chinese_name(target.get("institution")),
+                                chinese_name(target.get("programme")),
                             ),
                         )
                     )
                     if title:
                         return "已保存的申请：" + title
-                if name == "list_application_documents":
-                    return f"这份申请已关联 {data['total_count']} 份文档。请展开原始回复查看清单。"
+                if name in {"list_application_documents", "get_document_metadata"}:
+                    kinds = {
+                        "identity": "身份证明",
+                        "transcript": "成绩单",
+                        "language_test": "语言成绩",
+                        "statement": "个人陈述",
+                        "cv": "简历",
+                        "other": "其他材料",
+                    }
+                    rows = data["documents"] if name == "list_application_documents" else [data]
+                    lines = [
+                        f"{kinds.get(row['kind'], '文档')} · 版本 {row['document_version']} · "
+                        + ("已关联" if row["association"] == "attached" else "未关联")
+                        for row in rows
+                    ]
+                    if name == "list_application_documents":
+                        lines.insert(0, f"这份申请已关联 {data['total_count']} 份文档。")
+                    return "\n".join(lines)
+                if name == "preparation_workflow" and "workflows" in data:
+                    tasks = [
+                        " / ".join(chinese_name(part) for part in row["label"].split(" / "))
+                        for row in data["workflows"]
+                    ]
+                    return "\n".join([f"本页有 {len(tasks)} 项准备任务。", *tasks])
                 return "已读取操作结果。请展开原始回复查看明细。"
     except (AttributeError, KeyError, TypeError, ValueError):
         # An old or incomplete receipt must remain readable as it was recorded.

@@ -653,3 +653,13 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 }
 .academic-originals > summary { width: fit-content; cursor: pointer; padding-block: 4px; }
 .academic-originals > p { margin-block: 2px; overflow-wrap: anywhere; }
+
+.translation-original {
+  background: transparent;
+  border: 0;
+  color: var(--primary);
+  font: inherit;
+  font-size: .85em;
+  text-decoration: underline;
+  cursor: pointer;
+}

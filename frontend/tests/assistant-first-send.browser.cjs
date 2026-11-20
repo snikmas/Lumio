@@ -1,4 +1,4 @@
-const {bilingual} = require('./academic-labels.cjs')
+const {chinese} = require('./academic-labels.cjs')
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {setTimeout: delay} = require('node:timers/promises')
@@ -13,7 +13,7 @@ const input = page => assistant(page).locator('#assistant-input')
 const prompt = description => `Synthetic ${description} ${crypto.randomUUID()}`
 const pathOf = request => new URL(request.url()).pathname
 const submitted = (page, question) => assistant(page).getByLabel('聊天记录').getByText(question, {exact: true})
-const answer = page => assistant(page).getByText(/^Synthetic answer from /)
+const answer = page => assistant(page).locator('article.assistant-message-agent .assistant-message-body p').first()
 
 async function start(page, question) {
   await page.goto('/')
@@ -464,10 +464,10 @@ test('browsing other universities preserves the explicitly prepared programme an
     await page.goto('/')
     await openAssistant(page)
     const selected = assistant(page).locator('.assistant-target')
-    await selected.getByText(/Manchester/).first().waitFor()
+    await selected.getByText(/曼彻斯特大学/).first().waitFor()
     const target = await selected.innerText()
     await page.getByRole('navigation', {name: '主导航'}).getByRole('button', {name: '探索', exact: true}).click()
-    const cards = page.locator('.university-card').filter({hasNotText: 'Manchester'}).getByRole('button', {name: /查看大学详情/})
+    const cards = page.locator('.university-card').filter({hasNotText: '曼彻斯特大学'}).getByRole('button', {name: /查看大学详情/})
     const titles = new Set()
     for (const index of [0, 1]) {
       await cards.nth(index).click()
@@ -516,17 +516,17 @@ for (const pinned of [false, true]) {
       await button(page.getByRole('navigation', {name: '主导航'}), '探索').click()
       await page.getByRole('textbox', {name: '搜索大学、项目、学科或资助'}).fill('Manchester')
       await button(page, '项目与资助').click()
-      await button(page, bilingual(programme.name)).click()
+      await button(page, chinese(programme.name)).click()
       const contextual = button(page, '打开助手').first()
       await contextual.click()
       const panel = assistant(page)
       const reference = panel.locator('.assistant-read-scope')
-      await reference.getByText(bilingual(programme.name), {exact: true}).waitFor()
+      await reference.getByText(chinese(programme.name), {exact: true}).waitFor()
       if (pinned) await panel.locator('.assistant-session').getByText(/录取申请/).waitFor()
       const question = prompt('requirements for this programme')
       await input(page).fill(question)
       await send(page).click()
-      await panel.getByRole('region', {name: '允许本次对话使用云端模型？'}).getByText(new RegExp(programme.name)).waitFor()
+      await panel.getByRole('region', {name: '允许本次对话使用云端模型？'}).getByText(new RegExp(chinese(programme.name))).waitFor()
       await approve(page).click()
       await assertOneTurn(page, api, question)
       await reference.waitFor({state: 'hidden'})
@@ -608,14 +608,14 @@ test('retained answer sources stay with their own reply and ignore prose URLs', 
     const {session_id: id} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic citation UI'})
     const snapshot = await api(`/chats/${id}`)
     const proof = (evidence_id, title, provenance) => ({
-      evidence_id, title, provenance, opportunity_id: null, applicability: 'Synthetic requirement',
+      evidence_id, title, provenance, opportunity_id: null, applicability: '样例要求',
       url: 'https://source.example.invalid/retained', excerpt: 'Synthetic retained excerpt.',
       checked_at: '2026-11-17T09:30:00Z', intake: 'September 2027',
     })
     const replies = [
-      {id: 'a1', role: 'ai', text: 'Synthetic sourced answer', citations: [proof('s1', 'Synthetic official requirement', 'maintained')]},
-      {id: 'a2', role: 'ai', text: 'Synthetic fixture answer', citations: [proof('s2', 'Synthetic fixture requirement', 'fixture')]},
-      {id: 'a3', role: 'ai', text: 'Synthetic other answer https://unsupported.example.invalid/'},
+      {id: 'a1', role: 'ai', text: '已查阅来源的回答', citations: [proof('s1', '官方要求', 'maintained')]},
+      {id: 'a2', role: 'ai', text: '样例回答', citations: [proof('s2', '样例要求', 'fixture')]},
+      {id: 'a3', role: 'ai', text: '其他回答 https://unsupported.example.invalid/'},
     ]
     await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
     await page.route(url => url.pathname === `/api/chats/${id}`, route =>
@@ -628,8 +628,8 @@ test('retained answer sources stay with their own reply and ignore prose URLs', 
       await reply.getByText('本次回答查阅的来源（1）', {exact: true}).click()
       await reply.getByText(replies[i].citations[0].title, {exact: true}).waitFor()
       await reply.getByText('Synthetic retained excerpt.', {exact: true}).waitFor()
-      await reply.getByText('适用范围 Synthetic requirement', {exact: true}).waitFor()
-      await reply.getByText('入学时间 September 2027', {exact: true}).waitFor()
+      await reply.getByText('适用范围 样例要求', {exact: true}).waitFor()
+      await reply.getByText('入学时间 2027 年 9 月', {exact: true}).waitFor()
       await reply.getByText('核对日期 2026-11-17', {exact: false}).waitFor()
     }
     const sourced = messages.filter({hasText: replies[0].text})
@@ -639,7 +639,7 @@ test('retained answer sources stay with their own reply and ignore prose URLs', 
     assert.equal(await sample.getByRole('link').count(), 0)
     const unsupported = messages.filter({hasText: replies[2].text})
     await unsupported.waitFor()
-    assert.equal(await unsupported.locator('a, details').count(), 0)
+    assert.equal(await unsupported.locator('a').count(), 0)
   })
 })
 
@@ -651,7 +651,7 @@ test('assistant formatting keeps sources bounded and diagnostics separate from t
     const messages = [
       {id: 'human', role: 'human', text: 'Latest synthetic question'},
       {id: 'tool', role: 'tool', name: 'synthetic_tool', text: '{"synthetic_debug":"raw tool record"}'},
-      {id: 'reply', role: 'ai', text: `Please check **requirements**.\n\n- *Transcript*\n- Language evidence\n\n1. Review [the source](${url}).\n2. Keep [unsupported](https://unsupported.example.invalid/) as text.\n\n<img src=x onerror="window.syntheticMarkupExecuted=true">`, citations: [{
+      {id: 'reply', role: 'ai', text: `请核对**申请要求**。\n\n- *成绩单*\n- 语言成绩\n\n1. 查阅[官方来源](${url}).\n2. 保留[未经核实的链接](https://unsupported.example.invalid/) 原文。\n\n<img src=x onerror="window.syntheticMarkupExecuted=true">`, citations: [{
         evidence_id: 'source', opportunity_id: null, title: 'Synthetic retained source', url,
         excerpt: 'Synthetic source excerpt', checked_at: '2026-11-19T09:35:00Z',
         applicability: null, intake: null, provenance: 'maintained',
@@ -668,12 +668,12 @@ test('assistant formatting keeps sources bounded and diagnostics separate from t
     const panel = assistant(page)
     const reply = panel.locator('article.assistant-message-agent')
     const formatted = reply.locator('.assistant-message-body > div').first()
-    await reply.locator('strong').filter({hasText: 'requirements'}).waitFor()
+    await reply.locator('strong').filter({hasText: '申请要求'}).waitFor()
     assert.equal(await formatted.locator('ul > li').count(), 2)
     assert.equal(await formatted.locator('ol > li').count(), 2)
-    assert.equal(await reply.locator('em').innerText(), 'Transcript')
-    assert.equal(await reply.getByRole('link', {name: 'the source', exact: true}).getAttribute('href'), url)
-    assert.equal(await reply.getByRole('link', {name: 'unsupported', exact: true}).count(), 0)
+    assert.equal(await reply.locator('em').innerText(), '成绩单')
+    assert.equal(await reply.getByRole('link', {name: '官方来源', exact: true}).getAttribute('href'), url)
+    assert.equal(await reply.getByRole('link', {name: '未经核实的链接', exact: true}).count(), 0)
     assert.equal(await formatted.locator('img, script').count(), 0)
     await reply.getByText('<img src=x onerror="window.syntheticMarkupExecuted=true">', {exact: true}).waitFor()
     assert.equal(await page.evaluate(() => window.syntheticMarkupExecuted), undefined)
@@ -745,3 +745,29 @@ for (const conflict of [false, true]) {
     })
   })
 }
+
+
+test('an English provider reply displays in Chinese on first send and after reopening', options, async t => {
+  await withAssistant(async (page, api) => {
+    if (!(await api('/bootstrap')).local_translation) return t.skip('Requires the local setup language pack')
+    const question = prompt('English translation example')
+    await start(page, question)
+    await send(page).click()
+    await approve(page).click()
+    const body = assistant(page).locator('.assistant-message-agent .assistant-message-body')
+    const expectChinese = async () => {
+      await body.getByText(/学术支持/).waitFor()
+      await body.getByText(/本机参考译文.*查看原始回复/).waitFor()
+      assert.doesNotMatch(await body.innerText(), /throughout the semester/)
+    }
+    await expectChinese()
+    const id = await selectedChat(page)
+    await page.reload()
+    if (!await input(page).isVisible()) await openAssistant(page)
+    await expectChinese()
+    await body.getByText(/本机参考译文.*查看原始回复/).click()
+    await body.getByText('The university offers academic support throughout the semester.', {exact: true}).waitFor()
+    assert.equal((await callsFor(api, question)).length, 1)
+    assert.equal((await api(`/chats/${id}`)).messages.at(-1).text, 'The university offers academic support throughout the semester.')
+  })
+})

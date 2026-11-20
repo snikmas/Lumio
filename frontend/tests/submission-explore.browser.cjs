@@ -5,8 +5,8 @@ const {chromium} = require('playwright')
 
 const origin = process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 65000}
-const {bilingual, names} = require('./academic-labels.cjs')
-const button = (scope, name) => scope.getByRole('button', {name: bilingual(name), exact: true})
+const {chinese, names} = require('./academic-labels.cjs')
+const button = (scope, name) => scope.getByRole('button', {name: chinese(name), exact: true})
 const search = page => page.getByRole('textbox', {name: '搜索大学、项目、学科或资助', exact: true})
 const detail = page => page.locator('.opportunity-detail')
 const programmeRow = (page, title) => page.locator('.opportunity-row').filter({has: button(page, title)})
@@ -70,7 +70,7 @@ async function programmes(page) {
 async function openProgramme(page, title, query = title) {
   await search(page).fill(query)
   await button(programmeRow(page, title), '查看详情').click()
-  await detail(page).getByRole('heading', {name: bilingual(title), exact: true}).waitFor()
+  await detail(page).getByRole('heading', {name: chinese(title), exact: true}).waitFor()
 }
 
 async function chooseComparison(page, title, query = title) {
@@ -127,8 +127,8 @@ test('EXP-02 compares sourced IELTS thresholds and an unknown with a separate pe
   const row = comparisonRow(page, '语言要求')
   const southampton = row.getByRole('cell').nth(0)
   await southampton.getByText(/雅思总分 7\.0，阅读、听力及口语各 7\.0，写作 6\.5/).waitFor()
-  const programmeHeaders = compare(page).getByRole('columnheader').getByRole('button', {name: /（(?:Nursing \(Adult\) BSc|Bachelor of Nursing)）$/})
-  assert.deepEqual(await programmeHeaders.allTextContents(), ['Nursing (Adult) BSc', 'Bachelor of Nursing'].map(bilingual))
+  const programmeHeaders = compare(page).getByRole('columnheader').locator('button[id^="compared-"]')
+  assert.deepEqual(await programmeHeaders.allTextContents(), ['Nursing (Adult) BSc', 'Bachelor of Nursing'].map(chinese))
   const evidence = southampton.locator('summary')
   await evidence.press('Enter')
   assert.match(await evidence.textContent(), /核对日期 \d{4}-\d{2}-\d{2}/)
@@ -239,13 +239,13 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
   await programme.focus()
   const universityScroll = await page.evaluate(() => scrollY)
   await programme.press('Enter')
-  await detail(page).getByRole('heading', {name: bilingual(msc), exact: true}).waitFor()
-  const funding = detail(page).getByRole('button', {name: /Manchester Alumni Loyalty Discount） ·/})
+  await detail(page).getByRole('heading', {name: chinese(msc), exact: true}).waitFor()
+  const funding = detail(page).getByRole('button', {name: new RegExp('^' + chinese(award) + ' ·')})
   await funding.focus()
   const programmeScroll = await page.evaluate(() => scrollY)
   assert(programmeScroll > 0)
   await funding.press('Enter')
-  await detail(page).getByRole('heading', {name: bilingual(award), exact: true}).waitFor()
+  await detail(page).getByRole('heading', {name: chinese(award), exact: true}).waitFor()
   await button(page, '返回项目').press('Enter')
   await funding.waitFor()
   await exactFocus(funding)
@@ -257,7 +257,7 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
 
   const directAward = button(page, award)
   await directAward.press('Enter')
-  await detail(page).getByRole('heading', {name: bilingual(award), exact: true}).waitFor()
+  await detail(page).getByRole('heading', {name: chinese(award), exact: true}).waitFor()
   assert.equal(await button(page, '返回项目').count(), 0)
   await button(page, '返回大学').press('Enter')
   await exactFocus(directAward)

@@ -127,6 +127,7 @@ export function ResearchJobsPanel({workspace: w, openApplication}: {workspace: W
 function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload, openApplication}: {job: ResearchJob; workspace: Workspace; detailCurrent: boolean; applicationId: string | null; reload: () => void; openApplication: (applicationId?: string) => void}) {
   const [answer, setAnswer] = useState<{questionRevision: number; text: string} | null>(null)
   const [cancelling, setCancelling] = useState(false)
+  const chinese = useAcademicLabel()
   const [cancelError, setCancelError] = useState('')
   const cancelAction = useRef<string | null>(null)
   const mounted = useRef(true)
@@ -169,7 +170,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
     {job.state === 'queued' && <p className="section-description">等待本地研究服务处理。请保持启动程序运行。</p>}
     {job.state === 'interrupted' && <p className="connection-notice">已完成的阶段仍保留。确认重试后才会继续，不会自动重新发送请求。</p>}
     {job.state === 'cancelled' && <p className="section-description">后续研究已停止。已经发送的请求可能仍在结束，结果不会自动保存为申请。</p>}
-    {(job.failure || job.error_code) && <p className="connection-notice">{job.failure?.message || job.error_code}</p>}
+    {(job.failure || job.error_code) && <p className="connection-notice">{chinese(job.failure?.message || job.error_code)}</p>}
     {job.state === 'failed' && (canRevalidateIntake ? <p className="section-description">可以用这次已保留的官方来源重新核对入学年份。</p> : <p className="section-description">
       {job.request.source_url ? '先核对上方的官方项目链接。' : '先从大学的官方目录核对该项目。'}
       {job.allowed_actions.includes('retry') ? '确认来源可用后，可以重新研究。' : '如果找到可用的官方链接，可手动开始准备。'}
@@ -182,7 +183,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
       event.preventDefault()
       if (answerBlocked) return
       void w.researchAction('answer', job, {workflow_revision: job.workflow_revision, question_revision: clarification.question_revision, answer: answerText})
-    }}><label>{clarification.clarification.question}<input value={answerText} maxLength={2000} onChange={event => setAnswer({questionRevision: clarification.question_revision, text: event.target.value})} required/></label><button className="primary-button" disabled={answerBlocked}>确认回答</button></form>}
+    }}><label>{chinese(clarification.clarification.question)}<input value={answerText} maxLength={2000} onChange={event => setAnswer({questionRevision: clarification.question_revision, text: event.target.value})} required/></label><button className="primary-button" disabled={answerBlocked}>确认回答</button></form>}
     {job.preview?.draft && <DraftDetails draft={job.preview.draft}/>}
     {detailCurrent && job.manual_review_available && <ManualSourceReview job={job} workspace={w} openApplication={openApplication}/>}
     <div className="action-row">

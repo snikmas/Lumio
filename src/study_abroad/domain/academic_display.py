@@ -19,11 +19,10 @@ def requirement_translations() -> dict[str, str]:
     return _vocabulary("catalogue_requirements.zh.json")
 
 
-def bilingual_name(value: str | None) -> str:
+def chinese_name(value: str | None) -> str:
     if not value:
         return ""
-    chinese = academic_names().get(value)
-    return f"{chinese}（{value}）" if chinese and chinese != value else value
+    return academic_names().get(value, value)
 
 
 def intake_label(value: str | None) -> str:
@@ -47,10 +46,10 @@ def saved_applications_reply(data: dict) -> str:
     rows = []
     for row in data["applications"]:
         target = row["target"]
-        institution = bilingual_name(target.get("institution")) or "院校待确认"
+        institution = chinese_name(target.get("institution")) or "院校待确认"
         fields = (
             f"**{institution}**",
-            bilingual_name(target.get("programme")) or "项目待确认",
+            chinese_name(target.get("programme")) or "项目待确认",
             intake_label(target.get("intake")),
         )
         rows.append("- " + " · ".join(fields))
@@ -61,8 +60,8 @@ def saved_applications_reply(data: dict) -> str:
 
 def catalogue_reply(record: dict) -> str:
     labels = [
-        bilingual_name(record.get("target", {}).get("institution")),
-        bilingual_name(record["name"]),
+        chinese_name(record.get("target", {}).get("institution")),
+        chinese_name(record["name"]),
     ]
     lines = ["[离线体验] " + " · ".join(filter(None, labels))]
     for requirement in (record.get("catalogue") or {}).get("requirements", []):
@@ -101,14 +100,14 @@ def clarification_reply(data: dict) -> str:
         if "application_id" in fields:
             return "来源中的项目与已保存的申请不同。请单独核对该来源，或先核实已保存的项目。"
         return (
-            "此次核对的范围与已保存的申请不同。请选择单独核对（separate inspection），"
-            "或重新核对已保存的范围（recheck saved scope）。"
+            "此次核对的范围与已保存的申请不同。请输入「单独核对」，"
+            "或「重新核对已保存的范围」。"
         )
     questions = []
     if "source_url" in fields:
         questions.append("请提供项目的官方网页链接。")
     if "intake" in fields:
         questions.append(
-            "你计划哪一批入学？例如 2027 年 9 月（September 2027）；也可以先按入学时间待定核对。"
+            "你计划哪一批入学？例如 2027年9月；也可以先按入学时间待定核对。"
         )
     return " ".join(questions) or "请补充申请信息。原始问题：" + data.get("question", "")

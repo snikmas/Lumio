@@ -2,7 +2,7 @@
 
 import secrets
 from functools import partial
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import unquote, urlsplit
 from uuid import NAMESPACE_URL, UUID, uuid5
 
@@ -32,11 +32,16 @@ from study_abroad.application.errors import (
 )
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
+from study_abroad.infrastructure import chinese_translation
 from study_abroad.infrastructure.documents import MAX_BYTES
 
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+
+class DisplayTranslation(Input):
+    texts: list[Annotated[str, Field(max_length=24000)]] = Field(min_length=1, max_length=8)
 
 
 class CreateChat(Input):
@@ -298,6 +303,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
                 "data": {
                     "csrf": csrf,
                     "academic_names": academic_names(),
+                    "local_translation": chinese_translation.installed(),
                     "route": runtime.route,
                     "mode": "fixture" if runtime.route == "fixture" else "live",
                 },
@@ -307,6 +313,10 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             "study_abroad_browser", browser_cookie, httponly=True, samesite="strict", path="/api"
         )
         return result
+
+    @app.post("/api/display/chinese")
+    def display_chinese(body: DisplayTranslation):
+        return {"ok": True, "data": chinese_translation.translate_display(body.texts)}
 
     @app.get("/api/applications")
     def applications():

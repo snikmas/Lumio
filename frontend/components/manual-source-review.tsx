@@ -1,6 +1,7 @@
 'use client'
 
 import {intakeLabel} from '../lib/catalogue-display'
+import {ChineseText} from '@/lib/chinese-display'
 import {AcademicName} from '@/lib/academic-names'
 import {useEffect, useRef, useState} from 'react'
 import {api, ApiError, json, type Draft, type ResearchJob, type Target} from '@/lib/workspace-api'
@@ -68,8 +69,8 @@ export function ManualReviewHistory({reviews, openApplication}: {reviews: Manual
       {openApplication && <button type="button" className="outline-button" onClick={() => openApplication(review.application_id)}>打开这份已保存申请</button>}
       <p>核对日期 {review.checked_on} · 保存版本 {review.application_version} · 原研究 {review.job_id}</p>
       {review.findings.map((finding, i) => <div key={i} className={styles.finding}>
-        <p><strong>{finding.text}</strong></p><p>{scopeLabels[finding.applicability]} · {finding.applicable_scope}</p>
-        {finding.observed_intake && <p>来源明确记载的批次：{finding.observed_intake}</p>}
+        <p><strong><ChineseText value={finding.text}/></strong></p><p>{scopeLabels[finding.applicability]} · <ChineseText value={finding.applicable_scope}/></p>
+        {finding.observed_intake && <p>来源明确记载的批次：{intakeLabel(finding.observed_intake)}</p>}
         <blockquote>{finding.excerpt}</blockquote>
         {sourceHref(finding.url) && <a href={sourceHref(finding.url)} target="_blank" rel="noreferrer">查看该条官方来源</a>}
       </div>)}
@@ -161,7 +162,7 @@ export function ManualSourceReview({job, workspace: w, openApplication}: {job: R
         <h3>保存前核对</h3><p><AcademicName value={preview.input.target.institution}/> · <AcademicName value={preview.input.target.programme}/> · 研究意向：{intakeLabel(job.request.intake, '未定')}</p>
         <p>{methodLabels[preview.input.operator_kind]} · 核对日期 {preview.input.checked_on}</p>
         <p>{preview.input.target_application_id ? `将追加到申请 ${preview.input.target_application_id}，要求版本 ${preview.input.expected_application_version}` : '将创建新申请'}</p>
-        {preview.view.findings.map((finding, i) => <div key={i} className={styles.finding}><strong>{finding.text}</strong><p>{scopeLabels[finding.applicability]} · {finding.applicable_scope}</p><blockquote>{finding.excerpt}</blockquote>{finding.observed_intake && <p>来源明确记载的批次：{finding.observed_intake}</p>}<a href={sourceHref(finding.url)} target="_blank" rel="noreferrer">{finding.url}</a></div>)}
+        {preview.view.findings.map((finding, i) => <div key={i} className={styles.finding}><strong><ChineseText value={finding.text}/></strong><p>{scopeLabels[finding.applicability]} · <ChineseText value={finding.applicable_scope}/></p><blockquote>{finding.excerpt}</blockquote>{finding.observed_intake && <p>来源明确记载的批次：{intakeLabel(finding.observed_intake)}</p>}<a href={sourceHref(finding.url)} target="_blank" rel="noreferrer">{finding.url}</a></div>)}
         <IntakeRelations items={preview.view.reviewed_intakes}/><h4>仍未确认</h4><ul>{preview.view.unknowns.map((text, i) => <li key={i}>{text}</li>)}</ul>
         {preview.view.warnings?.map((warning, i) => <p className="connection-notice" key={i}>{warning}</p>)}
         <p>只保存以上核对内容。自动研究受阻的状态不变，资格与完整性仍待确认。</p>

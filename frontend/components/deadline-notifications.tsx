@@ -1,5 +1,6 @@
 'use client'
 
+import {useAcademicLabel} from '@/lib/academic-names'
 import {useRef, useState} from 'react'
 import {Bell, X} from 'lucide-react'
 import type {
@@ -42,6 +43,7 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
   onOpenSaved?: () => boolean
   onOpenPlan?: () => boolean
 }) {
+  const chinese = useAcademicLabel()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
@@ -126,6 +128,7 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
             </div>
               : <ul className={styles.list} aria-label="提醒列表">
                 {inbox.items.map(notice => {
+                  const noticeTitle = notice.title.split(' · ').map(chinese).join(' · ')
                   const dateOnly = calendarDatePattern.test(notice.due_at)
                   const date = notificationDate(notice.due_at, inbox.settings.timezone)
                   const source = sourceLink(notice.source_url)
@@ -147,11 +150,11 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
                     : notice.funding_opportunity_id ? '查看资助准备' : '查看收藏'
                   return <li key={notice.id} className={styles.notice}>
                     <p className={styles.meta}>{funding && '资助申请 · '}{status} · {notice.read ? '已读' : '未读'}</p>
-                    <h3 tabIndex={-1}>{notice.title}</h3>
+                    <h3 tabIndex={-1}>{noticeTitle}</h3>
                     {date && <p><time dateTime={notice.due_at}>{date}</time>{remaining && ` · ${remaining}`}{calendarNote && ` · ${calendarNote}`}</p>}
                     <div className={styles.actions}>
                       <button type="button" className="primary-button" aria-disabled={n.pending}
-                        aria-label={`${openLabel}：${notice.title}`} onClick={() => closeAfterNavigation(notice)}>{openLabel}</button>
+                        aria-label={`${openLabel}：${noticeTitle}`} onClick={() => closeAfterNavigation(notice)}>{openLabel}</button>
                       {source && <a className={styles.textAction} href={source} target="_blank" rel="noreferrer">
                         {needsReview ? '核对日期来源' : '日期来源'}</a>}
                       {!notice.read && <button type="button" className={styles.textAction} aria-disabled={n.pending}

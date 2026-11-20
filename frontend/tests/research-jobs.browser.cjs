@@ -1,4 +1,4 @@
-const {bilingual} = require('./academic-labels.cjs')
+const {chinese} = require('./academic-labels.cjs')
 const assert = require('node:assert/strict')
 const {test, before, after} = require('node:test')
 const {spawn} = require('node:child_process')
@@ -619,7 +619,7 @@ test('JOB-01/02 retained preview omitted from 50 workflows requires exact activa
 
   const result = await selectResearchResult(page, first)
   const target = preview.preview.draft.target
-  await result.getByRole('heading', {name:`${bilingual(target.institution)} · ${bilingual(target.programme)}`,exact:true}).waitFor()
+  await result.getByRole('heading', {name:`${chinese(target.institution)} · ${chinese(target.programme)}`,exact:true}).waitFor()
   const save = result.getByRole('button', {name:'确认保存申请',exact:true})
   const activate = result.getByRole('button', {name:'用于当前准备任务',exact:true})
   await activate.and(page.locator('button:enabled')).waitFor()

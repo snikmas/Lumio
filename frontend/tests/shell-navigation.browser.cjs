@@ -1,4 +1,4 @@
-const {bilingual, names} = require('./academic-labels.cjs')
+const {chinese, names} = require('./academic-labels.cjs')
 const assert = require('node:assert/strict')
 const {after, before, test} = require('node:test')
 const {chromium} = require('playwright')
@@ -200,10 +200,10 @@ test('Guide opens Plan with selection intact, then a different Plan row opens it
   const nextApplication = plan.find(item => item.application_id === second)
   assert.ok(nextApplication, 'the second fixture application appears in Plan')
   const {target} = nextApplication
-  const row = page.locator('.plan-row[data-selected="false"]').filter({has: heading(page, bilingual(target.institution))})
+  const row = page.locator('.plan-row[data-selected="false"]').filter({has: heading(page, chinese(target.institution))})
   await row.getByRole('button', {name: /^查看申请要求与材料/}).click()
   const overview = page.getByRole('region', {name: '已保存申请'})
-  await heading(overview, `${bilingual(target.institution)} · ${bilingual(target.programme)}`).waitFor()
+  await heading(overview, `${chinese(target.institution)} · ${chinese(target.programme)}`).waitFor()
   assert.equal(await button(tabs, '申请记录').getAttribute('aria-pressed'), 'true')
   assert.equal(await selection.inputValue(), second)
 }))
@@ -216,7 +216,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   const exploreQuery = 'Manchester'
   const savedQuery = programme.name
   await search.fill(exploreQuery)
-  const row = page.locator('.opportunity-row').filter({has: heading(page, bilingual(programme.name))})
+  const row = page.locator('.opportunity-row').filter({has: heading(page, chinese(programme.name))})
   await row.waitFor()
   if (await button(row, '收藏').count()) await button(row, '收藏').click()
   await button(row, '取消收藏').waitFor()
@@ -224,7 +224,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   await button(row, '查看详情').click()
   const back = button(page, '返回列表')
   await back.waitFor()
-  await heading(page, bilingual(programme.name)).waitFor()
+  await heading(page, chinese(programme.name)).waitFor()
 
   await nav(page, '收藏').click()
   assert.equal(await search.inputValue(), '')
@@ -233,7 +233,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   await button(savedRow, '移出对比').waitFor()
   await nav(page, '探索').click()
   await back.waitFor()
-  await heading(page, bilingual(programme.name)).waitFor()
+  await heading(page, chinese(programme.name)).waitFor()
   await back.click()
   assert.equal(await search.inputValue(), exploreQuery)
 

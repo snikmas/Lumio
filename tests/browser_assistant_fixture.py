@@ -70,7 +70,13 @@ class AssistantBrowserModel(FixtureChatModel):
         for prefix, code in failures.items():
             if text.startswith(prefix):
                 raise SubscriptionError(code, "Synthetic selected model failure.")
-        message = AIMessage(content=f"Synthetic answer from {self.recorded_route}")
+        message = AIMessage(
+            content=(
+                "The university offers academic support throughout the semester."
+                if "English translation example" in text
+                else f"Synthetic answer from {self.recorded_route}"
+            )
+        )
         return ChatResult(generations=[ChatGeneration(message=message)])
 
 

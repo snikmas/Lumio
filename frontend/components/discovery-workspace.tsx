@@ -112,7 +112,7 @@ function useDiscovery(name: 'explore' | 'saved', workspace: Workspace, onBookmar
     const draft = noteDrafts.get(restored.opportunity_id)
     if (draft && draft.baseline === restored.note) updateNoteDraft(restored.opportunity_id, {...draft, revision: restored.revision})
     onBookmarkChange?.()
-    setAnnouncement(`已恢复收藏 ${restored.snapshot.name}、备注与原日期提醒设置。`)
+    setAnnouncement(`已恢复收藏 ${label(restored.snapshot.name)}、备注与原日期提醒设置。`)
   }
 
   return {
@@ -239,7 +239,7 @@ function MutationStatus({model}: {model: DiscoveryModel}) {
   return <>
     <p className="sr-only" role="status">{model.announcement}</p>
     {model.removal && <RemoveBookmarkDialog model={model}/>}
-    {model.pendingUndos.map(removal => <div key={removal.undo_id} className={styles.undoNotice} role="status"><span>已取消收藏 {removal.label}。备注和提醒设置可在 5 分钟内恢复。</span><button className="outline-button" disabled={model.blocked || Boolean(model.savedItem(removal.opportunity_id))} onClick={() => void model.undoBookmark(removal.opportunity_id)}>撤销取消收藏</button>{model.savedItem(removal.opportunity_id) && <span>此条目已重新收藏，保留最新记录。</span>}</div>)}
+    {model.pendingUndos.map(removal => <div key={removal.undo_id} className={styles.undoNotice} role="status"><span>已取消收藏 <AcademicName value={removal.label}/>。备注和提醒设置可在 5 分钟内恢复。</span><button className="outline-button" disabled={model.blocked || Boolean(model.savedItem(removal.opportunity_id))} onClick={() => void model.undoBookmark(removal.opportunity_id)}>撤销取消收藏</button>{model.savedItem(removal.opportunity_id) && <span>此条目已重新收藏，保留最新记录。</span>}</div>)}
     {model.comparison.storageWarning && <p className="section-description" role="status">对比选择将保留在当前页面。</p>}
   </>
 }
@@ -366,22 +366,22 @@ function CatalogueFiltersPanel({model, entries, shortlist = false}: {model: Disc
 }
 
 function UniversityCard({university, programmeCount, onOpen}: {university: University; programmeCount: number; onOpen: (id: string, target: HTMLElement) => void}) {
+  const label = useAcademicLabel()
   const links = universityResourceLinks(university)
   const gap = universityCoverageSummary(university)
   return <article className={`university-card ${styles.photoCard}`}>
     <div className={`university-card-open ${styles.cardFrame}`}>
       <UniversityVisual university={university}/>
       <div className={`university-card-body ${styles.cardBody}`}>
-        <span className="university-location"><MapPin aria-hidden size={14}/>{university.city && `${university.city} · `}{countryLabel(university.country)}</span>
-        <h2>{university.name_zh || university.name}</h2>
-        {university.name_zh && university.name_zh !== university.name && <p>{university.name}</p>}
+        <span className="university-location"><MapPin aria-hidden size={14}/>{university.city && `${catalogueText(university.city)} · `}{countryLabel(university.country)}</span>
+        <h2>{university.name_zh || label(university.name)}</h2>
         <div className="university-card-counts">
           <span>{programmeCount} 个匹配项目</span>
           {university.award_count != null && <span>{university.award_count} 项已收录资助</span>}
           {links.map(({url, label}) => <span key={url}>{label}</span>)}
         </div>
         {gap && <p className={styles.cardGap}>{gap}</p>}
-        <button id={`university-${university.university_id}`} className={`university-card-footer ${styles.cardOpen}`} onClick={event => onOpen(university.university_id, event.currentTarget)} aria-label={`查看大学详情 · ${university.name_zh || university.name}`}>查看大学 <ArrowRight aria-hidden size={17}/></button>
+        <button id={`university-${university.university_id}`} className={`university-card-footer ${styles.cardOpen}`} onClick={event => onOpen(university.university_id, event.currentTarget)} aria-label={`查看大学详情 · ${university.name_zh || label(university.name)}`}>查看大学 <ArrowRight aria-hidden size={17}/></button>
       </div>
     </div>
     <UniversityImageCredit university={university}/>
@@ -392,15 +392,16 @@ function UniversityDetail({university, model}: {university: UniversityResources;
   const items = model.entries.filter(item => item.university_id === university.university_id)
   const programmes = items.filter(item => item.kind === 'programme')
   const awards = items.filter(item => item.kind === 'scholarship')
+  const label = useAcademicLabel()
   const links = universityResourceLinks(university)
   return <>
     <section className={`university-profile ${styles.universityProfile}`}>
       <div className={styles.campusHero}>
         <UniversityVisual key={university.university_id} university={university} eager/>
         <div className={styles.campusHeroBody}>
-          <p className={styles.campusLocation}><MapPin aria-hidden size={16}/>{university.city && `${university.city} · `}{countryLabel(university.country)}</p>
-          <h1 tabIndex={-1} data-catalogue-title>{university.name_zh || university.name}</h1>
-          {university.name_zh && university.name_zh !== university.name && <p className={styles.campusOriginalName}>{university.name}</p>}
+          <p className={styles.campusLocation}><MapPin aria-hidden size={16}/>{university.city && `${catalogueText(university.city)} · `}{countryLabel(university.country)}</p>
+          <h1 tabIndex={-1} data-catalogue-title>{university.name_zh || label(university.name)}</h1>
+          {(university.name_zh || label(university.name)) !== university.name && <details className="academic-originals"><summary>查看外文名称</summary><p>{university.name}</p></details>}
         </div>
       </div>
       <UniversityImageCredit university={university}/>
@@ -408,7 +409,7 @@ function UniversityDetail({university, model}: {university: UniversityResources;
         {links.length > 0 && <div className={`action-row ${styles.campusLinks}`}>
           {links.map(({url, label, scope}) => <div key={url}>
             <a href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={14}/></a>
-            {scope && <p className="section-description">{scope}</p>}
+            {scope && <p className="section-description">{catalogueText(scope)}</p>}
           </div>)}
         </div>}
         <details><summary>收录范围 · 核对日期 {checkDate(university.checked_at)}</summary>
@@ -432,7 +433,7 @@ function UniversityDetail({university, model}: {university: UniversityResources;
 }
 
 function OpportunityList({items, model, shortlist = false, campus = false, renderDeadlineWatch}: {items: Opportunity[]; model: DiscoveryModel; shortlist?: boolean; campus?: boolean; renderDeadlineWatch?: Props['renderDeadlineWatch']}) {
-  const label = useAcademicLabel(!shortlist)
+  const label = useAcademicLabel()
   const HeadingTag = campus ? 'h3' : 'h2'
   const cardLayout = campus || shortlist
   return <div className={shortlist ? `${styles.itemList} ${styles.savedList}` : styles.itemList}>{items.map(item => {
@@ -552,7 +553,7 @@ function EvidenceDisclosure({source, label, prominent = false}: {source: Evidenc
     {prominent && <a href={source.url} target="_blank" rel="noreferrer">{title} <ExternalLink aria-hidden size={14}/></a>}
     <details className="source-evidence">
       <summary>{prominent ? `查看核对依据 · ${topic}` : title} · 核对日期 {checkDate(source.checked_at)}</summary>
-      {source.applicable_scope && <p>{source.applicable_scope}</p>}
+      {source.applicable_scope && <p>{catalogueText(source.applicable_scope)}</p>}
       <p>{source.excerpt}</p>
       {!prominent && <a href={source.url} target="_blank" rel="noreferrer">打开{origin} · {topic}</a>}
     </details>
@@ -638,6 +639,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted,
           <h1 tabIndex={-1} data-catalogue-title><AcademicName value={item.name}/></h1>
           {shortlisted && !saved && <p className="section-description">尚未收藏</p>}
           <p><AcademicName value={item.target.institution || item.catalogue.provider_name || unknown}/></p>
+          <OriginalAcademicNames values={[item.name, item.target.institution]}/>
           <p className={styles.recordMeta}>{degreeLabel(item)} · 入学 {intakeLabel(item.target.intake, unknown)} · 校区 {catalogueText(item.target.campus) || unknown}</p>
         </div>
         {showCampus && <figure className={styles.recordPhoto}>
@@ -759,12 +761,13 @@ const comparisonRows: {label: string; value: (item: Opportunity, model: Discover
 ]
 
 function Comparison({model}: {model: DiscoveryModel}) {
+  const label = useAcademicLabel()
   const {entries, clear, full, toggle, unavailable} = model.comparison
   if (!entries.length && !unavailable) return null
   return <section className="catalogue-comparison" aria-label="项目对比">
     <div className={`action-row ${styles.comparisonHeading}`}><h2>对比（{entries.length}/4）</h2><button className="outline-button" onClick={clear}>清空对比</button></div>
     {unavailable > 0 && <p className="section-description">{unavailable} 个选择暂时无法读取。</p>}
-    <ul className={styles.comparisonSelections}>{entries.map(item => <li key={item.opportunity_id}><span><AcademicName value={item.name}/></span><button className={styles.removeComparison} aria-label={`移出对比 ${item.name}`} onClick={() => toggle(item.opportunity_id)}>移出</button></li>)}</ul>
+    <ul className={styles.comparisonSelections}>{entries.map(item => <li key={item.opportunity_id}><span><AcademicName value={item.name}/></span><button className={styles.removeComparison} aria-label={`移出对比 ${label(item.name)}`} onClick={() => toggle(item.opportunity_id)}>移出</button></li>)}</ul>
     {entries.length === 1 && <p>再选择一个条目开始对比。</p>}
     {entries.length >= 2 && <details className={styles.comparisonDetails}><summary>展开详细对比（{entries.length} 项）</summary>
       <p className="section-description">{full && '已选满四项。'}费用按来源中的币种及计费周期显示。</p>
@@ -772,7 +775,7 @@ function Comparison({model}: {model: DiscoveryModel}) {
         <table><thead><tr><th scope="col">对比项</th>{entries.map(item => <th scope="col" key={item.opportunity_id}>
           <button id={`compared-${item.opportunity_id}`} className={styles.titleButton} onClick={event => model.navigation.openOpportunity(item.opportunity_id, event.currentTarget)}><AcademicName value={item.name}/></button>
           {model.savedItem(item.opportunity_id)?.stale && <small> · 来源需复核</small>}
-          <button className={styles.removeComparison} aria-label={`移出对比 ${item.name}`} onClick={() => toggle(item.opportunity_id)}>移出</button>
+          <button className={styles.removeComparison} aria-label={`移出对比 ${label(item.name)}`} onClick={() => toggle(item.opportunity_id)}>移出</button>
         </th>)}</tr></thead>
         <tbody>{comparisonRows.map(row => <tr key={row.label}><th scope="row">{row.label}</th>{entries.map(item => <td key={item.opportunity_id}>{row.value(item, model)}</td>)}</tr>)}</tbody></table>
       </div>

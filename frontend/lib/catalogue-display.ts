@@ -1,3 +1,4 @@
+import {currentLanguage, t} from './language'
 import catalogueCopy from './catalogue-copy.zh.json'
 import requirements from '../../src/study_abroad/domain/catalogue_requirements.zh.json'
 
@@ -6,11 +7,13 @@ const months = 'January February March April May June July August September Octo
 const seasons: Record<string, string> = {spring: '春季', summer: '夏季', fall: '秋季', autumn: '秋季', winter: '冬季'}
 
 export function catalogueText(value?: string | null): string {
+  if (currentLanguage() === 'en') return value || ''
   return value && Object.hasOwn(copy, value) ? copy[value] : value || ''
 }
 
 export function intakeLabel(value?: string | null, fallback = '入学时间待确认'): string {
-  if (!value) return fallback
+  if (!value) return t(fallback)
+  if (currentLanguage() === 'en') return value
   const term = value.trim()
   const named = /^([a-z]+)\s+(\d{4})$/i.exec(term)
   if (named) {

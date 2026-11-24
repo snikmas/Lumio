@@ -1,5 +1,6 @@
 'use client'
 
+import {localizedLabels, t} from '../lib/language'
 import {ChineseText} from '@/lib/chinese-display'
 import {catalogueText, intakeLabel} from '../lib/catalogue-display'
 import {useApplicationLabel, useWorkflowLabel, AcademicName, OriginalAcademicNames, useAcademicLabel} from '@/lib/academic-names'
@@ -23,27 +24,27 @@ export function Heading({title, description, children}: {title: string; descript
   return <div className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{children}</div>
 }
 
-const requirementEvidence: Record<string, string> = {
+const requirementEvidence: Record<string, string> = localizedLabels({
   supported: '有来源支持',
   uncertain: '证据待核对',
   conflicting: '来源存在冲突',
   unavailable: '来源暂不可用',
-}
+})
 
-const costPeriods = {
+const costPeriods = localizedLabels({
   academic_year: '每学年', semester: '每学期', subject: '每门课', once: '一次性', programme: '整个课程',
-}
+})
 
-const considerationLabels = {
+const considerationLabels = localizedLabels({
   unassessed: '个人资格尚未评估',
   needs_review: '个人资格待核对',
   not_applicable: '不符合已核对的条件',
   applicable: '初步符合已核对的条件',
-}
+})
 
 function useProgrammeTitle() {
   const label = useAcademicLabel()
-  return (target: Draft['target']) => [label(target.institution), label(target.programme)].filter(Boolean).join(' · ') || '项目待确认'
+  return (target: Draft['target']) => [label(target.institution), label(target.programme)].filter(Boolean).join(' · ') || t("项目待确认")
 }
 
 function DraftSources({draft, ids}: {draft: Draft; ids: string[]}) {
@@ -52,23 +53,23 @@ function DraftSources({draft, ids}: {draft: Draft; ids: string[]}) {
     const fixture = source.mode === 'fixture'
     const excerpt = source.excerpt.length > 1200 ? `${source.excerpt.slice(0, 1200)}…` : source.excerpt
     return <details className="source-evidence" key={source.evidence_id}>
-      <summary>{fixture ? '样例来源' : source.mode === 'manual' ? '操作人手动添加的来源' : '自动抓取的候选来源'}{source.applicable_scope && ` · ${display(source.applicable_scope)}`}</summary>
+      <summary>{fixture ? t("样例来源") : source.mode === 'manual' ? t("操作人手动添加的来源") : t("自动抓取的候选来源")}{source.applicable_scope && ` · ${display(source.applicable_scope)}`}</summary>
       <p>{excerpt}</p>
-      <a href={source.url} target="_blank" rel="noreferrer">{fixture ? '样例来源链接' : '官方来源'}</a>
-      <small>核对时间：{source.checked_at}</small>
+      <a href={source.url} target="_blank" rel="noreferrer">{fixture ? t("样例来源链接") : t("官方来源")}</a>
+      <small>{t("核对时间：")}{source.checked_at}</small>
     </details>
   })
 }
 
 function moneyLabel({amount, currency}: Draft['fees'][number]['money']) {
-  return amount == null ? `金额待核实（${currency}）` : `${currency} ${amount}`
+  return amount == null ? t("金额待核实（{0}）", currency) : `${currency} ${amount}`
 }
 
 function DraftCostsAndFunding({draft}: {draft: Draft}) {
   const display = useAcademicLabel()
   return <>
-    {!!draft.fees?.length && <section className={styles.draftSection} aria-label="申请费用">
-      <h3 className="section-title">申请费用</h3>
+    {!!draft.fees?.length && <section className={styles.draftSection} aria-label={t("申请费用")}>
+      <h3 className="section-title">{t("申请费用")}</h3>
       {draft.fees.map(fee => <div className="requirement-row" key={fee.fee_id}><div>
         <strong><ChineseText value={fee.description}/> · {moneyLabel(fee.money)} · {costPeriods[fee.period]}</strong>
         <small>{[fee.academic_year, fee.student_category, fee.fee_category, fee.applicable_scope].filter(Boolean).map(display).join(' · ')}</small>
@@ -77,18 +78,18 @@ function DraftCostsAndFunding({draft}: {draft: Draft}) {
         <DraftSources draft={draft} ids={fee.evidence_ids}/>
       </div></div>)}
     </section>}
-    {!!draft.scholarships.length && <section className={styles.draftSection} aria-label="候选资助">
-      <h3 className="section-title">候选资助</h3>
-      <p className="section-description">个人资助以正式录取或资助通知为准。</p>
+    {!!draft.scholarships.length && <section className={styles.draftSection} aria-label={t("候选资助")}>
+      <h3 className="section-title">{t("候选资助")}</h3>
+      <p className="section-description">{t("个人资助以正式录取或资助通知为准。")}</p>
       {draft.scholarships.map(award => <div className="requirement-row" key={award.scholarship_id}><div>
         <strong><AcademicName value={award.name}/></strong>
         <small>{[considerationLabels[award.consideration_state], requirementEvidence[award.evidence_state], display(award.applicable_scope)].filter(Boolean).join(' · ')}</small>
         {!!award.benefits?.length && <ul>{award.benefits.map((benefit, i) => <li key={i}>
           <ChineseText value={benefit.description}/> · {benefit.money ? moneyLabel(benefit.money)
-            : benefit.tuition_percent != null ? `学费减免 ${benefit.tuition_percent}%` : '金额待核实'} · {costPeriods[benefit.period]}
+            : benefit.tuition_percent != null ? t("学费减免 {0}%", benefit.tuition_percent) : t("金额待核实")} · {costPeriods[benefit.period]}
         </li>)}</ul>}
-        {!!award.conditions?.length && <><p>适用条件</p><ul>{award.conditions.map((condition, i) => <li key={i}><ChineseText value={condition}/></li>)}</ul></>}
-        {award.application_method && <p>申请方式：<ChineseText value={award.application_method}/></p>}
+        {!!award.conditions?.length && <><p>{t("适用条件")}</p><ul>{award.conditions.map((condition, i) => <li key={i}><ChineseText value={condition}/></li>)}</ul></>}
+        {award.application_method && <p>{t("申请方式：")}<ChineseText value={award.application_method}/></p>}
         <p><ChineseText value={award.note}/></p>
         <DraftSources draft={draft} ids={award.evidence_ids ?? []}/>
       </div></div>)}
@@ -99,13 +100,13 @@ function DraftCostsAndFunding({draft}: {draft: Draft}) {
 function DraftRequirementList({draft, needsReview}: {draft: Draft; needsReview: boolean}) {
   const rows = draft.requirements.filter(item => (item.evidence_state !== 'supported') === needsReview)
   if (!rows.length) return null
-  return <section className="requirement-list" aria-label={needsReview ? '适用范围或证据待核对' : '有来源支持的要求'}>
-    <h3 className="section-title">{needsReview ? '适用范围或证据待核对' : '有来源支持的要求'}</h3>
-    {needsReview && <p className="section-description">先核对适用对象与阶段。入学后的学习、考试或毕业规定可能不适用于当前申请。</p>}
+  return <section className="requirement-list" aria-label={needsReview ? t("适用范围或证据待核对") : t("有来源支持的要求")}>
+    <h3 className="section-title">{needsReview ? t("适用范围或证据待核对") : t("有来源支持的要求")}</h3>
+    {needsReview && <p className="section-description">{t("先核对适用对象与阶段。入学后的学习、考试或毕业规定可能不适用于当前申请。")}</p>}
     {rows.map(item => <div className="requirement-row" key={item.requirement_id}><FileText size={18} aria-hidden="true"/>
       <div><strong><ChineseText value={item.text}/></strong>
-        <small>{requirementEvidence[item.evidence_state] || item.evidence_state}{needsReview ? '' : ' · 材料满足情况尚待确认'}</small>
-        {item.applicable_scope && <small>适用范围：<ChineseText value={item.applicable_scope}/></small>}
+        <small>{requirementEvidence[item.evidence_state] || item.evidence_state}{needsReview ? '' : t(" · 材料满足情况尚待确认")}</small>
+        {item.applicable_scope && <small>{t("适用范围：")}<ChineseText value={item.applicable_scope}/></small>}
         <DraftSources draft={draft} ids={item.evidence_ids}/>
       </div>
     </div>)}
@@ -114,16 +115,16 @@ function DraftRequirementList({draft, needsReview}: {draft: Draft; needsReview: 
 
 export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedRecord?: boolean}) {
   const programmeTitle = useProgrammeTitle()
-  const sourceMode = draft.evidence.length === 0 ? '暂无保留的来源'
-    : draft.evidence.some(item => item.mode === 'fixture') ? '离线样例来源'
-      : draft.evidence.every(item => item.mode === 'manual') ? '操作人手动添加的来源'
-        : draft.evidence.some(item => item.mode === 'manual') ? '自动抓取候选与手动补充来源' : '自动抓取的候选来源'
-  return <section><h2 className="section-title">{savedRecord ? '申请要求与来源' : programmeTitle(draft.target)}</h2>
-    <p className="section-description">{!savedRecord && `${intakeLabel(draft.target.intake)} · `}{sourceMode} · 要求可能不完整，尚未确认申请资格</p>
+  const sourceMode = draft.evidence.length === 0 ? t("暂无保留的来源")
+    : draft.evidence.some(item => item.mode === 'fixture') ? t("离线样例来源")
+      : draft.evidence.every(item => item.mode === 'manual') ? t("操作人手动添加的来源")
+        : draft.evidence.some(item => item.mode === 'manual') ? t("自动抓取候选与手动补充来源") : t("自动抓取的候选来源")
+  return <section><h2 className="section-title">{savedRecord ? t("申请要求与来源") : programmeTitle(draft.target)}</h2>
+    <p className="section-description">{!savedRecord && `${intakeLabel(draft.target.intake)} · `}{sourceMode} {t("· 要求可能不完整，尚未确认申请资格")}</p>
     {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}>{applicationStatusText(gap)}</p>)}</div>}
     <DraftRequirementList draft={draft} needsReview={false}/>
     <DraftRequirementList draft={draft} needsReview/>
-    {draft.requirements.length === 0 && <p className="empty-state">尚无已保存的要求条目。</p>}
+    {draft.requirements.length === 0 && <p className="empty-state">{t("尚无已保存的要求条目。")}</p>}
     <DraftCostsAndFunding draft={draft}/>
   </section>
 }
@@ -146,27 +147,27 @@ export function PreparationPanel({workspace: w, openApplication, preset}: {works
     return w.action('preparation', {preparation_operation: action, arguments: {workflow_id: task.workflow_id, workflow_revision: task.workflow_revision, ...extra}})
   }
   return <section className="preparation-panel">
-    <div className="section-toolbar"><div><h2 className="section-title">准备一个项目</h2><p className="section-description">{preset ? '已带入所选项目的官方链接和入学时间，研究后由你确认保存。' : '输入官方项目链接，研究要求后由你确认保存。'}</p></div>{!w.chat && <button className="outline-button" disabled={w.busy || w.uncertain} onClick={() => void w.newChat()}><Plus size={15}/>创建准备对话</button>}</div>
+    <div className="section-toolbar"><div><h2 className="section-title">{t("准备一个项目")}</h2><p className="section-description">{preset ? t("已带入所选项目的官方链接和入学时间，研究后由你确认保存。") : t("输入官方项目链接，研究要求后由你确认保存。")}</p></div>{!w.chat && <button className="outline-button" disabled={w.busy || w.uncertain} onClick={() => void w.newChat()}><Plus size={15}/>{t("创建准备对话")}</button>}</div>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void w.enqueueResearch({source_url:url, intake:intake || null, allow_provisional:provisional}, preset?.opportunity_id)}}>
-      <label>官方项目链接<input type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
-      <label>入学时间<input value={intake} onChange={event => setIntake(event.target.value)} maxLength={100} aria-describedby="research-intake-hint" placeholder="2027年9月"/></label>
-      <p id="research-intake-hint" className="section-description">填写一个入学时间，例如 2027年9月 或 2027年秋季。其他偏好可写入个人资料。</p>
-      {preset?.intake_note && <p className="section-description">目录时间范围：{preset.intake_note}。请填写你的入学时间；留空会先询问，不会替你选择。</p>}
-      <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>入学时间未定，先做暂定探索</label>
-      <button className="primary-button" disabled={blocked}>研究项目要求 <ArrowRight size={15}/></button>
+      <label>{t("官方项目链接")}<input type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
+      <label>{t("入学时间")}<input value={intake} onChange={event => setIntake(event.target.value)} maxLength={100} aria-describedby="research-intake-hint" placeholder={t("2027年9月")}/></label>
+      <p id="research-intake-hint" className="section-description">{t("填写一个入学时间，例如 2027年9月 或 2027年秋季。其他偏好可写入个人资料。")}</p>
+      {preset?.intake_note && <p className="section-description">{t("目录时间范围：")}{preset.intake_note}{t("。请填写你的入学时间；留空会先询问，不会替你选择。")}</p>}
+      <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>{t("入学时间未定，先做暂定探索")}</label>
+      <button className="primary-button" disabled={blocked}>{t("研究项目要求")} <ArrowRight size={15}/></button>
     </form>
-    {!w.chat && <p className="section-description">先创建或在助手中选择一个对话。</p>}
-    {w.connection?.mode === 'fixture' && <p className="section-description">离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/</p>}
-    {w.chat && w.connection?.mode === 'live' && !w.chat.cloud_consent && <p className="connection-notice">请在助手面板查看模型说明并允许此对话使用云端模型。</p>}
-    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">继续准备的项目<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>请选择要继续准备的项目</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{workflowLabel(task.label)} · {preparationStateText(task.phase)}</option>)}</select></label>}
-    {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。</p>}
-    {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">之前的准备进度 · {preparationStateText(current.phase)}{current.progress?.current_stage && ` · ${preparationStateText(current.progress.current_stage)}`}</p>
+    {!w.chat && <p className="section-description">{t("先创建或在助手中选择一个对话。")}</p>}
+    {w.connection?.mode === 'fixture' && <p className="section-description">{t("离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/")}</p>}
+    {w.chat && w.connection?.mode === 'live' && !w.chat.cloud_consent && <p className="connection-notice">{t("请在助手面板查看模型说明并允许此对话使用云端模型。")}</p>}
+    {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">{t("继续准备的项目")}<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>{t("请选择要继续准备的项目")}</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{workflowLabel(task.label)} · {preparationStateText(task.phase)}</option>)}</select></label>}
+    {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">{t("准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。")}</p>}
+    {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">{t("之前的准备进度 ·")} {preparationStateText(current.phase)}{current.progress?.current_stage && ` · ${preparationStateText(current.progress.current_stage)}`}</p>
       {w.chat?.preparation?.error && <p className="connection-notice">{applicationStatusText(w.chat.preparation.error.message)}</p>}
-      {current.pending_clarification && <form className="preparation-form" onSubmit={e => {e.preventDefault(); void control('answer', current, {question_revision:current.pending_clarification!.question_revision, answer})}}><label>{chinese(current.pending_clarification.clarification.question)}<input value={answer} onChange={e => setAnswer(e.target.value)} required/></label><button className="primary-button" disabled={taskBlocked}>确认回答</button></form>}
-      {preview?.draft && <><p className="status-badge">{savedApplicationId ? '已保存申请' : '研究预览 · 待确认保存'}</p><DraftDetails draft={preview.draft}/></>}
-      {preview?.historical_preview && <p className="connection-notice">之前的结果已保留。当前操作未成功，不能将旧结果视为本次研究结果。</p>}
-      <div className="action-row">{['save','retry','continue','refresh'].filter(action => current.progress?.allowed_actions.includes(action)).map(action => <button key={action} className={action === 'save' ? 'primary-button' : 'outline-button'} disabled={taskBlocked} onClick={() => void control(action,current)}>{{save:'确认保存申请',retry:'重新研究',continue:'继续准备',refresh:'重新核对来源'}[action]}</button>)}
-      {savedApplicationId && <button className="outline-button" onClick={() => openApplication(savedApplicationId)}>查看已保存的申请</button>}</div>
+      {current.pending_clarification && <form className="preparation-form" onSubmit={e => {e.preventDefault(); void control('answer', current, {question_revision:current.pending_clarification!.question_revision, answer})}}><label>{chinese(current.pending_clarification.clarification.question)}<input value={answer} onChange={e => setAnswer(e.target.value)} required/></label><button className="primary-button" disabled={taskBlocked}>{t("确认回答")}</button></form>}
+      {preview?.draft && <><p className="status-badge">{savedApplicationId ? t("已保存申请") : t("研究预览 · 待确认保存")}</p><DraftDetails draft={preview.draft}/></>}
+      {preview?.historical_preview && <p className="connection-notice">{t("之前的结果已保留。当前操作未成功，不能将旧结果视为本次研究结果。")}</p>}
+      <div className="action-row">{['save','retry','continue','refresh'].filter(action => current.progress?.allowed_actions.includes(action)).map(action => <button key={action} className={action === 'save' ? 'primary-button' : 'outline-button'} disabled={taskBlocked} onClick={() => void control(action,current)}>{{save:t("确认保存申请"),retry:t("重新研究"),continue:t("继续准备"),refresh:t("重新核对来源")}[action]}</button>)}
+      {savedApplicationId && <button className="outline-button" onClick={() => openApplication(savedApplicationId)}>{t("查看已保存的申请")}</button>}</div>
     </div>}
   </section>
 }
@@ -176,10 +177,10 @@ export function Universities({workspace: w, openApplication}: {workspace: Worksp
   const label = useAcademicLabel()
   const shown = w.applications.filter(({draft: {target}}) =>
     [target.institution, target.programme, label(target.institution), label(target.programme), target.country].join(' ').toLowerCase().includes(query.toLowerCase()))
-  return <div className="page-content"><Heading title="大学与项目" description="从官方项目要求开始，建立你的申请名单。"/><PreparationPanel workspace={w} openApplication={openApplication}/>
-    <div className="university-tools"><label className="search-box"><Search size={17}/><input aria-label="搜索已保存项目" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索已保存的大学或项目…"/></label><span>已保存 {w.applications.length} 个项目</span></div>
-    <div className="university-grid">{shown.map(app => <article className="university-card" key={app.application_id}><div className="university-image" style={{backgroundImage:'url("/campus-banner.png")'}}><span>{app.draft.target.country || '地区待确认'}</span></div><div className="university-info"><small>已保存 · 版本 {app.version}</small><h2>{label(app.draft.target.institution) || '院校待确认'}</h2><p><AcademicName value={app.draft.target.programme}/></p><div className="university-footer"><span>{intakeLabel(app.draft.target.intake)}</span><button onClick={() => openApplication(app.application_id)}>查看申请 <ArrowRight size={13}/></button></div></div></article>)}</div>
-    {shown.length === 0 && <div className="empty-state">还没有匹配的已保存项目。研究并确认保存后，项目会出现在这里。</div>}
+  return <div className="page-content"><Heading title={t("大学与项目")} description={t("从官方项目要求开始，建立你的申请名单。")}/><PreparationPanel workspace={w} openApplication={openApplication}/>
+    <div className="university-tools"><label className="search-box"><Search size={17}/><input aria-label={t("搜索已保存项目")} value={query} onChange={e => setQuery(e.target.value)} placeholder={t("搜索已保存的大学或项目…")}/></label><span>{t("已保存")} {w.applications.length} {t("个项目")}</span></div>
+    <div className="university-grid">{shown.map(app => <article className="university-card" key={app.application_id}><div className="university-image" style={{backgroundImage:'url("/campus-banner.png")'}}><span>{app.draft.target.country || t("地区待确认")}</span></div><div className="university-info"><small>{t("已保存 · 版本")} {app.version}</small><h2>{label(app.draft.target.institution) || t("院校待确认")}</h2><p><AcademicName value={app.draft.target.programme}/></p><div className="university-footer"><span>{intakeLabel(app.draft.target.intake)}</span><button onClick={() => openApplication(app.application_id)}>{t("查看申请")} <ArrowRight size={13}/></button></div></div></article>)}</div>
+    {shown.length === 0 && <div className="empty-state">{t("还没有匹配的已保存项目。研究并确认保存后，项目会出现在这里。")}</div>}
   </div>
 }
 
@@ -207,78 +208,78 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
     deadlineButton.current?.focus()
   }
   return <div className="page-content">
-    <Heading title="我的申请" description="查看已保存的项目、官方要求和下一步。" />
-    {w.applications.length > 0 && <label className="task-selector">选择申请
+    <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
+    {w.applications.length > 0 && <label className="task-selector">{t("选择申请")}
       <select value={w.applicationId || ''} onChange={event => (onSelectApplication ?? w.selectApplication)(event.target.value || null)}>
-        <option value="">请选择</option>
+        <option value="">{t("请选择")}</option>
         {w.applications.map(app => <option key={app.application_id} value={app.application_id}>
           {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
         </option>)}
       </select>
     </label>}
     {!detail && (
-      w.applicationId ? <p className="empty-state" role="status">{w.error ? '暂时无法读取所选申请。请重新读取记录。' : '正在读取已保存的申请…'}</p>
-        : w.applications.length ? <p className="empty-state">选择一份申请，查看它的要求与下一步。</p>
+      w.applicationId ? <p className="empty-state" role="status">{w.error ? t("暂时无法读取所选申请。请重新读取记录。") : t("正在读取已保存的申请…")}</p>
+        : w.applications.length ? <p className="empty-state">{t("选择一份申请，查看它的要求与下一步。")}</p>
           : <div className="empty-state">
-            <p>成功研究项目后，确认保存便会在这里看到申请。</p>
-            <button type="button" className="outline-button" onClick={onExplore}>去探索大学 <ArrowRight size={16} aria-hidden="true" /></button>
+            <p>{t("成功研究项目后，确认保存便会在这里看到申请。")}</p>
+            <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
           </div>
     )}
     {application && target && detail && <>
-      <section className={styles.recordOverview} aria-label="已保存申请">
+      <section className={styles.recordOverview} aria-label={t("已保存申请")}>
         <div>
           <p className="status-badge">{applicationKindLabel(application.draft.application_kind, label(selectedAwardName(application.draft)))}</p>
           <h2>{programmeTitle(target)}</h2><OriginalAcademicNames values={[target.institution, target.programme]}/>
           <p className="section-description">{intakeLabel(target.intake)}</p>
         </div>
         <div className={styles.nextAction}>
-          <h2 className="section-title">下一步</h2>
+          <h2 className="section-title">{t("下一步")}</h2>
           <p>{label(applicationStatusText(detail.status.next_action.description))}</p>
           {detail.status.next_action.blocker && <p className="section-description">{label(applicationStatusText(detail.status.next_action.blocker))}</p>}
           <div className="action-row">
-            <button type="button" className="primary-button" onClick={() => {requirements.current?.scrollIntoView({block: 'start'}); requirements.current?.focus({preventScroll: true})}}>核对要求与来源 <ArrowRight size={16} aria-hidden="true" /></button>
-            <button ref={deadlineButton} type="button" className="outline-button" aria-expanded={deadlineApplicationId === application.application_id} onClick={() => deadlineApplicationId === application.application_id ? closeDeadline() : setDeadlineApplicationId(application.application_id)}>核对截止时间</button>
-            <button type="button" className="outline-button" onClick={() => openPlan(application.application_id)}>查看全部申请计划</button>
+            <button type="button" className="primary-button" onClick={() => {requirements.current?.scrollIntoView({block: 'start'}); requirements.current?.focus({preventScroll: true})}}>{t("核对要求与来源")} <ArrowRight size={16} aria-hidden="true" /></button>
+            <button ref={deadlineButton} type="button" className="outline-button" aria-expanded={deadlineApplicationId === application.application_id} onClick={() => deadlineApplicationId === application.application_id ? closeDeadline() : setDeadlineApplicationId(application.application_id)}>{t("核对截止时间")}</button>
+            <button type="button" className="outline-button" onClick={() => openPlan(application.application_id)}>{t("查看全部申请计划")}</button>
           </div>
           {deadlineApplicationId === application.application_id && <ApplicationDeadlineForm key={application.application_id} applicationId={application.application_id} close={closeDeadline} confirmed={() => {closeDeadline(); void w.refresh()}}/>}
         </div>
       </section>
       <div className="application-stats">
-        <div className="stat"><strong>{application.draft.requirements.length}</strong><span>已收集要求</span></div>
-        <div className="stat"><strong>{detail.documents.length}</strong><span>已关联文档</span></div>
-        <div className="stat"><strong>{issues.length}</strong><span>待处理事项</span></div>
+        <div className="stat"><strong>{application.draft.requirements.length}</strong><span>{t("已收集要求")}</span></div>
+        <div className="stat"><strong>{detail.documents.length}</strong><span>{t("已关联文档")}</span></div>
+        <div className="stat"><strong>{issues.length}</strong><span>{t("待处理事项")}</span></div>
       </div>
       <div className="application-layout">
-        <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label="申请要求与来源">
-          <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">核对官方项目页面</a>
+        <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label={t("申请要求与来源")}>
+          <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>
           <ManualReviewHistory reviews={detail.manual_reviews || []}/>
           <DraftDetails draft={application.draft} savedRecord />
           <details className={styles.reviews}>
-            <summary>人工核对与待处理事项</summary>
+            <summary>{t("人工核对与待处理事项")}</summary>
             <p>{label(applicationStatusText(detail.status.progress))}</p>
-            {issues.length > 0 ? <ul>{issues.map(message => <li key={message}>{label(message)}</li>)}</ul> : <p>当前记录没有列出待处理事项，仍需你核对官网要求和申请材料。</p>}
+            {issues.length > 0 ? <ul>{issues.map(message => <li key={message}>{label(message)}</li>)}</ul> : <p>{t("当前记录没有列出待处理事项，仍需你核对官网要求和申请材料。")}</p>}
           </details>
         </div>
         <aside className="related-docs">
-          <h2 className="section-title">关联文档</h2>
-          {detail.documents.length === 0 && <p className="section-description">尚未关联文档。</p>}
+          <h2 className="section-title">{t("关联文档")}</h2>
+          {detail.documents.length === 0 && <p className="section-description">{t("尚未关联文档。")}</p>}
           <div className={`action-row ${styles.documentActions}`}>
-            <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'associate')}>关联已有文档</button>
-            <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'upload')}>上传文档并关联</button>
+            <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'associate')}>{t("关联已有文档")}</button>
+            <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'upload')}>{t("上传文档并关联")}</button>
           </div>
           {detail.documents.map(doc => <DocumentDownload className={`document-download ${styles.documentLink}`} key={doc.document_id}
             documentId={doc.document_id} filename={doc.filename}>
             <FileText size={16} aria-hidden="true" />
             <span>{doc.display_name || doc.filename}<small>
-              {doc.display_name && doc.display_name !== doc.filename && `原文件：${doc.filename} · `}
-              版本 {doc.version}
+              {doc.display_name && doc.display_name !== doc.filename && t("原文件：{0} · ", doc.filename)}
+              {t("版本")} {doc.version}
             </small></span>
           </DocumentDownload>)}
-          <p className="section-description">关联文档后，仍需核对它是否满足项目要求。</p>
+          <p className="section-description">{t("关联文档后，仍需核对它是否满足项目要求。")}</p>
           {w.chat
-            ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>用于当前助手对话</button>
-            : <button type="button" className="outline-button" onClick={openAssistant}>打开助手并创建对话</button>}
-          <p className="section-description">需要帮助时，可让助手使用这份申请。若有多个准备项目，请在探索页面选择要继续的项目。</p>
+            ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>{t("用于当前助手对话")}</button>
+            : <button type="button" className="outline-button" onClick={openAssistant}>{t("打开助手并创建对话")}</button>}
+          <p className="section-description">{t("需要帮助时，可让助手使用这份申请。若有多个准备项目，请在探索页面选择要继续的项目。")}</p>
         </aside>
       </div>
       <ProfileSnapshot workspace={w} />
@@ -288,7 +289,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
 
 export function Scholarships({workspace: w}: {workspace: Workspace}) {
   const items = w.applications.flatMap(app => app.draft.scholarships.map(s => ({...s, app})))
-  return <div className="page-content"><Heading title="奖学金" description="展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。"/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow"><AcademicName value={s.app.draft.target.institution}/></span><h2><AcademicName value={s.name}/></h2><p>{catalogueText(s.note)}</p><p>{requirementEvidence[s.evidence_state] || s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">来源信息 <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。</p>}</div>
+  return <div className="page-content"><Heading title={t("奖学金")} description={t("展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。")}/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow"><AcademicName value={s.app.draft.target.institution}/></span><h2><AcademicName value={s.name}/></h2><p>{catalogueText(s.note)}</p><p>{requirementEvidence[s.evidence_state] || s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">{t("来源信息")} <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">{t("已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。")}</p>}</div>
 }
 
 export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed}: {
@@ -336,12 +337,12 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
     .sort((a, b) => (a.deadline ? Date.parse(a.deadline) : Infinity) - (b.deadline ? Date.parse(b.deadline) : Infinity))
   if (selectedItem) ordered.unshift(selectedItem)
   return <div className="page-content">
-    <Heading title="我的计划" description="当前申请置顶，其余按截止时间排序。待确认日期排在最后。" />
+    <Heading title={t("我的计划")} description={t("当前申请置顶，其余按截止时间排序。待确认日期排在最后。")} />
     {error && <div className="connection-notice" role="alert">
-      <p>暂时无法读取最新计划。{items.length > 0 && ' 下方仍显示上次读取的计划。'}</p>
-      <button type="button" className="outline-button" onClick={() => void load()}>重新读取计划</button>
+      <p>{t("暂时无法读取最新计划。")}{items.length > 0 && t(" 下方仍显示上次读取的计划。")}</p>
+      <button type="button" className="outline-button" onClick={() => void load()}>{t("重新读取计划")}</button>
     </div>}
-    {loading && data === null && <p role="status">正在读取计划…</p>}
+    {loading && data === null && <p role="status">{t("正在读取计划…")}</p>}
     <div className="plan-list">{ordered.map(item => {
       const selected = item.application_id === w.applicationId
       return <article className={`plan-row ${styles.planRow}`} key={item.application_id} data-selected={selected}
@@ -349,18 +350,18 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
         <span className="plan-date">
           {item.deadline ? <Deadline value={item.deadline} sourceChanged={item.deadline_needs_review}
             needsReview={item.deadline_source_needs_review} sourceTimezone={item.deadline_timezone}
-            passed={item.deadline_passed}/> : '日期待核对'}
+            passed={item.deadline_passed}/> : t("日期待核对")}
         </span>
         <span className="plan-marker" aria-hidden="true"><FileText size={14} /></span>
         <div className={styles.planTarget}>
-          {selected && <span className="status-badge">当前申请</span>}
-          <h2><AcademicName value={item.target.institution || '院校待确认'}/></h2>
-          <p><AcademicName value={item.target.programme || '项目待确认'}/> · {intakeLabel(item.target.intake)} · {applicationKindLabel(item.application_kind, label(item.scholarship_name))}</p>
+          {selected && <span className="status-badge">{t("当前申请")}</span>}
+          <h2><AcademicName value={item.target.institution || t("院校待确认")}/></h2>
+          <p><AcademicName value={item.target.programme || t("项目待确认")}/> · {intakeLabel(item.target.intake)} · {applicationKindLabel(item.application_kind, label(item.scholarship_name))}</p>
           <p className={styles.planAction}>{label(applicationStatusText(item.next_action.description))}</p>
-          {item.blocker_count > 0 && <small>{item.blocker_count} 项阻碍继续准备</small>}
+          {item.blocker_count > 0 && <small>{item.blocker_count} {t("项阻碍继续准备")}</small>}
           {item.deadline_source
-            ? <a className="plan-source" href={item.deadline_source} target="_blank" rel="noreferrer">查看日期来源</a>
-            : <a className="plan-source" href={item.target.candidate_url} target="_blank" rel="noreferrer">核对官方项目页面</a>}
+            ? <a className="plan-source" href={item.deadline_source} target="_blank" rel="noreferrer">{t("查看日期来源")}</a>
+            : <a className="plan-source" href={item.target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>}
           <div><button type="button" className="outline-button" aria-expanded={editing === item.application_id}
             onClick={event => {
               if (editing === item.application_id) closeEditor(item.application_id)
@@ -368,7 +369,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
                 opener.current = {applicationId: item.application_id, button: event.currentTarget}
                 setEditing(item.application_id)
               }
-            }}>{item.deadline ? '重新核对截止时间' : '确认截止时间'}</button></div>
+            }}>{item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button></div>
           {editing === item.application_id && <ApplicationDeadlineForm applicationId={item.application_id} close={() => closeEditor(item.application_id)}
             confirmed={() => {
               closeEditor(item.application_id)
@@ -377,12 +378,12 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
               onDeadlineConfirmed?.()
             }}/>}
         </div>
-        <button type="button" className="icon-button" aria-label={`查看申请要求与材料：${applicationLabel(item.target, item.application_kind, item.scholarship_name)}`} title="查看申请要求与材料" onClick={() => openApplication(item.application_id)}><ArrowRight size={16} aria-hidden="true" /></button>
+        <button type="button" className="icon-button" aria-label={t("查看申请要求与材料：{0}", applicationLabel(item.target, item.application_kind, item.scholarship_name))} title={t("查看申请要求与材料")} onClick={() => openApplication(item.application_id)}><ArrowRight size={16} aria-hidden="true" /></button>
       </article>
     })}</div>
     {!loading && !error && !items.length && <div className="empty-state">
-      <p>保存一个项目后，在这里继续准备。</p>
-      <button type="button" className="outline-button" onClick={onExplore}>去探索大学 <ArrowRight size={16} aria-hidden="true" /></button>
+      <p>{t("保存一个项目后，在这里继续准备。")}</p>
+      <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
     </div>}
     <FundingPreparationList workspace={w}/>
   </div>
@@ -392,13 +393,13 @@ function Deadline({value, sourceChanged, needsReview, sourceTimezone, passed}: {
   value: string; sourceChanged: boolean; needsReview: boolean; sourceTimezone?: string | null; passed?: boolean
 }) {
   const zone = value.match(/(Z|[+-]\d{2}:\d{2})$/)?.[0]
-  const timeZone = sourceTimezone ?? (zone ? zone === 'Z' ? 'UTC' : `UTC${zone}` : '时区待核对')
+  const timeZone = sourceTimezone ?? (zone ? zone === 'Z' ? 'UTC' : `UTC${zone}` : t("时区待核对"))
   const seconds = value.match(/T\d{2}:\d{2}:(\d{2})/)?.[1]
   const localTime = value.slice(11, seconds && seconds !== '00' ? 19 : 16)
-  let status = '已确认时间'
-  if (sourceChanged) status = '来源变化，需复核'
-  else if (needsReview) status = '记录时间，来源需核对'
-  else if (passed ?? Date.parse(value) <= Date.now()) status = '已过记录时间，需复核'
+  let status = t("已确认时间")
+  if (sourceChanged) status = t("来源变化，需复核")
+  else if (needsReview) status = t("记录时间，来源需核对")
+  else if (passed ?? Date.parse(value) <= Date.now()) status = t("已过记录时间，需复核")
   return <>
     <time dateTime={value}><strong>{value.slice(0, 10)}</strong><small>{localTime} {timeZone}</small></time>
     <small>{status}</small>
@@ -406,5 +407,5 @@ function Deadline({value, sourceChanged, needsReview, sourceTimezone, passed}: {
 }
 
 export function Unavailable({title}: {title: string}) {
-  return <div className="page-content"><Heading title={title} description="此部分尚未连接后端服务。"/><div className="interview-card"><FileText size={30}/><h2>这部分功能正在准备</h2><p>你可以继续研究项目、查看已保存申请、管理文档，或与申请助手对话。这里不会显示虚构的个人记录或保存成功提示。</p></div></div>
+  return <div className="page-content"><Heading title={title} description={t("此部分尚未连接后端服务。")}/><div className="interview-card"><FileText size={30}/><h2>{t("这部分功能正在准备")}</h2><p>{t("你可以继续研究项目、查看已保存申请、管理文档，或与申请助手对话。这里不会显示虚构的个人记录或保存成功提示。")}</p></div></div>
 }

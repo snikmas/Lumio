@@ -361,7 +361,13 @@ class ChatSessions:
             ResearchJobs(self.applications.path.parent).cancel_origin(identifier, code=code)
 
     def send(
-        self, identifier: str, message: str, *, expected_context=None, catalogue_reference=None
+        self,
+        identifier: str,
+        message: str,
+        *,
+        expected_context=None,
+        catalogue_reference=None,
+        reply_language=None,
     ):
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
             raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
@@ -377,6 +383,7 @@ class ChatSessions:
                 message=message,
                 expected_context=expected_context,
                 catalogue_reference=catalogue_reference,
+                reply_language=reply_language,
             )
             self._trace_reply(trace, view)
             return view
@@ -407,6 +414,7 @@ class ChatSessions:
         message: str | None,
         expected_context=None,
         catalogue_reference=None,
+        reply_language=None,
     ):
         identifier = session_id(identifier)
         with self.store.claim(identifier):
@@ -467,7 +475,7 @@ class ChatSessions:
                     )
                 ):
                     raise ChatError("session_stopped", "Another Stop arrived before dispatch.")
-                metadata = {}
+                metadata = {"reply_language": "en"} if reply_language == "en" else {}
                 if catalogue_reference is not None:
                     if self.catalogue_reference_resolver is None:
                         raise ChatError("catalogue_unavailable", "This chat has no catalogue.")

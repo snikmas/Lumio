@@ -1,3 +1,4 @@
+import {localizedLabels, t, currentLanguage} from './language.ts'
 import type {CatalogueViewState} from './catalogue-view-state'
 import type {Evidence, Target} from './workspace-api'
 
@@ -72,10 +73,10 @@ export type SavedItem = {
   stale: boolean
 }
 
-export const providerLabels: Record<string, string> = {university: '校内奖学金', government: '政府奖学金', external: '外部机构资助', consortium: '联合项目资助'}
-export const benefitLabels: Record<string, string> = {full: '全额资助（含生活费）', partial: '部分资助', tuition_discount: '学费优惠', unknown: '资助范围待核实'}
-export const fundingLabels: Record<string, string> = {unknown: '资助情况待核实', information_available: '有资助信息，资格待核实', partial_tuition: '部分学费减免', full_tuition: '全额学费', tuition_and_living: '学费与明确的生活资助'}
-export const degreeLabels: Record<string, string> = {bachelor: '本科', master: '硕士', phd: '博士'}
+export const providerLabels: Record<string, string> = localizedLabels({university: '校内奖学金', government: '政府奖学金', external: '外部机构资助', consortium: '联合项目资助'})
+export const benefitLabels: Record<string, string> = localizedLabels({full: '全额资助（含生活费）', partial: '部分资助', tuition_discount: '学费优惠', unknown: '资助范围待核实'})
+export const fundingLabels: Record<string, string> = localizedLabels({unknown: '资助情况待核实', information_available: '有资助信息，资格待核实', partial_tuition: '部分学费减免', full_tuition: '全额学费', tuition_and_living: '学费与明确的生活资助'})
+export const degreeLabels: Record<string, string> = localizedLabels({bachelor: '本科', master: '硕士', phd: '博士'})
 
 // The backend catalogue_matching.py uses these same indexed terms and subject families.
 const countryTerms: Record<string, readonly string[]> = {
@@ -147,9 +148,9 @@ const subjectTerms: Record<string, readonly string[]> = {
   "Eligible KTH master’s programmes": ["符合条件的 KTH 硕士项目"],
 }
 
-const periodLabels: Record<string, string> = {
+const periodLabels: Record<string, string> = localizedLabels({
   academic_year: '每学年', semester: '每学期', subject: '每学科', once: '一次性', programme: '整个项目',
-}
+})
 
 export const unknown = '待核实'
 export const filters = {query: '', country: '', degree: '', subject: '', intake: '', funding: '', provider: '', benefit: ''}
@@ -174,12 +175,13 @@ function countryKey(country?: string | null) {
 }
 
 export function countryLabel(country: string) {
-  return countryTerms[countryKey(country)]?.[1] ?? country
+  const names = countryTerms[countryKey(country)]
+  return names ? t(names[1]) : country
 }
 
 export function subjectLabel(subject: string) {
   const canonical = subjectAliases.get(normalizedSearch(subject))
-  return canonical ? subjectTerms[canonical][0] : subject
+  return canonical ? currentLanguage() === 'en' ? canonical : subjectTerms[canonical][0] : subject
 }
 
 function subjectKey(subject?: string | null) {
@@ -343,24 +345,24 @@ export function sortByCatalogueDeadline(items: Opportunity[], today?: string) {
 }
 
 export function formatMoney(money: Money) {
-  return money.amount == null ? `${money.currency || unknown} · 金额${unknown}` : `${money.currency || unknown} ${money.amount}`
+  return money.amount == null ? t("{0} · 金额{1}", money.currency || t(unknown), t(unknown)) : `${money.currency || t(unknown)} ${money.amount}`
 }
 
 export function feeTerms(fee: Fee) {
   // Unavailable estimates can carry a placeholder billing period in saved records.
   const period = fee.money.amount == null && fee.evidence_state === 'unavailable'
     ? null
-    : periodLabels[fee.period] || fee.period || unknown
+    : periodLabels[fee.period] || fee.period || t(unknown)
   return [formatMoney(fee.money), period, fee.academic_year].filter(Boolean).join(' · ')
 }
 
 export function benefitTerms(benefit: Benefit) {
-  const value = benefit.money ? formatMoney(benefit.money) : benefit.tuition_percent != null ? `学费 ${benefit.tuition_percent}%` : ''
-  return [value || `金额或比例${unknown}`, periodLabels[benefit.period ?? ''] || benefit.period || `期限${unknown}`].join(' · ')
+  const value = benefit.money ? formatMoney(benefit.money) : benefit.tuition_percent != null ? t("学费 {0}%", benefit.tuition_percent) : ''
+  return [value || t("金额或比例{0}", t(unknown)), periodLabels[benefit.period ?? ''] || benefit.period || t("期限{0}", t(unknown))].join(' · ')
 }
 
 export function checkDate(value?: string) {
-  return value?.slice(0, 10) || unknown
+  return value?.slice(0, 10) || t(unknown)
 }
 
 export function staleDate(value: string) {
@@ -372,16 +374,16 @@ export function normalizeOpportunity(item: Opportunity): Opportunity {
   return {
     ...item,
     catalogue: {
-      subject: item.target.programme || '未分类',
+      subject: item.target.programme || t("未分类"),
       checked_at: item.evidence[0]?.checked_at || '',
       funding_state: 'unknown',
       funding_ids: [],
       programme_ids: [],
       costs: item.fees || [],
       requirements: [],
-      application_method: '可在手动样例流程中准备此旧版样例。',
+      application_method: t("可在手动样例流程中准备此旧版样例。"),
       deadline: null,
-      coverage_note: '此条目来自旧版样例。',
+      coverage_note: t("此条目来自旧版样例。"),
     },
   }
 }

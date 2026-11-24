@@ -1,3 +1,4 @@
+import {localizedLabels, t} from './language.ts'
 import type {Document} from './workspace-api'
 
 export type ProfileSelection = {
@@ -7,7 +8,7 @@ export type ProfileSelection = {
 }
 
 export type Destination = {code: string; label: string}
-export const intakeTerms = {spring: '春季', summer: '夏季', autumn: '秋季', winter: '冬季'}
+export const intakeTerms = localizedLabels({spring: '春季', summer: '夏季', autumn: '秋季', winter: '冬季'})
 export type IntakeTerm = keyof typeof intakeTerms
 export type IntakeKind = 'undecided' | 'year' | 'term' | 'month' | 'academic_year'
 export type IntakeChoice = {
@@ -119,13 +120,13 @@ export function validateProfileDraft(draft: ProfileDraft): ProfileErrors {
   const errors: ProfileErrors = {}
   for (const key of referenceKeys) {
     if (draft[key].query.trim() && !draft[key].selected) {
-      errors[key] = '请选择匹配结果，或手动保留已输入的内容。'
+      errors[key] = t("请选择匹配结果，或手动保留已输入的内容。")
     }
   }
   const {kind, year} = draft.intake_choice
   const maximum = kind === 'academic_year' ? 2198 : 2199
   if (kind && kind !== 'undecided' && (!/^\d{4}$/.test(year) || Number(year) < 1900 || Number(year) > maximum)) {
-    errors.intake_choice = `请输入 1900 至 ${maximum} 之间的四位年份。`
+    errors.intake_choice = t("请输入 1900 至 {0} 之间的四位年份。", maximum)
   }
   return errors
 }
@@ -159,11 +160,11 @@ export function saveProfileFields(draft: ProfileDraft): ProfileSaveFields {
 
 export function intakeLabel(intake: IntakeChoice): string {
   switch (intake.kind) {
-    case 'undecided': return '尚未确定'
-    case 'year': return `${intake.year} 年`
-    case 'term': return `${intake.year} 年${intakeTerms[intake.term!]}`
-    case 'month': return `${intake.year} 年 ${intake.month} 月`
-    case 'academic_year': return `${intake.year}–${intake.end_year} 学年`
+    case 'undecided': return t("尚未确定")
+    case 'year': return t("{0} 年", intake.year)
+    case 'term': return t("{0} 年{1}", intake.year, intakeTerms[intake.term!])
+    case 'month': return t("{0} 年 {1} 月", intake.year, intake.month)
+    case 'academic_year': return t("{0}–{1} 学年", intake.year, intake.end_year)
   }
 }
 

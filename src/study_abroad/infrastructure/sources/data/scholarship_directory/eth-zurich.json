@@ -10,6 +10,11 @@
       "url": "https://eaps.ethz.ch/en/studies/master/prospective-students/scholarships.html",
       "coverage": "partial",
       "note": "Earth and Planetary Sciences department page separately verifies EASE scheme; award availability depends on funds."
+    },
+    {
+      "url": "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-de/excellence_scholarship_nizzola.pdf",
+      "coverage": "partial",
+      "note": "ETH-hosted official scholarship PDF names Nizzola Excellence Scholarship. It is limited to qualified Ticino residents/citizens and specified engineering fields; source is not a general international award."
     }
   ],
   "awards": [
@@ -37,6 +42,11 @@
       "title": "Markus-Meier-Fonds",
       "url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html",
       "source_url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html"
+    },
+    {
+      "title": "Nizzola Excellence Scholarship",
+      "url": "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-de/excellence_scholarship_nizzola.pdf",
+      "source_url": "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-de/excellence_scholarship_nizzola.pdf"
     },
     {
       "title": "Oskar Jeger Stipendium",

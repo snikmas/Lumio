@@ -1,5 +1,7 @@
 'use client'
 
+import {useNotice} from "./use-notice"
+import {t, currentLanguage, type Language} from './language'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {assistantMutation, assistantReceiptPath, assistantRecoveryMessage, receiptResult, rememberAssistantReceipt, restoreAssistantReceipt, type AssistantReceiptMarker} from './assistant-actions'
 import type {CatalogueFilters} from './catalogue'
@@ -8,7 +10,7 @@ import {api, ApiError, bootstrap, json, type ActionReceipt, type AISettings, typ
 export type CatalogueReference = {opportunity_id: string; label: string; filters: Partial<CatalogueFilters>}
 
 type AssistantIntent =
-  | {operation: 'message'; message: string; draft?: string; reference: CatalogueReference | null}
+  | {operation: 'message'; language: Language; message: string; draft?: string; reference: CatalogueReference | null}
   | {operation: 'continue'; draft?: string}
   | {operation: 'consent'}
 
@@ -62,16 +64,16 @@ export function useWorkspace() {
   const [researchChatCurrent, setResearchChatCurrent] = useState(false)
   const [researchConflict, setResearchConflict] = useState<{chatId: string; jobId: string} | null>(null)
   const [detail, setDetail] = useState<Detail | null>(null)
-  const [error, setError] = useState('')
-  const [assistantError, setAssistantError] = useState('')
-  const [readError, setReadError] = useState('')
+  const [error, setError] = useNotice()
+  const [assistantError, setAssistantError] = useNotice()
+  const [readError, setReadError] = useNotice()
   const [busy, setBusy] = useState(false)
   const [uncertain, setUncertain] = useState(false)
   const [assistantDrafts, setAssistantDrafts] = useState<Record<string, string>>({})
   const [assistantReference, setAssistantReference] = useState<CatalogueReference | null>(null)
   const [assistantApproval, setAssistantApproval] = useState<AssistantAttempt | null>(null)
   const [assistantReadback, setAssistantReadback] = useState<AssistantReceiptMarker | null>(null)
-  const [assistantStatus, setAssistantStatus] = useState('')
+  const [assistantStatus, setAssistantStatus] = useNotice()
   const [chatControlCount, setChatControlCount] = useState(0)
   const chatControls = useRef(0)
   const approval = useRef<AssistantAttempt | null>(null)
@@ -270,27 +272,27 @@ export function useWorkspace() {
   async function newChat() {
     const action_id = crypto.randomUUID()
     return execute(async () => {
-      const result = await api<{session_id: string}>('/chats', json({action_id, title: '申请准备'}))
+      const result = await api<{session_id: string}>('/chats', json({action_id, title: t("申请准备")}))
       if (chat?.reservation) moveAssistantDraft(chat.session_id, result.session_id)
       selectChat(result.session_id)
     })
   }
 
   function action(operation: string, fields: object = {}) {
-    if (!chat) {setError('请先创建或选择一个对话。'); return Promise.resolve(false)}
+    if (!chat) {setError("请先创建或选择一个对话。"); return Promise.resolve(false)}
     const path = `/chats/${chat.session_id}/actions`
     const body = {action_id: crypto.randomUUID(), expected_context: chat.context_revision, operation, ...fields}
     const target = {...identity.current}
     return execute(async () => {
       const result = await api<{result?: Preparation}>(path, json(body)).catch(failure => {
         if (operation === 'confirm_preference' && failure instanceof ApiError && failure.code === 'profile_conflict') {
-          throw new ApiError(failure.code, '资料已在别处更新。请检查最新资料后，重新提出要保存的偏好。')
+          throw new ApiError(failure.code, "资料已在别处更新。请检查最新资料后，重新提出要保存的偏好。")
         }
         throw failure
       })
       if (result.result?.data?.application_id && target.chatId === identity.current.chatId && target.applicationId === identity.current.applicationId) selectApplication(result.result.data.application_id)
       if (result.result && !result.result.ok && result.result.kind !== 'clarification') {
-        throw new ApiError(result.result.error?.code || 'operation_failed', result.result.error?.message || '操作未完成。')
+        throw new ApiError(result.result.error?.code || 'operation_failed', result.result.error?.message || "操作未完成。")
       }
     })
   }
@@ -309,7 +311,7 @@ export function useWorkspace() {
     await controlChat(target, 'cancel-work')
   }
   function researchAction(operation: 'enqueue' | 'retry' | 'answer' | 'save', job: ResearchJob | null, fields: object = {}) {
-    if (!chat) {setError('请先创建或选择一个对话。'); return Promise.resolve(false)}
+    if (!chat) {setError("请先创建或选择一个对话。"); return Promise.resolve(false)}
     const origin = chat.session_id
     const target = {...identity.current}
     if (origin !== target.chatId) return Promise.resolve(false)
@@ -381,25 +383,25 @@ export function useWorkspace() {
       if (restoredReceipt.current !== marker) return
       if (receipt.state === 'pending') {
         setAssistantStatus(marker.stage === 'reservation'
-          ? '上次创建对话的结果尚待确认。重新输入问题并发送可检查同一次请求。'
-          : '上次请求仍在执行或已中断。请检查保留记录，必要时停止该请求。')
+          ? "上次创建对话的结果尚待确认。重新输入问题并发送可检查同一次请求。"
+          : "上次请求仍在执行或已中断。请检查保留记录，必要时停止该请求。")
         return
       }
       clearRestoredAssistantReceipt()
       const result = receiptResult(receipt)
       if (marker.stage === 'reservation' && !identity.current.chatId) {
         selectChat(result.session_id, true)
-        setAssistantStatus('已找回本地对话。重新输入问题即可继续。')
+        setAssistantStatus("已找回本地对话。重新输入问题即可继续。")
       } else if (marker.stage === 'approval') {
-        setAssistantStatus('已检查上次授权记录。重新输入问题后，将再次核对授权。')
+        setAssistantStatus("已检查上次授权记录。重新输入问题后，将再次核对授权。")
       } else {
-        setAssistantStatus('已检查上次请求的回执。可在对话中查看保留的消息。')
+        setAssistantStatus("已检查上次请求的回执。可在对话中查看保留的消息。")
       }
     } catch (failure) {
       if (failure instanceof ApiError && failure.code === 'action_not_found') {
         setAssistantStatus(marker.stage === 'reservation'
-          ? '尚无创建对话的回执。重新输入问题后可重试同一次请求。'
-          : '尚未找到上次请求的回执。请检查对话后再决定是否发送。')
+          ? "尚无创建对话的回执。重新输入问题后可重试同一次请求。"
+          : "尚未找到上次请求的回执。请检查对话后再决定是否发送。")
       } else {
         setAssistantError(assistantFailureMessage(failure))
       }
@@ -452,13 +454,13 @@ export function useWorkspace() {
 
   function assistantFailureMessage(failure: unknown) {
     if (failure instanceof ApiError) return assistantRecoveryMessage(failure.code) ?? failure.message
-    return '本地连接中断。请检查保留记录，然后重试同一请求。'
+    return "本地连接中断。请检查保留记录，然后重试同一请求。"
   }
 
   function assertCurrent(attempt: AssistantAttempt) {
     if (!mounted.current) attempt.cancelled = true
     if (attempt.cancelled || identity.current.chatId !== attempt.chatId || chatControls.current) {
-      throw new ApiError('stopped', '发送已取消，草稿已保留。')
+      throw new ApiError('stopped', "发送已取消，草稿已保留。")
     }
   }
 
@@ -474,7 +476,7 @@ export function useWorkspace() {
       attempt.dispatch = assistantMutation(path, `${path}/${id}`, id, {
         operation: attempt.intent.operation,
         expected_context: context,
-        ...(attempt.intent.operation === 'message' ? {message: attempt.intent.message} : {}),
+        ...(attempt.intent.operation === 'message' ? {message: attempt.intent.message, ...(attempt.intent.language === 'en' ? {reply_language: 'en'} : {})} : {}),
         ...(reference ? {catalogue_reference: {opportunity_id: reference.opportunity_id, filters: reference.filters}} : {}),
       })
       rememberAssistantReceipt({stage: 'dispatch', id, chatId: target})
@@ -508,7 +510,7 @@ export function useWorkspace() {
 
     const id = restored?.id ?? crypto.randomUUID()
     const reserve = chat ? null : assistantMutation<ReservedChat>('/chats', `/chats/actions/${id}`, id, {
-      title: '新对话', reservation: true,
+      title: t("新对话"), reservation: true,
     }, {recoverReservation: true, previouslyAttempted: Boolean(restored)})
     if (reserve) {
       if (restored) clearRestoredAssistantReceipt()
@@ -641,7 +643,7 @@ export function useWorkspace() {
     assistantReference, setAssistantReference,
     assistantApprovalReference: assistantApproval?.intent.operation === 'message' ? assistantApproval.intent.reference : null,
     sendAssistantMessage: (message: string, fromDraft = false) => {
-      if (message.trim()) startAssistant({operation: 'message', message: message.trim(), draft: fromDraft ? message : undefined, reference: assistantReference})
+      if (message.trim()) startAssistant({operation: 'message', language: currentLanguage(), message: message.trim(), draft: fromDraft ? message : undefined, reference: assistantReference})
     },
     continueAssistant: () => {
       const draft = assistantDrafts[chatId ?? '']

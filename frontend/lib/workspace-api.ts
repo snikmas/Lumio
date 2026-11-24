@@ -1,3 +1,4 @@
+import {t} from './language'
 import type {ManualReviewReceipt} from '@/components/manual-source-review'
 import type {AnswerCitation} from '@/components/answer-citations'
 
@@ -41,8 +42,8 @@ export function modelChoice(settings: AISettings | null, route: string | null | 
   return settings?.choices.find(choice => choice.route === route)
 }
 export function reasoningLabel(reasoning?: string) {
-  if (reasoning === 'high') return '高'
-  if (reasoning === 'none') return '不适用'
+  if (reasoning === 'high') return t("高")
+  if (reasoning === 'none') return t("不适用")
   return reasoning
 }
 export type ResearchRequest = {source_url?: string | null; intake?: string | null; allow_provisional?: boolean; refresh?: boolean; application_id?: string | null}
@@ -67,7 +68,7 @@ export async function bootstrap(): Promise<Connection> {
   if (!bootstrapPromise) bootstrapPromise = (async () => {
     const response = await fetch('/api/bootstrap', {cache: 'no-store', credentials: 'same-origin'})
     const envelope = await response.json()
-    if (!response.ok || !envelope.ok) throw new ApiError('connection_failed', '无法连接本地服务，请检查启动命令。')
+    if (!response.ok || !envelope.ok) throw new ApiError('connection_failed', "无法连接本地服务，请检查启动命令。")
     csrf = envelope.data.csrf
     return {route: envelope.data.route, mode: envelope.data.mode, local_translation: envelope.data.local_translation, academic_names: envelope.data.academic_names}
   })().catch(error => {bootstrapPromise = null; throw error})
@@ -81,7 +82,7 @@ export async function api<T>(path: string, options: RequestInit = {}, reconnect 
   if (options.method && options.method !== 'GET') headers.set('X-CSRF-Token', csrf!)
   let response: Response
   try { response = await fetch(`/api${path}`, {...options, headers, credentials: 'same-origin', cache: 'no-store'}) }
-  catch { throw new ApiError('outcome_unknown', '连接中断。请查看已保存的记录；操作不会自动重发。') }
+  catch { throw new ApiError('outcome_unknown', "连接中断。请查看已保存的记录；操作不会自动重发。") }
   if (response.status === 401) {
     bootstrapPromise = null; csrf = null
     // Reconnect reads only. Mutations always keep their original action identity.
@@ -89,8 +90,8 @@ export async function api<T>(path: string, options: RequestInit = {}, reconnect 
   }
   let envelope
   try { envelope = await response.json() }
-  catch { throw new ApiError('outcome_unknown', '服务响应中断。请检查记录后重试同一请求。') }
-  if (!response.ok || !envelope.ok) throw new ApiError(envelope.error?.code || 'request_failed', envelope.error?.message || '请求失败，请刷新检查。')
+  catch { throw new ApiError('outcome_unknown', "服务响应中断。请检查记录后重试同一请求。") }
+  if (!response.ok || !envelope.ok) throw new ApiError(envelope.error?.code || 'request_failed', envelope.error?.message || "请求失败，请刷新检查。")
   return envelope.data as T
 }
 

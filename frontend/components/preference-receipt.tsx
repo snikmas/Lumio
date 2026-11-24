@@ -1,10 +1,11 @@
 'use client'
 
+import {localizedLabels, t} from '../lib/language'
 import {useState} from 'react'
 import {degreeLabels} from '@/lib/catalogue'
 import type {Chat} from '@/lib/workspace-api'
 
-const labels:Record<string,string>={degree_goal:'学位目标',subject_goal:'学科目标',destinations:'目的地',intake_goal:'入学时间',study_preferences:'学习偏好',budget:'预算'}
+const labels:Record<string,string>=localizedLabels({degree_goal:'学位目标',subject_goal:'学科目标',destinations:'目的地',intake_goal:'入学时间',study_preferences:'学习偏好',budget:'预算'})
 type Proposal={token:string;operation:'update_preferences'|'forget_preferences';patch:Record<string,unknown>;confirmation:string;expected_version:number}
 const preferenceTools = ['update_preferences', 'forget_preferences']
 
@@ -32,7 +33,7 @@ export function preferenceToolDetails(item: Chat['messages'][number]): string {
 }
 
 function display(value:unknown):string {
-  if(value===null||value===''||(Array.isArray(value)&&!value.length))return '未设置'
+  if(value===null||value===''||(Array.isArray(value)&&!value.length))return t("未设置")
   if(Array.isArray(value))return value.map(display).join('、')
   if(typeof value==='object')return Object.entries(value as Record<string,unknown>).map(([k,v])=>`${k}: ${display(v)}`).join(' · ')
   return String(value)
@@ -64,13 +65,13 @@ export default function PreferenceReceipt({proposal,active,blocked,status,onConf
     }
   }
 
-  return <section className="tool-receipt preference-review" aria-label="确认偏好变更">
-    <strong>{proposal.operation==='forget_preferences'?'忘记这些偏好？':'保存这些偏好？'}</strong>
+  return <section className="tool-receipt preference-review" aria-label={t("确认偏好变更")}>
+    <strong>{proposal.operation==='forget_preferences'?t("忘记这些偏好？"):t("保存这些偏好？")}</strong>
     <dl>{Object.entries(proposal.patch).map(([key,value])=><div key={key}><dt>{labels[key]}</dt><dd>{key==='degree_goal'&&typeof value==='string' ? degreeLabels[value]??display(value) : display(value)}</dd></div>)}</dl>
-    <p>用于后续对话。已有申请和历史消息保持原样。</p>
+    <p>{t("用于后续对话。已有申请和历史消息保持原样。")}</p>
     {active && (!outcome || outcome === 'pending') ? <div className="action-row">
-      <button type="button" className="primary-button" disabled={blocked || pending} onClick={() => void review(true)}>{proposal.operation === 'forget_preferences' ? '确认忘记' : '确认保存偏好'}</button>
-      <button type="button" className="outline-button" disabled={blocked || pending} onClick={() => void review(false)}>暂不保存</button>
-    </div> : <small>{outcome === 'confirmed' ? '偏好已更新' : outcome === 'dismissed' ? '未保存' : '此提议已结束。如需修改，请重新提出。'}</small>}
+      <button type="button" className="primary-button" disabled={blocked || pending} onClick={() => void review(true)}>{proposal.operation === 'forget_preferences' ? t("确认忘记") : t("确认保存偏好")}</button>
+      <button type="button" className="outline-button" disabled={blocked || pending} onClick={() => void review(false)}>{t("暂不保存")}</button>
+    </div> : <small>{outcome === 'confirmed' ? t("偏好已更新") : outcome === 'dismissed' ? t("未保存") : t("此提议已结束。如需修改，请重新提出。")}</small>}
   </section>
 }

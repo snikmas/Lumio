@@ -1,5 +1,6 @@
 'use client'
 
+import {t} from './language'
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react'
 import type {Workspace} from './use-workspace'
 import {api, json} from './workspace-api'
@@ -47,7 +48,7 @@ async function readCatalogue() {
   let offset = catalogue.next_offset
   while (offset != null) {
     const page = await api<Catalogue>(`/catalogue?limit=100&offset=${offset}`)
-    if (page.next_offset != null && page.next_offset <= offset) throw new Error('目录分页异常。')
+    if (page.next_offset != null && page.next_offset <= offset) throw new Error(t("目录分页异常。"))
     catalogue.entries.push(...page.entries)
     Object.assign(catalogue.preparation_by_id, page.preparation_by_id)
     offset = page.next_offset

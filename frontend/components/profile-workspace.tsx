@@ -1,5 +1,7 @@
 'use client'
 
+import {useNotice} from "../lib/use-notice"
+import {localizedLabels, t} from '../lib/language'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {useAcademicLabel} from '@/lib/academic-names'
 import type {Workspace} from '@/lib/use-workspace'
@@ -17,15 +19,15 @@ import {Heading} from './connected-workspace'
 import {DestinationPicker, IntakePicker, ProfileLookup} from './profile-controls'
 import styles from './profile-workspace.module.css'
 
-const labels: Record<keyof ProfileFields, string> = {
+const labels: Record<keyof ProfileFields, string> = localizedLabels({
   education: '教育背景', school: '就读或毕业学校', prior_major: '原专业',
   background: '相关经历与成绩', degree_goal: '目标学位', subject_goal: '意向专业',
   intended_subject: '意向专业', destinations: '意向国家或地区', destination_choices: '意向国家或地区',
   intake_goal: '预计入学时间', intake_choice: '预计入学时间',
   study_preferences: '学习偏好与个人目标', budget: '预算',
-}
-const degreeNames = {bachelor: '本科', master: '硕士', phd: '博士'}
-const budgetPeriods = {year: '每年', month: '每月', total: '整个课程'}
+})
+const degreeNames = localizedLabels({bachelor: '本科', master: '硕士', phd: '博士'})
+const budgetPeriods = localizedLabels({year: '每年', month: '每月', total: '整个课程'})
 const currencies = ['CNY', 'GBP', 'USD', 'EUR', 'SGD', 'AUD', 'CAD', 'NZD', 'HKD', 'JPY', 'KRW', 'CHF', 'SEK', 'NOK', 'DKK']
 
 function schoolOption(school: SchoolReference, query = '') {
@@ -34,8 +36,8 @@ function schoolOption(school: SchoolReference, query = '') {
   return {
     id: school.id,
     label: school.label,
-    detail: [school.location, school.type,
-      school.status === 'predecessor' ? '合并前院校' : '', formerName ? `曾用校名 ${formerName.label}` : '']
+    detail: [school.location.split(' · ').map(part => t(part)).join(' · '), t(school.type),
+      school.status === 'predecessor' ? t("合并前院校") : '', formerName ? t("曾用校名 {0}", t(formerName.label)) : '']
       .filter(Boolean).join(' · '),
   }
 }
@@ -45,7 +47,7 @@ function schoolOptions(query: string) {
 }
 
 function majorOptions(query: string) {
-  return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: `专业代码 ${major.source.code}`}))
+  return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: t("专业代码 {0}", major.source.code)}))
 }
 
 function savedFields(fields: ProfileFields, chinese: (value?: string | null) => string) {
@@ -66,9 +68,9 @@ function savedFields(fields: ProfileFields, chinese: (value?: string | null) => 
 export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void}) {
   const chinese = useAcademicLabel()
   const [editor, setEditor] = useState<Editor | null>(null)
-  const [readError, setReadError] = useState('')
-  const [notice, setNotice] = useState('')
-  const [errors, setErrors] = useState<ProfileErrors>({})
+  const [readError, setReadError] = useNotice()
+  const [notice, setNotice] = useNotice()
+  const [reportedErrors, setErrors] = useState<ProfileErrors>({})
   const [reloading, setReloading] = useState(false)
   const saving = useRef(false)
   const manualReload = useRef(false)
@@ -124,12 +126,12 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
   function adopt(keepDraft: boolean) {
     setEditor(previous => previous && adoptProfile(previous, keepDraft))
     setErrors({})
-    setNotice(keepDraft ? '已保留你的修改并合并其他最新资料。请核对后保存。' : '已采用最新资料。')
+    setNotice(keepDraft ? "已保留你的修改并合并其他最新资料。请核对后保存。" : "已采用最新资料。")
   }
 
   async function reset() {
     if (manualReload.current || saving.current) return
-    if (dirty && !window.confirm('放弃本次未保存的修改并重新读取资料？')) return
+    if (dirty && !window.confirm(t("放弃本次未保存的修改并重新读取资料？"))) return
     manualReload.current = true
     setReloading(true)
     setNotice('')
@@ -162,7 +164,7 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
         const profile = await api<ProfileData>('/profile', json(body, 'PUT'))
         if (mounted.current) {
           setEditor(previous => confirmSavedProfile(previous, profile))
-          setNotice('资料已保存。已有申请不会自动改写。')
+          setNotice("资料已保存。已有申请不会自动改写。")
         }
       } catch (failure) {
         if (failure instanceof ApiError && failure.code === 'profile_conflict' && mounted.current) await load()
@@ -175,6 +177,8 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
 
   const profile = editor?.profile
   const fields = editor?.draft
+  const currentErrors = fields ? validateProfileDraft(fields) : {}
+  const errors = Object.fromEntries(Object.keys(reportedErrors).map(key => [key, currentErrors[key as keyof ProfileErrors]]))
   const external = editor?.external
   const blocked = w.busy || w.uncertain || reloading
   const inputsBlocked = saving.current || w.uncertain || reloading
@@ -188,78 +192,78 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
   const selectedMajor = priorMajorId ? findPriorMajor(priorMajorId) : undefined
 
   return <div className={`page-content profile-content ${styles.profile}`}>
-    <Heading title="我的资料" description="记录你的背景与学习方向。所有字段均为选填。"/>
-    {external && <section className="connection-notice" aria-label="资料更新冲突">
-      <p role="status">助手或其他窗口已更新已保存资料。你的未保存修改仍保留，请核对后再保存。</p>
-      <details><summary>查看最新保存的资料</summary><dl className={styles.changedFields}>
+    <Heading title={t("我的资料")} description={t("记录你的背景与学习方向。所有字段均为选填。")}/>
+    {external && <section className="connection-notice" aria-label={t("资料更新冲突")}>
+      <p role="status">{t("助手或其他窗口已更新已保存资料。你的未保存修改仍保留，请核对后再保存。")}</p>
+      <details><summary>{t("查看最新保存的资料")}</summary><dl className={styles.changedFields}>
         {savedFields(external.fields, chinese).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl></details>
       <div className="action-row">
-        <button className="outline-button" disabled={blocked} onClick={() => adopt(false)}>采用最新资料，替换未保存修改</button>
-        <button className="outline-button" disabled={blocked} onClick={() => adopt(true)}>保留我的修改并核对最新资料</button>
+        <button className="outline-button" disabled={blocked} onClick={() => adopt(false)}>{t("采用最新资料，替换未保存修改")}</button>
+        <button className="outline-button" disabled={blocked} onClick={() => adopt(true)}>{t("保留我的修改并核对最新资料")}</button>
       </div>
     </section>}
-    {readError && <div role="alert" className="connection-notice">{readError} <button className="outline-button" disabled={blocked} onClick={() => void load()}>重新读取资料</button></div>}
-    {!profile && !readError && <p role="status">正在读取资料…</p>}
+    {readError && <div role="alert" className="connection-notice">{readError} <button className="outline-button" disabled={blocked} onClick={() => void load()}>{t("重新读取资料")}</button></div>}
+    {!profile && !readError && <p role="status">{t("正在读取资料…")}</p>}
     {profile && fields && <>
       <form className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
         <div className={styles.saveBar}>
           <div className={`action-row ${styles.actions}`}>
-            <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>确认并保存资料</button>
-            <button type="button" className="outline-button" disabled={blocked} onClick={() => void reset()}>重新读取已保存版本</button>
-            <span role="status">{reloading ? '正在读取已保存资料…' : external ? '资料有更新，请先核对上方的最新资料' : notice || (dirty ? '有未保存的修改' : '所有修改已保存')}</span>
+            <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>{t("确认并保存资料")}</button>
+            <button type="button" className="outline-button" disabled={blocked} onClick={() => void reset()}>{t("重新读取已保存版本")}</button>
+            <span role="status">{reloading ? t("正在读取已保存资料…") : external ? t("资料有更新，请先核对上方的最新资料") : notice || (dirty ? t("有未保存的修改") : t("所有修改已保存"))}</span>
           </div>
-          <p className={styles.help}>保存即确认这份资料。在申请中预览并确认后，才会用于该申请。</p>
+          <p className={styles.help}>{t("保存即确认这份资料。在申请中预览并确认后，才会用于该申请。")}</p>
         </div>
         <fieldset disabled={inputsBlocked}>
-          <legend>我的教育经历</legend>
+          <legend>{t("我的教育经历")}</legend>
           <div className={styles.grid}>
             <ProfileLookup label={labels.school} value={fields.school} search={schoolOptions} suggestions={schoolSuggestions}
-              placeholder="搜索学校名称或简称" selectedDetail={selectedSchool ? schoolOption(selectedSchool).detail : undefined}
-              manualLabel="手动保留校名" error={errors.school} onChange={value => edit('school', value)}/>
+              placeholder={t("搜索学校名称或简称")} selectedDetail={selectedSchool ? schoolOption(selectedSchool).detail : undefined}
+              manualLabel={t("手动保留校名")} error={errors.school} onChange={value => edit('school', value)}/>
             <ProfileLookup label={labels.prior_major} value={fields.prior_major} search={majorOptions}
-              placeholder="搜索中国本科专业名称或代码" selectedDetail={selectedMajor ? `专业代码 ${selectedMajor.source.code}` : undefined}
-              manualLabel="手动保留原专业" error={errors.prior_major} onChange={value => edit('prior_major', value)}/>
-            <small className={styles.wide}><a href="/profile-reference-sources.txt" target="_blank" rel="noopener noreferrer">参考数据来源</a></small>
+              placeholder={t("搜索中国本科专业名称或代码")} selectedDetail={selectedMajor ? t("专业代码 {0}", selectedMajor.source.code) : undefined}
+              manualLabel={t("手动保留原专业")} error={errors.prior_major} onChange={value => edit('prior_major', value)}/>
+            <small className={styles.wide}><a href="/profile-reference-sources.txt" target="_blank" rel="noopener noreferrer">{t("参考数据来源")}</a></small>
             <div className={styles.wide}>
               <label>{labels.education}
                 <textarea value={fields.education} rows={3} maxLength={4000} aria-describedby="profile-education-help"
                   onChange={event => edit('education', event.target.value)}/>
               </label>
-              <small id="profile-education-help" className={styles.help}>例如：目前本科大三，预计 2028 年 6 月毕业；也可补充交换或其他学习经历。</small>
+              <small id="profile-education-help" className={styles.help}>{t("例如：目前本科大三，预计 2028 年 6 月毕业；也可补充交换或其他学习经历。")}</small>
             </div>
             <div className={styles.wide}>
               <label>{labels.background}
                 <textarea value={fields.background} rows={3} maxLength={4000} aria-describedby="profile-background-help"
                   onChange={event => edit('background', event.target.value)}/>
               </label>
-              <small id="profile-background-help" className={styles.help}>例如：GPA 3.6/4.0、雅思 7.0，以及相关课程、项目、科研或实习。成绩请注明满分或评分标准。</small>
+              <small id="profile-background-help" className={styles.help}>{t("例如：GPA 3.6/4.0、雅思 7.0，以及相关课程、项目、科研或实习。成绩请注明满分或评分标准。")}</small>
             </div>
           </div>
         </fieldset>
         <fieldset disabled={inputsBlocked}>
-          <legend>我的申请意向</legend>
+          <legend>{t("我的申请意向")}</legend>
           <div className={styles.grid}>
             <label>{labels.degree_goal}
               <select value={fields.degree_goal ?? ''} onChange={event => edit('degree_goal', event.target.value as ProfileFields['degree_goal'] || null)}>
-                <option value="">尚未确定</option>
+                <option value="">{t("尚未确定")}</option>
                 {Object.entries(degreeNames).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
               </select>
             </label>
             <div>
               <ProfileLookup label={labels.intended_subject} value={fields.intended_subject} search={searchIntendedSubjects}
-                placeholder="搜索学习方向或保留自己的描述"
-                manualLabel="手动保留意向专业" error={errors.intended_subject} onChange={value => updateDraft({
+                placeholder={t("搜索学习方向或保留自己的描述")}
+                manualLabel={t("手动保留意向专业")} error={errors.intended_subject} onChange={value => updateDraft({
                   intended_subject: value,
                   subject_goal: value.selected?.label ??
                     (profile.fields.intended_subject || fields.intended_subject.selected ? '' : fields.subject_goal),
                 })}/>
               {originalSubject && !fields.intended_subject.selected && <div className={styles.legacy}>
-                <small>已保存的意向专业 · {originalSubject}</small>
+                <small>{t("已保存的意向专业 ·")} {originalSubject}</small>
                 <div className="action-row">
-                  <button type="button" className="outline-button" onClick={() => edit('intended_subject', {query: originalSubject, selected: null})}>查找此专业</button>
+                  <button type="button" className="outline-button" onClick={() => edit('intended_subject', {query: originalSubject, selected: null})}>{t("查找此专业")}</button>
                   <button type="button" className="outline-button" onClick={() =>
-                    updateDraft({subject_goal: '', intended_subject: emptyReference})}>清除原有意向专业</button>
+                    updateDraft({subject_goal: '', intended_subject: emptyReference})}>{t("清除原有意向专业")}</button>
                 </div>
               </div>}
             </div>
@@ -272,8 +276,8 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
               })}
                 error={errors.intake_choice}/>
               {originalIntake && !fields.intake_choice.kind && <div className={styles.legacy}>
-                <small>已保存的入学时间 · {originalIntake}</small>
-                <button type="button" className="outline-button" onClick={() => edit('intake_goal', '')}>清除原有入学时间</button>
+                <small>{t("已保存的入学时间 ·")} {originalIntake}</small>
+                <button type="button" className="outline-button" onClick={() => edit('intake_goal', '')}>{t("清除原有入学时间")}</button>
               </div>}
             </div>
             <div className={styles.wide}>
@@ -281,16 +285,16 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
                 <textarea value={fields.study_preferences} rows={3} maxLength={4000} aria-describedby="profile-preferences-help"
                   onChange={event => edit('study_preferences', event.target.value)}/>
               </label>
-              <small id="profile-preferences-help" className={styles.help}>例如：偏好英语授课、实践课程或研究方向；毕业后希望从事什么工作，也可写下尚在考虑的问题。</small>
+              <small id="profile-preferences-help" className={styles.help}>{t("例如：偏好英语授课、实践课程或研究方向；毕业后希望从事什么工作，也可写下尚在考虑的问题。")}</small>
             </div>
           </div>
         </fieldset>
         <fieldset disabled={inputsBlocked}>
-          <legend>预算（选填）</legend>
+          <legend>{t("预算（选填）")}</legend>
           <label className={styles.budgetToggle}>
             <input type="checkbox" checked={fields.budget !== null} onChange={event => edit('budget',
               event.target.checked ? {amount: '', currency: 'CNY', period: 'year'} : null)}/>
-            记录预算
+            {t("记录预算")}
           </label>
           {fields.budget && <BudgetFields budget={fields.budget} onChange={value => edit('budget', value)}/>}
         </fieldset>
@@ -307,18 +311,18 @@ function BudgetFields({budget, onChange}: {
   onChange: (value: NonNullable<ProfileFields['budget']>) => void
 }) {
   return <div className={styles.grid}>
-    <label>预算金额<input type="number" min="0.01" max="1000000000" step="0.01" required value={budget.amount}
+    <label>{t("预算金额")}<input type="number" min="0.01" max="1000000000" step="0.01" required value={budget.amount}
       onChange={event => onChange({...budget, amount: event.target.value})}/></label>
-    <label>币种<select value={budget.currency} onChange={event => onChange({...budget, currency: event.target.value})}>
+    <label>{t("币种")}<select value={budget.currency} onChange={event => onChange({...budget, currency: event.target.value})}>
       {[...new Set([...currencies, budget.currency])].map(currency => <option key={currency}>{currency}</option>)}
     </select></label>
-    <label>预算周期<select value={budget.period} onChange={event => onChange({...budget, period: event.target.value})}>
+    <label>{t("预算周期")}<select value={budget.period} onChange={event => onChange({...budget, period: event.target.value})}>
       {Object.entries(budgetPeriods).map(([period, label]) => <option key={period} value={period}>{label}</option>)}
     </select></label>
   </div>
 }
 
-const documentKinds = {other: '其他', transcript: '成绩单', language_test: '语言成绩', cv: '简历', statement: '个人陈述'}
+const documentKinds = localizedLabels({other: '其他', transcript: '成绩单', language_test: '语言成绩', cv: '简历', statement: '个人陈述'})
 
 function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onProfile}: {
   workspace: Workspace; profile: ProfileData; reloading: boolean
@@ -328,7 +332,7 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
   const [file, setFile] = useState<File | null>(null)
   const [kind, setKind] = useState('other')
   const [chosen, setChosen] = useState('')
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useNotice()
   const [stored, setStored] = useState<Document | null>(null)
   const [conflictVersion, setConflictVersion] = useState<number | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -351,7 +355,7 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
     setConflictVersion(null)
     if (uploaded) setStored(null)
     setChosen('')
-    setNotice(uploaded ? '原件已保存到文档库并关联资料。' : '已关联同一份本地原件。')
+    setNotice(uploaded ? "原件已保存到文档库并关联资料。" : "已关联同一份本地原件。")
   }
 
   async function upload() {
@@ -382,32 +386,32 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
   }
 
   return <section className={`profile-documents ${styles.documents}`}>
-    <h2>关联资料原件</h2>
-    <p>上传的原件会保存在文档库并关联到资料。目前不会自动填写上方表单，请手动填写需要使用的信息。</p>
+    <h2>{t("关联资料原件")}</h2>
+    <p>{t("上传的原件会保存在文档库并关联到资料。目前不会自动填写上方表单，请手动填写需要使用的信息。")}</p>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void upload()}}>
-      <label>上传原件（最多 20 MiB）
+      <label>{t("上传原件（最多 20 MiB）")}
         <input ref={fileRef} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked || Boolean(stored)}
           onChange={event => setFile(event.target.files?.[0] ?? null)}/>
       </label>
-      <label>文档类型<select value={kind} disabled={blocked || Boolean(stored)} onChange={event => setKind(event.target.value)}>
+      <label>{t("文档类型")}<select value={kind} disabled={blocked || Boolean(stored)} onChange={event => setKind(event.target.value)}>
         {Object.entries(documentKinds).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
       </select></label>
-      {stored && <p role="status">「{stored.display_name || stored.filename}」原件已保存在文档库。</p>}
+      {stored && <p role="status">「{stored.display_name || stored.filename}{t("」原件已保存在文档库。")}</p>}
       <button className="primary-button" disabled={(!file && !stored) || blocked || needsRefresh}>
-        {stored ? '重试关联此原件' : '上传并关联资料'}
+        {stored ? t("重试关联此原件") : t("上传并关联资料")}
       </button>
       {stored && <button type="button" className="outline-button" disabled={blocked} onClick={() => {
-        setNotice('原件已保留在文档库。')
+        setNotice("原件已保留在文档库。")
         setStored(null)
         setConflictVersion(null)
-      }}>稍后关联</button>}
+      }}>{t("稍后关联")}</button>}
     </form>
     {conflictVersion !== null && <div className="connection-notice">
-      <p role="status">{needsRefresh ? '已保存的资料有更新。请读取最新版本后再关联。'
-        : `已读取最新资料（版本 ${profile.version}）。请核对后重试关联。`}</p>
+      <p role="status">{needsRefresh ? t("已保存的资料有更新。请读取最新版本后再关联。")
+        : t("已读取最新资料（版本 {0}）。请核对后重试关联。", profile.version)}</p>
       {needsRefresh ? <button type="button" className="outline-button" disabled={blocked}
-        onClick={() => void reloadProfile()}>读取最新资料以关联原件</button>
-        : <details><summary>核对最新资料</summary><dl className={styles.changedFields}>
+        onClick={() => void reloadProfile()}>{t("读取最新资料以关联原件")}</button>
+        : <details><summary>{t("核对最新资料")}</summary><dl className={styles.changedFields}>
           {savedFields(profile.fields, chinese).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl></details>}
     </div>}
@@ -419,35 +423,35 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
       setNotice('')
       void w.execute(() => link(document, actionId, profile.version, false))
     }}>
-      <label>从文档库选择已有原件<select value={chosen} disabled={blocked || Boolean(stored)} onChange={event => setChosen(event.target.value)}>
-        <option value="">选择原件</option>
+      <label>{t("从文档库选择已有原件")}<select value={chosen} disabled={blocked || Boolean(stored)} onChange={event => setChosen(event.target.value)}>
+        <option value="">{t("选择原件")}</option>
         {w.documents.filter(document => !linked.has(document.document_id)).map(document => <option key={document.document_id} value={document.document_id}>
-          {document.filename} · 版本 {document.version}
+          {document.filename} {t("· 版本")} {document.version}
         </option>)}
       </select></label>
-      <button className="outline-button" disabled={!chosen || blocked || Boolean(stored) || needsRefresh || linked.has(chosen)}>关联已有原件</button>
+      <button className="outline-button" disabled={!chosen || blocked || Boolean(stored) || needsRefresh || linked.has(chosen)}>{t("关联已有原件")}</button>
     </form>
     {notice && <p role="status" className="success-notice">{notice}</p>}
     {profile.documents.length ? <ul className="profile-document-list">{profile.documents.map(document => <li key={document.document_id}>
-      <a href={`/api/documents/${document.document_id}/download`}>{document.filename}</a><span>版本 {document.version} · 本地原件</span>
-    </li>)}</ul> : <p className="section-description">尚未关联资料原件。</p>}
+      <a href={`/api/documents/${document.document_id}/download`}>{document.filename}</a><span>{t("版本")} {document.version} {t("· 本地原件")}</span>
+    </li>)}</ul> : <p className="section-description">{t("尚未关联资料原件。")}</p>}
   </section>
 }
 
 type SnapshotPreview={target_id?:string;expected_profile_version:number; expected_application_version:number; changes:{key:string;previous:unknown;proposed:unknown;status:string}[]; warnings:string[];profile:{documents:Document[]}}
 export function ProfileSnapshot({workspace:w}:{workspace:Workspace}) {
-  const [preview,setPreview]=useState<SnapshotPreview|null>(null),[error,setError]=useState(''),[done,setDone]=useState(false)
+  const [preview,setPreview]=useState<SnapshotPreview|null>(null),[error,setError]=useNotice(),[done,setDone]=useState(false)
   const identity=useRef({id:w.applicationId,version:w.detail?.application.version});identity.current={id:w.applicationId,version:w.detail?.application.version}
   const request=useRef(0)
   useEffect(()=>{request.current++;setPreview(null);setError('');setDone(false);return()=>{request.current++}},[w.applicationId,w.detail?.application.version])
   async function review(){if(!w.detail)return;const id=w.detail.application.application_id,version=w.detail.application.version,sequence=++request.current;try{const result=await api<SnapshotPreview>(`/applications/${id}/profile-snapshot`);if(sequence!==request.current||identity.current.id!==id||identity.current.version!==version)return;setPreview({...result,target_id:id});setError('')}catch(e){if(sequence===request.current)setError((e as Error).message)}}
   async function apply(){if(!w.detail||!preview||preview.target_id!==w.detail.application.application_id||preview.expected_application_version!==w.detail.application.version)return;const id=preview.target_id,body={action_id:crypto.randomUUID(),expected_profile_version:preview.expected_profile_version,expected_application_version:preview.expected_application_version,confirmed:true};await w.execute(async()=>{await api(`/applications/${id}/profile-snapshot`,json(body));setPreview(null);setDone(true)})}
-  return <section className="profile-snapshot"><h2>使用已确认的个人资料</h2><p>先预览将用于本申请的资料，核对后再确认。以后修改个人资料不会自动改写本申请。</p><button className="outline-button" disabled={w.busy||w.uncertain} onClick={()=>void review()}>预览将用于本申请的资料</button>{error&&<p role="alert">{error}</p>}{done&&<p role="status">这些资料已用于当前申请。</p>}{preview&&<div className="snapshot-review"><p>资料版本 {preview.expected_profile_version} · 申请版本 {preview.expected_application_version}</p><h3>将使用的个人资料</h3><dl className="snapshot-fields">{preview.changes.map(c=><div key={c.key}><dt>{labels[c.key.replace(/^profile\./, '') as keyof ProfileFields] || c.key}</dt><dd>已保存：{formatValue(c.previous)}</dd><dd>将使用：{formatValue(c.proposed)}</dd><dd>{c.status==='unchanged'?'无变化':'请核对变更'}</dd></div>)}</dl><h3>将关联的资料原件</h3>{preview.profile.documents.length?<ul>{preview.profile.documents.map(doc=><li key={doc.document_id}>{doc.filename} · 版本 {doc.version} · {w.detail?.documents.some(d=>d.document_id===doc.document_id)?'已关联到本申请':'确认后新增关联'}</li>)}</ul>:<p>这份资料没有关联原件。</p>}{preview.warnings.map((text,i)=><p className="connection-notice" key={i}>{text}</p>)}<p>这里只使用你已确认的资料。是否符合录取条件、材料是否齐全，仍需逐项核对。</p><button className="primary-button" disabled={w.busy||w.uncertain} onClick={()=>void apply()}>确认使用这些资料</button><button className="outline-button" onClick={()=>setPreview(null)}>取消</button></div>}</section>
+  return <section className="profile-snapshot"><h2>{t("使用已确认的个人资料")}</h2><p>{t("先预览将用于本申请的资料，核对后再确认。以后修改个人资料不会自动改写本申请。")}</p><button className="outline-button" disabled={w.busy||w.uncertain} onClick={()=>void review()}>{t("预览将用于本申请的资料")}</button>{error&&<p role="alert">{error}</p>}{done&&<p role="status">{t("这些资料已用于当前申请。")}</p>}{preview&&<div className="snapshot-review"><p>{t("资料版本")} {preview.expected_profile_version} {t("· 申请版本")} {preview.expected_application_version}</p><h3>{t("将使用的个人资料")}</h3><dl className="snapshot-fields">{preview.changes.map(c=><div key={c.key}><dt>{labels[c.key.replace(/^profile\./, '') as keyof ProfileFields] || c.key}</dt><dd>{t("已保存：")}{formatValue(c.previous)}</dd><dd>{t("将使用：")}{formatValue(c.proposed)}</dd><dd>{c.status==='unchanged'?t("无变化"):t("请核对变更")}</dd></div>)}</dl><h3>{t("将关联的资料原件")}</h3>{preview.profile.documents.length?<ul>{preview.profile.documents.map(doc=><li key={doc.document_id}>{doc.filename} {t("· 版本")} {doc.version} · {w.detail?.documents.some(d=>d.document_id===doc.document_id)?t("已关联到本申请"):t("确认后新增关联")}</li>)}</ul>:<p>{t("这份资料没有关联原件。")}</p>}{preview.warnings.map((text,i)=><p className="connection-notice" key={i}>{text}</p>)}<p>{t("这里只使用你已确认的资料。是否符合录取条件、材料是否齐全，仍需逐项核对。")}</p><button className="primary-button" disabled={w.busy||w.uncertain} onClick={()=>void apply()}>{t("确认使用这些资料")}</button><button className="outline-button" onClick={()=>setPreview(null)}>{t("取消")}</button></div>}</section>
 }
 
 function formatValue(value: unknown): string {
-  if (value === null || value === undefined || value === '') return '未填写'
-  if (Array.isArray(value)) return value.join('、') || '未填写'
+  if (value === null || value === undefined || value === '') return t("未填写")
+  if (Array.isArray(value)) return value.join('、') || t("未填写")
   if (typeof value === 'object') {
     const budget = value as NonNullable<ProfileFields['budget']>
     return `${budget.amount} ${budget.currency} ${budgetPeriods[budget.period as keyof typeof budgetPeriods]}`

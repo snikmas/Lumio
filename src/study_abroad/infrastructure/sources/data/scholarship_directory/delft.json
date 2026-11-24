@@ -10,6 +10,16 @@
       "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/scholarships-from-other-providers",
       "coverage": "complete",
       "note": "All two named external scholarship schemes on linked additional-provider page; external eligibility must be checked."
+    },
+    {
+      "url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information",
+      "coverage": "partial",
+      "note": "Official current grant-information page verifies Erasmus+ study grant and explicitly named inclusion/green-travel top-ups. These are funding components for outgoing mobility, not additional independent incoming-degree scholarships."
+    },
+    {
+      "url": "https://www.tudelft.nl/en/student/a-be-student-portal/education/student-exchange/faq",
+      "coverage": "partial",
+      "note": "Architecture and Built Environment exchange FAQ explicitly names STIR as an available grant for exchanges outside Europe."
     }
   ],
   "awards": [
@@ -29,9 +39,34 @@
       "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships"
     },
     {
+      "title": "Erasmus+ Green Travel top-up",
+      "url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information",
+      "source_url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information"
+    },
+    {
+      "title": "Erasmus+ Inclusion Top-Up for financial need",
+      "url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information",
+      "source_url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information"
+    },
+    {
+      "title": "Erasmus+ Inclusion Top-Up for health barriers",
+      "url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information",
+      "source_url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information"
+    },
+    {
+      "title": "Erasmus+ study grant",
+      "url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information",
+      "source_url": "https://www.tudelft.nl/studenten/mijn-studie-ik/onderwijs/study-abroad/orientation/financial-support/erasmus-study/grant-information"
+    },
+    {
       "title": "Justus & Louise van Effen Excellence Scholarship",
       "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships",
       "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships"
+    },
+    {
+      "title": "STIR grant",
+      "url": "https://www.tudelft.nl/en/student/a-be-student-portal/education/student-exchange/faq",
+      "source_url": "https://www.tudelft.nl/en/student/a-be-student-portal/education/student-exchange/faq"
     }
   ],
   "checked_on": "2026-11-24"

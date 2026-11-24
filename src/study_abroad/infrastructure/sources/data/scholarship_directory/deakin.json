@@ -9,19 +9,119 @@
     {
       "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/find-a-scholarship",
       "coverage": "blocked",
-      "note": "Direct page and sitemap requests returned 403. Official web snapshot shows JavaScript filter controls but no result records. Guide linked from finder lists only three key schemes, not full donor catalogue. Finder remains blocked for enumeration."
+      "note": "Ordinary unmodified Chromium navigation returned Cloudflare security-verification HTTP 403. No access-control bypass was attempted. Public finder result enumeration remains blocked."
     },
     {
       "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/supporting-documents",
       "coverage": "partial",
       "note": "Official supporting-documents page explicitly names Sanctuary scheme."
+    },
+    {
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "coverage": "complete",
+      "note": "Full separately published External scholarships page read in official web snapshot. Retained named government and industry grants/scholarships; excluded employment-based teaching pathways, generic provider headings and degree names. These are university-listed external schemes, not all university-administered scholarships, and some published titles retain old years; current availability is not inferred."
+    },
+    {
+      "url": "https://www.deakin.edu.au/international-students/international-student-scholarships",
+      "coverage": "complete",
+      "note": "Named scholarship/bursary cards and Australia Awards section read in official international page snapshot. Alumni discount excluded as a fee concession; already-collected Chancellor scheme excluded by normalized title."
     }
   ],
   "awards": [
     {
+      "title": "2026 Digital Accessibility Scholarship | Australian Web Experts",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "2026 Early Childhood Education and Care Scholarship Program Round 2",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Australia Awards Scholarships",
+      "url": "https://www.deakin.edu.au/international-students/international-student-scholarships",
+      "source_url": "https://www.deakin.edu.au/international-students/international-student-scholarships"
+    },
+    {
+      "title": "Australian Energy Producers Education Scholarship Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Australian Property Research and Education Fund Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Australian Rotary Health Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Australian Seniors Aged Care Futures Grant",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Australian Submarine Scholarship Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Banyan Next Generation Healers Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Bendigo and Adelaide Banks Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "BOC Sciences Chemistry Scholarship Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "BusCharter Bria Joyce Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Commonwealth teaching scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Creative BioMart Scholarship Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Cubic Promote Community Participation Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
       "title": "Dawn Wade Foundation Scholarship",
       "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Deakin College Foundation Pathways Scholarship",
+      "url": "https://www.deakin.edu.au/international-students/international-student-scholarships",
+      "source_url": "https://www.deakin.edu.au/international-students/international-student-scholarships"
+    },
+    {
+      "title": "Deakin International 20% Merit Scholarship",
+      "url": "https://www.deakin.edu.au/international-students/international-student-scholarships",
+      "source_url": "https://www.deakin.edu.au/international-students/international-student-scholarships"
+    },
+    {
+      "title": "Deakin International Scholarship for Excellence",
+      "url": "https://www.deakin.edu.au/international-students/international-student-scholarships",
+      "source_url": "https://www.deakin.edu.au/international-students/international-student-scholarships"
     },
     {
       "title": "Deakin Sanctuary Scholarship",
@@ -32,6 +132,11 @@
       "title": "Deakin Scholarship for Excellence",
       "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Deakin Southeast Asia Priority Bursary",
+      "url": "https://www.deakin.edu.au/international-students/international-student-scholarships",
+      "source_url": "https://www.deakin.edu.au/international-students/international-student-scholarships"
     },
     {
       "title": "Deakin Student Support Scholarship",
@@ -49,9 +154,84 @@
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
     },
     {
+      "title": "Dr Eddy Dona Plastic Surgeon Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Early childhood teaching scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Elevate: Boosting diversity in STEM Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
       "title": "Fulbright Australia scholarships",
       "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Gardiner Foundation Tertiary Scholarship Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Golden Key International Honours Society Scholarships and Awards",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Graduate Women Victoria Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Healthcare Education Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Inclusive education teaching scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Jade Finance 2026 Academic Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "John Monash Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Kids+ Allied Health Tertiary Education Scholarship Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Learning Beyond Borders Scholarship 2024",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "LK Law Scholarship Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "National Library of Australia Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Neville Bonner Memorial Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
     },
     {
       "title": "NHMRC postgraduate scholarships",
@@ -59,9 +239,79 @@
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
     },
     {
+      "title": "NSW Health Nursing and Midwifery Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Pinnacle Foundation scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Pre-Service Teacher Placement Grants Program",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Real Futures Grant",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
       "title": "Research Training Program Scholarship (RTP)",
       "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Royal Agricultural Society of NSW Foundation Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Rural and Regional Enterprise Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Rural Bank Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Rural Workforce Agency Victoria Grants",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Snow Season Central scholarship (Student Explorer Grant)",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Stand Like Stone Foundation Scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Stanford Advanced Materials College Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Teachers of STEM Initiative Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Tertiary Access Payment",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Tertiary Health Study Subsidy (THSS)",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
     },
     {
       "title": "The George Alexander Foundation Scholarship",
@@ -69,9 +319,39 @@
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
     },
     {
+      "title": "The Jade Finance Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "The Jon Hosking Research Award",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "The Rhodes Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
       "title": "Vice-Chancellor's Academic Excellence Scholarship",
       "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
       "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Vida Lahey Memorial Travelling Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Woman in IT Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
+    },
+    {
+      "title": "Youi Student Grant",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/external-scholarships"
     }
   ],
   "checked_on": "2026-11-24"

@@ -39,6 +39,7 @@ class ScholarshipSource(DomainModel):
 
 
 class ListedScholarship(DomainModel):
+    applicant_scope: Literal["domestic_only"] | None = None
     title: NonEmptyText
     url: HttpUrl
     source_url: HttpUrl

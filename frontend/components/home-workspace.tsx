@@ -1,5 +1,6 @@
 'use client'
 
+import {localizedLabels, t} from '../lib/language'
 import {intakeLabel} from '../lib/catalogue-display'
 import {OriginalAcademicNames, useAcademicLabel, useWorkflowLabel} from '@/lib/academic-names'
 import {useEffect, useState} from 'react'
@@ -21,12 +22,12 @@ const regions = [
 export type HomeDestinationSelection = {regionId: typeof regions[number]['id']; country: string}
 export const initialHomeDestinationSelection: HomeDestinationSelection = {regionId: 'europe', country: ''}
 
-const countryNames: Record<string,string> = {
+const countryNames: Record<string,string> = localizedLabels({
   'United Kingdom':'英国', Ireland:'爱尔兰', Netherlands:'荷兰', Germany:'德国',
   Switzerland:'瑞士', Italy:'意大利', Sweden:'瑞典', Finland:'芬兰', 'United States':'美国',
   Canada:'加拿大', 'Hong Kong':'中国香港', Singapore:'新加坡', Japan:'日本', Australia:'澳大利亚',
   'New Zealand':'新西兰',
-}
+})
 
 const heroAvatars: Record<string,string> = {
   '/avatars/girl-02.png': '/avatars/girl-02-hero.webp',
@@ -76,7 +77,7 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
   const nextAction = detail?.status.next_action.description ?? application?.draft.next_action.description
   const researchJob = w.researchChatCurrent ? w.research.jobs.find(job=>job.workflow_id === task?.workflow_id && job.allowed_actions.includes('show')) : undefined
   const unfinishedResearch = task && !task.result_application_id
-  const recordsCaption = (count:number, empty:string, noun:string) => w.recordsReadError ? '记录暂未读到' : !w.recordsLoaded ? '正在读取记录…' : count ? `${count} ${noun}` : empty
+  const recordsCaption = (count:number, empty:string, noun:string) => w.recordsReadError ? t("记录暂未读到") : !w.recordsLoaded ? t("正在读取记录…") : count ? `${count} ${noun}` : empty
   const region = regions.find(item=>item.id === destinationSelection.regionId) ?? regions[0]
 
   function openDestination(country: string) {
@@ -89,34 +90,34 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
     countryCounts.set(university.country, (countryCounts.get(university.country) ?? 0) + 1)
   }
   const steps = [
-    {title:'找到方向', detail:'填写学位和入学季', open:()=>onNavigate('我的资料'), icon:UserRound},
-    {title:'探索与收藏', detail:savedError ? '收藏暂未读到' : savedCount === null ? '正在读取收藏…' : savedCount ? `${savedCount} 个已收藏条目` : '收藏想申请的项目', open:()=>openDestination(''), icon:Compass},
-    {title:'建立申请', detail:recordsCaption(w.applications.length,'核对项目与入学季','份已保存申请'), open:()=>onOpenApplication('records'), icon:GraduationCap},
-    {title:'整理材料', detail:recordsCaption(w.documents.length,'上传成绩单等原件','份本地原件'), open:()=>onNavigate('文档'), icon:Files},
-    {title:'核对下一步', detail:'查看还缺哪些材料', open:()=>onOpenApplication('plan',applicationId), icon:FileCheck2},
+    {title:t("找到方向"), detail:t("填写学位和入学季"), open:()=>onNavigate('我的资料'), icon:UserRound},
+    {title:t("探索与收藏"), detail:savedError ? t("收藏暂未读到") : savedCount === null ? t("正在读取收藏…") : savedCount ? t("{0} 个已收藏条目", savedCount) : t("收藏想申请的项目"), open:()=>openDestination(''), icon:Compass},
+    {title:t("建立申请"), detail:recordsCaption(w.applications.length,t("核对项目与入学季"),t("份已保存申请")), open:()=>onOpenApplication('records'), icon:GraduationCap},
+    {title:t("整理材料"), detail:recordsCaption(w.documents.length,t("上传成绩单等原件"),t("份本地原件")), open:()=>onNavigate('文档'), icon:Files},
+    {title:t("核对下一步"), detail:t("查看还缺哪些材料"), open:()=>onOpenApplication('plan',applicationId), icon:FileCheck2},
   ]
 
   return <div className="home-dashboard">
     <div className="dashboard content-wrap">
-      {(application || unfinishedResearch) && <section className="home-resume" aria-label="继续当前准备">
+      {(application || unfinishedResearch) && <section className="home-resume" aria-label={t("继续当前准备")}>
         {application && <div className="home-resume-item">
-          <div><span>继续你的申请</span><h2>{[chineseName(current?.institution), chineseName(current?.programme)].filter(Boolean).join(' · ')}</h2><p>{intakeLabel(current?.intake)}</p>
+          <div><span>{t("继续你的申请")}</span><h2>{[chineseName(current?.institution), chineseName(current?.programme)].filter(Boolean).join(' · ')}</h2><p>{intakeLabel(current?.intake)}</p>
             {nextAction && <p>{chineseName(applicationStatusText(nextAction))}</p>}
             <OriginalAcademicNames values={[current?.institution, current?.programme]}/></div>
-          <div className="action-row"><button className="primary-button" onClick={()=>onContinue(application.application_id)}>继续准备这份申请 <ArrowRight size={16}/></button>
-            <button className="outline-button" onClick={()=>onOpenApplication('plan',application.application_id)}>查看申请计划</button></div>
+          <div className="action-row"><button className="primary-button" onClick={()=>onContinue(application.application_id)}>{t("继续准备这份申请")} <ArrowRight size={16}/></button>
+            <button className="outline-button" onClick={()=>onOpenApplication('plan',application.application_id)}>{t("查看申请计划")}</button></div>
         </div>}
         {unfinishedResearch && <div className="home-resume-item">
-          <div><span>继续项目研究 · {preparationStateText(task.phase)}</span><h2>{workflowLabel(task.label)}</h2><p>查看已保存的进度，继续补充信息或核对研究结果。</p></div>
-          <button className="outline-button" onClick={()=>researchJob && onOpenResearch ? onOpenResearch(researchJob.job_id) : onContinue()}>继续这项研究 <ArrowRight size={16}/></button>
+          <div><span>{t("继续项目研究 ·")} {preparationStateText(task.phase)}</span><h2>{workflowLabel(task.label)}</h2><p>{t("查看已保存的进度，继续补充信息或核对研究结果。")}</p></div>
+          <button className="outline-button" onClick={()=>researchJob && onOpenResearch ? onOpenResearch(researchJob.job_id) : onContinue()}>{t("继续这项研究")} <ArrowRight size={16}/></button>
         </div>}
       </section>}
-      {w.recordsReadError && <div className="connection-notice" role="alert"><p>暂时无法读取最新申请和文档，已显示的记录可能不是最新版本。</p><button className="outline-button" onClick={()=>void w.refresh()}>重新读取申请和文档</button></div>}
+      {w.recordsReadError && <div className="connection-notice" role="alert"><p>{t("暂时无法读取最新申请和文档，已显示的记录可能不是最新版本。")}</p><button className="outline-button" onClick={()=>void w.refresh()}>{t("重新读取申请和文档")}</button></div>}
       <section className="home-hero">
         <div className="home-hero-copy">
-          <h1>想去哪所大学？</h1>
-          <p>逛逛校园，看看各校有哪些专业，再去官网核对入学要求。</p>
-          <button className="primary-button" onClick={()=>openDestination('')}>探索大学 <ArrowRight size={18}/></button>
+          <h1>{t("想去哪所大学？")}</h1>
+          <p>{t("逛逛校园，看看各校有哪些专业，再去官网核对入学要求。")}</p>
+          <button className="primary-button" onClick={()=>openDestination('')}>{t("探索大学")} <ArrowRight size={18}/></button>
         </div>
         <div className="home-hero-artwork" aria-hidden="true">
           <img src="/illustrations/campus-autumn-background.webp" width={1440} height={480} alt="" className="home-campus-art"/>
@@ -125,10 +126,10 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
       </section>
 
       <div className="home-maps">
-        <section className="journey-section" aria-label="申请旅程地图">
+        <section className="journey-section" aria-label={t("申请旅程地图")}>
           <div className="home-section-heading">
-            <div><h2>申请旅程</h2></div>
-            <button className="text-action" onClick={()=>onNavigate('收藏')}>我的收藏</button>
+            <div><h2>{t("申请旅程")}</h2></div>
+            <button className="text-action" onClick={()=>onNavigate('收藏')}>{t("我的收藏")}</button>
           </div>
           <div className="journey-landscape">
             <ol className="journey-stops" role="list">{steps.map(({title,detail,open,icon:Icon})=><li key={title}>
@@ -138,42 +139,42 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
               </button>
             </li>)}</ol>
           </div>
-          {savedError && <p role="alert">暂时无法读取收藏数量。<button className="text-action" onClick={()=>setAttempt(value=>value+1)}>重新读取收藏</button></p>}
+          {savedError && <p role="alert">{t("暂时无法读取收藏数量。")}<button className="text-action" onClick={()=>setAttempt(value=>value+1)}>{t("重新读取收藏")}</button></p>}
         </section>
 
-        <section className="destination-section" aria-label="留学目的地地图">
+        <section className="destination-section" aria-label={t("留学目的地地图")}>
           <div className="home-section-heading">
-            <div><h2>按目的地探索</h2><p aria-live="polite">{error ? '目录暂时未读到，请重新读取。' :
-              universities ? `收录 ${universities.length} 所大学，覆盖 ${countryCounts.size} 个国家与地区。` : '正在读取已覆盖目的地'}</p></div>
-            <button className="text-action" onClick={()=>openDestination('')}>浏览全部 <ArrowRight size={16}/></button>
+            <div><h2>{t("按目的地探索")}</h2><p aria-live="polite">{error ? t("目录暂时未读到，请重新读取。") :
+              universities ? t("收录 {0} 所大学，覆盖 {1} 个国家与地区。", universities.length, countryCounts.size) : t("正在读取已覆盖目的地")}</p></div>
+            <button className="text-action" onClick={()=>openDestination('')}>{t("浏览全部")} <ArrowRight size={16}/></button>
           </div>
-          {error && <button className="outline-button" onClick={()=>setAttempt(value=>value+1)}>重新读取目的地</button>}
+          {error && <button className="outline-button" onClick={()=>setAttempt(value=>value+1)}>{t("重新读取目的地")}</button>}
           <div className="destination-layout">
             <div className="destination-map">
               <div className="destination-map-window">
-                <img src="/illustrations/world-land.svg" width={1000} height={500} alt="世界陆地示意图"/>
-                <div className="destination-regions" role="group" aria-label="地区">
+                <img src="/illustrations/world-land.svg" width={1000} height={500} alt={t("世界陆地示意图")}/>
+                <div className="destination-regions" role="group" aria-label={t("地区")}>
                   {regions.map(item=>{
                     const count = item.countries.reduce((sum,country)=>sum + (countryCounts.get(country) ?? 0), 0)
-                    return <button key={item.id} className="map-region" style={{left:`${item.x}%`,top:`${item.y}%`}} onClick={()=>onDestinationSelectionChange({...destinationSelection, regionId:item.id})} aria-pressed={region.id === item.id} aria-label={`${item.label}，${error ? '大学数量暂不可用' : universities === null ? '正在读取大学数量' : `${count} 所已收录大学`}`}>
-                      <strong>{item.label}</strong><small>{error ? '待读取' : universities === null ? '读取中' : count}</small>
+                    return <button key={item.id} className="map-region" style={{left:`${item.x}%`,top:`${item.y}%`}} onClick={()=>onDestinationSelectionChange({...destinationSelection, regionId:item.id})} aria-pressed={region.id === item.id} aria-label={`${t(item.label)}，${error ? t("大学数量暂不可用") : universities === null ? t("正在读取大学数量") : t("{0} 所已收录大学", count)}`}>
+                      <strong>{t(item.label)}</strong><small>{error ? t("待读取") : universities === null ? t("读取中") : count}</small>
                     </button>
                   })}
                 </div>
               </div>
-              <small className="destination-map-note">区域示意</small>
+              <small className="destination-map-note">{t("区域示意")}</small>
             </div>
             <div className="destination-countries">
               <div className="destination-country-heading">
                 <img className="destination-guide" src={avatarSource(avatar,'portrait')} width={44} height={44} alt=""/>
-                <div><h3 aria-live="polite">{region.label}</h3><p>选一个目的地，查看当地大学。</p></div>
+                <div><h3 aria-live="polite">{t(region.label)}</h3><p>{t("选一个目的地，查看当地大学。")}</p></div>
               </div>
               <div className="destination-lists">{regions.map(item =>
                 <div key={item.id} className="destination-country-grid" inert={item.id !== region.id} aria-hidden={item.id !== region.id}>
                   {item.countries.map(country=>{
                     const count = countryCounts.get(country) ?? 0
                     return <button key={country} disabled={error || universities === null || !count} aria-current={destinationSelection.country === country ? 'true' : undefined} onClick={()=>openDestination(country)}>
-                      <span>{countryNames[country] || country}</span><small>{error ? '数量暂不可用' : universities === null ? '读取中' : `${count} 所大学`}</small>
+                      <span>{countryNames[country] || country}</span><small>{error ? t("数量暂不可用") : universities === null ? t("读取中") : t("{0} 所大学", count)}</small>
                     </button>
                   })}
                 </div>

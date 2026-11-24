@@ -75,6 +75,11 @@ test('University scholarships can be searched and opened with their source', opt
     await section.getByRole('searchbox').fill('28')
     assert.equal(await section.getByRole('link', {name: awards[27].title}).getAttribute('href'), awards[27].url)
     assert.equal(await section.getByRole('link', {name: '查看收录来源'}).count(), 1)
+    await page.getByRole('button', {name: 'Switch to English'}).click()
+    const english = page.getByRole('region', {name: 'Scholarship directory', exact: true})
+    assert.equal(await english.getByRole('searchbox', {name: 'Search this university’s scholarships'}).inputValue(), '28')
+    assert.equal(await english.getByRole('link', {name: awards[27].title}).getAttribute('href'), awards[27].url)
+    await page.getByRole('region', {name: 'Majors and degrees', exact: true}).waitFor()
   })
 })
 

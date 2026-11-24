@@ -1,5 +1,7 @@
 'use client'
 
+import {useNotice} from "../lib/use-notice"
+import {t} from '../lib/language'
 import {useEffect, useRef, useState} from 'react'
 import {ChevronDown, Cloud, Cpu, Laptop, LayoutPanelLeft, MessageSquare, RefreshCw, ShieldCheck} from 'lucide-react'
 import './workspace-settings.css'
@@ -21,12 +23,12 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   onOpenAssistant?: () => void
 }) {
   const [selectedRoute, setSelectedRoute] = useState(() => w.aiSettings?.route ?? '')
-  const [savedNotice, setSavedNotice] = useState('')
+  const [savedNotice, setSavedNotice] = useNotice()
   const editing = useRef(false)
   const currentChatId = useRef(w.chatId)
   currentChatId.current = w.chatId
   const [privacyReceipt, setPrivacyReceipt] = useState<{chatId: string; success: boolean} | null>(null)
-  const [browserNotice, setBrowserNotice] = useState('')
+  const [browserNotice, setBrowserNotice] = useNotice()
   useEffect(() => {
     // Polling may update the saved default while this form has an unsaved choice.
     if (!editing.current || selectedRoute === w.aiSettings?.route) {
@@ -37,7 +39,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
 
   const choices = w.aiSettings?.choices ?? []
   const selected = modelChoice(w.aiSettings, selectedRoute)
-  const providers = [...new Map(choices.map(choice => [choice.provider, choice.provider_label]))]
+  const providers = [...new Map(choices.map(choice => [choice.provider, t(choice.provider_label)]))]
   const chatRoute = w.chat?.route ?? w.chats.find(chat => chat.session_id === w.chatId)?.route
   const currentChoice = modelChoice(w.aiSettings, chatRoute)
   const blocked = w.busy || w.uncertain
@@ -53,7 +55,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
     setSavedNotice('')
     if (await w.saveAiSettings(selected.route, w.aiSettings.version)) {
       editing.current = false
-      setSavedNotice('默认模型已保存，仅用于新对话。')
+      setSavedNotice("默认模型已保存，仅用于新对话。")
     }
   }
 
@@ -73,66 +75,66 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
 
   return <div className="page-content settings-content">
     <header className="campus-heading settings-heading">
-      <h1>工作台设置</h1>
-      <p>设置默认模型、对话隐私和{ASSISTANT_NAME}的外观。</p>
+      <h1>{t("工作台设置")}</h1>
+      <p>{t("设置默认模型、对话隐私和{0}的外观。", t(ASSISTANT_NAME))}</p>
     </header>
 
     <div className="settings-grid">
       <section className="settings-section settings-models" aria-labelledby="settings-models">
         <div className="settings-title-row">
-          <h2 id="settings-models">模型与连接</h2>
-          <button className="settings-text-button" onClick={() => void w.refresh()} aria-label="刷新连接与记录"><RefreshCw aria-hidden="true"/>刷新连接</button>
+          <h2 id="settings-models">{t("模型与连接")}</h2>
+          <button className="settings-text-button" onClick={() => void w.refresh()} aria-label={t("刷新连接与记录")}><RefreshCw aria-hidden="true"/>{t("刷新连接")}</button>
         </div>
-        {!w.aiSettings ? <p role="status">{w.error ? '暂时无法读取模型设置。' : '正在读取模型设置…'}</p> : <>
+        {!w.aiSettings ? <p role="status">{w.error ? t("暂时无法读取模型设置。") : t("正在读取模型设置…")}</p> : <>
           <div className="settings-model-fields">
-            <label htmlFor="ai-model">新对话默认模型</label>
+            <label htmlFor="ai-model">{t("新对话默认模型")}</label>
             <span className="settings-select"><select id="ai-model" aria-describedby="model-scope" value={selected?.route ?? ''} disabled={blocked || !choices.some(choice => choice.selectable)} onChange={event => chooseRoute(event.target.value)}>
-              {!selected && <option value="" disabled>请选择模型</option>}
+              {!selected && <option value="" disabled>{t("请选择模型")}</option>}
               {providers.map(([provider, name]) => {
                 const models = choices.filter(choice => choice.provider === provider && (choice.selectable || choice.route === selectedRoute))
                 return models.length > 0 && <optgroup key={provider} label={name}>{models.map(choice =>
                   <option key={choice.route} value={choice.route} disabled={!choice.selectable}>
-                    {choice.model_label}{!choice.selectable && '（当前不可用）'}
+                    {t(choice.model_label)}{!choice.selectable && t("（当前不可用）")}
                   </option>)}</optgroup>
               })}
             </select><ChevronDown aria-hidden="true"/></span>
-            <p id="model-scope" className="settings-help">用于之后创建的对话。已有对话继续使用原模型。</p>
-            {selected?.reasoning === 'high' && <p className="settings-model-meta">推理强度 · {reasoningLabel(selected.reasoning)}（固定）</p>}
+            <p id="model-scope" className="settings-help">{t("用于之后创建的对话。已有对话继续使用原模型。")}</p>
+            {selected?.reasoning === 'high' && <p className="settings-model-meta">{t("推理强度 ·")} {reasoningLabel(selected.reasoning)}{t("（固定）")}</p>}
           </div>
           <div className="settings-save">
-            <button className="primary-button" disabled={blocked || !selected?.selectable || !defaultChanged} onClick={() => void saveDefault()}>保存默认模型</button>
-            {defaultChanged && <button className="settings-text-button" disabled={blocked} onClick={() => chooseRoute(w.aiSettings!.route)}>放弃更改</button>}
-            <span role="status">{savedNotice || (defaultChanged ? '有未保存的更改' : selected?.selectable ? '已是默认设置' : '')}</span>
+            <button className="primary-button" disabled={blocked || !selected?.selectable || !defaultChanged} onClick={() => void saveDefault()}>{t("保存默认模型")}</button>
+            {defaultChanged && <button className="settings-text-button" disabled={blocked} onClick={() => chooseRoute(w.aiSettings!.route)}>{t("放弃更改")}</button>}
+            <span role="status">{savedNotice || (defaultChanged ? t("有未保存的更改") : selected?.selectable ? t("已是默认设置") : '')}</span>
           </div>
           <div className="provider-list" role="group" aria-labelledby="provider-list-title">
-            <h3 id="provider-list-title">模型提供方</h3>
+            <h3 id="provider-list-title">{t("模型提供方")}</h3>
             {providers.map(([provider, name]) => {
               const models = choices.filter(choice => choice.provider === provider)
               const available = models.some(choice => choice.selectable)
               const local = provider === 'fixture'
               const Icon = local ? Laptop : provider === 'chatgpt-subscription' ? Cloud : Cpu
-              const mode = local ? '本机运行' : provider === 'chatgpt-subscription' ? '订阅账号 · Codex CLI' : 'API 服务'
+              const mode = local ? t("本机运行") : provider === 'chatgpt-subscription' ? t("订阅账号 · Codex CLI") : t("API 服务")
               return <details key={provider} className="provider-connection">
                 <summary>
                   <span className="provider-icon"><Icon aria-hidden="true"/></span>
                   <span className="provider-identity"><strong>{name}</strong><small>{mode}</small></span>
-                  <span className="connection-state" data-available={available}>{available ? '已配置' : '未配置'}</span>
+                  <span className="connection-state" data-available={available}>{available ? t("已配置") : t("未配置")}</span>
                   <ChevronDown className="provider-chevron" aria-hidden="true"/>
                 </summary>
                 <div className="provider-guidance">
-                  <p>{models.map(choice => choice.model_label).join('、')}</p>
-                  {[...new Set(models.map(choice => choice.reason))].map(reason => <p key={reason}>{reason}</p>)}
+                  <p>{models.map(choice => t(choice.model_label)).join(', ')}</p>
+                  {[...new Set(models.map(choice => choice.reason))].map(reason => <p key={reason}>{t(reason)}</p>)}
                 </div>
               </details>
             })}
           </div>
           {chatRoute && <div className="settings-chat" role="group" aria-labelledby="settings-current-chat">
             <div>
-              <strong id="settings-current-chat"><MessageSquare aria-hidden="true"/>当前对话</strong>
-              <p>{currentChoice ? `${currentChoice.provider_label} · ${currentChoice.model_label}` : chatRoute}{currentChoice?.reasoning === 'high' && ' · 推理强度高'}</p>
-              {currentChoice && <details className="settings-details"><summary>查看模型连接详情</summary><p>{chatRoute}</p></details>}
+              <strong id="settings-current-chat"><MessageSquare aria-hidden="true"/>{t("当前对话")}</strong>
+              <p>{currentChoice ? `${t(currentChoice.provider_label)} · ${t(currentChoice.model_label)}` : chatRoute}{currentChoice?.reasoning === 'high' && t(" · 推理强度高")}</p>
+              {currentChoice && <details className="settings-details"><summary>{t("查看模型连接详情")}</summary><p>{chatRoute}</p></details>}
             </div>
-            <button className="outline-button" disabled={blocked} onClick={() => void w.newChat()}>使用默认模型新建对话</button>
+            <button className="outline-button" disabled={blocked} onClick={() => void w.newChat()}>{t("使用默认模型新建对话")}</button>
           </div>}
         </>}
       </section>
@@ -140,53 +142,53 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       <section className="settings-section settings-appearance" aria-labelledby="settings-appearance">
         <div className="avatar-studio">
           <div className="avatar-studio-copy">
-            <h2 id="settings-appearance">助手外观</h2>
-            <p>{ASSISTANT_NAME}</p>
-            <span>{avatar.label}</span>
+            <h2 id="settings-appearance">{t("助手外观")}</h2>
+            <p>{t(ASSISTANT_NAME)}</p>
+            <span>{t(avatar.label)}</span>
           </div>
           <CompanionArt avatar={avatar.id} variant="welcome" className="studio-character"/>
         </div>
         <fieldset className="avatar-picker" aria-describedby="avatar-description">
-          <legend className="sr-only">助手形象</legend>
-          <p id="avatar-description">选择{ASSISTANT_NAME}的形象。立即应用，仅保存在此浏览器。</p>
+          <legend className="sr-only">{t("助手形象")}</legend>
+          <p id="avatar-description">{t("选择{0}的形象。立即应用，仅保存在此浏览器。", t(ASSISTANT_NAME))}</p>
           <div className="avatar-options">{ASSISTANT_AVATARS.map(option => <label className="avatar-option" key={option.id}>
             <input type="radio" name="assistant-avatar" value={option.id} checked={appearance.avatar === option.id} onChange={() => appearance.selectAvatar(option.id)}/>
             <CompanionArt avatar={option.id} variant="welcome" className="avatar-choice-art"/>
-            <span className="avatar-option-label">{option.label}</span>
-            <span className="avatar-option-badges">{option.id === DEFAULT_AVATAR && <span className="avatar-default-badge">默认</span>}{appearance.avatar === option.id && <span className="avatar-selected-badge">已选择</span>}</span>
+            <span className="avatar-option-label">{t(option.label)}</span>
+            <span className="avatar-option-badges">{option.id === DEFAULT_AVATAR && <span className="avatar-default-badge">{t("默认")}</span>}{appearance.avatar === option.id && <span className="avatar-selected-badge">{t("已选择")}</span>}</span>
           </label>)}</div>
           <div className="avatar-preference-footer">
-            {appearance.storageUnavailable && <p role="status">浏览器无法保存外观偏好；当前选择仅在本页有效。</p>}
-            <button className="outline-button" onClick={() => {appearance.selectAvatar(DEFAULT_AVATAR); setBrowserNotice('已恢复默认形象。')}}>恢复默认形象</button>
+            {appearance.storageUnavailable && <p role="status">{t("浏览器无法保存外观偏好；当前选择仅在本页有效。")}</p>}
+            <button className="outline-button" onClick={() => {appearance.selectAvatar(DEFAULT_AVATAR); setBrowserNotice("已恢复默认形象。")}}>{t("恢复默认形象")}</button>
           </div>
         </fieldset>
       </section>
 
       <section className="settings-section settings-privacy" aria-labelledby="settings-privacy">
-        <h2 id="settings-privacy"><ShieldCheck aria-hidden="true"/>对话隐私</h2>
-        <p>云端授权按对话管理。授权后才会发送消息、工具结果、已保存的申请偏好及已选择的申请任务信息。文档原件保留在本机。</p>
+        <h2 id="settings-privacy"><ShieldCheck aria-hidden="true"/>{t("对话隐私")}</h2>
+        <p>{t("云端授权按对话管理。授权后才会发送消息、工具结果、已保存的申请偏好及已选择的申请任务信息。文档原件保留在本机。")}</p>
         {w.chatId && (w.assistantMayHaveConsent || (chatRoute && chatRoute !== 'fixture')) ? <div className="privacy-permission">
           <div>
-            <strong>{w.chat?.title || w.chats.find(chat => chat.session_id === w.chatId)?.title || '当前对话'}</strong>
-            <span>当前对话：{w.assistantConsentRecorded ? '已允许云端处理' : w.assistantMayHaveConsent ? '正在核实授权状态' : '尚未允许云端处理'}</span>
-            {w.assistantConsentNeedsReview && <p className="privacy-note">继续发送前需再次确认授权。</p>}
+            <strong>{w.chat?.title || w.chats.find(chat => chat.session_id === w.chatId)?.title || t("当前对话")}</strong>
+            <span>{t("当前对话：")}{w.assistantConsentRecorded ? t("已允许云端处理") : w.assistantMayHaveConsent ? t("正在核实授权状态") : t("尚未允许云端处理")}</span>
+            {w.assistantConsentNeedsReview && <p className="privacy-note">{t("继续发送前需再次确认授权。")}</p>}
           </div>
-          {w.assistantMayHaveConsent && <button className="outline-button" disabled={w.chatControlBusy} onClick={() => void revokeConsent()}>{w.chatControlBusy ? '正在撤销授权…' : privacyReceipt?.chatId === w.chatId && !privacyReceipt.success ? '重试撤销此对话授权' : '撤销此对话授权'}</button>}
-          {onOpenAssistant && <button className="settings-text-button" onClick={onOpenAssistant}>打开当前对话管理授权</button>}
-          {privacyReceipt?.chatId === w.chatId && <p role="status" className={privacyReceipt.success ? 'privacy-receipt' : 'privacy-receipt privacy-error'}>{privacyReceipt.success ? '已撤销此对话的云端授权。' : '尚未确认撤销成功。当前对话已暂停发送；请重试撤销，或打开对话查看详情。'}</p>}
-        </div> : <p className="privacy-note">{(w.chat?.route ?? w.aiSettings?.route ?? w.connection?.route) === 'fixture' ? '离线样例在本机运行。' : '打开一段对话后可管理授权。'}</p>}
-        {!w.chatId && (w.aiSettings?.route ?? w.connection?.route) !== 'fixture' && onOpenAssistant && <button className="outline-button" onClick={onOpenAssistant}>打开对话管理授权</button>}
+          {w.assistantMayHaveConsent && <button className="outline-button" disabled={w.chatControlBusy} onClick={() => void revokeConsent()}>{w.chatControlBusy ? t("正在撤销授权…") : privacyReceipt?.chatId === w.chatId && !privacyReceipt.success ? t("重试撤销此对话授权") : t("撤销此对话授权")}</button>}
+          {onOpenAssistant && <button className="settings-text-button" onClick={onOpenAssistant}>{t("打开当前对话管理授权")}</button>}
+          {privacyReceipt?.chatId === w.chatId && <p role="status" className={privacyReceipt.success ? 'privacy-receipt' : 'privacy-receipt privacy-error'}>{privacyReceipt.success ? t("已撤销此对话的云端授权。") : t("尚未确认撤销成功。当前对话已暂停发送；请重试撤销，或打开对话查看详情。")}</p>}
+        </div> : <p className="privacy-note">{(w.chat?.route ?? w.aiSettings?.route ?? w.connection?.route) === 'fixture' ? t("离线样例在本机运行。") : t("打开一段对话后可管理授权。")}</p>}
+        {!w.chatId && (w.aiSettings?.route ?? w.connection?.route) !== 'fixture' && onOpenAssistant && <button className="outline-button" onClick={onOpenAssistant}>{t("打开对话管理授权")}</button>}
       </section>
 
       <section className="settings-section settings-layout" aria-labelledby="settings-layout">
-        <h2 id="settings-layout"><LayoutPanelLeft aria-hidden="true"/>布局</h2>
-        <p className="settings-help">立即应用，仅保存在此浏览器。</p>
+        <h2 id="settings-layout"><LayoutPanelLeft aria-hidden="true"/>{t("布局")}</h2>
+        <p className="settings-help">{t("立即应用，仅保存在此浏览器。")}</p>
         <label className="setting-toggle">
-          <span><strong>助手出场动画</strong><small>开启后播放出场动画；系统要求减少动态效果时仍关闭。</small></span>
+          <span><strong>{t("助手出场动画")}</strong><small>{t("开启后播放出场动画；系统要求减少动态效果时仍关闭。")}</small></span>
           <input type="checkbox" checked={motion} onChange={event => onMotionChange(event.target.checked)}/>
         </label>
-        <div className="layout-reset"><span>恢复侧栏和助手面板的宽度</span><button className="outline-button" onClick={() => {onResetLayout(); setBrowserNotice('已恢复默认布局。')}}>恢复默认布局</button></div>
-        {layoutStorageUnavailable && <p role="status" className="settings-help">浏览器无法保存布局偏好；当前设置仅在本页有效。</p>}
+        <div className="layout-reset"><span>{t("恢复侧栏和助手面板的宽度")}</span><button className="outline-button" onClick={() => {onResetLayout(); setBrowserNotice("已恢复默认布局。")}}>{t("恢复默认布局")}</button></div>
+        {layoutStorageUnavailable && <p role="status" className="settings-help">{t("浏览器无法保存布局偏好；当前设置仅在本页有效。")}</p>}
       </section>
     </div>
     {browserNotice && <p role="status" className="settings-browser-notice">{browserNotice}</p>}

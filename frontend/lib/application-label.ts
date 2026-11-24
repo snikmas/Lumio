@@ -1,3 +1,4 @@
+import {t} from './language'
 import {intakeLabel} from './catalogue-display'
 import type {ApplicationKind, Draft, Target} from './workspace-api'
 
@@ -7,8 +8,8 @@ export function selectedAwardName(draft: Draft) {
 }
 
 export function applicationKindLabel(kind?: ApplicationKind, awardName?: string | null) {
-  if (kind !== 'scholarship') return '录取申请'
-  return awardName ? `奖学金申请：${awardName}` : '奖学金申请'
+  if (kind !== 'scholarship') return t("录取申请")
+  return awardName ? t("奖学金申请：{0}", awardName) : t("奖学金申请")
 }
 
 export function applicationLabel(target: Target, kind?: ApplicationKind, awardName?: string | null, label = (value?: string | null) => value || '') {

@@ -1,0 +1,651 @@
+{
+  "schema_version": 1,
+  "key": "delft",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "All TU Delft bachelor’s programmes",
+      "url": "https://www.tudelft.nl/en/education/programmes/bachelors",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Undergraduate degree cards and their Dutch and English labels. Joint routes and numerus-fixus courses may have additional admissions rules.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/1-admission-requirements/",
+        "scope": "University entry guidance for applicants with an international school-leaving qualification, including specific Diploma and language requirements."
+      }
+    },
+    {
+      "key": "postgraduate",
+      "label": "All TU Delft master’s programmes",
+      "url": "https://www.tudelft.nl/en/education/programmes/masters",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Master’s programme cards in the faculty directory, excluding rows explicitly labelled as tracks within a degree. Includes Dutch and English options from the cards.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.tudelft.nl/en/education/admission-and-application/msc-international-diploma",
+        "scope": "University route for applicants holding an international bachelor’s degree. Each programme may set qualification and language requirements."
+      }
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "PhD admission",
+      "url": "https://www.tudelft.nl/en/education/programmes/phd/phd-admission",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "TU Delft’s doctoral admissions route requires a qualifying prior degree. Candidates normally apply for a funded research position or arrange an external supervision route.",
+      "audience": "general"
+    },
+    {
+      "key": "standing-doctoral",
+      "label": "Graduate School Mechanical Engineering PhD Programme",
+      "url": "https://www.tudelft.nl/en/me/research/graduate-school-me/phd-programme",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Graduate School ME publishes the standing Doctor (PhD) degree route in its faculty. Individual project recruitment and supervision are handled separately.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.tudelft.nl/onderwijs/opleidingen/phd/admission",
+        "scope": "TU Delft’s doctoral admission rules explicitly accept qualifying foreign master’s equivalents and set the English proficiency requirements."
+      }
+    },
+    {
+      "key": "engineering-doctorates",
+      "url": "https://www.tudelft.nl/en/education/programmes/post-academic-professionals/engd-programmes/",
+      "label": "TU Delft EngD programmes",
+      "scope": "All three named engineering-doctorate routes on university overview checked. Product, Process and Equipment Design explicitly ends 1 September 2026 and is not added as a current programme. The two remaining EngD routes are recorded as other to distinguish the professional design doctorate from a PhD.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Aerospace Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch",
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/ae/bsc-aerospace-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Applied Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/tw/bachelor-of-applied-mathematics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Applied Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/tn/bachelor-of-applied-physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture, Urbanism and Building Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/bk/bachelor-of-architecture-urbanism-and-building-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/civiele-techniek/bsc-civil-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Clinical Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/klinische-technologie/bachelor-of-clinical-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch",
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/computer-science-and-engineering/bachelor-of-computer-science-and-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth, Climate and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/ect/bsc-earth-climate-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/electrical-engineering/bsc-electrical-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Health and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/bachelors/health-and-technology/bsc-health-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Industrial Design Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/industrieel-ontwerpen/bsc-industrial-design-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Life Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/lst/bsc-life-science-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marine Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/maritieme-techniek/bsc-marine-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/werktuigbouwkunde/bsc-mechanical-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/mst/bsc-molecular-science-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nanobiology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/bachelors/nb/bsc-nanobiology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Systems Engineering, Policy analysis and Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/bachelors/technische-bestuurskunde/bsc-systems-engineering-policy-analysis-and-management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "MSc Aerospace Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/ae/msc-aerospace-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Applied Geophysics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/agp/msc-applied-geophysics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Applied Mathematics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/am/msc-applied-mathematics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Applied Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/ap/msc-applied-physics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Architecture, Urbanism and Building Sciences",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/aubs/msc-architecture-urbanism-and-building-sciences",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc BioMedical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/bme/msc-biomedical-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Chemical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/cheme/msc-chemical-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Civil Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/cie/msc-civil-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Complex Systems Engineering and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/cosem/msc-complex-systems-engineering-and-management",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Computer & Embedded Systems Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/cese/msc-computer-embedded-systems-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Computer Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Construction Management and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/cme/msc-construction-management-and-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Data Science and Artificial Intelligence Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Design for Interaction | TU Delft",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/dfi/msc-design-for-interaction",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Earth, Climate and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/ect/msc-earth-climate-and-technology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Electrical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/ee/msc-electrical-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Engineering and Policy Analysis",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/epa/msc-engineering-and-policy-analysis",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Environmental Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/env/msc-environmental-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Geographical Information Management and Applications",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/sgim/msc-geographical-information-management-and-applications",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Geomatics for the Built Environment",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/gm/msc-geomatics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Industrial Ecology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/ie/msc-industrial-ecology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Integrated Product Design",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/ipd/msc-integrated-product-design",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Life Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/lst/msc-life-science-and-technology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Management of Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/mot/mot",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Marine Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/mt/msc-marine-technology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Materials Science & Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/mse/msc-materials-science-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Mechanical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/me/msc-mechanical-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Metropolitan Analysis, Design and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/made/msc-metropolitan-analysis-design-and-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Nanobiology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/nb/msc-nanobiology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Offshore & Dredging Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/ode/msc-offshore-dredging-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Quantum Information Science & Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/qist/msc-quantum-information-science-technology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Robotics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/robotics/msc-robotics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Science Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/lo/msc-science-education",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Strategic Product Design",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/spd/msc-strategic-product-design",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Sustainable Energy Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/set/msc-sustainable-energy-technology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Systems & Control",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/sc/msc-systems-control",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Technical Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/tm/msc-technical-medicine",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "MSc Transport, Infrastructure and Logistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/til/msc-transport-infrastructure-and-logistics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "TU Delft Teacher Training Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Dutch"
+      ],
+      "url": "https://www.tudelft.nl/en/education/programmes/masters/lo/msc-science-education/tu-delft-teacher-training-programme",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "PhD Programme",
+      "level": "phd",
+      "unit": "Faculty of Mechanical Engineering",
+      "languages": [],
+      "url": "https://www.tudelft.nl/en/me/research/graduate-school-me/phd-programme",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Designer in Bioprocess Engineering (EngD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tudelft.nl/en/education/programmes/post-academic-professionals/engd-programmes/",
+      "source_key": "engineering-doctorates"
+    },
+    {
+      "name": "Civil and Environmental Engineering (EngD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tudelft.nl/en/education/programmes/post-academic-professionals/engd-programmes/",
+      "source_key": "engineering-doctorates"
+    }
+  ]
+}

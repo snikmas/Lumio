@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "key": "deakin",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties and schools",
+      "url": "https://www.deakin.edu.au/about-deakin/faculties-and-schools",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts and Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Communication and Creative Arts",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts and Education"
+    },
+    {
+      "name": "Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts and Education"
+    },
+    {
+      "name": "Humanities and Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts and Education"
+    },
+    {
+      "name": "National Indigenous Knowledges Education Research Innovation Institute (NIKERI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts and Education"
+    },
+    {
+      "name": "Faculty of Business and Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Deakin Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Business and Law"
+    },
+    {
+      "name": "Deakin Law School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Business and Law"
+    },
+    {
+      "name": "Faculty of Health",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Exercise and Nutrition Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health"
+    },
+    {
+      "name": "Health and Social Development",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health"
+    },
+    {
+      "name": "Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health"
+    },
+    {
+      "name": "Nursing and Midwifery",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health"
+    },
+    {
+      "name": "Psychology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health"
+    },
+    {
+      "name": "Faculty of Science, Engineering and Built Environment",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture and Built Environment",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Engineering and Built Environment"
+    },
+    {
+      "name": "Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Engineering and Built Environment"
+    },
+    {
+      "name": "Information Technology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Engineering and Built Environment"
+    },
+    {
+      "name": "Life and Environmental Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Engineering and Built Environment"
+    }
+  ]
+}

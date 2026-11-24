@@ -1,0 +1,4532 @@
+{
+  "schema_version": 1,
+  "key": "toronto",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate Programs",
+      "url": "https://future.utoronto.ca/undergraduate-programs",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Published majors and specialist pathways leading to bachelor’s degrees across all three campuses. Minor-only entries and the separately regulated Paramedicine route are outside this scope. The source supplies campus and degree for these listings; academic unit and teaching language are not included.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://future.utoronto.ca/requirements-international-high-schools",
+        "scope": "U of T publishes international high school requirements by academic background and programme or campus."
+      }
+    },
+    {
+      "key": "graduate",
+      "label": "School of Graduate Studies Programme Directory",
+      "url": "https://www.sgs.utoronto.ca/programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Degree codes and graduate units from the published directory table. Combined, dual and collaborative pathways separately described in the Graduate Calendar are outside this snapshot. University programme-specific restrictions and format may apply.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.sgs.utoronto.ca/future-students/admission-application-requirements/international-credentials-equivalencies/",
+        "scope": "The School of Graduate Studies publishes master’s and doctoral credential equivalents for applicants educated outside Canada. Programmes and degrees can apply higher requirements."
+      }
+    },
+    {
+      "key": "graduate-calendar",
+      "label": "Programs by Graduate Unit (Graduate Calendar)",
+      "url": "https://sgs.calendar.utoronto.ca/programs-graduate-unit",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Official graduate calendar ordered by graduate unit.",
+      "audience": "general"
+    },
+    {
+      "key": "graduate-calendar-collaborative",
+      "url": "https://sgs.calendar.utoronto.ca/programs-graduate-unit",
+      "label": "SGS Calendar collaborative graduate specialisations",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All individually named Collaborative Specialization entries from the graduate-unit index. They are pathways within a parent graduate degree, not standalone admissions degrees; parent level is not specified by this index and is recorded as other. Existing degree-programme rows preserved.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Aerospace Science and Engineering (MASc)",
+      "level": "master",
+      "unit": "Aerospace Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/aerospace-and-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Aerospace Science and Engineering (MEng)",
+      "level": "master",
+      "unit": "Aerospace Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/aerospace-and-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Aerospace Science and Engineering (PhD)",
+      "level": "phd",
+      "unit": "Aerospace Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/aerospace-and-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Anthropology (MA)",
+      "level": "master",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/anthropology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Anthropology (MSc)",
+      "level": "master",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/anthropology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Anthropology (PhD)",
+      "level": "phd",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/anthropology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Counselling Psychology (EdD)",
+      "level": "other",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/counselling-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Counselling Psychology (MEd)",
+      "level": "master",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/counselling-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Child Study and Education (EdD)",
+      "level": "other",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/child-study-and-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Child Study and Education (MA)",
+      "level": "master",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/child-study-and-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Counselling and Clinical Psychology – Field in Clinical and Counselling Psychology (MA)",
+      "level": "master",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/counselling-and-clinical-psychology-oise-field-clinical-and-counselling-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Counselling and Clinical Psychology – Field in Clinical and Counselling Psychology (PhD)",
+      "level": "phd",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/counselling-and-clinical-psychology-oise-field-clinical-and-counselling-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Developmental Psychology and Education (MA)",
+      "level": "master",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/developmental-psychology-and-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Developmental Psychology and Education (MEd)",
+      "level": "master",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/developmental-psychology-and-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Developmental Psychology and Education (PhD)",
+      "level": "phd",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/developmental-psychology-and-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – School and Clinical Child Psychology (MA)",
+      "level": "master",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/school-and-clinical-child-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – School and Clinical Child Psychology (PhD)",
+      "level": "phd",
+      "unit": "Applied Psychology and Human Development",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/school-and-clinical-child-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Architecture (MArch)",
+      "level": "master",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/architecture/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Architecture, Landscape, and Design (PhD)",
+      "level": "phd",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/architecture-landscape-and-design/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Forest Conservation (MFC)",
+      "level": "master",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/forest-conservation/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Forestry (MScF)",
+      "level": "master",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/forestry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Forestry (PhD)",
+      "level": "phd",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/forestry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Landscape Architecture (MLA)",
+      "level": "master",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/landscape-architecture/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Urban Design (MUD)",
+      "level": "master",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/urban-design/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Daniels – Visual Studies (MVS)",
+      "level": "master",
+      "unit": "Architecture, Landscape, and Design",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/visual-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Art History (MA)",
+      "level": "master",
+      "unit": "Art History",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/art-history/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Art History (PhD)",
+      "level": "phd",
+      "unit": "Art History",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/art-history/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Astronomy and Astrophysics (MSc)",
+      "level": "master",
+      "unit": "Astronomy and Astrophysics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/astronomy-and-astrophysics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Astronomy and Astrophysics (PhD)",
+      "level": "phd",
+      "unit": "Astronomy and Astrophysics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/astronomy-and-astrophysics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Biochemistry (MSc)",
+      "level": "master",
+      "unit": "Biochemistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/biochemistry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Biochemistry (PhD)",
+      "level": "phd",
+      "unit": "Biochemistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/biochemistry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Biomedical Engineering (MASc)",
+      "level": "master",
+      "unit": "Biomedical Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/biomedical-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Biomedical Engineering (MEng)",
+      "level": "master",
+      "unit": "Biomedical Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/biomedical-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Biomedical Engineering (PhD)",
+      "level": "phd",
+      "unit": "Biomedical Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/biomedical-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Cell and Systems Biology (MSc)",
+      "level": "master",
+      "unit": "Cell and Systems Biology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/cell-and-systems-biology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Cell and Systems Biology (PhD)",
+      "level": "phd",
+      "unit": "Cell and Systems Biology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/cell-and-systems-biology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Chemical Engineering and Applied Chemistry (MASc)",
+      "level": "master",
+      "unit": "Chemical Engineering and Applied Chemistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/chemical-engineering-and-applied-chemistry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Chemical Engineering and Applied Chemistry (MEng)",
+      "level": "master",
+      "unit": "Chemical Engineering and Applied Chemistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/chemical-engineering-and-applied-chemistry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Chemical Engineering and Applied Chemistry (PhD)",
+      "level": "phd",
+      "unit": "Chemical Engineering and Applied Chemistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/chemical-engineering-and-applied-chemistry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Chemistry (MSc)",
+      "level": "master",
+      "unit": "Chemistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/chemistry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Chemistry (PhD)",
+      "level": "phd",
+      "unit": "Chemistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/chemistry/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Cinema Studies (MA)",
+      "level": "master",
+      "unit": "Cinema Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/cinema-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Cinema Studies (PhD)",
+      "level": "phd",
+      "unit": "Cinema Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/cinema-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Cities Engineering & Management (MEngCEM)",
+      "level": "master",
+      "unit": "Civil and Mineral Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/cities-engineering-and-management/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Civil & Mineral Engineering (MASc)",
+      "level": "master",
+      "unit": "Civil and Mineral Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/civil-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Civil & Mineral Engineering (MEng)",
+      "level": "master",
+      "unit": "Civil and Mineral Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/civil-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Civil & Mineral Engineering (PhD)",
+      "level": "phd",
+      "unit": "Civil and Mineral Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/civil-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Classics (MA)",
+      "level": "master",
+      "unit": "Classics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/classics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Classics (PhD)",
+      "level": "phd",
+      "unit": "Classics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/classics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Comparative Literature (MA)",
+      "level": "master",
+      "unit": "Comparative Literature",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/comparative-literature/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Comparative Literature (PhD)",
+      "level": "phd",
+      "unit": "Comparative Literature",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/comparative-literature/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Applied Computing (MScAC)",
+      "level": "master",
+      "unit": "Computer Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/applied-computing/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Computer Science (MSc)",
+      "level": "master",
+      "unit": "Computer Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/computer-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Computer Science (PhD)",
+      "level": "phd",
+      "unit": "Computer Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/computer-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Criminology and Sociolegal Studies (MA)",
+      "level": "master",
+      "unit": "Criminology and Sociolegal Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/criminology-and-sociolegal-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Criminology and Sociolegal Studies (PhD)",
+      "level": "phd",
+      "unit": "Criminology and Sociolegal Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/criminology-and-sociolegal-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Curriculum and Pedagogy (MA)",
+      "level": "master",
+      "unit": "Curriculum, Teaching and Learning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/curriculum-and-pedagogy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Curriculum and Pedagogy (MEd)",
+      "level": "master",
+      "unit": "Curriculum, Teaching and Learning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/curriculum-and-pedagogy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Curriculum and Pedagogy (PhD)",
+      "level": "phd",
+      "unit": "Curriculum, Teaching and Learning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/curriculum-and-pedagogy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Language and Literacies Education (MA)",
+      "level": "master",
+      "unit": "Curriculum, Teaching and Learning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/language-and-literacies-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Language and Literacies Education (MEd)",
+      "level": "master",
+      "unit": "Curriculum, Teaching and Learning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/language-and-literacies-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Language and Literacies Education (PhD)",
+      "level": "phd",
+      "unit": "Curriculum, Teaching and Learning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/language-and-literacies-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Teaching (MT)",
+      "level": "master",
+      "unit": "Curriculum, Teaching and Learning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/teaching/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Dentistry (Research) (MSc)",
+      "level": "master",
+      "unit": "Dentistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/dentistry-research/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Dentistry (Research) (PhD)",
+      "level": "phd",
+      "unit": "Dentistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/dentistry-research/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Dentistry (with Specialty Training) (MSc)",
+      "level": "master",
+      "unit": "Dentistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/dentistry-with-specialty-training/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Dentistry (with Specialty Training) (PhD)",
+      "level": "phd",
+      "unit": "Dentistry",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/dentistry-with-specialty-training/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Drama, Theatre and Performance Studies (MA)",
+      "level": "master",
+      "unit": "Drama, Theatre and Performance Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/drama-theatre-and-performance-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Drama, Theatre and Performance Studies (PhD)",
+      "level": "phd",
+      "unit": "Drama, Theatre and Performance Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/drama-theatre-and-performance-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Earth Sciences (MASc)",
+      "level": "master",
+      "unit": "Earth Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/earth-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Earth Sciences (MSc)",
+      "level": "master",
+      "unit": "Earth Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/earth-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Earth Sciences (PhD)",
+      "level": "phd",
+      "unit": "Earth Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/earth-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "East Asian Studies (MA)",
+      "level": "master",
+      "unit": "East Asian Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/east-asian-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "East Asian Studies (PhD)",
+      "level": "phd",
+      "unit": "East Asian Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/east-asian-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology (MSc)",
+      "level": "master",
+      "unit": "Ecology and Evolutionary Biology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/ecology-and-evolutionary-biology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology (PhD)",
+      "level": "phd",
+      "unit": "Ecology and Evolutionary Biology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/ecology-and-evolutionary-biology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Economics (MA)",
+      "level": "master",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/economics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Economics (PhD)",
+      "level": "phd",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/economics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Financial Economics (MFE)",
+      "level": "master",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/financial-economics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Electrical and Computer Engineering (MASc)",
+      "level": "master",
+      "unit": "Electrical and Computer Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/electrical-and-computer-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Electrical and Computer Engineering (MEng)",
+      "level": "master",
+      "unit": "Electrical and Computer Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/electrical-and-computer-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Electrical and Computer Engineering (PhD)",
+      "level": "phd",
+      "unit": "Electrical and Computer Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/electrical-and-computer-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "English (MA (Creative Writing))",
+      "level": "master",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/english/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "English (MA)",
+      "level": "master",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/english/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "English (PhD)",
+      "level": "phd",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/english/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Environment and Sustainability (MES)",
+      "level": "master",
+      "unit": "Environment",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/environment-and-sustainability/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "European and Eurasian Studies (MA)",
+      "level": "master",
+      "unit": "European, Russian, and Eurasian Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/european-and-russian-affairs/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "French Language and Literature (MA)",
+      "level": "master",
+      "unit": "French Language and Literature",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/french-language-and-literature/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "French Language and Literature (PhD)",
+      "level": "phd",
+      "unit": "French Language and Literature",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/french-language-and-literature/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Geography (MA)",
+      "level": "master",
+      "unit": "Geography and Planning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/geography/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Geography (MSc)",
+      "level": "master",
+      "unit": "Geography and Planning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/geography/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Geography (PhD)",
+      "level": "phd",
+      "unit": "Geography and Planning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/geography/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Planning (MScPl)",
+      "level": "master",
+      "unit": "Geography and Planning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/planning/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Planning (PhD)",
+      "level": "phd",
+      "unit": "Geography and Planning",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/planning/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Germanic Languages and Literatures (MA)",
+      "level": "master",
+      "unit": "Germanic Languages and Literatures",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/germanic-languages-and-literatures/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Germanic Literature, Culture and Theory (PhD)",
+      "level": "phd",
+      "unit": "Germanic Languages and Literatures",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/germanic-literature-culture-and-theory/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Global Affairs (MGA)",
+      "level": "master",
+      "unit": "Global Affairs and Public Policy",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/global-affairs/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Public Policy (MPP)",
+      "level": "master",
+      "unit": "Global Affairs and Public Policy",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/public-policy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Health Administration (MHSc)",
+      "level": "master",
+      "unit": "Health Policy, Management and Evaluation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/health-administration/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Health Informatics (MHI)",
+      "level": "master",
+      "unit": "Health Policy, Management and Evaluation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/health-informatics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Health Policy, Management and Evaluation (MSc)",
+      "level": "master",
+      "unit": "Health Policy, Management and Evaluation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/health-policy-management-and-evaluation/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Health Policy, Management and Evaluation (PhD)",
+      "level": "phd",
+      "unit": "Health Policy, Management and Evaluation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/health-policy-management-and-evaluation/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "History (MA)",
+      "level": "master",
+      "unit": "History",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/history/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "History (PhD)",
+      "level": "phd",
+      "unit": "History",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/history/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "History and Philosophy of Science and Technology (MA)",
+      "level": "master",
+      "unit": "History and Philosophy of Science and Technology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/history-and-philosophy-of-science-and-technology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "History and Philosophy of Science and Technology (PhD)",
+      "level": "phd",
+      "unit": "History and Philosophy of Science and Technology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/history-and-philosophy-of-science-and-technology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Immunology (MSc)",
+      "level": "master",
+      "unit": "Immunology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/immunology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Immunology (PhD)",
+      "level": "phd",
+      "unit": "Immunology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/immunology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Industrial Relations and Human Resources (MIRHR)",
+      "level": "master",
+      "unit": "Industrial Relations and Human Resources",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/industrial-relations-and-human-resources/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Industrial Relations and Human Resources (PhD)",
+      "level": "phd",
+      "unit": "Industrial Relations and Human Resources",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/industrial-relations-and-human-resources/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Information (MI)",
+      "level": "master",
+      "unit": "Information",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/information/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Information (PhD)",
+      "level": "phd",
+      "unit": "Information",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/information/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Italian Studies (MA)",
+      "level": "master",
+      "unit": "Italian Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/italian-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Italian Studies (PhD)",
+      "level": "phd",
+      "unit": "Italian Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/italian-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Kinesiology (MA)",
+      "level": "master",
+      "unit": "Kinesiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/kinesiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Kinesiology (MKin)",
+      "level": "master",
+      "unit": "Kinesiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/kinesiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Kinesiology (MPK)",
+      "level": "master",
+      "unit": "Kinesiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/kinesiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Kinesiology (MSS)",
+      "level": "master",
+      "unit": "Kinesiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/kinesiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Kinesiology (MSc)",
+      "level": "master",
+      "unit": "Kinesiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/kinesiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Kinesiology (PhD)",
+      "level": "phd",
+      "unit": "Kinesiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/kinesiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Laboratory Medicine and Pathobiology (MHSc) (MHSc)",
+      "level": "master",
+      "unit": "Laboratory Medicine and Pathobiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/laboratory-medicine/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Laboratory Medicine and Pathobiology (MSc / PhD) (MSc)",
+      "level": "master",
+      "unit": "Laboratory Medicine and Pathobiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/laboratory-medicine-and-pathobiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Laboratory Medicine and Pathobiology (MSc / PhD) (PhD)",
+      "level": "phd",
+      "unit": "Laboratory Medicine and Pathobiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/laboratory-medicine-and-pathobiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Translational Research in the Health Sciences (MHSc)",
+      "level": "master",
+      "unit": "Laboratory Medicine and Pathobiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/translational-research-in-the-health-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Global Professional Law (GPLLM) (GPLLM)",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/global-professional-law/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Law (LLM/MSL/SJD) (LLM)",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/law/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Law (LLM/MSL/SJD) (MSL)",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/law/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Law (LLM/MSL/SJD) (SJD)",
+      "level": "other",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/law/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Adult Education and Community Development (MA)",
+      "level": "master",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/adult-education-and-community-development/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Adult Education and Community Development (MEd)",
+      "level": "master",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/adult-education-and-community-development/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Adult Education and Community Development (PhD)",
+      "level": "phd",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/adult-education-and-community-development/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Educational Leadership and Policy (EdD)",
+      "level": "other",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/educational-leadership-and-policy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Educational Leadership and Policy (MA)",
+      "level": "master",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/educational-leadership-and-policy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Educational Leadership and Policy (MEd)",
+      "level": "master",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/educational-leadership-and-policy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Educational Leadership and Policy (PhD)",
+      "level": "phd",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/educational-leadership-and-policy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Higher Education (EdD)",
+      "level": "other",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/higher-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Higher Education (MA)",
+      "level": "master",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/higher-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Higher Education (MEd)",
+      "level": "master",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/higher-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Higher Education (PhD)",
+      "level": "phd",
+      "unit": "Leadership, Higher and Adult Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/higher-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Linguistics (MA)",
+      "level": "master",
+      "unit": "Linguistics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/linguistics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Linguistics (PhD)",
+      "level": "phd",
+      "unit": "Linguistics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/linguistics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Biotechnology (MBiotech)",
+      "level": "master",
+      "unit": "Management & Innovation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/biotechnology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Forensic Accounting (MFAcc)",
+      "level": "master",
+      "unit": "Management & Innovation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/forensic-accounting/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Management and Professional Accounting (MMPA)",
+      "level": "master",
+      "unit": "Management & Innovation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/management-and-professional-accounting/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Management of Innovation (MMI)",
+      "level": "master",
+      "unit": "Management & Innovation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/management-of-innovation/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Sustainability Management (MScSM)",
+      "level": "master",
+      "unit": "Management & Innovation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/sustainability-management/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Urban Innovation (MUI)",
+      "level": "master",
+      "unit": "Management & Innovation",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/urban-innovation/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Business Administration (EMBA) (MBA (EMBA))",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/executive-master-of-business-administration/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Business Administration (Full-Time MBA) (MBA (Full-Time))",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/master-of-business-administration-full-time-mba/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Business Administration (One-Year MBA) (MBA (One Year Full-Time))",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/master-of-business-administration-one-year-full-time-mba/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Business Administration for Healthcare and the Life Sciences (GEMBA-HLS) (MBA (GEMBA-HLS))",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/global-executive-master-of-business-administration-for-healthcare-and-the-life-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Finance (MF)",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/finance/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Financial Risk Management (MFRM)",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/financial-risk-management/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Management (MMgt) (MMgt)",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/master-of-management-mmgt/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rotman – Management Analytics (MMA)",
+      "level": "master",
+      "unit": "Management, Rotman School of",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/management-analytics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Management (PhD) (PhD)",
+      "level": "phd",
+      "unit": "Management, Tri-campus",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/management-phd/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Accounting and Finance (MAccFin)",
+      "level": "master",
+      "unit": "Management, University of Toronto Scarborough",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/accounting-and-finance/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Materials Science and Engineering (MASc)",
+      "level": "master",
+      "unit": "Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/materials-science-and-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Materials Science and Engineering (MEng)",
+      "level": "master",
+      "unit": "Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/materials-science-and-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Materials Science and Engineering (PhD)",
+      "level": "phd",
+      "unit": "Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/materials-science-and-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Mathematical Finance (MMF)",
+      "level": "master",
+      "unit": "Mathematical Finance",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/mathematical-finance/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Mathematics (MSc)",
+      "level": "master",
+      "unit": "Mathematics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/mathematics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Mathematics (PhD)",
+      "level": "phd",
+      "unit": "Mathematics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/mathematics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Mechanical and Industrial Engineering (MASc)",
+      "level": "master",
+      "unit": "Mechanical and Industrial Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/mechanical-and-industrial-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Mechanical and Industrial Engineering (MEng)",
+      "level": "master",
+      "unit": "Mechanical and Industrial Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/mechanical-and-industrial-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Mechanical and Industrial Engineering (PhD)",
+      "level": "phd",
+      "unit": "Mechanical and Industrial Engineering",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/mechanical-and-industrial-engineering/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medical Biophysics (MSc)",
+      "level": "master",
+      "unit": "Medical Biophysics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medical-biophysics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medical Biophysics (PhD)",
+      "level": "phd",
+      "unit": "Medical Biophysics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medical-biophysics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Biomedical Communications (MScBMC)",
+      "level": "master",
+      "unit": "Medical Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/biomedical-communications/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medical Science (MSc)",
+      "level": "master",
+      "unit": "Medical Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medical-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medical Science (PhD)",
+      "level": "phd",
+      "unit": "Medical Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medical-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medieval Studies (MA)",
+      "level": "master",
+      "unit": "Medieval Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medieval-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medieval Studies (PhD)",
+      "level": "phd",
+      "unit": "Medieval Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medieval-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Genetic Counselling (MSc)",
+      "level": "master",
+      "unit": "Molecular Genetics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/genetic-counselling/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medical Genomics (MHSc)",
+      "level": "master",
+      "unit": "Molecular Genetics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medical-genomics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Molecular Genetics (MSc)",
+      "level": "master",
+      "unit": "Molecular Genetics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/molecular-genetics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Molecular Genetics (PhD)",
+      "level": "phd",
+      "unit": "Molecular Genetics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/molecular-genetics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Museum Studies (MMSt) (MMSt)",
+      "level": "master",
+      "unit": "Museum Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/museum-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Music (MA)",
+      "level": "master",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/music/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Music (PhD)",
+      "level": "phd",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/music/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Music Performance (DMA)",
+      "level": "other",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/music-performance/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Music Performance (MMus)",
+      "level": "master",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/music-performance/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Near and Middle Eastern Civilizations (MA)",
+      "level": "master",
+      "unit": "Near and Middle Eastern Civilizations",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/near-and-middle-eastern-civilizations/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Near and Middle Eastern Civilizations (PhD)",
+      "level": "phd",
+      "unit": "Near and Middle Eastern Civilizations",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/near-and-middle-eastern-civilizations/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Nursing Science (DN)",
+      "level": "other",
+      "unit": "Nursing Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/nursing-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Nursing Science (MN)",
+      "level": "master",
+      "unit": "Nursing Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/nursing-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Nursing Science (PhD)",
+      "level": "phd",
+      "unit": "Nursing Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/nursing-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Nutritional Sciences (MSc)",
+      "level": "master",
+      "unit": "Nutritional Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/nutritional-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Nutritional Sciences (PhD)",
+      "level": "phd",
+      "unit": "Nutritional Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/nutritional-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Occupational Therapy (MScOT)",
+      "level": "master",
+      "unit": "Occupational Science and Occupational Therapy",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/occupational-therapy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences (MSc)",
+      "level": "master",
+      "unit": "Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/pharmaceutical-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences (PhD)",
+      "level": "phd",
+      "unit": "Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/pharmaceutical-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Pharmacology (MSc)",
+      "level": "master",
+      "unit": "Pharmacology and Toxicology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/pharmacology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Pharmacology (PhD)",
+      "level": "phd",
+      "unit": "Pharmacology and Toxicology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/pharmacology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Pharmacy (MScPhm)",
+      "level": "master",
+      "unit": "Pharmacy",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/pharmacy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Philosophy (MA)",
+      "level": "master",
+      "unit": "Philosophy",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/philosophy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Philosophy",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/philosophy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Physical Therapy (MScPT)",
+      "level": "master",
+      "unit": "Physical Therapy",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/physical-therapy/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Environmental Science (MEnvSc)",
+      "level": "master",
+      "unit": "Physical and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/environmental-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Environmental Science (MSc)",
+      "level": "master",
+      "unit": "Physical and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/environmental-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Environmental Science (PhD)",
+      "level": "phd",
+      "unit": "Physical and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/environmental-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Physics (MSc)",
+      "level": "master",
+      "unit": "Physics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/physics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Physics (PhD)",
+      "level": "phd",
+      "unit": "Physics",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/physics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Medical Physiology (MHSc)",
+      "level": "master",
+      "unit": "Physiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/medical-physiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Physiology (MHSc)",
+      "level": "master",
+      "unit": "Physiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/physiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Physiology (MSc)",
+      "level": "master",
+      "unit": "Physiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/physiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Physiology (PhD)",
+      "level": "phd",
+      "unit": "Physiology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/physiology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Political Science (MA)",
+      "level": "master",
+      "unit": "Political Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/political-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Political Science (PhD)",
+      "level": "phd",
+      "unit": "Political Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/political-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Counselling and Clinical Psychology – Field in Clinical Psychology (UTSC) (MA)",
+      "level": "master",
+      "unit": "Psychological Clinical Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/counselling-and-clinical-psychology-utsc-field-clinical-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Counselling and Clinical Psychology – Field in Clinical Psychology (UTSC) (PhD)",
+      "level": "phd",
+      "unit": "Psychological Clinical Science",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/counselling-and-clinical-psychology-utsc-field-clinical-psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Psychology (PhD)",
+      "level": "phd",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/psychology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Public Health Sciences (DrPH)",
+      "level": "other",
+      "unit": "Public Health Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/public-health-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Public Health Sciences (MHSc Bioethics) (MHSc)",
+      "level": "master",
+      "unit": "Public Health Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/bioethics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Public Health Sciences (MPH)",
+      "level": "master",
+      "unit": "Public Health Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/public-health-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Public Health Sciences (MSc)",
+      "level": "master",
+      "unit": "Public Health Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/public-health-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Public Health Sciences (MScCH Community Health) (MScCH)",
+      "level": "master",
+      "unit": "Public Health Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/community-health/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Public Health Sciences (PhD)",
+      "level": "phd",
+      "unit": "Public Health Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/public-health-sciences/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rehabilitation Science (MSc)",
+      "level": "master",
+      "unit": "Rehabilitation Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/rehabilitation-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Rehabilitation Science (PhD)",
+      "level": "phd",
+      "unit": "Rehabilitation Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/rehabilitation-science/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Religion (MA)",
+      "level": "master",
+      "unit": "Religion",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/religion/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Religion (PhD)",
+      "level": "phd",
+      "unit": "Religion",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/religion/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Slavic and East European Languages and Cultures (MA)",
+      "level": "master",
+      "unit": "Slavic and East European Languages and Cultures",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/slavic-and-east-european-languages-and-cultures/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Slavic and East European Languages and Cultures (PhD)",
+      "level": "phd",
+      "unit": "Slavic and East European Languages and Cultures",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/slavic-and-east-european-languages-and-cultures/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Social Justice Education (EdD)",
+      "level": "other",
+      "unit": "Social Justice Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/social-justice-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Social Justice Education (MA)",
+      "level": "master",
+      "unit": "Social Justice Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/social-justice-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Social Justice Education (MEd)",
+      "level": "master",
+      "unit": "Social Justice Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/social-justice-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "OISE – Social Justice Education (PhD)",
+      "level": "phd",
+      "unit": "Social Justice Education",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/social-justice-education/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Social Work (MSW (ITR))",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/social-work/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Social Work (MSW)",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/social-work/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Social Work (PhD)",
+      "level": "phd",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/social-work/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Sociology (MA)",
+      "level": "master",
+      "unit": "Sociology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/sociology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Sociology (PhD)",
+      "level": "phd",
+      "unit": "Sociology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/sociology/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Spanish (MA)",
+      "level": "master",
+      "unit": "Spanish",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/spanish/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Spanish (PhD)",
+      "level": "phd",
+      "unit": "Spanish",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/spanish/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Speech-Language Pathology (Practitioner) (MHSc)",
+      "level": "master",
+      "unit": "Speech-Language Pathology",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/speech-language-pathology-practitioner/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Financial Insurance (MFI)",
+      "level": "master",
+      "unit": "Statistical Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/financial-insurance/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Statistics (MSc)",
+      "level": "master",
+      "unit": "Statistical Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/statistics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Statistics (PhD)",
+      "level": "phd",
+      "unit": "Statistical Sciences",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/statistics/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Women and Gender Studies (MA)",
+      "level": "master",
+      "unit": "Women and Gender Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/women-and-gender-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Women and Gender Studies (PhD)",
+      "level": "phd",
+      "unit": "Women and Gender Studies",
+      "languages": [],
+      "url": "https://www.sgs.utoronto.ca/programs/women-and-gender-studies/",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Accounting & Finance (BBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/accounting-finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting (BBA, BCom) — UTM, UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/accounting",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting (Rotman Commerce) (BCom) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/accounting",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting + Master of Accounting & Finance (BBA + MAccFin) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/accounting",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Actuarial Science (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/actuarial-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "African Studies (HBA) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/african-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "American Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/american-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Animal Physiology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/animal-physiology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology (HBA) (HBA) — UTM, UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/anthropology-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology (HBSc) (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/anthropology-hbsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology: Evolutionary (HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/anthropology-evolutionary",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology: Evolutionary (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/anthropology-evolutionary",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology: General (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/anthropology-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology: Society, Culture, and Language (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/anthropology-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology: Socio-Cultural (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/anthropology-socio-cultural",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Applied Genetics and Biotechnology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/applied-genetics-and-biotechnology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Applied Mathematics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/applied-mathematics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Applied Statistics (HBSc) — UTM, UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/applied-statistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/archaeology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/architectural-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art & Art History (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/art-and-art-history",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art History & Visual Culture (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/art-history-visual-culture",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art History (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/art-history",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Arts Management (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/arts-management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Arts and Media Management (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/arts-and-media-management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astronomical Sciences (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/astronomical-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astronomy (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/astronomy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astronomy and Astrophysics (HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/astronomy-and-astrophysics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astronomy and Physics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/astronomy-and-physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry (HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biochemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biochemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biodiversity and Conservation Biology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biodiversity-and-conservation-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bioethics (HBA, HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/bioethics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bioinformatics and Computational Biology (BCS) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/bioinformatics-and-computational-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Chemistry (HBSc) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biological-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Physics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biological-physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology (HBSc) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology (Health Sciences Stream) (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology for Health Sciences (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biology-health-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Toxicology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biomedical-toxicology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biophysics (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biophysics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biotechnology (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biotechnology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Book and Media Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/book-and-media-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Buddhist Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/buddhist-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Canadian Studies (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/canadian-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Caribbean Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/caribbean-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cell and Molecular Biology (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/cell-and-molecular-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Celtic Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/celtic-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/chemical-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Physics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/chemical-physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry (HBSc) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Christianity and Culture (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/christianity-and-culture",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cinema Studies (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/cinema-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "City Studies (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/city-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/civil-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Civilization (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/classical-civilization",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics (Greek and Latin) (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/classics-greek-and-latin",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Climate Change Studies (HBA) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/climate-change-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cognitive Science (HBA) (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/cognitive-science-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cognitive Science (HBSc) (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/cognitive-science-hbsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Commerce (BCom) (BCom) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/commerce",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Commerce (HBA) (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/commerce",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Communication, Culture, Information, and Technology (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/communication-culture-information-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Comparative Physiology (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/comparative-physiology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/computer-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (BCS, HBSc) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/computer-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Conservation and Biodiversity (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biodiversity-and-conservation-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Conservation and Biodiversity (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/biodiversity-and-conservation-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Contemporary Asian Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/contemporary-asian-studies-program-dr-david-chu",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Creative Writing (HBA) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/creative-writing",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminology & Socio-Legal Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/criminology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminology, Law & Society (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/criminology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Critical Studies in Equity and Solidarity (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/critical-studies-equity-and-solidarity",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Data Science (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/data-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Diaspora and Transnational Studies (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/diaspora-and-transnational-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Digital Enterprise Management (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/digital-enterprise-management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Drama (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/drama",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth Science (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/earth-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth and Environmental Systems (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/earth-and-environmental-systems",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "East Asian Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/east-asian-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ecology & Evolution (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/ecology-evolution",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/ecology-evolution",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics & Political Science (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/economics-and-political-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (BCom) (BCom) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/economics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/economics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and Mathematics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/economics-and-mathematics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics for Management Studies (BBA) (BBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/economics-management-studies-bba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics for Management Studies (HBA) (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/economics-management-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/electical-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Engineering Science (BASc in Engineering Science) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/engineering-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English (HBA) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/english",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environment and Health (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environment-and-health",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environment and Toxicology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environment-and-toxicology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Biology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Chemistry (HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Chemistry (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Ethics (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-ethics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geography (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-geography",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geoscience (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-geosciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geoscience (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-geosciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geosciences (HBSc) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-geosciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Management (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Physics (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science (HBSc) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Studies (HBA) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/environmental-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ethics, Society and Law (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/ethics-society-and-law",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "European Affairs (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/european-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Exceptionality in Human Learning (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/exceptionality-human-learning",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film Studies (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/film-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance (BBA, BCom) — UTM, UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance and Economics (Rotman Commerce) (BCom) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/finance-and-economics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance and Statistics: Quantitative Finance (BBA + HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/management-finance-and-statistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Financial Economics (HBSc) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/financial-economics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forensic Anthropology (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/forensic-anthropology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forensic Biology (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/forensic-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forensic Chemistry (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/forensic-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forensic Psychology (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/forensic-psychology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forensic Science (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/forensic-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forest Conservation (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/forest-conservation",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forest Conservation Science (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/forest-conservation-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/french",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French Language Learning (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/french",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French Language and French Linguistics (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/french",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French Language and Literature (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/french",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French Studies (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/french",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Genome Biology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/genome-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "GeoSpatial Data Science (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/geospatial-data-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geographic Data Science (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/geographic-data-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography (HBA) (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/geography-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography (HBSc) (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/geography-hbsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/geology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geophysics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/geophysics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geoscience (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/geoscience",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "German Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/german",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Asia Studies (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/global-asia-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Environmental Change (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/global-environmental-change",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Environmental Change (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/global-environmental-change",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Health (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/global-health",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Greek (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/greek",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Health Policy (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/health-policy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Health and Disease (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/health-and-disease",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History (HBA) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/history",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Philosophy of Science and Technology (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/history-and-philosophy-science-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Religions (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/history-religions",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Biology (HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/human-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Biology (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/human-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Geography (HBA) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/human-geography",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Resources (BBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/human-resources",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Immunology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/immunology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Indigenous Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/indigenous-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Industrial Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/industrial-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Industrial Relations and Human Resources (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/industrial-relations-and-human-resources",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Information (BI) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/information",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Information Security (BCS) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/information-security",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Information Technology (BBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/information-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Integrative Biology (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/integrative-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Integrative Biology (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/integrative-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Affairs (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/international-affairs",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Business (BBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/international-business",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Development Studies (Co-op) (HBA) (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/international-development-studies-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Development Studies (Co-op) (HBSc) (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/international-development-studies-hbsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Development Studies (HBA) (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/international-development-studies-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Development Studies (HBSc) (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/international-development-studies-hbsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Relations (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/international-relations",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Islamic Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/islamic-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Italian (HBA) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/italian",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Jewish Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/jewish-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Journalism (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/journalism",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Kinesiology and Physical Education (BKin) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/kinesiology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Language Teaching and Learning: French & Italian (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/language-teaching-and-learning-french-italian",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Language Teaching and Learning: French (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/language-teaching-and-learning-french",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Language Teaching and Learning: Italian (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/language-teaching-and-learning-italian",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Latin (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/latin",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Latin American Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/latin-american-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Linguistics (HBA) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/linguistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Literature and Critical Theory: Comparative Literature Stream (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/literature-and-critical-theory",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Literature and Critical Theory: Cultural Theory Stream (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/literature-and-critical-theory",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Management (BBA) — UTM, UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Management (HBA) (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/management-hba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Management (Rotman Commerce) (BCom) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/management-bcom",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marketing (BBA, BCom) — UTM, UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/marketing",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/materials-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/materials-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematical Applications in Economics and Finance (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematical-applications-economics-and-finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematical Sciences (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematical-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Its Applications: Physical Science (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematics-and-its-applications-physical-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Its Applications: Probability/Statistics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematics-and-its-applications-probabilitystatistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Its Applications: Teaching (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematics-and-its-applications-teaching",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Philosophy (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematics-and-philosophy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Physics (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mathematics-and-physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mechanical-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Media and Communication Studies (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/media-and-communication-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal & Biological Chemistry (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/medicinal-biological-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal & Biological Chemistry (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/medicinal-biological-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medieval Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/medieval-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mental Health Studies (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mental-health-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mental Health Studies (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mental-health-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mineral Engineering (BASc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/mineral-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Biology (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/molecular-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Biology and Biotechnology (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/molecular-biology-and-biotechnology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Biology and Biotechnology (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/molecular-biology-and-biotechnology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Biology, Immunology & Disease (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/molecular-biology-immunology-disease",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Biology, Immunology & Disease (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/molecular-biology-immunology-disease",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Genetics and Microbiology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/molecular-genetics-and-microbiology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music (HBA) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Education (Classical) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-classical",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Education (Jazz) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-jazz",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Industry & Technology (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-industry-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Performance (Classical) (MusBacPerf) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-classical",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Performance (Jazz) (MusBacPerf) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-jazz",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Technology & Digital Media (Classical) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-technology-digital-media-classical",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Technology & Digital Media (Jazz) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-technology-digital-media-jazz",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music with Ensemble Option (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: Composition (Classical) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-classical",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: History, Culture & Theory (Classical) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-classical",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: Interdisciplinary Music Studies (Classical) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-classical",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: Interdisciplinary Music Studies (Jazz) (MusBac) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/music-jazz",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Near and Middle Eastern Civilizations (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/near-and-middle-eastern-civilizations",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience (HBSc) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/neuroscience",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/neuroscience",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nutritional Sciences (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/nutritional-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Paleontology (HBSc) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/paleontology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pathobiology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/pathobiology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Peace, Conflict and Justice (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/peace-conflict-and-justice",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmaceutical Chemistry (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/pharmaceutical-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/pharmacology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology and Biomedical Toxicology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/pharmacology-and-biomedical-toxicology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy (HBA) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/philosophy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physical Sciences (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/physical-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physical and Human Geography (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/physical-human-geography",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physical and Mathematical Sciences (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/physical-and-mathematical-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics (HBSc) — UTM, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics and Astrophysics (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/physics-and-astrophysics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics and Philosophy (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/physics-and-philosophy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physiology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/physiology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Planetary Science (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/planetary-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Plant Biology (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/plant-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Plant Biology (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/plant-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Political Science (HBA) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/political-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Population Health (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/population-health",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Population Health (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/population-health",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Portuguese (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/portuguese",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Professional Writing and Communication (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/professional-writing-and-communication",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psycholinguistics (HBSc) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/psycholinguistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psycholinguistics (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/psycholinguistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology (HBSc) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/psychology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology (Health Sciences Stream) (HBSc + HSC) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/psychology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology Research (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/psychology-research",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Public Health (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/public-health",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Public Law (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/public-law",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Public Policy (HBA) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/public-policy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Quantitative Biology (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/quantitative-biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/religion",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Renaissance Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/renaissance-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sexual Diversity Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/sexual-diversity-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Slavic and East European Languages and Cultures (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/slavic-and-east-european-languages-and-cultures",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology (HBA) — UTM, UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/sociology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Spanish (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/spanish",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistical Science: Methods and Practice (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/statistical-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistical Science: Theory and Methods (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/statistical-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistics (HBSc) — UTSC, UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/statistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Strategic Management (BBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/strategic-management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Studio Art (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/studio-art",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Synthetic and Catalytic Chemistry (HBSc) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/synthetic-and-catalytic-chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Technology, Coding and Society (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/technology-coding-and-society",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre and Drama Studies (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/theatre-and-drama-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre and Performance (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/theatre-and-performance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Urban Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/urban-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Visual Culture & Communication (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/visual-culture-and-communication",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Visual Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/visual-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Women and Gender Studies (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/women-and-gender-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Women, Gender and Sexuality Studies (HBA) — UTM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/women-and-gender-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Women’s and Gender Studies (HBA) — UTSC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/women-and-gender-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Work and Organizations: Humanities Contexts (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/work-and-organizations-humanities-contexts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Work and Organizations: Sciences Contexts (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/work-and-organizations-sciences-contexts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Work and Organizations: Social Sciences Contexts (HBA) — UTSG",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://future.utoronto.ca/program/work-and-organizations-social-sciences-contexts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "​Addiction Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Addiction-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Aging, Palliative and Supportive Care Across the Life Course (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Aging,-Palliative-and-Supportive-Care-Across-the-Life-Course",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Ancient and Medieval Philosophy (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Ancient-and-Medieval-Philosophy",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Bioethics (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Bioethics",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Book History and Print Culture (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Book-History-and-Print-Culture",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Cardiovascular Sciences (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Cardiovascular-Sciences",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Community Development (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Community-Development",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Comparative, International and Development Education (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Comparative,-International-and-Development-Education",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Contemporary East and Southeast Asian Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Contemporary-East-and-Southeast-Asian-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Developmental Biology (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Developmental-Biology",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Development Policy and Power (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Development-Policy-and-Power",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Diaspora and Transnational Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Diaspora-and-Transnational-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Education, Francophonies and Diversity (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Education,-Francophonies-and-Diversity",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Educational Policy (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Educational-Policy",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Engineering Education (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Engineering-Education",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Environmental Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Environmental-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Environment and Health (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Environment-and-Health",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Ethnic, Immigration and Pluralism Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Ethnic,-Immigration-and-Pluralism-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Food Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Food-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Genome Biology and Bioinformatics (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Genome-Biology-and-Bioinformatics",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Global Health (U of T Global Scholar) (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Global-Health",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Health Services and Policy Research (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Health-Services-and-Policy-Research",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Indigenous Health (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Indigenous-Health",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Jewish Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Jewish-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Knowledge Media Design (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Knowledge-Media-Design",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Mediterranean Archaeology (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Mediterranean-Archaeology",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Musculoskeletal Sciences (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Musculoskeletal-Sciences",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Neuromodulation and Neurotechnology (Collaborative Specialization)​",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Neuromodulation-and-Neurotechnology",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Neuroscience (Collaborative Specialization)​",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Neuroscience",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Next-Generation Precision Medicine (Collaborative Specialization)​",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Next~Generation-Precision-Medicine",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Psychology, Psychiatry and Engineering (Collaborative Specialization)​",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Psychology,-Psychiatry-and-Engineering",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Public Health Policy (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Public-Health-Policy",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Resuscitation Sciences (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Resuscitation-Sciences",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Robotics (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Robotics",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Sexual Diversity Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Sexual-Diversity-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "South Asian Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/South-Asian-Studies",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Toxicology (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Toxicology",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Women and Gender Studies (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Women-and-Gender-Studies-(Collaborative-Specialization)",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Women's Health (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Women's-Health",
+      "source_key": "graduate-calendar-collaborative"
+    },
+    {
+      "name": "Workplace Learning and Social Change (Collaborative Specialization)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sgs.calendar.utoronto.ca/collaborative/Workplace-Learning-and-Social-Change",
+      "source_key": "graduate-calendar-collaborative"
+    }
+  ]
+}

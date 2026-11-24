@@ -1,0 +1,4938 @@
+{
+  "schema_version": 1,
+  "key": "ubc",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "UBC Programs",
+      "url": "https://you.ubc.ca/programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Published Vancouver and Okanagan bachelor’s pathways. Includes named specializations as offered by the source. Bridge entries, certain local-restricted or professional routes, and rows requiring access review are outside this snapshot. Affiliation counts may include joint listings.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://you.ubc.ca/applying-ubc/requirements/international-high-schools/",
+        "scope": "UBC publishes application requirements for students at international high schools. Confirm the published requirements for the campus and degree you select."
+      }
+    },
+    {
+      "key": "vancouver-graduate",
+      "label": "Graduate Degree Programs (Vancouver)",
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Master’s and academic doctoral degree listings from all four pages of Vancouver’s graduate-program search. Graduate certificates, diplomas, and the separately regulated JD, MD, DMD and PharmD entry routes fall outside this scope.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.grad.ubc.ca/prospective-students/application-admission/check-your-eligibility",
+        "scope": "UBC outlines graduate entry requirements by degree and country of previous study. Graduate programmes set additional requirements and availability."
+      }
+    },
+    {
+      "key": "graduate-units",
+      "label": "Graduate Programs by Unit (Vancouver)",
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/unit",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Vancouver graduate programmes organised by home faculty, school and department.",
+      "audience": "general"
+    },
+    {
+      "key": "okanagan-graduate",
+      "label": "Research Graduate Programs (Okanagan)",
+      "url": "https://gradstudies.ok.ubc.ca/prospective-students/research-graduate-programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Official programme index for Okanagan graduate research programmes.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-0",
+      "url": "https://biology.ok.ubc.ca/graduate/biology/",
+      "label": "UBC Okanagan Biology graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-1",
+      "url": "https://biology.ok.ubc.ca/graduate/biochemistry-molecular-biology/",
+      "label": "UBC Okanagan Biochemistry and Molecular Biology graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-2",
+      "url": "https://biology.ok.ubc.ca/graduate/biotechnology/",
+      "label": "UBC Okanagan Biotechnology graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-3",
+      "url": "https://chemistry.ok.ubc.ca/graduate/chemistry/",
+      "label": "UBC Okanagan Chemistry graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-4",
+      "url": "https://gradstudies.ok.ubc.ca/igs/community-engagement/",
+      "label": "UBC Okanagan Community Engagement, Social Change, and Equity (IGS Theme) graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-5",
+      "url": "https://cs.ok.ubc.ca/graduate/computer-science/",
+      "label": "UBC Okanagan Computer Science graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-6",
+      "url": "https://masterdatascience.ubc.ca/programs/okanagan",
+      "label": "UBC Okanagan Data Science graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-7",
+      "url": "https://gradstudies.ok.ubc.ca/igs/digital-arts-humanities/",
+      "label": "UBC Okanagan Digital Arts & Humanities (IGS Theme) graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-8",
+      "url": "https://engineering.ok.ubc.ca/programs-admissions/grad/master-of-design/",
+      "label": "UBC Okanagan Design graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-9",
+      "url": "https://eesc.ok.ubc.ca/graduate/earth-environmental-sciences/",
+      "label": "UBC Okanagan Earth and Environmental Sciences graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-10",
+      "url": "https://education.ok.ubc.ca/degrees-programs/",
+      "label": "UBC Okanagan Education graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-11",
+      "url": "https://engineering.ok.ubc.ca/programs-admissions/grad/",
+      "label": "UBC Okanagan Engineering graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-12",
+      "url": "https://fccs.ok.ubc.ca/degrees-programs/graduate/english/",
+      "label": "UBC Okanagan English graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-13",
+      "url": "https://fccs.ok.ubc.ca/degrees-programs/graduate/fine-arts/",
+      "label": "UBC Okanagan Fine Arts graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-14",
+      "url": "https://gradstudies.ok.ubc.ca/igs/global-studies/",
+      "label": "UBC Okanagan Global Studies (IGS Theme) graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-15",
+      "url": "https://hes.ok.ubc.ca/graduate/",
+      "label": "UBC Okanagan Health & Exercise Sciences/Kinesiology graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-16",
+      "url": "https://gradstudies.ok.ubc.ca/igs/indigenous-knowledges/",
+      "label": "UBC Okanagan Indigenous Knowledges iʔ sqilxʷ aʔ cmiy̓ t smypnwíłnsəlx (IGS Theme) graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-17",
+      "url": "https://gradstudies.ok.ubc.ca/igs/",
+      "label": "UBC Okanagan Interdisciplinary Graduate Studies (IGS) graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-18",
+      "url": "https://management.ok.ubc.ca/academic-programs/pemm/",
+      "label": "UBC Okanagan Management graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-19",
+      "url": "https://mps.ok.ubc.ca/graduate/mathematics/",
+      "label": "UBC Okanagan Mathematics graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-20",
+      "url": "https://mps.ok.ubc.ca/graduate/medical-physics/",
+      "label": "UBC Okanagan Medical Physics graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-21",
+      "url": "https://nursing.ok.ubc.ca/graduate/",
+      "label": "UBC Okanagan Nursing graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-22",
+      "url": "https://gradstudies.ok.ubc.ca/igs/power-conflict-ideas/",
+      "label": "UBC Okanagan Power, Conflict and Ideas (IGS Theme) graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-23",
+      "url": "https://psych.ok.ubc.ca/graduate/clinical-psychology/",
+      "label": "UBC Okanagan Psychology: Clinical graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-24",
+      "url": "https://psych.ok.ubc.ca/graduate/psychological-science/",
+      "label": "UBC Okanagan Psychology: Psychological Science graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-25",
+      "url": "https://socialwork.ok.ubc.ca/msw-program/",
+      "label": "UBC Okanagan Social Work graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    },
+    {
+      "key": "ubc-detail-26",
+      "url": "https://gradstudies.ok.ubc.ca/igs/sustainability/",
+      "label": "UBC Okanagan Sustainability (IGS Theme) graduate offerings",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named graduate degrees/pathways explicitly advertised on this Okanagan programme detail page. Interdisciplinary themes are labelled as such in programme names. Not proof that every degree route is open in every application round; existing Vancouver and undergraduate evidence retained.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Biomedical Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biomedical-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/chemical-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical and Biological Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/chemical-biological-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/civil-engineering-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Engineering — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/computer-engineering-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/computer-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/electrical-engineering-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Engineering Physics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/engineering-physics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Engineering (joint UNBC/UBC) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/environmental-engineering-joint-unbc-ubc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/engineering-environmental/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geological Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/geological-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Integrated Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/integrated-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Manufacturing Engineering — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/manufacturing-engineering-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Manufacturing Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/manufacturing-engineering-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/materials-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mechanical-engineering-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mining Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mining-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Urban Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Applied Science (Engineering)",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/urbanstudies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient Mediterranean and Near Eastern Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/ancient-mediterranean-near-eastern-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/anthropology-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/archaeology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art History — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/art-history/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Asian Area Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/asian-area-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Asian Language and Culture — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/asian-language-culture/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Canadian Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/canadian-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cinema Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/cinema-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cognitive Systems (BA) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/cognitive-systems-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Combined Majors in Statistics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/statistics-combined-majors/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (BA) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/computer-science-vancouver-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Creative Writing — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/creative-writing-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/economics-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/english-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film Production — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/film-production/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "First Nations and Endangered Languages — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/first-nations-endangered-languages/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "First Nations and Indigenous Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/first-nations-indigenous-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/french-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Gender, Race, Sexuality, and Social Justice — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/gender-race-sexuality-social-justice/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography: Environment and Sustainability — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/geo-environment-sustainability/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography: Human Geography — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/human-geography/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "German — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/german/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/history-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Interdisciplinary Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/interdisciplinary-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Relations — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/international-relations-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Latin American Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/latin-american-studies-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Linguistics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/linguistics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (BA) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mathematics-vancouver-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Media Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/media-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medieval Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/medieval-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern European Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/modern-european-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Museum Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/museum-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/music/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/philosophy-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Political Science — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/political-science-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/psychology-vancouver-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/religion/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Romance Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/romance-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/sociology-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Spanish — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/spanish-hispanic-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Speech Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/speech-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/theatre/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre: Acting — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/theatre-acting/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre: Design and Production — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/theatre-design-production/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "United States Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/united-states-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Urban Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/urbanstudies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Visual Art (BA) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/visual-art-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Visual Art (BFA) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/visual-art-bfa/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art History and Visual Culture — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/art-history-visual-culture/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Creative Writing — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/creative-writing-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cultural Studies — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/cultural-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/english-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/french-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Languages — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/languages/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Media Studies — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/media-studies-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sustainability — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/sustainability/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Visual Arts (BFA) — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Creative and Critical Studies",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/visual-arts/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Hygiene — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/dental-hygiene/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education: Elementary and Middle Years — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/education-elementary-middle-years/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education: Indigenous Teacher Education Program (NITEP) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/education-nitep/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education: International Baccalaureate — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/education-ib/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education: Secondary — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/education-secondary/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education: West Kootenay Teacher Education Program (WKTEP) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/education-wktep/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bioeconomy Sciences and Technology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/bioeconomy-sciences-technology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Conservation — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/conservation/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forest Management — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/forest-management/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forest Operations — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/forest-operations/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Forest Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/forest-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Indigenous Land Stewardship — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/indigenous-land-stewardship/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Urban Forestry — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/urban-forestry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Wood Products — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/wood-products/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Applied Animal Biology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/applied-animal-biology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business and Markets — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/business-and-markets/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Data Analytics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/data-analytics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dietetics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/dietetics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Food Science — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/food-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Food and Nutritional Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/food-nutritional-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Food, Nutrition, and Health — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/food-nutrition-and-health/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Resource Systems — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/global-resource-systems/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nutritional Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/nutritional-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sustainable Agriculture and Environment — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/sustainable-agriculture-environment/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Management",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Commerce — Okanagan",
+      "level": "bachelor",
+      "unit": "Faculty of Management",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/commerce-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Engineering — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biomedical-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medical Laboratory Science — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/medical-laboratory-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/pharmaceutical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astronomy — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/astronomy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Atmospheric Science — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/atmospheric-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biochemistry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biology-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biophysics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biophysics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biotechnology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biotechnology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cellular, Anatomical, and Physiological Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/cellular-anatomical-physiological-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/chemistry-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cognitive Systems (BSc) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/cognitive-systems-bsc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Combined Major in Science — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/science-combined-major/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Combined Majors in Statistics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/statistics-combined-majors/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (BSc) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/computer-science-vancouver-bsc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Data Science — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/data-science-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth and Ocean Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/earth-ocean-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/environmental-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geographical Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/geographical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/geology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geophysics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/geophysics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Integrated Computer Science — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/integrated-computer-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Integrated Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/integrated-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematical Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mathematical-sciences-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (BSc) — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mathematics-vancouver-bsc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Economics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mathematics-economics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Microbiology and Immunology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/microbiology-immunology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/neuroscience/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Oceanography — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/oceanography/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/pharmacology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/physics-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistics — Vancouver",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/statistics-vancouver/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anthropology — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/anthropology-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (BA) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/economics-okanagan-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (BSc) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/economics-okanagan-bsc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Gender, Women and Sexuality Studies — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/gender-women-sexuality-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "General Studies — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/general-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/history-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Indigenous Studies — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/indigenous-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Relations — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/international-relations-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/philosophy-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, Politics, and Economics — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/philosophy-politics-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Political Science — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/political-science-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology (BA) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/psychology-okanagan-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology (BSc) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/psychology-okanagan-bsc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/sociology-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sustainability — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/sustainability/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biochemistry-molecular-biology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/biology-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/chemistry-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (BA) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/computer-science-okanagan-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (BSc) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/computer-science-okanagan-bsc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Data Science — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/data-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth and Environmental Sciences — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/earth-environmental-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ecology, Evolution, and Conservation Biology — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/ecology-evolution-conservation-biology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Chemistry — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/environmental-chemistry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Freshwater Science — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/freshwater-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "General Science — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/general-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/geography/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (BA) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mathematics-okanagan-ba/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (BSc) — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mathematics-okanagan-bsc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Microbiology — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/microbiology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/physics-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistics — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/statistics-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sustainability — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/sustainability/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology — Okanagan",
+      "level": "bachelor",
+      "unit": "Irving K. Barber Faculty of Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/zoology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education: Teaching Adolescents — Okanagan",
+      "level": "bachelor",
+      "unit": "Okanagan School of Education",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/education-teaching-adolescents/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education: Teaching Children — Okanagan",
+      "level": "bachelor",
+      "unit": "Okanagan School of Education",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/education-teaching-children/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture, Landscape Architecture, and Urbanism — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Architecture and Landscape Architecture",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/architecture-landscape-architecture-and-urbanism/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Okanagan",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering — Okanagan",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/civil-engineering-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical Engineering — Okanagan",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/electrical-engineering-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering — Okanagan",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/mechanical-engineering-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Okanagan",
+      "level": "bachelor",
+      "unit": "School of Health and Exercise Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree-okanagan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Health and Exercise Sciences (Kinesiology) — Okanagan",
+      "level": "bachelor",
+      "unit": "School of Health and Exercise Sciences",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/health-and-exercise-sciences-kinesiology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Kinesiology",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Kinesiology: Multidisciplinary Science — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Kinesiology",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/kinesiology-multidisciplinary-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Kinesiology: Neuromechanical and Physiological Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Kinesiology",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/kinesiology-neuromechanical-physiological-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Kinesiology: Social and Behavioural Sciences — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Kinesiology",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/kinesiology-social-behavioural-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Music",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: Advanced Performance — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Music",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/music-advanced-performance/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: Composition — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Music",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/music-composition/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: General Studies — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Music",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/music-general-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music: Scholarship — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Music",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/music-scholarship/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Work — Vancouver",
+      "level": "bachelor",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/social-work/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor + Master of Management Dual Degree — Vancouver",
+      "level": "bachelor",
+      "unit": "UBC Sauder School of Business",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/master-management-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Commerce — Vancouver",
+      "level": "bachelor",
+      "unit": "UBC Sauder School of Business",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/commerce/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business and Computer Science — Vancouver",
+      "level": "bachelor",
+      "unit": "UBC Sauder School of Business / Department of Computer Science",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/business-computer-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Economics — Vancouver",
+      "level": "bachelor",
+      "unit": "Vancouver School of Economics",
+      "languages": [],
+      "url": "https://you.ubc.ca/programs/international-economics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Biomedical Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Chemical and Biological Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Civil Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-civil-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Design, Technology and Society (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Electrical and Computer Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-electrical-computer-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Materials Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-materials-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Mechanical Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Mining Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mining-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Nursing (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-nursing",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Planning (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Advanced Studies in Architecture (MASA)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-advanced-studies-architecture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Advanced Studies in Landscape Architecture (MASLA)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-advanced-studies-landscape-architecture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Biomedical Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-biomedical-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Chemical and Biological Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-chemical-biological-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Civil Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-civil-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Electrical and Computer Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-electrical-computer-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Materials Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-materials-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Mechanical Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-mechanical-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Mining Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-mining-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Architecture (MARCH)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-architecture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Architecture and Master of Landscape Architecture (MARCLA)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-architecture-landscape-architecture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Planning (MAP)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-planning",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Community and Regional Planning (MCRP)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-community-regional-planning",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering Leadership in Clean Energy Engineering (MEL)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-leadership-clean-energy-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering Leadership in Dependable Software Systems (MEL)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-leadership-dependable-software-systems",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering Leadership in High Performance Buildings (MEL)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-leadership-high-performance-buildings",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering Leadership in Integrated Water Management (MEL)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-leadership-integrated-water-management",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering Leadership in Naval Architecture and Marine Engineering (MEL)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-leadership-naval-architecture-marine-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering Leadership in Sustainable Process Engineering (MEL)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-leadership-sustainable-process-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering Leadership in Urban Systems (MEL)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-leadership-urban-systems",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Biomedical Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-biomedical-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Chemical and Biological Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-chemical-biological-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Civil Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-civil-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Electrical and Computer Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-electrical-computer-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Mechanical Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-mechanical-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Mechatronics Design (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-mechatronics-design",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Mining Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-mining-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Naval Architecture and Marine Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-naval-architecture-marine-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Health Leadership and Policy in Clinical Education (MHLP)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-health-leadership-policy-clinical-care",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Health Leadership and Policy in Seniors Care (MHLP)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-health-leadership-policy-seniors-care",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Landscape Architecture (MLA)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-landscape-architecture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Nursing - Nurse Practitioner (MN)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-nursing-nurse-practitioner",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Chemical and Biological Engineering (MSc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-chemical-biological-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Materials Engineering (MSc)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-materials-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Nursing (MSN)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-nursing",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Planning (MSCP)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-planning",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Urban Design (MUD)",
+      "level": "master",
+      "unit": "Faculty of Applied Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-urban-design",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Musical Arts in Composition (DMA)",
+      "level": "other",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/doctor-of-musical-arts-composition",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Musical Arts in Orchestral Instrument (DMA)",
+      "level": "other",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/doctor-of-musical-arts-orchestral-instrument",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Musical Arts in Piano (DMA)",
+      "level": "other",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/doctor-of-musical-arts-piano",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Musical Arts in Voice (DMA)",
+      "level": "other",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/doctor-of-musical-arts-voice",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Anthropology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Art History (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Asian Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Cinema and Media Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cinema-media-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Classics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Economics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-economics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in English (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in French (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-french",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Gender, Race, Sexuality and Social Justice (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-gender-race-sexuality-social-justice",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Geography (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geography",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Germanic Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-germanic-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Hispanic Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-hispanic-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in History (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-history",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Library, Archival and Information Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Linguistics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-linguistics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Music, Emphasis Ethnomusicology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Music, Emphasis Musicology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-musicology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Music, Emphasis Theory (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-theory",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Political Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-political-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Psychology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Religious Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-religious-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Social Work (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-social-work",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Sociology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-sociology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Theatre (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Archival Studies (MAS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-archival-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Archival Studies and Master of Library and Information Studies (MASLIS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-archival-studies-library-information-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Ancient Culture, Religion and Ethnicity (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-ancient-culture-religion-ethnicity",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Anthropology (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-anthropology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Art History (Critical Curatorial Studies) (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-critical-curatorial-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Art History (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-art-history",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Asian Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-asian-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Children's Literature (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-childrens-literature",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Cinema and Media Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-cinema-media-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Classical and Near Eastern Archaeology (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-classical-near-eastern-archaeology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Classics (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-classics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Economics (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-economics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in English (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-english",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in French (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-french",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Gender, Race, Sexuality and Social Justice (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-gender-race-sexuality-social-justice",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Geography (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-geography",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Germanic Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-germanic-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Hispanic Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-hispanic-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in History (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-history",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Linguistics (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-linguistics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Music, Emphasis Ethnomusicology (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-music-ethnomusicology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Music, Emphasis Musicology (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-music-musicology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Music, Emphasis Theory (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-music-theory",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Philosophy (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-philosophy",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Political Science (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-political-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Psychology (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Religious Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-religious-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Science and Technology Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-science-technology-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Sociology (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-sociology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Theatre (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-theatre",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Data Science in Computational Linguistics (MDSCL)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science-computational-linguistics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Digital Media (MDM)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-digital-media",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Fine Arts in Creative Writing (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-fine-arts-creative-writing",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Fine Arts in Creative Writing and Theatre (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-fine-arts-creative-writing-theatre",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Fine Arts in Creative Writing, Distance Education (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-fine-arts-creative-writing-distance-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Fine Arts in Film Production (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-fine-arts-film-production",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Fine Arts in Film Production and Creative Writing (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-fine-arts-film-production-creative-writing",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Fine Arts in Theatre (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-fine-arts-theatre",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Fine Arts in Visual Art (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-fine-arts-visual-art",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Journalism (MJ)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-journalism",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Library and Information Studies (MLIS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-library-information-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Composition (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-composition",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Conducting (Emphasis Choral Conducting) (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-choral-conducting",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Conducting (Emphasis Orchestral Conducting) (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-orchestral-conducting",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Conducting (Emphasis Wind Conducting) (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-wind-conducting",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Guitar (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-guitar",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Harpsichord (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-harpsichord",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Historical Performance Practice (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-historical-performance-practice",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Opera (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-opera",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Orchestral Instrument (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-orchestral-instrument",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Organ (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-organ",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Piano (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-piano",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Music in Voice (MMUS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-music-voice",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Public Policy and Global Affairs (MPPGA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-public-policy-global-affairs",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Geography (MSc)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-geography",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Social Work (MSW)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-social-work",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Accounting (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Finance (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Management Information Systems (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Management Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Marketing and Behavioural Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Organizational Behaviour (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Strategy and Business Economics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-strategy-business-economics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Transportation and Logistics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-transportation-logistics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Business Administration in Urban Land Economics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Business Administration (MBA)",
+      "level": "master",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-business-administration",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Business Analytics (MBAN)",
+      "level": "master",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-business-analytics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Management (MM)",
+      "level": "master",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-management",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Business Administration in Finance (MSCB)",
+      "level": "master",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-business-administration-finance",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Business Administration in Management Information Systems (MSCB)",
+      "level": "master",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-business-administration-management-information-systems",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Business Administration in Transportation and Logistics (MSCB)",
+      "level": "master",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-business-administration-transportation-logistics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Professional Master of Business Administration (PMBA)",
+      "level": "master",
+      "unit": "Faculty of Commerce and Business Administration",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/professional-master-of-business-administration",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Craniofacial Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Craniofacial Science and Diploma in Endodontics (PhD/Dip. Endodontics)",
+      "level": "phd",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science-diploma-endodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Craniofacial Science and Diploma in Orthodontics (PhD/Dip. Orthodontics)",
+      "level": "phd",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science-diploma-orthodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Craniofacial Science and Diploma in Pediatric Dentistry (PhD/Dip. Pediatric Dentistry)",
+      "level": "phd",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science-diploma-pediatric-dentistry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Craniofacial Science and Diploma in Periodontics (PhD/Dip. Periodontics)",
+      "level": "phd",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science-diploma-periodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Craniofacial Science and Diploma in Prosthodontics (PhD/Dip. Prosthodontics)",
+      "level": "phd",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science-diploma-prosthodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Craniofacial Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-craniofacial-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Craniofacial Science and Diploma in Endodontics (MSc/Dip. Endodontics)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-science-craniofacial-science-diploma-endodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Craniofacial Science and Diploma in Orthodontics (MSc/Dip. Orthodontics)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-science-craniofacial-science-diploma-orthodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Craniofacial Science and Diploma in Pediatric Dentristy (MSc/Dip. Pediatric Dentistry)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-science-craniofacial-science-diploma-pediatric-dentistry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Craniofacial Science and Diploma in Periodontics (MSc/Dip. Periodontics)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-science-craniofacial-science-diploma-periodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Craniofacial Science and Diploma in Prosthodontics (MSc/Dip. Prosthodontics)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-science-craniofacial-science-diploma-prosthodontics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Education in Educational Leadership and Policy (EdD)",
+      "level": "other",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/doctor-of-education-educational-leadership-policy",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Counselling Psychology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-counselling-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Curriculum Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-curriculum-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Educational Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-educational-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Human Development, Learning, and Culture (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-development-learning-culture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Kinesiology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-kinesiology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Language and Literacy Education (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Measurement, Evaluation and Research Methodology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-measurement-evaluation-research-methodology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in School and Applied Child Psychology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-school-applied-child-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Special Education (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-special-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Teaching English as a Second Language (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Art Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-art-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Counselling Psychology (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-counselling-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Curriculum Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-curriculum-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Early Childhood Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-early-childhood-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Educational Studies (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-educational-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Health, Outdoor and Physical Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-health-outdoor-physical-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Home Economics Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-home-economics-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Human Development, Learning, and Culture (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-human-development-learning-culture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Kinesiology (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-kinesiology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Literacy Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-literacy-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Mathematics Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-mathematics-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Measurement, Evaluation and Research Methodology (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-measurement-evaluation-research-methodology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Media and Technology Studies Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-media-technology-studies-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Modern Languages Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-modern-languages-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Music Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-music-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in School and Applied Child Psychology (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-school-applied-child-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Science Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-science-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Social Studies Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-social-studies-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Special Education (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-special-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Teaching English as a Second Language (MA)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-teaching-english-second-language",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Adult Learning and Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-adult-learning-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Adult Learning and Global Change (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-adult-learning-global-change",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Art Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-art-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Counselling Psychology (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-counselling-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Curriculum Studies (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-curriculum-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Curriculum and Leadership (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-curriculum-leadership",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Early Childhood Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-early-childhood-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Educational Administration and Leadership (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-educational-administration-leadership",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Educational Studies (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-educational-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Health, Outdoor and Physical Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-health-outdoor-physical-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Higher Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-higher-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Home Economics Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-home-economics-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Human Development, Learning, and Culture (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-human-development-learning-culture",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Indigenous Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-indigenous-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Literacy Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-literacy-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Mathematics Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-mathematics-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Measurement, Evaluation and Research Methodology (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-measurement-evaluation-research-methodology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Media and Technology Studies Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-media-technology-studies-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Modern Languages Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-modern-languages-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Music Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-music-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in School and Applied Child Psychology (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-school-applied-child-psychology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Science Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-science-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Social Studies Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-social-studies-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Society, Culture and Politics in Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-society-culture-politics-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Special Education (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-special-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Education in Teaching English as a Second Language (MEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-education-teaching-english-second-language",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Educational Technology (MET)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-educational-technology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of High Performance Coaching and Technical Leadership (MHPCTL)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-high-performance-coaching-technical-leadership",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Kinesiology (MKin)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-kinesiology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Museum Education (MMEd)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-museum-education",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Kinesiology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-kinesiology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Forestry (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Forestry (MASc)",
+      "level": "master",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-forestry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Forestry (MF)",
+      "level": "master",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-forestry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Geomatics for Environmental Management (MGEM)",
+      "level": "master",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-geomatics-environmental-management",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of International Forestry (MIF)",
+      "level": "master",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-international-forestry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Forestry (MSc)",
+      "level": "master",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-forestry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Sustainable Forest Management (MSFM)",
+      "level": "master",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-sustainable-forest-management",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Urban Forestry Leadership (MUFL)",
+      "level": "master",
+      "unit": "Faculty of Forestry & Environmental Stewardship",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-urban-forestry-leadership",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Applied Animal Biology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Food Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-food-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Human Nutrition (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Integrated Studies in Land and Food Systems (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Plant Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-plant-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Soil Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-soil-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Food Science (MFS)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-food-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Food and Resource Economics (MFRE)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-food-resource-economics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Land and Water Systems (MLWS)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-land-water-systems",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Nutrition and Dietetics (MND)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-nutrition-dietetics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Applied Animal Biology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-applied-animal-biology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Food Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-food-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Human Nutrition (MSc)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-human-nutrition",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Integrated Studies in Land and Food Systems (MSc)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-integrated-studies-land-food-systems",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Plant Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-plant-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Soil Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Land and Food Systems",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-soil-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Audiology and Speech Sciences (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Biochemistry and Molecular Biology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Cell and Developmental Biology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Experimental Medicine (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Interdisciplinary Oncology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-interdisciplinary-oncology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Medical Genetics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Medical Genetics, Sub-Specialization in Genetic and Genomic Counselling (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Neuroscience (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-neuroscience",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Pathology and Laboratory Medicine (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pathology-laboratory-medicine",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Pharmacology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Population and Public Health (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Rehabilitation Sciences (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Women+ and Children's Health Sciences (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Global Surgical Care (MGSC)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-global-surgical-care",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Health Administration (MHA)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-health-administration",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Health Science (MHSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-health-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Occupational Therapy (MOT)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-occupational-therapy",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Physical Therapy (MPT)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-physical-therapy",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Physical Therapy and Doctor of Philosophy in Rehabilitation Sciences (MPTPHD)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-physical-therapy-phd-rehabilitation-sciences",
+      "source_key": "vancouver-graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "Master of Public Health (MPH)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-public-health",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Public Health and Master of Science in Nursing (MPH/MSN)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-public-health-master-nursing",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Audiology and Speech Sciences, Sub-Specialization in Audiology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-audiology-speech-sciences-audiology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Audiology and Speech Sciences, Sub-Specialization in Speech-Language Pathology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-audiology-speech-sciences-speech-language-pathology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Biochemistry and Molecular Biology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-biochemistry-molecular-biology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Cell and Developmental Biology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-cell-developmental-biology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Experimental Medicine (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-experimental-medicine",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Genetic Counselling (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-genetic-counselling",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Interdisciplinary Oncology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-interdisciplinary-oncology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Medical Genetics (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-medical-genetics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Neuroscience (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-neuroscience",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Occupational and Environmental Hygiene (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-occupational-environmental-hygiene",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Pathology and Laboratory Medicine (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-pathology-laboratory-medicine",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Pharmacology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-pharmacology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Population and Public Health (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-population-public-health",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Rehabilitation Sciences (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-rehabilitation-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Surgery (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-surgery",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Women+ and Children's Health Sciences (MSc)",
+      "level": "master",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-women-children-health-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Pharmaceutical Sciences (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmaceutical-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Pharmaceutical Sciences (MSc)",
+      "level": "master",
+      "unit": "Faculty of Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-pharmaceutical-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Astronomy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Atmospheric Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Bioinformatics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Botany (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Chemistry (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Computer Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-computer-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Genome Science and Technology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Geological Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Geological Sciences (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Geophysics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Mathematics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Medical Physics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Microbiology and Immunology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-microbiology-immunology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Oceanography (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Oceans and Fisheries (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceans-fisheries",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Physics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-physics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Resources, Environment and Sustainability (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Statistics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-statistics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Zoology (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Engineering Physics (MASc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-engineering-physics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Geological Engineering (MASc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-geological-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Applied Science in Geophysics (MASc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-applied-science-geophysics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Resources, Environment and Sustainability (MA)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-resources-environment-sustainability",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Data Science (MDS)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Engineering in Geological Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-engineering-geological-engineering",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Astronomy (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-astronomy",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Atmospheric Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-atmospheric-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Bioinformatics (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-bioinformatics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Botany (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-botany",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Chemistry (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-chemistry",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Computer Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-computer-science",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Genome Science and Technology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-genome-science-technology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Geological Sciences (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-geological-sciences",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Geophysics (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-geophysics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Mathematics (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-mathematics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Medical Physics (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-medical-physics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Microbiology and Immunology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-microbiology-immunology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Oceanography (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-oceanography",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Oceans and Fisheries (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-oceans-fisheries",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Physics (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-physics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Resources, Environment and Sustainability (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-resources-environment-sustainability",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Statistics (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-statistics",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Zoology (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-zoology",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Interdisciplinary Studies (PhD)",
+      "level": "phd",
+      "unit": "Graduate and Postdoctoral Studies",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-interdisciplinary-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Arts in Interdisciplinary Studies (MA)",
+      "level": "master",
+      "unit": "Graduate and Postdoctoral Studies",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-interdisciplinary-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Master of Science in Interdisciplinary Studies (MSc)",
+      "level": "master",
+      "unit": "Graduate and Postdoctoral Studies",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-interdisciplinary-studies",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Doctor of Philosophy in Law (PhD)",
+      "level": "phd",
+      "unit": "Peter A. Allard School of Law",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-law",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "LLM - Master of Laws (Common Law) (LLMCL)",
+      "level": "master",
+      "unit": "Peter A. Allard School of Law",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/llm-master-of-laws-common-law",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "LLM - Master of Laws (LLM)",
+      "level": "master",
+      "unit": "Peter A. Allard School of Law",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/llm-master-of-laws",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "LLM in Taxation (LLMT)",
+      "level": "master",
+      "unit": "Peter A. Allard School of Law",
+      "languages": [],
+      "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/llm-taxation",
+      "source_key": "vancouver-graduate"
+    },
+    {
+      "name": "Biology — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://biology.ok.ubc.ca/graduate/biology/",
+      "source_key": "ubc-detail-0"
+    },
+    {
+      "name": "Biology — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://biology.ok.ubc.ca/graduate/biology/",
+      "source_key": "ubc-detail-0"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://biology.ok.ubc.ca/graduate/biochemistry-molecular-biology/",
+      "source_key": "ubc-detail-1"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://biology.ok.ubc.ca/graduate/biochemistry-molecular-biology/",
+      "source_key": "ubc-detail-1"
+    },
+    {
+      "name": "Biotechnology — Okanagan (Master of Biotechnology (MBtec))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://biology.ok.ubc.ca/graduate/biotechnology/",
+      "source_key": "ubc-detail-2"
+    },
+    {
+      "name": "Chemistry — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://chemistry.ok.ubc.ca/graduate/chemistry/",
+      "source_key": "ubc-detail-3"
+    },
+    {
+      "name": "Chemistry — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://chemistry.ok.ubc.ca/graduate/chemistry/",
+      "source_key": "ubc-detail-3"
+    },
+    {
+      "name": "Community Engagement, Social Change, and Equity (IGS Theme) — Okanagan (Master of Arts (MA))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/community-engagement/",
+      "source_key": "ubc-detail-4"
+    },
+    {
+      "name": "Community Engagement, Social Change, and Equity (IGS Theme) — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/community-engagement/",
+      "source_key": "ubc-detail-4"
+    },
+    {
+      "name": "Computer Science — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://cs.ok.ubc.ca/graduate/computer-science/",
+      "source_key": "ubc-detail-5"
+    },
+    {
+      "name": "Computer Science — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://cs.ok.ubc.ca/graduate/computer-science/",
+      "source_key": "ubc-detail-5"
+    },
+    {
+      "name": "Data Science — Okanagan (Master of Data Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://masterdatascience.ubc.ca/programs/okanagan",
+      "source_key": "ubc-detail-6"
+    },
+    {
+      "name": "Digital Arts & Humanities (IGS Theme) — Okanagan (Master of Arts (MA))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/digital-arts-humanities/",
+      "source_key": "ubc-detail-7"
+    },
+    {
+      "name": "Digital Arts & Humanities (IGS Theme) — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/digital-arts-humanities/",
+      "source_key": "ubc-detail-7"
+    },
+    {
+      "name": "Design — Okanagan (Master of Design)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://engineering.ok.ubc.ca/programs-admissions/grad/master-of-design/",
+      "source_key": "ubc-detail-8"
+    },
+    {
+      "name": "Earth and Environmental Sciences — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://eesc.ok.ubc.ca/graduate/earth-environmental-sciences/",
+      "source_key": "ubc-detail-9"
+    },
+    {
+      "name": "Earth and Environmental Sciences — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://eesc.ok.ubc.ca/graduate/earth-environmental-sciences/",
+      "source_key": "ubc-detail-9"
+    },
+    {
+      "name": "Education — Okanagan (Doctor of Education)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://education.ok.ubc.ca/degrees-programs/",
+      "source_key": "ubc-detail-10"
+    },
+    {
+      "name": "Engineering — Okanagan (Master of Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://engineering.ok.ubc.ca/programs-admissions/grad/",
+      "source_key": "ubc-detail-11"
+    },
+    {
+      "name": "Engineering — Okanagan (Master of Applied Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://engineering.ok.ubc.ca/programs-admissions/grad/",
+      "source_key": "ubc-detail-11"
+    },
+    {
+      "name": "Engineering — Okanagan (Doctor of Philosophy)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://engineering.ok.ubc.ca/programs-admissions/grad/",
+      "source_key": "ubc-detail-11"
+    },
+    {
+      "name": "English — Okanagan (Master of Arts)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://fccs.ok.ubc.ca/degrees-programs/graduate/english/",
+      "source_key": "ubc-detail-12"
+    },
+    {
+      "name": "Fine Arts — Okanagan (Master of Fine Arts)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://fccs.ok.ubc.ca/degrees-programs/graduate/fine-arts/",
+      "source_key": "ubc-detail-13"
+    },
+    {
+      "name": "Global Studies (IGS Theme) — Okanagan (Master of Arts (MA))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/global-studies/",
+      "source_key": "ubc-detail-14"
+    },
+    {
+      "name": "Global Studies (IGS Theme) — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/global-studies/",
+      "source_key": "ubc-detail-14"
+    },
+    {
+      "name": "Health & Exercise Sciences/Kinesiology — Okanagan (Master of Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://hes.ok.ubc.ca/graduate/",
+      "source_key": "ubc-detail-15"
+    },
+    {
+      "name": "Health & Exercise Sciences/Kinesiology — Okanagan (Doctor of Philosophy)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://hes.ok.ubc.ca/graduate/",
+      "source_key": "ubc-detail-15"
+    },
+    {
+      "name": "Indigenous Knowledges iʔ sqilxʷ aʔ cmiy̓ t smypnwíłnsəlx (IGS Theme) — Okanagan (Master of Arts (MA))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/indigenous-knowledges/",
+      "source_key": "ubc-detail-16"
+    },
+    {
+      "name": "Indigenous Knowledges iʔ sqilxʷ aʔ cmiy̓ t smypnwíłnsəlx (IGS Theme) — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/indigenous-knowledges/",
+      "source_key": "ubc-detail-16"
+    },
+    {
+      "name": "Interdisciplinary Graduate Studies (IGS) — Okanagan (Master’s pathway)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/",
+      "source_key": "ubc-detail-17"
+    },
+    {
+      "name": "Interdisciplinary Graduate Studies (IGS) — Okanagan (Doctoral pathway)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/",
+      "source_key": "ubc-detail-17"
+    },
+    {
+      "name": "Management — Okanagan (Master of Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://management.ok.ubc.ca/academic-programs/pemm/",
+      "source_key": "ubc-detail-18"
+    },
+    {
+      "name": "Mathematics — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://mps.ok.ubc.ca/graduate/mathematics/",
+      "source_key": "ubc-detail-19"
+    },
+    {
+      "name": "Mathematics — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://mps.ok.ubc.ca/graduate/mathematics/",
+      "source_key": "ubc-detail-19"
+    },
+    {
+      "name": "Medical Physics — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://mps.ok.ubc.ca/graduate/medical-physics/",
+      "source_key": "ubc-detail-20"
+    },
+    {
+      "name": "Medical Physics — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://mps.ok.ubc.ca/graduate/medical-physics/",
+      "source_key": "ubc-detail-20"
+    },
+    {
+      "name": "Nursing — Okanagan (Master of Science in Nursing (MSN))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://nursing.ok.ubc.ca/graduate/",
+      "source_key": "ubc-detail-21"
+    },
+    {
+      "name": "Nursing — Okanagan (Doctor of Philosophy (PhD) in Nursing)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://nursing.ok.ubc.ca/graduate/",
+      "source_key": "ubc-detail-21"
+    },
+    {
+      "name": "Power, Conflict and Ideas (IGS Theme) — Okanagan (Master of Arts (MA))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/power-conflict-ideas/",
+      "source_key": "ubc-detail-22"
+    },
+    {
+      "name": "Power, Conflict and Ideas (IGS Theme) — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/power-conflict-ideas/",
+      "source_key": "ubc-detail-22"
+    },
+    {
+      "name": "Psychology: Clinical — Okanagan (Masters of Arts (MA) - PhD Track)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://psych.ok.ubc.ca/graduate/clinical-psychology/",
+      "source_key": "ubc-detail-23"
+    },
+    {
+      "name": "Psychology: Clinical — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://psych.ok.ubc.ca/graduate/clinical-psychology/",
+      "source_key": "ubc-detail-23"
+    },
+    {
+      "name": "Psychology: Psychological Science — Okanagan (Masters of Arts (MA) - PhD Track)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://psych.ok.ubc.ca/graduate/psychological-science/",
+      "source_key": "ubc-detail-24"
+    },
+    {
+      "name": "Psychology: Psychological Science — Okanagan (Doctor of Philosophy (PhD)-Psychological Science)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://psych.ok.ubc.ca/graduate/psychological-science/",
+      "source_key": "ubc-detail-24"
+    },
+    {
+      "name": "Social Work — Okanagan (Master of Social Work (MSW))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://socialwork.ok.ubc.ca/msw-program/",
+      "source_key": "ubc-detail-25"
+    },
+    {
+      "name": "Sustainability (IGS Theme) — Okanagan (Master of Science (MSc))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/sustainability/",
+      "source_key": "ubc-detail-26"
+    },
+    {
+      "name": "Sustainability (IGS Theme) — Okanagan (Master of Arts (MA))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/sustainability/",
+      "source_key": "ubc-detail-26"
+    },
+    {
+      "name": "Sustainability (IGS Theme) — Okanagan (Doctor of Philosophy (PhD))",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gradstudies.ok.ubc.ca/igs/sustainability/",
+      "source_key": "ubc-detail-26"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "key": "nottingham",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "The University of Nottingham - Undergraduate Study - Faculties and Schools",
+      "url": "https://runicdictionary.nottingham.ac.uk/ugstudy/introduction/about/faculties-and-schools.php",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of American and Canadian Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Institute of Film and Television Studies",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of American and Canadian Studies"
+    },
+    {
+      "name": "School of English Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of History",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Humanities",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Department of Archaeology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Department of Art History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Department of Classics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Department of Music",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Department of Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Department of Theology and Religious Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "School of Modern Languages and Cultures",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Faculty of Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Architecture and Built Environment",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Chemical and Environmental Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Civil Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Electrical and Electronic Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Mechanical, Materials and Manufacturing Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Faculty of Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Nottingham University Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "School of Contemporary Chinese Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "School of Economics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "School of Geography",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "School of Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "School of Politics and International Relations",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "School of Sociology and Social Policy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "Faculty of Medicine and Health Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Biology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Biomedical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Clinical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Community Health Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Graduate Entry Medicine and Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Molecular Medical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Nursing, Midwifery and Physiotherapy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Pharmacy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    },
+    {
+      "name": "School of Veterinary Medicine and Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine and Health Sciences"
+    }
+  ]
+}

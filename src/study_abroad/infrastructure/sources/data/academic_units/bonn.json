@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "key": "bonn",
+  "sources": [
+    {
+      "key": "official-structure-2",
+      "label": "Faculties — University of Bonn",
+      "url": "https://www.uni-bonn.de/en/university/organisation-and-institutions/faculties-research-centers-and-other-academic-units/faculties",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Protestant Theology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Catholic Theology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Agricultural, Nutritional and Engineering Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Mathematics and Natural Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Law and Economics",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Law and Economics"
+    },
+    {
+      "name": "Law",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Law and Economics"
+    }
+  ]
+}

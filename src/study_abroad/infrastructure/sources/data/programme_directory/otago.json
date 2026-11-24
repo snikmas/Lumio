@@ -1,0 +1,1560 @@
+{
+  "schema_version": 1,
+  "key": "otago",
+  "sources": [
+    {
+      "key": "degrees",
+      "label": "University of Otago Qualifications and Programmes",
+      "url": "https://www.otago.ac.nz/study/qualifications",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Degree listings from Otago’s interdivisional and academic division catalogues. Certificates, diplomas and higher doctorates requiring separate eligibility review are outside this snapshot. The official index links each programme and its conditions.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.otago.ac.nz/international/future-students/how-to-apply",
+        "scope": "Otago provides an application procedure for international students, including choosing a programme before checking programme-specific requirements."
+      }
+    },
+    {
+      "key": "international-2027-science-subjects",
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "label": "2027 Bachelor of Science subjects in international tuition table",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All named subjects printed under Bachelor of Science in the 2027 international fee table. These are degree-subject offerings; specific major/minor requirements must be checked in the qualification handbook. Direct primary access returned 403; official indexed page verified. Other qualifications and subject catalogues remain outside this increment.",
+      "audience": "general"
+    },
+    {
+      "key": "international-2027-humanities-subjects",
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "label": "2027 Bachelor of Arts subjects in international tuition table",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All named subjects printed under Bachelor of Arts in the 2027 international fee table. These are degree-subject offerings; specific major/minor requirements must be checked in the qualification handbook. Direct primary access returned 403; official indexed page verified. Other qualifications and subject catalogues remain outside this increment.",
+      "audience": "general"
+    },
+    {
+      "key": "business-school-majors",
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "label": "Otago Business School Bachelor of Commerce majors",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Eight major subjects explicitly enumerated on the university business-school undergraduate overview. No minor subjects included; general degree entry requirements still apply.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor of Arts and Commerce (BACom)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Arts and Science (BASc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Commerce and Science (BComSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Sustainability (BSust)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Higher Education (MHEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Arts (BA)",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Music (MusB)",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Performing Arts (BPA)",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Social Work (BSW)",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Arts with Honours (BA(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Music with Honours (MusB(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Social Work with Honours (BSW(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Archaeology and Heritage Practice (MArcHP)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Arts (Coursework) (MA(Coursework))",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Arts (Thesis) (MA(Thesis))",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Creative Writing (MCW)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Communications (MComms)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Fine Arts (MFA)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Indigenous Studies (MIndS)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of International Development and Planning (MIDP)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of International Studies (MIntSt)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Music (Coursework) (MMus(Coursework))",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Peace and Conflict Studies (MPCS)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Planning (MPlan)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Politics (MPols)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Social and Community Work (Applied) (MSCW(Applied))",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Social Work (MSW)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Teaching English to Speakers of Other Languages (MTESOL)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Doctor of Musical Arts (DMA)",
+      "level": "other",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Teaching (BTchg)",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Education and Learning (MEdLn)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Teaching and Learning (MTchgLn)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Doctor of Education (EdD)",
+      "level": "other",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Laws (LLB)",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Laws with Honours (LLB(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Laws (LLM)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Theology (BTheol)",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Theology with Honours (BTheol(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Chaplaincy (MChap)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Faith-based Leadership and Management (MFBLM)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Ministry (MMin)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Theology (MTheol)",
+      "level": "master",
+      "unit": "Division of Humanities – Te Kete Aronui",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Commerce (BCom)",
+      "level": "bachelor",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Entrepreneurship (BEntr)",
+      "level": "bachelor",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Business (MBus)",
+      "level": "master",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Business Administration (MBA)",
+      "level": "master",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Commerce (MCom)",
+      "level": "master",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Sustainable Business (MSusBus)",
+      "level": "master",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Doctor of Business Administration (DBA)",
+      "level": "other",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Doctor of Commerce (DCom)",
+      "level": "other",
+      "unit": "Division of Commerce",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Dental Surgery (BDS)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Dental Technology (BDentTech)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Oral Health (BOH)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Dental Surgery with Honours (BDS(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Dental Technology with Honours (BDentTech(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Community Dentistry (MComDent)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Dental Technology (MDentTech)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Dentistry (MDent)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Oral Health (MOH)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Doctor of Clinical Dentistry (DClinDent)",
+      "level": "other",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Biomedical Sciences (BBiomedSc)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Health Sciences (BHealSc)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Medical Laboratory Science (BMLSc)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Pharmaceutical Science (BPharmSc)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Radiation Therapy (BRT)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Medical Laboratory Science with Honours (BMLSc(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Biomedical Sciences with Honours (BBiomedSc(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Radiation Therapy with Honours (BRT(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Advanced Nursing Practice (MAdvNP)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Bioethics and Health Law (MBHL)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Biomedical Sciences (MBiomedSc)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Health Sciences (MHealSc)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Medical Laboratory Science (MMLSc)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Nursing Science (MNSc)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Medicine and Bachelor of Surgery (MB ChB)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Medical Science with Honours (BMedSc(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Aviation Medicine (MAvMed)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Medical Science (MMedSc)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Occupational Medicine (MOccMed)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Ophthalmology (MOphth)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Primary Health Care (MPHC)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Public Health (MPH)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Travel Medicine (MTravMed)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Pharmacy (BPharm)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Pharmacy with Honours (BPharm(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Clinical Pharmacy (MClinPharm)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Pharmacy (MPharm)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Physiotherapy (BPhty)",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Physiotherapy with Honours (BPhty(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Physiotherapy (MPhty)",
+      "level": "master",
+      "unit": "Division of Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Engineering with Honours in Software Engineering (BE)(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Science (BSc)",
+      "level": "bachelor",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Surveying (BSurv)",
+      "level": "bachelor",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Surveying with Honours (BSurv(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Science with Honours (BSc(Hons))",
+      "level": "bachelor",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Clinical Exercise Physiology (MCEP)",
+      "level": "master",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Science (Applied) (MSc(Applied))",
+      "level": "master",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Science (Thesis) (MSc(Thesis))",
+      "level": "master",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Science (Coursework) (MSc(Coursework))",
+      "level": "master",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Sport Development and Management (MSpDM)",
+      "level": "master",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Surveying (MSurv)",
+      "level": "master",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Master of Wildlife Conservation (MWLC)",
+      "level": "master",
+      "unit": "Division of Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "degrees"
+    },
+    {
+      "name": "Bachelor of Science — Agricultural Innovation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Anatomy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Aquaculture and Fisheries",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Biochemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Botany",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Data Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Ecology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Energy Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Environmental Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Exercise and Sport Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Food Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Forensic Analytical Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Genetics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Geographic Information Systems",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Geography",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Geology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Human Nutrition",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Land Planning and Development",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Marine Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Microbiology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Neuroscience",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Pharmacology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Physical Education, Activity and Health",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Physiology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Plant Biotechnology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Software Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Sport and Exercise Nutrition",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Sport Development and Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Statistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Surveying Measurement",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Sustainable Energy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Science — Zoology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+      "source_key": "international-2027-science-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Anthropology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Biblical Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Chinese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Christian Thought and History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Classics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Communication Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Criminology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Data Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — English and Linguistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Environmental Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Film and Media Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — French",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Gender Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Geography",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — German",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Global Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Indigenous Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Japanese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Language and Linguistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Linguistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Māori Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Pacific Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Philosophy, Politics and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Politics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Religious Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Sociology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Spanish",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Sport Development and Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Statistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Theatre Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Arts — Tourism, Languages and Cultures",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/humanities",
+      "source_key": "international-2027-humanities-subjects"
+    },
+    {
+      "name": "Bachelor of Commerce — Accounting",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    },
+    {
+      "name": "Bachelor of Commerce — Business Analytics",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    },
+    {
+      "name": "Bachelor of Commerce — Economics",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    },
+    {
+      "name": "Bachelor of Commerce — Finance",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    },
+    {
+      "name": "Bachelor of Commerce — Human Resource Management",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    },
+    {
+      "name": "Bachelor of Commerce — International Business",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    },
+    {
+      "name": "Bachelor of Commerce — Management",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    },
+    {
+      "name": "Bachelor of Commerce — Marketing",
+      "level": "bachelor",
+      "unit": "Otago Business School",
+      "languages": [],
+      "url": "https://www.otago.ac.nz/business/study/undergraduate",
+      "source_key": "business-school-majors"
+    }
+  ]
+}

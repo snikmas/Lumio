@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "key": "trinity-dublin",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties and Schools - College Structure | Trinity College Dublin",
+      "url": "https://www.tcd.ie/structure/faculties-and-schools/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All three faculties and their 24 schools on the public academic structure page, with named centres shown under schools. The page also lists disciplines and links to separate teaching and research structures."
+    },
+    {
+      "key": "research-institutes",
+      "label": "Trinity Research Institutes",
+      "url": "https://www.tcd.ie/structure/research/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All five units in the university’s Trinity Research Institutes section. The page lists research centres, collaborative groupings and other institutes separately."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts, Humanities and Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Trinity Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Creative Arts",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of English",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Histories and Humanities",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "Trinity Centre for Women's, Gender and Sexuality Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Histories and Humanities"
+    },
+    {
+      "name": "School of Languages, Literatures and Cultural Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Linguistic, Speech and Communication Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Psychology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Religion, Theology, and Peace Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Social Sciences and Philosophy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "School of Social Work and Social Policy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts, Humanities and Social Sciences"
+    },
+    {
+      "name": "Faculty of Health Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Dental Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health Sciences"
+    },
+    {
+      "name": "School of Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health Sciences"
+    },
+    {
+      "name": "School of Nursing and Midwifery",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health Sciences"
+    },
+    {
+      "name": "School of Pharmacy and Pharmaceutical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Health Sciences"
+    },
+    {
+      "name": "Faculty of Science, Technology, Engineering and Mathematics",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Biochemistry and Immunology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "School of Chemistry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "School of Computer Science and Statistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "School of Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "School of Genetics and Microbiology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "School of Mathematics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "School of Natural Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "The Centre for Microscopy and Analysis",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Natural Sciences"
+    },
+    {
+      "name": "Trinity Centre for the Environment",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Natural Sciences"
+    },
+    {
+      "name": "School of Physics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Science, Technology, Engineering and Mathematics"
+    },
+    {
+      "name": "Centre for Research on Adaptive Nanostructures and Nanodevices (CRANN)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "The Trinity Long Room Hub (TLRH)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Trinity Biomedical Sciences Institute (TBSI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Trinity College Institute of Neuroscience (TCIN)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Trinity Translational Medicine Institute (TTMI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    }
+  ]
+}

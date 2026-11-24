@@ -1,0 +1,2106 @@
+{
+  "schema_version": 1,
+  "key": "trinity-dublin",
+  "sources": [
+    {
+      "key": "international-applicants",
+      "label": "International applicants",
+      "url": "https://www.tcd.ie/study/international/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Entry guidance and programmes by level for international applicants.",
+      "audience": "international"
+    },
+    {
+      "key": "research",
+      "label": "Prospective graduate research students",
+      "url": "https://www.tcd.ie/graduatestudies/prospective-students/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Research degrees and applicant guidance.",
+      "audience": "general"
+    },
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate courses A–Z",
+      "url": "https://www.tcd.ie/courses/undergraduate/a-z-of-ug-courses/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Undergraduate degree entries in the A–Z directory, excluding preparatory and access courses. Confirm entry restrictions on individual degree pages.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.tcd.ie/study/international/how-to-apply/entry-requirements.php",
+        "scope": "Trinity sets undergraduate entrance and English-language requirements for holders of international qualifications."
+      }
+    },
+    {
+      "key": "postgraduate",
+      "label": "Postgraduate courses A–Z",
+      "url": "https://www.tcd.ie/courses/postgraduate/a-z-of-pg-courses/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Named taught degrees identifiable from their award titles in the A–Z postgraduate catalogue. Standalone certificates and diplomas are outside this import. Research listings are separate.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.tcd.ie/study/apply/admission-requirements/postgraduate/index.php",
+        "scope": "Trinity publishes postgraduate degree admissions requirements for international qualifications. Programme-specific requirements apply."
+      }
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "Postgraduate research",
+      "url": "https://www.tcd.ie/courses/postgraduate/postgraduate-research/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Trinity’s main research degree route links to application, supervision and school-specific requirements. Available awards and individual research areas differ by school.",
+      "audience": "general"
+    },
+    {
+      "key": "standing-doctoral",
+      "label": "Selected school research degrees",
+      "url": "https://www.tcd.ie/courses/postgraduate/postgraduate-research/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Two published school-level PhD degrees. Trinity’s postgraduate research directory links to the university’s other school-specific degrees and supervision procedures.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.tcd.ie/graduatestudies/prospective-students/",
+        "scope": "Trinity welcomes postgraduate applications worldwide, including at doctoral level. Schools set research and supervisor requirements."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Acting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/acting/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient and Medieval History and Culture",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/ancient-and-medieval-history-and-culture/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History and Archaeology (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/ancient-history-and-archaeology-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor in Civil Law",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/bachelor-in-civil-law/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/biochemistry-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/biomedical-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Botany: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/botany-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/business-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Studies and French",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/business-studies-and-french/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Studies and German",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/business-studies-and-german/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Studies and Polish",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/business-studies-and-polish/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Studies and Russian",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/business-studies-and-russian/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Studies and Spanish",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/business-studies-and-spanish/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business, Economics and Social Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/business-economics-and-social-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/chemical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Biosciences: Chemical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/chemistry-with-biosciences-chemical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Molecular Modelling: Chemical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/chemistry-with-molecular-modelling-chemical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry: Chemical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/chemistry-chemical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil, Structural, and Environmental Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/civil-structural-and-environmental-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Civilisation (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/classical-civilisation-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Languages (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/classical-languages-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics, Ancient History and Archaeology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/classics-ancient-history-and-archaeology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Clinical Speech and Language Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/clinical-speech-and-language-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Columbia Dual Degree",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/columbia-dual-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/computer-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/computer-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/computer-science-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science Linguistics and a Language",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/computer-science-linguistics-and-a-language/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Deaf Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/deaf-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Hygiene",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/dental-hygiene/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Nursing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/dental-nursing/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/dental-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/dental-technology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Drama and Theatre Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/drama-and-theatre-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Drama Studies (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/drama-studies-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Early and Modern Irish",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/early-and-modern-irish/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Early Irish (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/early-irish-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/economics-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Computer Engineering (joint programme)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/electronic-and-computer-engineering-joint-programme/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/electronic-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Engineering with Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/engineering-with-management/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/english-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Studies (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/english-studies-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/environmental-science-and-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Sciences: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/environmental-sciences-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "European Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/european-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/film/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film Studies (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/film-studies-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/french-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Genetics: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/genetics-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/geography-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography and Geoscience",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/geography-and-geoscience/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography: Geography and Geoscience",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/geography-geography-and-geoscience/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geoscience: Geography and Geoscience",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/geoscience-geography-and-geoscience/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "German (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/german-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global and Sustainable Business (Bachelor in Business Studies)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/global-and-sustainable-business-bachelor-in-business-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/history/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/history-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Art and Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/history-of-art-and-architecture/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Art and Architecture (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/history-of-art-and-architecture-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Genetics: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/human-genetics-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Health and Disease",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/human-health-and-disease/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Nutrition and Dietetics (Joint Degree)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/human-nutrition-and-dietetics-joint-degree/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Immunology: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/immunology-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Integrated Children's and General Nursing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/integrated-childrens-and-general-nursing/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Irish (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/irish-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Italian (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/italian-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/law/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/law-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law and French",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/law-and-french/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law and German",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/law-and-german/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Linguistics (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/linguistics-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Management Science and Information Systems Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/management-science-and-information-systems-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/mathematics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/mathematics-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical and Manufacturing Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/mechanical-and-manufacturing-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry: Chemical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/medicinal-chemistry-chemical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/medicine/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Microbiology: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/microbiology-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Middle Eastern and European Languages and Cultures",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/middle-eastern-and-european-languages-and-cultures/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Middle Eastern Jewish and Islamic Civilisations (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/middle-eastern-jewish-and-islamic-civilisations-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Midwifery",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/midwifery/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Language (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/modern-language-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular Medicine: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/molecular-medicine-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/music/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/music-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/music-education/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nanoscience: Chemical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/nanoscience-chemical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nanoscience: Physical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/nanoscience-physical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/neuroscience-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing - General Nursing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/nursing---general-nursing/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing - General Nursing Adelaide",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/nursing---general-nursing-adelaide/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing - Intellectual Disability Nursing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/nursing---intellectual-disability-nursing/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing - Mental Health Nursing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/nursing---mental-health-nursing/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Occupational Therapy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/occupational-therapy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/pharmacy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacy - Graduate Entry to Pharmacy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/pharmacy---graduate-entry-to-pharmacy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/philosophy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/philosophy-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy Political Science Economics and Sociology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/philosophy-political-science-economics-and-sociology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/physical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics and Astrophysics: Physical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/physics-and-astrophysics-physical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics: Physical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/physics-physical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physiology: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/physiology-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physiotherapy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/physiotherapy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Political Science (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/political-science-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/psychology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Radiation Therapy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/radiation-therapy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/religion/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/religion-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Russian (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/russian-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Policy (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/social-policy-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/social-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/sociology-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Spanish (JH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/spanish-jh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Stage Management and Technical Theatre",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/stage-management-and-technical-theatre/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/theoretical-physics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology: Biological and Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/undergraduate/courses/zoology-biological-and-biomedical-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting and Analytics (M.Sc./P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/accounting-and-analytics-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Addiction Recovery (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/addiction-recovery-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Practice (Nursing) M.Sc.",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/advanced-practice-nursing-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Radiation Therapy Practice (Online) M.Sc.",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/advanced-radiation-therapy-practice-online-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Ageing Health & Wellbeing in Intellectual Disability (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/ageing-health-amp-wellbeing-in-intellectual-disability-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Behaviour Analysis (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/applied-behaviour-analysis-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Clinical Neuropsychology (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/applied-clinical-neuropsychology-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Intercultural Communications (M.Phil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/applied-intercultural-communications-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Linguistics (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/applied-linguistics-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Psychology (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/applied-psychology-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Social Data Science (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/applied-social-data-science-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Social Research (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/applied-social-research-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biodiversity and Conservation (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/biodiversity-and-conservation-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biomedical Engineering (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/biomedical-engineering-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biomedical Sciences (Intercalated) (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/biomedical-sciences-intercalated-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Business Analytics and AI for Management (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/business-analytics-and-ai-for-management-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cancer Survivorship (M.Sc. / P.Grad.Dip. / P.Grad.Cert)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/cancer-survivorship-msc--pgraddip--pgradcert/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Child Protection and Welfare (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/child-protection-and-welfare-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Childrens Literature (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/childrens-literature-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Chinese Studies (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/chinese-studies-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Christian Theology (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/christian-theology-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Classics (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/classics-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Climate Adaptation Engineering (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/climate-adaptation-engineering-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Chemistry (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/clinical-chemistry-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Health Sciences Education (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/clinical-health-sciences-education-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Comparative Literature (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/comparative-literature-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Comparative Social Change (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/comparative-social-change-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computational Engineering (M.Sc./P.Grad.Dip./P.Grad.Cert)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/computational-engineering-mscpgraddippgradcert/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computer Science - Augmented and Virtual Reality  (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---augmented-and-virtual-reality--mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computer Science - Data Science  (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---data-science--mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computer Science - Future Networked Systems  (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---future-networked-systems--mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computer Science - Intelligent Systems  (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Conflict Resolution and Reconciliation (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/conflict-resolution-and-reconciliation-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Contextual Theologies and Interfaith Relations (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/contextual-theologies-and-interfaith-relations-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Creative Writing (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/creative-writing-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Dementia (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/dementia-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Development Practice (M.Sc./P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/development-practice-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Diagnostic Radiography (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/diagnostic-radiography-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Digital Arts and Intermedia Practices (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/digital-arts-and-intermedia-practices-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Digital Humanities and Culture (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/digital-humanities-and-culture-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Digital Marketing Strategy (M.Sc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/digital-marketing-strategy-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Early Modern History (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/early-modern-history-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economic Policy (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/economic-policy-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economics (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/economics-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Electronic Information Engineering (M.Sc. / P.Grad.Dip / P.Grad.Cert.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/electronic-information-engineering-msc--pgraddip--pgradcert/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Energy Science (M.Sc. / P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/energy-science-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "English Language Teaching (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/english-language-teaching-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Entrepreneurship and Innovation (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/entrepreneurship-and-innovation-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Entrepreneurship of Smart Medicines (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/entrepreneurship-of-smart-medicines-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Environmental History (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/environmental-history-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Environmental Sciences (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/environmental-sciences-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Finance (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/finance-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Financial Risk Management (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/financial-risk-management-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Genomic Medicine (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/genomic-medicine-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Gerontological Nursing (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/gerontological-nursing-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Global Challenges for Sustainability (CHARM EU)  (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/global-challenges-for-sustainability-charm-eu--msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Global Health (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/global-health-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Global Mental Health (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/global-mental-health-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Health Policy and Management (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/health-policy-and-management-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Healthcare Infection (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/healthcare-infection-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "High Performance Computing (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/high-performance-computing-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "History of Art and Architecture (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/history-of-art-and-architecture-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Hospital Pharmacy (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/hospital-pharmacy-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Human Resource Management (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/human-resource-management-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Identities and Cultures of Europe (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/identities-and-cultures-of-europe-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Immunology (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/immunology-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Immunotherapeutics (M.Sc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/immunotherapeutics-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Intellectual Property and Information Technology Law (LL.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/intellectual-property-and-information-technology-law-llm/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Interactive Digital Media (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/interactive-digital-media-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International and Comparative Law (LL.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/international-and-comparative-law-llm/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International and European Business Law (LL.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/international-and-european-business-law-llm/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International History (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/international-history-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Management (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/international-management-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Peace Studies (M.Phil.(Peace Studies) / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/international-peace-studies-mphilpeace-studies--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Politics (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/international-politics-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Irish Writing (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/irish-writing-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Irish-Medium and Gaeltacht Education (M.Ed.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/irish-medium-and-gaeltacht-education-med/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Law and Finance (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/law-and-finance-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Laws (LL.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/laws-llm/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Linguistics (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/linguistics-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Literary Translation (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/literary-translation-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Management (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/management-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Managing Risk and System Change (M.Sc.)(Online)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/managing-risk-and-system-change-msconline/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Marketing (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/marketing-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Master in Business Administration (M.B.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/master-in-business-administration-mba/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Master in Education (M.Ed.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/master-in-education-med/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Master in Theology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/master-in-theology/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mechanical Engineering (M.Sc./P.Grad.Dip/Cert.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/mechanical-engineering-mscpgraddipcert/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medical Imaging (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/medical-imaging-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medieval Irish (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/medieval-irish-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medieval Studies (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/medieval-studies-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mental Health (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/mental-health-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mental Health - Child, Adolescent and Family (M.Sc. / P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/mental-health---child-adolescent-and-family-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Middle East in a Global Context (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/middle-east-in-a-global-context-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Midwifery Practice and Leadership (M.Sc. / P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/midwifery-practice-and-leadership-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Modern and Contemporary Literary Studies (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/modern-and-contemporary-literary-studies-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Modern Irish History (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/modern-irish-history-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Molecular Medicine (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/molecular-medicine-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Music and Media Technologies (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/music-and-media-technologies-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Neuroscience (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/neuroscience-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Nursing (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/nursing-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Nursing - Advancing Child Health and Wellbeing (1 year full-time M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/nursing---advancing-child-health-and-wellbeing-1-year-full-time-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Operations and Supply Chain Management (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/operations-and-supply-chain-management-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Palliative Care (M.Sc. / P.Grad. Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/palliative-care-msc--pgrad-dip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Pharmaceutical Manufacturing Technology (Online - M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/pharmaceutical-manufacturing-technology-online---mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences (M.Sc. / P.Grad. Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/pharmaceutical-sciences-msc--pgrad-dip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Philosophy (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/philosophy-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Physiotherapy (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/physiotherapy-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Psychoanalytic Psychotherapy (M.Sc. / P.Grad. Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/psychoanalytic-psychotherapy-msc--pgrad-dip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Psychoanalytic Studies (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/psychoanalytic-studies-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Public History and Cultural Heritage  (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/public-history-and-cultural-heritage--mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Quantum Fields, Strings and Gravity (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/quantum-fields-strings-and-gravity-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Quantum Science and Technology (M.Sc. / P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/quantum-science-and-technology-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Race, Ethnicity, Conflict (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/race-ethnicity-conflict-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Responsible Business and Sustainability (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/responsible-business-and-sustainability-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Screen Studies (M.Phil.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/screen-studies-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Smart and Sustainable Cities (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/smart-and-sustainable-cities-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Specialist Nursing - Accident & Emergency Specialist Nursing (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/specialist-nursing---accident-amp-emergency-specialist-nursing-mscpgraddip---exit/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Specialist Nursing - Cancer Care and Haematology (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/specialist-nursing---cancer-care-and-haematology-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Specialist Nursing - Cardiovascular Care Specialist Nursing (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/specialist-nursing---cardiovascular-care-specialist-nursing-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Specialist Nursing - Intensive Care Specialist Nursing (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/specialist-nursing---intensive-care-specialist-nursing-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Specialist Nursing - Peri-operative Specialist Nursing (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/specialist-nursing---peri-operative-specialist-nursing-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Specialist Nursing - Renal Specialist Nursing (M.Sc./P.Grad.Dip)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/specialist-nursing---renal-specialist-nursing-mscpgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Speech and Language Processing (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/speech-and-language-processing-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sports and Exercise Medicine (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/sports-and-exercise-medicine-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Statistics and Sustainability (M.Sc. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/statistics-and-sustainability-msc--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Theatre and Performance (M.Phil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/theatre-and-performance-mphil/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Theology and Social Justice (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/theology-and-social-justice-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Translational Oncology (M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/translational-oncology-msc/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Women's Gender and Sexuality Studies (M.Phil. / P.Grad.Dip.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/women39s-gender-and-sexuality-studies-mphil--pgraddip/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Zero Carbon Technology (M.Sc./P.Grad.Dip/Cert.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tcd.ie/courses/postgraduate/courses/zero-carbon-technology-mscpgraddipcert/",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Ph.D.",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.tcd.ie/law/programmes/postgraduate/research-programmes/",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Ph.D.",
+      "level": "phd",
+      "unit": "School of Linguistic, Speech and Communication Sciences",
+      "languages": [],
+      "url": "https://www.tcd.ie/slscs/postgraduate/phd-and-masters-degrees-by-research/",
+      "source_key": "standing-doctoral"
+    }
+  ]
+}

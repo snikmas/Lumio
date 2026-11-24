@@ -1,0 +1,78 @@
+{
+  "university_id": "deakin",
+  "sources": [
+    {
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "coverage": "partial",
+      "note": "Official scholarship overview read via web snapshot. All concrete named awards mentioned on this overview retained; general research/external/Indigenous resource categories excluded. Full finder unavailable in static snapshot, so coverage is partial."
+    },
+    {
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/find-a-scholarship",
+      "coverage": "blocked",
+      "note": "Direct page and sitemap requests returned 403. Official web snapshot shows JavaScript filter controls but no result records. Guide linked from finder lists only three key schemes, not full donor catalogue. Finder remains blocked for enumeration."
+    },
+    {
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/supporting-documents",
+      "coverage": "partial",
+      "note": "Official supporting-documents page explicitly names Sanctuary scheme."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Dawn Wade Foundation Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Deakin Sanctuary Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/supporting-documents",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships/supporting-documents"
+    },
+    {
+      "title": "Deakin Scholarship for Excellence",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Deakin Student Support Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Deakin University Postgraduate Research Scholarship (DUPR)",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Deakin Vice-Chancellor’s International Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Fulbright Australia scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "NHMRC postgraduate scholarships",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Research Training Program Scholarship (RTP)",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "The George Alexander Foundation Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    },
+    {
+      "title": "Vice-Chancellor's Academic Excellence Scholarship",
+      "url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships",
+      "source_url": "https://www.deakin.edu.au/study/fees-and-scholarships/scholarships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

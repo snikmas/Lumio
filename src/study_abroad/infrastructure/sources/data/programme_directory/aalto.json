@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "key": "aalto",
+  "sources": [
+    {
+      "key": "study-options",
+      "label": "All Aalto study options",
+      "url": "https://www.aalto.fi/en/study-options",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Degree finder with English, Finnish and Swedish language filters.",
+      "audience": "general"
+    },
+    {
+      "key": "english-undergraduate",
+      "label": "Bachelor’s programmes in English",
+      "url": "https://www.aalto.fi/en/study-at-aalto/bachelors-programmes-in-english",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "English-taught bachelor’s admissions options, including separately selectable study options inside the Science and Technology route. Master’s progression information appears on the degree pages.",
+      "audience": "international"
+    },
+    {
+      "key": "masters-directory",
+      "label": "Master’s programmes and requirements",
+      "url": "https://www.aalto.fi/en/admission-services/masters-programmes-and-requirements",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Unique study options from the official requirements catalogue. The same option can be listed under different prior fields. Check each study option for Finnish, Swedish or English teaching.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.aalto.fi/en/admission-services/apply-to-masters-programmes",
+        "scope": "Aalto’s master’s admissions requirements include eligibility and documentation based on degrees from outside Finland. Programme-specific requirements apply."
+      }
+    },
+    {
+      "key": "doctoral",
+      "label": "Aalto doctoral programmes",
+      "url": "https://www.aalto.fi/en/doctoral-education/doctoral-programmes",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All six central doctoral programmes, organised by school. Check application intake, supervisor availability and programme language requirements.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.aalto.fi/en/doctoral-education/eligibility-and-language-requirements-in-doctoral-admissions",
+        "scope": "Aalto’s eligibility policy allows suitable foreign degrees and requires evidence of academic language proficiency."
+      }
+    },
+    {
+      "key": "finnish-swedish-undergraduate",
+      "url": "https://www.aalto.fi/fi/hakijapalvelut/hae-suomen-ja-ruotsinkielisiin-kandidaattiohjelmiin",
+      "label": "Aalto Finnish- and Swedish-language bachelor programmes: 2027 admissions",
+      "scope": "All 32 named Finnish/Swedish undergraduate admission options in the official 2027 table read. Names retained in official Finnish. Arts and engineering require sufficient Finnish OR Swedish; business requires Finnish. Language requirements do not establish a nationality restriction, so applicant_scope is omitted. These are distinct language/admissions routes from English-taught options; programme-specific majors are named as published.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Design and Media",
+      "level": "bachelor",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/design-and-media-bachelor-of-arts-and-master-of-arts-art-and-design",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": "School of Business",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/bachelors-programme-in-economics",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Finance",
+      "level": "bachelor",
+      "unit": "School of Business",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/finance-bachelor-of-science-and-master-of-science-economics-and-business-administration",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "International Business",
+      "level": "bachelor",
+      "unit": "School of Business",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/international-business-bachelor-of-science-and-master-of-science-economics-and-business",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Chemical Engineering",
+      "level": "bachelor",
+      "unit": "School of Chemical Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/chemical-engineering-bachelor-of-science-and-master-of-science-technology",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Mechanical and Civil Engineering",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/computational-engineering-bachelor-of-science-technology-master-of-science-technology",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Computer Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/computer-engineering-bachelor-of-science-and-master-of-science-technology",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Data Science",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/data-science-bachelor-of-science-and-master-of-science-technology",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Digital Systems and Design",
+      "level": "bachelor",
+      "unit": "School of Electrical Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/digital-systems-and-design-bachelor-of-science-and-master-of-science-technology",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Quantum Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/quantum-technology-bachelor-of-science-technology-master-of-science-technology",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Technology, Business and Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.aalto.fi/en/study-options/technology-business-and-design-bachelor-and-master",
+      "source_key": "english-undergraduate"
+    },
+    {
+      "name": "Aalto Doctoral Programme in Arts, Design and Architecture",
+      "level": "phd",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/node/725871",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Aalto Doctoral Programme in Business, Economics and Finance",
+      "level": "phd",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/node/726251",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Aalto Doctoral Programme in Chemical Engineering",
+      "level": "phd",
+      "unit": "School of Chemical Engineering",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/node/726426",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Aalto Doctoral Programme in Electrical Engineering",
+      "level": "phd",
+      "unit": "School of Electrical Engineering",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/node/726541",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Aalto Doctoral Programme in Engineering",
+      "level": "phd",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/node/726656",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Aalto Doctoral Programme in Science",
+      "level": "phd",
+      "unit": "School of Science",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/node/606101",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Architecture",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/architecture-master-of-science-in-architecture",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Interior Architecture",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/interior-architecture-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Urban Studies and Planning (Architecture)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/masters-programme-in-urban-studies-and-planning-msc-in-architecture",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/civil-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Urban Studies and Planning in Real Estate Economics (Technology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/urban-studies-and-planning-in-real-estate-economics-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Animation",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/animation-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Game Design and Development (Art and Design)",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/game-design-and-development-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Game Design and Development (Technology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/game-design-and-development-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "New Media",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/new-media-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Photography",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/photography-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Sound in New Media",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/sound-in-new-media-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Visual Communication Design",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/visual-communication-design-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Visual Cultures, Curating and Contemporary Art",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/visual-cultures-curating-and-contemporary-art-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Collaborative and Industrial Design",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/collaborative-and-industrial-design-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Contemporary Design",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/contemporary-design-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Creative Sustainability (Art and Design)",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/creative-sustainability-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Fashion and Textile Design (Art and Design)",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/fashion-and-textile-design-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "International Design Business Management (Art and Design)",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/international-design-business-management-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Cinematography",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/cinematography-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Costume Design: Performing Arts and Film",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/costume-design-performing-arts-and-film-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Documentary Film",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/documentary-film-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Film and Television Producing",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/film-and-television-producing-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Film Directing",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/film-directing-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Film Editing",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/film-editing-master-of-arts",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Film Sound Design",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/film-sound-design-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Production Design",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/production-design-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Screenwriting",
+      "level": "master",
+      "unit": "School of Arts, Design and Architecture",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/screenwriting-master-of-arts-art-and-design",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Accounting",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/accounting-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Business Analytics",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/business-analytics-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Creative Sustainability (Business)",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/creative-sustainability-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Finance",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/finance-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Marketing",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/marketing-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Sustainable Entrepreneurship",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/sustainable-entrepreneurship-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Industrial Engineering and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/industrial-engineering-and-management-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Information and Service Management (Business)",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/information-and-service-management-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Real Estate Economics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/real-estate-economics-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Economics",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/economics-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "International Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/international-management",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "International Design Business Management (Business)",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/international-design-business-management-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "People Management and Organizational Development",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/people-management-and-organizational-development-master-of-science-economics-and-business",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Strategic Management in a Changing World",
+      "level": "master",
+      "unit": "School of Business",
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/strategic-management-in-a-changing-world-master-of-science-economics-and-business-administration",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Bioproducts Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/bioproducts-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Biotechnology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/biotechnology-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Chemistry and Materials Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/chemistry-and-materials-science-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Chemical and Metallurgical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/chemical-and-metallurgical-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Creative Sustainability (Technology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/creative-sustainability-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Electronics and Nanotechnology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/electronics-and-nanotechnology-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Engineering Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/masters-programme-in-engineering-physics",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/mechanical-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Water and Environmental Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/water-and-environmental-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Geoengineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/geoengineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Geoinformatics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/masters-programme-in-geoinformatics",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Spatial Planning and Transportation Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/spatial-planning-and-transportation-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Acoustics and Audio Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/acoustics-and-audio-technology-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Communications Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/communications-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Computer Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Human-Computer Interaction",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/human-computer-interaction-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Information Networks",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/information-networks-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Machine Learning, Data Science and Artificial Intelligence",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/machine-learning-data-science-and-artificial-intelligence-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Signal Processing and Data Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/signal-processing-and-data-science-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Software Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/software-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Speech and Language Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/speech-and-language-technology-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Automation and Electrical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/automation-and-electrical-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Energy Conversion and Computational Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/energy-conversion-and-computational-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Energy in Buildings and Built Environment",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/energy-in-buildings-and-built-environment-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Energy Production, Economics and Sustainability",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/energy-production-economics-and-sustainability-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Energy Systems and Markets",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/energy-systems-and-markets-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Hydrogen and Electric Systems",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/hydrogen-and-electric-systems-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Industrial Energy Processes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/industrial-energy-processes-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Mathematics and Operations Research",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/masters-programme-in-mathematics-and-operations-research",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Health Technology Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/health-technology-engineering-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Life Science Technologies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/life-science-technologies-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "International Design Business Management (Technology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/international-design-business-management-master-of-science-technology",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "International Design Business Management (Technology, School of Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.aalto.fi/en/study-options/international-design-business-management-master-of-science-technology-school-of-science",
+      "source_key": "masters-directory"
+    },
+    {
+      "name": "Kauppatieteet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31996",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Dokumentaarinen elokuva",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/30971",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elokuva- ja tv-käsikirjoitus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31556",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elokuva- ja tv-lavastus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/32166",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elokuva- ja tv-tuotanto",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31561",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elokuvaleikkaus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31566",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elokuvaohjaus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31571",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elokuvaus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31581",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elokuvaäänitys ja -äänisuunnittelu",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31576",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Kuvataidekasvatus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/30961",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Muoti",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/32106",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Muotoilu",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/32116",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Pukusuunnittelu: esittävät taiteet ja elokuva",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/143281",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Sisustusarkkitehtuuri",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/32146",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Visuaalisen viestinnän muotoilu",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31546",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Arkkitehtuuri",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31316",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Automaatio ja robotiikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/455436",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Bioinformaatioteknologia",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/1330459",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Elektroniikka ja sähköfysiikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/1178016/",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Energia- ja konetekniikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/453866",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Informaatioteknologia",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/454801",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Informaatioverkostot",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/30756",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Kemian tekniikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/30336",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Kestävät yhdyskunnat",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/454581",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Kiinteistötalous ja geoinformatiikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/454601",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Maisema-arkkitehtuuri",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/31696",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Rakennustekniikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/454486",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Sähköenergiatekniikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/1178021/",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Teknillinen fysiikka ja matematiikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/30851",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Teknillinen psykologia",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/458716",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Tietotekniikka",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/32141",
+      "source_key": "finnish-swedish-undergraduate"
+    },
+    {
+      "name": "Tuotantotalous",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": "https://www.aalto.fi/fi/node/30951",
+      "source_key": "finnish-swedish-undergraduate"
+    }
+  ]
+}

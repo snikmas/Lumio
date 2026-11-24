@@ -621,7 +621,7 @@
 
 @container workspace (max-width: 450px) {
   .cardFrame:global(.university-card-open) {
-    min-block-size: 350px;
+    min-block-size: 310px;
   }
 
   .campusHero {

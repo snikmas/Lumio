@@ -57,6 +57,105 @@ async function withWorkspace(fixture, run, storage = {}) {
   }
 }
 
+test('University scholarships can be searched and opened with their source', options, async () => {
+  const url = 'https://navigation-fixture.example.invalid/funding'
+  const awards = Array.from({length: 28}, (_, i) => ({
+    title: 'Engineering Scholarship ' + (i + 1), url: url + '/' + (i + 1), source_url: url,
+  }))
+  const directory = {awards, checked_on: '2026-11-24', sources: [{url, note: 'Faculty scholarships.', coverage: 'partial'}]}
+  await withWorkspace(workspaceFixture({scholarshipDirectories: {[institution.university_id]: directory}}), async page => {
+    await side(page, '探索').click()
+    const university = card(page, institution)
+    await university.getByText('28 条奖学金目录记录').waitFor()
+    await university.getByRole('button').click()
+    const section = page.getByRole('region', {name: '奖学金目录', exact: true})
+    await section.getByRole('link', {name: awards[0].title, exact: true}).waitFor()
+    await section.getByRole('button', {name: '显示更多奖学金'}).click()
+    await section.getByRole('link', {name: awards[27].title, exact: true}).waitFor()
+    await section.getByRole('searchbox').fill('28')
+    assert.equal(await section.getByRole('link', {name: awards[27].title}).getAttribute('href'), awards[27].url)
+    assert.equal(await section.getByRole('link', {name: '查看收录来源'}).count(), 1)
+  })
+})
+
+test('Programmes are browsable by faculty, degree and language with scoped official sources', options, async () => {
+  const sourceUrl = 'https://navigation-fixture.example.invalid/international-courses'
+  const source = {key: 'test-international', label: 'International course search', url: sourceUrl,
+    checked_on: '2026-11-19', audience: 'international', coverage: 'partial', scope: 'Partial sample of international master’s programmes.'}
+  const french = {name: 'Histoire de l’art', level: 'master', unit: 'Faculty of Arts',
+    languages: ['French'], url: `${sourceUrl}/art-history`, source_key: source.key}
+  const marine = {name: 'Études marines', level: 'master', additional_levels: ['phd'], campus: 'Coastal Campus', unit: 'Institute for Marine Studies',
+    languages: ['French', 'Spanish'], url: null, source_key: source.key}
+  const literalUnit = `${french.unit} / School of Mathematics`
+  const others = Array.from({length: 24}, (_, index) => ({...french, name: `History ${index + 1}`, languages: ['English'],
+    unit: index === 0 ? `${french.unit} / ${marine.unit}` : index === 1 ? literalUnit : french.unit}))
+  const unitSource = {key: 'structure', label: 'Academic structure', checked_on: '2026-11-19', coverage: 'complete',
+    url: 'https://navigation-fixture.example.invalid/structure', scope: 'All units in the synthetic official registry.'}
+  const academic_units = {sources: [unitSource], units: [
+    {name: 'Arts College', kind: 'college', url: null, source_key: unitSource.key},
+    {name: french.unit, kind: 'faculty', url: `${unitSource.url}/arts`, source_key: unitSource.key, parent: 'Arts College'},
+    {name: marine.unit, kind: 'institute', url: `${unitSource.url}/marine`, source_key: unitSource.key},
+    {name: 'School of Mathematics', kind: 'school', url: null, source_key: unitSource.key, parent: french.unit},
+    {name: literalUnit, kind: 'school', url: null, source_key: unitSource.key},
+  ]}
+  const fixture = workspaceFixture({programmeDirectories: {[institution.university_id]: {sources: [source], programmes: [french, marine, ...others], academic_units}}})
+  await withWorkspace(fixture, async page => {
+    await side(page, '探索').click()
+    const path = `/catalogue/universities/${institution.university_id}/programme-directory`
+    const universityCard = card(page, institution)
+    await universityCard.getByText('26 条项目目录记录', {exact: true}).waitFor()
+    await universityCard.getByText('4 个精选项目匹配', {exact: true}).waitFor()
+    assert.equal(fixture.requests.filter(request => request.path.endsWith('/programme-directory')).length, 0)
+    fixture.failing.add(path)
+    await universityCard.click()
+    const directory = page.getByRole('region', {name: '专业与学位目录'})
+    await directory.getByRole('alert').waitFor()
+    fixture.failing.delete(path)
+    await button(directory, '重试').click()
+
+    await directory.getByRole('status').getByText('显示 24 个，共 26 个匹配项目').waitFor()
+    await button(directory, '显示更多项目').click()
+    await directory.getByRole('status').getByText('显示 26 个，共 26 个匹配项目').waitFor()
+    await heading(directory, 'Institute for Marine Studies').waitFor()
+    await directory.getByText('官方来源与收录范围（1）', {exact: true}).press('Enter')
+    await directory.getByText(source.scope, {exact: true}).waitFor()
+    assert.match(await directory.textContent(), /部分收录 · 面向国际申请人 · 核对日期 2026-11-19/)
+
+    await directory.getByText('院系、学院与研究机构（5）', {exact: true}).press('Enter')
+    const school = directory.getByRole('link', {name: 'School of Mathematics · 查看来源', exact: true})
+    assert.equal(await school.getAttribute('href'), unitSource.url)
+    assert.equal(await directory.getByRole('button', {name: /浏览 School of Mathematics/}).count(), 0)
+    await directory.getByRole('button', {name: '浏览 Institute for Marine Studies 的 2 个项目'}).press('Enter')
+    await directory.getByRole('status').getByText('显示 2 个，共 2 个匹配项目').waitFor()
+    assert.equal(await directory.getByRole('searchbox', {name: '搜索项目'}).evaluate(el => el === document.activeElement), true)
+    await directory.getByText('学术机构来源与收录范围', {exact: true}).press('Enter')
+    await directory.getByText(unitSource.scope, {exact: true}).waitFor()
+    await directory.getByRole('button', {name: '浏览 Arts College 的 24 个项目'}).click()
+    await directory.getByRole('status').getByText('显示 24 个，共 24 个匹配项目').waitFor()
+    assert.equal(await directory.getByRole('link', {name: 'History 1', exact: true}).count(), 1)
+    assert.equal(await directory.getByRole('link', {name: 'History 2', exact: true}).count(), 0)
+
+    await directory.getByLabel('院系', {exact: true}).selectOption(marine.unit)
+    await directory.getByLabel('学位', {exact: true}).selectOption('master')
+    await directory.getByLabel('授课语言', {exact: true}).selectOption('Spanish')
+    await directory.getByRole('searchbox', {name: '搜索项目'}).fill('etudes marines')
+    const link = directory.getByRole('link', {name: 'Études marines · 查看来源', exact: true})
+    assert.equal(await link.getAttribute('href'), sourceUrl)
+    await directory.getByLabel('学位', {exact: true}).selectOption('phd')
+    await link.waitFor()
+    await directory.getByText('校区 · Coastal Campus', {exact: true}).waitFor()
+    assert.equal(await directory.getByRole('link', {name: french.name, exact: true}).count(), 0)
+    await directory.getByRole('searchbox', {name: '搜索项目'}).fill('No match')
+    await directory.getByRole('status').getByText('没有符合当前筛选的项目。').waitFor()
+    await button(directory, '重置项目筛选').click()
+    assert.equal(await directory.getByRole('link', {name: french.name, exact: true}).getAttribute('href'), french.url)
+    await button(row(page, degree), '查看详情').waitFor()
+
+    await page.setViewportSize({width: 390, height: 850})
+    assert.equal(await directory.evaluate(element => element.scrollWidth <= element.clientWidth + 1), true)
+  })
+})
+
 test('Save the exact degree and its discount independently and retain both across Explore filters', options, async () => {
   const fixture = workspaceFixture()
   await withWorkspace(fixture, async page => {

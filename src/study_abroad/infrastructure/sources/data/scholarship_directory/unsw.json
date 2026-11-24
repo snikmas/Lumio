@@ -1,0 +1,573 @@
+{
+  "university_id": "unsw",
+  "sources": [
+    {
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/search",
+      "coverage": "complete",
+      "note": "Unfiltered public search returned all 112 scholarship result cards, including current and closed rounds, with no pagination; cards can represent bundled awards. Research scholarships outside this undergraduate/coursework search are not covered."
+    }
+  ],
+  "awards": [
+    {
+      "title": "2026 Equity Scholarships for Commencing Undergraduate Students",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1960",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "2026 Term 3 Equity Scholarships",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1961",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "AB Gange Bequest Indigenous Merit Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1790/7315",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Academic Achievement Award (AAA) - 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1982/7242",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "AGSM Alumni Community Leader Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/555",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "AGSM Indigenous Leaders Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1404",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "AGSM Travel Award for PT MBA programs",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1970",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Alfred & Dorothy May Anderson Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/84",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Andrew Thyne Reid Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/537",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "ARC Centre of Excellence for the Weather of the 21st Century Undergraduate Research Scholarships",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1866",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Australian Rotary Health Indigenous Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1942",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Berk Family Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1408/7347",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Boyarsky MBA Excellence Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1009",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Boyarsky Undergraduate International Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/182",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Climate Change Research Centre (CCRC) Honours Scholarships",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1890",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Commissioner Hoffman Urban Design Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1839/7397",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Daniel and Helen Gauchat Port Macquarie Award for Rural Medical Students",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1462/7318",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Danielle Sirmai Memorial Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/912",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "David Nunan Rural Residential Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1656",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Dr Senthil Vasan Rural Medical Memorial Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/175",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Emeritus Professor Richard Henry AM & Dr Rachel Oberon Indigenous Advantage MBA (Social Impact) Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1302",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Emeritus Professor Richard Henry AM & the late Dr Rachel Oberon Indigenous Advantage Graduate Certificate Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1857",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Equity Scholarships available for 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2000",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Faculty of Engineering Honours Awards Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1995/7297",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Faculty of Engineering Scholarships for Current Students - Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1996/7298",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Faculty of Medicine Honours Scholarships Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2005/7340",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Faculty of Science Honours Scholarships - Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2006/7355",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Faculty of Science Indigenous Honours Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1765",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "FH Reuter Undergraduate Scholarship in Food Science Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1733",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Freeland Family Indigenous Residential Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2014/7399",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Gail Kelly Young Women Leaders Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1735",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "General Merit Scholarships for Indigenous Undergraduate Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1985/7241",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Global Taste of Research - India Summer Practicum Scholarship Program",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1934",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Harold Theodore Clyde Howard Endowed Honours Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1479",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Jillian Segal Scientia Scholarship - Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1987",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "John Haskell Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/906/7348",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "John Hirshman Endowed Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1079",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "John Lions Computer Science Honours Award Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1993/7299",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "John Monash Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/744",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "John Niland Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/112",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "John Niland Scholarship in Business",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1049",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "John Shaw Memorial Scholarship in Planning",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/27",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Kevin Rice Memorial Endowed Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1932",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Kosmos Asset Management Academic Achievement Scholarship in Economics",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/833",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Late Stephen Robjohns Science Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/850/7344",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Lee Whitmont Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/142/7343",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Lorrie Fay Memorial Kidsafe Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/208",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Mike Brungs Scholarship for Women in Chemical Engineering",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1820",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Mike Cannon-Brookes Endowed Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1490",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Minerals Industry Flexible First Year Scholarship (Current Students)",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1594",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "New Colombo Plan Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/954",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "NSW Chinese Community Endowed Scholarship at UNSW",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1485",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "NSWMC Newcastle Mining Engineering Transfer Program Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1989/7245",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Nuclear Engineering Undergraduate Award Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1997/7296",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Pamela JA Wallis Women in Business Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1427",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Pang Shuk Keung and Ng Yee Tak Award in Medicine",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/82",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Patricia Brown Choral Scholars Program",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1847/7342",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "PBA Education Fund Scholarships",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1971",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Penelope Seidler International Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1723",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Peter Bega Environment Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1120",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Philandron Foundation Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/22",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Phillip Goldwyn Matraville High School Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1526",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Plato Investment Management Women in Finance Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1746",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Ronald Lu Travel Award in Architecture",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1081",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Rose Ling Lang Award in Medicine",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/204",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Samar Memorial Honours Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1484/7349",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "School of Chemical Engineering High Achiever Award Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1980",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "School of Mathematics and Statistics Indigenous Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1113",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Scientia Scholarship - Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1986/7243",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Seymour Whyte Women in Engineering Honours Award, Term 1 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2016/7402",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Shane Geha Engineering Scholarship Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1990",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Sir Rupert Myers Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1119",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Spruson and Ferguson Award for Innovation",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/648/7341",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "SQA Undergraduate Research Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1510",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "STGA Postgraduate Award in Education",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1662",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Synergy Protection Agency Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1838",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "TagEnergy Future Leaders Indigenous Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1964",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "The Faculty of Law & Justice Juris Doctor Scholarship for Indigenous Students",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/703/7352",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "The Faculty of Law Juris Doctor Scholarship for Academic Excellence",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/701/7345",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "The Harvard Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/632",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "The Westpac Australia-Asia Fellowship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1919",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "The Youi Student Grant",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1873",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Tyree Nuclear Masters Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1791",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Academic Excellence Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2011",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW All-Rounder Scholarship - Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/706",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Arts, Design & Architecture Honours Scholarships - Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2007/7356",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Business School Honours Scholarships",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1668/7350",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Co-op Program",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/126",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Cyber Security Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1884",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Engineering Rural Scholarships Program for Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1979",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Exchange Scholarships & Awards for 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2001",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Hong Kong & Shanghai Global Studio Travel Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1834",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Indigenous Postgraduate Business Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2009/7351",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Law Postgraduate Coursework Academic Excellence Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1005/7346",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Minerals and Energy Resources Engineering Scholarships for Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1977",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Nuclear Engineering Scholarship and Awards Program for Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2010/7353",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Scholarships for Asylum Seekers and Refugee Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1998",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW School of Computer Science & Engineering Scholarships for Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1981",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW School Of Mathematics & Statistics Undergraduate Scholarships for students commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1983",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Science Undergraduate Scholarships for Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1984",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Science Vacation Research Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1252",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Sport Scholarships - Term 2, 2026",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1950",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Sport Scholarships 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1976/7273",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Veterans Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1328/7329",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Women in Engineering India Award for Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2013",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "UNSW Women in Engineering Scholarship Program for Students Commencing Term 1, 2027",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1978",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Vanessa Hardman Memorial Endowed Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1223",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Walter & Gillian Bunning Endowed Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1423",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Westpac Future Leaders Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1727",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Wightman Bequest Postgraduate Scholarship in Architecture",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2012/7398",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Women in Construction Honours Award",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1741",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Yiu-Cheung Medical Scholarship",
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1840",
+      "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

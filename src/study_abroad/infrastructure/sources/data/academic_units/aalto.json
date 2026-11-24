@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "key": "aalto",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Schools, departments and units | Aalto University",
+      "url": "https://www.aalto.fi/en/aalto-university/schools-departments-and-units",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Chemical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Electrical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Arts, Design and Architecture",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Energy and Mechanical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Department of Built Environment",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Department of Civil Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Department of Management Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Business"
+    },
+    {
+      "name": "Department of Accounting and Business Law",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Business"
+    },
+    {
+      "name": "Department of Marketing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Business"
+    },
+    {
+      "name": "Department of Finance",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Business"
+    },
+    {
+      "name": "Department of Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Business"
+    },
+    {
+      "name": "Department of Information and Service Management",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Business"
+    },
+    {
+      "name": "Center for Knowledge and Innovation Research (CKIR)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Business"
+    },
+    {
+      "name": "Applied Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Art and Media",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Bioproducts and Biosystems",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Chemical and Metallurgical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Chemistry and Materials Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Computer Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Design",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Electrical Engineering and Automation",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Electronics and Nanoengineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Film, Television and Scenography",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Industrial Engineering and Management",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Information and Communications Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Mathematics and Systems Analysis",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Neuroscience and Biomedical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    }
+  ]
+}

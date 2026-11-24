@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "key": "otago",
+  "sources": [
+    {
+      "key": "academic-divisions",
+      "label": "University of Otago Calendar 2026 – Academic Divisions",
+      "url": "https://www.otago.ac.nz/__data/assets/pdf_file/0017/600254/Calendar-2026.pdf#page=34",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The four academic divisions and their named faculties, schools, and selected research centres in the 2026 Calendar. Otago Business School is the alternate name of the Division of Commerce."
+    }
+  ],
+  "units": [
+    {
+      "name": "Division of Humanities – Te Kete Aronui",
+      "kind": "division",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": null
+    },
+    {
+      "name": "Division of Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": null
+    },
+    {
+      "name": "Division of Commerce",
+      "kind": "division",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": null
+    },
+    {
+      "name": "Division of Health Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": null
+    },
+    {
+      "name": "School of Arts",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Humanities – Te Kete Aronui"
+    },
+    {
+      "name": "School of Geography",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Humanities – Te Kete Aronui"
+    },
+    {
+      "name": "School of Performing Arts",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Humanities – Te Kete Aronui"
+    },
+    {
+      "name": "School of Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Humanities – Te Kete Aronui"
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Humanities – Te Kete Aronui"
+    },
+    {
+      "name": "Te Tumu: School of Māori, Pacific and Indigenous Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Humanities – Te Kete Aronui"
+    },
+    {
+      "name": "College of Education",
+      "kind": "college",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Humanities – Te Kete Aronui"
+    },
+    {
+      "name": "School of Computing",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Sciences"
+    },
+    {
+      "name": "School of Physical Education, Sport and Exercise Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Sciences"
+    },
+    {
+      "name": "School of Surveying",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Sciences"
+    },
+    {
+      "name": "Faculty of Biomedical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Health Sciences"
+    },
+    {
+      "name": "Faculty of Dentistry",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Health Sciences"
+    },
+    {
+      "name": "Faculty of Health Professional Programmes",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Health Sciences"
+    },
+    {
+      "name": "Faculty of Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Health Sciences"
+    },
+    {
+      "name": "Faculty of Medicine – Christchurch",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Health Sciences"
+    },
+    {
+      "name": "Faculty of Medicine – Dunedin",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Health Sciences"
+    },
+    {
+      "name": "Faculty of Medicine – Wellington",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Division of Health Sciences"
+    },
+    {
+      "name": "School of Pharmacy",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Faculty of Health Professional Programmes"
+    },
+    {
+      "name": "School of Physiotherapy",
+      "kind": "school",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Faculty of Health Professional Programmes"
+    },
+    {
+      "name": "Centre for Irish and Scottish Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "School of Arts"
+    },
+    {
+      "name": "Centre for Sustainability Research",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "School of Geography"
+    },
+    {
+      "name": "Children’s Issues Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Faculty of Law"
+    },
+    {
+      "name": "Civil Justice Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Faculty of Law"
+    },
+    {
+      "name": "Te Ao o Rongomaraeroa: National Centre for Peace and Conflict Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Te Tumu: School of Māori, Pacific and Indigenous Studies"
+    },
+    {
+      "name": "Educational Assessment Research Unit",
+      "kind": "other",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "College of Education"
+    },
+    {
+      "name": "Centre for Educational Leadership and Administration",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "College of Education"
+    },
+    {
+      "name": "Sir John Walsh Research Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Faculty of Dentistry"
+    },
+    {
+      "name": "Centre for Rural Health",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "Kōhatu Centre for Hauora Māori",
+      "kind": "centre",
+      "url": null,
+      "source_key": "academic-divisions",
+      "parent": "Faculty of Medicine – Dunedin"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "key": "massey",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Massey colleges, schools & institutes - Massey University",
+      "url": "https://www.massey.ac.nz/about/colleges-schools-and-institutes/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "How Massey operates - Massey University",
+      "url": "https://www.massey.ac.nz/about/governance-and-leadership/how-massey-operates/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "College of Creative Arts – Toi Rauwhārangi",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "National Academy of Screen Arts",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Creative Arts – Toi Rauwhārangi"
+    },
+    {
+      "name": "School of Art – Whiti o Rehua",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Creative Arts – Toi Rauwhārangi"
+    },
+    {
+      "name": "School of Music and Screen Arts – Te Rewa o Puanga",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Creative Arts – Toi Rauwhārangi"
+    },
+    {
+      "name": "Wellington School of Design – Ngā Pae Māhutonga",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Creative Arts – Toi Rauwhārangi"
+    },
+    {
+      "name": "College of Health – Te Kura Hauora Tangata",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Health Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Health – Te Kura Hauora Tangata"
+    },
+    {
+      "name": "School of Nursing",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Health – Te Kura Hauora Tangata"
+    },
+    {
+      "name": "School of Social Work",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Health – Te Kura Hauora Tangata"
+    },
+    {
+      "name": "School of Sport, Exercise and Nutrition",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Health – Te Kura Hauora Tangata"
+    },
+    {
+      "name": "College of Humanities & Social Sciences – Te Kura Pūkenga Tangata",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Institute of Education – Te Kura o Te Mātauranga",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Humanities & Social Sciences – Te Kura Pūkenga Tangata"
+    },
+    {
+      "name": "School of Humanities, Media and Creative Communication",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Humanities & Social Sciences – Te Kura Pūkenga Tangata"
+    },
+    {
+      "name": "School of People, Environment and Planning",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Humanities & Social Sciences – Te Kura Pūkenga Tangata"
+    },
+    {
+      "name": "School of Psychology – Te Kura Hinengaro Tangata",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Humanities & Social Sciences – Te Kura Pūkenga Tangata"
+    },
+    {
+      "name": "Te Pūtahi-a-Toi – School of Māori Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Humanities & Social Sciences – Te Kura Pūkenga Tangata"
+    },
+    {
+      "name": "College of Sciences – Te Wāhanga Pūtaiao",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Agriculture and Environment",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Sciences – Te Wāhanga Pūtaiao"
+    },
+    {
+      "name": "School of Built Environment",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Sciences – Te Wāhanga Pūtaiao"
+    },
+    {
+      "name": "School of Food Technology and Natural Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Sciences – Te Wāhanga Pūtaiao"
+    },
+    {
+      "name": "School of Mathematical and Computational Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Sciences – Te Wāhanga Pūtaiao"
+    },
+    {
+      "name": "School of Veterinary Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Sciences – Te Wāhanga Pūtaiao"
+    },
+    {
+      "name": "Massey Business School – Te Kura Whai Pakihi",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Accountancy, Economics and Finance",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Massey Business School – Te Kura Whai Pakihi"
+    },
+    {
+      "name": "School of Aviation",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Massey Business School – Te Kura Whai Pakihi"
+    },
+    {
+      "name": "School of Management and Marketing",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Massey Business School – Te Kura Whai Pakihi"
+    },
+    {
+      "name": "Riddet Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "NZ Food Safety Science Research Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

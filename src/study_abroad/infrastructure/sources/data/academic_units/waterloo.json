@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "key": "waterloo",
+  "sources": [
+    {
+      "key": "official-structure-2",
+      "label": "Faculties and Academics | University of Waterloo | University of Waterloo",
+      "url": "https://uwaterloo.ca/faculties-academics",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Environment",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Health",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Mathematics",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Conrad Grebel University College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Renison University College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "United College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Accounting and Finance (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Anthropology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Applied Language Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Applied Mathematics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Architecture (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Balsillie School of International Affairs",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biochemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biomedical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Chemical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Chemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Civil and Environmental Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Classical Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Combinatorics and Optimization",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Communication Arts",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Computer Science (David R. Cheriton School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Conrad School of Entrepreneurship and Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Critical and Creative Humanities (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Culture & Language Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Earth and Environmental Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Economics (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Electrical and Computer Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "English Language and Literature",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "English Language Institute (Renison ELI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Environment, Enterprise and Development (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Environment, Resources and Sustainability (School of )",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Fine Arts",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "French Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Gender and Social Justice",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Geography and Environmental Management",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Germanic and Slavic Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Global Business and Digital Arts",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Italian Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Jewish Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Kinesiology and Health Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Knowledge Integration",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Management Science and Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Medieval Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Music",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Nanotechnology Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Optometry and Vision Science (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Peace and Conflict Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Pharmacy (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Physics and Astronomy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Planning (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Political Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Psychology (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Public Health Sciences, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Pure Mathematics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Recreation and Leisure Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Religion, Culture and Spirituality",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Science and Business",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Sexuality, Relationships, and Families",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Social Development Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Social, Political and Historical Research (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Social Work (School of)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Sociology and Legal Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Software Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Spanish and Latin American Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Statistics and Actuarial Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Stratford School of Interaction Design and Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Systems Design Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Theological Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Accounting Research & Education (CARE)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Advanced Materials Joining (CAMJ)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Applied Cryptographic Research (CACR)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Bioengineering & Biotechnology (CBB)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Computational Mathematics in Industry & Commerce (CCMIC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Ocular Research and Education (CORE)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Control of Emerging Contaminants (CCEC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Education in Mathematics & Computing (CEMC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Groundwater Research (CGR)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Mental Health Research and Treatment (CMHRT)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Pattern Analysis and Machine Intelligence (CPAMI)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Pavement Engineering and Transportation Technology (CPATT)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Theoretical Neuroscience (CTN)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Cybersecurity and Privacy Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Future Cities Institute founded by CAIVAN",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Games Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Global Health Policy and Innovation Research Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Heritage Resources Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute for Polymer Research (IPR)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute for Quantum Computing (IQC)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Schlegel-UW Research Institute for Aging (RIA)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Southwestern Ontario Research Data Centre (SWORDC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Statistical Consulting and Survey Research Unit (SCSRU)",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Water Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Artificial Intelligence Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Centre for Astrophysics (WCA)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Centre for Automotive Research (WatCAR)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Centre for German Studies (WCGS)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Centre for Microbial Research (WCMR)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Centre for the Advancement of Co-operative Education (WatCACE)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Climate Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Institute for Complexity and Innovation (WICI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Institute for Hellenistic Studies (WIHS)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Institute for Nanotechnology (WIN)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Institute for Social Innovation and Resilience (WISIR)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Waterloo Institute for Sustainable Energy (WISE)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

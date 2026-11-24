@@ -1,0 +1,2067 @@
+{
+  "schema_version": 1,
+  "key": "melbourne",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate courses",
+      "url": "https://study.unimelb.edu.au/study-with-us/undergraduate-courses",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Undergraduate degrees and links to course details.",
+      "audience": "general"
+    },
+    {
+      "key": "international-undergraduate",
+      "label": "International undergraduate entry requirements",
+      "url": "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/entry-requirements",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Requirements by international qualification and each course’s selection rules.",
+      "audience": "international"
+    },
+    {
+      "key": "international-profile-guide",
+      "label": "University of Melbourne guide for students outside Australia",
+      "url": "https://study.unimelb.edu.au/__data/assets/pdf_file/0028/270685/RFQ14456-ACM-2027-INT-Profile-Bro-WEB-11Jun.pdf",
+      "scope": "Degree titles appearing in the student guide and matched by name to active registrations. Melbourne’s major choices and graduate degree packages are distinct and outside this extract. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "arts-graduate-research",
+      "label": "Melbourne Faculty of Arts graduate research degree options",
+      "url": "https://arts.unimelb.edu.au/study/graduate-research",
+      "scope": "The Faculty of Arts publishes direct graduate research routes and an international application round. Check discipline-specific restrictions and required supervisor support.",
+      "audience": "general",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "international_admissions": {
+        "url": "https://study.unimelb.edu.au/how-to-apply/graduate-research/international-applications/applications",
+        "scope": "How international applicants apply to Melbourne graduate research."
+      }
+    },
+    {
+      "key": "science-graduate-research",
+      "label": "Melbourne Faculty of Science graduate research degrees",
+      "url": "https://study.unimelb.edu.au/study-with-us/graduate-courses/science/graduate-research-in-science",
+      "scope": "University-listed PhD and master’s research degrees in science, agricultural sciences and veterinary sciences.",
+      "audience": "general",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "international_admissions": {
+        "url": "https://study.unimelb.edu.au/how-to-apply/graduate-research/international-applications/applications",
+        "scope": "How international applicants apply to Melbourne graduate research."
+      }
+    },
+    {
+      "key": "international-fee-place-awards-2027",
+      "label": "Melbourne 2027 international graduate fee-place awards",
+      "url": "https://students.unimelb.edu.au/__data/assets/pdf_file/0007/5665147/2027-International-Course-Tuition-Fees-OF_20261113.pdf",
+      "scope": "Graduate titles in the university’s 2027 international fee-place table matched to an active registration in the Australian Department of Education CRICOS 2 November 2026 extract. The table includes continuing-student fees. Check the official course page for new applications and intakes.",
+      "coverage": "partial",
+      "audience": "international",
+      "checked_on": "2026-11-19"
+    },
+    {
+      "key": "current-major-detail-1",
+      "label": "Melbourne major: Agricultural Science",
+      "url": "https://study.unimelb.edu.au/find/courses/major/agricultural-science/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-2",
+      "label": "Melbourne major: Animal Health and Disease",
+      "url": "https://study.unimelb.edu.au/find/courses/major/animal-health-and-disease",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-3",
+      "label": "Melbourne major: Animal Science and Management",
+      "url": "https://study.unimelb.edu.au/find/courses/major/animal-science-and-management",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-4",
+      "label": "Melbourne major: Biochemistry and Molecular Biology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/biochemistry-and-molecular-biology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-5",
+      "label": "Melbourne major: Biomedical Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/biomedical-engineering-systems/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-6",
+      "label": "Melbourne major: Biotechnology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/biotechnology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-7",
+      "label": "Melbourne major: Cell and Developmental Biology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/cell-and-developmental-biology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-8",
+      "label": "Melbourne major: Chemical Biology and Therapeutics",
+      "url": "https://study.unimelb.edu.au/lp/science/chemical-biology-and-therapeutics",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-9",
+      "label": "Melbourne major: Ecosystem Science",
+      "url": "https://study.unimelb.edu.au/find/courses/major/ecosystem-science",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-10",
+      "label": "Melbourne major: Environmental Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/environmental-engineering-systems",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-11",
+      "label": "Melbourne major: Environmental Science",
+      "url": "https://study.unimelb.edu.au/find/courses/major/environmental-science",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-12",
+      "label": "Melbourne major: Food Science",
+      "url": "https://study.unimelb.edu.au/find/courses/major/food-science",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-13",
+      "label": "Melbourne major: Genetics",
+      "url": "https://study.unimelb.edu.au/find/courses/major/genetics",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-14",
+      "label": "Melbourne major: Geography",
+      "url": "https://study.unimelb.edu.au/find/courses/major/geography",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-15",
+      "label": "Melbourne major: Geoscience",
+      "url": "https://study.unimelb.edu.au/find/courses/major/geoscience",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-16",
+      "label": "Melbourne major: Human Nutrition",
+      "url": "https://study.unimelb.edu.au/find/courses/major/human-nutrition",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-17",
+      "label": "Melbourne major: Human Structure and Function",
+      "url": "https://study.unimelb.edu.au/find/courses/major/human-structure-and-function",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-18",
+      "label": "Melbourne major: Immunology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/immunology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-19",
+      "label": "Melbourne major: Infection and Immunity",
+      "url": "https://study.unimelb.edu.au/find/courses/major/infection-and-immunity",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-20",
+      "label": "Melbourne major: Marine Biology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/marine-biology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-21",
+      "label": "Melbourne major: Microbiology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/microbiology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-22",
+      "label": "Melbourne major: Neuroscience",
+      "url": "https://study.unimelb.edu.au/find/courses/major/neuroscience",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-23",
+      "label": "Melbourne major: Pathology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/pathology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-24",
+      "label": "Melbourne major: Pharmacology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/pharmacology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-25",
+      "label": "Melbourne major: Physiology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/physiology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-26",
+      "label": "Melbourne major: Plant Science",
+      "url": "https://study.unimelb.edu.au/find/courses/major/plant-science",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-27",
+      "label": "Melbourne major: Veterinary Bioscience",
+      "url": "https://study.unimelb.edu.au/find/courses/major/veterinary-bioscience/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-28",
+      "label": "Melbourne major: Zoology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/zoology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-29",
+      "label": "Melbourne major: Chemical Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/chemical-engineering-systems/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-30",
+      "label": "Melbourne major: Civil Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/civil-engineering-systems/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-31",
+      "label": "Melbourne major: Electrical Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/electrical-engineering-systems/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-32",
+      "label": "Melbourne major: Mechanical Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/mechanical-engineering-systems/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-33",
+      "label": "Melbourne major: Mechatronics Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/mechatronics-engineering-systems/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-34",
+      "label": "Melbourne major: Digital Infrastructure Engineering Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/digital-infrastructure-engineering-systems/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-35",
+      "label": "Melbourne major: Climate and Weather",
+      "url": "https://study.unimelb.edu.au/find/courses/major/climate-and-weather",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-36",
+      "label": "Melbourne major: Computing and Software Systems",
+      "url": "https://study.unimelb.edu.au/find/courses/major/computing-and-software-systems",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-37",
+      "label": "Melbourne major: Data Science",
+      "url": "https://study.unimelb.edu.au/find/courses/major/data-science",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-38",
+      "label": "Melbourne major: Mathematical Physics",
+      "url": "https://study.unimelb.edu.au/find/courses/major/mathematical-physics",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-39",
+      "label": "Melbourne major: Mathematics and Statistics",
+      "url": "https://study.unimelb.edu.au/find/courses/major/mathematics-and-statistics",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-40",
+      "label": "Melbourne major: Physics",
+      "url": "https://study.unimelb.edu.au/find/courses/major/physics",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-41",
+      "label": "Melbourne major: Psychology",
+      "url": "https://study.unimelb.edu.au/find/courses/major/psychology",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "current-major-detail-42",
+      "label": "Melbourne major: Chemistry",
+      "url": "https://study.unimelb.edu.au/find/courses/major/chemistry",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Current official major detail page. The named Bachelor degree options in Available in these courses are represented separately. Legacy faculty-link labels are replaced by the canonical major title. This verifies the listed major/degree relationship, not a new-intake offer or individual admission eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "science-ecology-current-faculty",
+      "label": "Bachelor of Science Ecology major",
+      "url": "https://science.unimelb.edu.au/students/course-guide-bachelor-of-science/first-year-subject-sets/biological-sciences",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Current Faculty of Science page explicitly lists Ecology as a BSc major. Its linked 2027 handbook component could not be retrieved, so component prerequisites and intake are unverified.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Doctor of Philosophy – Arts",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "arts-graduate-research"
+    },
+    {
+      "name": "Master of Arts (Advanced Seminar and Shorter Thesis)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "arts-graduate-research"
+    },
+    {
+      "name": "Master of Arts (Thesis Only)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "url": null,
+      "languages": [],
+      "source_key": "arts-graduate-research"
+    },
+    {
+      "name": "Doctor of Clinical Dentistry",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Dental Surgery",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Education",
+      "level": "other",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Optometry",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Philosophy - Architecture, Building and Planning",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Philosophy - Business and Economics",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Philosophy - Education",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Philosophy - Engineering and IT",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Philosophy - Fine Arts and Music",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Philosophy - Indigenous Knowledge",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Philosophy - Law",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Doctor of Physiotherapy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Actuarial Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Actuarial Science (Enhanced)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Actuarial Science (Extended)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Actuarial Science and Risk Analytics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Advanced Nursing Practice/Master of Public Health",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Agricultural Sciences",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Analytics Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Applied Econometrics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Applied Econometrics (Enhanced)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Applied Positive Psychology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Applied Psychology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architectural Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architecture/Master of Construction Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architecture/Master of Landscape Architecture",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architecture/Master of Property",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architecture/Master of Urban Cultural Heritage",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architecture/Master of Urban Design",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Architecture/Master of Urban Planning",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Art Curatorship",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Arts and Cultural Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Banking and Finance Law",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Biomedical Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Biomedical Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Biosecurity",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Biostatistics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Biostatistics (Enhanced)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Biotechnology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Business Administration/Master of Marketing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Business Analytics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Chemical Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Civil Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Climate Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Clinical Audiology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Clinical Dentistry",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Commerce (Accounting)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Commerce (Actuarial Science)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Commerce (Decision, Risk and Financial Sciences)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Commerce (Economics)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Commerce (Finance)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Information Systems",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Information Technology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Instructional Leadership",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Intellectual Property Law",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of International Business",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of International Journalism",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of International Relations",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of International Tax",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Journalism",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Landscape Architecture",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Landscape Architecture/Master of Urban Design",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Landscape Architecture/Master of Urban Planning",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Law and Development",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Laws",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Learning Intervention",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Management (Accounting and Finance)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Management (Accounting)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Management (Entrepreneurship and Innovation)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Management (Finance)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Management (Human Resources)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Management (Marketing)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Marketing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Marketing Communications",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Speech Pathology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Surgery",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Tax",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Teaching (Early Childhood and Primary)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Teaching (Early Childhood)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Teaching (Primary)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Teaching (Secondary)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of TESOL",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Theatre",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Theatre (Directing)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Theatre (Writing)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Translation and Interpreting",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Urban and Cultural Heritage",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Urban Design",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Urban Horticulture",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Urban Planning",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Master of Urban Planning/Master of Urban Design",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-fee-place-awards-2027"
+    },
+    {
+      "name": "Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Bachelor of Fine Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Bachelor of Music",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Bachelor of Oral Health",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Doctor of Veterinary Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-profile-guide"
+    },
+    {
+      "name": "Doctor of Philosophy – Agricultural Sciences",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "science-graduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy – Science",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "science-graduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy – Veterinary Science",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "science-graduate-research"
+    },
+    {
+      "name": "Agricultural Science (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/agricultural-science/",
+      "source_key": "current-major-detail-1"
+    },
+    {
+      "name": "Animal Health and Disease (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/animal-health-and-disease",
+      "source_key": "current-major-detail-2"
+    },
+    {
+      "name": "Animal Science and Management (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/animal-science-and-management",
+      "source_key": "current-major-detail-3"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/biochemistry-and-molecular-biology",
+      "source_key": "current-major-detail-4"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/biochemistry-and-molecular-biology",
+      "source_key": "current-major-detail-4"
+    },
+    {
+      "name": "Biomedical Engineering Systems (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/biomedical-engineering-systems/",
+      "source_key": "current-major-detail-5"
+    },
+    {
+      "name": "Biomedical Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/biomedical-engineering-systems/",
+      "source_key": "current-major-detail-5"
+    },
+    {
+      "name": "Biotechnology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/biotechnology",
+      "source_key": "current-major-detail-6"
+    },
+    {
+      "name": "Biotechnology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/biotechnology",
+      "source_key": "current-major-detail-6"
+    },
+    {
+      "name": "Cell and Developmental Biology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/cell-and-developmental-biology",
+      "source_key": "current-major-detail-7"
+    },
+    {
+      "name": "Cell and Developmental Biology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/cell-and-developmental-biology",
+      "source_key": "current-major-detail-7"
+    },
+    {
+      "name": "Chemical Biology and Therapeutics (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/lp/science/chemical-biology-and-therapeutics",
+      "source_key": "current-major-detail-8"
+    },
+    {
+      "name": "Ecosystem Science (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/ecosystem-science",
+      "source_key": "current-major-detail-9"
+    },
+    {
+      "name": "Environmental Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/environmental-engineering-systems",
+      "source_key": "current-major-detail-10"
+    },
+    {
+      "name": "Environmental Science (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/environmental-science",
+      "source_key": "current-major-detail-11"
+    },
+    {
+      "name": "Food Science (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/food-science",
+      "source_key": "current-major-detail-12"
+    },
+    {
+      "name": "Genetics (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/genetics",
+      "source_key": "current-major-detail-13"
+    },
+    {
+      "name": "Genetics (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/genetics",
+      "source_key": "current-major-detail-13"
+    },
+    {
+      "name": "Geography (Bachelor of Arts major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/geography",
+      "source_key": "current-major-detail-14"
+    },
+    {
+      "name": "Geography (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/geography",
+      "source_key": "current-major-detail-14"
+    },
+    {
+      "name": "Geoscience (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/geoscience",
+      "source_key": "current-major-detail-15"
+    },
+    {
+      "name": "Human Nutrition (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/human-nutrition",
+      "source_key": "current-major-detail-16"
+    },
+    {
+      "name": "Human Nutrition (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/human-nutrition",
+      "source_key": "current-major-detail-16"
+    },
+    {
+      "name": "Human Structure and Function (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/human-structure-and-function",
+      "source_key": "current-major-detail-17"
+    },
+    {
+      "name": "Human Structure and Function (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/human-structure-and-function",
+      "source_key": "current-major-detail-17"
+    },
+    {
+      "name": "Immunology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/immunology",
+      "source_key": "current-major-detail-18"
+    },
+    {
+      "name": "Immunology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/immunology",
+      "source_key": "current-major-detail-18"
+    },
+    {
+      "name": "Infection and Immunity (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/infection-and-immunity",
+      "source_key": "current-major-detail-19"
+    },
+    {
+      "name": "Infection and Immunity (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/infection-and-immunity",
+      "source_key": "current-major-detail-19"
+    },
+    {
+      "name": "Marine Biology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/marine-biology",
+      "source_key": "current-major-detail-20"
+    },
+    {
+      "name": "Microbiology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/microbiology",
+      "source_key": "current-major-detail-21"
+    },
+    {
+      "name": "Microbiology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/microbiology",
+      "source_key": "current-major-detail-21"
+    },
+    {
+      "name": "Neuroscience (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/neuroscience",
+      "source_key": "current-major-detail-22"
+    },
+    {
+      "name": "Neuroscience (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/neuroscience",
+      "source_key": "current-major-detail-22"
+    },
+    {
+      "name": "Pathology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/pathology",
+      "source_key": "current-major-detail-23"
+    },
+    {
+      "name": "Pathology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/pathology",
+      "source_key": "current-major-detail-23"
+    },
+    {
+      "name": "Pharmacology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/pharmacology",
+      "source_key": "current-major-detail-24"
+    },
+    {
+      "name": "Pharmacology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/pharmacology",
+      "source_key": "current-major-detail-24"
+    },
+    {
+      "name": "Physiology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/physiology",
+      "source_key": "current-major-detail-25"
+    },
+    {
+      "name": "Physiology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/physiology",
+      "source_key": "current-major-detail-25"
+    },
+    {
+      "name": "Plant Science (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/plant-science",
+      "source_key": "current-major-detail-26"
+    },
+    {
+      "name": "Veterinary Bioscience (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/veterinary-bioscience/",
+      "source_key": "current-major-detail-27"
+    },
+    {
+      "name": "Zoology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/zoology",
+      "source_key": "current-major-detail-28"
+    },
+    {
+      "name": "Chemical Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/chemical-engineering-systems/",
+      "source_key": "current-major-detail-29"
+    },
+    {
+      "name": "Civil Engineering Systems (Bachelor of Design major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/civil-engineering-systems/",
+      "source_key": "current-major-detail-30"
+    },
+    {
+      "name": "Civil Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/civil-engineering-systems/",
+      "source_key": "current-major-detail-30"
+    },
+    {
+      "name": "Electrical Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/electrical-engineering-systems/",
+      "source_key": "current-major-detail-31"
+    },
+    {
+      "name": "Mechanical Engineering Systems (Bachelor of Design major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/mechanical-engineering-systems/",
+      "source_key": "current-major-detail-32"
+    },
+    {
+      "name": "Mechanical Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/mechanical-engineering-systems/",
+      "source_key": "current-major-detail-32"
+    },
+    {
+      "name": "Mechatronics Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/mechatronics-engineering-systems/",
+      "source_key": "current-major-detail-33"
+    },
+    {
+      "name": "Digital Infrastructure Engineering Systems (Bachelor of Design major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/digital-infrastructure-engineering-systems/",
+      "source_key": "current-major-detail-34"
+    },
+    {
+      "name": "Digital Infrastructure Engineering Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/digital-infrastructure-engineering-systems/",
+      "source_key": "current-major-detail-34"
+    },
+    {
+      "name": "Climate and Weather (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/climate-and-weather",
+      "source_key": "current-major-detail-35"
+    },
+    {
+      "name": "Computing and Software Systems (Bachelor of Design major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/computing-and-software-systems",
+      "source_key": "current-major-detail-36"
+    },
+    {
+      "name": "Computing and Software Systems (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/computing-and-software-systems",
+      "source_key": "current-major-detail-36"
+    },
+    {
+      "name": "Data Science (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/data-science",
+      "source_key": "current-major-detail-37"
+    },
+    {
+      "name": "Mathematical Physics (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/mathematical-physics",
+      "source_key": "current-major-detail-38"
+    },
+    {
+      "name": "Mathematics and Statistics (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/mathematics-and-statistics",
+      "source_key": "current-major-detail-39"
+    },
+    {
+      "name": "Physics (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/physics",
+      "source_key": "current-major-detail-40"
+    },
+    {
+      "name": "Psychology (Bachelor of Arts major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/psychology",
+      "source_key": "current-major-detail-41"
+    },
+    {
+      "name": "Psychology (Bachelor of Biomedicine major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/psychology",
+      "source_key": "current-major-detail-41"
+    },
+    {
+      "name": "Psychology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/psychology",
+      "source_key": "current-major-detail-41"
+    },
+    {
+      "name": "Chemistry (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://study.unimelb.edu.au/find/courses/major/chemistry",
+      "source_key": "current-major-detail-42"
+    },
+    {
+      "name": "Ecology (Bachelor of Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://science.unimelb.edu.au/students/course-guide-bachelor-of-science/first-year-subject-sets/biological-sciences",
+      "source_key": "science-ecology-current-faculty"
+    }
+  ]
+}

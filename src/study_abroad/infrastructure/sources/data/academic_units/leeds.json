@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "key": "leeds",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Departments | University of Leeds",
+      "url": "https://business.leeds.ac.uk/departments",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "University Ordinances | Governance and Compliance",
+      "url": "https://secretariat.leeds.ac.uk/home/university-ordinances/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts, Humanities and Cultures",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Biological Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Leeds University Business School",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Engineering and Physical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Environment",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medicine and Health",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Accounting and Finance",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Leeds University Business School"
+    },
+    {
+      "name": "Analytics, Technology and Operations",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Leeds University Business School"
+    },
+    {
+      "name": "Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Leeds University Business School"
+    },
+    {
+      "name": "International Business",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Leeds University Business School"
+    },
+    {
+      "name": "Management and Organisations",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Leeds University Business School"
+    },
+    {
+      "name": "Marketing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Leeds University Business School"
+    },
+    {
+      "name": "People, Work and Employment",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Leeds University Business School"
+    }
+  ]
+}

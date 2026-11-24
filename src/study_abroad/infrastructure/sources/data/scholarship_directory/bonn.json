@@ -1,0 +1,33 @@
+{
+  "university_id": "bonn",
+  "sources": [
+    {
+      "url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships",
+      "coverage": "partial",
+      "note": "All concrete named internal support schemes in central scholarship overview plus explicitly described Aufstiegsstipendium. Thirteen funding foundations and DAAD/database links are resource providers, not counted as scholarships. Departmental/research awards remain unenumerated."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Aufstiegsstipendium",
+      "url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    },
+    {
+      "title": "Deutschlandstipendium scholarship",
+      "url": "https://www.uni-bonn.de/de/studium/beratung-und-service/finanzierung-und-foerderung/deutschlandstipendium/deutschlandstipendium",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    },
+    {
+      "title": "Ließem scholarship",
+      "url": "https://www.stiftung.uni-bonn.de/de/liessem-stipendium",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    },
+    {
+      "title": "Pathways to Research program",
+      "url": "https://www.chancengerechtigkeit.uni-bonn.de/en/support-programs/pathways-to-research-program/pathways-to-research-program?set_language=en",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

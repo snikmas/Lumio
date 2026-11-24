@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "key": "nagoya",
+  "sources": [
+    {
+      "key": "g30-undergraduate",
+      "label": "G30 undergraduate programmes",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All 10 English-taught G30 undergraduate application options for October 2027. Some options only recruit in the first round.",
+      "audience": "international"
+    },
+    {
+      "key": "g30-graduate",
+      "label": "G30 graduate admissions",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/admissions/graduateprograms/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "English-taught G30 master’s and doctoral programme and school combinations in the AY 2027 admissions table.",
+      "audience": "international"
+    },
+    {
+      "key": "japanese-private-april",
+      "label": "Privately financed international undergraduate admissions",
+      "url": "https://www.nagoya-u.ac.jp/admissions/exam/upload/2027_shihi_yoko.pdf",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All school, department and specialisation application options in section I for April 2027. This Japanese-taught admissions route has no School of Engineering intake for AY 2027.",
+      "audience": "international"
+    },
+    {
+      "key": "japanese-april",
+      "label": "Japanese-taught undergraduate admissions",
+      "url": "https://en.nagoya-u.ac.jp/admissions/undergraduate/april/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "April admissions for Japanese-taught undergraduate study, including links to school pages and regular admissions procedures.",
+      "audience": "international"
+    },
+    {
+      "key": "other-english-graduate",
+      "label": "Graduate admissions outside G30",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The three English-taught programmes specifically listed as other programmes on the G30 graduate page. Each school handles its own admissions. The Healthcare Administration programme serves eligible candidates from participating countries.",
+      "audience": "international"
+    },
+    {
+      "key": "school-graduate",
+      "label": "Master’s and doctoral admissions by graduate school",
+      "url": "https://en.nagoya-u.ac.jp/admissions/graduate/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "The university refers applicants to each graduate school for additional routes. A university-wide list of additional programme intakes and teaching languages is pending.",
+      "audience": "international"
+    },
+    {
+      "key": "engineering-intl",
+      "label": "International graduate admissions in engineering",
+      "url": "https://www.engg.nagoya-u.ac.jp/prospective/index.html",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "The Graduate School of Engineering publishes separate AY 2027 international selection information for master’s and doctoral entry.",
+      "audience": "international"
+    },
+    {
+      "key": "additional-doctoral",
+      "label": "Other doctoral programmes and joint degrees",
+      "url": "https://en.nagoya-u.ac.jp/admissions/graduate/doctoral-programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Includes Asian Satellite Campuses Institute and joint PhD routes. Check the programme pages for current country, partnership and intake restrictions.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Automotive Engineering – Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/automotive/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Automotive Engineering – Electrical, Electronic and Information Engineering",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/automotive_eeie/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/physics/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry_se/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Biological Science",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological_ss/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Biological Science",
+      "level": "bachelor",
+      "unit": "School of Agricultural Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Social Science",
+      "level": "bachelor",
+      "unit": "School of Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/social_sl/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Social Science",
+      "level": "bachelor",
+      "unit": "School of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/social/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Japan-in-Asia Cultural Studies (JACS)",
+      "level": "bachelor",
+      "unit": "School of Humanities",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/asia_cultural_studies/",
+      "source_key": "g30-undergraduate"
+    },
+    {
+      "name": "Automotive Engineering Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/automotive_program/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/civil_environmental/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/civil_environmental/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/civil_environmental_es/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/civil_environmental_es/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Earth and Environmental Sciences",
+      "level": "master",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/earth_environmental/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Earth and Environmental Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/earth_environmental/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Engineering Physics Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/engineering_physics/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Engineering Physics Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/engineering_physics/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Physics and Mathematics Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/mathematics_s/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Physics and Mathematics Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/mathematics_s/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Physics and Mathematics Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/mathematics/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Physics and Mathematics Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/mathematics/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Chemistry Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/chemistry_graduate/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Chemistry Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/chemistry_graduate/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Chemistry Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/chemistry_graduate_e/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Chemistry Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/chemistry_graduate_e/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Biological and Bioagricultural Sciences Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/biological/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Biological and Bioagricultural Sciences Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/biological/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Biological and Bioagricultural Sciences Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/biological_bs/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Biological and Bioagricultural Sciences Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/biological_bs/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Biological and Bioagricultural Sciences Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/biological_m/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "Graduate School of Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/public_health/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Medical Science Graduate Program",
+      "level": "phd",
+      "unit": "Graduate School of Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/medical/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Graduate Program in Economics and Business Administration",
+      "level": "master",
+      "unit": "Graduate School of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/business/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Graduate Program in Linguistics and Cultural Studies",
+      "level": "master",
+      "unit": "Graduate School of Humanities",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/language/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "Japan-in-Asia Cultural Studies Graduate Program",
+      "level": "master",
+      "unit": "Graduate School of Humanities",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.g30.nagoya-u.ac.jp/graduate-programs/asia_cultural_/",
+      "source_key": "g30-graduate"
+    },
+    {
+      "name": "文学部",
+      "level": "bachelor",
+      "unit": "School of Humanities",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/humanities/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "教育学部",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/education/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "法学部",
+      "level": "bachelor",
+      "unit": "School of Law",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/law/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "経済学部",
+      "level": "bachelor",
+      "unit": "School of Economics",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/economics/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "自然情報学科",
+      "level": "bachelor",
+      "unit": "School of Informatics",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/informatics/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "人間・社会情報学科",
+      "level": "bachelor",
+      "unit": "School of Informatics",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/informatics/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "コンピュータ科学科",
+      "level": "bachelor",
+      "unit": "School of Informatics",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/informatics/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "数理学科",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/science/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "物理学科",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/science/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "化学科",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/science/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "生命理学科",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/science/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "地球惑星科学科",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/science/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "医学科",
+      "level": "bachelor",
+      "unit": "School of Medicine",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/medicine/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "保健学科 看護学専攻",
+      "level": "bachelor",
+      "unit": "School of Medicine",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/medicine/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "保健学科 放射線技術科学専攻",
+      "level": "bachelor",
+      "unit": "School of Medicine",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/medicine/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "保健学科 検査技術科学専攻",
+      "level": "bachelor",
+      "unit": "School of Medicine",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/medicine/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "保健学科 理学療法学専攻",
+      "level": "bachelor",
+      "unit": "School of Medicine",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/medicine/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "保健学科 作業療法学専攻",
+      "level": "bachelor",
+      "unit": "School of Medicine",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/medicine/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "生物環境科学科",
+      "level": "bachelor",
+      "unit": "School of Agricultural Sciences",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/agriculture/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "資源生物科学科",
+      "level": "bachelor",
+      "unit": "School of Agricultural Sciences",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/agriculture/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "応用生命科学科",
+      "level": "bachelor",
+      "unit": "School of Agricultural Sciences",
+      "languages": [
+        "Japanese"
+      ],
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/agriculture/",
+      "source_key": "japanese-private-april"
+    },
+    {
+      "name": "Law and Political Science Program",
+      "level": "master",
+      "unit": "Graduate School of Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://gsl.law.nagoya-u.ac.jp/",
+      "source_key": "other-english-graduate"
+    },
+    {
+      "name": "Law and Political Science Program",
+      "level": "phd",
+      "unit": "Graduate School of Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://gsl.law.nagoya-u.ac.jp/",
+      "source_key": "other-english-graduate"
+    },
+    {
+      "name": "International Development and Cooperation Course",
+      "level": "master",
+      "unit": "Graduate School of International Development",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www4.gsid.nagoya-u.ac.jp/en/",
+      "source_key": "other-english-graduate"
+    },
+    {
+      "name": "International Development and Cooperation Course",
+      "level": "phd",
+      "unit": "Graduate School of International Development",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www4.gsid.nagoya-u.ac.jp/en/",
+      "source_key": "other-english-graduate"
+    },
+    {
+      "name": "Young Leaders’ Program (YLP) – Healthcare Administration Course",
+      "level": "master",
+      "unit": "Graduate School of Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.med.nagoya-u.ac.jp/medical_E/laboratory/basic-med/social-science/ylp/",
+      "source_key": "other-english-graduate"
+    }
+  ]
+}

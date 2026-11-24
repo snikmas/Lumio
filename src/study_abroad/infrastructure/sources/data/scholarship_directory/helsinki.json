@@ -1,0 +1,68 @@
+{
+  "university_id": "helsinki",
+  "sources": [
+    {
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "coverage": "partial",
+      "note": "All explicitly named scholarship categories and external schemes on the English-language admissions tuition/scholarship page. Fee waivers are master’s awards; Dean’s award is for continuing bachelor students. Separate student grants and foundation funds are outside this page."
+    },
+    {
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "coverage": "partial",
+      "note": "Additional named current-student grant schemes verified on university study instructions. University fund application rounds and aggregate foundation directories are not themselves counted as individual scholarships."
+    }
+  ],
+  "awards": [
+    {
+      "title": "100 % Tuition fee waiver",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "50 % Tuition fee waiver",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "ANID - University of Helsinki ADVANCED HUMAN CAPITAL SCHOLARSHIP PROGRAM",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Dean’s award",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Education Future International Scholarship",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Ensio Hyvärinen fund scholarships",
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "source_url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants"
+    },
+    {
+      "title": "Fulbright-University of Helsinki Graduate Award",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Get Your Master's Thesis Written! grant",
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "source_url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants"
+    },
+    {
+      "title": "Indonesia Endowment Fund for Education (LPDP) Scholarship",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Valo Fund's grants",
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "source_url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

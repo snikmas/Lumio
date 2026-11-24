@@ -1,0 +1,5232 @@
+{
+  "schema_version": 1,
+  "key": "glasgow",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate degree programmes",
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Degree entries in the university’s 2027 undergraduate A–Z list. Partner-restricted routes require partner-specific admissions evidence and are pending.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.gla.ac.uk/international/inyourcountry/internationalstudentsfaq/",
+        "scope": "Glasgow provides guidance for international undergraduate applicants, including degree entry requirements and the general application process."
+      }
+    },
+    {
+      "key": "taught-degrees",
+      "label": "Taught Degree Programmes A–Z",
+      "url": "https://www.gla.ac.uk/postgraduate/taught/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Degree awards explicitly shown in the taught A–Z. Certificate, diploma and professional development options without a degree and separately regulated clinical psychology admissions are outside this source scope.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.gla.ac.uk/postgraduate/how-to-apply-for-a-postgraduate-taught-degree/",
+        "scope": "Glasgow explains the taught postgraduate application, including international educational documents and English-language requirements. Programme-specific conditions apply."
+      }
+    },
+    {
+      "key": "research-degrees",
+      "label": "Postgraduate Research Opportunities A–Z",
+      "url": "https://www.gla.ac.uk/postgraduate/research/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "PhD, other doctoral and research master’s awards shown in brackets in the official research index. Academic subjects are used for browsing on the source and are not treated as faculty affiliations here.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.gla.ac.uk/postgraduate/howtoapplyforapostgraduateresearchdegree/before-you-apply/",
+        "scope": "Glasgow’s research application requirements address overseas transcripts and language evidence. Contact the intended programme about its entry and supervision requirements."
+      }
+    },
+    {
+      "key": "undergraduate-full-index",
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/",
+      "label": "University of Glasgow undergraduate degree index: partner routes",
+      "scope": "All concrete degree-detail links in current unfiltered undergraduate index read, including previously omitted joint/partner degrees. Search-filter links, navigation and undeclared categories excluded. Partner entry can require study at the named institution; a listing does not establish direct eligibility from every country. Integrated BSc/MSci and BEng/MEng undergraduate entry routes retained at bachelor level as in existing snapshot.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Accountancy & Finance [BAcc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/accountancy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting & Mathematics [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/accountingmathematics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting and Statistics & Data Analytics [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/accountingstatistics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aeronautical Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/aeronauticalengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Systems [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/aerospacesystems/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anatomy [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/anatomy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/ancienthistory/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology [BSc/MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/archaeology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Artificial Intelligence [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/artificial-intelligence/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Artificial Intelligence (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/artificial-intelligence-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astronomy [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/astronomy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/biochemistry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/biological-sciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/biomedicalengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business & Management [BSc/MA/LLB/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/businessmanagement/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Economics [MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/businesseconomics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Celtic Civilisation [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/celticcivilisation/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Celtic Studies [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/celticstudies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Central & East European Studies [MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/centraleasteuropeanstudies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Physics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/chemicalphysics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/chemistry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Medicinal Chemistry [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/chemistrymedicinal/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Medicinal Chemistry with Work Placement [MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/chemistry-with-medicinal-chemistry-work-placement/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Work Placement [MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/chemistry-work-placement/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Childhood Practice [BA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/childhoodpractice/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chinese [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/chinese/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/civilengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering with Architecture [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/civilengineeringwitharchitecture/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics (Classical Civilisation) [MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/classics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Common Law [LLB]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/commonlaw/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Common Law (graduate entry) [LLB]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/commonlawgraduateentry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Communication, Culture & Technology [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/communication-culture-technology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Community Development [BA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/communitydevelopment/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Comparative Literature [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/comparativeliterature/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computing Science [BSc/MA/MA(SocSci)/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/computingscience/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computing Science (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/computing-science-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computing Science (joint degree with SIT) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/computing-science-sit/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Creative Arts & Industries [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/creativeartsindustries/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Creative Writing [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/creative-writing/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dentistry [BDS]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/dentistry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Digital Media & Information Studies [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/digitalmedia/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geoscience [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/environmentalgeoscience/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economic & Social History [MA/LLB/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/economicsocialhistory/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics [BAcc/BSc/MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/economics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education with Teaching Qualification (Primary) [MEduc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/education/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic & Software Engineering [BSc/BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/electronicsoftwareengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronics & Electrical Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/electronics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronics with Music [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/electronicswithmusic/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Energy Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/energy-engineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Language & Linguistics [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/englishlanguage/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Literature [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/englishliterature/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geoscience (faster route) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/environmental-geoscience-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science & Sustainability (Dumfries campus) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/environmentalsciencesustainability/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film & Television Studies [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/filmtelevisionstudies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance [BFin]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/finance/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance & Mathematics [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/financemathematics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance and Statistics & Data Analytics [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/financestatistics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/french/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Gaelic [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/gaelic/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Genetics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/genetics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography [BSc/MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/geography/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography (faster route) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/geography-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geology [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/geology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geology (faster route) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/geology-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "German [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/german/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Sustainable Development (Dumfries campus) [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/global-sustainable-development/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Greek [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/greek/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History [MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/history/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Art [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/historyofart/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Biology & Physiology [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/humanbiology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Immunology [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/immunology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Relations [MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/internationalrelations/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Italian [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/italian/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Latin [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/latin/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Liberal Arts [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/liberal-arts/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Machine Learning, Mathematics & Statistics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/machine-learning-mathematics-statistics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marine & Freshwater Biology [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/marinefreshwaterbiology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Material Chemistry with Work Placement [MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/materials-chemistry-work-placement/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Chemistry [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/materialschemistry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics [BSc/MA/MA(SocSci)/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mathematics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mathematics-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Statistics & Data Analytics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mathematics-statistics-data-analytics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Statistics & Data Analytics (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mathematicsstatistics-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Statistics & Data Analytics with Work Placement [MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mathematics-statistics-data-analytics-work-place/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with Work Placement [MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mathematics-with-work-placement/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Design Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mechanicaldesignengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mechanicalengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering (joint degree with SIT) [BEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mechanical-engineering-sit/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering with Aeronautics [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mechanicalengineeringwithaeronautics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mechatronics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medical Studies, Gateway to [CertHE]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/gateway-to-medical-studies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine [MBChB]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/medicine/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Microbiology [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/microbiology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Molecular & Cellular Biology [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/molecularcellularbiology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/musicma/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music [BMus]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/musicbmus/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/neuroscience/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing [BN]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/nursing/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing (jointly offered with Singapore Institute of Technology (SIT)) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/nursingsit/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/pharmacology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy [BSc/MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/philosophy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics / Theoretical Physics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/physics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics / Theoretical Physics (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/physics-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/physicswithastrophysics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/physics-with-astrophysics-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Politics [MA/LLB/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/politics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Portuguese [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/portuguese/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Primary Education with Teaching Qualification (Dumfries campus) [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/primaryeducationtq/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design Engineering [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/productdesignengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology [BSc/MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/psychology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social & Public Policy [MA/LLB/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/publicpolicy/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Quantitative Methods [MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/quantitativemethods/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Robotics & Artificial Intelligence [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/robotics-artificial-intelligence/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Russian [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/russian/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Scots Law [LLB]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/scotslaw/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Scots Law (graduate entry) [LLB]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/scotslawgraduateentry/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Scottish History [MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/scottishhistory/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Scottish Literature [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/scottishliterature/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology [MA/MA(SocSci)]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/sociology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Software Engineering [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/softwareengineering/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Software Engineering (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/software-engineering-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Software Engineering (Graduate Apprenticeship) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/softwareengineeringgraduateapprenticeship/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Spanish [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/spanish/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sport & Exercise Science [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/sport-exercise-science/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistics & Data Analytics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/statistics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistics & Data Analytics (faster route) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/statistics-faster-route/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistics & Data Analytics with Work Placement [MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/statistics-data-analytics-with-work-placement/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre Studies [MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/theatrestudies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theology & Religious Studies [BD/MA]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/theologyreligiousstudies/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Veterinary Biosciences [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/veterinarybiosciences/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Veterinary Medicine & Surgery [BVMS]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/veterinarymedicine/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/zoology/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Academic Practice (MEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/academicpractice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Adult Learning, Community Development & Youth Work (MEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/adult-learning-community-development-youth-work/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Advanced Functional Materials (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/advanced-functional-materials/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Advanced Imaging & Sensing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/advanced-imaging-sensing/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Advanced Mathematics / Advanced Applied Mathematics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/advanced-mathematics-applied-mathematics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Advanced Microscopy with Artificial Intelligence (IntM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/advanced-microscopy-with-artificial-intelligence/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Advanced Practice in Veterinary Nursing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/vet-nurse/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Advanced Statistics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/advanced-statistics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Aerospace Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/aerospace-engineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Aerospace Engineering & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/aerospace-engineering-management/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "AI in Education (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/ai-in-education/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Ancient Cultures (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/ancient-cultures/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Animal Nutrition (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/animal-nutrition/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Animal Welfare Science, Ethics & Law (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/animal-welfare-science/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Applied Conservation Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/applied-conservation-science/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Applied Linguistics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/applied-linguistics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Applied Neuropsychology (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/applied-neuropsychology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Archaeology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/archaeology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Archives, Records, & Information Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/archives-records-information-management/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Art History (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/art-history/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Art History: Dress & Textile Histories (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/dress-textile-histories/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Art History: Technical Art History, Making & Meaning (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/technical-art-history/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Astrophysics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/astrophysics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Behavioural Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/behavioural-science/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Bioinformatics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/bioinformatics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Biomedical Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/biomedical-engineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Biomedical Sciences (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/biomedical-science-msc/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Biomedical Sciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/biomedical-sciences-mres/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Statistics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/statistics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Biotechnology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/biotechnology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Biotechnology & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/biotechnology-management/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Biotechnology, Industrial (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/industrial-biotechnology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Biotechnology, Industrial (with Industry Training) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/industrial-biotechnology-with-industry-training/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Book & Paper Conservation (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/book-paper-conservation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Integrative Neuroscience (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/integrative-neuroscience/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Business Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/business-analytics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Cancer Research & Precision Oncology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/cancer-research-precision-oncology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Cancer Research (with specialism) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/cancer-research-with-specialism/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Cardiovascular & Metabolic Disease (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/cardiovascular-metabolic-disease/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Chemistry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/chemistry/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Chemistry with Medicinal Chemistry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/chemistry-medicinal-chemistry/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Children's Literature & Literacies (MEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/childrens-literature-literacies/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Children’s Literature, Media & Cultural Entrepreneurship (Erasmus Mundus International Master) (IntM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/childrens-literature-media-culture/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "City Planning (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/city-planning/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "City Planning & Real Estate Development (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/city-planning-real-estate-development/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Civil Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/civil-engineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Civil Engineering & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/civil-engineering-management/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Classics & Ancient History (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/classics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Climate & Environmental Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/climateenvironmentalscience/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Climate Law & Justice (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/climate-law-justice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Clinical Neuropsychology (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/clinical-neuropsychology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Clinical Neuropsychology Knowledge & Practice (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/clinicalneuropsychologyknowledgepractice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Clinical Trials (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/clinical-trials/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Science Communications (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/science-communications/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Comparative Literature (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/comparativeliterature/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Computational Geoscience (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/computational-geoscience/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Computational Geoscience (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/computational-geoscience-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Computer Systems Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/computersystemsengineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Computer Systems Engineering (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/computer-systems-engineering-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Computing Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/computingscience/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Conservation Management of African Ecosystems (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/conservationmanagementafricanecosystems/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Corporate & Financial Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/corporate-financial-law/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Corporate Finance & Banking (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/corporate-finance-banking/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Creative Industries & Cultural Policy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/creative-industries-cultural-policy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Creative Sound Design & Audiovisual Media (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/creative-sound-design-audiovisual-media/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Creative Writing (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/creativewritingmlitt/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Creative Writing (online) (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/creativewritingdistancelearning/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Criminology, Justice & Global Society (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/criminology-criminal-justice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Curatorial Practice (Contemporary Art) (in conjunction with The Glasgow School of Art) (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/curatorialpractice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Cybersecurity (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/cybersecurity/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Data Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/dataanalytics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Data Analytics for Economics & Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/dataanalyticsforeconomicsfinance/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Data Science & Artificial Intelligence (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/data-science-artificial-intelligence/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Digital Humanities (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/digital-humanities/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Digital Society & Critical AI (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/digitalsociety/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Doctorate Clinical Dentistry (Endodontology) (DClinDent)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/doctorate-clinical-dentistry-endodontology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Earth Futures: Environments, Communities, Relationships (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/earth-futures/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Ecology & Environmental Biology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/ecologyenvironmentalbiology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Ecology & Environmental Monitoring (Dumfries Campus) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/ecology-environmental-monitoring/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Ecology & Epidemiology, Data Science for (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/data-science-for-ecology-epidemiology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Economic Development (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/economic-development/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Economics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/economics-msc/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Economics, International Banking & Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/economicsinternationalbankingfinance/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Education in Museums & Heritage (IntM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/education-in-museums-heritage/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Education Policies for Global Development (Erasmus Mundus International Master) (IntM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/educationpoliciesforglobaldevelopment/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Education, Public Policy & Equity (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/educationpublicpolicyequity/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Educational Leadership & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/educational-leadership-management/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Educational Studies (MEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/educationalstudiesmed/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Educational Studies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/educationalstudiesmsc/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Electronics & Electrical Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/electronicselectricalengineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Electronics & Electrical Engineering & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/electronicselectricalengineeringmanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Electronics & Electrical Engineering & Management (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/eee-management-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Electronics & Photonics Manufacturing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/electronicsmanufacturing/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Endodontology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/endodontology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "English Language & Linguistics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/englishlanguagelinguistics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "English Literature (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/englishliterature/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "English Literature: Fantasy (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/fantasy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "English Literature: Modernities - Literature, Culture, Theory (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/modernities/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Enhanced Practice in Education (Dumfries campus) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/enhancedpracticeineducation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Environment & Sustainable Development (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/environmentsustainabledevelopment/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Environment, Culture & Communication (Dumfries campus) (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/environmentculturecommunication/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Environmental Risk Management (Dumfries campus) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/environmentalriskmanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Environmental Science (Glasgow-Nankai Joint Graduate School) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/study/nankai/study/environmentalscience/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Epidemiology of Infectious Diseases & Antimicrobial Resistance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/infectiousdiseasesantimicrobialresistance/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Film & Television Studies (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/filmtelevisionstudies/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Film Curation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/filmcuration/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Filmmaking & Media Arts (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/filmmaking/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Finance & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/financemanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Financial Economics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/financialeconomics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Financial Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/financial-engineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Financial Risk Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/financialriskmanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Financial Technology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/financialtechnology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Food Security (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/foodsecurity/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Gender History (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/genderhistory/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Genetics, Medical & Genomics (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/medical-genetics-genomics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Geoinformation Technology & Cartography (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/geoinformation-technology-cartography/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Geoinformation Technology & Cartography with Work Placement (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/geoinformation-technology-cartography-placement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Geomatics & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/geomaticsmanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Geospatial & Mapping Sciences (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/geospatial-mapping-sciences/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Geospatial Data Science & AI (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/geospatial-data-science-ai/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Communications (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/global-communications/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Cultural Enterprise (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/global-cultural-enterprise/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Development (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/global-development/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Economy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/globaleconomy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Gender History (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/global-gender-history/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Health Policy & Society (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/global-health-policy-society/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global History (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/globalhistory/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Markets, Local Creativities (Erasmus Mundus International Master) (IntM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/globalmarketslocalcreativities/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Mental Health (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/globalmentalhealth/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Global Security (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/globalsecurity/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Health Care, Advanced Practice in (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/health-care/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Health Economics & Health Technology Assessment (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/health-economics-health-technology-assessment/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Health Services Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/healthservicemanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Health-Professions Education / Health-Professions Education (with Research) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/health-professionseducation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Health-Professions Education / Health-Professions Education (with Research) (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/health-professionseducation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "History (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/history/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Human Computer Interaction (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/human-computer-interaction/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Human Geography: Critical Research Encounters (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/human-geography/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Human Rights (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/human-rights/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Human Rights & International Politics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/humanrightsinternationalpolitics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Immunology & Inflammatory Disease (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/immunologyinflammatorydisease/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Inclusive Education: Research, Policy & Practice (MEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/inclusiveeducationresearchpolicypracticemed/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Inclusive Education: Research, Policy & Practice (online) (MEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/inclusiveeducationpolicypracticeonline/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Infant Mental Health (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/infant-mental-health/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Infection Biology (with specialisms) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/infectionbiologywithspecialisms/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Software Development (Conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/softwaredevelopmentconversion/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Intellectual Property & the Digital Economy (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/intellectualproperty/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Accounting & Financial Management (MAcc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalaccountingfinancialmanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Business (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalbusiness/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Commercial Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalcommerciallaw/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Competition Law & Policy (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalcompetitionlawpolicy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Economic Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationaleconomiclaw/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Finance (MFin)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalfinance/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Financial Analysis (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalfinancialanalysis/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Human Resource Management & Development (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalhumanresourcemanagementdevelopment/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationallaw/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Law & Security (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/international-law-security/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Law of Security, Peace & Sustainable Development (Erasmus Mundus Joint Master) (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/international-law-of-security-peace/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Law of Security, Peace & Sustainable Development (Erasmus Mundus Joint Master) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/international-law-of-security-peace/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Management & Design Innovation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/international-management-design-innovation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Relations (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalrelations/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Relations (Glasgow-Nankai Joint Graduate School) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/study/nankai/study/internationalrelations/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "International Strategic Marketing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalstrategicmarketing/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Investment Banking & Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/investmentbankingfinance/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Land & Hydrographic Surveying (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/landhydrographicsurveying/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Land & Hydrographic Surveying (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/land-hydrographic-surveying-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Land & Hydrographic Surveying with Work Placement (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/landhydrographicsurveyingworkplacement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/law/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Library & Information Studies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/library-information-studies/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/managementmsc/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Management (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/managementmres/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Management & Sustainable Tourism (Dumfries campus) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/managementsustainabletourism/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Management with Enterprise & Business Growth (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/managementwithenterprise/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Management with Human Resources (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/managementwithhumanresources/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Management with Marketing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/management-with-marketing/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Managing Art & Cultural Heritage in Global Markets (Erasmus Mundus International Master) (IntM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/managingartculturalheritageglobalmarkets/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Marine & Coastal Management (Dumfries campus) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/marine-coastal-management/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Material Culture & Artefact Studies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/materialcultureartefactstudies/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "MBA (Master of Business Administration) (MBA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/businessadministration/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Mechanical Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/mechanicalengineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Mechanical Engineering & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/mechanicalengineeringmanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Mechatronics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/mechatronics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Media Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/mediamanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Media, Communications & International Journalism (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/mediacommunicationsinternationaljournalism/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Media, Culture & Society (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/mediaculturesociety/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Medical Devices Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/medicaldevicesengineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Medical Visualisation & Human Anatomy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/medicalvisualisation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Medieval History (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/medievalhistory/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "MedTech Innovation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/medtech-innovation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Methods in Applied Mathematics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/methods-in-applied-mathematics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Ministry, Theology & Practice (MTh)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/ministrytheologypractice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Modern History (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/modernhistory/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Museum Education (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/museumeducation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Museum Studies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/museumstudies/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Music Industries (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/musicindustries/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Musicology (MMus)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/musicology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Nanoscience & Nanotechnology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/nanosciencenanotechnology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Nuclear & Environmental Physics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/nuclearenvironmentalphysics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Nursing Science, Advanced (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/advanced-nursing-sciences/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Nutrition, Human (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/humannutrition/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "One Health & Infectious Disease (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/one-health-infectious-disease/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Oral & Maxillofacial Surgery (MSc(DentSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/oralmaxillofacialsurgery/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Oral Sciences (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/oralsciences/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Pharmacology, Clinical (MSc(MedSci))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/clinicalpharmacology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Philosophy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/philosophy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Philosophy (Conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/philosophyconversion/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Philosophy of Mind & Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/philosophyofmindpsychology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Philosophy of Mind & Psychology (Conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/philosophy-of-mind-psychology-conversion/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Playwriting & Dramaturgy (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/playwritingdramaturgy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Political Communication (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/politicalcommunication/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Positive Behaviour Support (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/positive-behaviour-support/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Precision Medicine (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/precision-medicine/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Product Design Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/productdesignengineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Professional Practice with PGDE (MEd)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/professionalpracticewithpgde/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Psychological Science (conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/psychologicalscienceconversion/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Psychological Science, Research Methods of (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/psychologicalscienceresearchmethodsof/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Psychological Studies (conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/psychologicalstudiesconversion/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Psychology (conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/psychologyconversionmsconline/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Public Health (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/publichealth/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Public Health (online) (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/publichealthonline/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Public Policy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/public-policy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Public Policy & Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/publicpolicymanagement/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Quantum Technology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/quantumtechnology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Real Estate (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/realestate/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Reparatory Justice (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/reparatory-justice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Reparatory Justice (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/reparatory-justice/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Robotics & AI (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/roboticsai/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Robotics & AI (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/robotics-ai-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Security, Intelligence & Strategic Studies (Erasmus Mundus International Master) (IntM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/internationalsecurity/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sensor & Imaging Systems (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sensor-imaging-systems/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Social Science Research Methods (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/social-science-research-methods/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sociology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sociology/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Space Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/space-science/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sport & Exercise Science & Medicine (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sport-exercise-science-medicine/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Stem Cell Engineering for Regenerative Medicine (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/stemcellengineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Structural Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/structuralengineering/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Structural Engineering (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/structural-engineering-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sustainability & Corporate Governance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sustainability-corporate-governance/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sustainable Energy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sustainableenergy/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sustainable Energy (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sustainable-energy-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sustainable Tourism & Global Challenges (Dumfries campus) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sustainabletourismglobalchallenges/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sustainable Water Environments (Universitas Gadjah Mada dual degree) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sustainable-water-environments-gadjah-mada/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Sustainable Water Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/sustainablewaterenvironments/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Technology Law & Regulation (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/technology-law-regulation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "TESOL: Teaching of English to Speakers of Other Languages (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/tesolmsc/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Textile Conservation (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/textileconservation/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Theatre & Performance Practices (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/theatrepractices/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Theatre Studies (MLitt)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/theatrestudies/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Theoretical Physics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/theoreticalphysics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Tourism & Heritage (Dumfries campus) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/tourism-heritage/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Translation & Intercultural Communication (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/translation-intercultural-communication/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Urban & Regional Planning (Glasgow-Nankai Joint Graduate School) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/study/nankai/study/urbanandregionalplanning/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Urban Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/urbananalytics/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Urban Transport (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/urbantransport/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "War Studies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/warstudies/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Wealth Management & Private Equity (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/taught/wealth-management-private-equity/",
+      "source_key": "taught-degrees"
+    },
+    {
+      "name": "Accounting & Finance (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/accountingfinance/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Advanced Quantitative Methods (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/advancedquantitativemethods/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Ageing, Health & Welfare (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/ageinghealthwelfare/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Ageing, Health & Welfare (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/ageinghealthwelfare/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "American Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/american/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "American Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/american/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "American Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/american/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "American Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/american/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Animal Ecology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/animalecology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Animal Ecology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/animalecology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Applied Linguistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/appliedlinguistics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Applied Photonics (EngD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/appliedphotonics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Applied Sport Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/applied-sport-science/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Applied Sport Science (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/applied-sport-science/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Archaeology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/archaeology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Archaeology (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/archaeology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Archaeology (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/archaeology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Archaeology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/archaeology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Autonomous Systems and Connectivity (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/autonomoussystems/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Autonomous Systems and Connectivity (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/autonomoussystems/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Autonomous Systems and Connectivity (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/autonomoussystems/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Biochemistry & Biotechnology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/biochemistry/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Biochemistry & Biotechnology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/biochemistry/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Biomedical Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/biomedicalengineering/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Biomedical Engineering (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/biomedicalengineering/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Biomedical Engineering (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/biomedicalengineering/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cancer Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cancer/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cancer Sciences (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cancer/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cancer Sciences (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cancer/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cardiovascular & Medical Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cardiovascular/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cardiovascular & Medical Sciences (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cardiovascular/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cardiovascular & Medical Sciences (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cardiovascular/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cell Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cellengineering/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Cell Engineering (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cellengineering/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Celtic & Gaelic (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/celticgaelic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Celtic & Gaelic (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/celticgaelic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Celtic & Gaelic (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/celticgaelic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Celtic & Gaelic (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/celticgaelic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Central & East European Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/cees/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Chemistry (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/chemistry/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Chemistry (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/chemistry/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Chemistry (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/chemistry/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Chinese Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/chinese-studies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Chinese Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/chinese-studies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Classics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/classics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Classics (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/classics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Classics (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/classics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Classics (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/classics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Clinical & Surgical Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/clinicalsurgicalsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Clinical & Surgical Sciences (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/clinicalsurgicalsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Clinical & Surgical Sciences (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/clinicalsurgicalsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Clinical Psychology Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/clinical-psychology-sciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Communications (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/communications/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Comparative Literature (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/comparativeliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Comparative Literature (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/comparativeliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Comparative Literature (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/comparativeliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Comparative Literature (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/comparativeliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Computing Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/computing/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Computing Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/computing/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Computing Science (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/computing/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Creative & Cultural Industries (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/creative-cultural-industries/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Creative Writing (DFA)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/creativewriting/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Creative Writing (MFA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/creativewriting/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Criminology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/criminology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Criminology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/criminology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Dentistry (Community Oral Health & Oral Sciences) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/dentistry/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Dentistry (Community Oral Health & Oral Sciences) (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/dentistry/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Diabetes, Renal, Endocrine & Metabolic Medicine (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/diabetesrenalendocrineandmetabolicmedicine/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Diabetes, Renal, Endocrine & Metabolic Medicine (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/diabetesrenalendocrineandmetabolicmedicine/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Diabetes, Renal, Endocrine & Metabolic Medicine (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/diabetesrenalendocrineandmetabolicmedicine/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Economic & Social History (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/economicsocialhistory/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Economics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/economics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Education (by Research) (EdD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/doctorateineducation/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Education (School of Education) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/education/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Education (School of Education) (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/education/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Education (School of Social & Environmental Sustainability) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/education-2/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Electronics & Nanoscale Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/electronicsnanoscale/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Electronics & Nanoscale Engineering (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/electronicsnanoscale/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Electronics & Nanoscale Engineering (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/electronicsnanoscale/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Language & Linguistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishlanguage/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Language & Linguistics (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishlanguage/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Language & Linguistics (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishlanguage/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Language & Linguistics (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishlanguage/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Literature (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Literature (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Literature (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "English Literature (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/englishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Environmental Research (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/environmentalresearch/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Environmental Research (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/environmentalresearch/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Environmental Research (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/environmentalresearch/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Environmental Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/environmentalsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Environmental Sciences (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/environmentalsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Environmental Sciences (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/environmentalsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Environmental Sustainability (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/environmentalsustainability/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Evolutionary Analysis (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/evolutionaryanalysis/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Evolutionary Analysis (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/evolutionaryanalysis/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Film & TV Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/filmtv/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Film & TV Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/filmtv/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Film & TV Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/filmtv/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Film & TV Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/filmtv/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "French (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/french/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "French (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/french/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "French (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/french/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "French (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/french/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Geology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/geology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Geology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/geology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Geology (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/geology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Geospatial Data Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/geospatialdatascience/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "German (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/german/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "German (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/german/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "German (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/german/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "German (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/german/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Health and Social Policy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/healthandsocialpolicy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Health Economics and Health Technology Assessment (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/healtheconomics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Health Economics and Health Technology Assessment (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/healtheconomics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Health Professions Education (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/health-professions-education/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Health Professions Education (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/health-professions-education/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Hispanic Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/hispanic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Hispanic Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/hispanic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Hispanic Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/hispanic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Hispanic Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/hispanic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "History (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/history/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "History (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/history/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "History (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/history/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "History (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/history/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "History of Art (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/historyofart/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "History of Art (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/historyofart/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "History of Art (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/historyofart/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Human Geography (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/humangeography/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Human Geography (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/humangeography/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Human Geography (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/humangeography/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infection, Immunity & Inflammation (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/immunologyinflammation/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infection, Immunity & Inflammation (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/immunologyinflammation/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infection, Immunity & Inflammation (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/immunologyinflammation/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infectious Disease (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/infectiousdisease/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infectious Disease (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/infectiousdisease/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Information Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/informationstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Information Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/informationstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Information Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/informationstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Information Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/informationstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infrastructure & Environment (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/infrastructureenvironment/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infrastructure & Environment (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/infrastructureenvironment/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Infrastructure & Environment (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/infrastructureenvironment/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Interdisciplinary Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/interdisciplinarystudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Interdisciplinary Studies (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/interdisciplinarystudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Italian (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/italian/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Italian (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/italian/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Italian (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/italian/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Italian (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/italian/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Law (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/law/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Law (LLM (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/law/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Management (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/management/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Mathematics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/mathematics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Mathematics (iPhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/mathematics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Mathematics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/mathematics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Mathematics (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/mathematics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Media & Cultural Policy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/media/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Mental Health & Wellbeing (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/mentalhealth/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Microbiology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/microbiology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Microbiology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/microbiology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Modern Languages & Cultures (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/modernlanguages/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Modern Languages & Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/modernlanguages/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Molecular Genetics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/moleculargenetics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Molecular Genetics (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/moleculargenetics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Molecular Pharmacology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/molecularpharmacology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Molecular Pharmacology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/molecularpharmacology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Music (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/music/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Music (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/music/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Music (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/music/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Neuroscience & Psychology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/neuroscience/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Neuroscience & Psychology (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/neuroscience/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Nursing & Health Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/nursinghealthsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Nursing & Health Sciences (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/nursinghealthsciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Nutrition (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/nutrition/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Nutrition (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/nutrition/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Nutrition (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/nutrition/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Parasitology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/parasitology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Parasitology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/parasitology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Philosophy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/philosophy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Philosophy (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/philosophy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Philosophy (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/philosophy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Philosophy & Psychology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/philosophypsychology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Physics & Astronomy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/physicsastronomy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Physics & Astronomy (EngD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/physicsastronomy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Physics & Astronomy (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/physicsastronomy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Physics & Astronomy (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/physicsastronomy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Plant Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/plantscience/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Plant Science (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/plantscience/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Politics & International Relations (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/politics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Population & Ecosystems Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/populationecosystemshealth/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Population & Ecosystems Health (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/populationecosystemshealth/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Psychological & Behavioural Medicine (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/psychological-behavioural-medicine/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Psychological & Behavioural Medicine (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/psychological-behavioural-medicine/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Psychological & Behavioural Medicine (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/psychological-behavioural-medicine/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Public Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/publichealth/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Public Health (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/publichealth/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Scottish Literature (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/scottishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Scottish Literature (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/scottishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Scottish Literature (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/scottishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Scottish Literature (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/scottishliterature/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Sensor & Imaging Systems (EngD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/sensorimagingsystems/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Slavonic Languages & Cultures (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/slavonic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Slavonic Languages & Cultures (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/slavonic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Slavonic Languages & Cultures (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/slavonic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Slavonic Languages & Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/slavonic/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Social & Public Health (Social Sciences) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/socialpublichealth/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Social & Public Health Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/social-public-health-sciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Social & Public Health Science (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/social-public-health-sciences/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Social & Public Policy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/social-public-policy/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Sociology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/sociology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Sport Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/sport-science/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Sport Science (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/sport-science/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Statistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/statistics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Statistics (iPhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/statistics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Statistics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/statistics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Statistics (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/statistics/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Systems Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/systemsbiology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Systems Biology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/systemsbiology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Systems Power & Energy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/systemspower/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Systems Power & Energy (EngD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/systemspower/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Systems Power & Energy (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/systemspower/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Systems Power & Energy (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/systemspower/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Text/Image Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/textimage/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theatre Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theatre/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theatre Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theatre/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theatre Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theatre/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theatre Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theatre/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theology & Religious Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theologyreligious/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theology & Religious Studies (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theologyreligious/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theology & Religious Studies (MTh)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theologyreligious/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theology & Religious Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theologyreligious/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Theology & Religious Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/theologyreligious/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Tissue Regeneration & Cancer (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/tissue-regeneration-cancer/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Tourism Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/tourismstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Translation Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/translation/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Translation Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/translation/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Translation Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/translation/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Urban Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/urbanstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Veterinary Medicine (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/veterinarymedicine/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Virology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/virology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Virology (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/virology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Virology (MSc (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/virology/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "War Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/warstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "War Studies (MLitt (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/warstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "War Studies (MPhil (Research))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/postgraduate/research/warstudies/",
+      "source_key": "research-degrees"
+    },
+    {
+      "name": "Biomedical Engineering (in partnership with KMITL) [BEng/MEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/biomedical-engineering-in-partnership-with-kmitl/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Chemistry/Mathematics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/chemistrymathematics/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Civil Engineering (dual degree programme with Universitas Indonesia) [BEng/Sarjana Teknik]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/civil-engineering-indonesia/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Computing Science (in partnership with UPES) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/computing-science-in-partnership-with-upes/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Computing Science/Mathematics [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/computing-science-mathematics/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Electronics & Electrical Engineering (dual degree programme with Universitas Indonesia) [BEng/Sarjana Teknik]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/electronics-electrical-engineering-indonesia/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Electronics & Electrical Engineering with Communications (dual degree with UESTC) [BEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/eee-uestc/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Electronics & Electrical Engineering with Information Engineering (dual degree with UESTC) [BEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/electronics-electrical-engineering-ie-uestc/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Electronics & Electrical Engineering with Microelectronics (dual degree with UESTC) [BEng]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/eee-microelectronics-uestc/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Mathematics & Statistics (in partnership with ZUEL) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/mathematics-and-statistics-zuel/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Software Engineering (in partnership with KMITL) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/software-engineering-in-partnership-with-kmitl/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Software Engineering (in partnership with UPES) [BSc/MSci]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/software-engineering-in-partnership-with-upes/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Statistics & Data Analytics (Double Degree with the University of Bologna) [BSc/LSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/statistics-double-degree-with-the-university-of-bo/",
+      "source_key": "undergraduate-full-index"
+    },
+    {
+      "name": "Statistics (in partnership with ZUEL) [BSc]",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.gla.ac.uk/undergraduate/degrees/statistics-in-partnership-with-zuel/",
+      "source_key": "undergraduate-full-index"
+    }
+  ]
+}

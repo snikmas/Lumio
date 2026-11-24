@@ -1,0 +1,43 @@
+{
+  "university_id": "lund",
+  "sources": [
+    {
+      "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+      "coverage": "partial",
+      "note": "All named scholarships identifiable on Lund’s admissions scholarships page; national loan/finance providers without a named scholarship were excluded. Current-student, faculty and programme-specific schemes may have additional awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "African Research Universities Alliance (ARUA) Scholarship",
+      "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+      "source_url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards"
+    },
+    {
+      "title": "Ingvar Kamprad Scholarship",
+      "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+      "source_url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards"
+    },
+    {
+      "title": "Lund University Global Scholarship",
+      "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+      "source_url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards"
+    },
+    {
+      "title": "Religious Roots of Europe Scholarship",
+      "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+      "source_url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards"
+    },
+    {
+      "title": "SI Scholarship for Global Professionals",
+      "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+      "source_url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards"
+    },
+    {
+      "title": "SI Scholarship Pioneering Women in STEM",
+      "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+      "source_url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

@@ -1,0 +1,38 @@
+{
+  "university_id": "delft",
+  "sources": [
+    {
+      "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships",
+      "coverage": "complete",
+      "note": "All two current university scholarship schemes named on central MSc scholarship page. Directory states 16 full Justus & Louise van Effen awards and two partial Electrical Engineering awards; those are award places, not distinct schemes. Bachelor scholarships are explicitly unavailable."
+    },
+    {
+      "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/scholarships-from-other-providers",
+      "coverage": "complete",
+      "note": "All two named external scholarship schemes on linked additional-provider page; external eligibility must be checked."
+    }
+  ],
+  "awards": [
+    {
+      "title": "ASML Technology Scholarship",
+      "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/scholarships-from-other-providers",
+      "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/scholarships-from-other-providers"
+    },
+    {
+      "title": "CLIP Scholarship",
+      "url": "https://www.tudelft.nl/en/delft-university-fund/we-support/support-innovative-education/clip-scholarship",
+      "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/scholarships-from-other-providers"
+    },
+    {
+      "title": "Electrical Engineering Scholarship",
+      "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships",
+      "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships"
+    },
+    {
+      "title": "Justus & Louise van Effen Excellence Scholarship",
+      "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships",
+      "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

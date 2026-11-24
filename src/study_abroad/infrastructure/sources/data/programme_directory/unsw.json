@@ -1,0 +1,3734 @@
+{
+  "schema_version": 1,
+  "key": "unsw",
+  "sources": [
+    {
+      "key": "international-degree-finder",
+      "label": "Degree finder for international students",
+      "url": "https://www.unsw.edu.au/study/find-a-degree-or-course?StudentType=international",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Search filtered by international student status.",
+      "audience": "international"
+    },
+    {
+      "key": "intl-entry-table-2027",
+      "label": "UNSW 2027 international undergraduate entry tables",
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/future-students/2027-DOM-UG-Guide.pdf",
+      "scope": "The International Entry Requirements table within the undergraduate student guide. Includes identified bachelor’s awards and named combined awards with a current CRICOS match. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "international-postgraduate",
+      "label": "UNSW postgraduate study for international students",
+      "url": "https://www.unsw.edu.au/study/your-future/pg-international",
+      "scope": "Official international postgraduate programme guidance and current degree finder.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "linked"
+    },
+    {
+      "key": "higher-degree-research",
+      "label": "UNSW higher degree research degrees",
+      "url": "https://www.unsw.edu.au/research/hdr",
+      "scope": "UNSW explains doctoral and master’s research routes and how to identify schools and supervisors.",
+      "audience": "general",
+      "checked_on": "2026-11-19",
+      "coverage": "linked"
+    },
+    {
+      "key": "intl-postgrad-guide-2026",
+      "label": "UNSW 2026 international postgraduate guide",
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/future-students/2026-INT-PG-Guide.pdf",
+      "scope": "Master’s and doctoral awards drawn from faculty sections of the 2026 international guide and matched to active course codes in the Australian Department of Education CRICOS snapshot of 2 November 2026. See the current degree finder for admitting intakes and eligibility.",
+      "coverage": "partial",
+      "audience": "international",
+      "checked_on": "2026-11-19"
+    },
+    {
+      "key": "handbook-2027-majors-science",
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3947",
+      "label": "UNSW 2027 science handbook specialisations",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Actual active Major, Honours or Specialisation relationship records from the official 2027 handbook curriculum structure; individual courses and minor-only records excluded. Other degrees/faculties and programme-specific restrictions remain to be reviewed.",
+      "audience": "general"
+    },
+    {
+      "key": "handbook-2027-majors-arts",
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3409",
+      "label": "UNSW 2027 arts handbook specialisations",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Actual active Major, Honours or Specialisation relationship records from the official 2027 handbook curriculum structure; individual courses and minor-only records excluded. Other degrees/faculties and programme-specific restrictions remain to be reviewed.",
+      "audience": "general"
+    },
+    {
+      "key": "handbook-2027-majors-commerce",
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3502",
+      "label": "UNSW 2027 commerce handbook specialisations",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Actual active Major, Honours or Specialisation relationship records from the official 2027 handbook curriculum structure; individual courses and minor-only records excluded. Other degrees/faculties and programme-specific restrictions remain to be reviewed.",
+      "audience": "general"
+    },
+    {
+      "key": "handbook-2027-majors-engineering",
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3707",
+      "label": "UNSW 2027 engineering handbook specialisations",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Actual active Major, Honours or Specialisation relationship records from the official 2027 handbook curriculum structure; individual courses and minor-only records excluded. Other degrees/faculties and programme-specific restrictions remain to be reviewed.",
+      "audience": "general"
+    },
+    {
+      "key": "handbook-2027-majors-compsci",
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3778",
+      "label": "UNSW 2027 compsci handbook specialisations",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Actual active Major, Honours or Specialisation relationship records from the official 2027 handbook curriculum structure; individual courses and minor-only records excluded. Other degrees/faculties and programme-specific restrictions remain to be reviewed.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor of Actuarial Studies",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Actuarial Studies/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Advanced Computer Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Advanced Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Advanced Science (Honours)/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Applied Exercise Science / Master of Clinical Exercise Physiology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Architectural Studies",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Arts/ Bachelor of Education (Secondary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Arts/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Aviation (Flying)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Aviation (Management)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Aviation (Remotely Piloted Aircraft Systems)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Biotechnology (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of City Planning (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of City Planning (Honours)/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Commerce (All Majors) / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Commerce (all specialisations)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Commerce (International)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Commerce/Bachelor of Education (Secondary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Construction Management and Property",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Criminology and Criminal Justice",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Criminology and Criminal Justice / Bachelor of Psychological Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Criminology and Criminal Justice / Bachelor of Psychology (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Criminology and Criminal Justice/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Data Science and Decisions",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Data Science and Decisions/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Design/Bachelor of Education (Secondary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Economics (All Majors)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Economics/ Bachelor of Education (Secondary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Economics/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Education (Primary) (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) in Civil Engineering with Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) in Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)/Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)/Bachelor of Engineering Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)/Master of Biomedical Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)/Master of Engineering (Electrical Engineering)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Environmental Management",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Exercise Science / Master of Physiotherapy and Exercise Physiology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Fine Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Fine Arts/Bachelor of Education (Secondary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Fine Arts/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Food Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Information Systems",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Interior Architecture (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Landscape Architecture (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Media",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Media/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Medical Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Medical Studies/Doctor of Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Medicinal Chemistry (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Medicinal Chemistry (Honours)/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Nutrition / Master of Dietetics and Food Innovation",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Pharmaceutical Medicine / Master of Pharmacy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Psychological Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Psychological Science/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Psychology (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Psychology (Honours)/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science (Advanced Mathematics) (Honours)/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science (Advanced Mathematics)(Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science (Computer Science) / B Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science (Computer Science)/ Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science - Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science and Business/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science/ Bachelor of Education",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Science/Bachelor of Science (Computer Science)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Social Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Social Sciences/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Social Work (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Social Work (Honours)/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Vision Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Bachelor of Vision Science/Master of Clinical Optometry",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-entry-table-2027"
+    },
+    {
+      "name": "Combined Master of Arts and Social Sciences",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Education)",
+      "level": "phd",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Art, Design and Media",
+      "level": "phd",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Built Environment",
+      "level": "phd",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Creative Practice",
+      "level": "phd",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Humanities",
+      "level": "phd",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Social Sciences",
+      "level": "phd",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Public Policy and Governance",
+      "level": "other",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Social Work",
+      "level": "other",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Animation and Visual Effects",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Applied Linguistics",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Architecture and Master of Property Development",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Arts (All Specialisations)",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of City Planning",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Construction Project Management",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Construction Project Management/Property and Development",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Curating and Cultural Leadership",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Design",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Development Studies",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Education",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Educational Leadership",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Environmental Management",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Fine Arts - By Research",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of International Relations",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Interpreting",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Journalism and Communication",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Landscape Architecture",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philisophy - Built Environment",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy (Arts, Design & Media - multiple specialisations)",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy Arts and Social Sciences",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Property Development",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Policy and Governance",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Relations and Advertising",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Relations and Advertising/Master of Design",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Simulation and Immersive Technologies",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Teaching (Primary)",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Teaching (Secondary)",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Translation",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Translation and Interpreting",
+      "level": "master",
+      "unit": "Faculty of Arts, Design & Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Biomedical Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Chemical Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Civil and Environmental Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Computer Science and Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Electrical Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Food Science & Technology",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Geospatial Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Industrial Chemistry",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Mechanical and Manufacturing Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Mining Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Petroleum Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Photovoltaic Engineering",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering Science",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering Science / Master of Commerce",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Food Science",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Industrial Research",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Information Technology",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Information Technology / Master of Commerce",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Mining Engineering",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy - Engineering",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Law)",
+      "level": "phd",
+      "unit": "Faculty of Law & Justice",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "master",
+      "unit": "Faculty of Law & Justice",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Laws",
+      "level": "master",
+      "unit": "Faculty of Law & Justice",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Laws - by research",
+      "level": "master",
+      "unit": "Faculty of Law & Justice",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy in Law",
+      "level": "master",
+      "unit": "Faculty of Law & Justice",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Biomedical Sciences)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Medical Education)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Medicine)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Obstetrics & Gynaecology)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Optometry)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Paediatrics)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Psychiatry)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Surgery)",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Health Sciences",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Public Health and Community Medicine",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Rural Health",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy in Vision Science",
+      "level": "phd",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master Global Health/Master of Health Leadership Management",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Global Health",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Global Health (Extension)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Global Health/Master of Public Health",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Health Administration (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Health Leadership & Management (Extension)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Health Leadership and Management",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Health Leadership Management/Master of Infectious Disease Intelligence",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Health Professions Education (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Health Sciences (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Infectious Diseases Intelligence",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Infectious Diseases Intelligence (Extension)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy in Public Health",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Health (Extension)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Health (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Health/Master of Health Leadership Management",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Public Health/Master of Infectious Diseases Intelligence",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Extension) - Health Data Science",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Research) (Biomedical Sciences)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Community Medicine (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Health Data Science",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Medicine (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Obstetrics & Gynaecology (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Optometry - by research",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Paediatrics (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Psychiatry (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Rural Health - Research",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science in Vision Science (Research)",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Surgery",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Masters of Global Health/Master of Infectious Disease Intelligence",
+      "level": "master",
+      "unit": "Faculty of Medicine & Health",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Chemistry)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Geography)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Materials Science & Engineering)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Mathematics)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Microbiology and Immunology)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Physics)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Psychology)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Applied Geology",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Aviation",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Biochemistry & Molecular Genetics",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Bioinformatics",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Biological Science",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Biotechnology",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Climate Science",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Environmental Management",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy / Master of Psychology (All Options)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Clinical Neuropsychology",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Data Science and Decisions",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering (Materials Science & Engineering) (Research)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Financial Mathematics",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Marine Science and Management",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Materials Technology",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Mathematics",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy - Science",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Physical Oceanography",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Psychology - Clinical",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Psychology - Forensic",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Biochemistry & Molecular Genetics) by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Climate Sciences)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Aviation - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Biological Science - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Biotechnology - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Chemistry - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Geography - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Materials Science & Engineering - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Mathematics  - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Microbiology & Immunology - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Physics - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science - Psychology - by research",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Statistics - by coursework",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Accounting",
+      "level": "phd",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Economics",
+      "level": "phd",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Marketing",
+      "level": "phd",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy - Organisation and Management",
+      "level": "phd",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Actuarial Studies",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Actuarial Studies (Extension)",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Applied Economics",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Business Administration",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Business Administration (Extension)",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Commerce (Extension)",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Commerce - All Specifications",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Finance",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Financial Analysis",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of International Business",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Professional Accounting",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Professional Accounting (Extension)",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Taxation",
+      "level": "master",
+      "unit": "UNSW Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Cyber Security (Professional Doctorate)",
+      "level": "other",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Aerospace Engineering)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Civil Engineering)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Computer Science)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Cyber Security)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Economics & Management)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Electrical Engineering)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (English)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (History)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (International and Political Studies)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Mechanical Engineering)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Oceanography)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Project Management)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Southeast Asian Social Inquiry)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Philosophy (Systems Engineering)",
+      "level": "phd",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Project Management",
+      "level": "other",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Public Management (Professional Doctorate)",
+      "level": "other",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctor of Systems Engineering",
+      "level": "other",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Doctorate in Information Technology",
+      "level": "other",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Arts (By Research)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Business (Research)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering (Aerospace Engineering) by Research",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering (Civil Engineering)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering (Electrical Engineering)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Engineering (Mechanical Engineering)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy (Aerospace, Civil and Mechanical Engineering - multiple specialisations)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy (Humanities & Social Sciences - multiple specialisations)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy (Information Technology & Electrical Engineering - multiple specialisations)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy (Physical, Environmental and Mathematical Science - multiple specialisations)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Philosophy in Business",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Chemistry)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Computer Science)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Geography)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Mathematics)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Oceanography)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Master of Science (Physics)",
+      "level": "master",
+      "unit": "UNSW Canberra",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "intl-postgrad-guide-2026"
+    },
+    {
+      "name": "Anatomy (Major: ANATA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ANATA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Bioinformatics (Major: BINFE1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BINFE1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Genetics (Major: BIOCC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BIOCC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Molecular and Cell Biology (Major: BIOCM1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BIOCM1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Biophysics (Major: BIOPA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BIOPA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Ecology and Conservation (Major: BIOSM1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BIOSM1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Biology and Biodiversity (Major: BIOSO1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BIOSO1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Biotechnology (Major: BIOTA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BIOTA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Chemistry (Major: CHEMA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CHEMA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Climate Systems Science (Major: CLIME1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CLIME1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Food Science (Major: FOODH1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/FOODH1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Geography (Major: GEOGG1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/GEOGG1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Earth Science (Major: GEOLS1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/GEOLS1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Mathematics (Major: MATHM1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MATHM1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Physical Oceanography (Major: MATHN1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MATHN1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Statistics (Major: MATHT1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MATHT1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Materials Science (Major: MATSB1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MATSB1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Microbiology (Major: MICRB1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MICRB1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Immunology (Major: MICRJ1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MICRJ1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Marine and Coastal Science (Major: MSCIM1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MSCIM1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Neuroscience (Major: NEURS1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/NEURS1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Pathology (Major: PATHA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/PATHA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Pharmacology (Major: PHARA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/PHARA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Physiology (Major: PHSLA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/PHSLA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Physics (Major: PHYSL1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/PHYSL1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Psychology (Major: PSYCA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/PSYCA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Vision Science (Major: VISNA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/VISNA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Film Studies (Major: FILMB1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/FILMB1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "French Studies (Major: FRENF1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/FRENF1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Geographical Studies (Major: GEOGK1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/GEOGK1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Media, Culture and Technology (Major: MECTC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MECTC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Music Studies (Major: MUSCJ1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MUSCJ1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Music Studies (Intensive) (Major: MUSCK1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MUSCK1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Philosophy (Major: PHILE1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/PHILE1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "German Studies (Major: GERSF1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/GERSF1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "History (Major: HISTD1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/HISTD1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Japanese Studies (Major: JAPNF1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/JAPNF1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Advanced Japanese Studies (Major: JAPNG1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/JAPNG1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Korean Studies (Major: KOREF1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/KOREF1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Advanced Korean Studies (Major: KOREG1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/KOREG1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Linguistics (Major: LINGC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/LINGC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Politics and International Relations (Major: POLSG1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/POLSG1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Sociology (Major: SOCAE1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/SOCAE1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Spanish Studies (Major: SPANI1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/SPANI1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Theatre and Performance Studies (Major: THSTC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/THSTC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Advanced French Studies (Major: FRENG1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/FRENG1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Asian Studies (Major: ASIAB1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ASIAB1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Indigenous Studies (Major: ATSIC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ATSIC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Chinese Studies (Major: CHINE1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CHINE1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Advanced Chinese Studies (Major: CHINF1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CHINF1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Global Development (Major: COMDF1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMDF1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Criminology (Major: CRIMC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CRIMC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Creative Writing (Major: CRWTA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CRWTA1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "English (Major: ENGLC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ENGLC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Environmental Humanities (Major: ENVPE1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ENVPE1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "European Studies (Major: EUROC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/EUROC1",
+      "source_key": "handbook-2027-majors-science"
+    },
+    {
+      "name": "Studies in Psychology (Major: PSYCD1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/PSYCD1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "Human Resource Management (Major: MGMTH1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MGMTH1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "Innovation, Strategy and Entrepreneurship (Major: MGMTJ1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MGMTJ1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "AI in Business and Society (Major: COMMI1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMMI1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "Economics (Major: ECONA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ECONA1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "International Business (Major: IBUSA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/IBUSA1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "Information Systems (Major: INFSA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/INFSA1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "Marketing (Major: MARKA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MARKA1",
+      "source_key": "handbook-2027-majors-arts"
+    },
+    {
+      "name": "Marketing Analytics (Major: MARKD1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MARKD1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Taxation (Major: TABLC1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/TABLC1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Business Analytics (Major: COMMJ1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMMJ1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Accounting (Major: ACCTA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ACCTA1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Business Sustainability and Social Impact (Major: COMMG1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMMG1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Business Economics (Major: ECONF1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ECONF1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Behavioural Economics (Major: ECONO1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ECONO1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Finance (Major: FINSA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/FINSA1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Financial Technology (Major: FINSR1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/FINSR1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Cybersecurity Management (Major: INFSG1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/INFSG1",
+      "source_key": "handbook-2027-majors-commerce"
+    },
+    {
+      "name": "Aerospace Engineering (Honours: AEROAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/AEROAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Telecommunications (Honours: TELEAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/TELEAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Bioinformatics Engineering (Honours: BINFAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BINFAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Quantum Engineering (Honours: ELECCH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ELECCH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Civil Engineering (Honours: CVENAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CVENAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Environmental Engineering (Honours: CVENBH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CVENBH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Electrical Engineering (Honours: ELECAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ELECAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Mechanical and Manufacturing Engineering (Honours: MANFBH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MANFBH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Computer Engineering (Honours: COMPBH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPBH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Nuclear Engineering (Honours: ENGGFH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/ENGGFH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Surveying (Honours: GMATDH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/GMATDH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Biomedical Engineering (Honours: BIOMMH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/BIOMMH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Chemical Engineering (Honours: CEICAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CEICAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Chemical Product Engineering (Honours: CEICDH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/CEICDH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Mechanical Engineering (Honours: MECHAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MECHAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Geoenergy and Geostorage Engineering (Honours: MEREAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MEREAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Mining Engineering (Honours: MINEAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MINEAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Robotics and Mechatronics Engineering (Honours: MTRNBH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/MTRNBH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Software Engineering (Honours: SENGAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/SENGAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Photovoltaics and Solar Energy (Honours: SOLAAH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/SOLAAH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Renewable Energy Engineering (Honours: SOLABH)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/SOLABH",
+      "source_key": "handbook-2027-majors-engineering"
+    },
+    {
+      "name": "Computer Science (Major: COMPA1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPA1",
+      "source_key": "handbook-2027-majors-compsci"
+    },
+    {
+      "name": "Computer Science (Database Systems) (Major: COMPD1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPD1",
+      "source_key": "handbook-2027-majors-compsci"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) (Major: COMPI1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPI1",
+      "source_key": "handbook-2027-majors-compsci"
+    },
+    {
+      "name": "Computer Science (Programming Languages) (Major: COMPJ1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPJ1",
+      "source_key": "handbook-2027-majors-compsci"
+    },
+    {
+      "name": "Computer Science (Computer Networks) (Major: COMPN1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPN1",
+      "source_key": "handbook-2027-majors-compsci"
+    },
+    {
+      "name": "Computer Science (Embedded Systems) (Major: COMPS1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPS1",
+      "source_key": "handbook-2027-majors-compsci"
+    },
+    {
+      "name": "Computer Science (Security Engineering) (Major: COMPY1)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPY1",
+      "source_key": "handbook-2027-majors-compsci"
+    }
+  ]
+}

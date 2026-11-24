@@ -1,0 +1,1414 @@
+{
+  "schema_version": 1,
+  "key": "nus",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate programmes",
+      "url": "https://www.nus.edu.sg/oam/undergraduate-programmes",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Office of Admissions undergraduate degree options.",
+      "audience": "general"
+    },
+    {
+      "key": "academic-catalogue",
+      "label": "NUS Bulletin degree programmes",
+      "url": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "AY2026/27 programme catalogue by faculty or school.",
+      "audience": "general"
+    },
+    {
+      "key": "graduate-coursework",
+      "label": "Postgraduate coursework programmes",
+      "url": "https://study.nus.edu.sg/postgraduate-programmes-by-coursework",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "NUS finder for postgraduate programmes by coursework.",
+      "audience": "general"
+    },
+    {
+      "key": "graduate-research",
+      "label": "Postgraduate research programmes",
+      "url": "https://study.nus.edu.sg/postgraduate-programmes-by-research",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "NUS finder for postgraduate programmes by research.",
+      "audience": "general"
+    },
+    {
+      "key": "international-postgraduate-guide",
+      "label": "International postgraduate guide",
+      "url": "https://scale.nus.edu.sg/docs/default-source/graduate-programmes/international-postgraduate-guide/nus-international-postgraduate-guide.pdf",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Degree titles and academic units from the coursework degree table in NUS’s International Postgraduate Guide. NUS’s current programme pages confirm intake and partner procedures.",
+      "audience": "international"
+    },
+    {
+      "key": "international-single-degree",
+      "label": "International qualifications — single degree admissions",
+      "url": "https://www.nus.edu.sg/oam/docs/default-source/international-qualifications/cat-d-sdp.pdf",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Degree-specific undergraduate admission options in the November 2026 international requirements table. The common-entry groups and joint options are described in the source. Several programme routes are covered separately by the school bulletins.",
+      "audience": "international"
+    },
+    {
+      "key": "engineering-bulletin",
+      "label": "College of Design and Engineering undergraduate degrees",
+      "url": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All 15 named degree programmes in the AY2026/27 college bulletin, grouped by the awarding college. Individual prerequisites and choice availability can vary.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.nus.edu.sg/oam/admissions/international-qualifications-for-foreigners/admission-requirements",
+        "scope": "NUS publishes first-year admissions for holders of international qualifications and degree programme prerequisites. Shared entry routes have curriculum or major selection after enrolment."
+      }
+    },
+    {
+      "key": "business-bulletin",
+      "label": "NUS Business School undergraduate degrees",
+      "url": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-business/undergraduate-education/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All three degree awards in the AY2026/27 school bulletin. Intake-specific major choices follow the official application and school procedures.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.nus.edu.sg/oam/admissions/international-qualifications-for-foreigners/admission-requirements",
+        "scope": "NUS publishes first-year admissions for holders of international qualifications and degree programme prerequisites. Shared entry routes have curriculum or major selection after enrolment."
+      }
+    },
+    {
+      "key": "engineering-research",
+      "label": "College of Design and Engineering research degrees",
+      "url": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/graduate-education/research-programmes/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Research degree routes listed in the AY2026/27 engineering bulletin. Industry-linked routes have separate sponsorship criteria and are pending.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://cde.nus.edu.sg/graduate/graduate-programmes-by-research/how-to-apply/",
+        "scope": "The college publishes admissions criteria for research degrees by applicants holding foreign university credentials."
+      }
+    },
+    {
+      "key": "arts-research",
+      "label": "Faculty of Arts and Social Sciences research degrees",
+      "url": "https://fass.nus.edu.sg/graduate/research/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The named research degrees highlighted in the faculty’s official overview. Other departmental programmes are pending.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://fass.nus.edu.sg/graduate/research/admission-requirements/",
+        "scope": "NUS publishes its research degree admission criteria and academic prerequisites, including English-language proof and overseas credentials."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Data Science and Economics",
+      "level": "bachelor",
+      "unit": "College of Humanities and Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Dentistry",
+      "level": "bachelor",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Environmental Studies",
+      "level": "bachelor",
+      "unit": "College of Humanities and Sciences",
+      "languages": [],
+      "url": "https://chs.nus.edu.sg/programmes/bes/",
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Food Science and Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Geospatial Intelligence",
+      "level": "bachelor",
+      "unit": "College of Humanities and Sciences",
+      "languages": [],
+      "url": "https://chs.nus.edu.sg/programmes/gi/",
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Law",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Medicine",
+      "level": "bachelor",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Music",
+      "level": "bachelor",
+      "unit": "Yong Siew Toh Conservatory of Music",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Nursing",
+      "level": "bachelor",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Pharmacy",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Philosophy, Politics, and Economics",
+      "level": "bachelor",
+      "unit": "College of Humanities and Sciences",
+      "languages": [],
+      "url": "https://chs.nus.edu.sg/programmes/ppe",
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Pharmaceutical Science",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-single-degree"
+    },
+    {
+      "name": "Bachelor of Arts (Architecture)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Arts (Industrial Design)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Biomedical Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Chemical Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Civil Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Computer Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Electrical Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Engineering Science)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Environmental and Sustainability Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Industrial and Systems Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Infrastructure and Project Management)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Materials Science and Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Mechanical Engineering)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Engineering (Robotics and Machine Intelligence)",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Landscape Architecture",
+      "level": "bachelor",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-bulletin"
+    },
+    {
+      "name": "Bachelor of Business Administration with Honours",
+      "level": "bachelor",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "business-bulletin"
+    },
+    {
+      "name": "Bachelor of Business Administration (Accountancy) with Honours",
+      "level": "bachelor",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "business-bulletin"
+    },
+    {
+      "name": "Bachelor of Business Administration (Real Estate) with Honours",
+      "level": "bachelor",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "business-bulletin"
+    },
+    {
+      "name": "Master of Science (Smart Industries and Digital Transformation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Venture Creation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Environmental Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Executive Master of Business Administration (Chinese)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Executive Master of Business Administration (English)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Executive Master of Business Administration (NUS-University of California, Los Angeles)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Business Administration (MBA)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Accounting)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Finance)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Human Capital Management and Analytics)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Management)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Marketing Analytics and Insights)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Real Estate)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Strategic Analysis and Innovation)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Sustainable and Green Finance)",
+      "level": "master",
+      "unit": "NUS Business School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Business Analytics (MSBA)",
+      "level": "master",
+      "unit": "NUS Business School / School of Computing",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Architectural Conservation)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Urban Design)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Design in Integrated Design",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Landscape Architecture",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Biomedical Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Building Performance and Sustainability)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Chemical Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Civil Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Computer Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Electrical Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Energy Systems)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Engineering Design & Innovation)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Environmental Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Industrial & Systems Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Integrated Sustainable Design)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Management of Technology and Innovation)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Maritime Technology and Management)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Materials Science and Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Mechanical Engineering)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Project Management)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Robotics)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Safety, Health & Environmental Technology)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Semiconductor Technology and Operations)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Supply Chain Management)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Urban Planning",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of International Translational Medicine",
+      "level": "master",
+      "unit": "Duke-NUS Medical School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master in Patient Safety and Healthcare Quality",
+      "level": "master",
+      "unit": "Duke-NUS Medical School",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Applied and Public History)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Arts and Cultural Entrepreneurship)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Asian and Global History)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Chinese Culture and Language)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Contemporary Southeast Asia)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (English Language and Linguistics)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Japanese Visual Cultures)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Literary Studies)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts (Theatre and Performance Studies)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Arts in History (NUS) and Master of Arts in Asian and International History (London School of Economics and Political Science) Double Degree",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Communication",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Economics",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Psychology (Clinical)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Applied Geographic Information Systems)",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Climate Change and Sustainability",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Social Work",
+      "level": "master",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Dental Surgery (Endodontics)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Dental Surgery (Oral and Maxillofacial Surgery)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Dental Surgery (Orthodontics)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Dental Surgery (Paediatric Dentistry)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Dental Surgery (Periodontology)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Dental Surgery (Prosthodontics)",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "other",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (Asian Legal Studies)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (Corporate & Financial Services Law)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (Intellectual Property & Technology Law)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (International Arbitration & Dispute Resolution)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (International & Comparative Law)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (International Business Law)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (Maritime Law)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Laws (International Arbitration and Dispute Resolution) – University of Geneva",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Joint Master of Science in Industrial Chemistry",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Joint Master of Science in Quantitative Finance",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Pharmacy (Clinical Pharmacy)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Biodiversity Conservation and Sustainability",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Biotechnology",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Chemical Sciences",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Data Science and Machine Learning",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Data Science for Sustainability",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Food Science and Human Nutrition",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Forensic Science)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Mathematics)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Pharmaceutical Science and Technology",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Physics",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Physics for Technology",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Quantitative Finance",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Statistics",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master in International Affairs (NUS) and Master of Arts in International Economics and Finance (Johns Hopkins University) Double Degree",
+      "level": "master",
+      "unit": "Lee Kuan Yew School of Public Policy",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master in International Affairs",
+      "level": "master",
+      "unit": "Lee Kuan Yew School of Public Policy",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master in Public Administration",
+      "level": "master",
+      "unit": "Lee Kuan Yew School of Public Policy",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master in Public Administration and Management",
+      "level": "master",
+      "unit": "Lee Kuan Yew School of Public Policy",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master in Public Policy",
+      "level": "master",
+      "unit": "Lee Kuan Yew School of Public Policy",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Technology in Digital Leadership",
+      "level": "master",
+      "unit": "NUS-ISS",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Technology in Enterprise Business Analytics",
+      "level": "master",
+      "unit": "NUS-ISS",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Technology in Artificial Intelligence Systems",
+      "level": "master",
+      "unit": "NUS-ISS",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Technology in Software Engineering",
+      "level": "master",
+      "unit": "NUS-ISS",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Financial Engineering",
+      "level": "master",
+      "unit": "Risk Management Institute",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Double Masters’ Degree Program (DDP) with Peking University",
+      "level": "master",
+      "unit": "Risk Management Institute",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "Saw Swee Hock School of Public Health",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Computing - General Track",
+      "level": "master",
+      "unit": "School of Computing",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Computing - Artificial Intelligence Specialisation",
+      "level": "master",
+      "unit": "School of Computing",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Computing - Computer Science Specialisation",
+      "level": "master",
+      "unit": "School of Computing",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Computing - Infocomm Security Specialisation",
+      "level": "master",
+      "unit": "School of Computing",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Computing - Information Systems Specialisation",
+      "level": "master",
+      "unit": "School of Computing",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Digital Financial Technology",
+      "level": "master",
+      "unit": "School of Computing",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Clinical Investigation",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Clinical Mental Health and Psychotherapy",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Nursing",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Applied Biomedicine",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Audiology)",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Behavioural and Implementation Sciences in Health",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Biomedical Informatics)",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science in Precision Health and Medicine",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Science (Speech & Language Pathology)",
+      "level": "master",
+      "unit": "Yong Loo Lin School of Medicine",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Music",
+      "level": "master",
+      "unit": "Yong Siew Toh Conservatory of Music",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Music Leadership",
+      "level": "master",
+      "unit": "Yong Siew Toh Conservatory of Music",
+      "languages": [],
+      "url": null,
+      "source_key": "international-postgraduate-guide"
+    },
+    {
+      "name": "Master of Engineering by Research",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Doctor of Philosophy (Engineering)",
+      "level": "phd",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Master of Arts by Research (Architecture)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Doctor of Philosophy (Architecture)",
+      "level": "phd",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Master of Arts by Research (Industrial Design)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Doctor of Philosophy (Industrial Design)",
+      "level": "phd",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Master of Science by Research (Built Environment)",
+      "level": "master",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Doctor of Philosophy (Built Environment)",
+      "level": "phd",
+      "unit": "College of Design and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "engineering-research"
+    },
+    {
+      "name": "Master of Arts by Research (Chinese Studies)",
+      "level": "master",
+      "unit": "Department of Chinese Studies",
+      "languages": [],
+      "url": null,
+      "source_key": "arts-research"
+    },
+    {
+      "name": "Comparative Asian Studies (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "arts-research"
+    },
+    {
+      "name": "Doctor of Philosophy in English Literature",
+      "level": "phd",
+      "unit": "Department of English, Linguistics & Theatre Studies",
+      "languages": [],
+      "url": null,
+      "source_key": "arts-research"
+    }
+  ]
+}

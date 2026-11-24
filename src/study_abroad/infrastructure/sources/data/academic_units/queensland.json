@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "key": "queensland",
+  "sources": [
+    {
+      "key": "official-structure-3",
+      "label": "School - my.UQ - University of Queensland",
+      "url": "https://my.uq.edu.au/school",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Business, Economics and Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "UQ Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business, Economics and Law"
+    },
+    {
+      "name": "School of Economics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business, Economics and Law"
+    },
+    {
+      "name": "T.C. Beirne School of Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business, Economics and Law"
+    },
+    {
+      "name": "Faculty of Engineering, Architecture and Information Technology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "School of Architecture, Design and Planning",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering, Architecture and Information Technology"
+    },
+    {
+      "name": "School of Chemical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering, Architecture and Information Technology"
+    },
+    {
+      "name": "School of Civil Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering, Architecture and Information Technology"
+    },
+    {
+      "name": "School of Electrical Engineering and Computer Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering, Architecture and Information Technology"
+    },
+    {
+      "name": "School of Mechanical and Mining Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering, Architecture and Information Technology"
+    },
+    {
+      "name": "Faculty of Health, Medicine and Behavioural Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "School of Biomedical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "School of Dentistry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "School of Health and Rehabilitation Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "School of Human Movement and Nutrition Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "School of Nursing, Midwifery and Social Work",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "School of Pharmacy and Pharmaceutical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "School of Psychology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Health, Medicine and Behavioural Sciences"
+    },
+    {
+      "name": "Faculty of Humanities, Arts and Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "School of Communication and Arts",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Historical and Philosophical Inquiry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Languages and Cultures",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Political Science and International Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Social Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "School of Agriculture and Food Sustainability",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Chemistry and Molecular Biosciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of the Environment",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Mathematics and Physics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Veterinary Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    }
+  ]
+}

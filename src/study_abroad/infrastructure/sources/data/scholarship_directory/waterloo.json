@@ -1,0 +1,203 @@
+{
+  "university_id": "waterloo",
+  "sources": [
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/indigenous-student-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/conferences-and-international-experiences-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/future-students/financing/international-scholarships",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    }
+  ],
+  "awards": [
+    {
+      "title": "$10,000 International Student Entrance Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/international-scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/international-scholarships"
+    },
+    {
+      "title": "Ardeth Wood Memorial Graduate Bursary in Philosophy",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601131",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Bob Graham Memorial Scholarship",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601143",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Bursary for Ontario students with disabilities",
+      "url": "https://uwaterloo.ca/the-centre/awards-and-financial-aid/bursary-students-disabilities",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Doctoral (CGRS D)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/canada-graduate-research-scholarship-doctoral",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Doctoral (CGRSD)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/canada-graduate-research-scholarship-doctoral",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Doctoral (CIHR, NSERC, SSHRC)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Master's (CGRS M)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/CGRSM",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "David Zaharchuk Memorial Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601193",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Faculty of Mathematics Global Scholarships",
+      "url": "https://uwaterloo.ca/math/future-undergraduates/scholarships#global-india",
+      "source_url": "https://uwaterloo.ca/future-students/financing/international-scholarships"
+    },
+    {
+      "title": "Faculty of Science International Student scholarships",
+      "url": "https://uwaterloo.ca/future-students/financing/science",
+      "source_url": "https://uwaterloo.ca/future-students/financing/international-scholarships"
+    },
+    {
+      "title": "Graduate Parental Leave Bursary",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#gsplb",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Graduate Student Bursary",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#gsb",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Graduate Student Contingency Bursary",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#gscb",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "International Doctoral Student Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding#idsa",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "International Master's Award of Excellence",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding#imae",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "James & Elise Devitt Graduate Scholarship",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601313",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "James and Nora Nelson Bursary in Environmental Planning",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601314",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Kitchener-Waterloo Third Age Learning Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601337",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "McCall MacBain Scholarship",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/mccall-macbain-scholarship",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Merit Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Nihar and Mina Bose Graduate Scholarship in Economics",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601379",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Ontario Graduate Scholarship (OGS) and Queen Elizabeth II Graduate Scholarship in Science & Technology (QEII-GSST)",
+      "url": "https://uwaterloo.ca/current-graduate-students/current-students/awards-and-funding/OGS-QEII",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Ontario-Ukraine Solidarity Scholarship",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#ontario-ukraine",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Pierre Elliott Trudeau Foundation doctoral scholarships",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "President's Graduate Scholarship",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding#pgs",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "President's Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "President's Scholarship of Distinction",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Stella Margaret Callfas Graduate Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601472",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Student Life Centre Management Board Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601473",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "TD Graduate Bursary in the Environment",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601481",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Waterloo entrance bursary",
+      "url": "https://uwaterloo.ca/future-students/financing/bursaries",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

@@ -1,0 +1,63 @@
+{
+  "university_id": "nagoya",
+  "sources": [
+    {
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "coverage": "partial",
+      "note": "Named schemes published on the G30 financial-aid page, covering undergraduate and graduate awards. Separate self-funded-student private scholarship list and Japanese domestic awards may add entries; TA/RA jobs excluded."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Fast Retailing Foundation Scholarship",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "G30 Undergraduate Scholarship",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "Japan University Graduates Association of Singapore (JUGAS) Scholarship",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "Japanese Government (MEXT) Scholarship – Embassy Recommendation",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "MEXT Scholarship – University Recommendation",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "Monbukagakusho Honors Scholarship",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "Nagoya University interdisciplinary Frontier Fellowship",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "NU-CSC Scholarship for Chinese Students",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "Registration and Tuition Fees Waiver",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "THERS Interdisciplinary Frontier Next Generation Researcher",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+      "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

@@ -1,0 +1,313 @@
+{
+  "university_id": "ntu",
+  "sources": [
+    {
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities",
+      "coverage": "complete",
+      "note": "All 39 results in three pages of the official public GetStories scholarship listing API were retrieved (totalItems=39,totalPages=3). The static page separately advertises 170, which conflicts with the live API result count; this source is complete only for the public API’s returned result set."
+    },
+    {
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships",
+      "coverage": "partial",
+      "note": "Named graduate research and other scholarships on the university graduate funding page. Faculty-specific and external lists may contain additional awards."
+    },
+    {
+      "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships",
+      "coverage": "partial",
+      "note": "The two explicitly named MBA scholarship headings in its official MBA scholarship page. Further award terms and external scholarships require their individual pages."
+    }
+  ],
+  "awards": [
+    {
+      "title": "A*Star Graduate Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "APEC Scholarship",
+      "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "ASEAN Undergraduate Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/asean-undergraduate-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Asian Future Leaders Scholarship Program",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/asian-future-leaders-scholarship-program",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "CN Yang Scholars Programme Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/cn-yang-scholars-programme-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Dean's Award",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/deans-award",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "E. W. Barker Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/e.-w.-barker-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Geographical Scholarship",
+      "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships",
+      "source_url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships"
+    },
+    {
+      "title": "Hermes-Epitek Innovation Scholarship",
+      "url": "https://www.ntu.edu.sg/graduate-college/admissions/scholarships/hermes-epitek-innovation-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Hiew Yoon Khong and Lee Su Chin Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/hiew-yoon-khong-and-lee-su-chin-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Innovation & Leadership Scholarship",
+      "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships",
+      "source_url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships"
+    },
+    {
+      "title": "INSTEP LPDP-NTU Master’s Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/INSTEP",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Irene Tan Liang Kheng Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/irene-tan-liang-kheng-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Kewalram Chanrai Group Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/kewalram-chanrai-group-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Lee Kuan Yew Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "LKCMedicine Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/lkcmedicine-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "LKY-STEP Award",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/lky-step-award",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "LPDP - NTU Graduate Scholarship",
+      "url": "https://www.ntu.edu.sg/graduate-college/admissions/scholarships/lpdp-ntu-graduate-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Marina and David Su REP Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/marina-and-david-su-rep-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Marina and David Su Turing AI Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/marina-and-david-su-turing-ai-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Mr and Mrs Goh Chan Boo Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/mr-and-mrs-goh-chan-boo-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Nanyang Global Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/nanyang-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Nanyang Merit Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/college-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Nanyang President's Graduate Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "NBS Global Leaders Programme Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/nbs-global-leaders",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Ng Bok Eng Renaissance Engineering Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ng-bok-eng-renaissance-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Ng Ghit Cheong Foundation Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ng-ghit-cheong-foundation-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Ngee Ann Kongsi Postgraduate Scholarships (Social Sciences)",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "NTU President Award",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-president-award",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "NTU Research Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "NTU Science and Technology Undergraduate Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-science-and-technology-undergraduate-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "NTU Talent Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-talent-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "NTU Talent Scholarship (Mid-Term)",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-talent-scholarship-(mid-term)",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "NTU- MOET Project 89 PhD Scholarship",
+      "url": "https://www.ntu.edu.sg/business/admissions/phd-programme/admission/ntu-moet-project-89-phd-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "NTU-Dr Tahir Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-dr-tahir-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "NTU-University Scholars Programme (NTU-USP) Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-university-scholars-programme-(ntu-usp)-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Ong Hok Tien Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ong-hok-tien-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Pradap Kow Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Provost Graduate Award",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "PSC Masters Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Renaissance Engineering Programme Scholarship (REPS)",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/renaissance-engineering-programme-scholarship-(reps)",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Scholarships Administered by External Organisations for Current Undergraduate students",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/scholarships-administered-by-external-organisations",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Scholarships Administered by External Organisations for Freshmen",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/scholarships-administered-by-external-organisations-for-freshmen",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Short Term Scholarships Administered by NTU",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/short-term-scholarships-administered-by-ntu",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Sim Yung Chong Medical Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/sim-yung-chong-medical-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Tan Poey Quee NIE Doctor Education (NIE-EdD) Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Tan Seow Chiap - POWERS Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/tan-seow-chiap---powers-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Temasek Foundation Scholarships",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/temasek-foundation-scholarships",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Toh Kian Chui Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/toh-kian-chui-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Turing AI Scholars Programme Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/turing-ai-scholars-programme-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "University Engineering Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/university-engineering-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "VinGroup Graduate Scholarship",
+      "url": "https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Vocalbeats.AI-Turing AI Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/vocalbeats.ai-turing-ai-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Wee Cho Yaw Future Leaders Award",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/wee-cho-yaw-future-leaders-award",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Wee Kim Wee Legacy Fund Undergraduate Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/wee-kim-wee-legacy-fund-undergraduate-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Wee Kim Wee Scholarship",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/wee-kim-wee-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities"
+    },
+    {
+      "title": "Wilmar PhD Scholarship",
+      "url": "https://www.ntu.edu.sg/graduate-college/admissions/scholarships/wilmar-phd-scholarship",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    },
+    {
+      "title": "Yunqi PhD Scholarship in Science and Technology",
+      "url": "https://www.ntu.edu.sg/graduate-college/admissions/scholarships/yunqi-phd-scholarship-in-science-and-technology",
+      "source_url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

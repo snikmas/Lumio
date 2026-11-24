@@ -1,0 +1,2943 @@
+{
+  "schema_version": 1,
+  "key": "berkeley",
+  "sources": [
+    {
+      "key": "undergraduate-majors",
+      "label": "UC Berkeley undergraduate majors by college",
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Visible degree majors from Undergraduate Admissions, grouped by college. Tracks, undeclared entries, minors and optional combinations are excluded.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://admissions.berkeley.edu/apply-to-berkeley/international-students/",
+        "scope": "International first-year and transfer undergraduate admissions."
+      }
+    },
+    {
+      "key": "graduate-programs",
+      "label": "UC Berkeley Graduate Division programme list",
+      "url": "https://grad.berkeley.edu/admissions/our-programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Graduate Division’s 230 results checked. Includes named master’s, doctoral, professional and concurrent awards. Certificate-only results, internal-only routes (including Berkeley’s 4+1 MPH) and programmes marked paused for admissions were excluded. Check individual admission and immigration requirements.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://grad.berkeley.edu/admissions/application-process/requirements/",
+        "scope": "Graduate Division entry requirements and English language evidence for applicants with international qualifications."
+      }
+    },
+    {
+      "key": "undergraduate-major-pathways",
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "label": "UC Berkeley undergraduate majors: named concentrations and coordinated degrees",
+      "scope": "Read all seven college major lists. Added explicitly listed combined degrees and named concentrations beneath majors with parent-qualified names. These pathways do not each confer a separate degree; they are published major/concentration choices. Open-elective/no-concentration, undeclared, navigation, and umbrella-only categories excluded. Programmes marked with an asterisk in source require first-year entry, not transfer admission.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Biostatistics MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/biostatistics-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Climate Solutions MBA/MCS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-climate-solutions-mba-mcs/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Development Engineering MDevEng",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/development-engineering-mdeveng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "East Asian Languages and Cultures PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/east-asian-languages-and-cultures-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "EECS – Electrical Engineering and Computer Sciences PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/eecs-electrical-engineering-and-computer-sciences-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "History of Art PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/history-of-art-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Logic and the Methodology of Science PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/logic-and-the-methodology-of-science-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Advanced Studies in Engineering MAS-E",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-advanced-studies-in-engineering-mas-e/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Artificial Intelligence and Machine Learning MAIML",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-artificial-intelligence-and-machine-learning-maiml/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Climate Solutions MCS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-climate-solutions-mcs/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "African Diaspora Studies PhD",
+      "level": "phd",
+      "unit": "African American Studies",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/african-diaspora-studies-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Agricultural and Resource Economics PhD",
+      "level": "phd",
+      "unit": "Agricultural & Resource Econonomics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/agricultural-and-resource-economics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Classical Archaeology PhD",
+      "level": "phd",
+      "unit": "Ancient Greek & Roman Studies",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/classical-archaeology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Classics PhD",
+      "level": "phd",
+      "unit": "Ancient Greek & Roman Studies",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/classics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Ancient History and Mediterranean Archaeology PhD",
+      "level": "phd",
+      "unit": "Ancient History & Mediterranean Archaeology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/ancient-history-and-mediterranean-archaeology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Anthropology PhD",
+      "level": "phd",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/anthropology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Medical Anthropology (joint UCSF) JtPhD",
+      "level": "other",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/medical-anthropology-joint-ucsf-jtphd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Applied Science and Technology PhD",
+      "level": "phd",
+      "unit": "Applied Sciences & Technology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/applied-science-and-technology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Architecture / Civil and Environmental Engineering MArch/MS",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/architecture-civil-and-environmental-engineering-march-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Architecture / Master of City Planning MArch/MCP",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/architecture-master-of-city-planning-march-mcp/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Architecture MArch",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/architecture-march/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Architecture MS",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/architecture-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Architecture PhD",
+      "level": "phd",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/architecture-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Art Practice MFA",
+      "level": "master",
+      "unit": "Art Practice",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/art-practice-mfa/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Asian Studies MA",
+      "level": "master",
+      "unit": "Asian Studies Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/asian-studies-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Journalism / Asian Studies MJ/MA",
+      "level": "master",
+      "unit": "Asian Studies Graduate Group, Journalism",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/journalism-asian-studies-mj-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Astrophysics PhD",
+      "level": "phd",
+      "unit": "Astronomy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/astrophysics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Computational Precision Health (joint UCSF) JtPhD",
+      "level": "other",
+      "unit": "Augmented Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/computational-precision-health-joint-ucsf-jtphd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Bioengineering MEng",
+      "level": "master",
+      "unit": "Bioengineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/bioengineering-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Translational Medicine (joint UCSF) MTM",
+      "level": "master",
+      "unit": "Bioengineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/translational-medicine-joint-ucsf-mtm/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Bioengineering (joint UCSF) JtPhD",
+      "level": "other",
+      "unit": "Bioengineering Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/bioengineering-joint-ucsf-jtphd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Biophysics PhD",
+      "level": "phd",
+      "unit": "Biophysics Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/biophysics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Biostatistics PhD",
+      "level": "phd",
+      "unit": "Biophysics Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/biostatistics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Buddhist Studies PhD",
+      "level": "phd",
+      "unit": "Buddhist Studies Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/buddhist-studies-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration & Masters of Engineering MBA/MEng",
+      "level": "master",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-masters-of-engineering-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Law MBA/JD",
+      "level": "other",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-law-mba-jd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Law MBA/JD (Hastings)",
+      "level": "other",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-law-mba-jd-hastings/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration MBA",
+      "level": "master",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-mba/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration PhD",
+      "level": "phd",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Evening and Weekend MBA",
+      "level": "master",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/evening-and-weekend-mba/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Executive MBA",
+      "level": "master",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/executive-mba/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Financial Engineering MFE",
+      "level": "master",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-financial-engineering-mfe/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Financial Engineering MFE 2-Year (Part-Time)",
+      "level": "master",
+      "unit": "Business",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-financial-engineering-mfe-2-year-part-time/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Bioengineering MBA/MEng",
+      "level": "master",
+      "unit": "Business, Bioengineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-bioengineering-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Civil and Environmental Engineering MBA/MEng",
+      "level": "master",
+      "unit": "Business, Civil & Environmental Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-civil-and-environmental-engineering-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Electrical Engineering and Computer Sciences MBA/MEng",
+      "level": "master",
+      "unit": "Business, Electrical Engineering & Computer Sciences",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-electrical-engineering-and-computer-sciences-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Industrial Engineering and Operations Research MBA/MEng",
+      "level": "master",
+      "unit": "Business, Industrial Engineering & Operations Research",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-industrial-engineering-and-operations-research-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Materials Science and Engineering MBA/MEng",
+      "level": "master",
+      "unit": "Business, Materials Science & Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-materials-science-and-engineering-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Mechanical Engineering MBA/MEng",
+      "level": "master",
+      "unit": "Business, Mechanical Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-mechanical-engineering-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Nuclear Engineering MBA/MEng",
+      "level": "master",
+      "unit": "Business, Nuclear Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-nuclear-engineering-mba-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Business Administration / Health Policy and Management MBA/MPH",
+      "level": "master",
+      "unit": "Business, Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/business-administration-health-policy-and-management-mba-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Chemistry PhD",
+      "level": "phd",
+      "unit": "Chemistry",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/chemistry-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Bioprocess Engineering (MBE)",
+      "level": "master",
+      "unit": "Chemistry",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-bioprocess-engineering-mbe/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Molecular Science and Software Engineering MSSE",
+      "level": "master",
+      "unit": "Chemistry",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/molecular-science-and-software-engineering-msse/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Chemical and Biomolecular Engineering PhD",
+      "level": "phd",
+      "unit": "Chemistry & Biomolecular Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/chemical-and-biomolecular-engineering-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Chemical and Biomolecular Engineering Prof MS (PDP)",
+      "level": "master",
+      "unit": "Chemistry & Biomolecular Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/chemical-and-biomolecular-engineering-prof-ms-pdp/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "City and Regional Planning PhD",
+      "level": "phd",
+      "unit": "City & Regional Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/city-and-regional-planning-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of City Planning / Civil and Environmental Engineering MCP/ Prof MS",
+      "level": "master",
+      "unit": "City & Regional Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-city-planning-civil-and-environmental-engineering-mcp-prof-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of City Planning / Law MCP/JD",
+      "level": "other",
+      "unit": "City & Regional Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-city-planning-law-mcp-jd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of City Planning / Law MCP/JD (Hastings)",
+      "level": "other",
+      "unit": "City & Regional Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-city-planning-law-mcp-jd-hastings/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of City Planning MCP",
+      "level": "master",
+      "unit": "City & Regional Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-city-planning-mcp/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of City Planning / Environmental Health Sciences MCP/MPH",
+      "level": "master",
+      "unit": "City Planning, Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-city-planning-environmental-health-sciences-mcp-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of City Planning / Epidemiology and Biostatistics MCP/MPH",
+      "level": "master",
+      "unit": "City Planning, Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-city-planning-epidemiology-and-biostatistics-mcp-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of City Planning / Health and Social Behavior MCP/MPH",
+      "level": "master",
+      "unit": "City Planning, Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-city-planning-health-and-social-behavior-mcp-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Civil and Environmental Engineering MEng",
+      "level": "master",
+      "unit": "Civil & Environmental Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/civil-and-environmental-engineering-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Civil and Environmental Engineering PhD",
+      "level": "phd",
+      "unit": "Civil & Environmental Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/civil-and-environmental-engineering-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Civil and Environmental Engineering Prof MS",
+      "level": "master",
+      "unit": "Civil & Environmental Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/civil-and-environmental-engineering-prof-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Comparative Biochemistry PhD",
+      "level": "phd",
+      "unit": "Comparative Biochemistry Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/comparative-biochemistry-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Comparative Literature PhD",
+      "level": "phd",
+      "unit": "Comparative Literature",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/comparative-literature-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Computational Biology PhD",
+      "level": "phd",
+      "unit": "Computational Biology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/computational-biology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Computational Social Science MaCSS",
+      "level": "master",
+      "unit": "Computational Social Science Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-computational-social-science-macss/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Demography MA",
+      "level": "master",
+      "unit": "Demography",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/demography-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Demography PhD",
+      "level": "phd",
+      "unit": "Demography",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/demography-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Design, MDes",
+      "level": "master",
+      "unit": "Design Innovation",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/design-mdes/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Development Practice MDP",
+      "level": "master",
+      "unit": "Development Practice Grad Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/development-practice-mdp/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Earth and Planetary Science PhD",
+      "level": "phd",
+      "unit": "Earth & Planetary Science",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/earth-and-planetary-science-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Economics PhD",
+      "level": "phd",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/economics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Education Cred/PhD",
+      "level": "phd",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/education-cred-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Education EdD",
+      "level": "other",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/education-edd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Education MA",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/education-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Education PhD",
+      "level": "phd",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/education-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Education-Admin Services Credential Cred/MA",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/education-admin-services-credential-cred-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Education-Special Education (joint SFSU) JtPhD",
+      "level": "other",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/education-special-education-joint-sfsu-jtphd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Education-Teaching Credential Cred/MA",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/education-teaching-credential-cred-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "EECS – Computer Science MS",
+      "level": "master",
+      "unit": "Electrical Engineering & Computer Sciences",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/eecs-computer-science-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "EECS – Computer Science MS/PhD",
+      "level": "phd",
+      "unit": "Electrical Engineering & Computer Sciences",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/eecs-computer-science-ms-phd/",
+      "source_key": "graduate-programs",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "EECS – Computer Science PhD",
+      "level": "phd",
+      "unit": "Electrical Engineering & Computer Sciences",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/eecs-computer-science-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "EECS – Electrical Engineering and Computer Sciences MEng",
+      "level": "master",
+      "unit": "Electrical Engineering & Computer Sciences",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/eecs-electrical-engineering-and-computer-sciences-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "EECS – Electrical Engineering and Computer Sciences MS",
+      "level": "master",
+      "unit": "Electrical Engineering & Computer Sciences",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/eecs-electrical-engineering-and-computer-sciences-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "EECS – Electrical Engineering and Computer Sciences MS/PhD",
+      "level": "phd",
+      "unit": "Electrical Engineering & Computer Sciences",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/eecs-electrical-engineering-and-computer-sciences-ms-phd/",
+      "source_key": "graduate-programs",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "Endocrinology PhD",
+      "level": "phd",
+      "unit": "Endocrinology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/endocrinology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Energy and Resources Law MS/JD",
+      "level": "other",
+      "unit": "Energy & Resources Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/energy-and-resources-law-ms-jd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Energy and Resources MS",
+      "level": "master",
+      "unit": "Energy & Resources Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/energy-and-resources-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Energy and Resources PhD",
+      "level": "phd",
+      "unit": "Energy & Resources Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/energy-and-resources-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "English PhD",
+      "level": "phd",
+      "unit": "English",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/english-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Environmental Health Sciences MS",
+      "level": "master",
+      "unit": "Environmental Health Sciences Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/environmental-health-sciences-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Environmental Health Sciences PhD",
+      "level": "phd",
+      "unit": "Environmental Health Sciences Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/environmental-health-sciences-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Forestry MF",
+      "level": "master",
+      "unit": "Environmental Science Policy & Management",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/forestry-mf/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Environmental Science Policy and Management PhD",
+      "level": "phd",
+      "unit": "Environmental Science Policy & Management PhD",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/environmental-science-policy-and-management-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Epidemiology MS",
+      "level": "master",
+      "unit": "Epidemiology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/epidemiology-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Epidemiology PhD",
+      "level": "phd",
+      "unit": "Epidemiology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/epidemiology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Ethnic Studies PhD",
+      "level": "phd",
+      "unit": "Ethnic Studies",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/ethnic-studies-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Film and Media PhD",
+      "level": "phd",
+      "unit": "Film and Media",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/film-and-media-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Folklore MA",
+      "level": "master",
+      "unit": "Folklore Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/folklore-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "French PhD",
+      "level": "phd",
+      "unit": "French",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/french-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Geography PhD",
+      "level": "phd",
+      "unit": "Geography",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/geography-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "German PhD",
+      "level": "phd",
+      "unit": "German",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/german-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Global Studies MA",
+      "level": "master",
+      "unit": "Global Studies Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/global-studies-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Health and Medical Sciences (Joint UCSF) MS (Dept pre-approval to apply)",
+      "level": "master",
+      "unit": "Health & Medical Sciences Graduate Group Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/health-and-medical-sciences-joint-ucsf-ms-dept-pre-approval-to-apply/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Health Policy PhD",
+      "level": "phd",
+      "unit": "Health Policy Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/health-policy-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "History PhD",
+      "level": "phd",
+      "unit": "History",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/history-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Industrial Engineering and Operations Research MEng",
+      "level": "master",
+      "unit": "Industrial Engineering & Operations Research",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/industrial-engineering-and-operations-research-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Industrial Engineering and Operations Research MS",
+      "level": "master",
+      "unit": "Industrial Engineering & Operations Research",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/industrial-engineering-and-operations-research-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Industrial Engineering and Operations Research PhD",
+      "level": "phd",
+      "unit": "Industrial Engineering & Operations Research",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/industrial-engineering-and-operations-research-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Analytics MAnlytx",
+      "level": "master",
+      "unit": "Industrial Engineering & Operations Research",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-analytics-manlytx/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Infectious Diseases and Immunity PhD",
+      "level": "phd",
+      "unit": "Infectious Diseases & Immunity Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/infectious-diseases-and-immunity-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Information and Cybersecurity (MICS)",
+      "level": "master",
+      "unit": "Information",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/information-and-cyber-security-mics/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Information and Data Science (MIDS)",
+      "level": "master",
+      "unit": "Information",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/information-and-data-science-mids/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Information Management and Systems MIMS",
+      "level": "master",
+      "unit": "Information",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/information-management-and-systems-mims/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Information Science PhD",
+      "level": "phd",
+      "unit": "Information",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/information-science-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Real Estate Development + Design MRED+D",
+      "level": "master",
+      "unit": "Institute of Urban & Regional Development",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-real-estate-development-design-mredd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Urban Design MUD",
+      "level": "master",
+      "unit": "Institute of Urban & Regional Development",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/urban-design-mud/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Integrative Biology PhD",
+      "level": "phd",
+      "unit": "Integrative Biology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/integrative-biology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Italian Studies PhD",
+      "level": "phd",
+      "unit": "Italian Studies",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/italian-studies-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Journalism MJ",
+      "level": "master",
+      "unit": "Journalism",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/journalism-mj/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Jurisprudence and Social Policy PhD",
+      "level": "phd",
+      "unit": "Jurisprudence & Social Policy Graduate Program",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/jurisprudence-and-social-policy-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Landscape Architecture / Architecture MLA/MArch",
+      "level": "master",
+      "unit": "Landscape Architecture & Environmental Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/landscape-architecture-architecture-mla-march/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Landscape Architecture / Master of City Planning MLA/MCP",
+      "level": "master",
+      "unit": "Landscape Architecture & Environmental Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/landscape-architecture-master-of-city-planning-mla-mcp/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Landscape Architecture and Environmental Planning PhD",
+      "level": "phd",
+      "unit": "Landscape Architecture & Environmental Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/landscape-architecture-and-environmental-planning-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Landscape Architecture MLA",
+      "level": "master",
+      "unit": "Landscape Architecture & Environmental Planning",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/landscape-architecture-mla/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Law JD",
+      "level": "other",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/law-jd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Law JSD",
+      "level": "other",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/law-jsd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Law LLM",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/law-llm/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Linguistics PhD",
+      "level": "phd",
+      "unit": "Linguistics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/linguistics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Materials Science and Engineering MEng",
+      "level": "master",
+      "unit": "Materials Science & Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/materials-science-and-engineering-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Materials Science and Engineering MS/PhD",
+      "level": "phd",
+      "unit": "Materials Science & Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/materials-science-and-engineering-ms-phd/",
+      "source_key": "graduate-programs",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "Materials Science and Engineering PhD",
+      "level": "phd",
+      "unit": "Materials Science & Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/materials-science-and-engineering-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Applied Mathematics PhD",
+      "level": "phd",
+      "unit": "Mathematics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/applied-mathematics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Mathematics PhD",
+      "level": "phd",
+      "unit": "Mathematics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/mathematics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Mechanical Engineering MEng",
+      "level": "master",
+      "unit": "Mechanical Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/mechanical-engineering-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Mechanical Engineering MS/PhD",
+      "level": "master",
+      "unit": "Mechanical Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/mechanical-engineering-ms-phd/",
+      "source_key": "graduate-programs",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "Mechanical Engineering PhD",
+      "level": "phd",
+      "unit": "Mechanical Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/mechanical-engineering-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Nutritional Sciences and Dietetics MNSD",
+      "level": "master",
+      "unit": "Metabolic Biology & Nutrition",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-nutritional-sciences-and-dietetics-mnsd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Metabolic Biology MS",
+      "level": "master",
+      "unit": "Metabolic Biology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/metabolic-biology-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Metabolic Biology PhD",
+      "level": "phd",
+      "unit": "Metabolic Biology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/metabolic-biology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Microbiology PhD",
+      "level": "phd",
+      "unit": "Microbiology Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/microbiology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Middle Eastern Languages and Cultures PhD",
+      "level": "phd",
+      "unit": "Middle Eastern Languages & Cultures",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/middle-eastern-languages-and-cultures-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Master of Biotechnology",
+      "level": "master",
+      "unit": "Molecular & Cell Biology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/master-of-biotechnology/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Molecular and Cell Biology PhD",
+      "level": "phd",
+      "unit": "Molecular & Cell Biology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/molecular-and-cell-biology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Music PhD",
+      "level": "phd",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/music-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Neuroscience PhD",
+      "level": "phd",
+      "unit": "Neuroscience Graduate Program",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/neuroscience-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Nuclear Engineering MEng",
+      "level": "master",
+      "unit": "Nuclear Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/nuclear-engineering-meng/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Nuclear Engineering PhD",
+      "level": "phd",
+      "unit": "Nuclear Engineering",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/nuclear-engineering-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Optometry OD",
+      "level": "other",
+      "unit": "Optometry",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/optometry-od/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Performance Studies PhD",
+      "level": "phd",
+      "unit": "Performance Studies Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/performance-studies-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Philosophy PhD",
+      "level": "phd",
+      "unit": "Philosophy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/philosophy-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Physics PhD",
+      "level": "phd",
+      "unit": "Physics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/physics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Plant Biology PhD",
+      "level": "phd",
+      "unit": "Plant & Microbial Biology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/plant-biology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Political Science PhD",
+      "level": "phd",
+      "unit": "Political Science",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/political-science-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Psychology PhD",
+      "level": "phd",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/psychology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health DrPH",
+      "level": "other",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-drph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Environmental Health Sciences (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-environmental-health-sciences-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Epidemiology (11-month)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-epidemiology-11-month/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Epidemiology and Biostatistics (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-epidemiology-and-biostatistics-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Food, Nutrition and Population Health (11-month)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-food-nutrition-and-population-health-11-month/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Food, Nutrition and Population Health (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-food-nutrition-and-population-health-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Global Health and Environment (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-global-health-and-environment-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Health and Social Behavior (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-health-and-social-behavior-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Health Policy and Management (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-health-policy-and-management-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Infectious Diseases and Vaccinology (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-infectious-diseases-and-vaccinology-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Interdisciplinary (11-month)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-interdisciplinary-11-month/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Maternal, Child and Adolescent (11-month)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-maternal-child-and-adolescent-11-month/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health MPH – Maternal, Child and Adolescent (2-year)",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-mph-maternal-child-and-adolescent-2-year/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Health-Online MPH",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-health-online-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Environmental Health Sciences / Journalism MPH/MJ",
+      "level": "master",
+      "unit": "Public Health, Journalism",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/environmental-health-sciences-journalism-mph-mj/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Epidemiology and Biostatistics / Journalism MPH/MJ",
+      "level": "master",
+      "unit": "Public Health, Journalism",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/epidemiology-and-biostatistics-journalism-mph-mj/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Health and Social Behavior / Journalism MPH/MJ",
+      "level": "master",
+      "unit": "Public Health, Journalism",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/health-and-social-behavior-journalism-mph-mj/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Affairs MPA",
+      "level": "master",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-affairs-mpa/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy / Civil and Environmental Engineering MPP/MS",
+      "level": "master",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-civil-and-environmental-engineering-mpp-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy / Energy and Resources MPP/MS",
+      "level": "master",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-energy-and-resources-mpp-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy / Law MPP/JD",
+      "level": "other",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-law-mpp-jd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy / Mechanical Engineering MPP/MS",
+      "level": "master",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-mechanical-engineering-mpp-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy / Nuclear Engineering MPP/MS",
+      "level": "master",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-nuclear-engineering-mpp-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy MPP",
+      "level": "master",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-mpp/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy PhD",
+      "level": "phd",
+      "unit": "Public Policy",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Public Policy / Health Policy and Management MPP/MPH",
+      "level": "master",
+      "unit": "Public Policy, Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/public-policy-health-policy-and-management-mpp-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Rangeland and Wildlife Management MS",
+      "level": "master",
+      "unit": "Rangeland & Wildlife Mgmt Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/rangeland-and-wildlife-management-ms/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Rhetoric PhD",
+      "level": "phd",
+      "unit": "Rhetoric",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/rhetoric-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Romance Languages and Literatures PhD",
+      "level": "phd",
+      "unit": "Romance Languages & Literature",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/romance-languages-and-literatures-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Scandinavian Languages and Literatures PhD",
+      "level": "phd",
+      "unit": "Scandinavian",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/scandinavian-languages-and-literatures-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Science and Mathematics Education PhD",
+      "level": "phd",
+      "unit": "Science & Math Education Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/science-and-mathematics-education-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Slavic Languages and Literatures PhD",
+      "level": "phd",
+      "unit": "Slavic Languages & Literatures",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/slavic-languages-and-literatures-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Social Welfare / Public Policy MSW/MPP",
+      "level": "master",
+      "unit": "Social Welfare",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/social-welfare-public-policy-msw-mpp/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Social Welfare MSW",
+      "level": "master",
+      "unit": "Social Welfare",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/social-welfare-msw/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Social Welfare PhD",
+      "level": "phd",
+      "unit": "Social Welfare",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/social-welfare-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Social Welfare / Maternal, Child and Adolescent Health MSW/MPH",
+      "level": "master",
+      "unit": "Social Welfare, Law",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/social-welfare-maternal-child-and-adolescent-health-msw-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Social Welfare / Health and Social Behavior MSW/MPH",
+      "level": "master",
+      "unit": "Social Welfare, Public Health",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/social-welfare-health-and-social-behavior-msw-mph/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Sociology PhD",
+      "level": "phd",
+      "unit": "Sociology",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/sociology-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Sociology-Demography PhD",
+      "level": "phd",
+      "unit": "Sociology and Demography GG",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/sociology-demography-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "South and Southeast Asian Studies PhD",
+      "level": "phd",
+      "unit": "South & SE Asian Studies",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/south-and-southeast-asian-studies-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Hispanic Languages and Literatures PhD",
+      "level": "phd",
+      "unit": "Spanish & Portuguese",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/hispanic-languages-and-literatures-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Statistics and Data Science MA",
+      "level": "master",
+      "unit": "Statistics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/statistics-and-data-science-ma/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Statistics PhD",
+      "level": "phd",
+      "unit": "Statistics",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/statistics-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Vision Science PhD",
+      "level": "phd",
+      "unit": "Vision Science Graduate Group",
+      "languages": [],
+      "url": "https://grad.berkeley.edu/program/vision-science-phd/",
+      "source_key": "graduate-programs"
+    },
+    {
+      "name": "Chemical Biology",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chemical Engineering",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": "College of Computing, Data Science, and Society",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Data Science",
+      "level": "bachelor",
+      "unit": "College of Computing, Data Science, and Society",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Statistics",
+      "level": "bachelor",
+      "unit": "College of Computing, Data Science, and Society",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Aerospace Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Bioengineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Electrical and Computer Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Electrical Engineering & Computer Sciences",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Energy Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Engineering Mathematics and Statistics",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Engineering Physics",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Environmental Engineering Science",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Industrial Engineering and Operations Research",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Management, Entrepreneurship, and Technology (M.E.T.)",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Nuclear Engineering",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Architecture",
+      "level": "bachelor",
+      "unit": "College of Environmental Design",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Landscape Architecture",
+      "level": "bachelor",
+      "unit": "College of Environmental Design",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Sustainable Environmental Design",
+      "level": "bachelor",
+      "unit": "College of Environmental Design",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Urban Studies",
+      "level": "bachelor",
+      "unit": "College of Environmental Design",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "African American Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "American Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Analytics",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Ancient Greek and Roman Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Anthropology",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Art, History of",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Art, Practice of",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Asian American and Asian Diaspora Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Astrophysics",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Celtic Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chicano Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chicanx Latinx Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chinese Language and Culture",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Cognitive Science",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Comparative Literature",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Dance and Performance Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Dutch Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Earth and Planetary Science",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "East Asian Humanities",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "East Asian Religion, Thought, and Culture",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Educational Sciences",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Ethnic Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Film and Media",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "French",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Gender and Women's Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Geography",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "German",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Global Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Greek",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Greek and Latin",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Integrative Biology",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Interdisciplinary Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Italian Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Japanese Language and Culture",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Korean Language and Culture",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Latin",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Legal Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Linguistics",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Mathematics, Applied",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Media Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Middle Eastern Languages and Culture",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Molecular and Cell Biology",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Music",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Native American Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Neuroscience",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Political Economy",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Political Science",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Psychology",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Public Health",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Rhetoric",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Robinson Life Science, Business, and Entrepreneurship Program",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Scandinavian",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Slavic",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Social Welfare",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Sociology",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "South and Southeast Asian Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Spanish and Portuguese",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Theater and Performance Studies",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Spieker Undergraduate Business Program",
+      "level": "bachelor",
+      "unit": "Haas School of Business",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Conservation and Resource Studies",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Ecosystem Management and Forestry",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Environmental Economics and Policy",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Environmental Sciences",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Genetics and Plant Biology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Microbial Biology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Molecular Environmental Biology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Nutrition & Metabolic Biology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Society and Environment",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Middle Eastern Languages and Culture: Arabic Language & Literature",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Middle Eastern Languages and Culture: Hebrew Language & Literature",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Middle Eastern Languages and Culture: Persian Language & Literature",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Middle Eastern Languages and Culture: Ancient Worlds",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Middle Eastern Languages and Culture: Modern Middle Eastern Worlds",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Scandinavian: Danish",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Scandinavian: Finnish",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Scandinavian: Norwegian",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Scandinavian: Old Norse",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Scandinavian: Swedish",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Slavic: Armenian",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Slavic: Bosnian/Croatian/Serbian",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Slavic: Czech",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Slavic: Hungarian",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Slavic: Polish",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Slavic: Russian",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Spanish and Portuguese: Hispanic Languages, Linguistics, and Bilingualism",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Spanish and Portuguese: Languages, Literatures, and Cultures of the Portuguese-Speaking World",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Spanish and Portuguese: Languages, Literatures, and Cultures of the Spanish-Speaking World",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Spanish and Portuguese: Latin American Languages, Literatures, and Cultures",
+      "level": "bachelor",
+      "unit": "College of Letters and Science",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemical Engineering: Applied Physical Science",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemical Engineering: Biotechnology",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemical Engineering: Business & Management",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemical Engineering: Chemical Processing",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemical Engineering: Energy & Environment",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemical Engineering: Materials Science & Technology",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemistry: Computational Chemistry",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Chemistry: Materials Chemistry",
+      "level": "bachelor",
+      "unit": "College of Chemistry",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Aerospace Engineering & Business Administration",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Bioengineering & Business Administration",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Civil Engineering & Business Administration",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Electrical Engineering and Computer Sciences & Business Administration",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Industrial Engineering and Operations Research & Business Administration",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Materials Science and Engineering & Business Administration",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Mechanical Engineering & Business Administration",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Ecosystem Management and Forestry: Forestry",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Ecosystem Management and Forestry: Natural Resource Management",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Environmental Sciences: Biological Science",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Environmental Sciences: Physical Science",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Environmental Sciences: Social Science",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Genetics and Plant Biology: Biotechnology and Bioenergy",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Genetics and Plant Biology: Plant Diversity and Evolution",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Genetics and Plant Biology: Plant Genetics, Genomics, and Bioinformatics",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Genetics and Plant Biology: Plant Microbe Interactions",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Microbial Biology: Ecology & Environmental Microbiology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Microbial Biology: Evolution/Computational Genomics",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Microbial Biology: Host-Pathogen Interactions",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Microbial Biology: Microbial Biotechnology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Molecular Environmental Biology: Animal Health and Behavior",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Molecular Environmental Biology: Biodiversity",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Molecular Environmental Biology: Ecology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Molecular Environmental Biology: Environment and Human Health",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Molecular Environmental Biology: Global Change Biology",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Molecular Environmental Biology: Insect Biology / Arthropod Science",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Society and Environment: Global Environmental Politics",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Society and Environment: Justice and Sustainability",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    },
+    {
+      "name": "Society and Environment: U.S. Environmental Policy and Management",
+      "level": "bachelor",
+      "unit": "Rausser College of Natural Resources",
+      "languages": [],
+      "url": "https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/",
+      "source_key": "undergraduate-major-pathways"
+    }
+  ]
+}

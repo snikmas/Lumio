@@ -1,0 +1,228 @@
+{
+  "university_id": "trinity-dublin",
+  "sources": [
+    {
+      "url": "https://www.tcd.ie/study/international/scholarships/undergraduate/",
+      "coverage": "partial",
+      "note": "All named scholarship links in main content collected. Some official hrefs contain malformed quotes and use this listing as evidence; faculty award subdivisions and departmental prizes are not exhausted."
+    },
+    {
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "coverage": "partial",
+      "note": "All named scholarship links in main content collected. Some official hrefs contain malformed quotes and use this listing as evidence; faculty award subdivisions and departmental prizes are not exhausted."
+    },
+    {
+      "url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/",
+      "coverage": "partial",
+      "note": "All named scholarship links in main content collected. Some official hrefs contain malformed quotes and use this listing as evidence; faculty award subdivisions and departmental prizes are not exhausted."
+    },
+    {
+      "url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/",
+      "coverage": "partial",
+      "note": "All named scholarship links in main content collected. Some official hrefs contain malformed quotes and use this listing as evidence; faculty award subdivisions and departmental prizes are not exhausted."
+    }
+  ],
+  "awards": [
+    {
+      "title": "AQ Scholarships",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/aq-scholarships/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Brazil Fundacao Estudar Scholarship Program",
+      "url": "https://www.tcd.ie/study/international/scholarships/undergraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/undergraduate/"
+    },
+    {
+      "title": "Brazil Fundação Estudar Scholarship Program",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Brazilian Scholarship for Irish Studies - ABEI/HADDAD Fellowship",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "China Scholarship Council (CSC) Trinity College Dublin Joint Scholarship Programme",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/csc/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "China Undergraduate Scholarship (Dr Jonathan KS Chiu and Dr Margaret Sau-Sheung Ip)",
+      "url": "https://www.tcd.ie/study/international/scholarships/undergraduate/dr-jonathan-chiu-and-dr-margaret-sau-sheung-ip",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/undergraduate/"
+    },
+    {
+      "title": "Claddagh Postgraduate Scholarship (China)",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Claddagh Undergraduate Scholarship (China)",
+      "url": "https://www.tcd.ie/study/international/scholarships/undergraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/undergraduate/"
+    },
+    {
+      "title": "Claude and Vincenette Pichois Research Award",
+      "url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/claude-and-vincenette-pichois",
+      "source_url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "E3 Balanced Solutions for a Better World Postgraduate Scholarship",
+      "url": "https://www.tcd.ie/e3/education/scholarships/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "E3 Balanced Solutions for a Better World Scholarship",
+      "url": "https://www.tcd.ie/e3/education/scholarships/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/undergraduate/"
+    },
+    {
+      "title": "Entrance Exhibitions Awards",
+      "url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/entrance-exhibitions.php",
+      "source_url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "European Excellence Postgraduate Scholarship",
+      "url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/",
+      "source_url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "Foundation Scholarship",
+      "url": "https://www.tcd.ie/academicregistry/exams/scholarship/",
+      "source_url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "Fulbright Scholars Programme",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Global Excellence Postgraduate Scholarship",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Global Excellence Undergraduate Scholarships",
+      "url": "https://www.tcd.ie/study/international/scholarships/undergraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/undergraduate/"
+    },
+    {
+      "title": "Government of Ireland International Education Scholarships Programme",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/goi/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Haddad Foundation Brazilian Postgraduate Scholarship",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/haddad/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Henry Flood Research Scholarship",
+      "url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/henry-flood-research",
+      "source_url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "Hong Kong Scholarship for Excellence Scheme",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Irish Research Council Scholarships",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Jean Monnet Scholarship Programme",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Jean Monnet School of Law Scholarships",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "John Dillon Fellowship in Ancient Philosophy",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Key Capital Scholarships",
+      "url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/key-capital-scholarships",
+      "source_url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "LPDP Scholarships for Indonesian Students",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Mitchell Scholarship",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Postgraduate Scholarship for Nigerian Students (Roger Casement Fellowship in Human Right)",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "R.B. McDowell Ussher Fellowship (Modern History)",
+      "url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/",
+      "source_url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "Rachel Thompson Ussher Fellowship",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/rachel-thompson-ussher-fellowship/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "School of Social Work and Social Policy International Postgraduate Taught Scholarship",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Sports Scholarships",
+      "url": "https://www.tcd.ie/sport/performance-sport/scholarships/",
+      "source_url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "The Grattan Scholars",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "The Hamilton Scholars",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    },
+    {
+      "title": "Titanic Belfast - Trinity College Dublin Undergraduate Scholarship",
+      "url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/Titanic Belfast.php",
+      "source_url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "Trinity Research Doctorate Award",
+      "url": "https://www.tcd.ie/graduatestudies/awards",
+      "source_url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "Trinity Research Doctorate Sanctuary Award (PhD)",
+      "url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/research-doctorate-sanctuary",
+      "source_url": "https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "University of Sanctuary Undergraduate Scholarships",
+      "url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/university-of-sanctuary",
+      "source_url": "https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/"
+    },
+    {
+      "title": "Victory Scholars Programme",
+      "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
+      "source_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

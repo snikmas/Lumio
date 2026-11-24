@@ -1,0 +1,1298 @@
+{
+  "schema_version": 1,
+  "key": "helsinki",
+  "sources": [
+    {
+      "key": "english-bachelor",
+      "label": "English-taught bachelor’s programmes",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes",
+      "scope": "The two English-taught bachelor’s programmes advertised on the admissions page.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "international"
+    },
+    {
+      "key": "international-master",
+      "label": "International master’s programmes",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/explore-our-international-masters-programmes",
+      "scope": "All named programmes on the autumn 2027 international master’s list, for teaching in English.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "international"
+    },
+    {
+      "key": "doctoral",
+      "label": "University of Helsinki doctoral programmes",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes",
+      "scope": "The current Doctoral School lists 14 PhD programmes. Check the doctoral programme page for discipline-specific admissions and languages.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/how-apply-doctoral-programmes",
+        "scope": "Doctoral admissions include applicants with qualifying degrees completed abroad and specify how to demonstrate language skills and submit educational records."
+      }
+    },
+    {
+      "key": "other-languages",
+      "label": "Bachelor’s and master’s admissions",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes",
+      "scope": "Includes Finnish- and Swedish-taught degree routes. Programme-level records for those teaching languages are pending.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "general"
+    },
+    {
+      "key": "faculty-science-native",
+      "label": "Faculty of Science Finnish- and Swedish-taught degrees",
+      "url": "https://www.helsinki.fi/en/faculty-science/teaching-and-studies/all-degree-programmes",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Faculty of Science bachelor’s programmes explicitly marked as Finnish- or Swedish-taught. Other faculty listings and local-language master’s degrees are pending.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/hakukelpoisuus",
+        "scope": "Helsinki’s degree eligibility policy covers recognised foreign qualifications, with routes and Finnish/Swedish language evidence depending on the programme."
+      }
+    },
+    {
+      "key": "helsinki-education-degree-cards",
+      "label": "Helsinki native-language programme index: Kasvatustieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/kasvatustieteellinen-tiedekunta/opiskelu-ja-opetus/koulutusohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-medicine-degree-cards",
+      "label": "Helsinki native-language programme index: Lääketieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/laaketieteellinen-tiedekunta/opiskelu-ja-opetus/koulutusohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-science-degree-cards",
+      "label": "Helsinki native-language programme index: Matemaattis-luonnontieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/matemaattis-luonnontieteellinen-tiedekunta/opetus-ja-opiskelu/kaikki-tiedekunnan-koulutusohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-bio-master-degree-cards",
+      "label": "Helsinki native-language programme index: Bio- ja ympäristötieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/bio-ja-ymparistotieteellinen-tiedekunta/opetus-ja-opiskelu/maisteriohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-bio-bachelor-degree-cards",
+      "label": "Helsinki native-language programme index: Bio- ja ympäristötieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/bio-ja-ymparistotieteellinen-tiedekunta/opetus-ja-opiskelu/kandiohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-humanities-degree-cards",
+      "label": "Helsinki native-language programme index: Humanistinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/humanistinen-tiedekunta/opiskelu-ja-opetus/kandi-ja-maisteriohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-agri-bachelor-degree-cards",
+      "label": "Helsinki native-language programme index: Maatalous-metsätieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/maatalous-metsatieteellinen-tiedekunta/opetus-ja-opiskelu/koulutusohjelmat/kandiohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-agri-master-degree-cards",
+      "label": "Helsinki native-language programme index: Maatalous-metsätieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/maatalous-metsatieteellinen-tiedekunta/opetus-ja-opiskelu/koulutusohjelmat/maisteriohjelmat",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All identifiable native-title degree cards labelled Kandidaatti/Maisteri or explicitly named kandiohjelma/maisteriohjelma in this faculty index. English-title cards are covered by the existing international lists and excluded here. Teaching language and applicant nationality are not inferred from the Finnish interface. Some programmes may also have English-language aliases; consult the detail page. Other faculties and special admission tracks remain outside this source.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-extra-oikeustieteellinen-tiedekunta-native-degrees",
+      "label": "Helsinki native degree programmes: Oikeustieteellinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/oikeustieteellinen-tiedekunta/opiskelu-ja-opetus/koulutusohjelmat-ja-opiskelijaksi-hakeminen",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Native bachelor/master degrees explicitly named in the official faculty description and programme links. Grammatical link-label inflections normalised to the programme-title form. The separate English-language routes remain in the baseline catalogue. Teaching language, international eligibility and current intake are not inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "helsinki-extra-teologinen-tiedekunta-native-degrees",
+      "label": "Helsinki native degree programmes: Teologinen tiedekunta",
+      "url": "https://www.helsinki.fi/fi/teologinen-tiedekunta/opiskelu-ja-opetus/koulutusohjelmat-ja-opiskelijaksi-hakeminen",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Native bachelor/master degrees explicitly named in the official faculty description and programme links. Grammatical link-label inflections normalised to the programme-title form. The separate English-language routes remain in the baseline catalogue. Teaching language, international eligibility and current intake are not inferred.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Liberal Arts and Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "english-bachelor"
+    },
+    {
+      "name": "Science",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "english-bachelor"
+    },
+    {
+      "name": "Agricultural Sciences",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Agricultural, Environmental and Resource Economics (AGERE)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Area and Cultural Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Changing Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Chemistry",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Computer Science",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Contemporary Societies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Data Science",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Ecology, Evolution and Biodiversity Conservation",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Economics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "English Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Environmental Change and Global Sustainability",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "European and Nordic Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Food Sciences",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Forest Sciences",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Genetics and Molecular Biosciences",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Geography",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Geology and Geophysics",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Global Politics and Communication",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "International Food Business and Gastronomy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Law and Contemporary Governance",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Life Science Informatics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Linguistic Diversity and Digital Humanities",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Materials Research (MATRES)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Mathematics and Statistics",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Meteorology, Atmospheric and Climate-System Sciences",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Microbiology and Microbial Biotechnology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Neuroscience",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Nutrition Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "One Health",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Particle Physics and Astrophysical Sciences",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Pharmaceutical Research, Development and Safety",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Russian, Eurasian, and Eastern European Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Societal Security",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Technologies for Sustainable Use of Renewable Resources",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Theoretical and Computational Methods",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Translational Medicine (TRANSMED)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Urban Studies and Planning",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-master"
+    },
+    {
+      "name": "Doctoral Programme in Biomedicine",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-biomedicine",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Clinical Research",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-clinical-research",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Drug Research",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-drug-research",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Ecology, Evolution and Environmental Sustainability in Society",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-ecology-evolution-and-environmental-sustainability-society",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Education, Schooling and Learning",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": null,
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in the Humanities",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-humanities",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Law",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-law",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Molecular and Cellular Systems of Life",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-molecular-and-cellular-systems-life",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Multidisciplinary Research in Renewable Natural Resources",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-multidisciplinary-research-renewable-natural-resources",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in One Health",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-one-health",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Population Health and Human Behaviour",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-population-health-and-human-behaviour",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Science",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-science",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Social Sciences",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-social-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Doctoral Programme in Theology and Religious Studies",
+      "level": "phd",
+      "unit": "University of Helsinki Doctoral School",
+      "languages": [],
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-theology-and-religious-studies",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Fysikaalisten tieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": null,
+      "source_key": "faculty-science-native"
+    },
+    {
+      "name": "Geotieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": null,
+      "source_key": "faculty-science-native"
+    },
+    {
+      "name": "Kemian kandiohjelma",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": null,
+      "source_key": "faculty-science-native"
+    },
+    {
+      "name": "Maantieteen kandiohjelma",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": null,
+      "source_key": "faculty-science-native"
+    },
+    {
+      "name": "Matemaattisten tieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "Finnish"
+      ],
+      "url": null,
+      "source_key": "faculty-science-native"
+    },
+    {
+      "name": "Matematiikan, fysiikan ja kemian opettajan kandiohjelma",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "url": null,
+      "source_key": "faculty-science-native"
+    },
+    {
+      "name": "Tietojenkäsittelytieteen kandiohjelma",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "Finnish"
+      ],
+      "url": null,
+      "source_key": "faculty-science-native"
+    },
+    {
+      "name": "Kasvatustieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Kasvatustieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kasvatustieteiden-kandiohjelma",
+      "source_key": "helsinki-education-degree-cards"
+    },
+    {
+      "name": "Kasvatustieteiden maisteriohjelma",
+      "level": "master",
+      "unit": "Kasvatustieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kasvatustieteiden-maisteriohjelma",
+      "source_key": "helsinki-education-degree-cards"
+    },
+    {
+      "name": "Koulutuksen ja oppimisen johtamisen maisteriohjelma",
+      "level": "master",
+      "unit": "Kasvatustieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/koulutuksen-ja-oppimisen-johtamisen-maisteriohjelma",
+      "source_key": "helsinki-education-degree-cards"
+    },
+    {
+      "name": "Logopedian kandiohjelma",
+      "level": "bachelor",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/logopedian-kandiohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Psykologian kandiohjelma",
+      "level": "bachelor",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/psykologian-kandiohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Soveltavan psykologian kandiohjelma",
+      "level": "bachelor",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/soveltavan-psykologian-kandiohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Hammaslääketiede",
+      "level": "bachelor",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/hammaslaaketiede",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Lääketiede",
+      "level": "bachelor",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/laaketiede",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Logopedian maisteriohjelma",
+      "level": "master",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/logopedian-maisteriohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Organisaatiopsykologian maisteriohjelma",
+      "level": "master",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/organisaatiopsykologian-maisteriohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Psykologian maisteriohjelma",
+      "level": "master",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/psykologian-maisteriohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Sosiaali- ja terveystutkimus ja -johtaminen | Maisteriohjelma",
+      "level": "master",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/sosiaali-ja-terveystutkimus-ja-johtaminen-maisteriohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Terveydenhuollon kehittämisen maisteriohjelma",
+      "level": "master",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/terveydenhuollon-kehittamisen-maisteriohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Yhteinen terveys | Maisteriohjelma",
+      "level": "master",
+      "unit": "Lääketieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/yhteinen-terveys-maisteriohjelma",
+      "source_key": "helsinki-medicine-degree-cards"
+    },
+    {
+      "name": "Alkeishiukkasfysiikka ja astrofysikaaliset tieteet | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/alkeishiukkasfysiikka-ja-astrofysikaaliset-tieteet-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Datatiede | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/datatiede-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Geologia ja geofysiikka | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/geologia-ja-geofysiikka-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Kaupunkitutkimus ja suunnittelu | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kaupunkitutkimus-ja-suunnittelu-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Kemia | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kemia-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Life Science Informatics | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/life-science-informatics-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Maantiede | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/maantiede-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Matematiikan, fysiikan ja kemian opettajan maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/matematiikan-fysiikan-ja-kemian-opettajan-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Matematiikka ja tilastotiede | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/matematiikka-ja-tilastotiede-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Materiaalitutkimus | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/materiaalitutkimus-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Meteorologia, ilmakehä- ja ilmastojärjestelmätieteet | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/meteorologia-ilmakeha-ja-ilmastojarjestelmatieteet-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Teoreettiset ja laskennalliset menetelmät | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/teoreettiset-ja-laskennalliset-menetelmat-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Tietojenkäsittelytiede | Maisteriohjelma",
+      "level": "master",
+      "unit": "Matemaattis-luonnontieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/tietojenkasittelytiede-maisteriohjelma",
+      "source_key": "helsinki-science-degree-cards"
+    },
+    {
+      "name": "Ekologia, evoluutio ja biodiversiteetin suojelu | Maisteriohjelma",
+      "level": "master",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/ekologia-evoluutio-ja-biodiversiteetin-suojelu-maisteriohjelma",
+      "source_key": "helsinki-bio-master-degree-cards"
+    },
+    {
+      "name": "Genetiikka ja molekulaariset biotieteet | Maisteriohjelma",
+      "level": "master",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/genetiikka-ja-molekulaariset-biotieteet-maisteriohjelma",
+      "source_key": "helsinki-bio-master-degree-cards"
+    },
+    {
+      "name": "Kasvitiede | Maisteriohjelma",
+      "level": "master",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kasvitiede-maisteriohjelma",
+      "source_key": "helsinki-bio-master-degree-cards"
+    },
+    {
+      "name": "Luonto, yhteiskunta ja ympäristöratkaisut -maisteriohjelma",
+      "level": "master",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/luonto-yhteiskunta-ja-ymparistoratkaisut-maisteriohjelma",
+      "source_key": "helsinki-bio-master-degree-cards"
+    },
+    {
+      "name": "Mikrobiologia ja mikrobibiotekniikka | Maisteriohjelma",
+      "level": "master",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/mikrobiologia-ja-mikrobibiotekniikka-maisteriohjelma",
+      "source_key": "helsinki-bio-master-degree-cards"
+    },
+    {
+      "name": "Neurotiede | maisteriohjelma",
+      "level": "master",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/neurotiede-maisteriohjelma",
+      "source_key": "helsinki-bio-master-degree-cards"
+    },
+    {
+      "name": "Ympäristömuutos ja globaali kestävyys | Maisteriohjelma",
+      "level": "master",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/ymparistomuutos-ja-globaali-kestavyys-maisteriohjelma",
+      "source_key": "helsinki-bio-master-degree-cards"
+    },
+    {
+      "name": "Biologian kandiohjelma",
+      "level": "bachelor",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/biologian-kandiohjelma",
+      "source_key": "helsinki-bio-bachelor-degree-cards"
+    },
+    {
+      "name": "Molekyylibiotieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/molekyylibiotieteiden-kandiohjelma",
+      "source_key": "helsinki-bio-bachelor-degree-cards"
+    },
+    {
+      "name": "Ympäristötieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Bio- ja ympäristötieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/ymparistotieteiden-kandiohjelma",
+      "source_key": "helsinki-bio-bachelor-degree-cards"
+    },
+    {
+      "name": "Filosofian kandiohjelma",
+      "level": "bachelor",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/filosofian-kandiohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Historian kandiohjelma",
+      "level": "bachelor",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/historian-kandiohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Kielten kandiohjelma",
+      "level": "bachelor",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kielten-kandiohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Kotimaisten kielten ja kirjallisuuksien kandiohjelma",
+      "level": "bachelor",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kotimaisten-kielten-ja-kirjallisuuksien-kandiohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Kulttuurien tutkimuksen kandiohjelma",
+      "level": "bachelor",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kulttuurien-tutkimuksen-kandiohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Taiteiden tutkimuksen kandiohjelma",
+      "level": "bachelor",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/taiteiden-tutkimuksen-kandiohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Filosofian maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/filosofian-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Historian maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/historian-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Kielten maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kielten-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Kirjallisuudentutkimuksen maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kirjallisuudentutkimuksen-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Kulttuuriperinnön maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kulttuuriperinnon-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Kääntämisen ja tulkkauksen maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kaantamisen-ja-tulkkauksen-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Pohjoismaisten kielten ja kirjallisuuksien maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/pohjoismaisten-kielten-ja-kirjallisuuksien-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Sukupuolentutkimuksen maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/sukupuolentutkimuksen-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Suomen kielen ja suomalais-ugrilaisten kielten ja kulttuurien maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/suomen-kielen-ja-suomalais-ugrilaisten-kielten-ja-kulttuurien-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Taiteiden tutkimuksen maisteriohjelma",
+      "level": "master",
+      "unit": "Humanistinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/taiteiden-tutkimuksen-maisteriohjelma",
+      "source_key": "helsinki-humanities-degree-cards"
+    },
+    {
+      "name": "Elintarvike- ja ravitsemustieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/elintarviketieteiden-kandiohjelma",
+      "source_key": "helsinki-agri-bachelor-degree-cards"
+    },
+    {
+      "name": "Elintarviketalouden ja kulutuksen kandiohjelma",
+      "level": "bachelor",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/elintarviketalouden-ja-kulutuksen-kandiohjelma",
+      "source_key": "helsinki-agri-bachelor-degree-cards"
+    },
+    {
+      "name": "Maataloustieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/maataloustieteiden-kandiohjelma",
+      "source_key": "helsinki-agri-bachelor-degree-cards"
+    },
+    {
+      "name": "Metsätieteiden kandiohjelma",
+      "level": "bachelor",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/metsatieteiden-kandiohjelma",
+      "source_key": "helsinki-agri-bachelor-degree-cards"
+    },
+    {
+      "name": "Ympäristön ja maatalouden taloustieteen kandiohjelma",
+      "level": "bachelor",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/ympariston-ja-maatalouden-taloustieteen-kandiohjelma",
+      "source_key": "helsinki-agri-bachelor-degree-cards"
+    },
+    {
+      "name": "Elintarviketalouden ja kulutuksen maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/elintarviketalouden-ja-kulutuksen-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Elintarviketieteet | Maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/elintarviketieteet-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Kansainvälinen ruokaliiketoiminta ja gastronomia | Maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/kansainvalinen-ruokaliiketoiminta-ja-gastronomia-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Maatalous-, ympäristö- ja luonnonvaraekonomia | Maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/maatalous-ymparisto-ja-luonnonvaraekonomia-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Maataloustieteet | Maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/maataloustieteet-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Metsätieteet | Maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/metsatieteet-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Ravitsemustiede | Maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/ravitsemustiede-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Uusiutuvien luonnonvarojen kestävän käytön teknologiat | Maisteriohjelma",
+      "level": "master",
+      "unit": "Maatalous-metsätieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/uusiutuvien-luonnonvarojen-kestavan-kayton-teknologiat-maisteriohjelma",
+      "source_key": "helsinki-agri-master-degree-cards"
+    },
+    {
+      "name": "Oikeusnotaarin koulutusohjelma",
+      "level": "bachelor",
+      "unit": "Oikeustieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/oikeusnotaarin-koulutusohjelma",
+      "source_key": "helsinki-extra-oikeustieteellinen-tiedekunta-native-degrees"
+    },
+    {
+      "name": "Oikeustieteen maisterin koulutusohjelma",
+      "level": "master",
+      "unit": "Oikeustieteellinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/oikeustieteen-maisterin-koulutusohjelma",
+      "source_key": "helsinki-extra-oikeustieteellinen-tiedekunta-native-degrees"
+    },
+    {
+      "name": "Teologian ja uskonnontutkimuksen kandiohjelma",
+      "level": "bachelor",
+      "unit": "Teologinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/teologian-ja-uskonnontutkimuksen-kandiohjelma",
+      "source_key": "helsinki-extra-teologinen-tiedekunta-native-degrees"
+    },
+    {
+      "name": "Teologian ja uskonnontutkimuksen maisteriohjelma",
+      "level": "master",
+      "unit": "Teologinen tiedekunta",
+      "languages": [],
+      "url": "https://www.helsinki.fi/fi/koulutusohjelmat/teologian-ja-uskonnontutkimuksen-maisteriohjelma",
+      "source_key": "helsinki-extra-teologinen-tiedekunta-native-degrees"
+    }
+  ]
+}

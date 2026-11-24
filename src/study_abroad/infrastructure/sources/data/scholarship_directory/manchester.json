@@ -1,0 +1,88 @@
+{
+  "university_id": "manchester",
+  "sources": [
+    {
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/",
+      "coverage": "complete",
+      "note": "All 10 opportunities in the current unfiltered master’s funding database result page. Postgraduate research and individual schools use additional lists."
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/",
+      "coverage": "partial",
+      "note": "Named centrally linked master’s bursary/scholarship and alumni discount; university undergraduate and research coverage remains incomplete."
+    }
+  ],
+  "awards": [
+    {
+      "title": "British Chevening Scholarship",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000012&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Commonwealth Scholarships and Fellowships Plan (CSFP) General Scholarship",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000019&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "CONACyT Mexico Scholarships",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000244&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Equity and Merit Scholarships",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/equity-merit-scholarships/",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+    },
+    {
+      "title": "Faculty of Humanities Integrated PhD Funding 2027",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000511&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Global Futures Scholarship",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000507&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "GREAT Scholarship",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000509&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Manchester Alumni Loyalty Discount",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/manchester-alumni-loyalty-discount/",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+    },
+    {
+      "title": "Manchester Master's Bursary",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/masters-bursary/",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+    },
+    {
+      "title": "MusM Performance Studies Home Part-Fee Bursary",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000495&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "North American Foundation Awards for Postgraduate Study at the University of Manchester (NAFUM) Master's Scholarship",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000075&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Spärck AI Scholarship",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/sparck-ai-scholarship/",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+    },
+    {
+      "title": "Talented Athlete Scholarship Scheme (TASS)",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000214&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Women in STEM Scholarships",
+      "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000508&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

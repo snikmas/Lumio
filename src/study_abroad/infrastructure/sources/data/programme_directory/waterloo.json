@@ -1,0 +1,3359 @@
+{
+  "schema_version": 1,
+  "key": "waterloo",
+  "sources": [
+    {
+      "key": "undergraduate-faculties",
+      "label": "Undergraduate Programs by Faculty",
+      "url": "https://uwaterloo.ca/future-students/programs/by-faculty",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Faculty and school listings of undergraduate pathways, including joint listings under their published units. Post-baccalaureate Optometry and Pharmacy and the partner medical progression route are omitted.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://uwaterloo.ca/future-students/international-students",
+        "scope": "Waterloo explains how international applicants apply for undergraduate study. Follow the programme page for programme-specific and next-entry qualifications."
+      }
+    },
+    {
+      "key": "graduate-faculties",
+      "label": "Graduate Programs by Faculty",
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Graduate programme pages grouped by Waterloo’s six faculties.",
+      "audience": "general"
+    },
+    {
+      "key": "graduate-types",
+      "label": "Graduate Programs by Type",
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/programs-type",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All listed master’s and PhD rows in the main graduate degree index, including separately named co-op, research and specialization routes. Graduate diplomas are outside this scope.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://uwaterloo.ca/future-graduate-students/admissions/admission-and-english-language-proficiency-requirements",
+        "scope": "Waterloo publishes institution-wide graduate admission rules for international credentials and identifies English as its official teaching language. Graduate units publish additional rules."
+      }
+    },
+    {
+      "key": "pharmacy",
+      "label": "Waterloo PharmD admissions for international students",
+      "url": "https://uwaterloo.ca/pharmacy/future-students/doctor-pharmacy-pharmd/international-college-and-mature-students",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "International applicants may apply to the PharmD after meeting the published university coursework and prerequisite requirements.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://uwaterloo.ca/pharmacy/future-students/doctor-pharmacy-pharmd/international-college-and-mature-students",
+        "scope": "The School of Pharmacy explicitly considers applicants from all countries."
+      }
+    },
+    {
+      "key": "undergraduate-faculty-index-2026",
+      "url": "https://uwaterloo.ca/future-students/programs/by-faculty",
+      "label": "Undergraduate programs by faculty",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All programme links in the public faculty-grouped undergraduate index inspected; existing rows/evidence retained and only missing names appended. Programme-specific international eligibility is not inferred. Professional Optometry and the Medical Sciences/MD pathway are labelled other, not bachelor; the MD component is at St. George’s University as the programme name states. Existing PharmD evidence retained instead of duplicating its index alias.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Accounting - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/accounting-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Anthropology (Public Issues) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/anthropology-public-issues-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Catholic Thought - Master of Catholic Thought (MCT)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/catholic-thought-master-catholic-thought-mct",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Classical Studies - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/classical-studies-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Digital Experience Innovation - Master of Digital Experience and Innovation (MDEI) (Online)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/digital-experience-innovation-master-digital-experience-mdei",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Economics (Applied Economics - Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-applied-economics-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Economics (Applied Economics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-applied-economics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Economics (Co-op) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-co-op-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Economics (Water) (Co-op) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-water-co-op-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Economics (Water) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-water-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Economics - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "English (Critical Media Studies) (Co-op) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/english-critical-media-studies-co-op-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "English (Critical Media Studies)- Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/english-critical-media-studies-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "English (Literary Studies) (Co-op) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/english-literary-studies-co-op-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "English (Literary Studies) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/english-literary-studies-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "English (Rhetoric and Communication Design) (Co-op)- Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/english-rhetoric-and-communication-design-co-op-master-arts",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "English (Rhetoric and Communication Design) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/english-rhetoric-and-communication-design-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "English - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/english-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Fine Arts (Studio Art) - Master of Fine Arts (MFA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/fine-arts-studio-art-master-fine-arts-mfa",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "French Studies - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/french-studies-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "French Studies - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/french-studies-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "German (Intercultural German Studies) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/german-intercultural-german-studies-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "German - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/german-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "German - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/german-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Global Governance (Aeronautics) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/global-governance-aeronautics-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Global Governance - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/global-governance-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Global Governance - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/global-governance-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "History - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/history-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "History - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/history-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Peace and Conflict Studies - Master of Peace and Conflict Studies (MPACS) (Conrad Grebel University College)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/peace-and-conflict-studies-mpacs-master-peace-and-conflict",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Philosophy (Applied Philosophy) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/philosophy-applied-philosophy-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Philosophy - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/philosophy-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Philosophy - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/philosophy-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Political Science (Co-op) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/political-science-co-op-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Political Science - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/political-science-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Political Science - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/political-science-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Psychology (Aeronautics) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/psychology-aeronautics-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Psychology (Developmental and Communication Science) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/psychology-developmental-and-communication-science-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Psychology (Industrial and Organizational Psychology) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/psychology-industrial-and-organizational-psychology-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Psychology - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/psychology-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Psychology - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/psychology-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Service (Co-op) - Master of Public Service (MPS)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/public-service-co-op-master-public-service-mps",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Service - Master of Public Service (MPS",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/public-service-master-public-service-mps",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Religion, Culture, and Society - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/religion-culture-and-society-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Social and Legal Studies (Co-op) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/social-and-legal-studies-co-op-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Social and Legal Studies - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/social-and-legal-studies-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sociology (Co-op) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/sociology-co-op-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sociology (Co-op) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/sociology-co-op-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sociology - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/sociology-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sociology - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/sociology-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Taxation (Co-op) - Master of Taxation (MTax",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/taxation-co-op-master-taxation-mtax",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Taxation - Master of Taxation (MTax)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/taxation-master-taxation-mtax",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Architecture (Water) - Master of Architecture (MArch)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/architecture-water-master-architecture-march",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Architecture - Master of Architecture (MArch)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/architecture-master-architecture-march",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Biomedical Engineering - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/biomedical-engineering-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Biomedical Engineering - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/biomedical-engineering-master-applied-science-masc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Business, Entrepreneurship and Technology - Master of Business, Entrepreneurship and Tehnology (MBET)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/business-entrepreneurship-and-technology-master-business",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-co-op-master-engineering-meng",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering (Health Technologies) (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-health-technologies-co-op-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering (Nanotechnology) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-nanotechnology-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering (Nanotechnology) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-nanotechnology-master-applied-science",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering (Water) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-water-master-applied-science-masc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-master-applied-science-masc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemical Engineering - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-master-engineering-meng",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-co-op-master-engineering-meng",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering (Health Technologies) (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-health-technologies-co-op-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering (Nuclear Engineering) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-nuclear-engineering-master-engineering",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering (Water) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-water-master-applied-science-masc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-master-applied-science-masc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Civil Engineering - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-master-engineering-meng",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Aeronautics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-aeronautics-doctor",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Aeronautics) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-aeronautics-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-co-op-master-engineering",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Electric Power Engineering) - Master of Engineering (MEng) (Online)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-electric-power",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Health Technologies) (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-health-technologies-co",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Nanotechnology) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-nanotechnology-doctor",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Nanotechnology) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-nanotechnology-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Quantum Information) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-quantum-information-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Quantum Information) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-quantum-information-masc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-master-applied-science",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Electrical and Computer Engineering - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-master-engineering-meng",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Entrepreneurship and Organization - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/entrepreneurship-and-organization-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Management Science (Business Analytics) - Master of Management Science (MMSc) (Online)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/management-science-business-analytics-master-management",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Management Science (Co-op) - Master of Management Science (MMSc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/management-science-co-op-master-management-science-mmsc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Management Science (Health Technologies) (Co-op) - Master of Management Science (MMSc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/management-science-health-technologies-co-op-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Management Science - Master of Management Science (MMSc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/management-science-master-management-science-mmsc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Management Science and Engineering - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/management-science-and-engineering-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Management Science and Engineering - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/management-science-and-engineering-master-applied-science",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/mechanical-and-mechatronics-engineering-co-op-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering (Health Technologies) (Co-op) – Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/mechanical-and-mechatronics-engineering-health-technologies",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering (Nanotechnology) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/mechanical-and-mechatronics-engineering-nanotechnology-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering (Nanotechnology) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/mechanical-and-mechatronics-engineering-nanotechnology",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/mechanical-and-mechatronics-engineering-doctor-philosophy",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/mechanical-and-mechatronics-engineering-master-applied",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mechanical and Mechatronics Engineering - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/mechanical-and-mechatronics-engineering-master-engineering",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering (Aeronautics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-aeronautics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering (Aeronautics) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-aeronautics-master-applied",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering (Health Technologies) (Co-op) - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-health-technologies-co-op-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering (Nanotechnology) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-nanotechnology-doctor-philosophy",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering (Nanotechnology) - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-nanotechnology-master-applied",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering - Master of Applied Science (MASc)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-master-applied-science-masc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Systems Design Engineering - Master of Engineering (MEng)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/systems-design-engineering-master-engineering-meng",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Climate Change - Master of Climate Change (MCC",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/climate-change-master-climate-change-mcc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Development Practice - Master of Development Practice (MDP)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/development-practice-master-development-practice-mdp",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Economic Development and Innovation - Master of Economic Development and Innovation (MEDI",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/economic-development-and-innovation-master-economic",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Environment and Business - Master of Environment and Business (MEB) (Online)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/environment-and-business-master-environment-and-business-meb",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Future Cities - Master of Future Cities (MFC) (Online)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/future-cities-master-future-cities-mfc-online",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Aeronautics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-aeronautics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Aeronautics) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-aeronautics-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Aeronautics) - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-aeronautics-master-environmental-studies-mes",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Aeronautics) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-aeronautics-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Water) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-water-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Water) - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-water-master-environmental-studies-mes",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography (Water) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-water-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-master-environmental-studies-mes",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Geography - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/geography-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Planning (Aeronautics) - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/planning-aeronautics-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Planning (Aeronautics) - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/planning-aeronautics-master-environmental-studies-mes",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Planning (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/planning-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Planning - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/planning-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Planning - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/planning-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Planning - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/planning-master-environmental-studies-mes",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Social and Ecological Sustainability (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/social-and-ecological-sustainability-water-doctor-philosophy",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Social and Ecological Sustainability (Water) - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/social-and-ecological-sustainability-water-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Social and Ecological Sustainability - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/social-and-ecological-sustainability-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Social and Ecological Sustainability - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/social-and-ecological-sustainability-master-environmental",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sustainability Management (Aeronautics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/sustainability-management-aeronautics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sustainability Management (Aeronautics) - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/sustainability-management-aeronautics-master-environmental",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sustainability Management (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/sustainability-management-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sustainability Management (Water) - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/sustainability-management-water-master-environmental-studies",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sustainability Management - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/sustainability-management-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sustainability Management - Master of Environmental Studies (MES)",
+      "level": "master",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/environment/sustainability-management-master-environmental-studies-mes",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Health Evaluation - Master of Health Evaluation (MHE) (Online)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/health-evaluation-master-health-evaluation-mhe-online",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Health Informatics and Analytics - Master of Health Informatics and Analytics (MHIA) (Online)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/health-informatics-and-analytics-master-health-informatics",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Kinesiology - Master of Kinesiology (MKin)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/kinesiology-master-kinesiology-mkin",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Kinesiology and Health Sciences (Aeronautics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/kinesiology-and-health-sciences-aeronautics-doctor",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Kinesiology and Health Sciences (Aeronautics) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/kinesiology-and-health-sciences-aeronautics-master-science",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Kinesiology and Health Sciences (Aging, Health and Well-Being) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/kinesiology-and-health-sciences-aging-health-and-well-being",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Kinesiology and Health Sciences - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/kinesiology-and-health-sciences-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Kinesiology and Health Sciences - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/kinesiology-and-health-sciences-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Health - Master of Public Health (MPH) (Online)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/public-health-master-public-health-mph-online",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Health Sciences (Aging, Health and Well-Being) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/public-health-sciences-aging-health-and-well-being-doctor",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Health Sciences (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/public-health-sciences-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Health Sciences (Water) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/public-health-sciences-water-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Health Sciences - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/public-health-sciences-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Public Health Sciences - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/public-health-sciences-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Recreation and Leisure Studies (Aging, Health and Well-Being) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/recreation-and-leisure-studies-aging-health-and-well-being",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Recreation and Leisure Studies - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/recreation-and-leisure-studies-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Recreation and Leisure Studies - Master of Arts (MA)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/recreation-and-leisure-studies-master-arts-ma",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Social Work - Master of Social Work (MSW) (Online)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/social-work-master-social-work-msw-online",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Sport and Recreation Leadership - Master of Arts (MA) (Online)",
+      "level": "master",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/health/sport-and-recreation-leadership-master-arts-ma-online",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Actuarial Science (Co-op) - Master of Actuarial Science (MActSc)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/mathematics/actuarial-science-co-op-master-actuarial-science-mactsc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Actuarial Science - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/actuarial-science-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Actuarial Science and Quantitative Finance - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/mathematics/actuarial-science-and-quantitative-finance-doctor-philosophy",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics (Aeronautics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-aeronautics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics (Aeronautics) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-aeronautics-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics (Quantum Information) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-quantum-information-doctor-philosophy",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics (Quantum Information) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-quantum-information-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics (Water) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-water-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Applied Mathematics - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Biostatistics - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/biostatistics-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Combinatorics and Optimization (Co-op) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/combinatorics-and-optimization-co-op-master-mathematics",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Combinatorics and Optimization (Quantum Information) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/combinatorics-and-optimization-quantum-information-doctor",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Combinatorics and Optimization (Quantum Information) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/combinatorics-and-optimization-quantum-information-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Combinatorics and Optimization - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/combinatorics-and-optimization-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Combinatorics and Optimization - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/combinatorics-and-optimization-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Computational Mathematics (Co-op) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computational-mathematics-co-op-master-mathematics-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Computational Mathematics - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computational-mathematics-master-mathematics-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Computer Science (Quantum Information) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computer-science-quantum-information-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Computer Science (Quantum Information) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computer-science-quantum-information-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Computer Science - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computer-science-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Computer Science - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computer-science-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Cybersecurity and Privacy (Co-op) - Master of Cybersecurity and Privacy (MCP)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/mathematics/cybersecurity-and-privacy-co-op-master",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Data Science - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/data-science-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Data Science and Artificial Intelligence (Co-op) - Master of Data Science and Artificial Intelligence (MDSAI)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/data-science-and-artificial-intelligence-co-op-master-data",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Data Science and Artificial Intelligence - Master of Data Science and Artificial Intelligence (MDSAI",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/data-science-and-artificial-intelligence-master-data-science",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Mathematics for Teachers - Master of Mathematics for Teachers (MMT) (Online)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/mathematics/mathematics-teachers-master-mathematics-teachers-mmt-online",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Pure Mathematics (Quantum Information) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/pure-mathematics-quantum-information-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Pure Mathematics (Quantum Information) - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/pure-mathematics-quantum-information-master-mathematics",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Pure Mathematics - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/pure-mathematics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Pure Mathematics - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/pure-mathematics-master-mathematics-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Quantitative Finance - Master of Quantitative Finance (MQF)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/mathematics/quantitative-finance-master-quantitative-finance-mqf",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Statistics (Biostatistics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/statistics-biostatistics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Statistics - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/statistics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Statistics - Master of Math (MMath)",
+      "level": "master",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/statistics-master-math-mmath",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Biology (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/biology-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Biology (Water) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/biology-water-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Biology - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/biology-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Biology - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/biology-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry (Co-op) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-co-op-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry (Co-op) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-co-op-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry (Nanotechnology) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-nanotechnology-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry (Nanotechnology) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-nanotechnology-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry (Quantum Information) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-quantum-information-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry (Quantum Information) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-quantum-information-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Chemistry - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Earth Sciences (Water) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/earth-sciences-water-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Earth Sciences (Water) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/earth-sciences-water-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Earth Sciences - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/earth-sciences-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Earth Sciences - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/earth-sciences-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Pharmacy - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/pharmacy-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Pharmacy - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/pharmacy-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Physics (Nanotechnology) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/physics-nanotechnology-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Physics (Nanotechnology) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/physics-nanotechnology-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Physics (Quantum Information) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/physics-quantum-information-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Physics (Quantum Information) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/physics-quantum-information-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Physics - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/physics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Physics - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/physics-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Vision Science (Aeronautics) - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/vision-science-aeronautics-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Vision Science (Aeronautics) - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/vision-science-aeronautics-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Vision Science - Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/vision-science-doctor-philosophy-phd",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Vision Science - Master of Science (MSc)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/science/vision-science-master-science-msc",
+      "source_key": "graduate-types"
+    },
+    {
+      "name": "Doctor of Pharmacy (PharmD)",
+      "level": "other",
+      "unit": "School of Pharmacy",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/pharmacy/future-students/doctor-pharmacy-pharmd",
+      "source_key": "pharmacy"
+    },
+    {
+      "name": "Accounting and Financial Management",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/accounting-and-financial-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Anthropology",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/anthropology",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Classical Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/classical-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Communication Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/communication-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/economics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/english",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Fine Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/fine-arts",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "French",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-students/programs/french",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Gender and Social Justice",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/gender-and-social-justice",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Global Business and Digital Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/global-business-and-digital-arts",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/history",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Honours Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/honours-arts",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Honours Arts and Business",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/arts-and-business",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Legal Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/legal-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Liberal Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/liberal-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Medieval Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/medieval-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Music",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/music",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Peace and Conflict Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/peace-and-conflict-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/philosophy",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Political Science",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/political-science",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Psychology",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/psychology-arts",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Religion, Culture, and Spirituality",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/religion-culture-spirituality",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Sexualities, Relationships, and Families",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/sexualities-relationships-families",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Social Development Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/social-development-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Social Development Studies and Bachelor of Social Work Double Degree",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/sds-social-work-double-degree",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Sociology",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/sociology",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Theatre and Performance",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/theatre-performance",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Architectural Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/architectural-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Architecture",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/architecture",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/biomedical-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Chemical Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/chemical-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/civil-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Computer Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/computer-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Electrical Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/electrical-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/environmental-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Geological Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/geological-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Management Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/management-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mechanical-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mechatronics Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mechatronics-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Nanotechnology Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/nanotechnology-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Software Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/software-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Systems Design Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/systems-design-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Climate and Environmental Change",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/climate-environmental-change",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Environment and Business",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/environment-and-business",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Environment, Resources and Sustainability",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/environment-resources-and-sustainability",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Geography and Aviation",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/geography-and-aviation",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Geography and Environmental Management",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/geography-and-environmental-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Geospatial Data Science",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/geospatial-data-science",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Planning",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/planning",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Sustainability and Financial Management",
+      "level": "bachelor",
+      "unit": "Faculty of Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/sustainability-financial-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Health Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/health-sciences",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Kinesiology",
+      "level": "bachelor",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/kinesiology",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Public Health",
+      "level": "bachelor",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/public-health",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Recreation and Leisure Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/recreation-and-leisure-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Recreation, Leadership, and Health",
+      "level": "bachelor",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/recreation-leadership-health",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Sport and Recreation Management",
+      "level": "bachelor",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/sport-recreation-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Therapeutic Recreation",
+      "level": "bachelor",
+      "unit": "Faculty of Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/therapeutic-recreation",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Actuarial Science",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/actuarial-science",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Applied Mathematics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/applied-mathematics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Applied Mathematics with Scientific Computing and Scientific Machine Learning",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/applied-mathematics-scientific-computing",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Biostatistics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/biostatistics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Business Administration (Laurier) and Computer Science (Waterloo) Double Degree",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/business-administration-computer-science-double-degree",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Business Administration (Laurier) and Mathematics (Waterloo) Double Degree",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/business-administration-mathematics-double-degree",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Combinatorics and Optimization",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/combinatorics-and-optimization",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Computational Mathematics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/computational-mathematics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/computer-science",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Computing and Financial Management",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/computing-and-financial-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Data Science",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/data-science",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Information Technology Management",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/information-technology-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematical Economics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematical-economics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematical Finance",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematical-finance",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematical Optimization",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematical-optimization",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematical Physics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematical-physics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematical Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematical-studies",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematics Teaching",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/waterloo-math-teaching",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematics/Business Administration",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematics-business-administration",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematics/Chartered Professional Accountancy",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematics-accounting",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematics/Financial Analysis and Risk Management",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/financial-analysis-and-risk-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Pure Mathematics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/pure-mathematics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Software Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/software-engineering",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Statistics",
+      "level": "bachelor",
+      "unit": "Faculty of Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/statistics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Biochemistry",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/biochemistry",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Biological and Medical Physics",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/biological-and-medical-physics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Biology",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/biology",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Biomedical Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/biomedical-sciences",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/chemistry",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Earth Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/earth-sciences",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Environmental Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/environmental-sciences",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Honours Science",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/honours-science",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Life Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/life-sciences",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Materials and Nanosciences",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/materials-and-nanosciences",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Mathematical Physics",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/mathematical-physics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Medicinal Chemistry",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/medicinal-chemistry",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Physical Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/physical-sciences",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/physics",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Physics and Astronomy",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/physics-and-astronomy",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Psychology",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/psychology-science",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Science and Aviation",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/science-and-aviation",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Science and Business",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/science-and-business",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Science and Financial Management",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/science-financial-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Accounting and Financial Management",
+      "level": "bachelor",
+      "unit": "School of Accounting and Finance",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/accounting-and-financial-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Science and Financial Management",
+      "level": "bachelor",
+      "unit": "School of Accounting and Finance",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/science-financial-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Sustainability and Financial Management",
+      "level": "bachelor",
+      "unit": "School of Accounting and Finance",
+      "languages": [
+        "English"
+      ],
+      "url": "https://uwaterloo.ca/future-students/programs/sustainability-financial-management",
+      "source_key": "undergraduate-faculties"
+    },
+    {
+      "name": "Medical Sciences (Waterloo) and Doctor of Medicine (St. George's University)",
+      "level": "other",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-students/programs/medical-sciences-and-md",
+      "source_key": "undergraduate-faculty-index-2026"
+    },
+    {
+      "name": "Optometry",
+      "level": "other",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://uwaterloo.ca/future-students/programs/optometry",
+      "source_key": "undergraduate-faculty-index-2026"
+    }
+  ]
+}

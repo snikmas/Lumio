@@ -103,12 +103,13 @@ test('EXP-01 identifies course pages, genuine directories, shared URLs and index
   const sheffield = universities.find(item => item.name === 'The University of Sheffield')
   const sheffieldCard = await grouped(page, 'Sheffield', sheffield.name)
   await sheffieldCard.getByText('官方课程页面（资助来源）', {exact: true}).waitFor()
-  await sheffieldCard.getByText('0 项已收录资助', {exact: true}).waitFor()
+  assert(sheffield.scholarship_directory_count > 0)
+  await sheffieldCard.getByText(`${sheffield.scholarship_directory_count} 条奖学金目录记录`, {exact: true}).waitFor()
   await sheffieldCard.getByRole('button', {name: /^查看大学详情/}).click()
   await profile.getByRole('link', {name: '官方课程目录', exact: true}).waitFor()
   assert.equal(await profile.getByRole('link', {name: '官方课程目录', exact: true}).getAttribute('href'), sheffield.programme_directory_url)
   assert.equal(await profile.getByRole('link', {name: '官方课程页面（资助来源）', exact: true}).getAttribute('href'), sheffield.funding_directory_url)
-  await page.getByText(/^目录已收录 0 项资助/).waitFor()
+  await page.getByText(/^暂无附申请准备资料的精选资助/).waitFor()
 }))
 
 test('EXP-02 compares sourced IELTS thresholds and an unknown with a separate pending profile fact', options, async () => run(async (page, context) => {

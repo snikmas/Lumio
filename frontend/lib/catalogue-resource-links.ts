@@ -38,8 +38,9 @@ export function universityResourceLinks(university: UniversityResources): {url: 
 }
 
 export function universityCoverageSummary(university: UniversityResources) {
-  if (university.funding_resource_kind === 'programme_page') return '资助来源限于所列课程页面。'
-  if (university.funding_resource_kind === 'award_page') return '资助来源限于所列奖项。'
+  if (!university.scholarship_directory_count && university.funding_resource_kind === 'programme_page') return '资助来源限于所列课程页面。'
+  if (!university.scholarship_directory_count && university.funding_resource_kind === 'award_page') return '资助来源限于所列奖项。'
+  if (university.programme_directory_count) return undefined
   if (university.programme_resource_kind === 'programme_page' || university.programme_resource_kind === 'programme_brochure') {
     return '课程来源仅涵盖所列项目。'
   }

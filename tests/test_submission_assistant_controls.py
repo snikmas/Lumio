@@ -22,6 +22,7 @@ from study_abroad.application.discovery import DiscoveryService
 from study_abroad.application.programme_inspection import ResearchFailure
 from study_abroad.application.research_jobs import ResearchJobs
 from study_abroad.clients.terminal.preparation_tasks import control as terminal_control
+from study_abroad.domain.academic_display import chinese_name
 
 
 def review_body(c, chat, **changes):
@@ -690,5 +691,5 @@ def test_fixture_citations_keep_provenance_and_context_blocks_mutations(tmp_path
             catalogue_reference={"opportunity_id": str(opportunity.opportunity_id)},
         )
         response = view(c, chat)["messages"][-1]
-        assert opportunity.name in response["text"]
+        assert chinese_name(opportunity.name) in response["text"]
         assert response["citations"]

@@ -1,0 +1,218 @@
+{
+  "university_id": "harvard",
+  "sources": [
+    {
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "coverage": "partial",
+      "note": "All named HKS scholarship and fellowship headings; general funding categories, centers, search engines and employment benefits excluded. Other Harvard schools and the general-scholarships committee maintain separate lists, so university-wide coverage is incomplete."
+    },
+    {
+      "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+      "coverage": "partial",
+      "note": "Named Harvard Chan merit/need-based scholarship programme and other named Harvard grants/fellowships on its official aid page; school-wide categories do not enumerate every donor fund."
+    }
+  ],
+  "awards": [
+    {
+      "title": "American Service Fellowship",
+      "url": "https://www.hks.harvard.edu/american-service-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Belfer Young Leaders Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Commonwealth Fund Fellowship",
+      "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+      "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
+    },
+    {
+      "title": "Donald Hopkins Predoctoral Scholars Program",
+      "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+      "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
+    },
+    {
+      "title": "DS Foundation Public Service Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Emirates Leadership Initiative Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/emirates-leadership-initiative-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Equity Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/equity-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Fisher-Kistefos Norwegian Graduate Public Service Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Flores Family Graduate Fellowship for US-Mexico Relations",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Ford Foundation Mason Fellowship",
+      "url": "https://ash.harvard.edu/for-students/",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "George Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/george-leadership-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Gleitsman Leadership Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/gleitsman-leadership-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Harvard Chan Merit and Need-Based Scholarships",
+      "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+      "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
+    },
+    {
+      "title": "Harvard Environmental Fellows Program",
+      "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+      "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
+    },
+    {
+      "title": "Harvard South Africa Fellowship Program",
+      "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+      "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
+    },
+    {
+      "title": "Idan and Batia Ofer Graduate Fellowship for Leaders from Israel and Palestine",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Jerome H. Grossman, M.D. Graduate Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/mrcbg/programs/health/fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "John Berger Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Kennedy Fellowships and Presidential Scholarships",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Kistefos African Graduate Public Service Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Margaret Traub and Phyllis Dicker LGBT+ Graduate Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "McLaughlin Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Middle East-North Africa Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Nurlan Kapparov Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Pforzheimer Foundation Public Service Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Presidential Scholars Program",
+      "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
+      "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
+    },
+    {
+      "title": "Program on Education Policy and Governance (PEPG) Master’s Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/taubman/programs-research/pepg/fellowships#masters-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Public Policy & International Affairs (PPIA) Scholarship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Public Service Fellowship for Peace Corps participants",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Public Service Fellowship for Teach for America participants",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Rappaport Institute for Greater Boston - Jerome L. Rappaport Boston Urban Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Rausing Public Service Fellowship for Barbados",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Roy and Lila Ash Fellowship in Democracy",
+      "url": "https://ash.harvard.edu/for-students/",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Roy Family Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Rubenstein Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/david-m-rubenstein-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Ukraine Graduate Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Valerie Rowe Graduate Fellowship",
+      "url": "https://indigenousgov.hks.harvard.edu/rowe-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Victor Canghai Ji Family Graduate Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "William A. Starr Innovations Fellowship",
+      "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Wolk Israel Graduate Fellowship",
+      "url": "https://www.hks.harvard.edu/centers/cpl/fellowships/wolk-israel-graduate-fellowship",
+      "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

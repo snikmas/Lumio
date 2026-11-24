@@ -1,0 +1,3491 @@
+{
+  "schema_version": 1,
+  "key": "southampton",
+  "sources": [
+    {
+      "key": "course-finder",
+      "label": "University course finder",
+      "url": "https://www.southampton.ac.uk/courses",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Degree-bearing course finder records from the undergraduate and taught postgraduate lists. Preparatory and non-degree options are excluded. Some courses have programme-specific conditions.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.southampton.ac.uk/about/governance/regulations-policies/student-regulations/admission-degree-programme",
+        "scope": "Southampton’s degree admissions regulations cover equivalent non-UK qualifications. International entry and academic/language requirements vary by course."
+      }
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "Find your PhD",
+      "url": "https://www.southampton.ac.uk/study/postgraduate-research",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Southampton provides research areas and open project routes with different supervisor and project procedures. Confirm availability on the relevant discipline page.",
+      "audience": "general"
+    },
+    {
+      "key": "standing-doctoral",
+      "label": "English and Creative Writing PhD routes",
+      "url": "https://www.southampton.ac.uk/study/postgraduate-research/english",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The university’s subject page names PhD routes in English and Creative Writing. Other research areas and individual projects remain in the central PhD finder.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.southampton.ac.uk/about/governance/regulations-policies/student-regulations/admission-degree-programme",
+        "scope": "Southampton’s regulations cover equivalent foreign prior qualifications and the rules for research degrees. Programme-specific entry requirements apply."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Accounting and Finance (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/accounting-finance-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Accounting and Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/accounting-finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Accounting and Finance with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/accounting-finance-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Accounting and Finance with Study Abroad Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/accounting-finance-with-study-abroad-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Accounting and Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/accounting-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Accounting and Taxation (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/accounting-taxation-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Accounting and Taxation with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/accounting-taxation-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Acoustical Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/acoustical-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Acoustical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/acoustical-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Acoustical and Vibration Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/acoustical-vibration-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Actuarial Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/actuarial-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Advanced Audiology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/advanced-audiology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Advanced Biological Sciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/advanced-biological-sciences-masters-mres",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Advanced Chemical Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/advanced-chemical-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Advanced Clinical Practice (Advanced Allied Health Practitioner) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/advanced-clinical-practice-advanced-allied-health-practitioner-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Advanced Clinical Practice (Advanced Critical Care Practitioner) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/advanced-clinical-practice-advanced-critical-care-practitioner-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Advanced Clinical Practice (Advanced Neonatal Nurse Practitioner) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/advanced-clinical-practice-advanced-neonatal-nurse-practitioner-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Advanced Clinical Practice (Advanced Nurse Practitioner) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/advanced-clinical-practice-advanced-nurse-practitioner-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Aerodynamics and Computation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/aerodynamics-computation-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Aeronautics and Astronautics (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/aeronautics-astronautics-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Aeronautics and Astronautics (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/aeronautics-astronautics-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Aeronautics and Astronautics / Aerodynamics (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/aeronautics-astronautics-aerodynamics-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Aeronautics and Astronautics / Spacecraft Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/aeronautics-astronautics-spacecraft-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Aerospace Electronic Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/aerospace-electronic-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Aerospace Electronic Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/aerospace-electronic-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Allergy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/allergy-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Amputation and Prosthetic Rehabilitation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/amputation-prosthetic-rehabilitation-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Ancient History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/ancient-history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Ancient History and History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/ancient-history-history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Ancient History and History with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/ancient-history-history-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Ancient History with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/ancient-history-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Applied Coastal and Offshore Geoscience (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/applied-coastal-offshore-geoscience-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Applied Linguistics (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/applied-linguistics-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Applied Statistics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/applied-statistics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology Bioarchaeology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-bioarchaeology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology Palaeoanthropology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-palaeoanthropology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology and Ancient History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/ancient-history-archaeology-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology and Ancient History with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/ancient-history-archaeology-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology and Anthropology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-anthropology-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology and Anthropology with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-anthropology-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology and History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Archaeology with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/archaeology-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Artificial Intelligence (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/artificial-intelligence-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Artificial Intelligence (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/artificial-intelligence-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Artificial Intelligence (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/artificial-intelligence-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Arts and Cultural Leadership (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/arts-cultural-leadership-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Astrophysics with Year Abroad (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/astrophysics-with-year-abroad-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Audiology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/audiology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Audiology (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/audiology-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Audiology with Clinical Placement (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/audiology-with-clinical-placement-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Banking and Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/banking-finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Big Data Biology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/big-data-biology-masters-mres",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biochemistry (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biochemistry-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biochemistry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biochemistry-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biology (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biology-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biology and Marine Biology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biology-marine-biology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biology and Marine Biology (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biology-marine-biology-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering (Mechanics and Materials) (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-mechanics-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering (Mechanics and Materials) (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-mechanics-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering (Mechanics and Materials) with Industrial Placement Year (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-mechanics-materials-with-industrial-placement-year-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering (Mechanics and Materials) with Industrial Placement Year (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-with-industrial-placement-year-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Engineering with Industrial Studies (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-engineering-with-industrial-studies-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Sciences (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-sciences-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Sciences (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-sciences-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Biomedical Sciences by Research (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/biomedical-sciences-by-research-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Analytics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-analytics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Analytics and Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-analytics-finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Analytics and Management Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-analytics-management-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Analytics with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-analytics-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Analytics with Study Abroad Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-analytics-with-study-abroad-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Entrepreneurship (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-entrepreneurship-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Entrepreneurship with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-entrepreneurship-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Entrepreneurship with Study Abroad Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-entrepreneurship-with-study-abroad-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Management (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-management-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Management and Accounting (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-management-accounting-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Management and Accounting with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-management-accounting-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Management and Human Resource Management (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-management-human-resource-management-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Management and Human Resource Management with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-management-human-resource-management-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Management with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-management-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Management with Study Abroad Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-management-with-study-abroad-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business Strategy and Innovation Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-strategy-innovation-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business and Artificial Intelligence (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-artificial-intelligence-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Business and Heritage Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/business-heritage-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Cancer Biology and Immunology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/cancer-biology-immunology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Cardiac Physiology (Healthcare Science) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/cardiac-physiology-healthcare-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemical Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemical-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemical-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-degree-mchem",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry (Digital Methods and Computational Modelling) (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-digital-methods-computational-modelling-degree-mchem",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry (Digital Methods and Computational Modelling) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-digital-methods-computational-modelling-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry with External Placement (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-with-external-placement-degree-mchem",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry with Medicinal Chemistry (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-with-medicinal-chemistry-degree-mchem",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry with Medicinal Chemistry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-with-medicinal-chemistry-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Chemistry with Year-Long Industry Experience (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/chemistry-with-year-long-industry-experience-degree-mchem",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Civil Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/civil-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Civil Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/civil-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Civil Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/civil-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Civil Engineering with Architectural Design (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/civil-engineering-architectural-design-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Clinical Exercise Physiology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/clinical-exercise-physiology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Clinical Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/clinical-psychology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Clinical and Health Research (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/clinical-health-research-masters-mres",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Communication Design (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/communication-design-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computational Engineering Design (Advanced Mechanical Engineering Science) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computational-engineering-design-advanced-mechanical-engineering-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computer Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computer-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computer Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computer-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computer Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computer-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computer Science (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computer-science-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computer Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computer-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computer Science with Artificial Intelligence (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computer-science-with-artificial-intelligence-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Computer Science with Cyber Security (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/computer-science-with-cyber-security-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Contemporary Curating (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/contemporary-curating-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Creative Computing (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/creative-computing-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Creative Technologies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/creative-technologies-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Creative Writing (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/creative-writing-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Criminology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/criminology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Criminology and Psychology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/criminology-psychology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Cultural Heritage Studies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/cultural-heritage-studies-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Cultural Heritage Studies (Heritage and Museums) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/cultural-heritage-studies-heritage-museums-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Cultural Heritage Studies (Heritage and Public History) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/cultural-heritage-studies-heritage-public-history-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Cultural Heritage Studies (Heritage and the Arts) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/cultural-heritage-studies-heritage-the-arts-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Cyber Security (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/cyber-security-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Data Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/data-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Data and Decision Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/data-decision-analytics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Design Innovation and Technology (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/design-innovation-technology-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Design Innovation and Technology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/design-innovation-technology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Design Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/design-management-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Digital Business (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/digital-business-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Digital Chemistry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/digital-chemistry-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Digital Humanities (Data Science) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/digital-humanities-data-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Digital Marketing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/digital-marketing-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Digital Media (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/digital-media-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Digital Strategy and Information Systems (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/digital-strategy-information-systems-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "E-textiles and Wearable Technologies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/e-textiles-wearable-technologies-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Earth Sciences (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/earth-sciences-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Earth Sciences (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/earth-sciences-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics (MEcon)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-degree-mecon",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-masters-mres",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics and Accounting (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-accounting-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics and Actuarial Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-actuarial-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics and Business Management (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-business-management-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics and Finance (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-finance-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Economics with Data Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-with-data-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Education (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/education-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Education (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/education-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Education (Online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/education-online-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Education Management and Leadership (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/education-management-and-leadership-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Education Practice and Innovation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/education-practice-innovation-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Education and Psychology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/education-psychology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electrical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electrical-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electrical Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electrical-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electrical Power Systems (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electrical-power-systems-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electrical and Electronic Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electrical-electronic-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electrical and Electronic Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electrical-electronic-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electrochemistry and Battery Technologies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electrochemistry-battery-technologies-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering with Artificial Intelligence (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-with-artificial-intelligence-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering with Computer Systems (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-with-computer-systems-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering with Nanotechnology (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-with-nanotechnology-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering with Photonics (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-with-photonics-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Electronic Engineering with Wireless Communications (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/electronic-engineering-with-wireless-communications-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Energy and Sustainability: Energy, Environment and Buildings (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/energy-sustainability-energy-environment-buildings-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Energy and Sustainability: Energy, Resources and Climate Change (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/energy-sustainability-energy-resources-climate-change-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Engineering Materials (Advanced Mechanical Engineering Science) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/engineering-materials-advanced-mechanical-engineering-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English Language and Linguistics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-language-linguistics-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English Language and Linguistics with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-language-linguistics-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English Language and Literature (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-language-literature-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English Literature (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-literature-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English and History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English and History with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-history-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English and Modern Languages (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/one-modern-language-english-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English with Creative Writing (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/english-with-creative-writing-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Environmental Management and Sustainability (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/environmental-management-sustainability-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Environmental Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/environmental-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Environmental and Spatial Design (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/environmental-spatial-design-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "European Legal Studies (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/european-legal-studies-degree-llb",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Evolution: From the Galapagos to the 21st Century (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/evolution-from-the-galapagos-to-the-21st-century-masters-mres",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Fashion Design (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/fashion-design-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Fashion Design (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/fashion-design-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Fashion Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/fashion-management-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Fashion Marketing and Branding (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/fashion-marketing-branding-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Fashion Marketing with Management (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/fashion-marketing-with-management-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film Studies (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-studies-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film Studies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-studies-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film Studies with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-studies-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film and Cultural Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-cultural-management-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film and English (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-english-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film and English with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-english-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film and History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film and History with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-history-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Film, TV and Digital Media (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/film-tv-digital-media-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Finance and Econometrics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/finance-econometrics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Finance and Economics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/finance-economics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Finance and Financial Technology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/finance-financial-technology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Finance and Financial Technology with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/finance-financial-technology-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Finance and Financial Technology with Study Abroad Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/finance-financial-technology-with-study-abroad-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Finance and Investment (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/finance-investment-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Financial Technology (FinTech) and AI (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/financial-technology-ai-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Fine Art (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/fine-art-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Fine Art (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/fine-art-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Games Design and Art (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/games-design-art-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Genomics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/genomics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Geographical Information Systems and Remote Sensing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/geographical-information-systems-remote-sensing-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Geography (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/geography-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Geography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/geography-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Geophysics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/geophysics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Gerontology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/gerontology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Gerontology (Distance Learning) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/gerontology-distance-learning-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Gerontology: Research (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/gerontology-research-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Advertising and Branding (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-advertising-branding-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Ageing and Policy (Distance Learning) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-ageing-policy-distance-learning-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Business Ethics and Philosophy of Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-business-ethics-philosophy-of-management-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Challenges - History, Policy and Practice (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-challenges-history-policy-practice-degree-MA",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Executive Master of Business Administration (MBA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-executive-masters-mba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Health (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-health-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Marine Resource Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-marine-resource-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Media and Publishing Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-media-publishing-management-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Global Sociology: Challenges, Interventions and Action (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/global-sociology-challenges-interventions-action-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Graphic Communication (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/graphic-communication-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Health Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/health-psychology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Higher Archaeological Practice (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/higher-archaeological-practice-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "History (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/history-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "History and Modern Languages (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/one-modern-language-history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "History with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/history-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Holocaust: History, Experience, Heritage (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/holocaust-history-experience-heritage-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Human Geography (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/human-geography-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Human Resource Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/human-resource-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Illustration (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/illustration-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Accounting and Governance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-accounting-governance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Accounting and Sustainability (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-accounting-sustainability-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Business (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-business-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Criminology and Criminal Justice (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-criminology-criminal-justice-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Entrepreneurship and Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-entrepreneurship-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Legal Studies (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-legal-studies-degree-llb",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Music Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-music-management-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Relations (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-relations-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "International Security and Risk (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/international-security-risk-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Internet of Things (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/internet-of-things-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Language, Culture and Communication (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/language-culture-communication-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Languages and Cultures (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/languages-cultures-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Law (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/law-degree-llb",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Law Accelerated Programme (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/law-accelerated-programme-degree-llb",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Law Accelerated Programme JD Pathway (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/law-accelerated-programme-jd-pathway-degree-llb",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Laws (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/laws-masters-llm",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Leadership and Management in Health and Social Care (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/leadership-management-in-health-social-care-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Liberal Arts (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/liberal-arts-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Logistics and Supply Chain Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/logistics-supply-chain-analytics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Luxury Brand Management (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/luxury-brand-management-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Luxury Brand Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/luxury-brand-management-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Machine Learning (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/machine-learning-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Management and Artificial Intelligence (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/management-artificial-intelligence-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marine Biology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marine-biology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marine Biology (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marine-biology-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marine Biology with Oceanography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marine-biology-with-oceanography-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marine Biology with Oceanography (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marine-biology-with-oceanography-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marine Environment and Resources (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marine-environment-resources-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Archaeology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-archaeology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Engineering Science: Advanced Computational Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-engineering-science-advanced-computational-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Engineering Science: Marine Engineering and Autonomy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-engineering-science-marine-engineering-autonomy-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Engineering Science: Naval Architecture (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-engineering-science-naval-architecture-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Engineering Science: Ocean Energy & Offshore Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-engineering-science-ocean-energy-offshore-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Engineering Science: Yacht and High-performance Craft (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-engineering-science-yacht-high-performance-craft-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Maritime Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maritime-law-masters-llm",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marketing (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marketing-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marketing Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marketing-analytics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marketing Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marketing-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marketing with Placement Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marketing-with-placement-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Marketing with Study Abroad Year (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/marketing-with-study-abroad-year-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Master of Business Administration (MBA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/master-of-business-administration-masters-mba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematical Physics (MMath)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematical-physics-degree-mmath",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematical Sciences (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematical-sciences-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics (MMath)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematics-degree-mmath",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics with Actuarial Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematics-with-actuarial-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics with Computer Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematics-with-computer-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics with Data Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/maths-with-data-science-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics with Finance (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematics-with-finance-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics with Statistics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematics-with-statistics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mathematics, Operational Research, Statistics and Economics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mathematics-operational-research-statistics-economics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering / Acoustical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-acoustical-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering / Aerospace Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-aerospace-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering / Automotive Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-automotive-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering / Biomedical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-biomedical-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering / Manufacturing (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-manufacturing-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering / Mechatronics (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-mechatronics-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechanical Engineering / Sustainable Energy Systems (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechanical-engineering-sustainable-energy-systems-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechatronic Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechatronic-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechatronic Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechatronic-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Mechatronics (Advanced Mechanical Engineering Science) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/mechatronics-advanced-mechanical-engineering-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Medical Technology, Innovation and Design (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/medical-technology-innovation-design-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Medicine BM4 Graduate Entry (BMBS)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/medicine-bm4-graduate-entry-degree-bmbs",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Medicine BM5 (BMBS)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/medicine-bm5-degree-bmbs",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Medicine BM6 Widening Participation (BMBS)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/medicine-bm6-widening-participation-degree-bmbs",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Micro and Nanotechnology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/micro-nanotechnology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Microbiology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/microbiology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Microbiology (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/microbiology-masters-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Microelectronics Systems Design (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/microelectronics-systems-design-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Midwifery (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/midwifery-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern History and Politics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/modern-history-politics-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern History and Politics with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/modern-history-politics-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages (1 language: French, German or Spanish) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/one-modern-language-french-german-spanish-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages (2 languages: French, German, Portuguese or Spanish) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/two-modern-languages-french-german-spanish-portuguese-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages (3 languages: Chinese, French, German, Portuguese or Spanish) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/three-modern-languages-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages (French and German) and Linguistics (MLang)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/french-and-german-linguistic-studies-degree-mlang",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages (French and Spanish) and Linguistics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/french-and-spanish-linguistic-studies-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages (French) and Philosophy (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/french-and-philosophy-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages and Business Management (1 language: French, German or Spanish) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/one-modern-language-business-management-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages and Linguistics (1 Language: French, German or Spanish) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/one-modern-language-linguistics-french-german-spanish-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages and Linguistics (2 languages: French, German or Spanish) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/two-modern-languages-linguistics-french-german-spanish-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages and Philosophy (1 language: French or German) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/one-modern-language-philosophy-french-german-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Modern Languages and Politics (1 language: French, German or Spanish) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/one-modern-language-politics-french-german-spanish-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music (Composition) (MMus)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-composition-masters-mmus",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music (Education) (MMus)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-education-masters-mmus",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music (Musicology) (MMus)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-musicology-masters-mmus",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music (Performance) (MMus)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-performance-masters-mmus",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music and Business Management (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-business-management-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music and Business Management with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-business-management-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Music with Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/music-with-year-abroad-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Neonatology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/neonatology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Neuroscience (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/neuroscience-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Neuroscience (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/neuroscience-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing (Adult and Child) (MNurs)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-adult-child-degree-mnurs",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing (Adult) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-adult-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing (Child and Mental Health) (MNurs)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-child-mental-health-degree-mnurs",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing (Child) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-child-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing (Mental Health and Adult) (MNurs)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-adult-mental-health-degree-mnurs",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing (Mental Health) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-mental-health-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing Studies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-studies-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing: Adult (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-adult-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing: Child (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-child-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Nursing: Mental Health (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/nursing-mental-health-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Occupational Therapy (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/occupational-therapy-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Ocean and Earth Science by Research (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/ocean-earth-science-by-research-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Oceanography (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/oceanography-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Oceanography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/oceanography-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Oceanography (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/oceanography-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Operational Research and Data Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/operational-research-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Operational Research and Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/operational-research-finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Optical Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/optical-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Particle Physics with Research Year Abroad (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/particle-physics-with-research-year-abroad-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Pharmacology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/pharmacology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Pharmacology and Drug Discovery (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/pharmacology-drug-discovery-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/philosophy-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/philosophy-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy and Economics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/economics-philosophy-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy and English (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/philosophy-english-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy and History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/philosophy-history-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy and Politics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/philosophy-politics-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy, Ethics and Religion (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/philosophy-ethics-religion-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Philosophy, Politics and Economics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/philosophy-politics-economics-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physical Geography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physical-geography-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics with Artificial Intelligence (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-with-artificial-intelligence-masters-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics with Astronomy (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-with-astronomy-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics with Industrial Placement (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-with-industrial-placement-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics with Mathematics (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-with-mathematics-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics with Quantum Science and Technologies (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-with-quantum-science-technologies-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics with Space Science (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-with-space-science-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physics with Year of Experimental Research (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physics-with-year-of-experimental-research-degree-mphys",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Physiotherapy (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/physiotherapy-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Politics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/politics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Politics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/politics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Politics and Economics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/politics-economics-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Politics and International Relations (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/politics-international-relations-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Product Design (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/product-design-degree-ba",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Professional Practice in Health Sciences (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/professional-practice-in-health-sciences-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Project Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/project-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Propulsion and Engine Systems Engineering (Advanced Mechanical Engineering Science) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/propulsion-engine-systems-engineering-advanced-mechanical-engineering-science-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Psychology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/psychology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/psychology-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Public Administration (MPA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/public-administration-masters-mpa",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Public Health (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/public-health-masters-mph",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Race Car Aerodynamics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/race-car-aerodynamics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Risk Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/risk-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Risk and Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/risk-finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Robotics (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/robotics-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Robotics (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/robotics-engineering-masters-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Robotics and Autonomous Systems (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/robotics-autonomous-systems-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Robotics with Industrial Placement Year (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/robotics-engineering-with-industrial-placement-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Robotics with Industrial Placement Year (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/robotics-engineering-with-industrial-placement-masters-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Shipping Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/shipping-finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Social Research Methods with Applied Statistics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/social-research-methods-with-applied-statistics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Social Research Methods with Demography (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/social-research-methods-with-demography-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Sociology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/sociology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Sociology and Criminology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/sociology-criminology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Software Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/software-engineering-degree-meng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Software Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/software-engineering-degree-beng",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Software Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/software-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Space Systems Engineering (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/space-systems-engineering-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Statistics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/statistics-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Statistics with Applications in Medicine (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/statistics-with-applications-in-medicine-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Strategic Operations and Supply Chain Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/strategic-operations-supply-chain-management-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Sustainable Energy Technologies (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/sustainable-energy-technologies-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Sustainable Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/sustainable-finance-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Systems, Control and Signal Processing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/systems-control-signal-processing-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "TESOL (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/tesol-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "TESOL for Experienced Teachers (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/tesol-for-experienced-teachers-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Textile Design (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/textile-design-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Translation Technology & Digital Communication (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/translation-technology-digital-communication-masters-ma",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Transportation Planning and Engineering: Behaviour (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/transportation-planning-engineering-behaviour-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Transportation Planning and Engineering: Infrastructure (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/transportation-planning-engineering-infrastructure-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Transportation Planning and Engineering: Operations (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/transportation-planning-engineering-operations-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Wildlife Conservation (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/wildlife-conservation-masters-mres",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Wireless and Quantum Communications (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/wireless-quantum-communications-masters-msc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Zoology (MSci)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/zoology-degree-msci",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "Zoology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/courses/zoology-degree-bsc",
+      "source_key": "course-finder"
+    },
+    {
+      "name": "English PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/study/postgraduate-research/english",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Creative Writing PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.southampton.ac.uk/study/postgraduate-research/english",
+      "source_key": "standing-doctoral"
+    }
+  ]
+}

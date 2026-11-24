@@ -1,0 +1,3373 @@
+{
+  "university_id": "hku",
+  "sources": [
+    {
+      "url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y",
+      "coverage": "complete",
+      "note": "All 672 records in the official Scholarships at a Glance Show All table were retrieved. Includes entrance and current-student awards, enrichment and need-based schemes, undergraduate and postgraduate. This is the table’s complete published scope; availability and eligibility vary."
+    }
+  ],
+  "awards": [
+    {
+      "title": "1972 Law Graduates Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=376",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "1973 Geography Graduates Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=1",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "28Hse Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=859",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Abdoolally Ebrahim and Company (Hong Kong) Limited Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=4",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Academic Elite Scholarship in Nursing",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=581",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Academic Excellence Scholarship for the Master of Arts in Creative Communications",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=807",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Academic Excellence Scholarship for the Master of Arts in English Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=574",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Academic Excellence Scholarship for the Master of Fine Arts in Creative Writing in English",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=808",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Academy of Young Global Arts Leader Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=801",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "ACCA-Association of Chartered Certified Accountants (HK) Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=5",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "AECOM Civil/Structural Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=6",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "AECOM Environmental Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=7",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "AECOM Geotechnical Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=8",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "AEON Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=627",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "AGS Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=10",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "AIA Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=642",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Alan Leong SC's Chambers Scholarships in Public Law, Mr",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=202",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Albert Young Foundation Limited Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=287",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Anastasia and Ioannis Kavvathas Goldman Sachs Scholarships for UG Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=450",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Andrew and Sue Fung Scholarship for Arts Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=783",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Andrew KF Lee Scholarship for Architecture Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=776",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Anissa Gan Scholarships for Arts Students Worldwide Exchange",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=368",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Anthony J Hedley Scholarship for Master of Public Health, Professor",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=216",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Arnold and Vicky-Shek Zeitlin Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=264",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Arthur and Louise May Memorial Fund Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=474",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Arts Faculty Grants for Joint PhD Programmes",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=303",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Arup Scholarship in Civil Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=526",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Arup Scholarship in Electrical Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=15",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Aspiration Foundation Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=603",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Aspiration Foundation Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=602",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Association of China-Appointed Attesting Officers Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=17",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Association of Geotechnical and Geoenvironmental Specialists (HK) Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=18",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "ATAL Engineering Group Scholarship in Electrical Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=503",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "ATAL Engineering Group Scholarship in Mechanical Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=13",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Au Bak Ling Charity Trust Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=423",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Azeus Systems Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=19",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bachelor of Arts and Sciences in Global Health and Development Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=683",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bachelor of Arts and Sciences in Global Health and Development Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=643",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bachelor of Global Leadership, Innovation and Society Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=836",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Baker & McKenzie Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=724",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bank of China (Hong Kong) - Financial Technology Talent Cultivation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=782",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bank of China (Hong Kong) - One Belt One Road Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=781",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bank of China (Hong Kong) Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=22",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bank of China (Hong Kong) – Future Wealth Navigator Scholarship for Master’s Programme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=861",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bank of China (Hong Kong) – Rising Star Wealth Management Scholarship for Undergraduate Programme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=860",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bank of East Asia Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=23",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "BARRIE HO Architecture Travelling Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=597",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Barry Will Memorial Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=655",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bau Tsu Zung Bau Kwan Yeu Hing Research and Clinical Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=471",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bau Tsu Zung Bau Kwan Yeu Hing Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=469",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bau Tsu Zung Bau Kwan Yeu Hing Springboard Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=470",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Belt and Road Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=568",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Belt and Road Scholarship in Statistics and Data Science (Taught Postgraduate)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=751",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Bernard Downey Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=449",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Beta Gamma Sigma Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=313",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Betty Jamie Chung Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=495",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "BL Wong Scholarships for Master of Research in Medicine",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=24",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "BPS Innovation Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=444",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Buddhist Compassion Postgraduate Scholarship in Buddhist Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=837",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "C.C. Liu Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=830",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "C.V. Starr Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=26",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "C.V. Starr Scholarships in Chinese Medicine",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=27",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Café de Coral Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=425",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CDS Master Programmes Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=842",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centenary Scholarship for Engineering Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=584",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centenary Scholarship Fund",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=486",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centenary Scholarship Fund - Faculty of Education, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=529",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centenary Scholarship Fund - Faculty of Law Golden Jubilee Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=652",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centenary Scholarship Fund - HKUMed Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=720",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centenary Scholarship Fund - Social Sciences Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=432",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centre for Civil Society and Governance Scholarship (CCSG Scholarship)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=756",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Centre of Buddhist Studies Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=411",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chan Ho Family Scholarships, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=29",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chan Kin Shing Memorial Scholarship for Student Worldwide Exchange",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=534",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chan Sui Kau Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=522",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chan Tung and Friends Global Community of Health for All Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=722",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chater Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=33",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chau Sin Wo Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=538",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chen Hip-Hung Scholarships, Mr and Mrs",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=203",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Cheng C. Chiu Scholarship for Outstanding Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=34",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Cheung Hon Kit Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=651",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Cheung King Pak Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=35",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Cheung Yeuk Kiu Medical Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=369",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chevalier Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=453",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chiang Chen Industrial Charity Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=36",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chiang Chen Overseas Exchange Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=37",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chin Ping-Chuen Memorial Scholarship in Earth Sciences",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=535",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "China Construction Bank (Asia) Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=39",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "China Development Studies Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=365",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "China Life Insurance (Overseas) Scholarship in Actuarial Science",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=547",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "China Real Estate Chamber of Commerce Hong Kong and International Chapter Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=620",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "China Soong Ching Ling Foundation: Gucci Timepieces and Jewelry Music Fund",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=302",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chinese Medicine Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=43",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chiu-Kwan-Ying Memorial Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=44",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Choi Cheung-Kok Foundation Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=666",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Christie’s Heart For Art Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=660",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Christina Chan Mui Memorial Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=656",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chu Kwai Ying Memorial Scholarships, Madam",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=337",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chu Tsun Hong Scholarship for Outstanding Research Achievement",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=496",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chun Wo Foundation Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=45",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chun Yan Medical Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=843",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Chung Chow Hang Lan Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=413",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Cindi Hui Law Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=707",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Civil 77 Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=331",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Civil Engineering Scholarships for Mainland Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=46",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Civil Society Leadership Awards",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=431",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Class of 1978 Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=47",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CLP Fellowship in Electrical Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=623",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CLP Scholarship in Electrical Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=48",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CLP Scholarship in Mechanical Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=473",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CMA and Donors Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=49",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CMA Dr. Cheng Ha Yan SARS Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=50",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Comparative Literature Alumni Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=51",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Computer Science Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=462",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Computer Science Taught Postgraduate Scholarship for Part-time Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=686",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Computing and Data Science (6999) Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=788",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Consulate General of Italy Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=466",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CPA Australia Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=553",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "CPDC CUM MSDI Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=52",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "D. H. Chen Foundation Postgraduate Scholarship in Buddhist Counselling, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=760",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "D. H. Chen Foundation Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=472",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dafydd Evans Memorial Scholarship (by the Class of 1972), Professor",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=217",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Daikin Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=55",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Daniel Yu Chung Kwong Memorial Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=745",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Daniel Yu Chung Kwong Memorial Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=744",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "DASE MSc(Eng) Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=804",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "DASE MSc(Eng) Knowledge Exchange Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=697",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "DC Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=508",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dean’s Award for Engineering Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=577",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dean’s Scholarship for HKUMed DMS",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=820",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dean’s Scholarship for HKUMed Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=821",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dennis and Anne Beaver Study in Lyon Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=377",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Des Voeux Chambers Junior Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=56",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Des Voeux Chambers Undergraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=671",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Digby Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=57",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dissertation Year Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=701",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "DLA Piper Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=556",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "DLA Piper Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=295",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Doctoral Entrance Scholarship for Medical Research Excellence",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=548",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Doris Chen Memorial Fund",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=386",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dorothy Collins Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=59",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Dragon Culture Doctoral Scholarship for Medicine",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=698",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "E. Bruzzone Memorial Travelling Scholarship, Rev. Fr.",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=226",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Education Faculty Scholarship on Experiential Learning for Postgraduate Diploma in Education Programme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=336",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Edward Youde Memorial Fellowships, Sir",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=857",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Edward Youde Memorial Scholarships, Sir",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=858",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "EE 72 Allan Wong Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=645",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "EE 72 Chan Kam Yin Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=646",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "EE 72 Philip Ng Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=647",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "EE72 K.M. Yung Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=65",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Eileen Chang Memorial Scholarship for Outstanding Student from Mainland China/Taiwan",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=67",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Elaine G.C.F. Tso Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=68",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Eliot Hall Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=69",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "EMBA-Global Asia Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=364",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Emperor Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=70",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Endeavour Australia Cheung Kong Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=71",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Engineering Postgraduate Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=73",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship - Bachelor of Nursing Programme (Part-Time) for Registered Nurses",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=730",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for Bachelor of Engineering Elite programme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=831",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for Master of Arts in Linguistics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=682",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for Taught Postgraduate Studies in the Department of Real Estate and Construction",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=748",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for the Master of Arts in Applied Linguistics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=590",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for the Master of Arts in Creative Communications",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=809",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for the Master of Arts in English Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=570",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for the Master of Data Science",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=752",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for the Master of Fine Arts in Creative Writing in English",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=810",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship for the Master of Statistics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=613",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship in Electrical and Electronic Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=76",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship in Nursing",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=488",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarship of Faculty of Arts",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=74",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarships for Taught Postgraduate Studies in the Department of Real Estate and Construction",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=598",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Entrance Scholarships in Computer Science",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=75",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Eric Lye Memorial Travelling Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=487",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Eric Peter Ho Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=426",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Erik Kvan Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=77",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Evergreen Scholarships for Arts Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=345",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Evergreen Scholarships for History Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=344",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Evergreen Scholarships for Student Enrichment",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=346",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Exchange Scholarship for Bachelor of Engineering Elite programme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=832",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Facebook Scholarship in Public Policy and Sustainability Leadership",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=678",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Architecture Scholarship for Architecture Students, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=591",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Architecture Scholarship for Civil Servants Pursuing MSc(Conservation)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=784",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Architecture Scholarship for MLA Students , The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=708",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Architecture Scholarship for MSc(Conservation) Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=757",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Arts Entrance Scholarship for Bachelor of Arts Programmes",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=677",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Arts Entrance Scholarship for HKDSE Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=811",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Arts Scholarship for Local Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=789",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Faculty of Dentistry Scholarship for Taught Postgraduate Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=525",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Family of KH Poon Scholarship in Data Science",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=731",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fangda Partners Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=545",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fargo Wealth Excellence Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=520",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Father Thomas Yu Yuen Chee Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=78",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "FBE Entrance Scholarship for JUPAS Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=454",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "FBE PhD Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=549",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "FBE Student Contribution and Innovation Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=497",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Formica Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=81",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fr Alvaro Ribeiro SJ Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=381",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Francis Lau Enrichment Scholarships for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=324",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Francis Lau Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=82",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Friends of HKU Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=83",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fung Fellowship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=530",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fung Man Yee Mary Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=815",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fung Ping Shan Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=84",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fung Scholarships, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=174",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Fung Wong Fung Ting and Esther F.Y. Fung Doctoral Entrance Scholarship for Medical Research Excellence",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=816",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "George William Hong Choy Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=85",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Geospatial Data Science Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=813",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "GIS Academy Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=777",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Glorious Sun Group Postgraduate Scholarship in Buddhist Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=86",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Gratitude Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=612",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HeforShe IMPACT Champion Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=630",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Henk Tideman Scholarships in Oral and Maxillofacial Surgery",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=363",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Highways into the Next Century 1996 International Conference Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=93",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hip Hing Construction Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=94",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hitachi (H.K.) Ltd. Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=95",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HK Electric Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=340",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HK PhD Fellowship Entrance Scholarship in Science",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=637",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKCA Site Investigation Committee Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=96",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKCCA Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=494",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKCGI Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=126",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKEX Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=626",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKEX Foundation Scholarship for Biotechnology and Innovation",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=625",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKIE Building Services Division Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=97",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKMA Information Communication Technology Management Club Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=99",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKSAR Government Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=100",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKSAR Government Scholarship Fund - Endeavour Merit Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=398",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKSAR Government Scholarship Fund - Reaching Out Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=397",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKSAR Government Scholarship Fund - Talent Development Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=396",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Aspiration Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=639",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Belt and Road Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=629",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School - Philip N L Chen Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=817",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School Dean’s Master Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=786",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School Entrance Scholarship for Global Engineering and Business Programme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=772",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School Future Leader Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=711",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School – BOC Life Future Leader Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=710",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School – Joey Wat Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=773",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School – Raffles Family Office Future Leader Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=688",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School – The Chan Future Leader Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=702",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School – The Fan Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=703",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Business School – Thomas Kwok and Family Future Leader Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=704",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Centenary Scholarships for Civil Engineering Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=439",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Centenary Scholarships for Surveying Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=434",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Civil Engineering Departmental Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=101",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Civil Engineering MSc(Eng) Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=689",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Class Giving Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=536",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU COA JMK Dementia Care Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=360",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU EMBA – International Stream Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=802",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Engineering Alumni Association Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=87",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Executive Master of Business Administration Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=614",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Faculty of Engineering Global Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=851",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Faculty of Engineering JUPAS Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=852",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Faculty of Engineering MSc Global Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=864",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Faculty of Law Scholarship for Common Law Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=102",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU First in the School Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=726",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Foundation Entrance Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=567",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Foundation Postgraduate Fellowships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=421",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=103",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Foundation Scholarships for Outstanding International Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=104",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Foundation Scholarships for Outstanding Mainland Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=105",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Foundation Scholarships for Outstanding Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=106",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU MSocSc Alumni Criminology Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=109",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Postgraduate Fellowship in Neurosurgery",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=523",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Presidential PhD Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=622",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU REACH Awards",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=641",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Scholarship for Future Leaders",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=631",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Scholarship for Non-Academic Talents Direct Admission",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=699",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Social Work Alumni Innovative Research Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=317",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Social Work Alumni Scholarships for Undergraduate Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=318",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Sports Scholarships Scheme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=246",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU TECHNOVATION Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=785",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU TPG Scholarship for UG Class of 2021",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=661",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Undergraduate Entrance Scholarship for Outstanding Academic Talents",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=709",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Undergraduate Entrance Scholarship for President’s Scholars",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=640",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU Worldwide Undergraduate Student Exchange Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=111",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU-Cambridge Hughes Hall Scholarships Scheme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=668",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU-Dunhuang Academy Postgraduate Scholarship in Buddhist Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=566",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU-Notre Dame Scholarships for Student Exchange",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=113",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKU-SCF Scholarship in Financial Technology",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=633",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKUAA Ontario Student Exchange Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=354",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKUGA Journalism Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=112",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKUMAA Enrichment Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=506",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HKURC-HKIUS Utility Specialists Fund Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=114",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Ho Kam Chiu Lo Lai Ching Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=685",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hogan Lovells Scholarship in Law for JD Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=116",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hogan Lovells Scholarship in Law for LLB Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=115",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Holman Fenwick Willan Scholarship for Student Exchange",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=117",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hon Ping Entrance Scholarship for Nigerian Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=533",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong and Kowloon Electrical Appliances Merchants Association Limited Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=119",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Buddhist Association Postgraduate Scholarship in Buddhist Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=467",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Chiu Chow Chamber of Commerce Rayson Huang Memorial Student Enrichment Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=509",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Chiu Chow Chamber of Commerce Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=121",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Computer Society Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=122",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Dental Association Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=123",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Federation of Insurers Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=124",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Future Talents Scholarship Scheme for Advanced Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=825",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Gold Exchange Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=42",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Institute of Certified Public Accountants Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=125",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Institution of Engineers, Fire Division Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=127",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong International Institute of Educational Leadership Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=596",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Jockey Club Chairman’s Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=728",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Jockey Club Compassionate Leader Scholarship, The (formerly named Hong Kong Jockey Club Scholarship – Undergraduate Scholarship, The)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=129",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Jockey Club Striding On Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=729",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Left Hand Drive Motors Association Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=515",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Liberal Studies Teachers’ Association Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=736",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Securities Institute Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=130",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Translation Society F.C. Lo Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=131",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Wong Clan Association Scholarship in Social Sciences, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=132",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hong Kong Young Industrialists Council Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=133",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hou De Charitable Foundation Scholarship for the Postgraduate Certificate in Laws Programme",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=137",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HSBC Global Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=865",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HSBC Hong Kong Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=139",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "HSBC Social Work Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=144",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Huacheng Chinese Culture Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=296",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hui Ping Cheung Memorial Enrichment Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=541",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hui Pun Hing Memorial Postgraduate Fellowships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=594",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hui Pun Hing Memorial Postgraduate Fellowships (Mainland Collaborations)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=595",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hui Yin Hing Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=147",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hui Yin Hing Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=148",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Hung Hing Ying Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=149",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Innovation and Technology Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=395",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "International Postgraduate Scholarships for Computer Science",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=599",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "International Scholarship for Taught Postgraduate Studies in the Department of Urban Planning and Design",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=790",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "J.G. Phillips Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=415",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jacobson Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=310",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jacqueline Sitt and Alex Ng Enrichment Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=849",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Japan Society of Hong Kong Scholarship - Japanese Studies, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=152",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jardine HKU Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=705",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jardine Ho Tung Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=478",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jardine/Henry Lo Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=153",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jenny and Arthur Yeung Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=761",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jessie and Thomas Tam Charitable Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=839",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jessie Ho Memorial Postgraduate Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=286",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jing Kung Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=154",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Jingtian & Gongcheng Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=716",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "JMSC Young Journalist Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=157",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "John D. Young Memorial Scholarship, Dr.",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=60",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "John Yau Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=778",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Johnson Stokes & Master Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=619",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Joseph Chow Undergraduate Research Internship Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=604",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Joseph Sen Memorial Scholarship, Mr",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=338",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Joseph Shuk-Cho Lung Memorial Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=159",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Joy Li and Calvin Kam Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=714",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Judith Neilson Institute – The University of Hong Kong Opportunity Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=690",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Judy Lee So Scholarship for Arts Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=812",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "June Leung Scholarships for Arts Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=420",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Junefair Engineering Co. Ltd. Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=160",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "K.K. Ho Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=161",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "K.P. Stephen Chang Travel Grant, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=537",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Kai Chong Tong Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=162",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Kam Ngan Stock Exchange Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=163",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Ken K.W. Leung Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=300",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Kenneth K Loo Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=814",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Kenny Tung Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=717",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Kevin Kwong Kit Tong Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=653",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Khyentse Foundation Postgraduate Scholarship in Buddhist Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=779",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Kithelia Lai Scholarship in Nursing",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=795",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Koo Shui Ting Memorial Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=165",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "KPMG MAcct Data Analytics Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=605",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lai Sa Ingue Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=167",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Laidlaw Undergraduate Research and Leadership Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=550",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lam King Cheong Au Siu Lau Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=715",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lau Chak Kwan Cheng So Hing Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=361",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lau Chor-Tak Scholarship for Outstanding Mainland Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=168",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lau Sau Chee Memorial Scholarship, Madam",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=184",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lawrence Lui Pinky Poon Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=489",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lee Kam Woon and Shum Shuk Yuen Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=169",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lee Shau Kee Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=170",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lee Sum Ping Medical Humanities Enrichment Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=491",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Legion d'Honneur Club Hong Kong Chapter and Consulate General of France Summer Courses Travel Grants",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=171",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Leong Che-Hung Medical and Research Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=582",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lesile Wright Scholarship for Chinese Mainland Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=539",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Leslie Wright Scholarship for Chinese Mainland Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=749",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Leung Che Kwong Lai Shim Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=615",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Leung Ting Kui and Chow Che King Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=172",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Leung Ting Kui Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=173",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Leung Tong Leung Au Sue Har Enrichment Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=608",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Leung Tong Leung Au Sue Har Residential Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=607",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Li Dak Sum Yip Yio Chin Kenneth Li Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=482",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Li Po Chun Charitable Trust Fund Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=176",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Li Po Chun Charitable Trust Fund Undergraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=177",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Li Po Chun Charitable Trust Fund Undergraduate Scholarship in Nursing Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=175",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Li Po-Kwai Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=178",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Li Shu Fan Medical Foundation Clinical Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=179",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Li Tsoo Yiu Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=180",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Life Underwriters Association of Hong Kong Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=723",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lillian Poon Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=505",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lily Fenn & Partners LLM Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=375",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Liu Ming-Chit Scholarship in Mathematics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=755",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lo Chung Wan Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=181",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lo Kwee Seong Education Foundation Travel and Conference Grants, Dr.",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=61",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lo Ng Kiu Ying Anita Memorial Scholarship in Nonprofit Management, Madam",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=521",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lo Ng Kiu Ying Anita Memorial Scholarships, Madam",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=422",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lo Tat Kwan Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=840",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lo Wai Hoi Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=657",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Loke Yew Medical Springboard Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=560",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Loke Yew Student Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=561",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Louis Cha Postgraduate Research Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=290",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Louis K. Y. Leung Education Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=850",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Louisa Cheang Inspiration Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=684",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lu Chan Miu Han Memorial Scholarship for Riccians",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=451",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Lu Lanhua Charitable Foundation Postgraduate Scholarship in Buddhist Counselling",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=687",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "M.W. Lo Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=182",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "M.W. Lo Memorial Scholarships for Outstanding Mainland Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=183",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MA in Chinese Historical Studies Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=691",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MA in Chinese Historical Studies PhD Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=818",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MA in Chinese Language and Literature Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=624",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MA in Chinese Language and Literature PhD Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=780",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MA in Chinese Language and Literature Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=555",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MA in Literary and Cultural Studies Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=746",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MAAH Outstanding Performance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=732",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mak Kai Hung Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=399",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mak Pak Chiu Mak Soo Lai Hing Memorial Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=435",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MaMa Charitable Foundation Postgraduate Scholarship in Buddhist Counselling",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=571",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Man Kam Lo/Jardine Scholarships, Sir",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=242",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mannings Future Pharmacist Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=186",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mary Hui Ling Li Memorial Scholarship, Dr.",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=62",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mary Sun Medical Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=187",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Accounting Analytics Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=796",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Accounting Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=554",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Artificial Intelligence in Business Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=838",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Arts in AI, Ethics and Society Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=803",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Arts in Art History Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=572",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Arts in Literary and Cultural Studies Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=573",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Arts in Philosophy, Politics and Economics Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=833",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Biomedical Innovation Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=844",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Climate Governance and Risk Management Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=771",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Community Health Care Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=826",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Data Science Outstanding Performance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=856",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Economics Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=188",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Economics Scholarship for Advanced Research Stream",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=719",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Family Wealth Management Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=797",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Finance in Financial Technology Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=650",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Finance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=198",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Global Management Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=616",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Governance and Policy Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=863",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Public Health Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=483",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Public Health Entrance Scholarship for BASc(GHD) Graduates",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=680",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Public Health Entrance Scholarship for Psycho-Oncologists",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=681",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Public Health Honorary Teachers Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=190",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Science in Artificial Intelligence Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=733",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Science in Artificial Intelligence Outstanding Performance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=734",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Science in Business Analytics Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=518",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Science in Marketing Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=576",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Science in Nursing Merit Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=862",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Statistics Outstanding Performance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=461",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Sustainable Accounting and Finance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=798",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Master of Wealth Management Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=799",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MBA (Hong Kong) Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=194",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MBA (International) Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=195",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mechanical Engineering Scholarship for Undergraduate Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=332",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Medic Class of '81 Springboard Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=442",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Medical Class 1964 Springboard Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=406",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Medical Class of 1974 Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=800",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Medical Dean's Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=543",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Medical Faculty Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=583",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Medical Faculty Springboard Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=427",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Meinhardt Consulting Engineers Electrical Energy Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=196",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Merit-based Scholarship for Taught Postgraduate Studies in the Department of Urban Planning and Design",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=822",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Michael Wilkinson Memorial Fund Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=665",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Michael Wilkinson Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=634",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mick Deane Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=448",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MicroBit Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=853",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mike Wong Scholarship for Best Dissertation in Institutional Analysis",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=805",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mike Wong Scholarship for Development Project",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=806",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mizuho & OCBC Wing Hang Bank Scholarship and Charitable Funds Awards",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=564",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mok Hing Yiu Scholarship, Dr",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=299",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Mok Kon Sang Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=199",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Morse Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=200",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Building Services Engineering Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=692",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Building Services Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=498",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Electrical and Electronic Engineering Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=693",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Electrical and Electronic Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=484",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Energy Engineering Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=694",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Energy Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=485",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Innovative Design and Technology Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=695",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Innovative Design and Technology Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=763",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Low-Altitude Technology Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=845",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Mechanical Engineering Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=696",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Mechanical Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=499",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Microelectronics Science and Technology Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=764",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MSc(Eng) in Microelectronics Science and Technology Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=765",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "MTR Scholarship in Electrical Engineering",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=308",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Nancy Leung Law Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=706",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Naomi Molson Medical Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=672",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Nascence Scholarship for Postgraduate Students in Architectural Studies, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=610",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Naver Band Scholarship in Korean Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=476",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Ng Fung Chow Memorial Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=206",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Ng Tong Lai Heung Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=207",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Ngan Hon Wing Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=606",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Niklaus Lang Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=452",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Ninestar Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=767",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Norman Chui Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=208",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "NPS MedicineWise Australia Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=409",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Oswald Cheung Memorial Fund PCLL Scholarship, Sir",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=500",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Oxford University Department of Experimental Psychology-HKU Department of Psychology Exchange Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=380",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "P&T Travel Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=445",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "P.K. Yu Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=209",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Parkside Chambers Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=580",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Patrick Choi - The Choi Cheung-Kok Foundation Enrichment Scholarship in Nursing",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=828",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Patrick Choi - The Choi Cheung-Kok Foundation Scholarship in Nursing",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=827",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Patrick S C Poon Scholarship in Actuarial Science, Dr",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=211",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Patrick S C Poon Scholarship in Statistics, Dr",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=301",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Paul and Margaret Todd Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=288",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Paul Leese Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=787",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Pauline Chan Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=514",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Peter H M Tai Chinese Medicine Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=531",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Peter H.M. Lau on AI and Data Systems Management Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=663",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Peter H.M. Lau Penultimate Year Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=662",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Peter K N Lam Enrichment Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=835",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Philip K H Wong Foundation Postgraduate Fellowships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=390",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Philip K H Wong Foundation Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=385",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Philip K H Wong Foundation Scholarships for Student Enrichment",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=389",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Philip K.H. Wong Memorial Scholarship for Law Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=654",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "PineBridge Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=725",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "PM Hui Memorial Scholarship, Dr.",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=63",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Powering a Sustainable Generation Scholarship by CLP",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=339",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Principal Ho Sheung-Kwan Award of Excellence for Bioinformatics Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=215",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Project Rainbow Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=219",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Public Affairs Merit Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=867",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Pun U District Association of Hong Kong Scholarship in Prosthodontics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=477",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "PuraPharm Group Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=221",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "QRT-HKU Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=829",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Quartz Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=513",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "R. C. Lee Hall Alumni Association Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=414",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Rayson Huang Scholarship in Chemistry",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=222",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Rayson Huang Scholarship in Music",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=223",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Reed Smith Richards Butler Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=628",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Resona Bank Scholarship for Japanese Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=225",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Robert Tam Yik Fong Memorial Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=228",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Robert Whyte Memorial Postgraduate Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=611",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Rosie Young Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=768",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Rosita King Ho Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=229",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Royal Institution of Chartered Surveyors (HK) Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=231",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Run Run Shaw Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=436",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Rusy and Purviz Shroff Medical Springboard Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=638",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "S.K. Yee Medical Foundation David Todd Memorial Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=609",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sally Ng Ho Memorial Scholarship in Pharmacy",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=292",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sartorius Hong Kong Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=297",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sau Ching Foundation Scholarship for Student Exchange",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=846",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Saw Swee Hock Statistics Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=347",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship for Doctor of Nursing (Full-time)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=636",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship for Master of Arts in Linguistics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=592",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship for Master of Molecular and Diagnostic Pathology",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=747",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship for Master of Nursing (Full-time)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=579",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship for Prospective English Teachers",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=233",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship for Teachers (Pursuit of Master's Degree Programmes)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=565",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship in Nonprofit Management",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=458",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Scholarship in Philosophy and Physics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=847",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "School of Computing and Data Science Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=791",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Science Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=235",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "SCMP Wah Kiu Yat Po Journalism Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=236",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Serrini Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=667",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "SFM Chinese Talent Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=155",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "SFM Overseas Talent Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=156",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "SH Wong Foundation Scholarship for Master of Research in Medicine, Mr & Mrs",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=201",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Shan Ji Scholarships for Social Sciences Students Worldwide Exchange",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=419",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Shanghai Commercial Bank Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=443",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Shum Wai Yau Journalism Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=237",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Shun Hing College Residential Scholarship for Sports Scholars",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=601",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Shun Hing College Residential Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=438",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Shun Hing Exchange Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=437",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Simatelex Charitable Foundation Scholarship in Nonprofit Management",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=428",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Simon Wong Pharm Manufacturing Industrial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=404",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sin Wai-Kin Junior Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=305",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sister Mary Aquinas and Purviz & Rusy Shroff Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=475",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Social Work Entrance Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=433",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sohmen Human Rights Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=244",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sola Gratia Foundation Postgraduate Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=429",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sola Gratia Foundation Scholarships, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=245",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sola Gratia Foundation Service Awards, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=552",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Stanley Chu and Annie Chow Scholarship in Student Enrichment",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=585",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Statistical Decision Sciences (6779) Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=792",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Statistics and Actuarial Science (SAAS) Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=248",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Stephen HY Wei Award in Paediatric Dentistry",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=410",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sun Chieh Yeh Heart Foundation Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=551",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sun Hung Kai Properties - Kwoks' Foundation Law Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=249",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sun Hung Kai Properties Postgraduate Fellowship in Urban Institutional Analysis",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=587",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sung Chi-Wing Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=848",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Sung Hon Ting Cheng Pui Lan Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=519",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "SunStrong Entertainment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=754",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Surveying Students Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=742",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Swire Exhibitions (for Swire Hall)",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=250",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Swire Institute of Marine Science Marine Biology Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=378",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Swire Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=841",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Swire Visiting Studentship for Ministry of Commerce, P. R. China at The University of Hong Kong",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=511",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "SYW & Associates Limited MSc(Eng) Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=700",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Szeto Wai Architecture Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=252",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tam Lo Lai Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=334",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tam Siu Ming and Chan Nga Yee Scholarship in Mathematics",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=819",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tam Wun Tsun HKU Horizons Student Enrichment Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=501",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tang Pak Kau Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=362",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Targeted Taught Postgraduate Programmes Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=621",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Taufik Ali Memorial Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=255",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Thanksgiving Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=718",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "The American Cultural Experience Scholarship (ACES) of the U.S. Consulate General Hong Kong and Macau",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=743",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "The Hong Kong Geriatrics Society Medical Elective Travel Grant",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=544",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "The Immersive Exchange Scholarship Programme (IMEX) of the U.S. Consulate General Hong Kong and Macau",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=774",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "The Linklaters Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=542",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tim and Jill Gallie Postgraduate Fellowship in Neurosurgery",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=823",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tim Yip Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=769",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tin Ka Ping Foundation Postgraduate Fellowship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=532",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "To Wai-Ting Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=256",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tongcheng Travel Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=793",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tony Gee and Partners Structural Engineering Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=391",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tony Shum Education Fund Civil Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=658",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tonymoly Scholarship in Korean Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=447",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Torishima Pump Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=794",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Town Health Charity Foundation Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=430",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Towy Lisle Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=721",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Transport Policy and Planning Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=257",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tricor Services Limited Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=258",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tsang Kit Man Memorial Scholarship, Madam",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=185",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tse Family HKU-Cambridge Hughes Hall Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=366",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tse Family Scholarship in Biological Sciences",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=588",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tse Family Scholarship in Education",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=618",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "TSL Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=379",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tso Shiu Kit Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=394",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tsoi Tit Long Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=205",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tung and Ngai Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=766",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Tung Lin Kok Yuen Postgraduate Scholarship in Buddhist Studies",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=259",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "TY Wu Foundation Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=253",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "UBC Alumni (HK) Exchange Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=260",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "UBS Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=459",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "University for Foreigners Perugia Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=480",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "University of Hong Kong - United World College Diversity Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=866",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "University of Hong Kong Law Alumni Association Scholarship, The",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=309",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "University Postgraduate Fellowships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=261",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "UOB Scholarship in Fine Arts",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=527",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Vacoas II Trust Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=262",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "VIATRIS Pharmacy Practice Research Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=679",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Vincent Medical Enrichment Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=649",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Virginia & David K.C. Mok Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=759",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "VTech Group of Companies Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=644",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Warren Chan Enrichment Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=516",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Western Harbour Tunnel Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=384",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "William F. Woo Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=265",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wing Lee Entrance Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=266",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Winnie S M Tang Scholarship in Applied Artificial Intelligence",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=589",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Chan Wah Enrichment Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=593",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Ching Yee Medical Elective Travel Grants",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=479",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Ching Yee Medical Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=267",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Ching Yee Medical Undergraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=268",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Family Scholarships",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=382",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Man Kit Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=269",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Shek-Yung Memorial Enrichment Award",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=546",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Shek-Yung Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=659",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Shek-Yung Wong Lam May-Yuk Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=562",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Shui Ping Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=416",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wong Tung & Partners Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=271",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Woo Hon Fai Memorial Scholarship, Dr.",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=64",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Woo Li Shiu Charm Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=272",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Woo Po Shing Overseas Summer School Travelling Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=273",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Wu Shufang Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=727",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Xiaoou Tang Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=854",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Y S and Christabel Lung Postgraduate Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=274",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Y S and Christabel Lung Undergraduate Scholarship for Engineering Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=275",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Y S and Christabel Lung Undergraduate Scholarship for Medical Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=276",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Y.F. Hui Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=855",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Y.K. Cheung Scholarships, Professor",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=218",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Y.K. Pao Scholarship in Psychology",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=277",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yau Mon-Chi and Leung Cheuk-Kwan Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=279",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "YC Cheng Engineering Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=463",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "YF Life Scholarship in Actuarial Science and Risk Management",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=753",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yi Shi Postgraduate Scholarship for Frontier Research",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=824",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yip Cheung Yip Ka Bing Residential Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=490",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yook Tong Electric Co. Ltd. Electrical Energy Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=280",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Young Tsun Dart Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=281",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yu Chun Keung Memorial Scholarship",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=282",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yu Chun Keung Memorial Scholarship for Master of Research in Medicine",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=283",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yu Chun Keung Memorial Scholarship for Medical Elective",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=383",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yu Family Whole Person Development Scholarship for Arts Students",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=834",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    },
+    {
+      "title": "Yung-Chow Wong Scholarship, Professor",
+      "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=528",
+      "source_url": "https://scholar.aas.hku.hk/?action=showallsscheme&index=Show+All&showall=Y"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

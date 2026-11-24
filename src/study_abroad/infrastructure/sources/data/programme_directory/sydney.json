@@ -1,0 +1,2950 @@
+{
+  "schema_version": 1,
+  "key": "sydney",
+  "sources": [
+    {
+      "key": "course-finder",
+      "label": "Course search",
+      "url": "https://www.sydney.edu.au/content/courses/search.html",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "University course search for prospective students across study levels.",
+      "audience": "general"
+    },
+    {
+      "key": "intl-admission-guide-2027",
+      "label": "University of Sydney 2027 international undergraduate admission guide",
+      "url": "https://www.sydney.edu.au/dam/corporate/documents/study/how-to-apply/international-admission-guide.pdf",
+      "scope": "Degree rows with a matching current Australian Department of Education CRICOS registration in the published 2027 entry table. Study stream variants sharing one registration may be grouped. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "international-guide",
+      "label": "University of Sydney 2026 international postgraduate coursework and research guide",
+      "url": "https://www.sydney.edu.au/content/dam/corporate/documents/study/guides/usyd-international-guide-2026.pdf.coredownload.pdf",
+      "scope": "Degree rows from the postgraduate coursework and research tables, restricted to matching current CRICOS registrations. This is the 2026 edition; confirm future intake dates, programme availability and faculties in the current handbook. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "handbooks-2027",
+      "label": "University of Sydney faculty and school handbooks, 2027",
+      "url": "https://www.sydney.edu.au/handbooks/2027.html",
+      "scope": "Browse 2027 undergraduate, postgraduate coursework and research options by faculty or school.",
+      "audience": "general",
+      "checked_on": "2026-11-19",
+      "coverage": "linked"
+    },
+    {
+      "key": "science-major-2027",
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "label": "2027 Science Table A majors",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All majors listed under Table A majors and Science Table S major on the overview. Program-only and minor-only headings excluded. Major admission and degree-stream restrictions remain those stated in the handbook.",
+      "audience": "general"
+    },
+    {
+      "key": "arts-major-2027",
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "label": "2027 Bachelor of Arts Table A majors",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All named majors in section 7(3) of the Bachelor of Arts course resolutions. Listed degree restrictions preserved in names where printed. This does not exhaust Table S shared majors or non-Arts faculties.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-24",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/accounting-governance-regulation.html",
+      "label": "2027 Table S Accounting, Governance and Regulation major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-35",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/banking.html",
+      "label": "2027 Table S Banking major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-38",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/business-analytics.html",
+      "label": "2027 Table S Business Analytics major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-39",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/business-law.html",
+      "label": "2027 Table S Business Law major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-43",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/computer-systems.html",
+      "label": "2027 Table S Computer Systems major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-47",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/design.html",
+      "label": "2027 Table S Design major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-48",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/digital-business.html",
+      "label": "2027 Table S Digital Business major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-50",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/digital-music.html",
+      "label": "2027 Table S Digital Music major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-51",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/disability-participation.html",
+      "label": "2027 Table S Disability and Participation major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-64",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/finance.html",
+      "label": "2027 Table S Finance major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-74",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/global-business.html",
+      "label": "2027 Table S Global Business major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-76",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/hearing-speech-communication.html",
+      "label": "2027 Table S Hearing, Speech and Communication major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-78",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/high-performance-sport.html",
+      "label": "2027 Table S High Performance in Sport major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-81",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/human-resource-management-employment-relations.html",
+      "label": "2027 Table S Human Resource Management and Employment Relations major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-87",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/innovation-entrepreneurship.html",
+      "label": "2027 Table S Innovation and Entrepreneurship major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-96",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/management-leadership.html",
+      "label": "2027 Table S Management and Leadership major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-98",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/marketing.html",
+      "label": "2027 Table S Marketing major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-110",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/physical-activity-health.html",
+      "label": "2027 Table S Physical Activity and Health major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-116",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/project-management.html",
+      "label": "2027 Table S Project Management major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    },
+    {
+      "key": "table-s-major-128",
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/urban-studies.html",
+      "label": "2027 Table S Urban Studies major",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "This individual handbook explicitly describes the named undergraduate major, including pathways available through shared Table S. Minor-only subjects omitted; no international eligibility inferred.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Doctor of Clinical Dentistry (Oral Medicine)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Clinical Dentistry (Oral Surgery)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Clinical Dentistry (Orthodontics)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Clinical Dentistry (Periodontics)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Clinical Dentistry (Prosthodontics)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Clinical Dentistry (Special Needs Dentistry)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Dental Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Musical Arts",
+      "level": "other",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Architecture, Design and Planning)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Arts and Social Sciences)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Business)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Engineering)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Law)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Medicine and Health)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Music)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Philosophy (Science)",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Physiotherapy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Doctor of Veterinary Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Administrative Law and Policy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Agriculture and Environment",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Art Curating",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Arts (Research)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Bioethics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Biomedical Science (Infection and Immunity)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Brain and Mind Sciences",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Building Performance and Sustainable Design",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Business Administration (Leadership and Enterprise)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Business Law",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Clinical Psychology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Commerce",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Commerce (Extension)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Computer Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Creative Writing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Criminology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Criminology (Research)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Crosscultural and Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Cultural Studies",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Cybersecurity",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Data Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Dental Public Health",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Design",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Diagnostic Radiography",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Digital Communication and Culture",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Digital Health and Data Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Economic Analysis",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Economics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Education",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Education (Research)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of English Studies",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Environmental Law",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Environmental Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Environmental Science and Law",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Exercise Physiology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Film and Screen Arts",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Fine Arts",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Global Health",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Health Law",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Health Policy and Planning",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Heritage Conservation",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Human Resource Management & Industrial Relations",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Interaction Design and Electronic Arts",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Interaction Design and Electronic Arts (with specialisation)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of International Business",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of International Law",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of International Relations",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Labour Law and Relations",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Laws",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Laws (Research)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Logistics and Supply Chain Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Management (Community of European Management Schools)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Marine Science and Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Media Practice",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Medical Physics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Medicine (Clinical Epidemiology)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Medicine (Sexual and Reproductive Health)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Museum and Heritage Studies",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Music (Composition)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Music (Music Education)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Music (Musicology)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Music (Performance)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Music Studies (Opera Performance)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Music Studies (Performance)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Nursing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Nutrition and Dietetics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Occupational Therapy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Pharmacy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Philosophy (Architecture, Design and Planning)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Philosophy (Arts and Social Sciences)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Philosophy (Business)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Philosophy (Engineering)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Philosophy (Medicine and Health)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Philosophy (Science)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Political Economy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Professional Accounting and Business Performance",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Professional Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Professional Engineering (Accelerated)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Project Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Public Policy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Publishing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Science in Coaching Psychology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Science in Medicine (Clinical Epidemiology)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Science in Medicine (Sexual and Reproductive Health)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Social Justice",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Social Work (Qualifying)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Speech Language Pathology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Strategic Public Relations",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Sustainability",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Taxation",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Teaching",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Transport",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Urban and Regional Planning",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Urban Design",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Master of Urbanism",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide"
+    },
+    {
+      "name": "Bachelor of Advanced Computing",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Advanced Computing/Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Advanced Computing/Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Agricultural Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Agricultural Science Honours",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Animal and Veterinary Bioscience",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Science (Diagnostic Radiography)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Science (Exercise and Sport Science)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Science (Exercise Physiology)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Science (Occupational Therapy)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Science (Physiotherapy)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Science (Speech Pathology)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Architecture and Environments",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts / Bachelor of Social Work",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts and Doctor of Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts and Master of Nursing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Biomedicine and Health",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Design in Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Design in Architecture (Honours) and Master of Architecture",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Economics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Economics and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Economics and Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Education (Early Childhood)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Education (Health and Physical Education)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Education (Primary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Education (Secondary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Design in Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Project Management",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering Honours and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering Honours and Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering Honours and Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of International Studies",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Languages",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Liberal Arts and Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Mathematical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Media and Communications",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Music",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Music (Composition)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Music (Music Education)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Music (Performance)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing (Advanced Studies)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Oral Health",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Pharmacy (Honours) and Master of Pharmacy Practice",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Pharmacy and Management (Honours) and Master of Pharmacy Practice",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy, and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Project Management",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Psychology Honours",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science and Doctor of Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science and Master of Nursing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science and Master of Nutrition and Dietetics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Social Work",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Veterinary Biology/Doctor of Veterinary Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Visual Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Bachelor of Wildlife Conservation (Taronga)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "intl-admission-guide-2027"
+    },
+    {
+      "name": "Anatomy and Histology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Animal Health, Disease and Welfare (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Animal Production (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Applied Medical Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Biology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Chemistry (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Computer Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Data Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Discrete Mathematics and Algorithms (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Environmental Science (only available in the Environmental Science program) (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Environmental Studies (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Financial Mathematics and Statistics (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Food Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Genetics and Genomics (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Geography (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Geology and Geophysics (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Health (only available in the Health stream) (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "History and Philosophy of Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Immunology and Pathology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Infectious Diseases (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Marine Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Mathematical Modelling and Computation (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Mathematics (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Medical Science (only available in the Medical Science program) (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Medicinal Chemistry (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Microbiology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Neuroscience (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Nutrition Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Pharmacology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Physics (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Physiology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Plant Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Psychological Science (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Software Development (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Soil Science and Hydrology (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Statistics (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "Sustainability (Science major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/science/undergraduate/table-a/overview.html",
+      "source_key": "science-major-2027"
+    },
+    {
+      "name": "American Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Ancient Greek (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Ancient History (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Anthropology (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Arabic Language and Cultures (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Archaeology (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Art History (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Asian Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Chinese Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Criminology (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Cultural Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Digital Cultures (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Econometrics (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Economics (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Economic Policy Analysis (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Education Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "English (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Environmental, Agricultural and Resource Economics (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "European Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Film Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Financial Economics (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "French and Francophone Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Gender Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Germanic Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Hebrew (modern) (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "History (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Indigenous Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Indonesian Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "International and Comparative Literary Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "International Relations (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Italian Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Japanese Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Jewish Civilisation, Thought and Culture (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Korean Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Latin (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Linguistics (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Media Studies (Available and only to students admitted into the Bachelor of Arts and Bachelor of Law, or Bachelor of Media and Communications) (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Modern Greek Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Music (offered by the Sydney Conservatorium of Music) (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Philosophy (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Political Economy (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Politics (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Socio-legal Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Sociology (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Spanish and Latin American Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Theatre and Performance Studies (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Visual Arts (Arts major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts and Social Sciences",
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/arts/course-resolutions.html",
+      "source_key": "arts-major-2027"
+    },
+    {
+      "name": "Accounting, Governance and Regulation (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/accounting-governance-regulation.html",
+      "source_key": "table-s-major-24"
+    },
+    {
+      "name": "Banking (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/banking.html",
+      "source_key": "table-s-major-35"
+    },
+    {
+      "name": "Business Analytics (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/business-analytics.html",
+      "source_key": "table-s-major-38"
+    },
+    {
+      "name": "Business Law (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/business-law.html",
+      "source_key": "table-s-major-39"
+    },
+    {
+      "name": "Computer Systems (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/computer-systems.html",
+      "source_key": "table-s-major-43"
+    },
+    {
+      "name": "Design (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/design.html",
+      "source_key": "table-s-major-47"
+    },
+    {
+      "name": "Digital Business (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/digital-business.html",
+      "source_key": "table-s-major-48"
+    },
+    {
+      "name": "Digital Music (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/digital-music.html",
+      "source_key": "table-s-major-50"
+    },
+    {
+      "name": "Disability and Participation (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/disability-participation.html",
+      "source_key": "table-s-major-51"
+    },
+    {
+      "name": "Finance (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/finance.html",
+      "source_key": "table-s-major-64"
+    },
+    {
+      "name": "Global Business (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/global-business.html",
+      "source_key": "table-s-major-74"
+    },
+    {
+      "name": "Hearing, Speech and Communication (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/hearing-speech-communication.html",
+      "source_key": "table-s-major-76"
+    },
+    {
+      "name": "High Performance in Sport (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/high-performance-sport.html",
+      "source_key": "table-s-major-78"
+    },
+    {
+      "name": "Human Resource Management and Employment Relations (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/human-resource-management-employment-relations.html",
+      "source_key": "table-s-major-81"
+    },
+    {
+      "name": "Innovation and Entrepreneurship (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/innovation-entrepreneurship.html",
+      "source_key": "table-s-major-87"
+    },
+    {
+      "name": "Management and Leadership (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/management-leadership.html",
+      "source_key": "table-s-major-96"
+    },
+    {
+      "name": "Marketing (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/marketing.html",
+      "source_key": "table-s-major-98"
+    },
+    {
+      "name": "Physical Activity and Health (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/physical-activity-health.html",
+      "source_key": "table-s-major-110"
+    },
+    {
+      "name": "Project Management (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/project-management.html",
+      "source_key": "table-s-major-116"
+    },
+    {
+      "name": "Urban Studies (Table S major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sydney.edu.au/handbooks/2027/interdisciplinary-studies/table-s/subject-areas/urban-studies.html",
+      "source_key": "table-s-major-128"
+    }
+  ]
+}

@@ -10,13 +10,73 @@
       "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
       "coverage": "partial",
       "note": "Named Harvard Chan merit/need-based scholarship programme and other named Harvard grants/fellowships on its official aid page; school-wide categories do not enumerate every donor fund."
+    },
+    {
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "coverage": "partial",
+      "note": "Current official public GSAS page read in official web snapshot, including 2027–2028 competition and detailed eligibility. Retained one combined Merit and Beeuwkes award heading, and the five distinct explicitly listed traveling fellowships; short-form aliases not repeated. Knox outbound and Lurcy explicitly require US citizenship. These are existing-student research awards, not incoming-degree scholarships."
+    },
+    {
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "coverage": "partial",
+      "note": "Official GSAS public research-centre fellowship list read in web snapshot. Retained explicitly named fellowships and grants. Excluded provider-only Harvard Deutscher Akademischer Austausch Dienst and generic centre links. Combined listings remain one published record rather than inferred independent award counts."
+    },
+    {
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "coverage": "partial",
+      "note": "Official public GSAS summer-fellowship list read in web snapshot. Retained named institutional research/language grants and the two GSAS summer fellowships. Combined Weatherhead grant listing preserved, not split into invented award names. Current eligibility and centre-specific terms vary."
+    },
+    {
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/jens-aubrey-westengard-fund",
+      "coverage": "partial",
+      "note": "Official public award page explicitly describes the named fund as a research-travel/summer-programme award, typically up to $800, for GSAS PhD students. Retained because actual award purpose, amount and application are verified; not merely a donor fund name. Page retains Summer 2026 terms."
+    },
+    {
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "coverage": "partial",
+      "note": "Official public current GSAS dissertation completion page read in web snapshot, with February2027 deadline. Named Harvard-centre and two external fellowship examples retained; generic CARAT database and policy links excluded. Weatherhead Canada award already in summer list not repeated."
+    },
+    {
+      "url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "coverage": "partial",
+      "note": "Official Harvard URAF public programme page explicitly identifies four separate named one-year Cambridge scholarships for graduating Harvard College seniors of any citizenship. Umbrella Harvard-Cambridge name not added as a fifth award. For this cycle, the application deadline was noon Eastern time on 23 November 2026."
+    },
+    {
+      "url": "https://www.gsd.harvard.edu/resources/applying-for-restricted-scholarships/",
+      "coverage": "partial",
+      "note": "Official GSD public page explicitly names Lehman, Starr and Thayer Scholarships as restricted scholarships awarded by GSD staff/faculty. General restricted-scholarship umbrella not added as an award."
+    },
+    {
+      "url": "https://scholarships.harvard.edu/",
+      "coverage": "blocked",
+      "note": "CGS main website returned502 in web open and failed the ordinary public HTTPS request with a proxy/remote-disconnection error. GSAS and GSD institutional pages independently verify the retained named schemes; the CGS restricted/international catalogues were not exhaustively enumerated. Direct requests to GSAS pages returned403 while the official public web snapshots were readable. No bypass attempted."
     }
   ],
   "awards": [
     {
+      "title": "American Association of University Women Dissertation Fellowship",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
       "title": "American Service Fellowship",
       "url": "https://www.hks.harvard.edu/american-service-fellowship",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Asia Center Conference Attendance Grants for Students",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Asia Center Graduate Summer Language Grant",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Asia Center Graduate Summer Research Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
     },
     {
       "title": "Belfer Young Leaders Fellowship",
@@ -24,9 +84,79 @@
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
     },
     {
+      "title": "Center for African Studies Summer Grants for Graduate Students",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Center for American Political Studies Graduate Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
+      "title": "Center for European Studies Dissertation Research Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
+      "title": "Center for European Study Dissertation Completion Fellowship",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
+      "title": "Center for Jewish Studies Summer Study and Research Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Charles Warren Center for American Studies Term-Time Research and Travel Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
+      "title": "Charles Warren Center for Studies in American History Dissertation Completion Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
+      "title": "Charles Warren Center for Studies in American History Summer Travel Grant",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Charlotte W. Newcombe Fellowship",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
       "title": "Commonwealth Fund Fellowship",
       "url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/",
       "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
+    },
+    {
+      "title": "David Rockefeller Center for Latin American Studies Summer Research Travel Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "David Rockefeller Center for Latin American Studies Travel Grant",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
+      "title": "Davis Center for Russian and Eurasian Studies Dissertation Completion Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
+      "title": "Davis Center for Russian and Eurasian Studies Graduate Research and Travel Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Dissertation Completion Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
     },
     {
       "title": "Donald Hopkins Predoctoral Scholars Program",
@@ -39,6 +169,11 @@
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
     },
     {
+      "title": "Edmond J. Safra Graduate Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
       "title": "Emirates Leadership Initiative Fellowship",
       "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/emirates-leadership-initiative-fellowship",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
@@ -47,6 +182,21 @@
       "title": "Equity Fellowship",
       "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/equity-fellowship",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Fairbank Center Desmond and Whitney Shum Fellowship and Term-Time Travel Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
+      "title": "Fairbank Center Summer Chinese Language Grants for Graduate Students",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Fairbank Center Summer Research Grants for Graduate Students",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
     },
     {
       "title": "Fisher-Kistefos Norwegian Graduate Public Service Fellowship",
@@ -64,6 +214,17 @@
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
     },
     {
+      "title": "Frank Knox Memorial Traveling Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "Frederick Sheldon Traveling Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships"
+    },
+    {
       "title": "George Fellowship",
       "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/george-leadership-fellowship",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
@@ -72,6 +233,17 @@
       "title": "Gleitsman Leadership Fellowship",
       "url": "https://www.hks.harvard.edu/centers/cpl/for-students/fellowships/gleitsman-leadership-fellowship",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Gov. William Shirley Scholarship",
+      "url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "source_url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "closes_on": "2026-11-23"
+    },
+    {
+      "title": "Graduate Society Summer Predissertation Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
     },
     {
       "title": "Harvard Chan Merit and Need-Based Scholarships",
@@ -89,9 +261,19 @@
       "source_url": "https://hsph.harvard.edu/tuition-and-financial-aid/types-of-financial-aid/"
     },
     {
+      "title": "Harvard Ukrainian Research Institute Graduate Research Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
       "title": "Idan and Batia Ofer Graduate Fellowship for Leaders from Israel and Palestine",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Jens Aubrey Westengard Fund",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/jens-aubrey-westengard-fund",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/jens-aubrey-westengard-fund"
     },
     {
       "title": "Jerome H. Grossman, M.D. Graduate Fellowship",
@@ -104,6 +286,17 @@
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
     },
     {
+      "title": "John Eliot Scholarship",
+      "url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "source_url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "closes_on": "2026-11-23"
+    },
+    {
+      "title": "John H. Coatsworth Latin American History Fellowship",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
       "title": "Kennedy Fellowships and Presidential Scholarships",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
@@ -114,6 +307,49 @@
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
     },
     {
+      "title": "Korea Institute Graduate Summer Research Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Korea Institute Summer Language Study Grants for Graduate Students",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Lee Whittinghill Samuelson Traveling Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships"
+    },
+    {
+      "title": "Lehman Scholarships",
+      "url": "https://www.gsd.harvard.edu/resources/applying-for-restricted-scholarships/",
+      "source_url": "https://www.gsd.harvard.edu/resources/applying-for-restricted-scholarships/"
+    },
+    {
+      "title": "Lionel de Jersey Harvard Scholarship",
+      "url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "source_url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "closes_on": "2026-11-23"
+    },
+    {
+      "title": "Lt. Charles H. Fiske III Scholarship",
+      "url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "source_url": "https://uraf.harvard.edu/harvard-cambridge-scholarship",
+      "closes_on": "2026-11-23"
+    },
+    {
+      "title": "Lurcy Traveling Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "Mahindra Humanities Center Mellon Interdisciplinary Dissertation Completion Fellowship",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
       "title": "Margaret Traub and Phyllis Dicker LGBT+ Graduate Fellowship",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
@@ -122,6 +358,11 @@
       "title": "McLaughlin Fellowship",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Merit and Beeuwkes Awards",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships"
     },
     {
       "title": "Middle East-North Africa Fellowship",
@@ -164,6 +405,11 @@
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
     },
     {
+      "title": "Radcliffe Dissertation Completion Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
       "title": "Rappaport Institute for Greater Boston - Jerome L. Rappaport Boston Urban Fellowship",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
@@ -172,6 +418,21 @@
       "title": "Rausing Public Service Fellowship for Barbados",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Reischauer Institute Summer Language Study Grants for Graduate Students",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Reischauer Institute Summer Research Grants for Graduate Students",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Reischauer Institute Supplementary Research Grant",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
     },
     {
       "title": "Roy and Lila Ash Fellowship in Democracy",
@@ -189,6 +450,41 @@
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
     },
     {
+      "title": "Sinclair Kennedy Traveling Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/internal-research-fellowships"
+    },
+    {
+      "title": "Starr Scholarships",
+      "url": "https://www.gsd.harvard.edu/resources/applying-for-restricted-scholarships/",
+      "source_url": "https://www.gsd.harvard.edu/resources/applying-for-restricted-scholarships/"
+    },
+    {
+      "title": "Summer School Tuition Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Thayer Scholarships",
+      "url": "https://www.gsd.harvard.edu/resources/applying-for-restricted-scholarships/",
+      "source_url": "https://www.gsd.harvard.edu/resources/applying-for-restricted-scholarships/"
+    },
+    {
+      "title": "The Augustus Clifford Tower Fellowship, The French Government Fellowship for The Ecole Normale Supérieure, and The Harvard French Exchange Program for the Institut d’Etudes Politiques (Sciences-Po)",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
+      "title": "The Jorge Paulo Lemann Fellowships for Dissertation Research in Brazil",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/fellowships-harvard-research-centers"
+    },
+    {
+      "title": "The Lakshmi Mittal and Family South Asia Institute Summer Research Grant",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
       "title": "Ukraine Graduate Fellowship",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
@@ -202,6 +498,21 @@
       "title": "Victor Canghai Ji Family Graduate Fellowship",
       "url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "Weatherhead Center for International Affairs Canada Program Dissertation Research and Writing Fellowships",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
+    },
+    {
+      "title": "Weatherhead Center for International Affairs Dissertation-Writing Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/dissertation-completion-fellowships"
+    },
+    {
+      "title": "Weatherhead Center for International Affairs Pre-dissertation, Mid-dissertation, and Language-Study Grants",
+      "url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships",
+      "source_url": "https://gsas.harvard.edu/academics/fellowships/internal-fellowships/summer-fellowships"
     },
     {
       "title": "William A. Starr Innovations Fellowship",

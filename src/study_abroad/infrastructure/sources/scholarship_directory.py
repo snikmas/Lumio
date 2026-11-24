@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import HttpUrl, model_validator
+from pydantic import Field, HttpUrl, model_validator
 
 from study_abroad.domain.discovery import UniversityProfile
 from study_abroad.domain.models import DomainModel, NonEmptyText
@@ -39,7 +39,11 @@ class ScholarshipSource(DomainModel):
 
 
 class ListedScholarship(DomainModel):
-    applicant_scope: Literal["domestic_only"] | None = None
+    applicant_scope: Literal["domestic_only", "uk_home_fee_status"] | None = None
+    not_expected_for_new_entrants_in: str | None = Field(
+        default=None, pattern=r"^[0-9]{4}/[0-9]{2}$"
+    )
+    closes_on: date | None = None
     title: NonEmptyText
     url: HttpUrl
     source_url: HttpUrl

@@ -10,13 +10,150 @@
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/",
       "coverage": "partial",
       "note": "Named centrally linked master’s bursary/scholarship and alumni discount; university undergraduate and research coverage remains incomplete."
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/funding/",
+      "coverage": "partial",
+      "note": "All award cards on this page reviewed; four pages contain 35 total catalogue entries. Existing loyalty discount/Masters Bursary/MusM alias excluded from supplement. Digital device scheme and generic SALC/Sports headings excluded conservatively. Does not exhaust separate school/PGR funding directories; listed academic years vary. All 35 cards across all four pages audited for fee status and definitive dates. uk_home_fee_status means published Home (UK) tuition classification, not citizenship, residency or visa inference. Article 26 explicitly allows Home (UK) and International; no restrictive flag assigned. Opening dates and undated closure notices are not closing dates. Sports Scholarships is a named university scheme distinct from TASS and retained after card text review."
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "coverage": "partial",
+      "note": "All award cards on this page reviewed; four pages contain 35 total catalogue entries. Existing loyalty discount/Masters Bursary/MusM alias excluded from supplement. Digital device scheme and generic SALC/Sports headings excluded conservatively. Does not exhaust separate school/PGR funding directories; listed academic years vary. All 35 cards across all four pages audited for fee status and definitive dates. uk_home_fee_status means published Home (UK) tuition classification, not citizenship, residency or visa inference. Article 26 explicitly allows Home (UK) and International; no restrictive flag assigned. Opening dates and undated closure notices are not closing dates. Sports Scholarships is a named university scheme distinct from TASS and retained after card text review."
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "coverage": "partial",
+      "note": "All award cards on this page reviewed; four pages contain 35 total catalogue entries. Existing loyalty discount/Masters Bursary/MusM alias excluded from supplement. Digital device scheme and generic SALC/Sports headings excluded conservatively. Does not exhaust separate school/PGR funding directories; listed academic years vary. All 35 cards across all four pages audited for fee status and definitive dates. uk_home_fee_status means published Home (UK) tuition classification, not citizenship, residency or visa inference. Article 26 explicitly allows Home (UK) and International; no restrictive flag assigned. Opening dates and undated closure notices are not closing dates. Sports Scholarships is a named university scheme distinct from TASS and retained after card text review."
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/funding/?page=4",
+      "coverage": "partial",
+      "note": "All award cards on this page reviewed; four pages contain 35 total catalogue entries. Existing loyalty discount/Masters Bursary/MusM alias excluded from supplement. Digital device scheme and generic SALC/Sports headings excluded conservatively. Does not exhaust separate school/PGR funding directories; listed academic years vary. All 35 cards across all four pages audited for fee status and definitive dates. uk_home_fee_status means published Home (UK) tuition classification, not citizenship, residency or visa inference. Article 26 explicitly allows Home (UK) and International; no restrictive flag assigned. Opening dates and undated closure notices are not closing dates. Sports Scholarships is a named university scheme distinct from TASS and retained after card text review."
+    },
+    {
+      "url": "https://www.humanities.manchester.ac.uk/study/undergraduate/humanities-scholarships-and-funding/",
+      "coverage": "partial",
+      "note": "Full undergraduate faculty funding table reviewed. Named scholarships/support fund included; school names, generic support and existing card aliases excluded. Links often point to a school funding table rather than an individual award page."
+    },
+    {
+      "url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/",
+      "coverage": "partial",
+      "note": "Full separately published faculty taught-masters funding table reviewed. Explicitly named programme awards retained, including older names still listed; current HCRI/ALC pages omit some such entries, so availability is unconfirmed. Equity/Masters Bursary/Alumni discount aliases and generic funding links excluded. External award providers use university evidence URL as detail fallback."
+    },
+    {
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "coverage": "partial",
+      "note": "Full current ALC fees/funding page reviewed. SALC Masters awards explicitly TBC for 2027. MusM performance Home bursary is a baseline alias; ordinary MusM part-fee bursaries separately named. Generic subject headings, loans and older faculty table aliases not expanded. Classics part-fee heading and older Heywood/Victoria name collapsed into Victoria, Heywood and Fraser MA Scholarship after prose confirmed the identity. Definitive 3 July 2026 deadline recorded there; MusM 4 July has no explicit year and not normalised."
+    },
+    {
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/",
+      "coverage": "partial",
+      "note": "All current 2027 full-list award cards reviewed. Distinct named funded programmes included; Japanese Studies generic card omitted in favour of named Daiwa/Sasakawa awards; Music card explicitly names Harry Clough Bursary. Some schemes restrict applicant background or fee status. Does not exhaust every department project advert."
+    },
+    {
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/targeted-studentships/",
+      "coverage": "partial",
+      "note": "Both targeted EDI studentship cards reviewed; Stuart Hall alias already represented by current Humanities award list. SERE named scheme included as listed, not a category heading."
+    },
+    {
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/",
+      "coverage": "partial",
+      "note": "All named funding-scheme cards on full FSE funding index reviewed. Categories (dual/joint awards, doctoral training, project search) excluded; common CSC/PDS/PhD by Enterprise scheme aliases already represented by Humanities current listings. School/heritage/teaching/STFC/HDP programmes retained as explicitly named awards."
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/postgraduate-research/funding/opportunities/results/",
+      "coverage": "partial",
+      "note": "Full 15-result central PGR table reviewed. Generic faculty categories, organisations and historical project ads omitted; current CSC/PDS alternatives collected from 2027 faculty indexes. Indonesia BUDI remains explicitly listed; no current-entry availability inferred. The table also retains historical 2022/23 EPSRC AMBS advertisement not counted as a fresh current scheme."
     }
   ],
   "awards": [
     {
+      "title": "1+3 ESRC North West Social Science Doctoral Training Partnership (NWSSDTP) studentships 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/1-3-esrc-nwssdtp/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Accommodation Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=accommodation-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Accounting and Finance Masters Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=accounting-and-finance-masters-programme-scholarships",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "AHRC Doctoral Landscape award 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/ahrclandscapeaward/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Alliance Manchester Business School 1+4 home scholarship 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/ambs-1-4-home-studentships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Alliance Manchester Business School PhD studentship 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/ambs-phd-studentship/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Art History postgraduate research bursary 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/art-history-pgr-bursary/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Article 26 Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=the-article-26-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "closes_on": "2026-06-26"
+    },
+    {
+      "title": "Arts, Languages and Cultures Master's Scholarships",
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "source_url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/"
+    },
+    {
+      "title": "BA (Hons) Architecture Foundation Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=ba-hons-architecture-foundation-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Beatrice Shilling Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=beatrice-shilling-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "BNY Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=bny-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
       "title": "British Chevening Scholarship",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000012&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "BSc (Hons) Business Accounting Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=bsc-hons-business-accounting-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "BSc (Hons) Business Accounting Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=bsc-hons-business-accounting-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/"
+    },
+    {
+      "title": "China Scholarship Council - The University of Manchester (CSC-UoM) joint scholarship programme 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/university-of-manchester-joint-award-china-scholarship-council/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
     },
     {
       "title": "Commonwealth Scholarships and Fellowships Plan (CSFP) General Scholarship",
@@ -29,9 +166,51 @@
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
     },
     {
+      "title": "Cost of Living Support Fund",
+      "url": "https://www.studentsupport.manchester.ac.uk/finances/funding-opportunities/all/living-cost-support-fund/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/undergraduate/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Cowrie Foundation Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=the-cowrie-foundation-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Department of Physics and Astronomy STFC Studentship",
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/department-of-physics-and-astronomy-stfc-studentship/",
+      "source_url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/"
+    },
+    {
+      "title": "Economics - (SoSS) PhD studentship 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/economics-phd-studentship/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Elizabeth Moley Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=the-elizabeth-moley-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Elsie Farrar PhD Studentships – 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/elsie-farrar-studentships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Enhancing Racial Equality (SERE) Studentship",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/sere-scholarship/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/targeted-studentships/"
+    },
+    {
       "title": "Equity and Merit Scholarships",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/equity-merit-scholarships/",
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+    },
+    {
+      "title": "ESRC North West Social Science Doctoral Training Partnership (NWSSDTP) PhD studentships 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/esrc-nwssdtp/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
     },
     {
       "title": "Faculty of Humanities Integrated PhD Funding 2027",
@@ -39,9 +218,31 @@
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
     },
     {
+      "title": "Faculty of Science and Engineering Africa Futures Doctoral Scholar Awards",
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/africa-futures-doctoral-scholar-awards/",
+      "source_url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/"
+    },
+    {
+      "title": "Faculty of Science and Engineering Black Heritage Scholarship",
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/faculty-of-science-and-engineering-black-heritage-scholarship/",
+      "source_url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/"
+    },
+    {
+      "title": "Foundation Year Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=foundation-year-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
       "title": "Global Futures Scholarship",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000507&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Grainger Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=grainger-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
     },
     {
       "title": "GREAT Scholarship",
@@ -49,19 +250,134 @@
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
     },
     {
+      "title": "Harry Clough Bursary 2027",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/music-pgr-bursaries/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "HCRI - Elys Roberts Scholarship - Global Health",
+      "url": "https://www.hcri.manchester.ac.uk/study/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "HCRI - HCRI Bursary for Red Cross Red Crescent Members - PGCert Global Health",
+      "url": "https://www.hcri.manchester.ac.uk/study/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "HCRI - HCRI Postgraduate Bursary (Volunteering Theme)",
+      "url": "https://www.hcri.manchester.ac.uk/study/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Heilbronn Doctoral Partnership (HDP) Studentship",
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/heilbronn-doctoral-partnership-studentship/",
+      "source_url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/"
+    },
+    {
+      "title": "Humanitarianism and Conflict Response PhD studentships 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/hcr-studentships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Humanities Undergraduate Scholarship",
+      "url": "https://www.manchester.ac.uk/study/undergraduate/humanities-campaigns/scholarships",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/undergraduate/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Indonesia BUDI Scholarship Programme",
+      "url": "https://www.manchester.ac.uk/study/postgraduate-research/funding/opportunities/display/?id=00000313&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
+      "source_url": "https://www.manchester.ac.uk/study/postgraduate-research/funding/opportunities/results/"
+    },
+    {
+      "title": "International Stellar Scholarships",
+      "url": "https://www.alliancembs.manchester.ac.uk/study/undergraduate/fees-and-scholarships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/undergraduate/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Laura Nuttall Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=laura-nuttall-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Lemn Sissay Law Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=lemn-sissay-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "MA Modern Languages and Cultures Bursary",
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
       "title": "Manchester Alumni Loyalty Discount",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/manchester-alumni-loyalty-discount/",
-      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "closes_on": "2027-08-31"
+    },
+    {
+      "title": "Manchester Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=manchester-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Manchester Humanities International Excellence Scholarship",
+      "url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/manchester-humanities-international-excellence-scholarship/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
     },
     {
       "title": "Manchester Master's Bursary",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/masters-bursary/",
-      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Manchester School of Architecture (MSA) Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=manchester-school-of-architecture-msa-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "MAP Accommodation Bursary - Ashburne Hall",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=map-accommodation-bursary-ashburne-hall",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=2",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "MAP Accommodation Bursary - Hulme Hall & Burkhardt House",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=map-accommodation-bursary-hulme-hall-and-burkhardt-house",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Michael Bates Outreach Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=the-michael-bates-outreach-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Modern Languages and Cultures - Daiwa Scholarships in Japanese Studies",
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Modern Languages and Cultures - Great Britain Sasakawa Foundation Studentships",
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "MusM part-fee bursaries",
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "source_url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/"
     },
     {
       "title": "MusM Performance Studies Home Part-Fee Bursary",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000495&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
-      "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status"
     },
     {
       "title": "North American Foundation Awards for Postgraduate Study at the University of Manchester (NAFUM) Master's Scholarship",
@@ -69,9 +385,100 @@
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
     },
     {
+      "title": "PhD by Enterprise 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/phd-by-enterprise/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Placement Year Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=placement-year-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Politics - Future of the Academy PhD studentship 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/politics-future-of-the-academy-phd-studentship/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "President's Doctoral Scholar award (2027)",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/presidents-doctoral-scholar-award/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Queer and Trans Healthcare and Creativity studentships – 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/queerandtranshealthcareandcreativitystudentships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Religions and Theology - Bishop Lee MA Tuition Fees Bursary (Biblical Studies)",
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Religions and Theology - Chadwick MA Tuition Fees Bursary (Theology, Philosophy, Ethics)",
+      "url": "https://www.alc.manchester.ac.uk/study/masters/fees-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Santander Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=santander-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status",
+      "closes_on": "2027-02-11"
+    },
+    {
+      "title": "School of Engineering Scholarship (SoE)",
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/school-of-engineering-scholarship/",
+      "source_url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/"
+    },
+    {
+      "title": "School of Environment, Education and Development postgraduate research studentships 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/seed-pgr-studentships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "School of Natural Sciences Scholarship (SoNS)",
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/school-of-natural-sciences-scholarship/",
+      "source_url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/"
+    },
+    {
+      "title": "School of Social Sciences PhD studentships 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/soss-phd-studentships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Science and Engineering Excellence Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=science-and-engineering-excellence-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Social Responsibility Scholarships",
+      "url": "https://www.alliancembs.manchester.ac.uk/study/undergraduate/fees-and-scholarships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/undergraduate/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Sports Scholarships",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=sports-scholarships",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "closes_on": "2027-03-01"
+    },
+    {
       "title": "Spärck AI Scholarship",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/sparck-ai-scholarship/",
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/"
+    },
+    {
+      "title": "Stuart Hall Foundation PhD studentship (School of Social Sciences) 2027 entry",
+      "url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/stuart-hall-foundation-phd-studentship/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/postgraduate-research/funding/list-of-awards/"
+    },
+    {
+      "title": "Study Abroad Bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=study-abroad-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status"
     },
     {
       "title": "Talented Athlete Scholarship Scheme (TASS)",
@@ -79,9 +486,71 @@
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
     },
     {
+      "title": "Teaching Associate Scholarship",
+      "url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/teaching-associate-scholarship/",
+      "source_url": "https://www.se.manchester.ac.uk/study/postgraduate-research/fees-and-funding/search-for-funding/"
+    },
+    {
+      "title": "Ted and Pat Smith Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=the-ted-and-pat-smith-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=3",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "The Carbon Reduction Scholarship",
+      "url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/carbon-reduction-scholarship/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "The Geospatial Scholarship Fund",
+      "url": "https://www.seed.manchester.ac.uk/geography/study/funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "The Graham McKenna-Mayes Scholarship",
+      "url": "https://www.socialsciences.manchester.ac.uk/connect/making-a-difference/equality-and-diversity-inclusion/support-and-bursaries-for-students/gmmf/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/undergraduate/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "The Wellcome Trust Master's Studentships in Humanities and Social Science",
+      "url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/",
+      "source_url": "https://www.humanities.manchester.ac.uk/study/masters/humanities-scholarships-and-funding/"
+    },
+    {
+      "title": "Undergraduate Access Scholarship - Care Experienced and Estranged Students",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=undergraduate-access-scholarship-care-experienced-and-estranged-students",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=4",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Undergraduate Access Scholarship - Manchester Access Programme Graduates",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=undergraduate-access-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=4",
+      "applicant_scope": "uk_home_fee_status"
+    },
+    {
+      "title": "Unexpected Financial Needs Fund",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=unexpected-financial-needs-fund",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=4",
+      "closes_on": "2027-08-31"
+    },
+    {
+      "title": "Victoria, Heywood and Fraser MA Scholarship",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=victoria-heywood-and-fraser-ma-scholarship",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=4",
+      "applicant_scope": "uk_home_fee_status",
+      "closes_on": "2026-07-03"
+    },
+    {
       "title": "Women in STEM Scholarships",
       "url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000508&offset=0&sort=name&sortdir=ascending&subjectArea=&nationality=&submit=",
       "source_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/results/"
+    },
+    {
+      "title": "Work experience bursary",
+      "url": "https://www.manchester.ac.uk/study/funding/?award=work-experience-bursary",
+      "source_url": "https://www.manchester.ac.uk/study/funding/?page=4",
+      "closes_on": "2027-06-30"
     }
   ],
   "checked_on": "2026-11-24"

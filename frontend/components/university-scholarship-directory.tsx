@@ -9,7 +9,14 @@ import styles from './university-programme-directory.module.css'
 type Directory = {
   checked_on: string | null
   sources: {url: string; coverage: 'partial' | 'complete' | 'blocked'; note: string}[]
-  awards: {title: string; url: string; source_url: string; applicant_scope?: 'domestic_only' | null}[]
+  awards: {
+    title: string
+    url: string
+    source_url: string
+    applicant_scope?: 'domestic_only' | 'uk_home_fee_status' | null
+    not_expected_for_new_entrants_in?: string | null
+    closes_on?: string | null
+  }[]
 }
 const coverage = localizedLabels({partial: '部分收录', complete: '已收齐此来源所列奖项', blocked: '未能完整读取'})
 const pageSize = 25
@@ -43,6 +50,9 @@ export function UniversityScholarshipDirectory({universityId}: {universityId: st
         <ul>{matches.slice(0, limit).map(award => <li key={award.url + ' ' + award.title}>
           <a href={award.url} target="_blank" rel="noreferrer">{award.title}</a>
           {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
+          {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
+          {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
+          {award.closes_on && <p>{t('申请截止日期为 {0}。', award.closes_on)}</p>}
           {award.source_url !== award.url && <p><a href={award.source_url} target="_blank" rel="noreferrer">{t('查看收录来源')}</a></p>}
         </li>)}</ul>
         {limit < matches.length && <button className="outline-button" onClick={() => setLimit(limit + pageSize)}>{t('显示更多奖学金')}</button>}

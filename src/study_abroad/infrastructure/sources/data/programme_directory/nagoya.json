@@ -73,6 +73,33 @@
       "coverage": "linked",
       "scope": "Includes Asian Satellite Campuses Institute and joint PhD routes. Check the programme pages for current country, partnership and intake restrictions.",
       "audience": "international"
+    },
+    {
+      "key": "general-graduate-rules-2025",
+      "label": "Graduate School General Rules — final appended capacity table (revised 4 February 2025)",
+      "url": "https://en.nagoya-u.ac.jp/wp-content/uploads/2026/03/N_1_59_R3_graduate-school-general-rules_rev20250204.pdf",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All named graduate department/programme places with positive master’s, doctoral or professional-degree capacity in the final appended table of this regulatory edition. Names identify the published department or programme, not an invented award title. The English and Japanese final table distinguishes master’s, doctoral/medical-doctoral and professional programmes; totals and historical transitional tables are excluded. This is the February 2025 rules edition and does not establish an 2027 academic-year intake, current application deadline, teaching language or international eligibility. The PDF remains readable through the public search cache, but direct URL and alternate university URL returned HTTP 404 and screenshot cache was unavailable on checking. Each entry links to the university’s graduate school directory for current programme and admission information. For Humanities the precise Japanese department title 人文学専攻 is retained because the parallel English table calls it Faculty of Humanities, which could be mistaken for a separate faculty-level application option.",
+      "audience": "general"
+    },
+    {
+      "key": "engineering-general-departments",
+      "label": "School of Engineering — general undergraduate departments",
+      "url": "https://www.engg.nagoya-u.ac.jp/dept/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All seven undergraduate departments in the current bilingual School of Engineering department table. These general academic departments do not imply availability in the separate 2027 academic-year privately financed international undergraduate selection, which explicitly has no Engineering intake. Current teaching language and applicant eligibility are not inferred from the page language. Graduate department names on the same page corroborate the rules table.",
+      "audience": "general"
+    },
+    {
+      "key": "asci-transnational-doctoral",
+      "label": "ASCI — Transnational Doctoral Programs for Leading Professionals in Asian Countries",
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Seven graduate-school routes in the officially published Degrees Offered through the ASCI Program table, with exact fields and degree titles retained. Restricted route primarily for professionals working in government or academic institutions in selected Asian countries who already hold a master’s degree; candidates continue their careers in their home countries with remote supervision and short Japan visits. The page reports six satellite campuses as of 2024: Vietnam, Cambodia, Mongolia, Uzbekistan, Laos and Philippines, with different school/field combinations by campus. Past enrolments from other countries do not establish present eligibility. Education, Law, Engineering, Bioagricultural Sciences, International Development and Environmental Studies routes are three years; Medicine is four years. No ordinary unrestricted international or domestic intake is inferred. Published Science degree spelling is Sience.",
+      "audience": "international"
     }
   ],
   "programmes": [
@@ -705,6 +732,854 @@
       ],
       "url": "https://www.med.nagoya-u.ac.jp/medical_E/laboratory/basic-med/social-science/ylp/",
       "source_key": "other-english-graduate"
+    },
+    {
+      "name": "人文学専攻",
+      "level": "master",
+      "unit": "Graduate School of Humanities",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "人文学専攻",
+      "level": "phd",
+      "unit": "Graduate School of Humanities",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Educational Sciences",
+      "level": "master",
+      "unit": "Graduate School of Education and Human Development",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Educational Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Education and Human Development",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Psychology and Human Developmental Sciences",
+      "level": "master",
+      "unit": "Graduate School of Education and Human Development",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Psychology and Human Developmental Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Education and Human Development",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Combined Law and Political Science",
+      "level": "master",
+      "unit": "Graduate School of Law",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Combined Law and Political Science",
+      "level": "phd",
+      "unit": "Graduate School of Law",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "JD Program for Legal Practice",
+      "level": "other",
+      "unit": "Graduate School of Law",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Socio-Economic System",
+      "level": "master",
+      "unit": "Graduate School of Economics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Socio-Economic System",
+      "level": "phd",
+      "unit": "Graduate School of Economics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Industrial Administration",
+      "level": "master",
+      "unit": "Graduate School of Economics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Industrial Administration",
+      "level": "phd",
+      "unit": "Graduate School of Economics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Mathematical Informatics",
+      "level": "master",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Mathematical Informatics",
+      "level": "phd",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Complex Systems Science",
+      "level": "master",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Complex Systems Science",
+      "level": "phd",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Social Informatics",
+      "level": "master",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Social Informatics",
+      "level": "phd",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Cognitive and Psychological Sciences",
+      "level": "master",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Cognitive and Psychological Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Computing and Software Systems",
+      "level": "master",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Computing and Software Systems",
+      "level": "phd",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Intelligent Systems",
+      "level": "master",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Intelligent Systems",
+      "level": "phd",
+      "unit": "Graduate School of Informatics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Division of Natural Science",
+      "level": "master",
+      "unit": "Graduate School of Science",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Division of Natural Science",
+      "level": "phd",
+      "unit": "Graduate School of Science",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "International Collaborative Program in Science between the University of Edinburgh and Nagoya University",
+      "level": "phd",
+      "unit": "Graduate School of Science",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Medical Science",
+      "level": "master",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Integrated Medicine",
+      "level": "phd",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "International Collaborative Program in Comprehensive Medical Science between Nagoya University and University of Adelaide",
+      "level": "phd",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "International Collaborative Program in Comprehensive Medical Science between Nagoya University and Lund University",
+      "level": "phd",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "International Collaborative Program in Integrated Medicine between Nagoya University and University of Freiburg",
+      "level": "phd",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Integrated Health Sciences",
+      "level": "master",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Integrated Health Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Molecular and Macromolecular Chemistry",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Molecular and Macromolecular Chemistry",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Chemistry",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Chemistry",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Biomolecular Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Biomolecular Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Applied Physics",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Applied Physics",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Physics",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Physics",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Design Innovation Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Design Innovation Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Process Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Materials Process Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Chemical Systems Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Chemical Systems Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Electrical Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Electrical Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Electronics",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Electronics",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Information and Communication Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Information and Communication Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Mechanical Systems Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Mechanical Systems Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Micro-Nano Mechanical Science and Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Micro-Nano Mechanical Science and Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Aerospace Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Aerospace Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Energy Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Energy Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Applied Energy",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Applied Energy",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Civil and Environmental Engineering",
+      "level": "master",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Civil and Environmental Engineering",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "International Collaborative Program in Sustainable Materials and Technology for Industries between Nagoya University and Chulalongkorn University",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Forest and Environmental Resources Sciences",
+      "level": "master",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Forest and Environmental Resources Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Plant Production Sciences",
+      "level": "master",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Plant Production Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Animal Sciences",
+      "level": "master",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Animal Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Applied Biosciences",
+      "level": "master",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Applied Biosciences",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "International Collaborative Program in Agricultural Sciences between Nagoya University and Kasetsart University",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "International Collaborative Program in Agricultural Sciences between Nagoya University and the University of Western Australia",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of International Development and Cooperation",
+      "level": "master",
+      "unit": "Graduate School of International Development",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of International Development and Cooperation",
+      "level": "phd",
+      "unit": "Graduate School of International Development",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Mathematics",
+      "level": "master",
+      "unit": "Graduate School of Mathematics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Mathematics",
+      "level": "phd",
+      "unit": "Graduate School of Mathematics",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Earth and Environmental Sciences",
+      "level": "master",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Earth and Environmental Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Environmental Engineering and Architecture",
+      "level": "master",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Environmental Engineering and Architecture",
+      "level": "phd",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Social and Human Environments",
+      "level": "master",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Social and Human Environments",
+      "level": "phd",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Basic Medicinal Sciences",
+      "level": "master",
+      "unit": "Graduate School of Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "Department of Basic Medicinal Sciences",
+      "level": "phd",
+      "unit": "Graduate School of Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "source_key": "general-graduate-rules-2025"
+    },
+    {
+      "name": "化学生命工学科",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.engg.nagoya-u.ac.jp/dept/",
+      "source_key": "engineering-general-departments"
+    },
+    {
+      "name": "物理工学科",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.engg.nagoya-u.ac.jp/dept/",
+      "source_key": "engineering-general-departments"
+    },
+    {
+      "name": "マテリアル工学科",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.material.nagoya-u.ac.jp/",
+      "source_key": "engineering-general-departments"
+    },
+    {
+      "name": "電気電子情報工学科",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.engg.nagoya-u.ac.jp/dept/",
+      "source_key": "engineering-general-departments"
+    },
+    {
+      "name": "機械・航空宇宙工学科",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.engg.nagoya-u.ac.jp/dept/",
+      "source_key": "engineering-general-departments"
+    },
+    {
+      "name": "エネルギー理工学科",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.engg.nagoya-u.ac.jp/dept/",
+      "source_key": "engineering-general-departments"
+    },
+    {
+      "name": "環境土木・建築学科",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [],
+      "url": "https://www.engg.nagoya-u.ac.jp/dept/u_civil.html",
+      "source_key": "engineering-general-departments"
+    },
+    {
+      "name": "Educational sciences, psychology and developmental sciences — Doctor of Philosophy (Education) / Doctor of Education / Doctor of Philosophy (Philosophy) (ASCI transnational doctoral route)",
+      "level": "phd",
+      "unit": "Graduate School of Education and Human Development",
+      "languages": [],
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "source_key": "asci-transnational-doctoral"
+    },
+    {
+      "name": "Legal institution design — Doctor of Laws (Comparative Law) (ASCI transnational doctoral route)",
+      "level": "phd",
+      "unit": "Graduate School of Law",
+      "languages": [],
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "source_key": "asci-transnational-doctoral"
+    },
+    {
+      "name": "Healthcare administration — Doctor of Philosophy (Medical Science) (ASCI transnational doctoral route)",
+      "level": "phd",
+      "unit": "Graduate School of Medicine",
+      "languages": [],
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "source_key": "asci-transnational-doctoral"
+    },
+    {
+      "name": "Civil and environmental engineering — Doctor of Engineering (ASCI transnational doctoral route)",
+      "level": "phd",
+      "unit": "Graduate School of Engineering",
+      "languages": [],
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "source_key": "asci-transnational-doctoral"
+    },
+    {
+      "name": "Agricultural sciences, life sciences, agricultural development — Doctor of Agricultural Science (ASCI transnational doctoral route)",
+      "level": "phd",
+      "unit": "Graduate School of Bioagricultural Sciences",
+      "languages": [],
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "source_key": "asci-transnational-doctoral"
+    },
+    {
+      "name": "Economic and social development — Doctor of Philosophy (International Development) (ASCI transnational doctoral route)",
+      "level": "phd",
+      "unit": "Graduate School of International Development",
+      "languages": [],
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "source_key": "asci-transnational-doctoral"
+    },
+    {
+      "name": "Earth and environmental sciences Environmental engineering and architecture Social and human environment — Doctor of Environmental Studies (Sience) / Doctor of Environmental Studies (Engineering/ Architecture) / Doctor of Environmental Studies (Economics/ Laws/ Sociology/ Geography) (ASCI transnational doctoral route)",
+      "level": "phd",
+      "unit": "Graduate School of Environmental Studies",
+      "languages": [],
+      "url": "https://asci.nagoya-u.ac.jp/about_asci/",
+      "source_key": "asci-transnational-doctoral"
     }
   ]
 }

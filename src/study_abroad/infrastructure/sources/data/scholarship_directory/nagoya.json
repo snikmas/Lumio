@@ -5,9 +5,124 @@
       "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
       "coverage": "partial",
       "note": "Named schemes published on the G30 financial-aid page, covering undergraduate and graduate awards. Separate self-funded-student private scholarship list and Japanese domestic awards may add entries; TA/RA jobs excluded."
+    },
+    {
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "coverage": "complete",
+      "note": "Japanese university fund page: all six individually named sponsor Encouragement Scholarships plus K.Suzuki and NU schemes; the umbrella Encouragement category is not counted as an extra award. Published 2026 conditions: ブラザー工業株式会社 エンカレッジメント奨学金: 学部4年; ２名; 募集対象：工学部（機械・航空宇宙工学科） 別途条件あり（希望者は、事前に問合せ窓口 （本ページ末尾参照）へメールにて連絡すること） / 株式会社トーエネック エンカレッジメント奨学金: 学部４年; ２名; 募集対象：工学部（電気電子情報工学科） 別途条件あり（希望者は、事前に問合せ窓口 （本ページ末尾参照）へメールにて連絡すること） / ブラザー工業株式会社 エンカレッジメント奨学金: 学部４年; 3名; 募集対象：工学部（機械・航空宇宙工学科） 別途条件あり（希望者は、事前に問合せ窓口 （本ページ末尾参照）へメールにて連絡すること） / ユナイテッド・セミコンダクター・ジャパン株式会社 エンカレッジメント奨学金: 学部４年; ２名; 募集対象：工学部（化学生命工学科、物理工学科、マテリアル工学科、電気電子情報工学科、 機械・航空宇宙工学科、エネルギー理学工学科） / 大谷製鉄株式会社 エンカレッジメント奨学金: 学部２年 学部３年; ２名; 募集対象：理学部・工学部のうち富山県出身 / スター精密株式会社 エンカレッジメント奨学金: 博士前期１年; ２名; 募集対象：工学研究科 （工作機械およびこれに関連するテーマで研究を行っている学生） 別途条件あり（希望者は、事前に問合せ窓口 （本ページ末尾参照）へメールにて連絡すること） / 一般財団法人UACJ軽やか財団 エンカレッジメント奨学金: 学部 2年～ 学部 4年; ２名; なし K.Suzuki: first-year Informatics/Science/Engineering students from outside Aichi/Gifu/Mie; financial need and strong academic record; JASSO grant application/award and other-award conditions apply. NU: second-year 日本人等学生; financial need, excellent academic record and no previous NU award. Domestic-only flag is based on that explicit NU eligibility, not Japanese page language. Public application periods shown are not assumed still open."
+    },
+    {
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "coverage": "partial",
+      "note": "Current public Nagoya outbound-study scholarship tables, with exact Japanese award/call names and published years retained. These support study outside Japan by current Nagoya students; they are not incoming-student scholarships. Named grant/fellowship calls only; loan-only schemes, generic foundation directories and non-award exchange visits excluded. Repeated rounds of the same scheme and four recurring university-recommendation aliases deduplicated. Domestic-only flags are applied only where the official award/call explicitly says 日本人. Annual calls include past deadlines and are not represented as currently open. The detailed recurring-scheme table reports: (公財)経団連国際教育交流財団 日本人大学院生奨学金: 4月; 学内締切：8月中旬 財団締切：9月中旬; 11月中旬; 年間350万円を一律給付(使途は留学先の学費、生活費等、留学に関わる支出に限る)支給期間: 2年間または1年間; なし; 1名 / (公財)KDDI財団 日本人留学生助成: 5月; 学内締切：8月下旬 財団締切：9月中旬; 1月中旬 以降; 25万円/月 最長2年間(600万円)(学費・渡航費・生活費の一部とする); 5名まで; 2名程度 / (公財)竹中育英 海外留学奨学生: 6月; 学内締切：9月上旬 財団締切：9月下旬; 11月下旬; 海外留学支援奨学金として、①授業料等大学納付金として250万円を上限とする実費 ②滞在費・渡航費等に充当するものとして年額200万円を上限とする費用の合計金額を実情に応じて支給する。支給期間: 留学先大学の学位取得のための最短修業年限(修士号:2年、博士号3年、修士・博士号合わせて合計５年以内); 2名まで; 3名程度 / (公財)吉田育英会 日本人派遣留学プログラム: 7月; 学内締切：8月中旬 財団締切：9月上旬; 11月中旬; 生活滞在費として奨学期間を通じて月額2,500米ドル奨学生が留学先の大学に納付する授業料等、または奨学期間中の学術研究の為の費用(研究費)として奨学期間内に合計250万円以内の実費往復の渡航に要する交通費支給期間: 2年以内(博士号取得を目的に留学する場合、留学先での学業・研究の進捗状況を確認のうえ、1年以内の延長を認める。); 2名以内; 5名程度 The two JASSO Overseas Study Support schemes are for Japanese nationals or permanent residents."
+    },
+    {
+      "url": "https://www.nagoya-u.ac.jp/academics/support/private_scholarship/index.html",
+      "coverage": "blocked",
+      "note": "The official Japanese page states the detailed private-foundation/local-authority award list moved to SharePoint and requires institutional authentication. It was not accessed. Faculty-only and other private sources are not exhausted."
+    },
+    {
+      "url": "https://life.gmc.nagoya-u.ac.jp/ja/life-at-nu/scholarships/",
+      "coverage": "partial",
+      "note": "Japanese international-student guidance: retained the explicitly named 日中友好協会アリアケジャパン奨学金 only. Foundation names without an individually identified award were not converted into scholarship rows. MEXT, Honors Scholarship and doctoral-support aliases already represented by the English catalogue are not duplicated. 日中友好協会アリアケジャパン奨学金: 11月頃; 大学院生 社会科学系 中国籍"
     }
   ],
   "awards": [
+    {
+      "title": "(公財) 本庄国際奨学財団 2026年度海外留学⽇本⼈⼤学院⽣奨学⾦",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "(公財)KDDI財団 日本人留学生助成",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "(公財)イノアック国際教育振興財団第41期奨学生<タイプB>の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "(公財)インペックス教育交流財団2027年度奨学生の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "(公財)吉田育英会 日本人派遣留学プログラム",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "(公財)大林財団2026年度海外留学奨学生",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "(公財)安田奨学財団2026年度海外留学奨学生",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "(公財)村田海外留学奨学金2026年度海外留学奨学生の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "(公財)業務スーパージャパンドリーム財団2026年度派遣留学奨学生(第2回目募集)",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "(公財)竹中育英 海外留学奨学生",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "(公財)経団連国際教育交流財団 日本人大学院生奨学金",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "2026年度JEES・石橋財団奨学金(前期・派遣)の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "2026年度TOMODACHI住友商事奨学金プログラム",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "2026年度カーターセンターインターンシップ奨学生の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "2026年度公益財団法人豊田理化学研究所＜海外大学院進学支援制度＞",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "2026年度日韓文化交流基金フェローシップ（2次募集）",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "2026年度松下幸之助国際スカラシップ日本人留学助成の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "2027年度経団連グローバル人材育成スカラーシップ奨学生募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
     {
       "title": "Fast Retailing Foundation Scholarship",
       "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
@@ -27,6 +142,11 @@
       "title": "Japanese Government (MEXT) Scholarship – Embassy Recommendation",
       "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
       "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "K.Suzuki奨学基金",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html"
     },
     {
       "title": "MEXT Scholarship – University Recommendation",
@@ -57,6 +177,127 @@
       "title": "THERS Interdisciplinary Frontier Next Generation Researcher",
       "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
       "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/"
+    },
+    {
+      "title": "みずほ国際交流奨学財団2027年度日本人奨学生の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "エプソン国際奨学財団2027年度奨学生(海外派遣留学生)の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "スター精密株式会社 エンカレッジメント奨学金",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html"
+    },
+    {
+      "title": "フランス政府奨学金留学生(2027年度)の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "ブラザー工業株式会社 エンカレッジメント奨学金",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html"
+    },
+    {
+      "title": "ユナイテッド・セミコンダクター・ジャパン株式会社 エンカレッジメント奨学金",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html"
+    },
+    {
+      "title": "一般財団法人UACJ軽やか財団 エンカレッジメント奨学金",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html"
+    },
+    {
+      "title": "一般財団法人霞山会 2026年度中国・台湾留学者への奨学金募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "令和7年度豊田市トレヴェリアン基金奨学生",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "令和8年度小牧市大学生等海外留学奨学生の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "令和9年度(2027年度)(公財)中島記念国際交流財団日本人海外留学奨学生の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "令和9年度派遣 皇太子明仁親王奨学金奨学生",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "公益財団法人日揮・実吉奨学会2026年度海外留学奨学生",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "公益財団法人飯塚毅育英会2026年度海外留学支援奨学生募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "名古屋大学特定基金修学支援事業奨学金（NU奨学金）",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "大谷製鉄株式会社 エンカレッジメント奨学金",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html"
+    },
+    {
+      "title": "官民協働海外留学支援制度 －トビタテ留学JAPAN－",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "日中友好協会アポロトレイディング奨学金（2026 年度）",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/"
+    },
+    {
+      "title": "日中友好協会アリアケジャパン奨学金",
+      "url": "https://life.gmc.nagoya-u.ac.jp/ja/life-at-nu/scholarships/",
+      "source_url": "https://life.gmc.nagoya-u.ac.jp/ja/life-at-nu/scholarships/"
+    },
+    {
+      "title": "株式会社トーエネック エンカレッジメント奨学金",
+      "url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html",
+      "source_url": "https://www.nagoya-u.ac.jp/academics/support/foundation_scholarship/index.html"
+    },
+    {
+      "title": "海外留学支援制度（協定派遣）",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "海外留学支援制度（大学院学位取得型）",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "（公財）伊藤国際教育交流財団2027年度日本人奨学生の募集",
+      "url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "source_url": "https://abroad.gmc.nagoya-u.ac.jp/ja/scholarships/scholarships-for-study-abroad/",
+      "applicant_scope": "domestic_only"
     }
   ],
   "checked_on": "2026-11-24"

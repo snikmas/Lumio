@@ -62,6 +62,7 @@ test('University scholarships can be searched and opened with their source', opt
   const awards = Array.from({length: 28}, (_, i) => ({
     title: 'Engineering Scholarship ' + (i + 1), url: url + '/' + (i + 1), source_url: url,
   }))
+  Object.assign(awards[27], {applicant_scope: 'uk_home_fee_status', closes_on: '2026-11-23', not_expected_for_new_entrants_in: '2027/28'})
   const directory = {awards, checked_on: '2026-11-24', sources: [{url, note: 'Faculty scholarships.', coverage: 'partial'}]}
   await withWorkspace(workspaceFixture({scholarshipDirectories: {[institution.university_id]: directory}}), async page => {
     await side(page, '探索').click()
@@ -75,8 +76,12 @@ test('University scholarships can be searched and opened with their source', opt
     await section.getByRole('searchbox').fill('28')
     assert.equal(await section.getByRole('link', {name: awards[27].title}).getAttribute('href'), awards[27].url)
     assert.equal(await section.getByRole('link', {name: '查看收录来源'}).count(), 1)
+    await section.getByText('校方预计 2027/28 学年不向新生提供此奖项。').waitFor()
     await page.getByRole('button', {name: 'Switch to English'}).click()
     const english = page.getByRole('region', {name: 'Scholarship directory', exact: true})
+    await english.getByText('UK home fee status required').waitFor()
+    await english.getByText('Application deadline: 2026-11-23.').waitFor()
+    await english.getByText('The university does not expect to offer this award to new entrants in 2027/28.').waitFor()
     assert.equal(await english.getByRole('searchbox', {name: 'Search this university’s scholarships'}).inputValue(), '28')
     assert.equal(await english.getByRole('link', {name: awards[27].title}).getAttribute('href'), awards[27].url)
     await page.getByRole('region', {name: 'Majors and degrees', exact: true}).waitFor()

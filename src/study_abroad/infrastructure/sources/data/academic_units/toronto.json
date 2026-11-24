@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "key": "toronto",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Academic units | University of Toronto",
+      "url": "https://www.utoronto.ca/academics/academic-units",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Applied Science & Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture, Landscape & Design",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Arts & Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Continuing Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Dentistry",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Education",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Graduate Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Information",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Kinesiology & Physical Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Management",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Music",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Nursing",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Pharmacy",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Social Work",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "University of Toronto Mississauga",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "University of Toronto Scarborough",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Innis College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts & Science"
+    },
+    {
+      "name": "New College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts & Science"
+    },
+    {
+      "name": "St. Michael's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts & Science"
+    },
+    {
+      "name": "Trinity College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts & Science"
+    },
+    {
+      "name": "University College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts & Science"
+    },
+    {
+      "name": "Victoria College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts & Science"
+    },
+    {
+      "name": "Woodsworth College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts & Science"
+    }
+  ]
+}

@@ -13,6 +13,15 @@ from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
 from study_abroad.application.funding_preparation import FundingPreparationService
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
+from study_abroad.infrastructure.sources.programme_directory import (
+    programme_directory_counts,
+    read_academic_units,
+    read_programme_directory,
+)
+from study_abroad.infrastructure.sources.scholarship_directory import (
+    read_scholarship_directory,
+    scholarship_directory_counts,
+)
 
 
 class SaveInput(BaseModel):
@@ -109,7 +118,20 @@ def create_discovery_router(runtime):
 
     @router.get("/api/catalogue/universities")
     def universities():
-        return {"ok": True, "data": service.universities()}
+        profiles = service.university_profiles.values()
+        counts = programme_directory_counts(profiles)
+        awards = scholarship_directory_counts(profiles)
+        return {
+            "ok": True,
+            "data": [
+                {
+                    **item,
+                    "programme_directory_count": counts.get(UUID(item["university_id"])),
+                    "scholarship_directory_count": awards.get(UUID(item["university_id"])),
+                }
+                for item in service.universities()
+            ],
+        }
 
     @router.get("/api/catalogue/universities/{university_id}")
     def university(university_id: UUID):
@@ -129,9 +151,55 @@ def create_discovery_router(runtime):
                     )
                 )
             )
+        profile = service.university_profiles.get(university_id)
+        counts = programme_directory_counts([profile]) if profile else {}
         return {
             "ok": True,
-            "data": {**found, "entries": service.listing(university_id=university_id)["entries"]},
+            "data": {
+                **found,
+                "programme_directory_count": counts.get(university_id),
+                "scholarship_directory_count": scholarship_directory_counts([profile]).get(
+                    university_id
+                ) if profile else None,
+                "entries": service.listing(university_id=university_id)["entries"],
+            },
+        }
+
+    @router.get("/api/catalogue/universities/{university_id}/scholarship-directory")
+    def scholarship_directory(university_id: UUID):
+        profile = service.university_profiles.get(university_id)
+        if profile is None:
+            return result_response(safe_failure(
+                ChatError("opportunity_not_found", "University is not in the covered catalogue.")
+            ))
+        directory = read_scholarship_directory(profile)
+        return {
+            "ok": True,
+            "data": directory.model_dump(mode="json") if directory else {
+                "sources": [], "awards": [], "checked_on": None,
+            },
+        }
+
+    @router.get("/api/catalogue/universities/{university_id}/programme-directory")
+    def programme_directory(university_id: UUID):
+        profile = service.university_profiles.get(university_id)
+        if profile is None:
+            return result_response(
+                safe_failure(
+                    ChatError(
+                        "opportunity_not_found", "University is not in the covered catalogue."
+                    )
+                )
+            )
+        directory = read_programme_directory(profile).model_dump(mode="json")
+        try:
+            academic_units = read_academic_units(profile).model_dump(mode="json")
+        except (OSError, ValueError):
+            # Keep valid programme listings available when the separate structure is invalid.
+            academic_units = None
+        return {
+            "ok": True,
+            "data": {**directory, "academic_units": academic_units},
         }
 
     @router.get("/api/catalogue/{opportunity_id}")

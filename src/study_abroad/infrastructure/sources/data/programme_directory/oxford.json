@@ -1,0 +1,2442 @@
+{
+  "schema_version": 1,
+  "key": "oxford",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate courses A–Z",
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/undergraduate-course-listing-a-z",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All degree-entry course entries from Oxford’s undergraduate A–Z, including integrated and graduate-entry undergraduate routes. The separate Astrophoria Foundation Year entries are preparatory pathways. Academic units are pending programme-level verification.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/undergraduate/applying/for-international-students",
+        "scope": "International applicants apply through the same undergraduate admissions process and may need to meet subject, qualification and language requirements. Medicine has specific applicant rules."
+      }
+    },
+    {
+      "key": "graduate",
+      "label": "Graduate courses by department",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Graduate course links organised by the university’s departments.",
+      "audience": "general"
+    },
+    {
+      "key": "international-undergraduate",
+      "label": "International undergraduate applicants",
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/applying/for-international-students",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Application guidance for international undergraduate applicants.",
+      "audience": "international"
+    },
+    {
+      "key": "international-graduate",
+      "label": "International graduate applicants",
+      "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Application guidance for international graduate applicants.",
+      "audience": "international"
+    },
+    {
+      "key": "graduate-anthropology-and-museum-ethnography",
+      "label": "School of Anthropology and Museum Ethnography",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/anthropology-and-museum-ethnography",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-archaeology",
+      "label": "School of Archaeology",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/archaeology",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-biochemistry",
+      "label": "Department of Biochemistry",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/biochemistry",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-classics",
+      "label": "Faculty of Classics",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/classics",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-computer-science",
+      "label": "Department of Computer Science",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/computer-science",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-mpls-doctoral-training-centre",
+      "label": "MPLS Doctoral Training Centre",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/mpls-doctoral-training-centre",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-economics",
+      "label": "Department of Economics",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/economics",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-education",
+      "label": "Department of Education",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/education",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-engineering-science",
+      "label": "Department of Engineering Science",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/engineering-science",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-global-and-area-studies",
+      "label": "Oxford School of Global and Area Studies",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/global-and-area-studies",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-history",
+      "label": "Faculty of History",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/history",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-international-development",
+      "label": "Oxford Department of International Development",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/international-development",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-law",
+      "label": "Faculty of Law",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/law",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-oxford-lifelong-learning",
+      "label": "Oxford Lifelong Learning",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/oxford-lifelong-learning",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-linguistics-philology-and-phonetics",
+      "label": "Faculty of Linguistics, Philology and Phonetics",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/linguistics-philology-and-phonetics",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-music",
+      "label": "Faculty of Music",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/music",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-neuroscience",
+      "label": "Oxford Neuroscience",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/neuroscience",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences",
+      "label": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/orthopaedics-rheumatology-and-musculoskeletal-sciences",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-paediatrics",
+      "label": "Department of Paediatrics",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/paediatrics",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-philosophy",
+      "label": "Faculty of Philosophy",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/philosophy",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-politics-and-international-relations",
+      "label": "Department of Politics and International Relations",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/politics-and-international-relations",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-population-health",
+      "label": "Nuffield Department of Population Health",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/population-health",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-social-policy-and-intervention",
+      "label": "Department of Social Policy and Intervention",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/social-policy-and-intervention",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-sociology",
+      "label": "Department of Sociology",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/sociology",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-statistics",
+      "label": "Department of Statistics",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/statistics",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    },
+    {
+      "key": "graduate-theology-and-religion",
+      "label": "Faculty of Theology and Religion",
+      "url": "https://www.ox.ac.uk/admissions/graduate/courses/departments/theology-and-religion",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "scope": "Degree-bearing course entries verified in this academic unit’s official graduate list. Consult the course page for intake, mode and entry conditions.",
+      "international_admissions": {
+        "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/guidance-for-applicants",
+        "scope": "Oxford provides an international postgraduate applicant route, with course-specific admissions and English-language requirements."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Archaeology and Anthropology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/archaeology-and-anthropology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/asian-and-middle-eastern-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry (Molecular and Cellular)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/biochemistry-molecular-and-cellular",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/biology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/biomedical-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/chemistry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Archaeology and Ancient History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/classical-archaeology-and-ancient-history",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/classics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics and Asian and Middle Eastern Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/classics-and-asian-and-middle-eastern-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics and English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/classics-and-english",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics and Modern Languages",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/classics-and-modern-languages",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science-and-philosophy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth Sciences (Geology)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/earth-sciences-geology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/economics-and-management",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Engineering Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/engineering-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Language and Literature",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/english-language-and-literature",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Modern Languages",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/english-and-modern-languages",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "European and Middle Eastern Languages",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/european-and-middle-eastern-languages",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Fine Art",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/fine-art",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/geography",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History (Ancient and Modern)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history-ancient-and-modern",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history-and-economics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history-and-english",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Modern Languages",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history-and-modern-languages",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Politics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history-and-politics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Art",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/history-of-art",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/human-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law (Jurisprudence)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/law-jurisprudence",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/materials-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics / Mathematics and Statistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics-and-computer-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics-and-philosophy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/medicine",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine (graduate entry)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/medicine-graduate-entry",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/modern-languages",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and Linguistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/modern-languages-and-linguistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/music",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy and Modern Languages",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-and-modern-languages",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, Politics and Economics (PPE)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-politics-and-economics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy and Theology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-and-theology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/physics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics and Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/physics-and-philosophy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology (Experimental)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/psychology-experimental",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology, Philosophy and Linguistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/psychology-philosophy-and-linguistics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion and Asian and Middle Eastern Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/religion-and-asian-and-middle-eastern-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theology and Religion",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/theology-and-religion",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "DPhil in Anthropology",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "MPhil in Medical Anthropology",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "MSc in Medical Anthropology",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "DPhil in Migration Studies",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "MSc in Migration Studies",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "MPhil in Social Anthropology",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "MSc in Social Anthropology",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "MPhil in Visual, Material and Museum Anthropology",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "MSc in Visual, Material and Museum Anthropology",
+      "unit": "School of Anthropology and Museum Ethnography",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-anthropology-and-museum-ethnography"
+    },
+    {
+      "name": "DPhil in Archaeological Science",
+      "unit": "School of Archaeology",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-archaeology"
+    },
+    {
+      "name": "MSc in Archaeological Science",
+      "unit": "School of Archaeology",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-archaeology"
+    },
+    {
+      "name": "MSc in Archaeology",
+      "unit": "School of Archaeology",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-archaeology"
+    },
+    {
+      "name": "DPhil in Archaeology (School of Archaeology)",
+      "unit": "School of Archaeology",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-archaeology"
+    },
+    {
+      "name": "DPhil in Classical Archaeology",
+      "unit": "School of Archaeology",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-archaeology"
+    },
+    {
+      "name": "MPhil in Classical Archaeology",
+      "unit": "School of Archaeology",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-archaeology"
+    },
+    {
+      "name": "MSt in Classical Archaeology",
+      "unit": "School of Archaeology",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-archaeology"
+    },
+    {
+      "name": "DPhil in Biochemistry",
+      "unit": "Department of Biochemistry",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-biochemistry"
+    },
+    {
+      "name": "MSc by Research in Biochemistry",
+      "unit": "Department of Biochemistry",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-biochemistry"
+    },
+    {
+      "name": "DPhil in Biochemistry (Skaggs-Oxford Programme)",
+      "unit": "Department of Biochemistry",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-biochemistry"
+    },
+    {
+      "name": "Doctor of Medicine (DM)",
+      "unit": "Department of Biochemistry",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-biochemistry"
+    },
+    {
+      "name": "DPhil in Ancient History",
+      "unit": "Faculty of Classics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-classics"
+    },
+    {
+      "name": "MSt in Ancient History",
+      "unit": "Faculty of Classics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-classics"
+    },
+    {
+      "name": "MPhil in Ancient History",
+      "unit": "Faculty of Classics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-classics"
+    },
+    {
+      "name": "DPhil in Classical Languages and Literature",
+      "unit": "Faculty of Classics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-classics"
+    },
+    {
+      "name": "MPhil in Greek and/or Latin Languages and Literature",
+      "unit": "Faculty of Classics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-classics"
+    },
+    {
+      "name": "MSt in Greek and/or Latin Languages and Literature",
+      "unit": "Faculty of Classics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-classics"
+    },
+    {
+      "name": "MSc in Advanced Computer Science",
+      "unit": "Department of Computer Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-computer-science"
+    },
+    {
+      "name": "MSc in Artificial Intelligence for Business",
+      "unit": "Department of Computer Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-computer-science"
+    },
+    {
+      "name": "DPhil in Artificial Intelligence Security",
+      "unit": "Department of Computer Science",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-computer-science"
+    },
+    {
+      "name": "DPhil in Computer Science",
+      "unit": "Department of Computer Science",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-computer-science"
+    },
+    {
+      "name": "MSc in Mathematics and Foundations of Computer Science",
+      "unit": "Department of Computer Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-computer-science"
+    },
+    {
+      "name": "MSc in Software and Systems Security",
+      "unit": "Department of Computer Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-computer-science"
+    },
+    {
+      "name": "MSc in Software Engineering",
+      "unit": "Department of Computer Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-computer-science"
+    },
+    {
+      "name": "DPhil in Interdisciplinary Life and Environmental Science",
+      "unit": "MPLS Doctoral Training Centre",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-mpls-doctoral-training-centre"
+    },
+    {
+      "name": "MPhil in Economic and Social History",
+      "unit": "Department of Economics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-economics"
+    },
+    {
+      "name": "MSc in Economic and Social History",
+      "unit": "Department of Economics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-economics"
+    },
+    {
+      "name": "DPhil in Economics",
+      "unit": "Department of Economics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-economics"
+    },
+    {
+      "name": "MPhil in Economics",
+      "unit": "Department of Economics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-economics"
+    },
+    {
+      "name": "MSc in Economics for Development",
+      "unit": "Department of Economics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-economics"
+    },
+    {
+      "name": "MPhil + DPhil in Economics",
+      "unit": "Department of Economics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-economics"
+    },
+    {
+      "name": "MSc in Applied Linguistics and Second Language Acquisition",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Applied Linguistics for Language Teaching",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "DPhil in Education",
+      "unit": "Department of Education",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Education (Child Development and Education)",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Education (Comparative and International Education)",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Education (Digital and Social Change)",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Education (Higher Education)",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Education (Research Design and Methodology)",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Educational Assessment",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Learning and Teaching",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Medical Education",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Teacher Education",
+      "unit": "Department of Education",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-education"
+    },
+    {
+      "name": "MSc in Artificial Intelligence for Engineering Biology",
+      "unit": "Department of Engineering Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-engineering-science"
+    },
+    {
+      "name": "DPhil in Artificial Intelligence Security",
+      "unit": "Department of Engineering Science",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-engineering-science"
+    },
+    {
+      "name": "MSc in Autonomous Robotics",
+      "unit": "Department of Engineering Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-engineering-science"
+    },
+    {
+      "name": "MSc in Energy Systems",
+      "unit": "Department of Engineering Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-engineering-science"
+    },
+    {
+      "name": "DPhil in Engineering Science",
+      "unit": "Department of Engineering Science",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-engineering-science"
+    },
+    {
+      "name": "MSc by Research in Engineering Science",
+      "unit": "Department of Engineering Science",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-engineering-science"
+    },
+    {
+      "name": "DPhil in Zero-Carbon Energy Research",
+      "unit": "Department of Engineering Science",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-engineering-science"
+    },
+    {
+      "name": "MSc in African Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Area Studies (Africa)",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Area Studies (China)",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Area Studies (Japan)",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Area Studies (Latin America)",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Area Studies (Middle East)",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Area Studies (Russia and East Europe)",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Area Studies (South Asia)",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MSc in Contemporary Chinese Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MPhil in Global and Area Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MPhil in Japanese Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MSc in Japanese Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MPhil in Latin American Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MSc in Latin American Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MSc in Modern Middle Eastern Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MSc in Modern South Asian Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MPhil in Russian and East European Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "MSc in Russian and East European Studies",
+      "unit": "Oxford School of Global and Area Studies",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-global-and-area-studies"
+    },
+    {
+      "name": "DPhil in Economic and Social History",
+      "unit": "Faculty of History",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in Economic and Social History",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSc in Economic and Social History",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in Global and Imperial History",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "DPhil in History",
+      "unit": "Faculty of History",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (British and European History 1700-1850)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (British and European History 1700-1850)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (Early Modern History 1500-1700)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (Early Modern History 1500-1700)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (History of War)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (History of War)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (Intellectual History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (Intellectual History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (Medieval History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (Medieval History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (Modern British History 1850-present)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (Modern British History 1850-present)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (Modern European History 1850-Present)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (Modern European History 1850-present)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (US History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (US History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in History (Women's, Gender and Queer History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History (Women's, Gender and Queer History)",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in History of Science, Medicine and Technology",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSc in History of Science, Medicine and Technology",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in Late Antique and Byzantine Studies",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MSt in Late Antique and Byzantine Studies",
+      "unit": "Faculty of History",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-history"
+    },
+    {
+      "name": "MPhil in Development Studies",
+      "unit": "Oxford Department of International Development",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-international-development"
+    },
+    {
+      "name": "MSc in Economics for Development",
+      "unit": "Oxford Department of International Development",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-international-development"
+    },
+    {
+      "name": "MSc in Global Governance and Diplomacy",
+      "unit": "Oxford Department of International Development",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-international-development"
+    },
+    {
+      "name": "DPhil in International Development",
+      "unit": "Oxford Department of International Development",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-international-development"
+    },
+    {
+      "name": "DPhil in Migration Studies",
+      "unit": "Oxford Department of International Development",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-international-development"
+    },
+    {
+      "name": "MSc in Migration Studies",
+      "unit": "Oxford Department of International Development",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-international-development"
+    },
+    {
+      "name": "MSc in Refugee and Forced Migration Studies",
+      "unit": "Oxford Department of International Development",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-international-development"
+    },
+    {
+      "name": "DPhil in Criminology",
+      "unit": "Faculty of Law",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MSc in Criminology and Criminal Justice",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MSc in Intellectual Property",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MSc in International Human Rights Law",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "DPhil in Law",
+      "unit": "Faculty of Law",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MPhil in Law",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MSc in Law and Finance",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MSc in Law, Governance and Artificial Intelligence",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MPhil in Socio-Legal Research",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "DPhil in Socio-Legal Studies",
+      "unit": "Faculty of Law",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MSc in Taxation",
+      "unit": "Faculty of Law",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-law"
+    },
+    {
+      "name": "MSc in Applied Landscape Archaeology",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in Archaeology (Oxford Lifelong Learning)",
+      "unit": "Oxford Lifelong Learning",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in Architectural History",
+      "unit": "Oxford Lifelong Learning",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in Cognitive Behavioural Therapy",
+      "unit": "Oxford Lifelong Learning",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Cognitive Behavioural Therapy (Clinical)",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Cognitive Behavioural Therapy (Research)",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in Creative Writing",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in Diplomatic Studies",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in English Local History",
+      "unit": "Oxford Lifelong Learning",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in English Local History",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in Evidence-Based Health Care",
+      "unit": "Oxford Lifelong Learning",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Evidence-Based Health Care",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Evidence-Based Health Care (Medical Statistics)",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Experimental and Translational Therapeutics",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in Historical Studies",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in History of Design",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in Literature and Arts",
+      "unit": "Oxford Lifelong Learning",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in Literature and Arts",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in Mindfulness-Based Cognitive Therapy",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Nanotechnology for Medicine and Health Care",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in Practical Ethics",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSt in Psychodynamic Practice",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in Sustainable Urban Development",
+      "unit": "Oxford Lifelong Learning",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Sustainable Urban Development",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "MSc in Translational Health Sciences",
+      "unit": "Oxford Lifelong Learning",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-oxford-lifelong-learning"
+    },
+    {
+      "name": "DPhil in Linguistics, Philology and Phonetics",
+      "unit": "Faculty of Linguistics, Philology and Phonetics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-linguistics-philology-and-phonetics"
+    },
+    {
+      "name": "MPhil in Linguistics, Philology and Phonetics",
+      "unit": "Faculty of Linguistics, Philology and Phonetics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-linguistics-philology-and-phonetics"
+    },
+    {
+      "name": "MSt in Linguistics, Philology and Phonetics (Advanced Study)",
+      "unit": "Faculty of Linguistics, Philology and Phonetics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-linguistics-philology-and-phonetics"
+    },
+    {
+      "name": "MSt in Linguistics, Philology and Phonetics (Research Preparation)",
+      "unit": "Faculty of Linguistics, Philology and Phonetics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-linguistics-philology-and-phonetics"
+    },
+    {
+      "name": "DPhil in Music (Composition)",
+      "unit": "Faculty of Music",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "MPhil in Music (Composition)",
+      "unit": "Faculty of Music",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "MSt in Music (Composition)",
+      "unit": "Faculty of Music",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "MPhil in Music (Musicology)",
+      "unit": "Faculty of Music",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "MSt in Music (Musicology)",
+      "unit": "Faculty of Music",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "DPhil in Music (Musicology)",
+      "unit": "Faculty of Music",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "MPhil in Music (Performance)",
+      "unit": "Faculty of Music",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "MSt in Music (Performance)",
+      "unit": "Faculty of Music",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-music"
+    },
+    {
+      "name": "MSc in Neuroscience",
+      "unit": "Oxford Neuroscience",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-neuroscience"
+    },
+    {
+      "name": "DPhil in Neuroscience (1+3)",
+      "unit": "Oxford Neuroscience",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-neuroscience"
+    },
+    {
+      "name": "DPhil in Clinical Epidemiology and Medical Statistics",
+      "unit": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences"
+    },
+    {
+      "name": "MSc in Experimental and Translational Therapeutics",
+      "unit": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences"
+    },
+    {
+      "name": "MSc by Research in Molecular and Cellular Medicine",
+      "unit": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences"
+    },
+    {
+      "name": "DPhil in Molecular and Cellular Medicine",
+      "unit": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences"
+    },
+    {
+      "name": "MSc in Musculoskeletal Sciences",
+      "unit": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences"
+    },
+    {
+      "name": "DPhil in Musculoskeletal Sciences",
+      "unit": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences"
+    },
+    {
+      "name": "MSc by Research in Musculoskeletal Sciences",
+      "unit": "Nuffield Department of Orthopaedics, Rheumatology and Musculoskeletal Sciences",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-orthopaedics-rheumatology-and-musculoskeletal-sciences"
+    },
+    {
+      "name": "Doctor of Medicine (DM)",
+      "unit": "Department of Paediatrics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-paediatrics"
+    },
+    {
+      "name": "MSc in Paediatric Infectious Diseases",
+      "unit": "Department of Paediatrics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-paediatrics"
+    },
+    {
+      "name": "MSc by Research in Paediatrics",
+      "unit": "Department of Paediatrics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-paediatrics"
+    },
+    {
+      "name": "DPhil in Paediatrics",
+      "unit": "Department of Paediatrics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-paediatrics"
+    },
+    {
+      "name": "MSt in Ancient Philosophy",
+      "unit": "Faculty of Philosophy",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-philosophy"
+    },
+    {
+      "name": "DPhil in Philosophy",
+      "unit": "Faculty of Philosophy",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-philosophy"
+    },
+    {
+      "name": "MSt in Philosophy of Physics",
+      "unit": "Faculty of Philosophy",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-philosophy"
+    },
+    {
+      "name": "DPhil in International Relations",
+      "unit": "Department of Politics and International Relations",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "MPhil in International Relations",
+      "unit": "Department of Politics and International Relations",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "MSc in Law, Governance and Artificial Intelligence",
+      "unit": "Department of Politics and International Relations",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "DPhil in Politics",
+      "unit": "Department of Politics and International Relations",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "MPhil in Politics (Comparative Government)",
+      "unit": "Department of Politics and International Relations",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "MPhil in Politics (European Politics and Society)",
+      "unit": "Department of Politics and International Relations",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "MPhil in Politics (Political Theory)",
+      "unit": "Department of Politics and International Relations",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "MSc in Politics of Global Challenges",
+      "unit": "Department of Politics and International Relations",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-politics-and-international-relations"
+    },
+    {
+      "name": "MSc in Clinical Trials",
+      "unit": "Nuffield Department of Population Health",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-population-health"
+    },
+    {
+      "name": "Doctor of Medicine (DM)",
+      "unit": "Nuffield Department of Population Health",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-population-health"
+    },
+    {
+      "name": "MSc in Global Health Science and Epidemiology",
+      "unit": "Nuffield Department of Population Health",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-population-health"
+    },
+    {
+      "name": "DPhil in Population Health",
+      "unit": "Nuffield Department of Population Health",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-population-health"
+    },
+    {
+      "name": "MPhil in Comparative Social Policy",
+      "unit": "Department of Social Policy and Intervention",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-social-policy-and-intervention"
+    },
+    {
+      "name": "MSc in Comparative Social Policy",
+      "unit": "Department of Social Policy and Intervention",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-social-policy-and-intervention"
+    },
+    {
+      "name": "MPhil in Evidence-Based Social Intervention and Policy Evaluation",
+      "unit": "Department of Social Policy and Intervention",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-social-policy-and-intervention"
+    },
+    {
+      "name": "MSc in Evidence-Based Social Intervention and Policy Evaluation",
+      "unit": "Department of Social Policy and Intervention",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-social-policy-and-intervention"
+    },
+    {
+      "name": "DPhil in Social Intervention and Policy Evaluation",
+      "unit": "Department of Social Policy and Intervention",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-social-policy-and-intervention"
+    },
+    {
+      "name": "DPhil in Social Policy",
+      "unit": "Department of Social Policy and Intervention",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-social-policy-and-intervention"
+    },
+    {
+      "name": "MSc in Sociology",
+      "unit": "Department of Sociology",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-sociology"
+    },
+    {
+      "name": "DPhil in Sociology",
+      "unit": "Department of Sociology",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-sociology"
+    },
+    {
+      "name": "MPhil in Sociology and Demography",
+      "unit": "Department of Sociology",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-sociology"
+    },
+    {
+      "name": "DPhil in Artificial Intelligence Security",
+      "unit": "Department of Statistics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-statistics"
+    },
+    {
+      "name": "MSc in Mathematical Sciences",
+      "unit": "Department of Statistics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-statistics"
+    },
+    {
+      "name": "MSc in Statistical Science",
+      "unit": "Department of Statistics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-statistics"
+    },
+    {
+      "name": "DPhil in Statistics",
+      "unit": "Department of Statistics",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-statistics"
+    },
+    {
+      "name": "MSc by Research in Statistics",
+      "unit": "Department of Statistics",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-statistics"
+    },
+    {
+      "name": "MPhil in Judaism and Christianity in the Graeco-Roman World",
+      "unit": "Faculty of Theology and Religion",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    },
+    {
+      "name": "MTh in Applied Theology",
+      "unit": "Faculty of Theology and Religion",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    },
+    {
+      "name": "MPhil in Philosophical Theology",
+      "unit": "Faculty of Theology and Religion",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    },
+    {
+      "name": "MSt in Philosophical Theology",
+      "unit": "Faculty of Theology and Religion",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    },
+    {
+      "name": "MSt in Study of Religions",
+      "unit": "Faculty of Theology and Religion",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    },
+    {
+      "name": "MPhil in Theology",
+      "unit": "Faculty of Theology and Religion",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    },
+    {
+      "name": "MSt in Theology",
+      "unit": "Faculty of Theology and Religion",
+      "level": "master",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    },
+    {
+      "name": "DPhil in Theology and Religion",
+      "unit": "Faculty of Theology and Religion",
+      "level": "phd",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-theology-and-religion"
+    }
+  ]
+}

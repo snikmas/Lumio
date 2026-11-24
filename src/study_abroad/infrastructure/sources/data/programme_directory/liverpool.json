@@ -1,0 +1,5568 @@
+{
+  "schema_version": 1,
+  "key": "liverpool",
+  "sources": [
+    {
+      "key": "international-courses",
+      "label": "Find a course as an international student",
+      "url": "https://www.liverpool.ac.uk/international/find-a-course/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Course finder for international applications.",
+      "audience": "international"
+    },
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate courses",
+      "url": "https://www.liverpool.ac.uk/courses/undergraduate",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "2027 undergraduate degree cards identifiable by their award-bearing links. Applicant routes without a recognised award in the source link and programme-specific exceptions may require a separate check.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.liverpool.ac.uk/international/applying/entry-requirements/",
+        "scope": "University of Liverpool gives degree entry guidance by applicant country or qualification for international students, with course-specific requirements."
+      }
+    },
+    {
+      "key": "postgraduate-taught",
+      "label": "Postgraduate taught course catalogue",
+      "url": "https://www.liverpool.ac.uk/courses/postgraduate-taught",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Degree-bearing listings in the university’s 252-card taught course catalogue. Standalone certificates and diplomas, external partner links, and the restricted Clinical Psychology and Health professional doctorates are excluded. Check course-level eligibility and intake availability.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.liverpool.ac.uk/international/find-a-course/",
+        "scope": "Liverpool’s finder for international applicants links to postgraduate taught and research courses. Individual requirements and application routes may vary."
+      }
+    },
+    {
+      "key": "postgraduate-research",
+      "label": "Postgraduate research course catalogue",
+      "url": "https://www.liverpool.ac.uk/courses/postgraduate-research",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All 102 cards labelled Degree in the university’s postgraduate research finder, with each listed award shown separately. Excludes the 152 time-limited project adverts. Some clinical awards require professional credentials or another condition.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.liverpool.ac.uk/international/find-a-course/",
+        "scope": "Liverpool’s finder for international applicants links to postgraduate taught and research courses. Individual requirements and application routes may vary."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Accounting and Finance (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/accounting-and-finance-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting and Finance with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/accounting-and-finance-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Actuarial Mathematics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/actuarial-mathematics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Actuarial Mathematics with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/actuarial-mathematics-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Acute, Critical and Emergency Care (ACE Care) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/acute-critical-and-emergency-care-ace-care-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with Pilot Studies (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-with-pilot-studies-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with Pilot Studies (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-with-pilot-studies-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with Pilot Studies with a Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-with-pilot-studies-with-a-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with Pilot Studies with a Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-with-pilot-studies-with-a-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with a Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-with-a-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with a Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/aerospace-engineering-with-a-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anatomy and Human Biology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/anatomy-and-human-biology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/ancient-history-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Applied Mathematics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-mathematics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeological Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archaeological-science-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archaeology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/architectural-engineering-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/architectural-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/architecture-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Artificial Intelligence (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/artificial-intelligence-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Artificial Intelligence and Business Analytics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/artificial-intelligence-and-business-analytics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Artificial Intelligence and Business Analytics with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/artificial-intelligence-and-business-analytics-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Artificial Intelligence with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/artificial-intelligence-with-a-year-in-industry-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astrophysics (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/astrophysics-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Astrophysics with a Year Abroad (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/astrophysics-with-a-year-abroad-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biochemistry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biological-sciences-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences (with a Foundation Year) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biological-sciences-with-a-foundation-year-leading-to-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Sciences (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biomedical-sciences-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bioveterinary Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioveterinary-science-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Economics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/business-economics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Economics with a Year in Industry (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/business-economics-with-a-year-in-industry-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Management (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/business-management-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Management with a Year in Industry (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/business-management-with-a-year-in-industry-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Sciences BSc (Hons) (4 year route including a Foundation Year at Carmel College) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemical-sciences-bsc-hons-4-year-route-including-a-foundation-year-at-carmel-college",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-mchem-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Research in Industry (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-with-research-in-industry-mchem-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with a Year Abroad (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-with-a-year-abroad-mchem-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/civil-engineering-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/civil-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering with Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/civil-engineering-with-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering with Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/civil-engineering-with-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Structural Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/civil-and-structural-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Studies (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/classical-studies-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/classics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Communication, Media and Politics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/communication-media-and-politics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Communication, Media and Popular Music (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/communication-media-and-popular-music-ba-hons-2",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Communication and Media (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/communication-and-media-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Communication and Media and Game Design Studies (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/communication-and-media-with-game-design-studies-ba-hons-2",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (Foundation) (4 year route with Carmel College) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons-foundation-4-year-route-with-carmel-college",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Electronic Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-and-electronic-engineering-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Electronic Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-and-electronic-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Electronic Engineering with Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-and-electronic-engineering-with-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Electronic Engineering with a Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-and-electronic-engineering-with-a-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with Software Development (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-with-software-development-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with Software Development with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-with-software-development-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with a Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-with-a-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science – Algorithms and Optimisation pathway (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons-algorithms-and-optimisation-pathway-2",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science – Artificial Intelligence pathway (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons-artificial-intelligence-pathway-2",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science – Cyber Security pathway (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons-cyber-security-pathway-2",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science – Data Science pathway (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons-data-science-pathway-2",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/criminology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminology with Social Policy (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/criminology-with-social-policy-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminology with Sociology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/criminology-with-sociology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Surgery (BDS)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/dental-surgery-bds",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Therapy (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/dental-therapy-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Diagnostic Radiography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/diagnostic-radiography-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth, Environmental and Marine Sciences (4 year route including a Foundation Year at Carmel College) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/earth-sciences-entry-route-leading-to-bsc-hons-4-year-route-including-a-foundation-year-at-carmel-college",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics with a Year in Industry (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-with-a-year-in-industry-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Egyptology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/egyptology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-and-electronic-engineering-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-and-electronic-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Year Abroad (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-and-electronic-engineering-with-a-year-abroad-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Year Abroad (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-and-electronic-engineering-with-a-year-abroad-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-and-electronic-engineering-with-a-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-and-electronic-engineering-with-a-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Engineering Foundation (4 year route including a Foundation Year at Carmel College) (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/engineering-foundation-beng-hons-4-year-route-including-a-foundation-year-at-carmel-college",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Language (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-language-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Literature (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-literature-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Literature with Drama Studies (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-literature-with-drama-studies-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English with World Literature (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-with-world-literature-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geology with Physical Geography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/environmental-geology-with-physical-geography-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/environmental-science-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environment and Planning (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/environment-and-planning-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Evolutionary Anthropology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/evolutionary-anthropology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film Studies (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/film-studies-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance and Data Analytics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/finance-and-data-analytics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance and Data Analytics with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/finance-and-data-analytics-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Financial Computing (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/financial-computing-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Financial Computing with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/financial-computing-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/french-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Game Design (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/game-design-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/geography-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/geography-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography BSc (Hons) (4 year route including a foundation year at Carmel College) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/geography-bsc-hons-4-year-route-including-a-foundation-year-at-carmel-college",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography and Planning (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/geography-and-planning-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/geology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "German (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/german-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Hispanic Studies (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/hispanic-studies-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/history-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Management (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-management-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Management with a Year Abroad (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-management-with-a-year-abroad-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Management with a Year in Industry (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-management-with-a-year-in-industry-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Relations (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-relations-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Irish Studies (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/irish-studies-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Italian (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/italian-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-llb-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law (Graduate Entry) (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-graduate-entry-llb-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with Business (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-with-business-llb-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with Criminology (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-with-criminology-llb-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with Philosophy (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-with-philosophy-llb-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with Politics (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-with-politics-llb-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with a Year Abroad (LLB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-with-a-year-abroad-llb-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marine Biology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/marine-biology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marine Biology and Oceanography (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/marine-biology-and-oceanography-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marketing (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/marketing-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marketing with a Year in Industry (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/marketing-with-a-year-in-industry-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematical Physics (MMath)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematical-physics-mmath-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematical Physics with a Year Abroad (MMath)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematical-physics-with-a-year-abroad-mmath-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematical Sciences BSc (Hons) (Foundation, 4 year route with Carmel College) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematical-sciences-entry-route-leading-to-bsc-hons-4-year-route-including-a-foundation-year-at-carmel-college",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (MMath)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-mmath-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Computer Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-and-computer-science-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Computer Science with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-and-computer-science-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Economics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-and-economics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Music Technology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-and-music-technology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Philosophy (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-and-philosophy-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Statistics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-and-statistics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Statistics with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-and-statistics-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with Finance (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-with-finance-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with Finance with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-with-finance-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with Languages (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-with-languages-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with Ocean and Climate Sciences (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-with-ocean-and-climate-sciences-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with a Year Abroad MMath (MMath)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematics-with-a-year-abroad-mmath-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechanical-engineering-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechanical-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering with a Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechanical-engineering-with-a-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering with a Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechanical-engineering-with-a-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotic Systems (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechatronics-and-robotic-systems-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotic Systems (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechatronics-and-robotic-systems-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotic Systems with Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechatronics-and-robotic-systems-with-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotic Systems with Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechatronics-and-robotic-systems-with-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotic Systems with a Year Abroad (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechatronics-and-robotic-systems-with-a-year-abroad-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotic Systems with a Year Abroad (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechatronics-and-robotic-systems-with-a-year-abroad-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Media, Data and Society (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/media-data-and-society-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Media and Culture (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/media-and-culture-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicinal-chemistry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry with Pharmacology (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicinal-chemistry-with-pharmacology-mchem-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry with Pharmacology with Research in Industry (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicinal-chemistry-with-pharmacology-with-research-in-industry-mchem-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry with Pharmacology with a Year Abroad (MChem)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicinal-chemistry-with-pharmacology-with-a-year-abroad-mchem-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicinal-chemistry-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry with a Year in Industry (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicinal-chemistry-with-a-year-in-industry-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine and Surgery (MBChB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicine-and-surgery-mbchb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine and Surgery (Graduate Entry) (MBChB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medicine-and-surgery-graduate-entry-mbchb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Microbiology and Infection (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/microbiology-and-infection-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages (Triple Subject) (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/modern-languages-triple-subject-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music and Popular Music (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-and-popular-music-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music and Technology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-and-technology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Occupational Therapy (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/occupational-therapy-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ocean and Climate Sciences (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/ocean-and-climate-sciences-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Orthoptics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/orthoptics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pharmacology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacy (MPharm)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pharmacy-mpharm",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, Politics and Economics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-politics-and-economics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, Politics and Economics with a Year in Industry (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-politics-and-economics-with-a-year-in-industry-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy and Politics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-and-politics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physical Sciences (4 year route including a Foundation Year at Carmel College) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physical-sciences-entry-route-leading-to-bsc-hons-4-year-route-including-a-foundation-year-at-carmel-college",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics and Mathematics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-and-mathematics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics and Mathematics with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-and-mathematics-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astronomy (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-astronomy-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astronomy with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-astronomy-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Geophysics (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-geophysics-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Medical Applications (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-medical-applications-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Medical Applications (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-medical-applications-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Medical Applications with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-medical-applications-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Nuclear Science (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-nuclear-science-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Nuclear Science (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-nuclear-science-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Nuclear Science with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-nuclear-science-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with a Year Abroad (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-a-year-abroad-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with a Year Abroad (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-with-a-year-abroad-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physiotherapy (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physiotherapy-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Politics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/politics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Popular Music (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/popular-music-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Preparation for Pharmacy (MPharm)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/preparation-for-pharmacy-mpharm",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design Engineering (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/product-design-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design Engineering (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/product-design-engineering-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design Engineering with a Year in Industry (BEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/product-design-engineering-with-year-in-industry-beng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design Engineering with a Year in Industry (MEng)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/product-design-engineering-with-a-year-in-industry-meng-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/psychology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology BSc (Hons) (2+2 programme with Foundation Element) (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/psychology-bsc-hons-22-programme-with-foundation-element",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Screen Industries and Entertainment (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/screen-industries-and-entertainment-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sociology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology with Criminology (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sociology-with-criminology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology with Social Policy (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sociology-with-social-policy-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/theoretical-physics-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics with a Year Abroad (MPhys)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/theoretical-physics-with-a-year-abroad-mphys-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Therapeutic Radiography and Oncology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/therapeutic-radiography-and-oncology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Urban Planning (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/urban-planning-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Veterinary Science (BVSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-science-bvsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology (BSc)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/zoology-bsc-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Academic Practice (online) (MA AP)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/academic-practice-ma-ap-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Accounting and Finance (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/accounting-and-finance-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Accounting and Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/accounting-and-finance-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Adult Nursing with Registered Nurse Status (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/adult-nursing-with-registered-nurse-status",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Aerospace Engineering (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-aerospace-engineering-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Architecture (BIM-Enhanced Design) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-architecture-bim-enhanced-design-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Architecture (Biodigital Design) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-architecture-biodigital-design-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Architecture (Computational Design and AI) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-architecture-computational-design-and-ai-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Architecture (Design and Digital Heritage) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-architecture-design-and-digital-heritage-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Architecture (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/architecture-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Computer Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-computer-science-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Computer Science with a Year in Industry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-computer-science-with-a-year-in-industry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Data Science and Artificial Intelligence (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-data-science-and-artificial-intelligence-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Data Science and Artificial Intelligence with a Year in Industry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-data-science-and-artificial-intelligence-with-a-year-in-industry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Manufacturing Systems and Technology (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-manufacturing-systems-and-technology-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Marketing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-marketing-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Mechanical Engineering (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-mechanical-engineering-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Advanced Practice in Healthcare (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/advanced-practice-in-healthcare-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "AI for Digital Business (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/ai-for-digital-business-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Applied Anatomy with Education (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-anatomy-with-education-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Applied Linguistics and Teaching English to Speakers of Other Languages (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-linguistics-and-teaching-english-to-speakers-of-other-languages-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Applied Statistics and Data Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-statistics-and-data-science-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Archaeology (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archaeology-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Archaeology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archaeology-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Archaeology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archaeology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Archives (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archives-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Archives and Records Management (Digital Pathway) (MARM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archives-and-records-management-digital-pathway-marm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Archives and Records Management (International Pathway) (MARMI)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archives-and-records-management-international-pathway-marmi",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Archives and Records Management (MARM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archives-and-records-management-marm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Art, Philosophy and Cultural Institutions (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/art-philosophy-and-cultural-institutions-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Artificial Intelligence (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/artificial-intelligence-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Basque Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/basque-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Big Data Analytics (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/big-data-analytics-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Bioinformatics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioinformatics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Biological and Biomedical Sciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biological-and-biomedical-sciences-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Biomedical Engineering (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biomedical-engineering-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Biomedical Engineering with Management (Healthcare) (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biomedical-engineering-with-management-healthcare-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Biotechnology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biotechnology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Bovine Reproduction (MBR)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bovine-reproduction-dbr",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Building Information Modelling and Digital Transformation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/building-information-modelling-and-digital-transformation-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Business Analytics and Big Data (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/business-analytics-and-big-data-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Business Psychology and Strategic People Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/business-psychology-and-strategic-people-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Cancer Biology and Therapy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cancer-biology-and-therapy-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Catalan Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/catalan-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Chemistry for Sustainable Energy with AI (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-for-sustainable-energy-with-ai-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Chemistry with AI (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-with-ai-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Chinese Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chinese-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Chinese-English Translation and Interpreting (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chinese-english-translation-and-interpreting-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Classics and Ancient History (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/classics-and-ancient-history-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Classics and Ancient History (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/classics-and-ancient-history-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Clinical and Health Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-and-health-psychology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Clinical Education (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-education-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Clinical Science (Clinical Scientific Computing) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-science-clinical-scientific-computing-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Clinical Science (Medical Physics) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-science-medical-physics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Clinical Sciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-sciences-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Clinical Sciences (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-sciences-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Communication and Media (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/communication-and-media-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Composition for Film, TV and Games (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-and-audiovisual-media-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Computer Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Computer Science (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Computer Science with a Year in Industry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-with-year-in-industry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Creative and Critical Writing (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/creative-and-critical-writing-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Criminological Research (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/criminological-research-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Criminology and Criminal Justice (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/criminology-and-criminal-justice-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Critical Care (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/critical-care-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Cyber Security (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cyber-security-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Cyber Security (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cyber-security-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science and AI for Health Innovation (Conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-for-health-conversion-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science and AI for Health Innovation (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-for-health-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science and AI for Health Innovation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-ai-for-health-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science and Artificial Intelligence (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-and-artificial-intelligence-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science and Artificial Intelligence (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-and-artificial-intelligence-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science and Artificial Intelligence with a Year in Industry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-and-artificial-intelligence-with-a-year-in-industry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science and Communication (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-and-communication-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Data Science for Economics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/data-science-for-economics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Diagnostic Radiography (Pre-registration) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/diagnostic-radiography-pre-registration-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Digital Chemistry: AI, Machine Learning, Automation and Robotics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/digital-chemistry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Digital Marketing (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/digital-marketing-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Digital Marketing and Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/digital-marketing-and-analytics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Digital Media, Data and Society (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/digital-media-data-and-society-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Drug Discovery with Artificial Intelligence (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/drug-discovery-with-artificial-intelligence-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Economic Policy and Data Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economic-policy-and-data-analytics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Economics (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Economics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Economics and Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-and-finance-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Education (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/education-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Egyptology (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/egyptology-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Egyptology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/egyptology-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Electronic Engineering and the Internet of Things (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electronic-engineering-and-the-internet-of-things-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Electronic Engineering and the Internet of Things with a Year in Industry (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electronic-engineering-and-the-internet-of-things-with-a-year-in-industry-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Emerging Infections and Pandemics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/emerging-infections-and-pandemics",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Endodontics (DDSc)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/endodontics-ddsc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Energy and Power Systems (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/energy-and-power-systems-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Energy and Power Systems with a Year in Industry (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/energy-and-power-systems-with-a-year-in-industry-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "English (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "English Literature (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-literature-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "English Literature: Modern and Contemporary Literature (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-literature-modern-and-contemporary-literature-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "English Literature: Renaissance and Eighteenth-Century Literature (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-literature-renaissance-and-eighteenth-century-literature-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "English Literature: Science Fiction Studies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-literature-science-fiction-studies-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "English Literature: Victorian Literature (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-literature-victorian-literature-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Enhancing Practice In Cancer Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/enhancing-practice-in-cancer-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Entrepreneurship and Innovation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/entrepreneurship-and-innovation-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Environment and Climate Change (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/environment-and-climate-change-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Environmental Assessment and Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/environmental-assessment-and-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Environmental Sciences (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/environmental-sciences-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "eSports Business (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/esports-business-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Film Studies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/film-studies-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Film Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/film-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Finance (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/finance-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Finance and Investment Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/finance-and-investment-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Finance and Investment Management (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/finance-and-investment-management-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Financial Technology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/financial-technology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "French Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/french-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Game Design (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/game-design-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Geographic Data Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/geographic-data-science-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "German Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/german-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Global Change Ecology and Evolution (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/global-change-ecology-and-evolution-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Global Healthcare Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/global-healthcare-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Global Media and Politics (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/media-and-politics-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Global Urbanism and Heritage (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/global-urbanism-and-heritage-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Green Finance and Sustainability Accounting (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/green-finance-and-sustainability-accounting-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Health, Cultures and Societies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/health-cultures-and-societies-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Healthcare Leadership (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/healthcare-leadership-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Hispanic Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/hispanic-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "History (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/history-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "History (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/history-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Human Evolution (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/human-evolution-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Human Resource Management and Strategic Organisation (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/human-resource-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Human Resource Management and Strategic Organisation with a Year in Industry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/human-resource-management-with-a-year-in-industry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Infection and Immunity (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/infection-and-immunity-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Infection, Microbiology and Microbiomes (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/infection-microbiology-and-microbiomes-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Information Systems Management (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/information-systems-management-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Information Technology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/information-technology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Information Technology with a Year in Industry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/information-technology-with-a-year-in-industry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Business (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-business-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Business and Commercial Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-business-and-commercial-law-llm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Business and Strategy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-business-strategy-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Business Law (online) (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-business-law-llm-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Human Resource Management (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-human-resource-management-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Human Rights Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-human-rights-law-llm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Intellectual Property Law (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-intellectual-property-law-llm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Relations and Security (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-relations-and-security-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Relations and Security (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-relations-and-security-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "International Slavery Studies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/international-slavery-studies-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Investigative and Forensic Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/investigative-and-forensic-psychology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Irish Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/irish-studies-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Italian Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/italian-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Latin American Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/latin-american-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Law (General) (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-general-llm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Law and Ethics in Child Health (online) (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-and-ethics-in-child-health-llm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Law, Medicine and Healthcare (LLM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-medicine-and-healthcare-llm",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Management (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/management-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Management (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/management-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Marketing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/marketing-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master in Management (MIM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-in-management-mim",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Business Administration (Football Industries) (MBA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-business-administration-football-industries-mba",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Business Administration (Online Football Industries) (online) (MBA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-business-administration-online-football-industries-mba",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Business Administration (online) (MBA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-business-administration-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Business Administration (The Liverpool MBA) (MBA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-business-administration-mba",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Public Health (Executive) (online) (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-public-health-executive-mph",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Public Health (Global Health Pathway) (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-public-health-global-pathway-mph",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Public Health (Global Health Pathway) (online) (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-public-health-global-health-pathway-mph-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Public Health (Global Mental Health Pathway) (online) (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-public-health-global-mental-health-pathway-mph-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Public Health (Health Economics and Policy Pathway) (online) (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-public-health-health-economics-and-policy-pathway-mph-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Public Health (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-public-health-mph",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Master of Public Health (online) (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/master-of-public-health-mph-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Maternal and Fetal Medicine (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/maternal-and-fetal-medicine-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Mathematical Sciences (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematical-sciences-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Mechanical Engineering with Management (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mechanical-engineering-with-management-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Medieval History (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medieval-history-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Mental Health Psychology (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mental-health-psychology-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Microelectronic Systems (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/microelectronic-systems-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Microelectronic Systems with a Year in Industry (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/microelectronic-systems-with-a-year-in-industry-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Money, Banking and Financial Economics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/money-banking-and-financial-economics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Musculoskeletal Biomechanics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/musculoskeletal-biomechanics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Music (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Music Industry Studies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-industry-studies-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Music Performance and Education (MMus)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/performance-mmus",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Net Zero Buildings (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/net-zero-buildings-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Neuroscience (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/neuroscience-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Nursing (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/nursing-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Occupational and Organisational Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/occupational-and-organisational-psychology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Occupational Therapy (Pre-registration) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/occupational-therapy-pre-registration-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Operations and Supply Chain Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/operations-and-supply-chain-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Organisational and Business Psychology (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/organisational-and-business-psychology-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Orthodontics (DDSc)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/orthodontics-ddsc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Orthoptics (Pre-registration) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/orthoptics-pre-registration-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Paediatric Dentistry (DDSc)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/paediatric-dentistry-ddsc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Palliative and End of Life Care (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/palliative-and-end-of-life-care-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Pharmacology and Toxicology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pharmacology-and-toxicology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Philosophy (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Philosophy (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Philosophy (Public Policy) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-public-policy-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Physiotherapy (Pre-registration) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physiotherapy-pre-registration-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Planetary and One Health (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/planetary-and-one-health-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Political Science and International Relations (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/political-science-and-international-relations-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Portuguese Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/portuguese-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Precision Medicine (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/precision-medicine-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Product Design and Management (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/product-design-and-management-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Project Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/project-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Project Management (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/project-management-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Psychology (Conversion) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/psychology-conversion-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Psychology (Conversion) (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/psychology-conversion-msc-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Public Administration and Policy (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/public-administration-and-policy-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Publishing (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/publishing-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Radiation Detection and Measurement for Nuclear Applications (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/radiation-detection-and-measurement-for-nuclear-applications-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Radiotherapy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/radiotherapy-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Renewable and Sustainable Energy (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/renewable-and-sustainable-energy-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Renewable and Sustainable Energy with a Year in Industry (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/renewable-and-sustainable-energy-with-a-year-in-industry-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Research Methods in Psychology (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/research-methods-in-psychology-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Researching Crisis and Change in Human Geography (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/researching-crisis-and-change-in-human-geography-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Robotics and the Internet of Things (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/robotics-and-the-internet-of-things-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Robotics and the Internet of Things with a Year in Industry (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/robotics-and-the-internet-of-things-with-a-year-in-industry-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Screen Studies (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/screen-studies-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Social Research (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/social-research-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Social Research Methods (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/social-research-methods-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Sociolinguistics - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sociolinguistics-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Spanish Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/spanish-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Sports Business and Analytics (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sports-business-analytics-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Sports Business and Management (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sports-business-and-management-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Strategic Communication (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/strategic-communication-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Sustainable Business (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sustainable-business-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Sustainable Civil and Structural Engineering (MSc (Eng))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sustainable-civil-and-structural-engineering-msc-eng",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Sustainable Heritage Management (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sustainable-heritage-management-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Sustainable Urban Planning (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sustainable-urban-planning-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Teaching English to Speakers of Other Languages (TESOL) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/teaching-english-to-speakers-of-other-languages-tesol-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "The Beatles, Heritage and Culture (online) (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/the-beatles-heritage-and-culture-ma-online",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Theoretical Computer Science (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/theoretical-computer-science-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Theoretical Computer Science with a Year in Industry (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/theoretical-computer-science-with-a-year-in-industry-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Therapeutic Radiography and Oncology (Pre-registration) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/therapeutic-radiography-and-oncology-pre-registration-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Town and Regional Planning (MCD)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/town-and-regional-planning-mcd",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Translation (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/translation-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Translation Studies - Modern Languages and Cultures (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/translation-studies-modern-languages-and-cultures-mres",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Urban Design and Planning (MCD)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/urban-design-and-planning-mcd",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Veterinary Business Management (VBM) (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-business-management-vbm-pgcert",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Veterinary Physiotherapy (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-physiotherapy-postgraduate-diploma-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Veterinary Physiotherapy (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-physiotherapy-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Veterinary Professional Studies (online) (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-professional-studies-postgraduate-certificate-diploma-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Visual Culture (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/visual-culture-ma",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Wildlife Health and Conservation​ (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/wildlife-health-and-conservation-msc",
+      "source_key": "postgraduate-taught"
+    },
+    {
+      "name": "Accounting and Finance (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/accounting-and-finance-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Anatomical Science (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/anatomical-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Anatomical Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/anatomical-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Anatomical Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/anatomical-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Applied and Molecular Microbiology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-and-molecular-microbiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Applied and Molecular Microbiology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-and-molecular-microbiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Applied and Molecular Microbiology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-and-molecular-microbiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Applied Health Research (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-health-research-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Applied Health Research (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-health-research-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Applied Health Research (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-health-research-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Applied Linguistics and Teaching English to Speakers of Other Languages (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/applied-linguistics-and-teaching-english-to-speakers-of-other-languages-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Archaeology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archaeology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Archaeology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archaeology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Architecture (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/architecture-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Architecture (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/architecture-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Archives and Records Management (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archives-and-records-management-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Archives and Records Management (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/archives-and-records-management-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biochemistry (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biochemistry-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biochemistry (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biochemistry-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Bioengineering (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioengineering-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Bioengineering (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioengineering-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Bioengineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioengineering-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Bioinformatics (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioinformatics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Bioinformatics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioinformatics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Bioinformatics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/bioinformatics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biological Sciences (Evolution, Ecology and Behaviour) (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biological-sciences-evolution-ecology-and-behaviour-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biological Sciences (Evolution, Ecology and Behaviour) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biological-sciences-evolution-ecology-and-behaviour-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biological Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biological-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biological Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biological-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biomedical Imaging and Biosensing (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biomedical-imaging-and-biosensing-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biomedical Imaging and Biosensing (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biomedical-imaging-and-biosensing-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biomedical Imaging and Biosensing (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biomedical-imaging-and-biosensing-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biostatistics (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biostatistics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biostatistics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biostatistics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biostatistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biostatistics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biotechnology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biotechnology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biotechnology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biotechnology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Biotechnology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/biotechnology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cancer Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cancer-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cancer Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cancer-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cancer Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cancer-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cancer Medicine (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cancer-medicine-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cancer Medicine (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cancer-medicine-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cancer Medicine (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cancer-medicine-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cardiovascular Science (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cardiovascular-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cardiovascular Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cardiovascular-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cardiovascular Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cardiovascular-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cell Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cell-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cell Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cell-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cell Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cell-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cellular and Molecular Physiology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cellular-and-molecular-physiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cellular and Molecular Physiology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cellular-and-molecular-physiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Cellular and Molecular Physiology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/cellular-and-molecular-physiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Chemical Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemical-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Chemical Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemical-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Chemical Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemical-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Chemistry (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Chemistry (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/chemistry-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Child Health (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/child-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Child Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/child-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Child Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/child-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Classics and Ancient History (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/classics-and-ancient-history-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Classics and Ancient History (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/classics-and-ancient-history-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Engineering (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-engineering-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Engineering (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-engineering-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-engineering-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Psychology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-psychology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Psychology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-psychology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Psychology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-psychology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Science (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Clinical Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/clinical-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Communication and Media (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/communication-and-media-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Communication and Media (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/communication-and-media-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Comparative Literature (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/comparative-literature-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Computational Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computational-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Computational Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computational-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Computational Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computational-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Computer Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Computer Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/computer-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Creative Writing (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/creative-writing-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Critical Care (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/critical-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Critical Care (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/critical-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Critical Care (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/critical-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Dental Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/dental-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Dental Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/dental-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Earth Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/earth-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Earth Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/earth-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Economics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/economics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Education (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/education-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Egyptology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/egyptology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Egyptology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/egyptology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Electrical Engineering and Electronics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-engineering-and-electronics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Electrical Engineering and Electronics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/electrical-engineering-and-electronics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "English (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "English (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "English Language and Linguistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/english-language-and-linguistics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Environmental Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/environmental-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Enzymology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/enzymology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Enzymology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/enzymology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Enzymology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/enzymology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Epidemiology and One Health (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/epidemiology-and-one-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Epidemiology and One Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/epidemiology-and-one-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Epidemiology and One Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/epidemiology-and-one-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Executive Doctorate in Business Administration (DBA)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/executive-doctorate-in-business-administration",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Eye and Vision Science (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/eye-and-vision-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Eye and Vision Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/eye-and-vision-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Eye and Vision Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/eye-and-vision-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Film Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/film-studies-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "French (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/french-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Game Design (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/game-design-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Gastroenterology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/gastroenterology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Gastroenterology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/gastroenterology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Gastroenterology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/gastroenterology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Geography (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/geography-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "German (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/german-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Global Health (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/global-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Global Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/global-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Global Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/global-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Haematology and Leukaemia (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/haematology-and-leukaemia-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Haematology and Leukaemia (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/haematology-and-leukaemia-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Haematology and Leukaemia (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/haematology-and-leukaemia-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Health Data Science (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/health-data-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Health Data Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/health-data-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Health Data Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/health-data-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Health Services Research (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/health-services-research-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Health Services Research (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/health-services-research-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Health Services Research (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/health-services-research-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Hispanic Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/hispanic-studies-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "History (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/history-mphil-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "History (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/history-mphil-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Immunology and Vaccinology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/immunology-and-vaccinology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Immunology and Vaccinology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/immunology-and-vaccinology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Immunology and Vaccinology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/immunology-and-vaccinology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Infectious Diseases (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/infectious-diseases-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Infectious Diseases (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/infectious-diseases-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Infectious Diseases (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/infectious-diseases-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Irish Studies (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/irish-studies-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Irish Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/irish-studies-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Italian (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/italian-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Latin American Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/latin-american-studies-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Law (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/law-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Management (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/management-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Management (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/management-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Marine Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/marine-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Materials, Design and Manufacturing (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/materials-design-and-manufacturing-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Materials, Design and Manufacturing (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/materials-design-and-manufacturing-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Mathematical Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematical-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Mathematical Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mathematical-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Medical Education (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medical-education-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Medical Education (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medical-education-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Medical Education (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medical-education-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Medical Microbiology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medical-microbiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Medical Microbiology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medical-microbiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Medical Microbiology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/medical-microbiology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Mental Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mental-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Mental Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/mental-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Modern Languages (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/modern-languages-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Multiomics (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/multiomics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Multiomics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/multiomics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Multiomics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/multiomics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Musculoskeletal Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/musculoskeletal-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Musculoskeletal Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/musculoskeletal-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Musculoskeletal Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/musculoskeletal-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Music (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Music (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/music-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Neurobiology and Neurodegeneration (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/neurobiology-and-neurodegeneration-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Neurobiology and Neurodegeneration (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/neurobiology-and-neurodegeneration-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Neurobiology and Neurodegeneration (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/neurobiology-and-neurodegeneration-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Neurological Science (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/neurological-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Neurological Science (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/neurological-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Neurological Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/neurological-science-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Obesity and Endocrinology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/obesity-and-endocrinology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Obesity and Endocrinology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/obesity-and-endocrinology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Obesity and Endocrinology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/obesity-and-endocrinology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Palliative Care (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/palliative-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Palliative Care (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/palliative-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Palliative Care (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/palliative-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Pancreatology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pancreatology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Pancreatology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pancreatology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Pancreatology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pancreatology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Pharmacology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pharmacology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Pharmacology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pharmacology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Pharmacology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/pharmacology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Philosophy (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Philosophy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/philosophy-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Physics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Physics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/physics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Planning (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/planning-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Plant Biochemistry (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/plant-biochemistry-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Plant Biochemistry (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/plant-biochemistry-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Plant Biochemistry (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/plant-biochemistry-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Politics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/politics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Politics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/politics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Primary Care (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/primary-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Primary Care (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/primary-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Primary Care (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/primary-care-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Psychology (Science) (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/psychology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Psychology (Science) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/psychology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Public Health (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/public-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Public Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/public-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Public Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/public-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Radiobiology and Radiotherapy (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/radiobiology-and-radiotherapy-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Radiobiology and Radiotherapy (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/radiobiology-and-radiotherapy-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Radiobiology and Radiotherapy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/radiobiology-and-radiotherapy-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Renal Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/renal-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Renal Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/renal-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Renal Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/renal-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Sociolinguistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sociolinguistics-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Sociology, Social Policy and Criminology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sociology-social-policy-and-criminology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Sociology, Social Policy and Criminology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/sociology-social-policy-and-criminology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Structural Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/structural-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Structural Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/structural-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Structural Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/structural-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Surgery and Oncology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/surgery-and-oncology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Surgery and Oncology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/surgery-and-oncology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Surgery and Oncology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/surgery-and-oncology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Systems Biology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/systems-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Systems Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/systems-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Systems Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/systems-biology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Translation Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/translation-studies-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Veterinary Clinical Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-clinical-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Veterinary Clinical Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-clinical-sciences-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Veterinary Pathology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-pathology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Veterinary Pathology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/veterinary-pathology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Virology (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/virology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Virology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/virology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Virology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/virology-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Women's Health (MD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/womens-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Women's Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/womens-health-phd",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Women's Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.liverpool.ac.uk/courses/womens-health-phd",
+      "source_key": "postgraduate-research"
+    }
+  ]
+}

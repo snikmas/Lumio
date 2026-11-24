@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "key": "princeton",
+  "sources": [
+    {
+      "key": "undergraduate-majors",
+      "label": "Princeton Undergraduate Admission majors",
+      "url": "https://admission.princeton.edu/academics/degrees-departments",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The 37 majors displayed by Undergraduate Admission. Applicants apply to Princeton, then choose an area of study.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://admission.princeton.edu/apply/international-students",
+        "scope": "International undergraduate applicants and language requirements."
+      }
+    },
+    {
+      "key": "graduate-fields",
+      "label": "Princeton Graduate School degrees",
+      "url": "https://gradschool.princeton.edu/academics/degrees-requirements/fields-study",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Master’s and doctoral awards named in the Fields of Study table. Includes named combined awards. Fall 2027 closed routes, employer-restricted Chemistry M.S., nondegree programmes, certificates and generic joint listings are excluded.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.princeton.edu/admission-aid/international-students",
+        "scope": "Princeton explains how international applicants apply for graduate and undergraduate admission."
+      }
+    },
+    {
+      "key": "graduate-deadlines",
+      "label": "Princeton Graduate School current application windows",
+      "url": "https://gradschool.princeton.edu/admission-onboarding/prepare/application-deadlines",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Fall 2027 deadlines and current exceptions, including Computer Science M.S.E. and Population Studies.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.princeton.edu/admission-aid/international-students",
+        "scope": "Princeton explains how international applicants apply for graduate and undergraduate admission."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Anthropology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Applied and Computational Math (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Architecture (M.Arch.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Architecture (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Art and Archaeology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Astrophysical Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Bioengineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Biophysics (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Chemical and Biological Engineering (M.Eng.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Chemical and Biological Engineering (M.S.E.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Chemical and Biological Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Chemistry (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Civil and Environmental Engineering (M.Eng.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Civil and Environmental Engineering (M.S.E.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Civil and Environmental Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Classics (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Comparative Literature (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Computer Science (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "East Asian Studies (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Economics (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Electrical and Computer Engineering (M.Eng.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "English (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Finance (M.Fin.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "French and Italian (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Geosciences (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "German (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "History (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "History of Science (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Materials Science and Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Mathematics (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Mechanical and Aerospace Engineering (M.Eng.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Mechanical and Aerospace Engineering (M.S.E.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Mechanical and Aerospace Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Molecular Biology (M.D./Ph.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Molecular Biology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Music Composition (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Musicology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Near Eastern Studies (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Neuroscience (M.D./Ph.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Neuroscience (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Operations Research and Financial Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Philosophy (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Physics (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Plasma Physics (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Politics (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Princeton School of Public and International Affairs (M.P.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Princeton School of Public and International Affairs (M.P.P.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Princeton School of Public and International Affairs (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Psychology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Quantitative and Computational Biology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Quantum Science and Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Religion (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Slavic Languages and Literatures (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Sociology (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "Spanish and Portuguese (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-fields"
+    },
+    {
+      "name": "African American Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://aas.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Anthropology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://anthropology.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://soa.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Art & Archaeology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://artandarchaeology.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Astrophysical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://web.astro.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chemical and Biological Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://cbe.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://chemistry.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Civil and Environmental Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://cee.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Classics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://classics.princeton.edu/programs/undergraduate/overview",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Comparative Literature",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://complit.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.cs.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "East Asian Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://eas.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://eeb.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://economics.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Electrical and Computer Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ece.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://english.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "French and Italian",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://fit.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Geosciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://geosciences.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "German",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://german.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://history.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Linguistics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://linguistics.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.math.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Mechanical and Aerospace Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://mae.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Molecular Biology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://molbio.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://music.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Near Eastern Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://nes.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Neuroscience",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://pni.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Operations Research and Financial Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://orfe.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://philosophy.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://phy.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Politics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://politics.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://psych.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Public Policy (Princeton School of Public and International Affairs)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://spia.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Religion",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://religion.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Slavic Languages and Literatures",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://slavic.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Sociology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sociology.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    },
+    {
+      "name": "Spanish and Portuguese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://spo.princeton.edu/",
+      "source_key": "undergraduate-majors"
+    }
+  ]
+}

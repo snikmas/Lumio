@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "key": "kth",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "KTH's organisation | KTH",
+      "url": "https://www.kth.se/en/om/organisation",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Architecture and the Built Environment (ABE)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Electrical Engineering and Computer Science (EECS)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Industrial Engineering and Management (ITM)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Engineering Sciences in Chemistry, Biotechnology and Health (CBH)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Engineering Sciences (SCI)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    }
+  ]
+}

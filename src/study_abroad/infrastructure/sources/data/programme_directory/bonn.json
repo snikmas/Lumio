@@ -1,0 +1,2197 @@
+{
+  "schema_version": 1,
+  "key": "bonn",
+  "sources": [
+    {
+      "key": "international-doctoral",
+      "label": "International doctoral students",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/considering-a-doctorate/international-doctoral-students",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "International doctoral guidance about admission and language proficiency.",
+      "audience": "international"
+    },
+    {
+      "key": "degree-directory",
+      "label": "University of Bonn degrees A–Z",
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic degree and state examination entries across 9 official directory pages. Standalone minors are excluded. Teaching language is shown where corroborated by the checked catalogue filters.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment/applications-from-international-students",
+        "scope": "The university sets degree application and enrolment requirements for international students. German or other language proficiency, recognised qualifications and course-specific restrictions apply."
+      }
+    },
+    {
+      "key": "international-doctoral-schools",
+      "label": "Bonn International Graduate Schools",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/considering-a-doctorate/bonn-international-graduate-schools",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "international",
+      "scope": "Thirteen internationally recruiting graduate schools and their English-language structured doctoral routes. Other structured programmes and individual doctoral admissions use separate university routes."
+    },
+    {
+      "key": "all-degree-index-pages",
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z",
+      "label": "University of Bonn degree directory: all nine pages",
+      "scope": "All current unfiltered directory result pages (start 0 through 240, 30 per page) read. Degree and major routes retained, standalone minor-only records excluded. State examinations classified as other; languages are not inferred.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Agricultural and Food Economics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-and-food-economics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agricultural Economics and Social Sciences (Master of Education, Vocational School (Small Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-economics-and-social-sciences-mebkss",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agricultural Economics and Social Sciences (Teaching Bachelor, None)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-economics-and-social-sciences-blno",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agricultural Science (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-science-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agricultural Science (Master of Education, Vocational School (Great Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-science-mebkgs",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agricultural Science (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-science-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agricultural Sciences (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-sciences-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agricultural Sciences and Resource Management in the Tropics and Subtropics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agricultural-sciences-and-resource-management-in-the-tropics-and-subtropics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agronomy (Crop Production) (Teaching Bachelor, None)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agronomy-crop-production-blno",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Agronomy (Crop Production) (Master of Education, Vocational School (Small Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/agronomy-crop-production-mebkss",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Ancient Greek Literature and its Tradition (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/ancient-greek-literature-and-its-tradition-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Ancient Latin Literature and its Tradition (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/ancient-latin-literature-and-its-tradition-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Animal Sciences (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/animal-sciences-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Animal Sciences (Animal Husbandry) (Teaching Bachelor, None)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/animal-sciences-animal-husbandry-blbk",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Animal Sciences (Animal Husbandry) (Master of Education, Vocational School (Small Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/animal-sciences-animal-husbandry-mebkss",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Anthropology of the Americas (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/anthropology-of-the-americas-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Anthropology of the Americas (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English",
+        "German",
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/anthropology-of-the-americas-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Applied Linguistics (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/applied-linguistics-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Archaeological Sciences (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/archaeological-sciences-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Archaeologies (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/archaeologies-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Archaeologies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/archaeologies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Art History (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/art-history-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Art History (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/art-history-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Art History (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/art-history-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Artificial Intelligence (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/artificial-intelligence-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Asian and Islamic Art History (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/asian-and-islamic-art-history-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Asian Studies (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/asian-studies-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Asian Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English",
+        "German"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/asian-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Astrophysics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/astrophysics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Biblical Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/biblical-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Biochemistry (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/biochemistry-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Biology (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/biology-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Biology (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/biology-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Biology (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/biology-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Religious Education (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-religious-education-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Religious Education (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-religious-education-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Religious Education (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-religious-education-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Religious Education (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-religious-education-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Theology (Church Degree, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-theology-kiex",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Theology (Magister Theologiae, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-theology-mtheo",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Theology (Bachelor of Arts, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-theology-ba",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Theology (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-theology-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Catholic Theology (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/catholic-theology-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Chemistry (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/chemistry-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Chemistry (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/chemistry-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Chemistry (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/chemistry-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Chemistry (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/chemistry-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Chemistry (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/chemistry-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Chemistry (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/chemistry-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Comparative Literature (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/comparative-literature-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Comparative Literature (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/comparative-literature-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Comparative Religious Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/comparative-religious-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Comparative Theological Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/comparative-theological-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Computer Science (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/computer-science-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Computer Science (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/computer-science-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Computer Science (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/computer-science-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Computer Science (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/computer-science-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Computer Science (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/computer-science-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Computer Science (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/computer-science-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Crop Science (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/crop-science-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Cultures of Modernity in Music and Sound (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/cultures-of-modernity-in-music-and-sound-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Cyber Security (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/cyber-security-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Cyber Security (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/cyber-security-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Dentistry (State Examination, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/dentistry-stex",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Dependency and Slavery Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/dependency-and-slavery-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Disaster Management and Risk Governance (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/disaster-management-and-risk-governance-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Drug Regulatory Affairs (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/drug-regulatory-affairs-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Drug Research (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/drug-research-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Drug Therapy Safety Management (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/drug-therapy-safety-management-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics and Computer Science (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-and-computer-science-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics-Politics/Social Sciences (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-politics-social-sciences-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics-Politics/Social Sciences (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-politics-social-sciences-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics/Politics (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-politics-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Economics/Politics (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-politics-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Ecumenical Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/ecumenical-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Educational Sciences (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/educational-sciences-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Educational Sciences (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/educational-sciences-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Educational Sciences (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/educational-sciences-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Educational Sciences (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/educational-sciences-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Educational Sciences (Master of Education, Vocational School (Great Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/educational-sciences-mebkgs",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "English (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/english-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "English (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/english-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "English (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/english-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "English (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/english-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "English Literatures and Cultures (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/english-literatures-and-cultures-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "English Studies (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/english-studies-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "English Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/english-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "European and Asian Art History (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/european-and-asian-art-history-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Extended Ecumenical Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/extended-ecumenical-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Food Chemistry (State Examination, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/food-chemistry-stex",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Food Technology (Food Engineering) (Master of Education, Vocational School (Small Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/food-technology-food-engineering-mebkss",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "French (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/french-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "French (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/french-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "French (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/french-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "French (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/french-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "French Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/french-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geochemistry/Petrology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geochemistry-petrology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geodesy and Geoinformation (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geodesy-and-geoinformation-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geodesy and Geoinformation (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geodesy-and-geoinformation-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geodetic Engineering (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geodetic-engineering-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geography (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geography-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geography (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geography-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geography (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geography-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geography (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geography-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geography of Environmental Risks and Human Security (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geography-of-environmental-risks-and-human-security-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Geosciences (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/geosciences-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German (Teaching Bachelor, None)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-blno",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German and Comparative Literature (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-and-comparative-literature-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German as a second and foreign language (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-as-a-second-and-foreign-language-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German Language and Literature (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-language-and-literature-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German Language and Literature (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-language-and-literature-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German Language and Literature, Comparative Literature and Cultural Studies (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-language-and-literature-comparative-literature-and-cultural-studies-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German-French Studies (Bachelor of Arts, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-french-studies-ba",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German-French Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-french-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German-Italian Studies (Bachelor of Arts, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-italian-studies-ba",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "German-Italian Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/german-italian-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Global Health (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/global-health-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Greek (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/greek-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Greek (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/greek-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Greek and Latin Literary and Cultural Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/greek-and-latin-literary-and-cultural-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Hispanic Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/hispanic-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "History (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/history-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "History (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/history-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "History (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/history-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "History (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/history-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "History (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/history-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Human Medicine (State Examination, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/human-medicine-stex",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Immunobiology: From Molecules to Integrative Systems (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/immunobiology-from-molecules-to-integrative-systems-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Italian (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/italian-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Italian (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/italian-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Italian Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/italian-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Language and Communication in the Global Media Society (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/language-and-communication-in-the-global-media-society-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Latin (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/latin-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Latin (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/latin-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Latin American and Ancient American Studies (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/latin-american-and-ancient-american-studies-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Latin American Cultural Studies / Estudios culturales de América Latina (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/latin-american-cultural-studies-estudios-culturales-de-america-latina-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Law (State Examination, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/law-stex",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Law and Economics (Bachelor of Laws, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/law-and-economics-llb",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Legal Psychology with a specialization in Criminal Psychology (Psychology in Prisons and Forensic Hospitals) (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/legal-psychology-with-a-specialization-in-criminal-psychology-psychology-in-prisons-and-forensic-hospitals-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Legal Psychology with a specialization in Forensic Psychology (Statement Validity Analysis and Child Custody Evaluation) (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/legal-psychology-with-a-specialization-in-forensic-psychology-statement-validity-analysis-and-child-custody-evaluation-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Life Science Informatics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/life-science-informatics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Linguistics (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/linguistics-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Market and Consumption (Teaching Bachelor, None)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/market-and-consumption-blbk",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Market and Consumption (Master of Education, Vocational School (Small Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/market-and-consumption-mebkss",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mathematics (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mathematics (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mathematics (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mathematics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mathematics (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mathematics (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Media Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/media-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Media Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/media-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Medical Immunosciences and Infection (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/medical-immunosciences-and-infection-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Medieval Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/medieval-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Meteorology and Geophysics (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/meteorology-and-geophysics-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Microbiology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/microbiology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Midwifery (Bachelor of Science, Dual)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/midwifery-bscdl",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mobile Robotics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mobile-robotics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Molecular Biomedicine (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/molecular-biomedicine-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Molecular Cell Biology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/molecular-cell-biology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Molecular Food Technology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/molecular-food-technology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Mongolian Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mongolian-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Musicology / Sound Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/musicology-sound-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Nature Conservation and Landscape Ecology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/nature-conservation-and-landscape-ecology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Neurosciences (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/neurosciences-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "North American Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/north-american-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Nutrition and Food Sciences (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/nutrition-and-food-sciences-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Nutrition Science and Home Economics (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/nutrition-science-and-home-economics-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Nutrition Science and Home Economics (Master of Education, Vocational School (Great Professional Specialisation))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/nutrition-science-and-home-economics-mebkgs",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Nutrition Science and Home Economics (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/nutrition-science-and-home-economics-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Nutrition Sciences (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/nutrition-sciences-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Old Catholic and Ecumenical Theology (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/old-catholic-and-ecumenical-theology-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Organismic Biology, Evolutionary Biology and Palaeobiology (OEP Biology) (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/organismic-biology-evolutionary-biology-and-palaeobiology-oep-biology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Paleontology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/paleontology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Pharmacy (State Examination, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/pharmacy-stex",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Philosophy (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/philosophy-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Philosophy (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/philosophy-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Philosophy (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/philosophy-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Philosophy/Practical Philosophy (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/philosophy-practical-philosophy-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Philosophy/Practical Philosophy (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/philosophy-practical-philosophy-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Physics (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/physics-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Physics (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/physics-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Physics (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/physics-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Physics (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/physics-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Physics (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/physics-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Physics (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/physics-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Physics of the Earth and Atmosphere (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/physics-of-the-earth-and-atmosphere-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Planetary Health (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/planetary-health-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Plant Sciences (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/plant-sciences-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Political Science (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/political-science-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Political-Historical Studies (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/political-historical-studies-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Politics and Society (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/politics-and-society-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Politics and Society (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/politics-and-society-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Practical Philosophy (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/practical-philosophy-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Practical Philosophy (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/practical-philosophy-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Religious Education (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-religious-education-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Religious Education (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-religious-education-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Theology (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-theology-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Theology (Church Degree, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-theology-kiex",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Theology (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-theology-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Theology (Magister Theologiae, Single-Subject)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-theology-mtheo",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Theology (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-theology-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Theology and Hermeneutics (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-theology-and-hermeneutics-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Protestant Theology and Hermeneutics (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/protestant-theology-and-hermeneutics-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Provenance Research and History of Collecting (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/provenance-research-and-history-of-collecting-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Psychology (Bachelor of Science, Single-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/psychology-bsc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Psychology (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/psychology-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Psychology with a specialization in Clinical Psychology and Psychotherapy (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/psychology-with-a-specialization-in-clinical-psychology-and-psychotherapy-msc",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Renaissance Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/renaissance-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Romance Studies (Bachelor of Arts, Major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/romance-studies-bakf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Romance Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "French",
+        "Italian",
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/romance-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Safeguarding Against Sexual Violence and Abuse of Power in Organizations (Master’s degree for continuing education, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/safeguarding-against-sexual-violence-and-abuse-of-power-in-organizations-wm",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Scandinavian Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/scandinavian-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Scandinavian Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/scandinavian-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Slavery Studies (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/slavery-studies-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Sociology (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/sociology-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "South Asian Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/south-asian-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Southeast Asian Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/southeast-asian-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Spanish (Teaching Bachelor, Grammar/Comprehensive School)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/spanish-blgg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Spanish (Master of Education, Grammar/Comprehensive School)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/spanish-megg",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Spanish (Teaching Bachelor, Vocational School (Two-Subject))",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/spanish-blbkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Spanish (Master of Education, Vocational School (Two-Subject))",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/spanish-mebkts",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Spanish Culture and European Identity (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Spanish"
+      ],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/spanish-culture-and-european-identity-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Strategy and International Security (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/strategy-and-international-security-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Tibetan Studies (Bachelor of Arts, Dual-Subject)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/tibetan-studies-bazf",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Transcultural Studies / Cultural Anthropology (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/transcultural-studies-cultural-anthropology-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Transnational European and East Asian Culture and History - TEACH (Master of Arts, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/transnational-european-and-east-asian-culture-and-history-teach-ma",
+      "source_key": "degree-directory"
+    },
+    {
+      "name": "Immunosciences and Infection",
+      "unit": "Bonn International Graduate School Immunosciences and Infection",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Oriental and Asian Studies",
+      "unit": "Bonn International Graduate School of Oriental and Asian Studies",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Economics",
+      "unit": "Bonn Graduate School of Economics",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Drug Sciences",
+      "unit": "Bonn International Graduate School of Drug Sciences",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Neuroscience",
+      "unit": "Bonn International Graduate School of Neuroscience",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Clinical and Population Sciences",
+      "unit": "Bonn International Graduate School of Clinical and Population Sciences",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Physics and Astronomy",
+      "unit": "Bonn-Cologne Graduate School of Physics and Astronomy",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Chemistry",
+      "unit": "Bonn International Graduate School of Chemistry",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Mathematics",
+      "unit": "Bonn International Graduate School of Mathematics",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Development Research",
+      "unit": "Bonn International Graduate School of Development Research",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Land and Food",
+      "unit": "Bonn International Graduate School Land and Food",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Biology",
+      "unit": "Bonn International Graduate School for Biology",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "Computer Science",
+      "unit": "Bonn International Graduate School Computer Science",
+      "level": "phd",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "international-doctoral-schools"
+    },
+    {
+      "name": "European Master in Neurotechnology (EMN) (Master of Science, Single-Subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/european-master-in-neurotechnology-emn-msc",
+      "source_key": "all-degree-index-pages"
+    }
+  ]
+}

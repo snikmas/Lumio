@@ -49,6 +49,8 @@ export type University = {
   country: string
   city?: string | null
   programme_directory_url?: string
+  scholarship_directory_count?: number | null
+  programme_directory_count?: number | null
   funding_directory_url?: string
   checked_at?: string
   coverage_note: string

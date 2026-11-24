@@ -130,7 +130,7 @@ function assertResearchSave(payload, job, chat) {
   assert.match(payload.action_id, /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/)
 }
 
-function workspaceFixture({bookmarks = [], applications = [], activeJob = null, watched = []} = {}) {
+function workspaceFixture({bookmarks = [], applications = [], activeJob = null, watched = [], scholarshipDirectories = {}, programmeDirectories = {}} = {}) {
   const watchedIds = new Set(watched)
   const removals = new Map()
   const saved = new Map(bookmarks.map(item => [item.opportunity_id, snapshot(item)]))
@@ -168,7 +168,14 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
         settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
       if (path === '/catalogue') return ok(catalogue)
-      if (path === '/catalogue/universities') return ok(universities)
+      if (path === '/catalogue/universities') return ok(universities.map(item => ({...item,
+        scholarship_directory_count: scholarshipDirectories[item.university_id]?.awards.length ?? null,
+        programme_directory_count: programmeDirectories[item.university_id]?.programmes.length ?? null,
+      })))
+      const scholarshipDirectory = path.match(/^\/catalogue\/universities\/([\da-f-]+)\/scholarship-directory$/)
+      if (scholarshipDirectory) return ok(scholarshipDirectories[scholarshipDirectory[1]] ?? {sources: [], awards: [], checked_on: null})
+      const programmeDirectory = path.match(/^\/catalogue\/universities\/([\da-f-]+)\/programme-directory$/)
+      if (programmeDirectory) return ok(programmeDirectories[programmeDirectory[1]] ?? {sources: [], programmes: []})
       if (path === '/saved') return ok([...saved.values()])
       if (path === '/funding-preparations') return ok([])
       if (path === '/documents') return ok([])

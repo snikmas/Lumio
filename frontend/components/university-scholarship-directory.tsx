@@ -1,0 +1,62 @@
+'use client'
+
+import {useCallback, useState} from 'react'
+import {useCatalogueRead} from '@/lib/use-catalogue'
+import {localizedLabels, t} from '@/lib/language'
+import {api} from '@/lib/workspace-api'
+import styles from './university-programme-directory.module.css'
+
+type Directory = {
+  checked_on: string | null
+  sources: {url: string; coverage: 'partial' | 'complete' | 'blocked'; note: string}[]
+  awards: {
+    title: string
+    url: string
+    source_url: string
+    applicant_scope?: 'domestic_only' | 'uk_home_fee_status' | null
+    not_expected_for_new_entrants_in?: string | null
+    closes_on?: string | null
+  }[]
+}
+const coverage = localizedLabels({partial: '部分收录', complete: '已收齐此来源所列奖项', blocked: '未能完整读取'})
+const pageSize = 25
+
+export function UniversityScholarshipDirectory({universityId}: {universityId: string}) {
+  const read = useCallback(() => api<Directory>(`/catalogue/universities/${universityId}/scholarship-directory`), [universityId])
+  const {data, loading, error, load} = useCatalogueRead(read)
+  const [query, setQuery] = useState('')
+  const [limit, setLimit] = useState(pageSize)
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const matches = data?.awards.filter(award => terms.every(term => award.title.toLowerCase().includes(term))) ?? []
+
+  return <section aria-labelledby="scholarships-title" className={styles.directory}>
+    <h2 id="scholarships-title" tabIndex={-1} className="section-title">{t('奖学金目录')}</h2>
+    {error && <div role="alert" className="connection-notice"><p>{t('暂时无法读取奖学金目录。')}</p>
+      <button className="outline-button" onClick={() => void load()}>{t('重试')}</button></div>}
+    {loading && !data && <p role="status">{t('正在读取奖学金…')}</p>}
+    {data && <>
+      <p className={styles.note}>{data.awards.length ? t('已收录大学官网列出的 {0} 项资助。申请资格、金额和开放时间请以官方页面为准。', data.awards.length) : t('此目录暂无已核实名称的奖学金。')}</p>
+      {data.sources.length > 0 && <details className={styles.sourcePanel}><summary>{t('奖学金来源与收录范围 · {0}', data.checked_on ?? '')}</summary>
+        <ul>{data.sources.map(source => <li key={source.url}>
+          <a href={source.url} target="_blank" rel="noreferrer">{new URL(source.url).hostname}</a> · {coverage[source.coverage]}
+          <p>{source.note}</p>
+        </li>)}</ul>
+      </details>}
+      {data.awards.length > 0 && <>
+        <div className={styles.filters}><div><label htmlFor="scholarship-query">{t('搜索本校奖学金')}</label>
+          <input id="scholarship-query" type="search" value={query} onChange={event => {setQuery(event.target.value); setLimit(pageSize)}}/>
+        </div></div>
+        <p className={styles.note} role="status">{t('显示 {0} 项，共 {1} 项匹配', Math.min(limit, matches.length), matches.length)}</p>
+        <ul>{matches.slice(0, limit).map(award => <li key={award.url + ' ' + award.title}>
+          <a href={award.url} target="_blank" rel="noreferrer">{award.title}</a>
+          {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
+          {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
+          {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
+          {award.closes_on && <p>{t('申请截止日期为 {0}。', award.closes_on)}</p>}
+          {award.source_url !== award.url && <p><a href={award.source_url} target="_blank" rel="noreferrer">{t('查看收录来源')}</a></p>}
+        </li>)}</ul>
+        {limit < matches.length && <button className="outline-button" onClick={() => setLimit(limit + pageSize)}>{t('显示更多奖学金')}</button>}
+      </>}
+    </>}
+  </section>
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "key": "helsinki",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties and field-specific units | University of Helsinki",
+      "url": "https://www.helsinki.fi/en/research/research-units-and-infrastructures/faculties-and-field-specific-units",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Agriculture and Forestry",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Humanities",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Cultures",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "Department of Digital Humanities",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "Department of Finnish, Finno-Ugrian and Scandinavian Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "Department of Languages",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "Department of Philosophy, History and Art",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "Aleksanteri Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "Faculty of Biological and Environmental Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Educational Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Clinicum",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "Medicum",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "Research Programs Unit",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "Faculty of Pharmacy",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Theology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Veterinary Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Swedish School of Social Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    }
+  ]
+}

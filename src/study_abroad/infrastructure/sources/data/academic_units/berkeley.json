@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "key": "berkeley",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Schools & colleges - University of California, Berkeley",
+      "url": "https://www.berkeley.edu/academics/schools-colleges/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Academic departments & programs - University of California, Berkeley",
+      "url": "https://www.berkeley.edu/atoz/dept/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "college-chemistry",
+      "label": "About Berkeley’s College of Chemistry",
+      "url": "https://chemistry.berkeley.edu/about",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Formal name and two departments of the College of Chemistry."
+    },
+    {
+      "key": "letters-science-divisions",
+      "label": "College of Letters & Science divisions",
+      "url": "https://ls.berkeley.edu/ls-divisions",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The five divisions under the College of Letters & Science."
+    },
+    {
+      "key": "computing-data-science",
+      "label": "College of Computing, Data Science, and Society research",
+      "url": "https://cdss.berkeley.edu/research",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The college names affiliated departments, centres and research institutes. The Department of Electrical Engineering & Computer Sciences is shared with Engineering."
+    }
+  ],
+  "units": [
+    {
+      "name": "Haas School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Chemistry",
+      "kind": "college",
+      "url": "https://chemistry.berkeley.edu/",
+      "source_key": "college-chemistry",
+      "parent": null
+    },
+    {
+      "name": "Department of Chemical and Biomolecular Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "college-chemistry",
+      "parent": "College of Chemistry"
+    },
+    {
+      "name": "College of Computing, Data Science, and Society",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Statistics",
+      "kind": "department",
+      "url": null,
+      "source_key": "computing-data-science",
+      "parent": "College of Computing, Data Science, and Society"
+    },
+    {
+      "name": "Berkeley Institute for Data Science",
+      "kind": "institute",
+      "url": null,
+      "source_key": "computing-data-science",
+      "parent": "College of Computing, Data Science, and Society"
+    },
+    {
+      "name": "Center for Computational Biology",
+      "kind": "centre",
+      "url": null,
+      "source_key": "computing-data-science",
+      "parent": "College of Computing, Data Science, and Society"
+    },
+    {
+      "name": "Berkeley School of Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Engineering",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Bioengineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "Civil & Environmental Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "Electrical Engineering & Computer Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "Industrial Engineering & Operations Research",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "Materials Science & Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "Nuclear Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "College of Environmental Design",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Environmental Design"
+    },
+    {
+      "name": "Landscape Architecture",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Environmental Design"
+    },
+    {
+      "name": "City and Regional Planning",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Environmental Design"
+    },
+    {
+      "name": "School of Information",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Journalism",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Letters & Science",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Rausser College of Natural Resources",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Agricultural and Resource Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Rausser College of Natural Resources"
+    },
+    {
+      "name": "Environmental Science, Policy, and Management",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Rausser College of Natural Resources"
+    },
+    {
+      "name": "Nutritional Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Rausser College of Natural Resources"
+    },
+    {
+      "name": "Plant and Microbial Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Rausser College of Natural Resources"
+    },
+    {
+      "name": "School of Optometry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Richard and Rhoda Goldman School of Public Policy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Social Welfare",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Ancient Greek & Roman Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Arts & Humanities"
+    },
+    {
+      "name": "Arts & Humanities",
+      "kind": "division",
+      "url": null,
+      "source_key": "letters-science-divisions",
+      "parent": "College of Letters & Science"
+    },
+    {
+      "name": "Biological Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "letters-science-divisions",
+      "parent": "College of Letters & Science"
+    },
+    {
+      "name": "Mathematical & Physical Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "letters-science-divisions",
+      "parent": "College of Letters & Science"
+    },
+    {
+      "name": "Department of Chemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "college-chemistry",
+      "parent": "College of Chemistry"
+    },
+    {
+      "name": "Undergraduate Studies",
+      "kind": "division",
+      "url": null,
+      "source_key": "letters-science-divisions",
+      "parent": "College of Letters & Science"
+    },
+    {
+      "name": "Social Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "letters-science-divisions",
+      "parent": "College of Letters & Science"
+    }
+  ]
+}

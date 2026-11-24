@@ -1,0 +1,3251 @@
+{
+  "schema_version": 1,
+  "key": "bologna",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "First and single cycle degree programmes",
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Undergraduate and integrated degree options.",
+      "audience": "general"
+    },
+    {
+      "key": "bachelor",
+      "label": "First and single cycle degree programmes",
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree?orderby=department",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "English and Italian degree cards in the official 2026/27 directory, grouped by 30 of 31 academic departments. The longer single-cycle degrees lead to a second-cycle qualification.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/enrolling-in-first-or-single-cycle-degree-programme-foreign-qualification",
+        "scope": "Bologna publishes a first and single cycle entry route for foreign school qualifications. Applicants should check Italian or English requirements and programme selection rules."
+      }
+    },
+    {
+      "key": "masters",
+      "label": "Second cycle degree programmes",
+      "url": "https://www.unibo.it/en/study/second-cycle-degree?orderby=department",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "English and Italian degree cards in the official 2026/27 directory, grouped by 30 of 30 academic departments. The longer single-cycle degrees lead to a second-cycle qualification.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/foreign-degree-recognition",
+        "scope": "Bologna publishes foreign qualification rules for entry into second cycle degrees. Individual programmes set subject, selection and teaching-language requirements."
+      }
+    },
+    {
+      "key": "doctoral",
+      "label": "Bologna doctoral programmes 2026/27",
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All published PhD titles in the 2026/27 catalogue. Each round publishes different available positions, scholarship terms, timelines and language requirements.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/attachments/42-call-for-applications-first-round/%40%40download/file/42%2520cycle_CallforApplications_FirstRound_ENG.pdf",
+        "scope": "The open call for the 42nd cycle includes eligibility and application requirements for applicants holding qualifications awarded abroad."
+      }
+    },
+    {
+      "key": "all-undergraduate-department-cards",
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree?orderby=department",
+      "label": "Bologna undergraduate degree cards: all 31 departments",
+      "scope": "Expanded all 31 department accordions using the website public /elenco view; read all 118 current degree cards. Added the two named degree entries absent from prior snapshot. Italian-taught routes are included without assuming nationality restrictions. Existing single-cycle degree levels preserved.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Exercise and Sport Sciences (Bologna, 6621)",
+      "level": "bachelor",
+      "unit": "Department for Life Quality Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6621",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Exercise and Sport Sciences (Rimini, 6622)",
+      "level": "bachelor",
+      "unit": "Department for Life Quality Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6622",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Agri-food economics and markets",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6625",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Agricultural Technology",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6627",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Animal Production",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6655",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Food Technology",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6629",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Land and Agro-Forestry Technologies",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6626",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Sciences and Culture of Gastronomy",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6681",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Sciences and Technologies for Green and Landscape",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6628",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Viticulture and Enology",
+      "level": "bachelor",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6630",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Architecture",
+      "level": "master",
+      "unit": "Department of Architecture",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6729",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Architecture-Engineering",
+      "level": "bachelor",
+      "unit": "Department of Architecture",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6608",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Industrial Design",
+      "level": "bachelor",
+      "unit": "Department of Architecture",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6658",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Biological Sciences",
+      "level": "bachelor",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6605",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Biology of Human and Environmental Health",
+      "level": "bachelor",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/5909",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Environmental Sciences",
+      "level": "bachelor",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6642",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Geological Sciences",
+      "level": "bachelor",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6345",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Natural Sciences",
+      "level": "bachelor",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6643",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Dental Hygiene",
+      "level": "bachelor",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8481",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Medicine and Surgery",
+      "level": "master",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6731",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Neurophysiopathology techniques",
+      "level": "bachelor",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8482",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Orthopaedics Techniques",
+      "level": "bachelor",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/5915",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Physiotherapy",
+      "level": "bachelor",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8476",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Podiatry",
+      "level": "bachelor",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8479",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Professional education",
+      "level": "bachelor",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8477",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "School of Dentistry",
+      "level": "master",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6738",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Speech and Language Therapy",
+      "level": "bachelor",
+      "unit": "Department of Biomedical and Neuromotor Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/9080",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Chemistry and Materials Chemistry",
+      "level": "bachelor",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6257",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Building Construction Engineering",
+      "level": "bachelor",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6623",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Chemical and Biochemical Engineering",
+      "level": "bachelor",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6674",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6667",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6666",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Techniques and Management for Construction and Land",
+      "level": "bachelor",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6115",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Humanities",
+      "level": "bachelor",
+      "unit": "Department of Classical Philology and Italian Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6601",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Computer Engineering",
+      "level": "bachelor",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6668",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6640",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Computer Science and Engineering",
+      "level": "bachelor",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6673",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Computer Systems Technologies",
+      "level": "bachelor",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6007",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Information Science for Management",
+      "level": "bachelor",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6641",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Conservation and restoration of cultural heritage",
+      "level": "master",
+      "unit": "Department of Cultural Heritage",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8616",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Cultural Heritage",
+      "level": "bachelor",
+      "unit": "Department of Cultural Heritage",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6255",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Economics and Finance",
+      "level": "bachelor",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6646",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Economics of Tourism and Cities",
+      "level": "bachelor",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6645",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Economics, Markets and Institutions",
+      "level": "bachelor",
+      "unit": "Department of Economics",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6644",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Economics, Politics and Social Sciences",
+      "level": "bachelor",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6647",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Education Sciences in Social, Cultural and Community Contexts (Rimini, 6271)",
+      "level": "bachelor",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6271",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Education Sciences in Social, Cultural and Community Contexts (Bologna, 6272)",
+      "level": "bachelor",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6272",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Educational Sciences for Early Childhood Services",
+      "level": "bachelor",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6270",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Primary Teacher Education",
+      "level": "master",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/5711",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Automation Engineering",
+      "level": "bachelor",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6671",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "level": "bachelor",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6669",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Electrical Energy Engineering",
+      "level": "bachelor",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6675",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Electronics and Telecommunications Engineering",
+      "level": "bachelor",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6672",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Electronics Engineering",
+      "level": "bachelor",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6670",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Mechatronics",
+      "level": "bachelor",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6009",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Anthropology, Religions, Oriental Civilizations",
+      "level": "bachelor",
+      "unit": "Department of History and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6663",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": "Department of History and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6664",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Chemical methodologies for products and processes",
+      "level": "bachelor",
+      "unit": "Department of Industrial Chemistry \"Toso Montanari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6006",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Industrial Chemistry",
+      "level": "bachelor",
+      "unit": "Department of Industrial Chemistry \"Toso Montanari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6632",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Industrial Chemistry and Technologies of Materials",
+      "level": "bachelor",
+      "unit": "Department of Industrial Chemistry \"Toso Montanari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6267",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Industrial Chemistry for Environment and Resources",
+      "level": "bachelor",
+      "unit": "Department of Industrial Chemistry \"Toso Montanari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6259",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Aerospace Engineering",
+      "level": "bachelor",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6676",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Energy Engineering",
+      "level": "bachelor",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6678",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Engineering Management",
+      "level": "bachelor",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6679",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Mechanical Engineering (Forlì, 6677)",
+      "level": "bachelor",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6677",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Mechanical Engineering (Bologna, 6680)",
+      "level": "bachelor",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6680",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Polymeric Composite",
+      "level": "bachelor",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/5941",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Languages, technologies and intercultural communication",
+      "level": "bachelor",
+      "unit": "Department of Interpreting and Translation",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6344",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Employment and Business Relations Consultant",
+      "level": "bachelor",
+      "unit": "Department of Legal Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6606",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Law (Bologna, 6827)",
+      "level": "master",
+      "unit": "Department of Legal Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6827",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Law (Ravenna, 6828)",
+      "level": "master",
+      "unit": "Department of Legal Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6828",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Legal Consultant in Business and Public Administration",
+      "level": "bachelor",
+      "unit": "Department of Legal Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6607",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Business Administration",
+      "level": "bachelor",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6610",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Business and Economics",
+      "level": "bachelor",
+      "unit": "Department of Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6609",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Business Economics",
+      "level": "bachelor",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6611",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Economics and business",
+      "level": "bachelor",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6612",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Management and Economics",
+      "level": "bachelor",
+      "unit": "Department of Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6614",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Management and Marketing",
+      "level": "bachelor",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6613",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": "Department of Mathematics",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6649",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Biomedical Laboratory techniques",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8484",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Dietistic",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8470",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Environment and Workplace Prevention Techniques",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8487",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Imaging and Radiotherapy techniques",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6063",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Medicine and Surgery (Bologna, 6264)",
+      "level": "master",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6264",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Medicine and Surgery (Forlì, 6732)",
+      "level": "master",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6732",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Medicine and Surgery (Bologna, 6733)",
+      "level": "master",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6733",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Midwifery",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6064",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Nursing (Bologna, 5907)",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/5907",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Nursing (Faenza, 5908)",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/5908",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Nursing (Rimini, 8475)",
+      "level": "bachelor",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/8475",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Biotechnology",
+      "level": "bachelor",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6337",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Genomics",
+      "level": "bachelor",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6343",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Herbal and Toxicological Sciences",
+      "level": "bachelor",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6260",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Pharmaceutical Chemistry and Technology",
+      "level": "master",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6339",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Pharmacy (Bologna, 6340)",
+      "level": "master",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6340",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Pharmacy (Rimini, 6342)",
+      "level": "master",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6342",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": "Department of Philosophy",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6665",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Astronomy",
+      "level": "bachelor",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6638",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Materials Science",
+      "level": "bachelor",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6830",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6639",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "European Studies",
+      "level": "bachelor",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6653",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "International relations and diplomatic affairs",
+      "level": "bachelor",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6651",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "International Studies",
+      "level": "bachelor",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6650",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Political, Social and International Sciences",
+      "level": "bachelor",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6652",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Psychological Sciences and Techniques",
+      "level": "bachelor",
+      "unit": "Department of Psychology \"Renzo Canestrari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6624",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Social Work",
+      "level": "bachelor",
+      "unit": "Department of Sociology and Business Law",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6657",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Sociology",
+      "level": "bachelor",
+      "unit": "Department of Sociology and Business Law",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6659",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "International Development and Cooperation",
+      "level": "bachelor",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6654",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Statistical Sciences",
+      "level": "bachelor",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6661",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Statistics, Finance and Insurance",
+      "level": "bachelor",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6660",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Communication Sciences",
+      "level": "bachelor",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6620",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Drama, Art and Music Studies",
+      "level": "bachelor",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6637",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Fashion Cultures  and Practices",
+      "level": "bachelor",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6636",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Aquaculture and Fish Production Hygiene",
+      "level": "bachelor",
+      "unit": "Department of Veterinary Medical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6656",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Veterinary Medicine (Ozzano dell'Emilia, 6197)",
+      "level": "master",
+      "unit": "Department of Veterinary Medical Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6197",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Veterinary Medicine (Ozzano dell'Emilia, 6735)",
+      "level": "master",
+      "unit": "Department of Veterinary Medical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6735",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Human Nutrition, Well-being and health",
+      "level": "master",
+      "unit": "Department for Life Quality Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6346",
+      "source_key": "masters"
+    },
+    {
+      "name": "Sciences and Techniques of Preventive and Adapted Physical Activities",
+      "level": "master",
+      "unit": "Department for Life Quality Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6781",
+      "source_key": "masters"
+    },
+    {
+      "name": "Sciences and Techniques of Sports Activities",
+      "level": "master",
+      "unit": "Department for Life Quality Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6783",
+      "source_key": "masters"
+    },
+    {
+      "name": "Wellness and Sport Management",
+      "level": "master",
+      "unit": "Department for Life Quality Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6739",
+      "source_key": "masters"
+    },
+    {
+      "name": "Agricultural Sciences and Technologies",
+      "level": "master",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6785",
+      "source_key": "masters"
+    },
+    {
+      "name": "Food Safety and Food Risk Management",
+      "level": "master",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/9140",
+      "source_key": "masters"
+    },
+    {
+      "name": "Food Science and Technology",
+      "level": "master",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6788",
+      "source_key": "masters"
+    },
+    {
+      "name": "International Horticultural Science",
+      "level": "master",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6784",
+      "source_key": "masters"
+    },
+    {
+      "name": "Planning and Management of Forest Territory, Landscape and Environment",
+      "level": "master",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6792",
+      "source_key": "masters"
+    },
+    {
+      "name": "Plant and Agricultural Biotechnology",
+      "level": "master",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6787",
+      "source_key": "masters"
+    },
+    {
+      "name": "Precise and Sustainable Agriculture",
+      "level": "master",
+      "unit": "Department of Agricultural and Food Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6786",
+      "source_key": "masters"
+    },
+    {
+      "name": "Advanced Design",
+      "level": "master",
+      "unit": "Department of Architecture",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6685",
+      "source_key": "masters"
+    },
+    {
+      "name": "Architecture and Creative Practices for the City and Landscape",
+      "level": "master",
+      "unit": "Department of Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6727",
+      "source_key": "masters"
+    },
+    {
+      "name": "Building Engineering -Architecture",
+      "level": "master",
+      "unit": "Department of Architecture",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6728",
+      "source_key": "masters"
+    },
+    {
+      "name": "Biodiversity and Evolution",
+      "level": "master",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6771",
+      "source_key": "masters"
+    },
+    {
+      "name": "Geology for Sustainable Development",
+      "level": "master",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6793",
+      "source_key": "masters"
+    },
+    {
+      "name": "Marine Biology",
+      "level": "master",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6772",
+      "source_key": "masters"
+    },
+    {
+      "name": "Science and Technologies for Environmental Sustainability",
+      "level": "master",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6794",
+      "source_key": "masters"
+    },
+    {
+      "name": "Sciences and Management of Nature",
+      "level": "master",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6774",
+      "source_key": "masters"
+    },
+    {
+      "name": "Teaching and Communication of Natural Sciences",
+      "level": "master",
+      "unit": "Department of Biological, Geological, and Environmental Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6773",
+      "source_key": "masters"
+    },
+    {
+      "name": "Advanced Cosmetic Sciences",
+      "level": "master",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6755",
+      "source_key": "masters"
+    },
+    {
+      "name": "Chemical Innovation and Regulation for Sustainability",
+      "level": "master",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6258",
+      "source_key": "masters"
+    },
+    {
+      "name": "Chemistry",
+      "level": "master",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6752",
+      "source_key": "masters"
+    },
+    {
+      "name": "Chemistry and Technology for the Valorization of Natural Substances",
+      "level": "master",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6252",
+      "source_key": "masters"
+    },
+    {
+      "name": "Materials Science and Batteries",
+      "level": "master",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6250",
+      "source_key": "masters"
+    },
+    {
+      "name": "Photochemistry and Molecular Materials",
+      "level": "master",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6753",
+      "source_key": "masters"
+    },
+    {
+      "name": "Science for the Conservation-Restoration of Cultural Heritage",
+      "level": "master",
+      "unit": "Department of Chemistry \"Giacomo Ciamician\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6684",
+      "source_key": "masters"
+    },
+    {
+      "name": "Chemical and Process Engineering",
+      "level": "master",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6706",
+      "source_key": "masters"
+    },
+    {
+      "name": "Civil Engineering (Bologna, 6708)",
+      "level": "master",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6708",
+      "source_key": "masters"
+    },
+    {
+      "name": "Civil Engineering (Bologna, 6709)",
+      "level": "master",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6709",
+      "source_key": "masters"
+    },
+    {
+      "name": "Engineering for Historic Building Rehabilitation",
+      "level": "master",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6710",
+      "source_key": "masters"
+    },
+    {
+      "name": "Environmental Engineering",
+      "level": "master",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6722",
+      "source_key": "masters"
+    },
+    {
+      "name": "Offshore Engineering for Energy Transition",
+      "level": "master",
+      "unit": "Department of Civil, Chemical, Environmental, and Materials Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6707",
+      "source_key": "masters"
+    },
+    {
+      "name": "Data, Methods and Theoretical Models For Linguistics",
+      "level": "master",
+      "unit": "Department of Classical Philology and Italian Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6725",
+      "source_key": "masters"
+    },
+    {
+      "name": "Digital Humanities and Digital Knowledge",
+      "level": "master",
+      "unit": "Department of Classical Philology and Italian Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6736",
+      "source_key": "masters"
+    },
+    {
+      "name": "Italian Studies and European Literary Cultures",
+      "level": "master",
+      "unit": "Department of Classical Philology and Italian Studies",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6689",
+      "source_key": "masters"
+    },
+    {
+      "name": "Philology, Literature and Classical Tradition",
+      "level": "master",
+      "unit": "Department of Classical Philology and Italian Studies",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6690",
+      "source_key": "masters"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "level": "master",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6700",
+      "source_key": "masters"
+    },
+    {
+      "name": "Computer Engineering",
+      "level": "master",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6719",
+      "source_key": "masters"
+    },
+    {
+      "name": "Computer Science",
+      "level": "master",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6698",
+      "source_key": "masters"
+    },
+    {
+      "name": "Computer Science and Engineering",
+      "level": "master",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6699",
+      "source_key": "masters"
+    },
+    {
+      "name": "Digital Transformation Management",
+      "level": "master",
+      "unit": "Department of Computer Science and Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6823",
+      "source_key": "masters"
+    },
+    {
+      "name": "Archaeological and bioarchaeological sciences in terrestrial and maritime environments",
+      "level": "master",
+      "unit": "Department of Cultural Heritage",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6256",
+      "source_key": "masters"
+    },
+    {
+      "name": "International Cooperation on Human Rights and Intercultural Heritage",
+      "level": "master",
+      "unit": "Department of Cultural Heritage",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6808",
+      "source_key": "masters"
+    },
+    {
+      "name": "Library and Archive Science",
+      "level": "master",
+      "unit": "Department of Cultural Heritage",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6740",
+      "source_key": "masters"
+    },
+    {
+      "name": "Theories and Techniques for the Study of Works of Art",
+      "level": "master",
+      "unit": "Department of Cultural Heritage",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6251",
+      "source_key": "masters"
+    },
+    {
+      "name": "Applied Economics and Markets",
+      "level": "master",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6756",
+      "source_key": "masters"
+    },
+    {
+      "name": "Economics and Econometrics",
+      "level": "master",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6757",
+      "source_key": "masters"
+    },
+    {
+      "name": "Economics and Public Policy",
+      "level": "master",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6758",
+      "source_key": "masters"
+    },
+    {
+      "name": "Health Economics and Management",
+      "level": "master",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6759",
+      "source_key": "masters"
+    },
+    {
+      "name": "Resource Economics and Sustainable Development",
+      "level": "master",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6760",
+      "source_key": "masters"
+    },
+    {
+      "name": "Tourism Economics and Management",
+      "level": "master",
+      "unit": "Department of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6761",
+      "source_key": "masters"
+    },
+    {
+      "name": "Educational and Training Sciences for Work and Organizations",
+      "level": "master",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/9273",
+      "source_key": "masters"
+    },
+    {
+      "name": "Pedagogy - Science of education",
+      "level": "master",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6814",
+      "source_key": "masters"
+    },
+    {
+      "name": "Planning and managing of educational intervention in social distress (Bologna, 6741)",
+      "level": "master",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6741",
+      "source_key": "masters"
+    },
+    {
+      "name": "Planning and managing of educational intervention in social distress (Rimini, 6742)",
+      "level": "master",
+      "unit": "Department of Education Studies \"Giovanni Maria Bertin\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6742",
+      "source_key": "masters"
+    },
+    {
+      "name": "Automation Engineering",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6711",
+      "source_key": "masters"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6705",
+      "source_key": "masters"
+    },
+    {
+      "name": "Communications Engineering",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6712",
+      "source_key": "masters"
+    },
+    {
+      "name": "Electric Vehicle Engineering",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6713",
+      "source_key": "masters"
+    },
+    {
+      "name": "Electrical Energy Engineering",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6714",
+      "source_key": "masters"
+    },
+    {
+      "name": "Electronic Engineering",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6716",
+      "source_key": "masters"
+    },
+    {
+      "name": "Electronic Engineering for Artificial Intelligence",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6253",
+      "source_key": "masters"
+    },
+    {
+      "name": "Electronic Engineering for Intelligent Vehicles",
+      "level": "master",
+      "unit": "Department of Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/5917",
+      "source_key": "masters"
+    },
+    {
+      "name": "Archaeology",
+      "level": "master",
+      "unit": "Department of History and Cultures",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6244",
+      "source_key": "masters"
+    },
+    {
+      "name": "Cultural Anthropology and Ethnology",
+      "level": "master",
+      "unit": "Department of History and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6683",
+      "source_key": "masters"
+    },
+    {
+      "name": "Geography and Territorial Processes",
+      "level": "master",
+      "unit": "Department of History and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6807",
+      "source_key": "masters"
+    },
+    {
+      "name": "Global Cultures",
+      "level": "master",
+      "unit": "Department of History and Cultures",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6033",
+      "source_key": "masters"
+    },
+    {
+      "name": "History and Oriental Studies",
+      "level": "master",
+      "unit": "Department of History and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6813",
+      "source_key": "masters"
+    },
+    {
+      "name": "Advanced Spectroscopy in Chemistry",
+      "level": "master",
+      "unit": "Department of Industrial Chemistry \"Toso Montanari\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6790",
+      "source_key": "masters"
+    },
+    {
+      "name": "Industrial Chemistry",
+      "level": "master",
+      "unit": "Department of Industrial Chemistry \"Toso Montanari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6789",
+      "source_key": "masters"
+    },
+    {
+      "name": "Low Carbon Technologies and Sustainable Chemistry",
+      "level": "master",
+      "unit": "Department of Industrial Chemistry \"Toso Montanari\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6791",
+      "source_key": "masters"
+    },
+    {
+      "name": "Advanced Automotive Engineering",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/9239",
+      "source_key": "masters"
+    },
+    {
+      "name": "Aerospace Engineering",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6704",
+      "source_key": "masters"
+    },
+    {
+      "name": "Energy Engineering",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6717",
+      "source_key": "masters"
+    },
+    {
+      "name": "Engineering Management",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6338",
+      "source_key": "masters"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6721",
+      "source_key": "masters"
+    },
+    {
+      "name": "Mechanical Engineering for Sustainability",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6720",
+      "source_key": "masters"
+    },
+    {
+      "name": "Nautical Engineering",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/5947",
+      "source_key": "masters"
+    },
+    {
+      "name": "Interpreting",
+      "level": "master",
+      "unit": "Department of Interpreting and Translation",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6347",
+      "source_key": "masters"
+    },
+    {
+      "name": "Specialized Translation",
+      "level": "master",
+      "unit": "Department of Interpreting and Translation",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6826",
+      "source_key": "masters"
+    },
+    {
+      "name": "Legal Studies",
+      "level": "master",
+      "unit": "Department of Legal Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6682",
+      "source_key": "masters"
+    },
+    {
+      "name": "Business Administration",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6798",
+      "source_key": "masters"
+    },
+    {
+      "name": "Business Administration and Management",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6796",
+      "source_key": "masters"
+    },
+    {
+      "name": "Business Administration and Sustainability",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6797",
+      "source_key": "masters"
+    },
+    {
+      "name": "Economics and Commerce",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6799",
+      "source_key": "masters"
+    },
+    {
+      "name": "Economics and management",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6801",
+      "source_key": "masters"
+    },
+    {
+      "name": "Economics, Consultancy and Accounting",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6800",
+      "source_key": "masters"
+    },
+    {
+      "name": "Financial Markets and Institutions",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6691",
+      "source_key": "masters"
+    },
+    {
+      "name": "Innovation and Organization of Culture and the Arts",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6795",
+      "source_key": "masters"
+    },
+    {
+      "name": "International Management",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6803",
+      "source_key": "masters"
+    },
+    {
+      "name": "Management for Social Economy",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6802",
+      "source_key": "masters"
+    },
+    {
+      "name": "Service Management",
+      "level": "master",
+      "unit": "Department of Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6804",
+      "source_key": "masters"
+    },
+    {
+      "name": "Mathematics",
+      "level": "master",
+      "unit": "Department of Mathematics",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6730",
+      "source_key": "masters"
+    },
+    {
+      "name": "Health Professions of Prevention Sciences",
+      "level": "master",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/8878",
+      "source_key": "masters"
+    },
+    {
+      "name": "Medical Biotechnology",
+      "level": "master",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6266",
+      "source_key": "masters"
+    },
+    {
+      "name": "Nursing and Midwifery Sciences - Nursing Profile",
+      "level": "master",
+      "unit": "Department of Medical and Surgical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6376",
+      "source_key": "masters"
+    },
+    {
+      "name": "Language, Society and Communication",
+      "level": "master",
+      "unit": "Department of Modern Languages, Literatures, and Cultures",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6724",
+      "source_key": "masters"
+    },
+    {
+      "name": "Modern, Post-Colonial and Comparative  Literatures",
+      "level": "master",
+      "unit": "Department of Modern Languages, Literatures, and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6723",
+      "source_key": "masters"
+    },
+    {
+      "name": "Teaching L2 Italian, Plurilingualism, Interculturality",
+      "level": "master",
+      "unit": "Department of Modern Languages, Literatures, and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6243",
+      "source_key": "masters"
+    },
+    {
+      "name": "Health Biology",
+      "level": "master",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6341",
+      "source_key": "masters"
+    },
+    {
+      "name": "Molecular and Computational Biology",
+      "level": "master",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6254",
+      "source_key": "masters"
+    },
+    {
+      "name": "Pharmaceutical and Industrial Biotechnology",
+      "level": "master",
+      "unit": "Department of Pharmacy and Biotechnology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6249",
+      "source_key": "masters"
+    },
+    {
+      "name": "Philosophical Sciences",
+      "level": "master",
+      "unit": "Department of Philosophy",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6242",
+      "source_key": "masters"
+    },
+    {
+      "name": "Semiotics",
+      "level": "master",
+      "unit": "Department of Philosophy",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6824",
+      "source_key": "masters"
+    },
+    {
+      "name": "Advanced Methods in Particle Physics",
+      "level": "master",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6694",
+      "source_key": "masters"
+    },
+    {
+      "name": "Astrophysics and Cosmology",
+      "level": "master",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6765",
+      "source_key": "masters"
+    },
+    {
+      "name": "Physics",
+      "level": "master",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6695",
+      "source_key": "masters"
+    },
+    {
+      "name": "Physics of the Earthâ€™s Interior, Ocean and Atmosphere",
+      "level": "master",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6247",
+      "source_key": "masters"
+    },
+    {
+      "name": "Science of Climate",
+      "level": "master",
+      "unit": "Department of Physics and Astronomy \"Augusto Righi\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6697",
+      "source_key": "masters"
+    },
+    {
+      "name": "Digital Innovation Policies and Governance",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6777",
+      "source_key": "masters"
+    },
+    {
+      "name": "East European and Eurasian Studies",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6751",
+      "source_key": "masters"
+    },
+    {
+      "name": "International Politics and Economics",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6763",
+      "source_key": "masters"
+    },
+    {
+      "name": "International Relations",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6749",
+      "source_key": "masters"
+    },
+    {
+      "name": "International relations and diplomatic affairs",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6750",
+      "source_key": "masters"
+    },
+    {
+      "name": "Local and Global Development",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6809",
+      "source_key": "masters"
+    },
+    {
+      "name": "Media, Public and Corporate Communication",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6766",
+      "source_key": "masters"
+    },
+    {
+      "name": "Politics Administration and Organization",
+      "level": "master",
+      "unit": "Department of Political and Social Sciences",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6776",
+      "source_key": "masters"
+    },
+    {
+      "name": "Applied Cognitive Psychology",
+      "level": "master",
+      "unit": "Department of Psychology \"Renzo Canestrari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6745",
+      "source_key": "masters"
+    },
+    {
+      "name": "Clinical Psychology",
+      "level": "master",
+      "unit": "Department of Psychology \"Renzo Canestrari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6744",
+      "source_key": "masters"
+    },
+    {
+      "name": "Neuroscience and Neuropsychological Rehabilitation",
+      "level": "master",
+      "unit": "Department of Psychology \"Renzo Canestrari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6743",
+      "source_key": "masters"
+    },
+    {
+      "name": "Psychology of Wellbeing and Social Inclusivity",
+      "level": "master",
+      "unit": "Department of Psychology \"Renzo Canestrari\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6746",
+      "source_key": "masters"
+    },
+    {
+      "name": "School and Community Psychology",
+      "level": "master",
+      "unit": "Department of Psychology \"Renzo Canestrari\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6748",
+      "source_key": "masters"
+    },
+    {
+      "name": "Work, Organizational and Personnel Psychology",
+      "level": "master",
+      "unit": "Department of Psychology \"Renzo Canestrari\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6747",
+      "source_key": "masters"
+    },
+    {
+      "name": "Criminology for Investigation and Security",
+      "level": "master",
+      "unit": "Department of Sociology and Business Law",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6817",
+      "source_key": "masters"
+    },
+    {
+      "name": "Law and Economics",
+      "level": "master",
+      "unit": "Department of Sociology and Business Law",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6762",
+      "source_key": "masters"
+    },
+    {
+      "name": "Law, Economics and Governance",
+      "level": "master",
+      "unit": "Department of Sociology and Business Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6829",
+      "source_key": "masters"
+    },
+    {
+      "name": "Sociology and Social Work",
+      "level": "master",
+      "unit": "Department of Sociology and Business Law",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6818",
+      "source_key": "masters"
+    },
+    {
+      "name": "Greening Energy Market and Finance",
+      "level": "master",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6693",
+      "source_key": "masters"
+    },
+    {
+      "name": "Quantitative Finance",
+      "level": "master",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6692",
+      "source_key": "masters"
+    },
+    {
+      "name": "Statistical Sciences",
+      "level": "master",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6810",
+      "source_key": "masters"
+    },
+    {
+      "name": "Statistical, Financial and Actuarial Sciences",
+      "level": "master",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6812",
+      "source_key": "masters"
+    },
+    {
+      "name": "Statistics, Economics and Business",
+      "level": "master",
+      "unit": "Department of Statistical Sciences \"Paolo Fortunati\"",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6811",
+      "source_key": "masters"
+    },
+    {
+      "name": "Cinema, Television and Multimedia Production",
+      "level": "master",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6779",
+      "source_key": "masters"
+    },
+    {
+      "name": "Digital Minds",
+      "level": "master",
+      "unit": "Department of the Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6246",
+      "source_key": "masters"
+    },
+    {
+      "name": "Fashion Studies",
+      "level": "master",
+      "unit": "Department of the Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6780",
+      "source_key": "masters"
+    },
+    {
+      "name": "Information, cultures and media organisation",
+      "level": "master",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6245",
+      "source_key": "masters"
+    },
+    {
+      "name": "Music and Theatre Studies",
+      "level": "master",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6737",
+      "source_key": "masters"
+    },
+    {
+      "name": "Sciences of Performing Arts and Audiovisual Production",
+      "level": "master",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/5710",
+      "source_key": "masters"
+    },
+    {
+      "name": "Visual Arts",
+      "level": "master",
+      "unit": "Department of the Arts",
+      "languages": [
+        "Italian",
+        "English",
+        "French"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6819",
+      "source_key": "masters"
+    },
+    {
+      "name": "Animal Biotechnology",
+      "level": "master",
+      "unit": "Department of Veterinary Medical Sciences",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6262",
+      "source_key": "masters"
+    },
+    {
+      "name": "Food Animal Metabolism and Management in the Circular Economy",
+      "level": "master",
+      "unit": "Department of Veterinary Medical Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6815",
+      "source_key": "masters"
+    },
+    {
+      "name": "Safety, Quality and Sustainability in Animal Production",
+      "level": "master",
+      "unit": "Department of Veterinary Medical Sciences",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/second-cycle-degree/programme/2026/6816",
+      "source_key": "masters"
+    },
+    {
+      "name": "Agricultural, Environmental and Food Science and Technology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/agricultural-environmental-and-food-science-and-technology",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Architecture and Design Cultures",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/architecture-and-design-cultures",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Arts, History, Society",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/arts-history-society",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Astrophysics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/astrophysics",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Automotive Engineering for Intelligent Mobility",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/automotive-engineering-for-intelligent-mobility-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Biomedical and Neuromotor Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/biomedical-and-neuromotor-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Biomedical, Electrical and System Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/biomedical-electrical-and-system-engineering",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Cardio Nephro Thoracic Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/cardio-nephro-thoracic-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Chemistry",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/chemistry",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Civil, Chemical, Environmental and Materials Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/civil-chemical-environmental-and-materials-engineering",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Computer Science and Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/computer-science-and-engineering-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Cultural and environmental heritage",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/cultural-and-environmental-heritage",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Cultural Heritage in the Digital Ecosystem",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/cultural-heritage-in-the-digital-ecosystem",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Data Science and Computation",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/data-science-and-computation-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Drug Discovery and Development",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/drug-discovery-and-development",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Earth, Life and Environmental Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/earth-life-and-environmental-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Economics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/economics-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Electronics, Telecommunications, and Information Technologies Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/electronics-telecommunications-and-information-technologies-engineering",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Engineering and Information Technology for Structural and Environmental Monitoring and Risk Management – EIT4SEMM",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/engineering-and-information-technology-for-structural-and-environmental-monitoring-and-risk-management-2013-eit4semm",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "European Law",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English",
+        "French"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/european-law",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Future Earth, Climate Change and Societal Challenges",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/future-earth-climate-change-and-societal-challenges",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "General Medical and Services Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/scienze-mediche-generali-e-scienze-dei-servizi-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Global Histories, Cultures, and Politics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/global-histories-cultures-and-politics",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Health and Technologies",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/health-and-technologies",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Health, Safety And Green Systems",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/health-safety-and-green-systems",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "History and Archaeology. Studies on Heritage, Memory and Cultures",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/history-and-archaeology-studies-on-heritage-memory-and-cultures",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Industrial Chemistry",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/industrial-chemistry",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Innovative Technologies and Sustainable Use of Mediterranean Sea Fishery and Biological Resources (FishMed-PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/innovative-technologies-and-sustainable-use-of-mediterranean-sea-fishery-and-biological-resources-fishmed-phd",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Law, Science and Technology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/law-science-and-technology-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Legal Studies",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English",
+        "French",
+        "Spanish"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/legal-studies",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Literary and Philological Cultures",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/literary-and-philological-cultures",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Management",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/management-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Mathematics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/mathematics",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Mechanics and Advanced Engineering Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/mechanics-and-advanced-engineering-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Modern Languages, Literatures, and Cultures: Diversity and Inclusion",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English",
+        "French",
+        "German",
+        "Spanish",
+        "Portuguese"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/modern-languages-literatures-and-cultures-diversity-and-inclusion",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Molecular and Cell Biology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/molecular-and-cell-biology",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Nanoscience for Medicine and the Environment",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/nanoscience-for-medicine-and-the-environment",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Oncology, Hematology and Pathology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/oncology-hematology-and-pathology",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Pedagogical Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/pedagogical-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Philosophy, Science, Cognition, and Semiotics (PSCS)",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/philosophy-science-cognition-and-semiotics-pscs-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Physics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/physics",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Political and Social Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/political-and-social-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Psychology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/psychology-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Public Governance, Management and Policy (Public-GoMaP)",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/public-governance-management-e-policy-public-gomap-1",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Science and Technology for Aerospace and Marine Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/science-and-technology-for-aerospace-and-marine-engineering",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Sociology and Social Research",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/sociology-and-social-research",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Sport, Health and Well-being",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/sport-health-and-well-being",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Statistical Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/statistical-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Surgical Sciences and Innovative Technologies",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/surgical-sciences-and-innovative-technologies",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Translation, Interpreting and Intercultural Studies",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English",
+        "French",
+        "German",
+        "Spanish"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/translation-interpreting-and-intercultural-studies",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Veterinary Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/veterinary-sciences",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Foreign Languages and Literature",
+      "level": "bachelor",
+      "unit": "Department of Modern Languages, Literatures, and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6602",
+      "source_key": "all-undergraduate-department-cards"
+    },
+    {
+      "name": "Languages, Markets and Cultures of Asia and Mediterranean Africa",
+      "level": "bachelor",
+      "unit": "Department of Modern Languages, Literatures, and Cultures",
+      "languages": [
+        "Italian"
+      ],
+      "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree/programme/2026/6603",
+      "source_key": "all-undergraduate-department-cards"
+    }
+  ]
+}

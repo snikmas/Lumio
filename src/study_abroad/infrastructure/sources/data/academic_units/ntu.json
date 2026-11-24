@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "key": "ntu",
+  "sources": [
+    {
+      "key": "official-structure-2",
+      "label": "Colleges and Schools | NTU Singapore",
+      "url": "https://www.ntu.edu.sg/education/colleges-schools",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "College of Business (Nanyang Business School)",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "College of Computing and Data Science",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "College of Engineering",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Chemistry, Chemical Engineering and Biotechnology (CCEB)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Civil and Environmental Engineering (CEE)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "School of Electrical and Electronic Engineering (EEE)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "School of Mechanical and Aerospace Engineering (MAE)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "School of Materials Science and Engineering (MSE)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Engineering"
+    },
+    {
+      "name": "College of Humanities, Arts and Social Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Art, Design and Media (ADM)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Humanities (SOH)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "School of Social Sciences (SSS)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "Wee Kim Wee School of Communication and Information (WKWSCI)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Humanities, Arts and Social Sciences"
+    },
+    {
+      "name": "Lee Kong Chian School of Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "College of Science",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Biological Sciences (SBS)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Science"
+    },
+    {
+      "name": "School of Physical and Mathematical Sciences (SPMS)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Science"
+    },
+    {
+      "name": "The Asian School of the Environment (ASE)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Science"
+    },
+    {
+      "name": "NTU Honours College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "National Institute of Education",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "S. Rajaratnam School of International Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

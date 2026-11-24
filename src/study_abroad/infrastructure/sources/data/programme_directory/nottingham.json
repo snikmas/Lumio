@@ -1,0 +1,4212 @@
+{
+  "schema_version": 1,
+  "key": "nottingham",
+  "sources": [
+    {
+      "key": "course-search",
+      "label": "Find your course",
+      "url": "https://cdn-uon-live.nottingham.ac.uk/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Official university course finder. The public site’s undergraduate programme directory needs further verification.",
+      "audience": "general"
+    },
+    {
+      "key": "international-guide",
+      "label": "International student guide",
+      "url": "https://www.nottingham.ac.uk/studywithus/documents/international-student-guide-2025-university-of-nottingham.pdf",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "University’s 2025 guide for prospective international students. Use current course pages for any new intake.",
+      "audience": "international"
+    },
+    {
+      "key": "undergraduate",
+      "label": "Nottingham 2027 undergraduate courses",
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/See_all_courses.html",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Degree listings in Nottingham’s 2027 undergraduate course directory, grouped by the faculty shown on the official course card. Check special requirements and availability on the individual course page. The widening-participation A108 foundation medicine route is excluded.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.nottingham.ac.uk/studywithus/documents/international-student-guide-2025-university-of-nottingham.pdf",
+        "scope": "The university’s international student guide covers undergraduate entry, international credentials and relevant course-level conditions."
+      }
+    },
+    {
+      "key": "postgraduate",
+      "label": "2027 taught and research postgraduate course search",
+      "url": "https://www.nottingham.ac.uk/pgstudy/courses/courses.aspx",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Degree awards from all 21 non-empty alphabetical pages of the 2027 search. Standalone certificates and diplomas, the UK-restricted clinical apprenticeship and the clinical psychology doctorate requiring an existing work permit for non-Home applicants are excluded. Others may have further eligibility and visa conditions.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/index.aspx",
+        "scope": "Nottingham publishes entry support for international applicants. Taught and research course pages state international qualifications, fees and visa rules where applicable."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Aerospace Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Aerospace-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Aerospace-Engineering-including-an-Industrial-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Aerospace-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Aerospace-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Ancient-History-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History and Archaeology BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Ancient-History-and-Archaeology-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History and History BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Ancient-History-and-History-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Ancient-History-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Animal and Bio-veterinary Science BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Animal-and-Bio-veterinary-Science-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Animal and Bio-veterinary Science MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Animal-and-Bio-veterinary-Science-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Archaeology-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology and Geography BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Archaeology-and-Geography-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology and History BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Archaeology-and-History-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Archaeology-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Environment Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Architectural-Environment-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Environment Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Architectural-Environment-Engineering-including-an-industrial-year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Environment Engineering including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Architectural-Environment-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Environment Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Architectural-Environment-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture and Environmental Design MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Architecture-and-Environmental-Design-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture BArch Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Architecture-BArch-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art History and Visual Culture and English BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Art-History-and-Visual-Culture-and-English-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art History and Visual Culture BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/art-history-and-visual-culture-ba-hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art History and Visual Culture with Foundation Year BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Art-History-and-Visual-Culture-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biochemistry-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biochemistry-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biology-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biology-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Sciences BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biomedical-Sciences-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Sciences including Integrated Placement Year MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biomedical-Sciences-including-Integrated-Placement-Year-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biotechnology BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biotechnology-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biotechnology MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Biotechnology-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business and Management BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Business-and-Management-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cancer Sciences BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Cancer-Sciences-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cancer Sciences MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Cancer-Sciences-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-including-an-Industrial-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering with Environmental Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-with-Environmental-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering with Environmental Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-with-Environmental-Engineering-including-an-Industrial-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering with Environmental Engineering including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-with-Environmental-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering with Environmental Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemical-Engineering-with-Environmental-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemistry-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemistry-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Industrial Placement MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemistry-with-Industrial-Placement-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with International Study MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Chemistry-with-International-Study-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Civil-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Civil-Engineering-including-an-Industrial-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Civil-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Civil-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Civilisation (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Classical-Civilisation-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Civilisation and Philosophy BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Classical-Civilisation-and-Philosophy-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Civilisation BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Classical-Civilisation-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Classics-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Artificial Intelligence with Year in Industry BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-and-Artificial-Intelligence-with-Year-in-Industry-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science including International Year MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-including-International-Year-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with Artificial Intelligence BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-with-Artificial-Intelligence-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with Artificial Intelligence including International Year MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-with-Artificial-Intelligence-including-International-Year-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with Artificial Intelligence MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-with-Artificial-Intelligence-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science with Year in Industry BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Computer-Science-with-Year-in-Industry-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminology and Sociology BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Criminology-and-Sociology-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminology BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Criminology-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cultural and Creative Industries (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Cultural-and-Creative-Industries-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cultural and Creative Industries BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/cultural-and-creative-industries-ba-hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and Econometrics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Economics-and-Econometrics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and International Economics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Economics-and-International-Economics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Economics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electrical-and-Electronic-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering including an Industrial Year (Year 4) MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electrical-and-Electronic-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electrical-and-Electronic-Engineering-Including-an-Industrial-Year-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electrical-and-Electronic-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Year Abroad BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electrical-and-Electronic-Engineering-with-a-Year-Abroad-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Year Abroad MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electrical-and-Electronic-Engineering-with-a-Year-Abroad-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Computer Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electronic-and-Computer-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Computer Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electronic-and-Computer-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Computer Engineering with a Year in Industry BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electronic-and-Computer-Engineering-with-a-Year-in-Industry-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Computer Engineering with a Year in Industry MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Electronic-and-Computer-Engineering-with-a-Year-in-Industry-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Engineering and Physical Sciences Foundation (integrated honours programme) MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Engineering-and-Physical-Sciences-Foundation-integrated-honours-programme-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Classical Civilisation BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-and-Classical-Civilisation-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and History BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-and-History-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Philosophy BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-and-Philosophy-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Language and Literature BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-Language-and-Literature-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Language and Literature with Foundation Year BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-Language-and-Literature-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English with Creative Writing BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/English-with-Creative-Writing-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Biology BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Biology-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Biology MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Biology-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Engineering-including-an-Industrial-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Engineering including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Science-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Environmental-Science-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film and Screen Studies (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Film-and-Screen-Studies-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film and Screen Studies BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/film-and-screen-studies-ba-hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance Accounting and Management BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Finance-Accounting-and-Management-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Finance Accounting and Management with Placement Year BSc",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Finance-Accounting-and-Management-with-Placement-Year-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Financial Mathematics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Financial-Mathematics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Geography-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Geography-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography with Business BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Geography-with-Business-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Graduate Entry Medicine BMBS",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Graduate-Entry-Medicine-BMBS.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Health Sciences with Foundation Year BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Health-Sciences-with-Foundation-Year-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/History-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Philosophy BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/History-and-Philosophy-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Politics BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/History-and-Politics-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/History-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Industrial Economics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Industrial-Economics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Industrial Economics with Insurance BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Industrial-Economics-with-Insurance-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Industrial Economics with Insurance with Placement Year BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Industrial-Economics-with-Insurance-with-Placement-Year-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Industrial Economics with Placement Year BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Industrial-Economics-with-Placement-Year-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Media and Communications (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/International-Media-and-Communications-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Media and Communications Studies BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/International-Media-and-Communications-Studies-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Security Studies BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/international-security-studies-ba.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law LLB Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Law-LLB-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Liberal Arts (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Liberal-Arts-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Liberal Arts BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Liberal-Arts-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematical Physics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mathematical-Physics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics (International Study) BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mathematics-International-Study-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Economics BSc Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mathematics-and-Economics-BSc-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mathematics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics MMath Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mathematics-MMath-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with a Year in Industry BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mathematics-with-a-Year-in-Industry-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics with a Year in Industry MMath Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mathematics-with-a-Year-in-Industry-MMath-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-including-an-Industrial-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering including an Integrated Study Abroad Year (Year 2 abroad) MEng",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-including-an-Integrated-Study-Abroad-Year-2-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering including an Integrated Study Abroad Year (Year 3 abroad) MEng",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-including-an-Integrated-Study-Abroad-Year-3-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering including an Integrated Study Abroad Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-including-an-Integrated-Study-Abroad-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering with Manufacturing BEng",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-with-Manufacturing-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering with Manufacturing including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-with-Manufacturing-including-an-Industrial-Year.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering with Manufacturing including Industrial Year (Year 4) MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Mechanical-Engineering-with-Manufacturing-including-Industrial-Year-4-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering with Manufacturing MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Manufacturing-Engineering-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal and Biological Chemistry BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Medicinal-and-Biological-Chemistry-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal and Biological Chemistry MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Medicinal-and-Biological-Chemistry-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal and Biological Chemistry with Industrial Placement MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Medicinal-and-Biological-Chemistry-with-Industrial-Placement-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine BMBS",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Medicine-BMBS.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Midwifery BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Midwifery-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Natural-Sciences-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Natural-Sciences-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences with International Study BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Natural-Sciences-with-International-Study-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences with International Study MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Natural-Sciences-with-International-Study-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Neuroscience-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience with Integrated Placement Year MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Neuroscience-with-Integrated-Placement-Year-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing (Adult) BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Nursing-Adult-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nutrition and Dietetics MNutr",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Nutrition-and-Dietetics-MNutr.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nutrition BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Nutrition-Bsc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences (with a Year in Industry) MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Pharmaceutical-Sciences-with-a-Year-in-Industry-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Pharmaceutical-Sciences-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Pharmacology-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacy MPharm",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Pharmacy-MPharm.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy (with Foundation Year) BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Philosophy-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy and Psychology BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Philosophy-and-Psychology-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy and Theology BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Philosophy-and-Theology-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Philosophy-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy Politics and Economics BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Philosophy-Politics-and-Economics-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Physics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Physics-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Physics-with-Astrophysics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Physics-with-Astrophysics-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Medical Imaging BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Physics-with-Medical-Imaging-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Medical Imaging MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Physics-with-Medical-Imaging-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Theoretical Physics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/physics-with-theoretical-physics-bsc.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Theoretical Physics MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/physics-with-theoretical-physics-msci.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physiotherapy BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Physiotherapy-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Politics and Economics BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Politics-and-Economics-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Politics and International Relations - Quantitative Methods BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Politics-and-International-Relations-Quantitative-Methods-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Politics and International Relations BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Politics-and-International-Relations-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Politics and Philosophy BA Jt Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/politics-and-philosophy-ba-jt-hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design and Manufacture BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Product-Design-and-Manufacture-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design and Manufacture including an Industrial Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Product-Design-and-Manufacture-including-an-Industrial-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design and Manufacture including an Industrial Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Product-Design-and-Manufacture-including-an-Industrial-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design and Manufacture including an Integrated Study Abroad Year BEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Product-Design-and-Manufacture-including-an-Integrated-Study-Abroad-Year-BEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design and Manufacture including an Integrated Study Abroad Year MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Product-Design-and-Manufacture-including-an-Integrated-Study-Abroad-Year-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design and Manufacture MEng Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Product-Design-and-Manufacture-MEng-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology and Cognitive Neuroscience BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Psychology-and-Cognitive-Neuroscience-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Psychology-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Psychology-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion Philosophy and Ethics (with Foundation Year) BA",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Religion-Philosophy-and-Ethics-with-Foundation-Year-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion Philosophy and Ethics BA",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Religion-Philosophy-and-Ethics-BA-Jt-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science with Foundation Year BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Science-with-Foundation-Year-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science with Foundation Year MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Science-with-Foundation-Year-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Work BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Social-Work-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology BA Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Sociology-BA-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sport and Exercise Science BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Sport-and-Exercise-Science-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sport Rehabilitation BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Sport-Rehabilitation-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistics BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Statistics-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Veterinary Medicine and Surgery BVMBVS with BVMedSci",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Veterinary-Medicine-and-Surgery-BVM-BVS-with-BVMedSci-BVMBVS.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Veterinary Medicine and Surgery including a Gateway Year BVM BVS with BVMedSci BVMBVS",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Veterinary-Medicine-and-Surgery-including-a-Gateway-Year-BVM-BVS-with-BVMedSci-BVMBVS.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Veterinary Medicine and Surgery including a Preliminary Year BVM BVS with BVMedSci BVMBVS",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Veterinary-Medicine-and-Surgery-including-a-Preliminary-Year-BVM-BVS-with-BVMedSci-BVMBVS.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology BSc Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Zoology-BSc-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology MSci Hons",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/2027/Zoology-MSci-Hons.html",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting and Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/accounting-and-finance-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Additive Manufacturing and 3D Printing MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/additive-manufacturing-and-3d-printing-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Architecture Design MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/advanced-architecture-design-march",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Building Performance Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/advanced-building-performance-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Chemical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/advanced-chemical-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Civil Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/advanced-civil-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Clinical Practice MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/advanced-clinical-practice-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Computer Science or Advanced Computer Science (Artificial Intelligence) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/computer-science-artificial-intelligence",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Electrical and Electronic Engineering with Extended Research MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/advanced-electrical-and-electronic-engineering-with-extended-research-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Materials MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/advanced-materials-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Ageing and Rehabilitation (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/ageingrehab",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Ageing and Rehabilitation (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/ageingrehab",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Agricultural Systems Management (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/agricultural-systems-management-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Agricultural Systems Management (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/agricultural-systems-management-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "AI and Digital Chemistry MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/ai-and-digital-chemistry-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "American Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/american-studies-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "American Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/american-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Anatomy, Physiology and Nutrition (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/anatomy-physiology-nutrition-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Anatomy, Physiology and Nutrition (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/anatomy-physiology-nutrition-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Animal Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/animal-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Linguistics (Online) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/applied-linguistics-online-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Linguistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/applied-linguistics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Linguistics and English Language Teaching (online) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/applied-linguistics-and-english-language-teaching-online",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Linguistics and English Language Teaching MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/applied-linguistics-and-english-language-teaching-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Linguistics MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/applied-linguistics-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Linguistics with English Language Teaching (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/applied-linguistics-with-teaching-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Psychology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/appliedpsychology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Psychology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/appliedpsychology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Sport and Exercise Medicine MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/applied-sport-and-exercise-medicine-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Applied Translation Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/applied-translation-studies-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Archaeology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/archaeology-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Archaeology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/archaeology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Archaeology by Distance Learning (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/archaeology-by-distance-learning-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Architecture (ARB RIBA Part 2) MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/architecture-arb-riba-part-2",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Architecture (Science) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/architecture-science-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Architecture (Social Science) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/architecture-social-science-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Architecture and Sustainable Design MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/architecture-and-sustainable-design-march",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Architecture with Collaborative Practice Research (ARB/RIBA Part 2) MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/architecture-with-collaborative-practice-research-arb-riba-part-2",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Art History (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/art-history-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Banking and Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/banking-and-finance-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Behavioural Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/behavioural-economics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Bioengineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/bioengineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Bioethics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/bioethics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Bioethics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/bioethics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Bioinformatics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/bioinformatics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biosciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/biosciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biosciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/biosciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biosciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/biosciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biotechnology (Engineering) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/biotechnology-engineering-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biotechnology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/biotechnology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Black Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/black-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Brewing Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/brewing-science-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Building Technology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/building-technology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Business (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/business-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Business Administration MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/business-administration-mba",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Business and Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/business-and-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Business Consulting and Analytics (online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/business-consulting-and-analytics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Business, Analytics and AI MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/business-analytics-and-ai-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cancer Immunology and Biotechnology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/cancer-immunology-and-biotechnology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cancer Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/cancersciences",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cancer Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/cancersciences",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cellular and Developmental Biology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/cellular-developmental-biology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cellular and Developmental Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/cellular-developmental-biology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Chemical Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/chemical-engineering-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Chemistry (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/chemistry-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Chemistry (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/chemistry-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Civil Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/civil-engineering-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Civil Engineering and Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/civil-engineering-and-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Classics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/classics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Classics by Distance Learning (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/classics-by-distance-learning-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Classics MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/classics-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical and Molecular Microbiology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/clinical-molecular-microbiology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Education MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/clinical-education-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Microbiology (Distance Learning) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/clinical-microbiology-distance-learning-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Neuroscience (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/clinicalneuroscience",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Neuroscience (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/clinicalneuroscience",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Nutrition MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/clinical-nutrition-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Trials Research (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/clinicaltrialsresearch",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Clinical Trials Research (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/clinicaltrialsresearch",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cognitive Behavioural Therapy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/cognitive-behavioural-therapy-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cognitive Neuroscience MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/cognitive-neuroscience-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Communication and Entrepreneurship MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/communication-and-entrepreneurship-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Comparative Literature (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/comparative-literature-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computational Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/computational-biology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computational Neuroscience, Cognition and AI MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/computational-neuroscience-cognition-and-ai-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computer Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/computer-science-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Computer Science or Computer Science (Artificial Intelligence) (2-year) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/computer-science-artificial-intelligence-2-year",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Creative Writing (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/creative-writing-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Creative Writing MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/creative-writing-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Criminology and Criminal Justice MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/criminology-and-criminal-justice-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Critical Care and Anaesthesia (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/criticalcare",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Critical Care and Anaesthesia (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/criticalcare",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Critical Theory (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/critical-theory-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Critical Theory and Cultural Studies (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/critical-theory-and-cultural-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Critical Theory and Cultural Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/critical-theory-and-cultural-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cultural Industries and Entrepreneurship MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/cultural-industries-and-entrepreneurship-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cultural Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/cultural-studies-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cultures and Creative Practice (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/cultures-and-creative-practice-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cyber Physical Systems (2 year) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/cyberphysical-systems-2year-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cyber Physical Systems MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/cyberphysical-systems-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Cyber Security MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/cybersecurity",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Data Analytics and AI MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/data-analytics-and-ai-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/data-science-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Dermatology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/dermatology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Dermatology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/dermatology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Developmental Disorders MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/developmental-disorders-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Digital Marketing MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/digital-marketing-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Drug Discovery MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/drug-discovery",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/ecology-evolutionary-biology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/ecology-evolutionary-biology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economic Development and Policy Analysis MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/economic-development-and-policy-analysis-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economics (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/economics-mres-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/economics-mres-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/economics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economics and Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/economics-and-data-science-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/economics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Education (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/education-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Education (Online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/education-online-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Education (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/education-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Education MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/education-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/electrical-and-electronic-engineering-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/electrical-and-electronic-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Electrical Engineering for Sustainable and Renewable Energy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/electrical-engineering-for-sustainable-and-renewable-energy-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Electronic Communications and Computer Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/electronic-communications-and-computer-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "English (Online) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/english-online-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "English (Online) MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/english-online-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "English (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/english-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "English Literature MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/english-literature-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Entrepreneurship, Innovation and Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/entrepreneurship-innovation-and-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Environmental Leadership and Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/environmental-leadership-and-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Environmental Process Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/environmental-process-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Environmental Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/environmental-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Environmental Sciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/environmental-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Environmental Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/environmental-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Epidemiology and Public Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/epidemiology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Epidemiology and Public Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/epidemiology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Film and Television Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/film-and-television-studies-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Film and Television Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/film-and-television-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Film, Television and Screen Industries MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/film-television-and-screen-industries-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Finance and Investment MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/finance-and-investment-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Financial Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/financial-economics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Food Innovation and Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/food-innovation-and-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Food Process Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/food-process-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Food Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/food-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Food Sciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/food-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Food Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/food-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Forensic and Criminological Psychology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/forensic-and-criminological-psychology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Forensic Psychology DForenPsy",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/forensic-psychology-dforenpsy",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Forensic Psychology Top-up DForenPsy",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/forensic-psychology-top-up-dforenpsy",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Gastroenterology and Hepatology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/gastroenterology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Gastroenterology and Hepatology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/gastroenterology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Genetics and Genomics (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/genetics-and-genomics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Genetics and Genomics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/genetics-and-genomics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Geography (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/geography-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Geography (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/geography-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "German (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/german-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "German (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/german-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Global Environmental Sustainability MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/global-environmental-sustainability-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Global Social and Public Policy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/global-social-and-public-policy-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Health Informatics (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/healthinformatics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Health Informatics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/healthinformatics",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Health Psychology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/health-psychology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Health Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/health-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Hispanic and Latin American Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/hispanic-and-latin-american-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "History (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/history-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "History by Distance Learning (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/history-by-distance-learning-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "History MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/history-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Human Computer Interaction MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/human-computer-interaction-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Human Factors (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/human-factors-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Human Factors and Ergonomics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/human-factors-and-ergonomics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Human Resource Management and Organisation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/human-resource-management-and-organisation-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Human Rights Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/human-rights-law-llm",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Immunology and Immunotherapeutics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/immunology-and-immunotherapeutics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Industrial Management and Information Systems MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/industrial-management-and-information-systems",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Infection Immunity and Global Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/infection-immunity-and-global-health-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Infections, Immunology, Virology and Parasitology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/infections-and-immunology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Infections, Immunology, Virology and Parasitology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/infections-and-immunology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Innovation for Sustainable Composites Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/innovation-for-sustainable-composites-engineering",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Business and Commercial Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/international-business-and-commercial-law-llm",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Business MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/international-business-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/international-law-llm",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Media and Communication Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/international-media-and-communication-studies-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Relations MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/international-relations-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "International Security MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/international-security-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Kidney Medicine (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/kidneymedicine",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Kidney Medicine (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/kidneymedicine",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Law (Master of Laws) LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/master-of-laws-llm",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Law (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/law-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Linguistics (Modern Languages) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/linguistics-modern-languages-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Machine Learning in Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/machine-learning-in-science-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Management Psychology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/management-psychology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Manufacturing Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/manufacturing-engineering-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Marketing MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/marketing-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Master of Public Administration MPA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/master-of-public-administration-mpa",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Master of Public Health (Global Health) MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/public-health-global-mph",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Master of Public Health (Health Research) MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/public-health-health-research-mph",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Master of Public Health MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/public-health-mph",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Materials Engineering and Material Design (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/materials-engineering-and-material-design-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mathematics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/mathematics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mechanical Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/mechanical-engineering-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mechanical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/mechanical-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Media and Communication (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/media-and-communication-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medical Education (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/medicaleducation",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medical Education (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/medicaleducation",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medical Education MMedSci",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/medical-education-mmedsci",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medicine and Health (DM)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/medicineandhealth",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medicine and Health (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/medicineandhealth",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Medicine and Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/medicineandhealth",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mental Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/mentalhealth",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mental Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/mentalhealth",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Mental Health: Research and Practice MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/mental-health-research-and-practice-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Metabolism, Ageing and Physiology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/metabolismphysiology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Metabolism, Ageing and Physiology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/metabolismphysiology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Microbiology (Biosciences) (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/microbiology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Microbiology (Biosciences) (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/microbiology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Microbiology (Biosciences) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/microbiology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Microbiology and Immunology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/microbiology-and-immunology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Microbiology, Molecular Biology and Biochemistry (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/molecular-biology-and-biochemistry-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Microbiology, Molecular Biology and Biochemistry (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/molecular-biology-and-biochemistry-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Midwifery (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/midwifery-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Modern Languages (Distance Learning) (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/modern-languages-distance-learning-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Modern Languages (Distance Learning) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/modern-languages-distance-learning-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Modern Languages (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/modern-languages-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Modern Languages and Culture Studies (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/modern-languages-and-culture-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Modern Languages and Culture Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/modern-languages-and-culture-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Molecular Medicine (and Complex Diseases) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/molecular-medicine-and-complex-diseases-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Music (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/music-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Music (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/music-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Music by Distance Learning (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/music-by-distance-learning-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Music Composition (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/music-composition-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Music Performance (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/music-performance-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Neuroscience and Neuropathology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/neuroscience-neuropathology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Neuroscience and Neuropathology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/neuroscience-neuropathology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Nursing Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/nursing-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Nutritional Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/nutritional-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Nutritional Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/nutritional-sciences-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Nutritional Sciences MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/nutritional-sciences-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Occupational Psychology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/occupational-psychology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Oncology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/oncology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Orthopaedics, Trauma and Sports Medicine (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/orthopaedicstrauma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Orthopaedics, Trauma and Sports Medicine (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/orthopaedicstrauma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Otorhinolaryngology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/otorhinolaryngology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Otorhinolaryngology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/otorhinolaryngology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Perinatal and Child Health (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/perinatalchildhealth",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Perinatal and Child Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/perinatalchildhealth",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Person-Centred Experiential Counselling and Psychotherapy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/person-centred-experiential-counselling-and-psychotherapy-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Pharmacology and Drug Discovery (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/pharmacology-and-drug-discovery-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Pharmacology and Drug Discovery (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/pharmacology-and-drug-discovery-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Pharmacy (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/pharmacy-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Pharmacy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/pharmacy-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Philosophy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/philosophy-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Philosophy by Distance Learning (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/philosophy-by-distance-learning-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Physics (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/physics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Physics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/physics-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Physiotherapy (Advancing Neuromusculoskeletal Practice) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/physiotherapy-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Physiotherapy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/physiotherapy-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Plant and Crop Sciences (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/plant-and-crop-sciences-phd-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Plant and Crop Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/plant-and-crop-sciences-phd-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Politics and International Relations (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/politics-and-international-relations-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Politics and International Relations (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/politics-and-international-relations-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Portuguese and Lusophone Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/portuguese-and-lusophone-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Positioning, Navigation Earth Observation (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/positioning-navigation-earth-observation-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Primary Care (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/primarycare",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Primary Care (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/primarycare",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Professional Doctorate in Education EdD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/professional-doctorate-in-education-edd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Psychology (Applied Educational Psychology Doctorate) DAppEdPsy",
+      "level": "phd",
+      "unit": "School of Psychology",
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/psychology-applied-educational-psychology-doctorate-dappedpsy",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Psychology (Conversion) Distance Learning MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/psychology-conversion-msc-distance",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Psychology (Conversion) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/psychology-conversion-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Psychology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/psychology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Psychology Research Methods MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/psychology-research-methods-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Public Procurement Law and Policy LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/public-procurement-law-and-policy-llm",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Quality and Patient Safety Improvement MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/quality-and-patient-safety-improvement-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Quantum Science and Technology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/quantum-science-and-technology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Radiological and Imaging Sciences (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/radiological-and-imaging-sciences",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Radiological and Imaging Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/radiological-and-imaging-sciences",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Religious Studies (distance learning) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/religious-studies-phd-distance-learning",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Religious Studies (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/religious-studies-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Religious Studies (on campus) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/religious-studies-on-campus-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Renewable Energy and Architecture MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/renewable-energy-and-architecture-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Research Methods (Health) MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/research-methods-health-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Respiratory Medicine (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/respiratorymedicine",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Respiratory Medicine (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/respiratorymedicine",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Rheumatology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/rheumatology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Rheumatology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/rheumatology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Risk Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/risk-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Russian / Russian and East European Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/russian",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Social Science Research (Criminology, Sociology, Social Policy, Social Work) MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/social-science-research-criminology-sociology-social-policy-social-work-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sociology and Social Policy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/sociology-and-social-policy-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sports and Exercise Medicine MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/sports-and-exercise-medicine-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Statistical Science (Distance Learning) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/statistical-science-distance-learning-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Statistics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/statistics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Stem Cell Biology (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/stemcellbiology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Stem Cell Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/stemcellbiology",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Stem Cell Technology and Regenerative Medicine MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/stem-cell-technology-and-regenerative-medicine-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Stroke (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/stroke",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Stroke (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/stroke",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Supply Chain and Operations Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/supply-chain-and-operations-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sustainable Building Technology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/sustainable-building-technology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sustainable Energy and Entrepreneurship MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/sustainable-energy-and-entrepreneurship-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sustainable Energy Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/sustainable-energy-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sustainable Energy Technology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/sustainable-energy-technology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Sustainable Urban Design MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/sustainable-urban-design",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Synthetic Biology and Biotechnology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/synthetic-biology-and-biotechnology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Synthetic Biology and Biotechnology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/synthetic-biology-and-biotechnology-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Teaching Chinese to Speakers of Other Languages (TCSOL) MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/teaching-chinese-to-speakers-of-other-languages-tcsol-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Teaching English to Speakers of Other Languages (TESOL) MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/teaching-english-to-speakers-of-other-languages-tesol-ma",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Technology and Intellectual Property Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/technology-and-intellectual-property-law-llm",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Theology (distance learning) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/theology-phd-distance-learning",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Theology (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/theology-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Theology (on campus) (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/theology-phd-on-campus",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Translation Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/translation-studies-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Translational Neuroscience (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/translationalneuroscience",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Translational Neuroscience (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/translationalneuroscience",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Veterinary Medicine (DVetMed)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/veterinary-medicine-dvetmed-dvetsurg",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Veterinary Medicine (DVetSurg)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/veterinary-medicine-dvetmed-dvetsurg",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Veterinary Medicine and Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/veterinary-medicine-and-science-phd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Veterinary Medicine/Surgery (MVM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/veterinary-medicine-mvm-mvs",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Veterinary Medicine/Surgery (MVS)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/veterinary-medicine-mvm-mvs",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Veterinary Physiotherapy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/veterinary-physiotherapy-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Veterinary Science (MRes)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/research/veterinary-science-mres",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Work and Organisational Psychology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/work-and-organisational-psychology-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Workplace Health and Wellbeing (Distance Learning) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nottingham.ac.uk/pgstudy/course/taught/workplace-health-and-wellbeing-msc",
+      "source_key": "postgraduate"
+    }
+  ]
+}

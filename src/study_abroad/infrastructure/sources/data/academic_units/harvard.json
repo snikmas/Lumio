@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "key": "harvard",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Schools - Harvard University",
+      "url": "https://www.harvard.edu/academics/schools/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "About | Harvard FAS",
+      "url": "https://current.fas.harvard.edu/about",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "division-continuing-education",
+      "label": "Harvard Division of Continuing Education",
+      "url": "https://dce.harvard.edu/community-life/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The division identifies itself as part of the Faculty of Arts and Sciences and names Harvard Extension School among its constituent schools."
+    }
+  ],
+  "units": [
+    {
+      "name": "Harvard College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Harvard Faculty of Arts and Sciences"
+    },
+    {
+      "name": "Harvard John A. Paulson School of Engineering and Applied Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Harvard Faculty of Arts and Sciences"
+    },
+    {
+      "name": "Harvard Kenneth C. Griffin Graduate School of Arts and Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Harvard Faculty of Arts and Sciences"
+    },
+    {
+      "name": "Harvard Extension School",
+      "kind": "school",
+      "url": "https://extension.harvard.edu/",
+      "source_key": "division-continuing-education",
+      "parent": "Harvard Division of Continuing Education"
+    },
+    {
+      "name": "Harvard Faculty of Arts and Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard School of Dental Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Graduate School of Design",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Divinity School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Graduate School of Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Kennedy School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Law School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard T.H. Chan School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "The Radcliffe Institute for Advanced Study",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Harvard Division of Continuing Education",
+      "kind": "division",
+      "url": "https://dce.harvard.edu/",
+      "source_key": "division-continuing-education",
+      "parent": "Harvard Faculty of Arts and Sciences"
+    },
+    {
+      "name": "Arts & Humanities Division",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Harvard Faculty of Arts and Sciences"
+    },
+    {
+      "name": "Division of Science",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Harvard Faculty of Arts and Sciences"
+    },
+    {
+      "name": "Division of Social Science",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Harvard Faculty of Arts and Sciences"
+    }
+  ]
+}

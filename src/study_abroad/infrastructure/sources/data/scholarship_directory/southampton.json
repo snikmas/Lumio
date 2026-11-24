@@ -1,0 +1,328 @@
+{
+  "university_id": "southampton",
+  "sources": [
+    {
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0",
+      "coverage": "complete",
+      "note": "All six international scholarship cards on this finder page extracted; all three pages collected. Finder explicitly excludes Home scholarships pending future update."
+    },
+    {
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=1",
+      "coverage": "complete",
+      "note": "All six international scholarship cards on this finder page extracted; all three pages collected. Finder explicitly excludes Home scholarships pending future update."
+    },
+    {
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=2",
+      "coverage": "complete",
+      "note": "All six international scholarship cards on this finder page extracted; all three pages collected. Finder explicitly excludes Home scholarships pending future update."
+    },
+    {
+      "url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships",
+      "coverage": "partial",
+      "note": "Named awards on university UG/PG overview extracted; research projects and external funding directories not individually exhausted."
+    },
+    {
+      "url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships",
+      "coverage": "partial",
+      "note": "Named awards on university UG/PG overview extracted; research projects and external funding directories not individually exhausted."
+    }
+  ],
+  "awards": [
+    {
+      "title": "75th Anniversary Bangladesh Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-bangladesh",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=2"
+    },
+    {
+      "title": "75th Anniversary China Postgraduate Excellence Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/china-excellence",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0"
+    },
+    {
+      "title": "75th Anniversary China Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-china",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=1"
+    },
+    {
+      "title": "75th Anniversary Ghana Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-ghana",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0"
+    },
+    {
+      "title": "75th Anniversary Global Postgraduate Excellence Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/global-excellence",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=2"
+    },
+    {
+      "title": "75th Anniversary Global Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=2"
+    },
+    {
+      "title": "75th Anniversary India Postgraduate Excellence Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/india-excellence",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "75th Anniversary India Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-india",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=2"
+    },
+    {
+      "title": "75th Anniversary Malaysia Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-malaysia",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=2"
+    },
+    {
+      "title": "75th Anniversary Nigeria Postgraduate Excellence Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/nigeria-excellence",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "75th Anniversary Nigeria Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-nigeria",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=2"
+    },
+    {
+      "title": "75th Anniversary Pakistan Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-pakistan",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=1"
+    },
+    {
+      "title": "75th Anniversary Thailand Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-thailand",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=1"
+    },
+    {
+      "title": "75th Anniversary UAE Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-uae",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=1"
+    },
+    {
+      "title": "75th Anniversary Undergraduate Excellence Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/undergraduate-global-excellence",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0"
+    },
+    {
+      "title": "75th Anniversary USA Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-usa",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=1"
+    },
+    {
+      "title": "75th Anniversary Vietnam Postgraduate University of Southampton Business School Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-vietnam",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=1"
+    },
+    {
+      "title": "Ada Lovelace Excellence Scholarship (Electronics and Computer Science)",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "Becas Chile Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-becas-chile",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Black Futures Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/black-futures-old",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "China Scholarship Council Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-china-scholarship-council",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Commonwealth Master's Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-commonwealth-masters",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Commonwealth PhD Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-commonwealth-phd",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Commonwealth Shared Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-commonwealth-shared",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Dean of Faculty of Arts and Humanities Global Talent Award",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/arts-humanities-deans-global",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Dean of Faculty of Engineering and Physical Sciences Global Talent Award",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/engineering-physical-science-global",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Dean of Faculty of Environmental and Life Sciences Global Talent Award",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/environmental-life-science-deans-global",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Dean of Faculty of Medicine Global Talent Award",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/medicine-deans-global",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Dean of Faculty of Social Sciences Global Talent Award",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/social-science-deans-global",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Dean of Faculty of Social Sciences Global Talent Award - Law",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/social-science-law-deans-global",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Dean of Southampton Business School Global Talent Award - MBA",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-deans-global-mba",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Engineering Excellence Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/engineering-excellence-scholarship",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "Global Talent in Adult Nursing Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/global-talent-adult-nursing",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0"
+    },
+    {
+      "title": "GREAT Scholarships 2027 - Indonesia",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/great-scholarships-indonesia",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "GREAT Scholarships 2027 - Nigeria",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-great-nigeria",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "GREAT Scholarships 2027 - USA",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/scholarships-great-usa",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "HESPAL - Higher Education Scholarships for Palestinians",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/hespal-higher-education-scholarships-for-palestinians",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Horizon Europe fee waiver",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0"
+    },
+    {
+      "title": "Ignite Your Success Scholarship",
+      "url": "https://www.southampton.ac.uk/studentservices/money-matters/student-funding/ignite.page",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "Philosophy David Humphris-Norman Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/philosophy-david-humphris-norman",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Physics and Astronomy Achievement scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/undergraduate-uk/southampton-physics-astronomy-achievement",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "Postgraduate Taught Equitable Scholarship (Environmental and Life Sciences)",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/equitable",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Presidential bursaries",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/presidential-bursaries",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page=0"
+    },
+    {
+      "title": "Saïd Foundation Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-said",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Social Impact Scholarships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/social-impact",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "South Coast Doctoral Training Partnership Social Science (SCDTP) PhD studentships",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/scdtp",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Southampton Business School (MSc) Dean Scholarship (UK)",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/business-postgraduate-uk",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Southampton Canadian Prestige Scholarship for Law",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/canadian-prestige-law",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "Southampton Education Civic Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-education-civic-scholarship",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Southampton History Patricia Mather and Helen Patterson Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/history-patricia-mather-helen-patterson",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Southampton Philosophy MA Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships/southampton-philosophy-ma-scholarship",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Southampton undergraduate bursary",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/southampton-undergraduate-bursary",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "Spärck AI Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/sparck-ai-scholarship",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "The Mayflower Studentship: a prestigious fully funded PhD studentship in bioscience",
+      "url": "https://www.southampton.ac.uk/study/postgraduate-research/projects/mayflower-studentship",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "The National Institute for Health and care Research (NIHR) South Central INSIGHT programme",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/nihr-insight-programme",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "University of Southampton Business School - AMBA & BGA Diamond Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/amba-bga-diamond",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "UoS and Cowrie Foundation Scholarship",
+      "url": "https://www.southampton.ac.uk/studentservices/money-matters/student-funding/cowrie-foundation-scholarship.page",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    },
+    {
+      "title": "Winchester School of Art Inclusive Futures Scholarship",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/inclusive-futures",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships"
+    },
+    {
+      "title": "Zepler Scholarship (Electronics and Computer Science)",
+      "url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships",
+      "source_url": "https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

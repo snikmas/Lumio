@@ -1,0 +1,696 @@
+{
+  "university_id": "waterloo",
+  "sources": [
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/indigenous-student-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "coverage": "complete",
+      "note": "Read every published donor-funded award table row plus medical-leave award section. Retained named awards only; excluded OSAP, emergency loans, application deadlines, faculty labels and baseline awards."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/conferences-and-international-experiences-funding",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "coverage": "complete",
+      "note": "Read all published named scholarship table rows and named application-based awards on the current entrance page. Excluded unnamed faculty totals, broad categories and existing President/Merit awards. Complete only for named rows on this page; individual programme lists and Quest directory remain separate."
+    },
+    {
+      "url": "https://uwaterloo.ca/future-students/financing/international-scholarships",
+      "coverage": "partial",
+      "note": "Named awards on this public summary page only; central directory migrated to PeopleSoft and is not exhausted. Generic award-directory/category links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "coverage": "complete",
+      "note": "Read all five current Mathematics scholarship tables. Existing Global Scholarships normalized as the same scheme; no scholarship count was inferred from recipient quotas. CIBC and the two specifically citizenship-restricted Black/Indigenous awards marked domestic_only."
+    },
+    {
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "coverage": "complete",
+      "note": "Read all named graduate award sections; excluded Research Travel Assistantship and salaried funding, and IDSA/IMAE already present in the baseline."
+    },
+    {
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies/funding-scholarships-and-awards",
+      "coverage": "complete",
+      "note": "Read ECE explicitly named other funding opportunities. Excluded graduate teaching assistantships, generic Entrance Scholarships, guaranteed funding and previously collected federal/provincial awards."
+    },
+    {
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+      "coverage": "complete",
+      "note": "Read all six named IQC award sections with award descriptions. No recipient count treated as a separate award."
+    },
+    {
+      "url": "https://uwaterloo.ca/management-science-engineering/graduate-studies/funding-awards-and-scholarships",
+      "coverage": "complete",
+      "note": "Read all three named departmental scholarship sections. Excluded general guaranteed funding and links to broad award databases."
+    },
+    {
+      "url": "https://uwaterloo.ca/computing-financial-management/donors-and-sponsors",
+      "coverage": "complete",
+      "note": "Official programme page explicitly describes the two named scholarships, their value and student eligibility. Generic donor contribution labels excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "coverage": "complete",
+      "note": "Read all eight current named example awards, each accompanied by an actual award description. Hydro One includes a financial award and a work term; retained as a named award, not as standalone employment. This is explicitly an example list, not the 300+ award directory."
+    },
+    {
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards",
+      "coverage": "complete",
+      "note": "Read all five featured ECE awards with amounts/criteria and the separately named application-based Suncor entrance award. Broad first-year funding and generic database links excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "coverage": "complete",
+      "note": "Read every named internal award in current Engineering highlights. Dr. M. Chandrashekar award explicitly has no funds available this year; listing is retained without implying current applications. Existing President and IBET awards and IQC Raymond/Janice alias excluded."
+    },
+    {
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/external-awards",
+      "coverage": "partial",
+      "note": "Named externally adjudicated AI scholarship verified by university page and its university-hosted application form. Previously collected federal/provincial schemes and unidentified table acronym CIRTA-D not duplicated."
+    },
+    {
+      "url": "https://uwaterloo.ca/awards-directory",
+      "coverage": "blocked",
+      "note": "Official entry page loads and links its public Quest guest finder. Ordinary Chromium guest navigation remained at “Please wait for the initialization to finish” after 40 seconds. No award results loaded; no bypass attempted. Public faculty example lists above do not exhaust this finder."
+    }
+  ],
+  "awards": [
+    {
+      "title": "$10,000 International Student Entrance Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/international-scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/international-scholarships"
+    },
+    {
+      "title": "5 KPi Award for Black and Indigenous Students in Mathematics",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "Albert Sherwood Barber Award",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Ardeth Wood Memorial Graduate Bursary in Philosophy",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601131",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Bernie Roehl Award",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Board of Governor's Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Bob Graham Memorial Scholarship",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601143",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Bonnie Ho Memorial Award in Masters of Accounting",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "BRP Capstone Design Award",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Bursary for Ontario students with disabilities",
+      "url": "https://uwaterloo.ca/the-centre/awards-and-financial-aid/bursary-students-disabilities",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Doctoral (CGRS D)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/canada-graduate-research-scholarship-doctoral",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Doctoral (CGRSD)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/canada-graduate-research-scholarship-doctoral",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Doctoral (CIHR, NSERC, SSHRC)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "Canada Graduate Research Scholarship - Master's (CGRS M)",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/CGRSM",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Carl Pollock Postgraduate Fellowship",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Catherine Booth and Michael Kirk Graduate Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "CIBC National Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "Computing and Financial Management Entrance Scholarship",
+      "url": "https://uwaterloo.ca/computing-financial-management/donors-and-sponsors",
+      "source_url": "https://uwaterloo.ca/computing-financial-management/donors-and-sponsors"
+    },
+    {
+      "title": "Dan and Anik Colquhoun Award",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "David Johnston Waterloo Awards for Refugee Students",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "David R. Cheriton Graduate Scholarship",
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "source_url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards"
+    },
+    {
+      "title": "David Zaharchuk Memorial Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601193",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Dean of Engineering Master's Excellence Award (DEMEA)",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Dean of Environment’s Scholarship for Excellence",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Deer Ridge Entrance Award",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Doctoral Thesis Completion Award",
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "source_url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards"
+    },
+    {
+      "title": "Donald J. Clough Memorial Award (endowment)",
+      "url": "https://uwaterloo.ca/management-science-engineering/graduate-studies/funding-awards-and-scholarships",
+      "source_url": "https://uwaterloo.ca/management-science-engineering/graduate-studies/funding-awards-and-scholarships"
+    },
+    {
+      "title": "Dr. Derick Wood Graduate Scholarship",
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "source_url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards"
+    },
+    {
+      "title": "Dr. M. Chandrashekar Memorial Award in Sustainable Energy",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "El Gabbani Scholarship (endowment)",
+      "url": "https://uwaterloo.ca/management-science-engineering/graduate-studies/funding-awards-and-scholarships",
+      "source_url": "https://uwaterloo.ca/management-science-engineering/graduate-studies/funding-awards-and-scholarships"
+    },
+    {
+      "title": "Engineering Dean's Entrance Award (DEA)",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Faculty of Engineering Term Activity Report Awards",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies/funding-scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies/funding-scholarships-and-awards"
+    },
+    {
+      "title": "Faculty of Environment Entrance Scholarships",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Faculty of Environment Student Engagement Award",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Faculty of Mathematics Entrance Scholarship for Black International Students",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships"
+    },
+    {
+      "title": "Faculty of Mathematics Entrance Scholarship for Black Students",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "applicant_scope": "domestic_only"
+    },
+    {
+      "title": "Faculty of Mathematics Global Scholarships",
+      "url": "https://uwaterloo.ca/math/future-undergraduates/scholarships#global-india",
+      "source_url": "https://uwaterloo.ca/future-students/financing/international-scholarships"
+    },
+    {
+      "title": "Faculty of Mathematics Olympiad Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Faculty of Science Contest and Camp Award",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Faculty of Science Entrance Scholarships",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Faculty of Science International Student scholarships",
+      "url": "https://uwaterloo.ca/future-students/financing/science",
+      "source_url": "https://uwaterloo.ca/future-students/financing/international-scholarships"
+    },
+    {
+      "title": "Founder's Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Fraser Award (endowment)",
+      "url": "https://uwaterloo.ca/management-science-engineering/graduate-studies/funding-awards-and-scholarships",
+      "source_url": "https://uwaterloo.ca/management-science-engineering/graduate-studies/funding-awards-and-scholarships"
+    },
+    {
+      "title": "GM Canada Innovators Graduate Scholarship",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "GO-Bell Scholarships",
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "source_url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards"
+    },
+    {
+      "title": "Graduate Parental Leave Bursary",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#gsplb",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Graduate Student Bursary",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#gsb",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Graduate Student Contingency Bursary",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#gscb",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Graduate Student Medical Leave Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Harvey Bains and Ben Kaak Doctoral Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Hira and Kamal Ahuja Graduate Engineering Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Hira and Kamal Ahuja International Graduate Scholarship",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Hira and Renu Ahuja International Scholarship",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Hydro One: One Awards",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Inch Engineering Research Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Indigenous and Black Engineering and Technology (IBET) Momentum Fellowship",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies/funding-scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies/funding-scholarships-and-awards"
+    },
+    {
+      "title": "International Doctoral Student Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding#idsa",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "International Master's Award of Excellence",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding#imae",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/international-student-funding"
+    },
+    {
+      "title": "IQC Achievement Award",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards"
+    },
+    {
+      "title": "IQC David Johnston Award for Scientific Outreach",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards"
+    },
+    {
+      "title": "IQC Entrance Award",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards"
+    },
+    {
+      "title": "James & Elise Devitt Graduate Scholarship",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601313",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "James and Nora Nelson Bursary in Environmental Planning",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601314",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Jean Andrey Environment Leadership Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Jim Colvin Scholarship in Computing and Financial Management",
+      "url": "https://uwaterloo.ca/computing-financial-management/donors-and-sponsors",
+      "source_url": "https://uwaterloo.ca/computing-financial-management/donors-and-sponsors"
+    },
+    {
+      "title": "Jose Blakeley Graduate Scholarship in Data Systems",
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "source_url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards"
+    },
+    {
+      "title": "Joyce Scholars Award",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Karen Mark Scholarship",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Kenneth Stollery Memorial Graduate Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Kish Hahn Memorial Award for Systems Design Engineering",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Kitchener-Waterloo Third Age Learning Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601337",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Lalit Chugh & Hira Ahuja International Graduate Scholarship",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Lorne H. Russwurm Memorial Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Lyle S. Hallman Entrance Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Mathematics International Elite Awards: India",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships"
+    },
+    {
+      "title": "Mathematics International Excellence Awards: India",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships"
+    },
+    {
+      "title": "Mathematics National Scholarships",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships"
+    },
+    {
+      "title": "McCall MacBain Scholarship",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/mccall-macbain-scholarship",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Merit Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Mike and Ophelia Lazaridis Fellowships",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards"
+    },
+    {
+      "title": "Nihar and Mina Bose Graduate Scholarship in Economics",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601379",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Ontario Graduate Scholarship (OGS) and Queen Elizabeth II Graduate Scholarship in Science & Technology (QEII-GSST)",
+      "url": "https://uwaterloo.ca/current-graduate-students/current-students/awards-and-funding/OGS-QEII",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Ontario Professional Engineers Foundation for Education Gold Medal",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Ontario-Ukraine Solidarity Scholarship",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding#ontario-ukraine",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Pearl Sullivan Emerging Global Leaders Award",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Pierre Elliott Trudeau Foundation doctoral scholarships",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "Power Engineering Undergraduate Scholarship",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "President's Graduate Scholarship",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding#pgs",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding"
+    },
+    {
+      "title": "President's Research Award",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "President's Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "President's Scholarship of Distinction",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Provost Doctoral Entrance Award (PDEA) for Women",
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "source_url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards"
+    },
+    {
+      "title": "Provost's Distinguished Inclusivity Doctoral Entrance Award (PD IDEA)",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Raymond Laflamme and Janice Gregson Graduate Scholarship for women in Quantum Information Science",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards"
+    },
+    {
+      "title": "RBC Water Scholars Graduate Entrance Scholarship",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Recreation and Leisure Studies Founders Entrance Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Rico Mariani Entrance Scholarship for Black and Indigenous Students",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships"
+    },
+    {
+      "title": "Ripple Graduate Fellowship",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies/funding-scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies/funding-scholarships-and-awards"
+    },
+    {
+      "title": "Ritwika Bhattacharya Memorial Scholarship",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Robert A. Fern Memorial Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Ronald George, Florence Elizabeth and Ronald Thomas Bolce Scholarship",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Samit & Reshma Sharma Graduate Scholarship in Quantum Information",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards"
+    },
+    {
+      "title": "Sandford Fleming Foundation Awards",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Sandford Fleming Foundation Memorial Leadership Award",
+      "url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "Schlegel Award for Research in Aging",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Schulich Leader Scholarships",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Science SHSM Entrance Award",
+      "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Sharon & David Johnston Graduate Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Stella Margaret Callfas Graduate Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601472",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Student Life Centre Management Board Bursary",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601473",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Suncor Emerging Leaders Award",
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards",
+      "source_url": "https://uwaterloo.ca/electrical-computer-engineering/undergraduate-students/scholarships-and-awards"
+    },
+    {
+      "title": "TD Graduate Bursary in the Environment",
+      "url": "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=202601481",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "University of Waterloo Retirees' Award",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "UW Graduate Scholarship",
+      "url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards",
+      "source_url": "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards"
+    },
+    {
+      "title": "Vector Scholarships in Artificial Intelligence",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/external-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/external-awards"
+    },
+    {
+      "title": "Walrus Award in Political Science",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Walter Metzger Memorial Awards",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/financial-need-funding"
+    },
+    {
+      "title": "Waterloo entrance bursary",
+      "url": "https://uwaterloo.ca/future-students/financing/bursaries",
+      "source_url": "https://uwaterloo.ca/future-students/financing/scholarships"
+    },
+    {
+      "title": "Waterloo Institute for Nanotechnology (WIN) NanoFellowships",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

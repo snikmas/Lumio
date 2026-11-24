@@ -1,0 +1,4868 @@
+{
+  "schema_version": 1,
+  "key": "leeds",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate course search",
+      "url": "https://courses.leeds.ac.uk/course-search/undergraduate-courses",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Published course results for the 2027/28 search. Checked 21 page(s). Confirm award availability on the course page. Excludes widening-participation foundation degrees explicitly restricted to UK applicants.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.leeds.ac.uk/undergraduate-how-to-apply/doc/entry-requirements",
+        "scope": "Leeds has undergraduate entry guidance for international qualifications. Individual courses may set additional requirements."
+      }
+    },
+    {
+      "key": "taught-masters-2027",
+      "label": "Taught master’s course search",
+      "url": "https://courses.leeds.ac.uk/course-search/masters-courses",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Master’s awards from all 18 pages of the university’s 2027/28 taught search. Non-degree results and Pharmacy Practice, which requires UK pharmacy regulator registration and work-based supervision, are excluded. Check each course’s application conditions and delivery mode.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.leeds.ac.uk/international-applying/doc/entry-requirements",
+        "scope": "Leeds gives international qualification and English language requirements, with more specific requirements on each course page."
+      }
+    },
+    {
+      "key": "research-areas",
+      "label": "Named doctoral research areas",
+      "url": "https://phd.leeds.ac.uk/search?clive=leeds~ds-pgr-web-research-area&query=",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Named PhD areas and explicitly paired MPhil routes verified from the eight public research-area results pages and the linked descriptions. Project advertisements, areas without an explicit degree, and unconfirmed awards are outside this extract.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.leeds.ac.uk/research-applying/doc/applying-research-degrees",
+        "scope": "Leeds explains application steps, English and documentation for international research degree applicants. Supervisor availability and funding vary by area."
+      }
+    },
+    {
+      "key": "research-degree-types",
+      "label": "Research master’s award routes",
+      "url": "https://www.leeds.ac.uk/research-degrees/doc/types-research-degree",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The university’s four general research master’s award routes. Check with the postgraduate research admissions team which academic units can supervise your proposed topic.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.leeds.ac.uk/research-applying/doc/applying-research-degrees",
+        "scope": "The research degree application guide includes an international applicant section."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Architecture MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g800/architecture-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture MArch, MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j930/architecture-march-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i870/architecture-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture (Industrial) MArch, MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k126/architecture-industrial-march-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Art and Design BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f254/art-and-design-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Audiology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j568/audiology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Automotive Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4794/automotive-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Automotive Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f413/automotive-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Automotive Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i038/automotive-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Automotive Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g287/automotive-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor Degree with Integrated International Foundation Year (Arts and Social Science) BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j054/bachelor-degree-with-integrated-international-foundation-year-arts-and-social-science-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor Degree with Integrated International Foundation Year (Business) BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j055/bachelor-degree-with-integrated-international-foundation-year-business-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor Degree with Integrated International Foundation Year (Design) BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j057/bachelor-degree-with-integrated-international-foundation-year-design-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor Degree with Integrated International Foundation Year (Engineering) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j058/bachelor-degree-with-integrated-international-foundation-year-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor Degree with Integrated International Foundation Year (Healthcare) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j059/bachelor-degree-with-integrated-international-foundation-year-healthcare-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor Degree with Integrated International Foundation Year (Science) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j061/bachelor-degree-with-integrated-international-foundation-year-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Banking and Finance BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g986/banking-and-finance-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3130/biochemistry-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biochemistry MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g257/biochemistry-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e997/biological-sciences-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g258/biological-sciences-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences (Biotechnology with Enterprise) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g377/biological-sciences-biotechnology-with-enterprise-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences (Biotechnology with Enterprise) MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g378/biological-sciences-biotechnology-with-enterprise-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3165/biology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g259/biology-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biology and History and Philosophy of Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4028/biology-and-history-and-philosophy-of-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Sciences BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j415/biomedical-sciences-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Sciences MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j416/biomedical-sciences-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business and Intelligent Technologies BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k239/business-and-intelligent-technologies-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Economics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f835/business-economics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Management BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i475/business-management-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Management and Human Resources BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k251/business-management-and-human-resources-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Management and Leadership BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i079/business-management-and-leadership-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Business Management with Marketing BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i476/business-management-with-marketing-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4810/chemical-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f463/chemical-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g832/chemical-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g702/chemical-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3220/chemistry-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f422/chemistry-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry and Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4187/chemistry-and-mathematics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry and Mathematics MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i040/chemistry-and-mathematics-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with a Year in Industry MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f423/chemistry-with-a-year-in-industry-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Artificial Intelligence BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k048/chemistry-with-artificial-intelligence-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Artificial Intelligence MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k049/chemistry-with-artificial-intelligence-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Artificial Intelligence (International) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k055/chemistry-with-artificial-intelligence-international-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Artificial Intelligence (with Industrial Experience) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k054/chemistry-with-artificial-intelligence-with-industrial-experience-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Artificial Intelligence (with Industrial Experience) MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k057/chemistry-with-artificial-intelligence-with-industrial-experience-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemistry with Study Abroad MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i114/chemistry-with-study-abroad-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Child and Family Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j554/child-and-family-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Childhood Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/115/childhood-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chinese (Modern) BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k342/chinese-modern-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4836/civil-and-environmental-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f443/civil-and-environmental-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i064/civil-and-environmental-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g839/civil-and-environmental-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Structural Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a252/civil-and-structural-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Structural Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f412/civil-and-structural-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Structural Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i323/civil-and-structural-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil and Structural Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g653/civil-and-structural-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i444/civil-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i445/civil-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j155/civil-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Civil Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j621/civil-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Civilisation BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/0090/classical-civilisation-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classical Literature and English BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/856/classical-literature-and-english-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Communication and Media BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g199/communication-and-media-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3260/computer-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science MEng, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f919/computer-science-meng-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k108/computer-science-artificial-intelligence-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) MEng, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j750/computer-science-artificial-intelligence-meng-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) (Industrial) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k124/computer-science-artificial-intelligence-industrial-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) (Industrial) MEng, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i607/computer-science-artificial-intelligence-industrial-meng-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (High-Performance Graphics and Games Engineering) MEng, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j751/computer-science-high-performance-graphics-and-games-engineering-meng-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (High-Performance Graphics and Games Engineering) (Industrial) MEng, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i698/computer-science-high-performance-graphics-and-games-engineering-industrial-meng-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (Industrial) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3262/computer-science-industrial-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science (Industrial) MEng, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g098/computer-science-industrial-meng-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Criminal Justice and Criminology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e989/criminal-justice-and-criminology-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Cultural and Media Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g641/cultural-and-media-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Data Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j747/data-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Hygiene and Dental Therapy BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i125/dental-hygiene-and-dental-therapy-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Dental Surgery BChD",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j926/dental-surgery-bchd",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Diagnostic Radiography BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i102/diagnostic-radiography-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Digital Media BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g856/digital-media-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "East Asian Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j762/east-asian-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ecology and Conservation Biology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i077/ecology-and-conservation-biology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ecology and Conservation Biology MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i078/ecology-and-conservation-biology-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f836/economics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and Finance BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g048/economics-and-finance-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and Geography BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/0930/economics-and-geography-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/950/economics-and-history-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4393/economics-and-mathematics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics and Politics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/1000/economics-and-politics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g971/education-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Electrical Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/5000/electronic-and-electrical-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Electrical Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f456/electronic-and-electrical-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Electrical Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e917/electronic-and-electrical-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic and Electrical Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g539/electronic-and-electrical-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronics and Computer Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j749/electronics-and-computer-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronics and Computer Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j748/electronics-and-computer-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronics and Computer Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k000/electronics-and-computer-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronics and Computer Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k001/electronics-and-computer-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Comparative Literature BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g674/english-and-comparative-literature-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Film Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g558/english-and-film-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/1100/english-and-history-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Music BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/1150/english-and-music-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/1160/english-and-philosophy-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English and Sociology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/1220/english-and-sociology-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Language and Linguistics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g326/english-language-and-linguistics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Language and Literature BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/290/english-language-and-literature-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Literature BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g153/english-literature-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Literature with Creative Writing BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i438/english-literature-with-creative-writing-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English, Theatre and Performance BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j854/english-theatre-and-performance-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environment and Business BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a467/environment-and-business-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Geoscience BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j931/environmental-geoscience-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environmental Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3314/environmental-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Fashion Design Innovation BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j389/fashion-design-innovation-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Fashion Marketing BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g186/fashion-marketing-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j392/film-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Film, Photography and Media BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g619/film-photography-and-media-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Financial Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g139/financial-mathematics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Fine Art BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e134/fine-art-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Fine Art with Contemporary Cultural Theory BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g644/fine-art-with-contemporary-cultural-theory-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Fine Art with History of Art BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g642/fine-art-with-history-of-art-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Food Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3335/food-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Food Science MSci, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i254/food-science-msci-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Food Science and Nutrition BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g414/food-science-and-nutrition-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Food Science and Nutrition MSci, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i256/food-science-and-nutrition-msci-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "French BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/315/french-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Gateway Year to Medicine MBChB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i900/gateway-year-to-medicine-mbchb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Genetics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3360/genetics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Genetics MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g261/genetics-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3380/geography-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/0330/geography-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography with Environmental Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i073/geography-with-environmental-mathematics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography with Transport Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g864/geography-with-transport-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i683/geology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geophysical and Atmospheric Sciences BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j932/geophysical-and-atmospheric-sciences-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "German BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/340/german-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Creative Industries BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i991/global-creative-industries-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Development BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k039/global-development-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Graphic and Communication Design BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j760/graphic-and-communication-design-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Healthcare Science (Cardiac Physiology) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i104/healthcare-science-cardiac-physiology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/370/history-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/1630/history-and-philosophy-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Sociology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/1690/history-and-sociology-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Art BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/380/history-of-art-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Art with Cultural Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g645/history-of-art-with-cultural-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Interdisciplinary Studies with Preparation for Higher Education BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g193/interdisciplinary-studies-with-preparation-for-higher-education-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Business BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f831/international-business-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Business and Finance BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f833/international-business-and-finance-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Business and Marketing BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g295/international-business-and-marketing-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International History and Politics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/410/international-history-and-politics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "International Relations BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a753/international-relations-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Islamic, Middle Eastern and North African Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j556/islamic-middle-eastern-and-north-african-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Japanese BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k346/japanese-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Journalism BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j925/journalism-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3010/law-llb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law (Graduate Programme) LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j771/law-graduate-programme-llb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with French Law LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g602/law-with-french-law-llb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with German Law LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g946/law-with-german-law-llb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law with Hispanic Law LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g947/law-with-hispanic-law-llb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Liberal Arts BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g809/liberal-arts-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Linguistics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j769/linguistics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Marketing BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k047/marketing-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science and Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i984/materials-science-and-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science and Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i981/materials-science-and-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science and Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j999/materials-science-and-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science and Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j955/materials-science-and-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3440/mathematics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics MMath, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f417/mathematics-mmath-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Music BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j645/mathematics-and-music-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Philosophy BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4586/mathematics-and-philosophy-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Physics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k279/mathematics-and-physics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Statistics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/4627/mathematics-and-statistics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/5200/mechanical-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f411/mechanical-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g894/mechanical-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g289/mechanical-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotics Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j914/mechatronics-and-robotics-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotics Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j915/mechatronics-and-robotics-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotics Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k003/mechatronics-and-robotics-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronics and Robotics Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k002/mechatronics-and-robotics-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medical Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a239/medical-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medical Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f447/medical-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medical Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g931/medical-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medical Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g342/medical-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medical Ultrasound (Sonography) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j755/medical-ultrasound-sonography-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3497/medicinal-chemistry-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f428/medicinal-chemistry-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry with a Year in Industry MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f429/medicinal-chemistry-with-a-year-in-industry-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicinal Chemistry with Study Abroad MChem, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i208/medicinal-chemistry-with-study-abroad-mchem-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine and Surgery MBChB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/5580/medicine-and-surgery-mbchb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Microbiology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3500/microbiology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Microbiology MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g266/microbiology-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Midwifery (Blended Learning) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/h824/midwifery-blended-learning-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j036/modern-languages-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and Business BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j037/modern-languages-and-business-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and Economics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j038/modern-languages-and-economics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and English BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j039/modern-languages-and-english-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and Film Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j040/modern-languages-and-film-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j041/modern-languages-and-history-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and International Relations BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j042/modern-languages-and-international-relations-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and Linguistics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j043/modern-languages-and-linguistics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j044/modern-languages-and-philosophy-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern Languages and Politics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j045/modern-languages-and-politics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a004/music-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music (Performance) BMus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j772/music-performance-bmus",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music and Music Psychology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i566/music-and-music-psychology-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music and Music Technology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j543/music-and-music-technology-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music with Enterprise BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g549/music-with-enterprise-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music, Multimedia and Electronics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a617/music-multimedia-and-electronics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f068/natural-sciences-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences BSc, MNatSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f440/natural-sciences-bsc-mnatsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences (International) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g218/natural-sciences-international-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences (International) MNatSc, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j071/natural-sciences-international-mnatsc-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences (with Industrial Experience) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i676/natural-sciences-with-industrial-experience-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences (with Industrial Experience) MNatSc, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i039/natural-sciences-with-industrial-experience-mnatsc-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3539/neuroscience-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Neuroscience MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g269/neuroscience-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing (Adult) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/h820/nursing-adult-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing (Child) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/h819/nursing-child-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing (Mental Health) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/h818/nursing-mental-health-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing Associate (Apprenticeship) FD",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/ap06/nursing-associate-apprenticeship-fd",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nutrition BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f666/nutrition-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nutrition MSci, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i258/nutrition-msci-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3560/pharmacology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacology MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g270/pharmacology-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/510/philosophy-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy and Politics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/2120/philosophy-and-politics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, Ethics and Religion BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g184/philosophy-ethics-and-religion-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, Politics and Economics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g460/philosophy-politics-and-economics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, Psychology and Scientific Thought BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g075/philosophy-psychology-and-scientific-thought-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3580/physics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f332/physics-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics (Industrial) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3631/physics-industrial-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics (Industrial) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g512/physics-industrial-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics (International) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g976/physics-international-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics (International) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g380/physics-international-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Artificial Intelligence BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k050/physics-with-artificial-intelligence-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Artificial Intelligence MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k051/physics-with-artificial-intelligence-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Artificial Intelligence (Industrial) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k060/physics-with-artificial-intelligence-industrial-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Artificial Intelligence (Industrial) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k058/physics-with-artificial-intelligence-industrial-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Artificial Intelligence (International) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k059/physics-with-artificial-intelligence-international-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Artificial Intelligence (International) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k061/physics-with-artificial-intelligence-international-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3600/physics-with-astrophysics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f334/physics-with-astrophysics-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics (Industrial) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3632/physics-with-astrophysics-industrial-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics (Industrial) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i587/physics-with-astrophysics-industrial-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics (International) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g977/physics-with-astrophysics-international-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physics with Astrophysics (International) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g381/physics-with-astrophysics-international-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Politics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f552/politics-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Primary Education with Qualified Teacher Status (5-11) BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k052/primary-education-with-qualified-teacher-status-5-11-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a602/product-design-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Product Design (Industrial) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g893/product-design-industrial-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Professional Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g835/professional-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3670/psychology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology with Education BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i427/psychology-with-education-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religion, Theology and Society BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j939/religion-theology-and-society-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social and Political Sciences BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j441/social-and-political-sciences-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Policy, Sociology & Crime BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j476/social-policy-sociology-crime-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Work BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/h835/social-work-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/580/sociology-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Spanish BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f044/spanish-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Spanish, Portuguese and Latin American Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f881/spanish-portuguese-and-latin-american-studies-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sport and Exercise Sciences BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f003/sport-and-exercise-sciences-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sports Science in Relation to Medicine BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a962/sports-science-in-relation-to-medicine-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sustainability and Environmental Management BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g004/sustainability-and-environmental-management-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sustainable Fashion BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j391/sustainable-fashion-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Textile Innovation and Sustainability BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j761/textile-innovation-and-sustainability-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre and Performance BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f007/theatre-and-performance-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theatre and Performance with Enterprise BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i264/theatre-and-performance-with-enterprise-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3686/theoretical-physics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f400/theoretical-physics-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics (Industrial) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g959/theoretical-physics-industrial-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics (Industrial) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g898/theoretical-physics-industrial-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics (International) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g978/theoretical-physics-international-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theoretical Physics (International) MPhys, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g383/theoretical-physics-international-mphys-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/3690/zoology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology MBiol, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g273/zoology-mbiol-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology in Relation to Medicine and Veterinary Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e057/zoology-in-relation-to-medicine-and-veterinary-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting and Finance BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f834/accounting-and-finance-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting and Finance (Professional) – Talent Track Degree Programme BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k196/accounting-and-finance-professional-talent-track-degree-programme-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Actuarial Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f702/actuarial-mathematics-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Advanced Psychology MPsyc, BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g492/advanced-psychology-mpsyc-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aeronautical and Aerospace Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a225/aeronautical-and-aerospace-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aeronautical and Aerospace Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f414/aeronautical-and-aerospace-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aeronautical and Aerospace Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g662/aeronautical-and-aerospace-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aeronautical and Aerospace Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g285/aeronautical-and-aerospace-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i988/ancient-history-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History and History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g676/ancient-history-and-history-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Ancient History and Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g678/ancient-history-and-philosophy-ba",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a248/architectural-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Engineering MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f416/architectural-engineering-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Engineering (Industrial) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i143/architectural-engineering-industrial-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Engineering (Industrial) MEng, BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g652/architectural-engineering-industrial-meng-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Accounting and Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f921/accounting-and-finance-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advanced Chemical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i239/advanced-chemical-engineering-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advanced Computer Science (Artificial Intelligence) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advanced Computer Science (Cloud Computing) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g313/advanced-computer-science-cloud-computing-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advanced Computer Science (Data Analytics) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g314/advanced-computer-science-data-analytics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advanced Computer Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f753/advanced-computer-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advanced Manufacturing and Automation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k068/advanced-manufacturing-and-automation-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advanced Mechanical Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f360/advanced-mechanical-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Advertising and Design MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f296/advertising-and-design-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Aerospace Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g600/aerospace-engineering-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "AI Ethics and Society MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k164/ai-ethics-and-society-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "AI for Business MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k198/ai-for-business-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Applied and Professional Ethics MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f847/applied-and-professional-ethics-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Applied Theatre and Social Change MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j845/applied-theatre-and-social-change-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Architecture Design MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j928/architecture-design-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Architecture MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j929/architecture-march",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Art Gallery and Museum Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a241/art-gallery-and-museum-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Artificial Intelligence (online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/d500/artificial-intelligence-online-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Arts Management and Heritage Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g646/arts-management-and-heritage-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Astrophysics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j790/astrophysics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Audiences, Engagement, Participation MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i521/audiences-engagement-participation-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Automotive Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8665/automotive-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Banking and Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k258/banking-and-finance-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Biodiversity and Conservation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/x006/biodiversity-and-conservation-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Biodiversity and Conservation with African Field Course MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g363/biodiversity-and-conservation-with-african-field-course-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Biomedical and Healthcare Ethics MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g554/biomedical-and-healthcare-ethics-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Biomedical and Healthcare Ethics MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g607/biomedical-and-healthcare-ethics-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Biopharmaceutical Development (Industrial Placement) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k266/biopharmaceutical-development-industrial-placement-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Biopharmaceutical Development MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k265/biopharmaceutical-development-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Bioscience MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a990/bioscience-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Biotechnology with Business Enterprise MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j480/biotechnology-with-business-enterprise-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Business Analytics and Decision Sciences MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g503/business-analytics-and-decision-sciences-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Chemistry MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i588/chemistry-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Childhood Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g573/childhood-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Classics and Ancient History MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k149/classics-and-ancient-history-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Climate and Atmospheric Science MRes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g223/climate-and-atmospheric-science-mres",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Climate Change: Science, Society and Policy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k174/climate-change-science-society-and-policy-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Clinical Education MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/c020/clinical-education-med",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Clinical Embryology and Assisted Reproduction Technology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g634/clinical-embryology-and-assisted-reproduction-technology-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Clinical Embryology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/d027/clinical-embryology-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Cognitive Neuropsychology and Development MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k401/cognitive-neuropsychology-and-development-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Communication and Media MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g636/communication-and-media-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Communications and Signal Processing MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g235/communications-and-signal-processing-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Composition MMus",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k288/composition-mmus",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Computer Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k299/computer-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Computer Science with Artificial Intelligence MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Computer Science with Software Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k301/computer-science-with-software-engineering-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Conference Interpreting and Translation Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i411/conference-interpreting-and-translation-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Conflict, Development and Peacebuilding MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j683/conflict-development-and-peacebuilding-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Consumer Analytics and Marketing Strategy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g963/consumer-analytics-and-marketing-strategy-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Corporate Communications, Marketing and Public Relations MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g921/corporate-communications-marketing-and-public-relations-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Creative Health MASc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k296/creative-health-masc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Creative Writing - Poetry MFA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k302/creative-writing-poetry-mfa",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Creative Writing MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j704/creative-writing-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Criminal Justice and Criminal Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g665/criminal-justice-and-criminal-law-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Criminal Justice and Criminology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i129/criminal-justice-and-criminology-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Critical and Cultural Theory MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g528/critical-and-cultural-theory-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Culture, Creativity and Entrepreneurship MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f018/culture-creativity-and-entrepreneurship-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Data Science (Statistics) (online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/d053/data-science-statistics-online-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Data Science and Analytics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i071/data-science-and-analytics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k319/data-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Deaf Education (Teacher of the Deaf Qualification) MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/d329/deaf-education-teacher-of-the-deaf-qualification-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Dental Public Health MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g579/dental-public-health-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Design MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a672/design-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Digital Chemistry: AI, Automation and Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k269/digital-chemistry-ai-automation-and-data-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Digital Design Futures MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j440/digital-design-futures-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Digital Human Resource Management and Data Analytics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k318/digital-human-resource-management-and-data-analytics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Digital Humanities and Culture MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k087/digital-humanities-and-culture-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Digital Media MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j692/digital-media-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Disability Studies, Rights and Inclusion (online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/d326/disability-studies-rights-and-inclusion-online-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Drug Discovery and Development MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j478/drug-discovery-and-development-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Ecological Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g867/ecological-economics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Economics and Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f920/economics-and-finance-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f922/economics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Education MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a591/education-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Electrical Engineering and Renewable Energy Systems MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f322/electrical-engineering-and-renewable-energy-systems-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Electronic and Electrical Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f054/electronic-and-electrical-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Embedded Systems Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f310/embedded-systems-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Energy and Environmental Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j984/energy-and-environmental-engineering-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Engineering Geology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8290/engineering-geology-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Engineering Management (online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/d974/engineering-management-online-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Engineering Project Management MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e430/engineering-project-management-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Engineering, Technology and Business Management MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g489/engineering-technology-and-business-management-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "English Literature MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7360/english-literature-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Enterprise and Entrepreneurship MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g183/enterprise-and-entrepreneurship-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Environmental Data Science with Machine Learning MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k259/environmental-data-science-with-machine-learning-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Environmental Engineering MSc(Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k320/environmental-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Environmental Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j969/environmental-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Fashion, Enterprise and Society MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g162/fashion-enterprise-and-society-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Film Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i898/film-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Film, Photography and Media MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g638/film-photography-and-media-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Finance and Investment MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f840/finance-and-investment-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Financial Risk Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f839/financial-risk-management-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Fine Art MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k321/fine-art-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Food Science (Food Biotechnology) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8341/food-science-food-biotechnology-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Food Science (Quality and Innovation) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k305/food-science-quality-and-innovation-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Food Science and Nutrition MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e811/food-science-and-nutrition-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Food Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8320/food-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Full Time MBA MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a992/full-time-mba",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Gender Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7395/gender-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Genomic Medicine with Data Science (online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/d065/genomic-medicine-with-data-science-online-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Geographical Information Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j965/geographical-information-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Geophysics in Energy and Environment MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k411/geophysics-in-energy-and-environment-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Geotechnical Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i581/geotechnical-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Conservation Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j479/global-conservation-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Development and Education MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f825/global-development-and-education-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Development MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f823/global-development-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Fashion Management MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i216/global-fashion-management-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Governance and Diplomacy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i628/global-governance-and-diplomacy-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Health (online) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k072/global-health-online-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Performance and Cultural Industries MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j137/global-performance-and-cultural-industries-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Political Economy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j387/global-political-economy-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Strategy and Innovation Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i285/global-strategy-and-innovation-management-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Global Supply Chain Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g505/global-supply-chain-management-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Health Informatics with Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j140/health-informatics-with-data-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Health Informatics with Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j993/health-informatics-with-data-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Health Research MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k015/health-research-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "High-Performance Graphics and Games Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i070/high-performance-graphics-and-games-engineering-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "History MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k308/history-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "History of Art MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k242/history-of-art-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Human Resource Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k194/human-resource-management-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Inequalities and Social Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i229/inequalities-and-social-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Infection, Immunity and Human Disease MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g813/infection-immunity-and-human-disease-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Intellectual Property Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f379/intellectual-property-law-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Banking and Finance Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f712/international-banking-and-finance-law-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Business Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e461/international-business-law-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Business MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e763/international-business-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Communication MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7155/international-communication-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Construction Management and Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8810/international-construction-management-and-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Corporate Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f375/international-corporate-law-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Health MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f408/international-health-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International History MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j803/international-history-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Human Rights Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i325/international-human-rights-law-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Journalism MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e135/international-journalism-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Law and Global Governance LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i889/international-law-and-global-governance-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Marketing Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7652/international-marketing-management-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Relations MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f819/international-relations-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Security MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k144/international-security-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "International Trade Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e775/international-trade-law-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Law and Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g085/law-and-finance-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Law and Social Justice LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i415/law-and-social-justice-llm",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Linguistics for English Language Teaching MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j846/linguistics-for-english-language-teaching-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Linguistics MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7690/linguistics-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a078/management-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Management of Information Systems and Digital Innovation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j796/management-of-information-systems-and-digital-innovation-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Marketing Management with Advertising MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j795/marketing-management-with-advertising-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Materials Science and Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g591/materials-science-and-engineering-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Mathematics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f669/mathematics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Mechatronics and Robotics Engineering MSc(Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j916/mechatronics-and-robotics-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Media Industries MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f579/media-industries-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Medical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e931/medical-engineering-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Medical Imaging MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a086/medical-imaging-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Medicine MRes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g176/medicine-mres",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Medieval Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7820/medieval-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Molecular Medicine MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k163/molecular-medicine-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Music and Data Science MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k133/music-and-data-science-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Music Education MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k313/music-education-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Music Management MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j849/music-management-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Music Psychology MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k312/music-psychology-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Musicology MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j842/musicology-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Neuroscience MRes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i920/neuroscience-mres",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Nutrition MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f884/nutrition-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Oral Surgery MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i603/oral-surgery-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Organizational Psychology and Business MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j630/organizational-psychology-and-business-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Performance Design MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g699/performance-design-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Performance MMus",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7957/performance-mmus",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Philosophy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/7965/philosophy-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Physics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i252/physics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Plant Science and Biotechnology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g065/plant-science-and-biotechnology-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Political Communication MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a920/political-communication-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Political Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i675/political-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Postcolonial Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j841/postcolonial-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Precision Medicine: Genomic Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j679/precision-medicine-genomic-data-science-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Professional Language and Intercultural Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f584/professional-language-and-intercultural-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Promotional Media MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i321/promotional-media-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Psychological Approaches to Health MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g603/psychological-approaches-to-health-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Psychology (Conversion) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k438/psychology-conversion-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Psychotherapy and Counselling MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j643/psychotherapy-and-counselling-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Public Health (International) MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i185/public-health-international-mph",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Quantitative Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k274/quantitative-finance-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Quantum Technologies MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k147/quantum-technologies-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Religion MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j546/religion-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Social and Public Policy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8111/social-and-public-policy-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Social Research MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8125/social-research-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Society, Culture and Media MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i094/society-culture-and-media-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sport and Exercise Medicine MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i210/sport-and-exercise-medicine-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sport, Exercise and Rehabilitation MRes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i980/sport-exercise-and-rehabilitation-mres",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Statistics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f038/statistics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Strategic Management and Business Consulting MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k317/strategic-management-and-business-consulting-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Structural Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/f094/structural-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sustainability and Business MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g721/sustainability-and-business-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sustainability and Consultancy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g723/sustainability-and-consultancy-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sustainability, Environment and Development MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j985/sustainability-environment-and-development-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sustainable Agriculture and Food Production MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j644/sustainable-agriculture-and-food-production-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sustainable Cities MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i429/sustainable-cities-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Sustainable Food Systems and Food Security MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j786/sustainable-food-systems-and-food-security-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Systemic Family Therapy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a792/systemic-family-therapy-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Teaching English to Speakers of Other Languages MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a219/teaching-english-to-speakers-of-other-languages-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Teaching English to Speakers of Other Languages MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/a613/teaching-english-to-speakers-of-other-languages-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "TESOL Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e828/tesol-studies-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Textile Sustainability and Innovation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i888/textile-sustainability-and-innovation-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Translation and Localisation MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/k309/translation-and-localisation-ma",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Transport Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g820/transport-economics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Transport Infrastructure: Design and Construction MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/i579/transport-infrastructure-design-and-construction-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Transport Planning and Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/e420/transport-planning-and-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Transport Planning MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/8968/transport-planning-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Urban Data Science and Analytics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/j135/urban-data-science-and-analytics-msc",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Water, Sanitation and Health Engineering MSc (Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://courses.leeds.ac.uk/g062/water-sanitation-and-health-engineering-msc-eng-",
+      "source_key": "taught-masters-2027"
+    },
+    {
+      "name": "Accounting and Finance (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/31-accounting-and-finance",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Aerodynamic Analysis and Flow Control (PhD)",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/112-aerodynamic-analysis-and-flow-control",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Analytics, Technology and Operations (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/184-analytics-technology-and-operations",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Applied Ethics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/53-applied-ethics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Applied Geophysics (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/71-applied-geophysics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Applied Mathematics (PhD)",
+      "level": "phd",
+      "unit": "School of Mathematics",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/109-applied-mathematics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Architecture and Urbanism (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering and Physical Sciences",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/170-architecture-and-urbanism",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Astrophysics (PhD)",
+      "level": "phd",
+      "unit": "School of Physics and Astronomy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/134-astrophysics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Atmospheric and Cloud Dynamics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/146-atmospheric-and-cloud-dynamics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Atmospheric and Planetary Chemistry (PhD)",
+      "level": "phd",
+      "unit": "School of Chemistry",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/98-atmospheric-and-planetary-chemistry",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Atmospheric Chemistry and Aerosols (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/147-atmospheric-chemistry-and-aerosols",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Basins and Structural Geology (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/72-basins-and-structural-geology",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Businesses and Organisations for Sustainable Societies (BOSS) (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/63-businesses-and-organisations-for-sustainable-societies-boss",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Chemical and Process Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering and Physical Sciences",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/165-chemical-and-process-engineering",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Chemical Biology and Medicinal Chemistry (PhD)",
+      "level": "phd",
+      "unit": "School of Chemistry",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/101-chemical-biology-and-medicinal-chemistry",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Choice Modelling (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/154-choice-modelling",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Civil Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering and Physical Sciences",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/162-civil-engineering",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Climate and Atmospheric Science (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/70-climate-and-atmospheric-science",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Climate change (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/148-climate-change",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Climate Science and Impacts (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/149-climate-science-and-impacts",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Colour and Polymer Science (PhD)",
+      "level": "phd",
+      "unit": "School of Chemistry",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/104-colour-and-polymer-science",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Combustion and Energy (PhD)",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/113-combustion-and-energy",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Computational Chemistry and Chemical Physics (PhD)",
+      "level": "phd",
+      "unit": "School of Chemistry",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/106-computational-chemistry-and-chemical-physics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Computational Engineering Science (CSE), Computational Fluid Dynamics (CFD) and Design Optimisation (PhD)",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/114-computational-engineering-science-cse-computational-fluid-dynamics-cfd-and-design-optimisation",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Computational modelling of road user behaviour (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/155-computational-modelling-of-road-user-behaviour",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Computer Science (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering and Physical Sciences",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/163-computer-science",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Computer Vision, Machine Learning, and Autonomous Vehicles (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/173-computer-vision-machine-learning-and-autonomous-vehicles",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Condensed Matter Physics (PhD)",
+      "level": "phd",
+      "unit": "School of Physics and Astronomy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/135-condensed-matter-physics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Crystallisation and Directed Assembly (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/107-crystallisation-and-directed-assembly",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Deep Earth (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/79-deep-earth",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Design (PhD)",
+      "level": "phd",
+      "unit": "School of Design",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/51-design",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Economics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/32-economics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Economics and Appraisal (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/159-economics-and-appraisal",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Education (PhD)",
+      "level": "phd",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/88-education",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Electronic and Electrical Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/150-electronic-and-electrical-engineering",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "English (PhD)",
+      "level": "phd",
+      "unit": "School of English",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/57-english",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Environment and Development (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/78-environment-and-development",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Fine Art, History of Art and Cultural Studies (PhD)",
+      "level": "phd",
+      "unit": "School of Fine Art, History of Art and Cultural Studies",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/37-fine-art-history-of-art-and-cultural-studies",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Fluid dynamics of droplets (PhD)",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/115-fluid-dynamics-of-droplets",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Food Science and Nutrition (PhD)",
+      "level": "phd",
+      "unit": "School of Food Science and Nutrition",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/164-food-science-and-nutrition",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Geochemistry (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/119-geochemistry",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Geodynamics and Tectonics (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/80-geodynamics-and-tectonics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Geography MA or MSc by research (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/174-geography-ma-or-msc-by-research",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "History (PhD)",
+      "level": "phd",
+      "unit": "School of History",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/55-history",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Human factors of automated vehicles (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/152-human-factors-of-automated-vehicles",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Human Geography - Social Justice, Cities, Citizenship (PhD)",
+      "level": "phd",
+      "unit": "School of Geography",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/96-human-geography-social-justice-cities-citizenship",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "International Business (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/33-international-business",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Languages, Cultures and Societies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/172-languages-cultures-and-societies",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Law, Criminology and Criminal Justice (PhD)",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/90-law-criminology-and-criminal-justice",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Long-term Conditions (PhD)",
+      "level": "phd",
+      "unit": "School of Healthcare",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/84-long-term-conditions",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Management and Organisations (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Business",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/183-management-and-organisations",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Marketing (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/35-marketing",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Materials Science & Engineering (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Engineering and Physical Sciences",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/161-materials-science-engineering",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Mechanical Engineering (PhD)",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/167-mechanical-engineering",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Media and Communication (PhD)",
+      "level": "phd",
+      "unit": "School of Media and Communication",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/52-media-and-communication",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Medical and Biological Engineering (PhD)",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/116-medical-and-biological-engineering",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Medicine, Health & Human Disease: International PhD Academy (PhD)",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/182-medicine-health-human-disease-international-phd-academy",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Medieval Studies (PhD)",
+      "level": "phd",
+      "unit": "Institute for Medieval Studies",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/54-medieval-studies",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Mental health (Healthcare) (PhD)",
+      "level": "phd",
+      "unit": "School of Healthcare",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/87-mental-health-healthcare",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Molecular and Nanoscale Physics (PhD)",
+      "level": "phd",
+      "unit": "School of Physics and Astronomy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/136-molecular-and-nanoscale-physics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Music (MPhil)",
+      "level": "master",
+      "unit": "School of Music",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/59-music",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Music (PhD)",
+      "level": "phd",
+      "unit": "School of Music",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/59-music",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Ores and Mineralization (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/73-ores-and-mineralization",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Palaeontology (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/118-palaeontology",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "People, Work and Employment (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/36-people-work-and-employment",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Performance and Cultural Industries (PhD)",
+      "level": "phd",
+      "unit": "School of Performance and Cultural Industries",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/62-performance-and-cultural-industries",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Petrophysics and Geomechanics (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/75-petrophysics-and-geomechanics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Philosophy, Religion and History of Science (PhD)",
+      "level": "phd",
+      "unit": "School of Philosophy, Religion and History of Science",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/58-philosophy-religion-and-history-of-science",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Physics Education (PhD)",
+      "level": "phd",
+      "unit": "School of Physics and Astronomy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/137-physics-education",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Planetary Exploration (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/74-planetary-exploration",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Politics and International Studies (PhD)",
+      "level": "phd",
+      "unit": "School of Politics and International Studies",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/91-politics-and-international-studies",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Process Research and Development (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/108-process-research-and-development",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Pure Mathematics (PhD)",
+      "level": "phd",
+      "unit": "School of Mathematics",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/110-pure-mathematics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Research in French and Francophone Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/177-research-in-french-and-francophone-studies",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Research in Intercultural Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/180-research-in-intercultural-studies",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Research in Translation and Interpreting (PhD)",
+      "level": "phd",
+      "unit": "School of Languages, Cultures and Societies",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/61-research-in-translation-and-interpreting",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "River Basin Processes and Management (PhD)",
+      "level": "phd",
+      "unit": "School of Geography",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/117-river-basin-processes-and-management",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Road user behaviour (safety and fuel efficiency) (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/156-road-user-behaviour-safety-and-fuel-efficiency",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Rock Mechanics, Engineering Geology and Hydrogeology (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/76-rock-mechanics-engineering-geology-and-hydrogeology",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Rocks, Melts and Fluids (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/81-rocks-melts-and-fluids",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Sedimentology (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/77-sedimentology",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Social and Political Dimensions of Sustainability (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/83-social-and-political-dimensions-of-sustainability",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Social and Political Sciences (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/158-social-and-political-sciences",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Sociology and Social Policy (PhD)",
+      "level": "phd",
+      "unit": "School of Sociology and Social Policy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/92-sociology-and-social-policy",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Soft Matter Physics (PhD)",
+      "level": "phd",
+      "unit": "School of Physics and Astronomy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/120-soft-matter-physics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Spaced Repetition for long term memory of physics (PhD)",
+      "level": "phd",
+      "unit": "School of Physics and Astronomy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/168-spaced-repetition-for-long-term-memory-of-physics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Spanish, Portuguese and Latin American Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/176-spanish-portuguese-and-latin-american-studies",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Spatial Modelling and Dynamics (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/157-spatial-modelling-and-dynamics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Statistics, Probability and Financial Mathematics (PhD)",
+      "level": "phd",
+      "unit": "School of Mathematics",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/111-statistics-probability-and-financial-mathematics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Theoretical Physics (PhD)",
+      "level": "phd",
+      "unit": "School of Physics and Astronomy",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/138-theoretical-physics",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "User-in-the-loop simulation and virtual testing (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/153-user-in-the-loop-simulation-and-virtual-testing",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Volcanology (PhD)",
+      "level": "phd",
+      "unit": "School of Earth, Environment and Sustainability",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/82-volcanology",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "water@leeds (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Environment",
+      "languages": [],
+      "url": "https://phd.leeds.ac.uk/research-area/160-water-leeds",
+      "source_key": "research-areas"
+    },
+    {
+      "name": "Master of Arts by Research (MA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.leeds.ac.uk/research-degrees/doc/types-research-degree",
+      "source_key": "research-degree-types"
+    },
+    {
+      "name": "Master of Philosophy (MPhil)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.leeds.ac.uk/research-degrees/doc/types-research-degree",
+      "source_key": "research-degree-types"
+    },
+    {
+      "name": "Master of Science by Research (MSc)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.leeds.ac.uk/research-degrees/doc/types-research-degree",
+      "source_key": "research-degree-types"
+    },
+    {
+      "name": "Master of Science in Engineering by Research (MSc Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.leeds.ac.uk/research-degrees/doc/types-research-degree",
+      "source_key": "research-degree-types"
+    }
+  ]
+}

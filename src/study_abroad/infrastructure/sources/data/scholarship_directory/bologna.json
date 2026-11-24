@@ -1,0 +1,138 @@
+{
+  "university_id": "bologna",
+  "sources": [
+    {
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities",
+      "coverage": "partial",
+      "note": "Concrete scholarship and grant schemes named by study-grants overview. General fee concessions and generic awards/mobility resource headings excluded; department-specific, doctoral and archived awards not fully enumerated."
+    },
+    {
+      "url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse",
+      "coverage": "partial",
+      "note": "Read all displayed current call cards, retaining concrete scholarship, prize and financial-contribution calls. The source also lists double-degree/status notices, which are not counted as awards. No pagination links shown. This is current calls only, not all historical or doctoral schemes."
+    }
+  ],
+  "awards": [
+    {
+      "title": "100 scholarships for refugees from the Ministry of the Interior - CRUI",
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "Bando di concorso per l’assegnazione a studenti e studentesse fuori sede di contributi per le spese sanitarie – Iscritti a.a. 2026/2027",
+      "url": "https://bandi.unibo.it/s/abis1/bando-assegnazione-studenti-studentesse-fuori-sede-contributi-spese-sanitarie-iscritti-a-a-2026-2027",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "BANDO DI CONCORSO PER L’ASSEGNAZIONE DI N. 164 CONTRIBUTI DA 2.000,00 EURO CIASCUNO A SOSTEGNO DI STUDENTI IN CONDIZIONI DI DIFFICOLTA’ ISCRITTI ALL’ANNO ACCADEMICO 2025/2026",
+      "url": "https://bandi.unibo.it/s/abis1/bando-di-concorso-per-l-assegnazione-di-n-164-contributi-da-2-000-00-euro-ciascuno-a-sostegno-di-studenti-in-condizioni-di-difficolta-iscritti-all-anno-accademico-2025-2026",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando di concorso per n. 5 Borse di Studio intitolate alla memoria del Dottor Guido Capitani a favore di studenti iscritti nell’a.a. 2026/2027 al corso di Laurea Magistrale in Chimica dell’Università di Bologna",
+      "url": "https://bandi.unibo.it/s/abis1/bando-di-concorso-per-n-5-borse-di-studio-intitolate-alla-memoria-del-dottor-guido-capitani-a-favore-di-studenti-iscritti-nell-a-a-2026-2027-al-corso-di-laurea-magistrale-in-chimica-dell-universita-di-bologna",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando di concorso per n.1 Premio di studio destinato a studenti meritevoli iscritti nell’a.a. 2025/26 al II^ anno ai corsi di Laurea Magistrale in Ingegneria Meccanica e Laurea Magistrale in Automation Engineering",
+      "url": "https://bandi.unibo.it/s/abis1/bando-di-concorso-per-n-1-premio-di-studio-destinato-a-studenti-meritevoli-iscritti-nell-a-a-2025-26-al-ii-anno-ai-corsi-di-laurea-magistrale-in-ingegneria-meccanica-e-laurea-magistrale-in-automation-engineering",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando di concorso per n.1 Premio di studio destinato a studenti meritevoli iscritti nell’a.a. 2025/26 al II^ anno dei corsi di Laurea Magistrale in Legal Studies, Amministrazione e gestione d'impresa, Finanza, intermediari e mercati, Direzione aziendale, Comunicazione giornalistica, pubblica e d'impresa, Politica, amministrazione e organizzazione e Sviluppo locale e globale",
+      "url": "https://bandi.unibo.it/s/abis1/bando-di-concorso-per-n-1-premio-di-studio-destinato-a-studenti-meritevoli-iscritti-nell-a-a-2025-26-al-ii-anno-dei-corsi-di-laurea-magistrale-in-legal-studies-amministrazione-e-gestione-d-impresa-finanza-intermediari-e-mercati-direzione-aziendale",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando di concorso per un Premio di Laurea finanziato da Sherwin-Williams",
+      "url": "https://bandi.unibo.it/s/chimind/bando-di-concorso-per-un-premio-di-laurea-finanziato-da-sherwin-williams",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando di concorso per un Premio di studio destinato a studentesse meritevoli iscritte nell’a.a. 2026/27 al II^ anno del corso di Laurea Magistrale in Global Cultures dell’Università di Bologna",
+      "url": "https://bandi.unibo.it/s/abis1/bando-di-concorso-per-un-premio-di-studio-destinato-a-studentesse-meritevoli-iscritte-nell-a-a-2026-27-al-ii-anno-del-corso-di-laurea-magistrale-in-global-cultures-dell-universita-di-bologna",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando di concorso per un Premio di studio finanziato dal Rotary Club Bologna Nord destinato a studenti meritevoli iscritti nell’a.a.2026/2027 al III anno del corso di Laurea Magistrale in Odontoiatria e Protesi Dentaria dell’Università di Bologna",
+      "url": "https://bandi.unibo.it/s/abis1/bando-di-concorso-per-un-premio-di-studio-finanziato-dal-rotary-club-bologna-nord-destinato-a-studenti-meritevoli-iscritti-nell-a-a-2026-2027-al-iii-anno-del-corso-di-laurea-magistrale-in-odontoiatria-e-protesi-dentaria-dell-universita-di-bologna",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando di concorso per una Borsa di Studio intitolata alla memoria del Dott. Stefano Santarsiere a favore di studentesse e studenti meritevoli iscritte/i nell’a.a. 2026/27 al V° anno del corso di Laurea Magistrale a Ciclo Unico in Giurisprudenza dell’Università di Bologna",
+      "url": "https://bandi.unibo.it/s/abis1/bando-di-concorso-per-una-borsa-di-studio-intitolata-alla-memoria-del-dott-stefano-santarsiere-a-favore-di-studentesse-e-studenti-meritevoli-iscritte-i-nell-a-a-2026-27-al-v-anno-del-corso-di-laurea-magistrale-a-ciclo-unico-in-giurisprudenza-dell",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando per l’attribuzione di nr. 1 borsa di studio per l’A.A. 26/27, per la partecipazione alla conferenza Italian Association of Environmental and Resource Economists (IAERE 2027) che si terrà a Urbino il 18 e il 19 febbraio 2027. La borsa di studio è destinata a studenti iscritti in corso al Corso di Laurea Magistrale in Resource Economics and Sustainable Development",
+      "url": "https://bandi.unibo.it/s/campus-rimini/bando-per-l-attribuzione-di-nr-1-borsa-di-studio-per-l-a-a-26-27-per-la-partecipazione-alla-conferenza-italian-association-of-environmental-and-resource-economists-iaere-2027-che-si-terra-a-urbino-il-18-e-il-19-febbraio-2027-la-borsa-di-studio-e-destinata",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Bando per l’erogazione di borse di studio per periodi di ricerca all’estero finalizzati alla preparazione o all’approfondimento della tesi di laurea – prot. 0220116 del 28.10.2026 (EDU)",
+      "url": "https://bandi.unibo.it/s/edu/bando-per-l-erogazione-di-borse-di-studio-per-periodi-di-ricerca-all-estero-finalizzati-alla-preparazione-o-all-approfondimento-della-tesi-di-laurea-prot-0220116-del-28-10-2026",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Contributi per le spese di locazione di studentesse e studenti fuori sede di lauree e lauree magistrali",
+      "url": "https://bandi.unibo.it/s/amministrazione-generale/contributi-per-le-spese-di-locazione-di-studentesse-e-studenti-fuori-sede-di-lauree-e-lauree-magistrali",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Contributi per studentesse e studenti in condizioni disagiate",
+      "url": "https://bandi.unibo.it/s/amministrazione-generale/borse-di-studio-per-studentesse-e-studenti-in-condizioni-disagiate",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "DiSCi - Bando per l'assegnazione di contributi per la partecipazione a Summer e Winter Schools, convegni e altre iniziative di alta formazione, riservato agli studenti iscritti alla Lauree Magistrali del DiSCi, nell'ambito del progetto “Territori della Memoria”",
+      "url": "https://bandi.unibo.it/s/disci/disci-bando-per-l-assegnazione-di-contributi-per-la-partecipazione-a-summer-e-winter-schools-convegni-e-altre-iniziative-di-alta-formazione-riservato-agli-studenti-iscritti-alla-lauree-magistrali-del-disci-nell-ambito-del-progetto-territori-della-memoria",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "ER.GO (Regional Authority for the Right to Higher Education) study grants",
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "Italian Government (MAECI) scholarships for international students and Italian students",
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "Peer tutoring grants",
+      "url": "https://www.unibo.it/en/study/towards-the-job-market/paid-tutoring-activities",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "Rimborso del contributo versato per l’iscrizione a singole attività formative per immatricolati e immatricolate a corsi di Laurea Magistrale",
+      "url": "https://bandi.unibo.it/s/amministrazione-generale/rimborso-del-contributo-versato-per-l-iscrizione-a-singole-attivita-formative-per-immatricolati-e-immatricolate-a-corsi-di-laurea-magistrale",
+      "source_url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse"
+    },
+    {
+      "title": "Scholarships for refugees MUR - CRUI",
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "Study grants for students experiencing difficulties",
+      "url": "https://bandi.unibo.it/agevolazioni/opportunita?tipobando=agevolazioni%23borse",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "Trajetórias-Unibo Program: opportunities for Brazilian students interested in a Master’s degree",
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/trajetorias-unibo-program-opportunities-for-brazilian-students-interested-in-a-second-cycle-degree-programme",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "Unibo for Refugees",
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/unibo-for-refugees",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    },
+    {
+      "title": "“150 hour” collaboration study grants",
+      "url": "https://www.unibo.it/en/study/study-grants-and-subsidies/call-for-applications-and-ranking-lists-for-student-collaboration-150-hours/call-for-applications-and-ranking-lists-for-student-collaboration-150-hours",
+      "source_url": "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

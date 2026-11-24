@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "key": "alberta",
+  "sources": [
+    {
+      "key": "official-structure-2",
+      "label": "Colleges + Faculties | University of Alberta",
+      "url": "https://cloudfront.ualberta.ca/en/faculties/index.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "College of Health Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Kinesiology, Sport, + Recreation",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Health Sciences"
+    },
+    {
+      "name": "Medicine + Dentistry",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Health Sciences"
+    },
+    {
+      "name": "Nursing",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Health Sciences"
+    },
+    {
+      "name": "Pharmacy + Pharmaceutical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Health Sciences"
+    },
+    {
+      "name": "School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Health Sciences"
+    },
+    {
+      "name": "Rehabilitation Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Health Sciences"
+    },
+    {
+      "name": "College of Natural + Applied Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Agricultural, Life + Environmental Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Natural + Applied Sciences"
+    },
+    {
+      "name": "Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Natural + Applied Sciences"
+    },
+    {
+      "name": "Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Natural + Applied Sciences"
+    },
+    {
+      "name": "College of Social Sciences + Humanities",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Alberta School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Social Sciences + Humanities"
+    },
+    {
+      "name": "Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Social Sciences + Humanities"
+    },
+    {
+      "name": "Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Social Sciences + Humanities"
+    },
+    {
+      "name": "Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "College of Social Sciences + Humanities"
+    },
+    {
+      "name": "Augustana Campus",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Campus Saint-Jean",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Graduate + Postdoctoral Studies",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Native Studies",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "key": "melbourne",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties",
+      "url": "https://about.unimelb.edu.au/strategy/governance/peak-bodies-structures/university-structures/faculties",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Faculties",
+      "url": "https://about.unimelb.edu.au/leadership-strategy-governance/faculties-and-graduate-schools",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Architecture, Building and Planning",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Melbourne School of Design",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Architecture, Building and Planning"
+    },
+    {
+      "name": "Faculty of Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Asia Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Graduate School of Humanities and Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Culture and Communication",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Historical and Philosophical Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Languages and Linguistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Social and Political Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Faculty of Business and Economics",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Accounting",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Finance",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Management and Marketing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Melbourne Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Melbourne Institute: Applied Economic and Social Research",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Faculty of Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Centre for the Study of Higher Education",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Education"
+    },
+    {
+      "name": "Faculty of Engineering and Information Technology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Computing and Information Systems",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering and Information Technology"
+    },
+    {
+      "name": "School of Chemical and Biomedical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering and Information Technology"
+    },
+    {
+      "name": "School of Electrical, Mechanical and Infrastructure Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering and Information Technology"
+    },
+    {
+      "name": "Faculty of Fine Arts and Music",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Melbourne Conservatorium of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Fine Arts and Music"
+    },
+    {
+      "name": "Victorian College of the Arts",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Fine Arts and Music"
+    },
+    {
+      "name": "Wilin Centre for Indigenous Arts and Cultural Development",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Fine Arts and Music"
+    },
+    {
+      "name": "Melbourne Law School",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medicine, Dentistry and Health Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Melbourne Dental School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Medicine, Dentistry and Health Sciences"
+    },
+    {
+      "name": "Melbourne Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Medicine, Dentistry and Health Sciences"
+    },
+    {
+      "name": "Melbourne School of Health Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Medicine, Dentistry and Health Sciences"
+    },
+    {
+      "name": "Melbourne School of Psychological Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Medicine, Dentistry and Health Sciences"
+    },
+    {
+      "name": "School of Biomedical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Medicine, Dentistry and Health Sciences"
+    },
+    {
+      "name": "Melbourne School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Medicine, Dentistry and Health Sciences"
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Agriculture, Food and Ecosystem Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of BioSciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Chemistry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Geography, Earth and Atmospheric Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Mathematics and Statistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Physics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "Melbourne Veterinary School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Science"
+    }
+  ]
+}

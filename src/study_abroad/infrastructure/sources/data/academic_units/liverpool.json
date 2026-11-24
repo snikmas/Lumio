@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "key": "liverpool",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Departments | University of Liverpool",
+      "url": "https://www.liverpool.ac.uk/departments/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Academic departments A-Z | A-Z | University of Liverpool",
+      "url": "https://www.liverpool.ac.uk/a-z/academic/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Health and Life Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Humanities and Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science and Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Allied Health Professions and Nursing, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Archaeology Classics and Egyptology, Department of (ACE)",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Architecture, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Arts, School of the",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biochemistry, Cell and Systems Biology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biosciences, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Chemistry, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Civil and Environmental Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Clinical Infection, Microbiology, Immunology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Communication and Media, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Computer Science and Informatics, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Dentistry, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Earth, Ocean & Ecological Sciences, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Electrical Engineering, Electronics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Engineering, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "English, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Environmental Sciences, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Equine Clinical Science, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Evolution, Ecology and Behaviour, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Eye and Vision Science, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

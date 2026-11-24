@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "key": "epfl",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Schools & Colleges ‐ EPFL",
+      "url": "https://www.epfl.ch/schools/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Research domains ‐ EPFL",
+      "url": "https://www.epfl.ch/research/domains/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Architecture, Civil and Environmental Engineering ENAC",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Computer and Communication Sciences IC",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Basic Sciences SB",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Engineering STI",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Life Sciences SV",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Management of Technology CDM",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Brain Mind Institute (BMI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Civil Engineering Institute (IIC)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Digital Humanities Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Environmental Engineering Institute (IIE)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Global Health Institute (GHI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute for Area and Global Studies (IAGS)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Architecture (IA)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Bioengineering (IBI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Chemical Sciences and Engineering (ISIC)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Electrical and Micro Engineering (IEM)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Materials (IMX)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Mathematics (MATH)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Mechanical Engineering (IGM)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Interschool Institute Neuro-X (INX)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Physics (IPHYS)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Management of Technology & Entrepreneurship Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Swiss Finance Institute (SFI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Swiss Institute for Experimental Cancer Research (ISREC)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Bernoulli Center (CIB)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for Quantum Science and Engineering (Q-S-E)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "EPFL Space center (eSpace)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "European Centre of Atomistic and Molecular Computations (CECAM)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Swiss Plasma Center (SPC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for Applied Ecotoxicology (CENTRE ECOTOX)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Energy Center (CEN)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center Enterprise for Society (E4S)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Habitat Research Center (HRC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Limnology Center (LIMNC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for Worldwide Sustainable Construction (CWSC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for Food Challenges (CFFC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "EPFL Artificial Intelligence Center (AI)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for digital trust (C4DT)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "EcoCloud Center (ECOCLOUD)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Swiss Data Science Center (SDSC)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Scala Center (SCALA)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "EPFL Center for Imaging (IMAGING)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for Artificial Muscles (CAM)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Synapsy Center for Neuroscience and Mental Health Research",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for Digital Education",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Center for Learning Sciences (LEARN)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Cultural Heritage & Innovation Center",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "EssentialTech Center",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

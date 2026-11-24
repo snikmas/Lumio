@@ -1,0 +1,183 @@
+{
+  "university_id": "sheffield",
+  "sources": [
+    {
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/home",
+      "coverage": "partial",
+      "note": "Named awards on this official category page collected; faculty and individual research-project competitions are not exhaustively enumerated."
+    },
+    {
+      "url": "https://sheffield.ac.uk/undergraduate/fees-funding/scholarships",
+      "coverage": "partial",
+      "note": "Named awards on this official category page collected; faculty and individual research-project competitions are not exhaustively enumerated."
+    },
+    {
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate",
+      "coverage": "partial",
+      "note": "Named awards on this official category page collected; faculty and individual research-project competitions are not exhaustively enumerated."
+    },
+    {
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate",
+      "coverage": "partial",
+      "note": "Named awards on this official category page collected; faculty and individual research-project competitions are not exhaustively enumerated."
+    },
+    {
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding",
+      "coverage": "partial",
+      "note": "Named awards on this official category page collected; faculty and individual research-project competitions are not exhaustively enumerated."
+    },
+    {
+      "url": "https://sheffield.ac.uk/postgraduate/phd/scholarships/ukri",
+      "coverage": "partial",
+      "note": "Named awards on this official category page collected; faculty and individual research-project competitions are not exhaustively enumerated."
+    }
+  ],
+  "awards": [
+    {
+      "title": "'Ragdoll' School of English Postgraduate Scholarships",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/ragdoll-english-scholarships",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "a list of nationwide scholarships and grants",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding"
+    },
+    {
+      "title": "Access to Sheffield Scholarships",
+      "url": "https://sheffield.ac.uk/undergraduate/fees-funding/scholarships/access-sheffield-scholarships",
+      "source_url": "https://sheffield.ac.uk/undergraduate/fees-funding/scholarships"
+    },
+    {
+      "title": "Allan and Nesta Ferguson Charitable Trust Masters Scholarship",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate/ferguson",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate"
+    },
+    {
+      "title": "Aziz Foundation Scholarships",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/aziz-foundation",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "Aziz Scholarships Plus",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/home",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "Canadian Centennial Scholarship Fund",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding"
+    },
+    {
+      "title": "Commonwealth Master’s Scholarships",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding"
+    },
+    {
+      "title": "Cowrie Foundation Scholarship",
+      "url": "https://sheffield.ac.uk/undergraduate/fees-funding/scholarships/cowrie-scholarship",
+      "source_url": "https://sheffield.ac.uk/undergraduate/fees-funding/scholarships"
+    },
+    {
+      "title": "Dan Walker Journalism Scholarships",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/dan-walker-journalism-scholarship",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "ECOSOLUTIONS Doctoral Focal Award",
+      "url": "https://ecosolutions.sites.sheffield.ac.uk/home",
+      "source_url": "https://sheffield.ac.uk/postgraduate/phd/scholarships/ukri"
+    },
+    {
+      "title": "Education Future International Scholarship",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/additional-funding"
+    },
+    {
+      "title": "Elite Sports Performance Scheme (ESPS)",
+      "url": "https://sheffield.ac.uk/funding/sports",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "Gaza-Palestine Postgraduate Taught Scholarship",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate/gaza",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate"
+    },
+    {
+      "title": "GEMS Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/gems-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "Global Summer Experience Scholarship",
+      "url": "https://sheffield.ac.uk/globalopps/summer-schools/how-it-works",
+      "source_url": "https://sheffield.ac.uk/undergraduate/fees-funding/scholarships"
+    },
+    {
+      "title": "IDA Sheffield Academic Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/ida-sheffield-academic-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "International Postgraduate Scholarship 2027 (mainland China)",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate/china-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate"
+    },
+    {
+      "title": "International Postgraduate Scholarship 2027 (selected regions)",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate/2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate"
+    },
+    {
+      "title": "International Undergraduate Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/international-undergraduate-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "Julian Payne Scholarships",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/julian-payne-scholarships",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "NCUK Sino-British College Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/ncuk-sino-british-college-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "Peter Warr Postgraduate Scholarship",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/peter-warr-scholarship",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "Petrie Watson Scholarships",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/funding/petrie-watson-scholarships",
+      "source_url": "https://sheffield.ac.uk/postgraduate/taught/funding/home"
+    },
+    {
+      "title": "The English Schools Foundation Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/english-schools-foundation-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "The NCUK Merit Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/ncuk-merit-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "The Oxbridge Tutorial College Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/oxbridge-tutorial-college-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "The SABIS Merit Scholarship 2027",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate/sabis-merit-scholarship-2027",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/undergraduate"
+    },
+    {
+      "title": "The Siddall Sheffield Scholarship (Masters in Engineering) - USA",
+      "url": "https://sheffield.ac.uk/international/fees-and-funding/us/siddall-scholarship",
+      "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

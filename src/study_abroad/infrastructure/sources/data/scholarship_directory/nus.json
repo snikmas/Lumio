@@ -1,0 +1,278 @@
+{
+  "university_id": "nus",
+  "sources": [
+    {
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students",
+      "coverage": "complete",
+      "note": "All four named awards in the official international-freshman scholarship list, including one donated award. Scope is international freshmen only; Singapore citizen/current-student and faculty awards are separate."
+    },
+    {
+      "url": "https://nusgs.nus.edu.sg/scholarships/",
+      "coverage": "complete",
+      "note": "All 45 graduate scholarship cards on the four public result pages. Nationality, programme eligibility and application dates vary by award."
+    },
+    {
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-bac-global-scholarship",
+      "coverage": "partial",
+      "note": "Individual named graduate scholarship verified in the indexed official detail page."
+    },
+    {
+      "url": "https://nusgs.nus.edu.sg/scholarships/the-nus-emba-scholarships/",
+      "coverage": "partial",
+      "note": "Individual named graduate scholarship verified in the indexed official detail page."
+    },
+    {
+      "url": "https://nusgs.nus.edu.sg/scholarships/national-quantum-scholarships-scheme-masters",
+      "coverage": "partial",
+      "note": "Individual named graduate scholarship verified in the indexed official detail page."
+    }
+  ],
+  "awards": [
+    {
+      "title": "A*STAR Computing and Information Science (ACIS) Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/astar-computing-and-information-science-acis-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "A*STAR Graduate Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/astar-graduate-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "AI Singapore Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/ai-singapore-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "ASEAN Undergraduate Scholarship",
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students",
+      "source_url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students"
+    },
+    {
+      "title": "Asian Institute of Digital Finance Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/asian-institute-of-digital-finance-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "CIDER Fellowship Grant",
+      "url": "https://nusgs.nus.edu.sg/scholarships/cider-fellowship-grant",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Commonwealth Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/commonwealth-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "CSI Singapore PhD Graduate Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/csi-singapore-phd-graduate-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Data-Science Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/data-science-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "DSO - NUS Fellowship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/dso-nus-fellowship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Faculty of Science Dean's Graduate Fellowship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/faculty-of-science-deans-graduate-fellowship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "FASS Dean's PhD Fellowship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/fass-deans-phd-fellowship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "FASS Scholarship in Buddhist Studies",
+      "url": "https://nusgs.nus.edu.sg/scholarships/fass-scholarship-in-buddhist-studies",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Foo Hai Ch'an Monastery Scholarship in Buddhist Studies",
+      "url": "https://nusgs.nus.edu.sg/scholarships/foo-hai-chan-monastery-scholarship-in-buddhist-studies",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Harvard-Yenching Institute (HYI)-NUS Joint Scholarship Programme",
+      "url": "https://nusgs.nus.edu.sg/scholarships/harvard-yenching-institute-hyi-nus-joint-scholarship-programme",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "ISEAS PhD Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/iseas-phd-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "K S Sandhu Graduate Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/k-s-sandhu-graduate-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Lee Kuan Yew Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/lee-kuan-yew-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Lee Kuan Yew School of Public Policy PhD Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/lee-kuan-yew-school-of-public-policy-phd-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Margaret Wang Master’s Scholarship in Literature",
+      "url": "https://nusgs.nus.edu.sg/scholarships/margaret-wang-masters-scholarship-in-literature",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Margaret Wang Memorial Master's Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/margaret-wang-memorial-masters-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "MBI PhD Research Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/mbi-phd-research-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "ME(Master of Economics) Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/memaster-of-economics-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "National Quantum Scholarships Scheme (Master’s)",
+      "url": "https://nusgs.nus.edu.sg/scholarships/national-quantum-scholarships-scheme-masters",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "National Quantum Scholarships Scheme (PhD)",
+      "url": "https://nusgs.nus.edu.sg/scholarships/national-quantum-scholarships-scheme-phd",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "National Quantum Scholarships Scheme for Master's (NQSS)",
+      "url": "https://nusgs.nus.edu.sg/scholarships/national-quantum-scholarships-scheme-for-masters-nqss",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS ASEAN Research Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-asean-research-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS BAC Global Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-bac-global-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS BAC Merit Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-bac-merit-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS Chongqing Research Institute Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-chongqing-research-institute-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS Guangzhou Research Translation and Innovation Institute (GRTII)-Affiliated Master's Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-guangzhou-research-translation-and-innovation-institute-grtii-affiliated-masters-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS Guangzhou Research Translation and Innovation Institute (GRTII)-Affiliated PhD Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-guangzhou-research-translation-and-innovation-institute-grtii-affiliated-phd-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS Industry-Relevant PhD Scholarship (NUS-IRP)",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-industry-relevant-phd-scholarship-nus-irp",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS International Undergraduate Scholarship",
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students",
+      "source_url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students"
+    },
+    {
+      "title": "NUS Malay Studies Graduate Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-malay-studies-graduate-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS MBA Scholarships",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-mba-scholarships",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS Medicine Graduate Studies Award",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-medicine-graduate-studies-award",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS Research Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-research-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS Suzhou Research Institute Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-suzhou-research-institute-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS-DSO Graduate Programme (at Faculties)",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-dso-graduate-programme-at-faculties",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "NUS-DSO Graduate Programme (at TL@NUS and STAR)",
+      "url": "https://nusgs.nus.edu.sg/scholarships/nus-dso-graduate-programme-at-tlnus-and-star",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "President's Graduate Fellowship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Science & Technology Undergraduate Scholarship",
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students",
+      "source_url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students"
+    },
+    {
+      "title": "ST Telemedia Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/st-telemedia-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Temasek Graduate Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/temasek-graduate-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "The Association of Banks in Singapore – Goh Keng Swee Scholarship",
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students",
+      "source_url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students"
+    },
+    {
+      "title": "The NUS EMBA Scholarships",
+      "url": "https://nusgs.nus.edu.sg/scholarships/the-nus-emba-scholarships",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Tianjin University (TJU) - NUS Joint Institute in Fuzhou Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/tianjin-university-tju-nus-joint-institute-in-fuzhou-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    },
+    {
+      "title": "Tun Dato Sir Cheng-Lock Tan MA Scholarship",
+      "url": "https://nusgs.nus.edu.sg/scholarships/tun-dato-sir-cheng-lock-tan-ma-scholarship",
+      "source_url": "https://nusgs.nus.edu.sg/scholarships/"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

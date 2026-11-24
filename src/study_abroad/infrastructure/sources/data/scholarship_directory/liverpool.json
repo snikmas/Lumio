@@ -1,0 +1,448 @@
+{
+  "university_id": "liverpool",
+  "sources": [
+    {
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder",
+      "coverage": "complete",
+      "note": "Every award card in the unfiltered official Scholarships Finder HTML was retrieved, including undergraduate, master’s and postgraduate-research entries, external awards and closed/conditional schemes. No HTML pagination was present; course-specific funded research projects outside the finder are not claimed."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Asylum Seekers Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/asylum-seekers-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Bracken Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/bracken-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Bridge House College Nigeria Law Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/bridge-house-college-nigeria-law-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Canadian Centennial Scholarship Fund (CCSF)",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/canadian-centennial-scholarship-fund/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Care Leavers’ Opportunity Bursary",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/care-leavers-opportunity-bursary/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Chevening Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/chevening-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Chilean National Agency for Research and Development (ANID) Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/anid-chile-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Consejo Nacional de Ciencia y Tecnologia (CONACyT) Award",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/conacyt/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Cowrie Foundation Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/cowrie-foundation-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Duncan Norman Research Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/postgraduate-researchers/duncan-norman-research-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "E. Allison Peers Doctoral Scholarship in Iberian and Latin American Studies",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/e-allison-peers-iberian-latin-american-studies/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "E. Allison Peers Masters Scholarship in Iberian and Latin American Studies",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/e-a-p-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Estranged Students Bursary",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/estranged-students-bursary/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Fund for the Development of Human Resources (FIDERH) Award",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/fiderh-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "FUNED Award",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/funed-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "FUNED Scholarship for Women in STEM Subjects",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/funed-scholarship-for-women-in-stem",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Genesys Life Sciences Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/genesys-life-sciences-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Graduate Association Hong Kong & Tung Undergraduate Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/hong-kong-awards/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Graduate Loyalty Scholarship – International",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/graduate-loyalty-scholarship-international/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Graduate Loyalty Scholarship – UK",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/graduate-loyalty-scholarship-uk/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Graham Morris Hardship Award",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/graham-morris-hardship-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Health Data Research UK Master’s Degree Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/health-data-research-masters-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Health, Cultures and Societies Bursary",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/health-cultures-societies-bursary/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Hodgson Law Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/hodgson-law-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "HRH Princess Sirindhorn University of Liverpool Scholarship (Thailand)",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/hrh-princess-sirindhorn-scholarship-thailand/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Humanitarian Scholarships for Master’s Programmes",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/humanitarian-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "International Slavery Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/international-slavery-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "John Lennon Memorial Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/john-lennon-memorial-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "JuventudEsGto Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/juventudesgto-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Kaplan Liverpool Excellence Scholarships – Postgraduate",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/uolic-excellence-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Kaplan Liverpool Excellence Scholarships – Undergraduate",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/uolic-excellence-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Labid Al-Fakhri Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/labidal-fakhri/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Labid Al-Fakhri Scholarship – MArch programmes",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/labidal-fakhri/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Leverhulme Master’s Studentship in Global Urbanism and Heritage",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/leverhulme-studentship-in-global-urbanism-and-heritage/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Achievement Scholarship for India",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/liverpool-achievement-scholarship-india",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Advancement Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/liverpool-advancement-scholarship",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Attainment Scholarship for India",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/liverpool-attainment-scholarship-india",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Clinical Neuroscience Award, supported by The Walton Centre Charity",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/liverpool-clinical-neuroscience-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Excellence Scholarship for Postgraduates",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/liverpool-excellence-scholarship-postgraduate",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Excellence Scholarship for Undergraduates",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/liverpool-excellence-scholarship-undergraduate/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Law School Hong Kong Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/liverpool-law-school-hong-kong-bursaries/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Law School LLM Bursaries",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/liverpool-law-school-llm-bursaries/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Liverpool Subject Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/liverpool-subject-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "MA in Chinese-English Translating and Interpreting Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/chinese-english-translating-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Management School Liverpool MBA Excellence Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/ulms-mba-excellence-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Manuel Irujo Scholarship in Basque Studies",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/manuel-irujo-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Marshall Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/marshall-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Martha Vidor Scholarship for Music Composition",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/martha-vidor-scholarship-for-composition/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Mexican Foundation for Education, Technology and Science (FUNED) Awards",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/funed-awards/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Ministry of Education and Training Vietnam Research Awards",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/ministry-of-education-and-training-vietnam/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "MusicFutures Scholarship for International Intellectual Property Law LLM",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/musicfutures-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Nolan Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/nolan-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Owen Templeman Prize for Irish Studies",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/owen-templeman-prize-irish-studies/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Peter Astaire Memorial Scholarship in Beatles Studies",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/peter-astaire-memorial-scholarship-beatles-studies/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Postgate Scholarship for Postgraduate Study in Classics and Ancient History",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/postgate-scholarship-in-classics-ancient-history/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Rankin Postgraduate Scholarship in Near Eastern Studies",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/rankin-scholarships-near-eastern-studies/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Rankin Scholarship for Postgraduate Research in the Archaeology of the Near East",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/rankin-scholarship-archaeology-of-the-near-east/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Rankin Scholarship for Postgraduate Study in Egyptology (PhD)",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/rankin-scholarship-egyptology/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Rankin Scholarships for Postgraduate Study in Egyptology",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/rankin-scholarship-egyptology/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "RIBA Education Fund and RIBA Walter Park Bursaries",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/riba-education-fund/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Rigby Enterprise Award",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/rigby-enterprise-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "ROLABOTIC Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/rolabotic-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Ruth Cannell Scholarship Fund",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/ruth-cannell-scholarship-fund/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Sarah Barrow Bursary in French and/or German Studies",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/sarah-barrow-bursary-french-studies/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Sarah Barrow Bursary in Music",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/sarah-barrow-bursary-music/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Scholarships for MA Political Science and International Relations",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/political-science-international-relations/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Scholarships for Master’s in Public Administration and Policy",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/public-administration-and-policy/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Scholarships for Postgraduate Study in Education",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Scholarships for Postgraduate Study in Film Studies",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/scholarships-postgraduate-study-film/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Scholarships for Postgraduate Study in History",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/scholarships-postgraduate-study-history/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Scholarships for Postgraduate Study in Translation",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/scholarships-postgraduate-study-translation/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Scottish Power Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/scottish-power-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Sport Liverpool Performance Programme",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/sport-liverpool-performance-programme/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Technetix Broadhurst Engineering Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/technetix-broadhurst-engineering-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "The Aziz Foundation Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/aziz-foundation-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "The Bloomberg Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/the-bloomberg-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "The Kenworthy Henderson Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/kenworthy-henderson-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "The Liverpool Bursary",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/liverpool-bursary/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "The Salters’ Fellowship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/the-salters-fellowship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "The University of Liverpool and China Scholarship Council Awards",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/china-scholarship-council-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Turkish Ministry of Education",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/turkish-ministry-of-education/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Turkish Ministry of Education Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/masters/turkish-ministry-of-education/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "University of Liverpool Graduate Association (Hong Kong) & Tung Foundation Postgraduate Research Scholarships",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/hong-kong-graduate-association-tung-foundation-scholarships/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "University of Liverpool Humanitarian Scholarship in Irish Studies",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/humanitarian-scholarship-in-irish-studies/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Valerie Carr Award",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/valerie-carr-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Whiteley Award",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/undergraduate/whiteley-award",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Young Adult Carer’s (YAC) Bursary",
+      "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/yac-bursary/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

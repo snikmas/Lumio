@@ -1,0 +1,393 @@
+{
+  "university_id": "boston",
+  "sources": [
+    {
+      "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+      "coverage": "partial",
+      "note": "Current official first-year merit page lists Presidential Scholarship; historical Trustee references in other navigation do not establish current availability. This is not all BU awards. QA excluded 2 loan-only, provider-only, navigation or other non-award entries."
+    },
+    {
+      "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/transfer-merit-scholarships/",
+      "coverage": "complete",
+      "note": "All three specific scholarships in current transfer merit list."
+    },
+    {
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/",
+      "coverage": "complete",
+      "note": "All specific named graduate and undergraduate scholarship links on MET scholarship page; broad merit/private resource headings excluded."
+    },
+    {
+      "url": "https://www.bu.edu/grad/admission-funding/financing-your-education/scholarships-and-fellowships/",
+      "coverage": "partial",
+      "note": "Both named awards in central graduate overview. Links to further office and college funding establish wider scope remains partial."
+    },
+    {
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "coverage": "partial",
+      "note": "All concrete internal scholarship/fellowship headings and external fellowship names in Engineering page table. Employment assistantships and broad resource categories excluded."
+    },
+    {
+      "url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/",
+      "coverage": "partial",
+      "note": "All specific scholarship/fellowship subheadings on Arts & Sciences masters page. Generic merit-scholarship category excluded."
+    },
+    {
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "coverage": "partial",
+      "note": "All specific named scholarship/award headings on Communication graduate page; general funding and assistantship/resource headings excluded."
+    },
+    {
+      "url": "https://www.bu.edu/finaid/how-aid-works/types-of-aid/scholarships-grants/merit-based/methodist-clergy-scholarship/",
+      "coverage": "partial",
+      "note": "Specific scholarship page linked from central Financial Assistance navigation."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Advancing the Arts Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/advancing-the-arts-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Alexis Gavras Graduate Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/alexis-gavras-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Alumni Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/alumni-funded-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "American Association of University Women (AAUW) International Fellowships",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Ann Crossland Endowed Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/ann-crossland-endowed-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Anne Lois Kalm Prize Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/anne-lois-kalm-prize-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Bill & Charlene Burges Graduate Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/burges-graduate-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Boston Medical Center Employee Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/boston-medical-center-employee-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Boston University Alumni Master's Scholarship",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Boston University alumni scholarship (Double Terrier)",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Bridge to Boston Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/bridge-to-boston-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Bryan D. Willard Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/bryan-d-willard-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Bunker Hill Community College Scholarship Award",
+      "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/transfer-merit-scholarships/",
+      "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/transfer-merit-scholarships/"
+    },
+    {
+      "title": "Captain Peter J. Raimondi, Jr. Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/raimondi-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "City of Boston Employees Scholarship Program",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/city-of-boston-employees-scholarship-program/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Claflin Scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "College of Engineering Dean's Graduate Scholarship",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Communication scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Dean's Fellowships",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Dean’s scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Distinguished Departmental Fellowship",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "DOE Computational Science Graduate Fellowship",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Doris Hill Graduate Scholarship Fund",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Double Terrier Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/double-terrier-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Edgar B. Pitts Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/edgar-b-pitts-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Emerging Leaders scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Excellence in Communication scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "First Generation Scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "GEM Fellowship Program",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "GEM Fellowships",
+      "url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/",
+      "source_url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/"
+    },
+    {
+      "title": "Global Scholars award",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Graduate Arts Research Grants",
+      "url": "https://www.bu.edu/grad/admission-funding/financing-your-education/scholarships-and-fellowships/",
+      "source_url": "https://www.bu.edu/grad/admission-funding/financing-your-education/scholarships-and-fellowships/"
+    },
+    {
+      "title": "Graduate Fellowships in Science and Engineering",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Graduate Research Fellowship Program",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Hugo Shong Graduate Scholarship in Journalism",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "IELTS USA Andrea Scott International Graduate Scholarship",
+      "url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/",
+      "source_url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/"
+    },
+    {
+      "title": "John & Jenny DeCarolis Endowed Graduate Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/john-jenny-decarolis-endowed-graduate-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Jonathan Walton Memorial Scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Julia Child Student Writing Award",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/julia-child-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Kauff Scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Laura Bassi Scholarship",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Leadership Brainery Scholarship",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "Martin Luther King, Jr. Fellowship",
+      "url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/",
+      "source_url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/"
+    },
+    {
+      "title": "Massachusetts Bay Community College Scholarship Award",
+      "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/transfer-merit-scholarships/",
+      "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/transfer-merit-scholarships/"
+    },
+    {
+      "title": "Massachusetts Department of Correction Academic Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/ma-department-of-correction-academic-scholarship-program/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Massachusetts Department of Correction Academic Scholarship Program",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/ma-department-of-correction-academic-scholarship-program/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Megan McClung Memorial Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/megan-mcclung-memorial-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Megan McClung Memorial Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/megan-mcclung-memorial-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Methodist Clergy Scholarship",
+      "url": "https://www.bu.edu/finaid/how-aid-works/types-of-aid/scholarships-grants/merit-based/methodist-clergy-scholarship/",
+      "source_url": "https://www.bu.edu/finaid/how-aid-works/types-of-aid/scholarships-grants/merit-based/methodist-clergy-scholarship/"
+    },
+    {
+      "title": "National Defense Science & Engineering Graduate Fellowship",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "National Science Foundation Fellowships",
+      "url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/",
+      "source_url": "https://www.bu.edu/cas/admissions/ma-ms/financial-aid/scholarships-and-fellowships/"
+    },
+    {
+      "title": "Osher Reentry Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/osher-reentry-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Outside scholarship databases and search engines",
+      "url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/",
+      "source_url": "https://www.bu.edu/com/admissions/graduate/tuition-scholarships-aid/"
+    },
+    {
+      "title": "PEO International Peace Scholarship",
+      "url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/",
+      "source_url": "https://www.bu.edu/eng/admissions/graduate/financing-your-education/scholarships-fellowships/"
+    },
+    {
+      "title": "Phi Theta Kappa Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/phi-theta-kappa-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Phi Theta Kappa Scholarship Award",
+      "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/transfer-merit-scholarships/",
+      "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/transfer-merit-scholarships/"
+    },
+    {
+      "title": "Presidential Scholarship",
+      "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+      "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/"
+    },
+    {
+      "title": "Ralph H. Groce, III Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/groce-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Richard & Arnhild Leggett Endowed Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/richard-and-arnhild-leggett-endowed-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Rosalyn S. White Endowed Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/rosalyn-s-white-endowed-scholarship-fund/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Scholarship for Cancer Patients & Survivors",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/cancer-patients-and-survivors-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Scholarship for Community College Graduates",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/community-college-graduates-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Scholarship for Parents",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/parents-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "The Alumni Scholarship Fund",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/alumni-funded-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "The Bryan D. Willard Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/bryan-d-willard-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "The Edgar B. Pitts Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/edgar-b-pitts-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "The Osher Reentry Scholarship",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/osher-reentry-scholarship/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "Whitney M. Young, Jr. Fellowship",
+      "url": "https://www.bu.edu/grad/admission-funding/financing-your-education/scholarships-and-fellowships/",
+      "source_url": "https://www.bu.edu/grad/admission-funding/financing-your-education/scholarships-and-fellowships/"
+    },
+    {
+      "title": "WSIA Education Foundation Scholarships",
+      "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/wsia-education-foundation-scholarships/",
+      "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

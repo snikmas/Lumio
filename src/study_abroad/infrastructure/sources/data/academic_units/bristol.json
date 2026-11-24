@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "key": "bristol",
+  "sources": [
+    {
+      "key": "schools-faculties",
+      "label": "Bristol Schools and Faculties",
+      "url": "https://www.bristol.ac.uk/faculties/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Academic schools and centres shown under each faculty on the official Bristol structure page."
+    },
+    {
+      "key": "research-institutes",
+      "label": "Bristol University Research Institutes",
+      "url": "https://www.bristol.ac.uk/research/institutes/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Four university research institutes presented on the institutional research page."
+    }
+  ],
+  "units": [
+    {
+      "name": "Arts, Law and Social Sciences",
+      "kind": "faculty",
+      "url": "https://www.bristol.ac.uk/arts-law-social-sciences/",
+      "source_key": "schools-faculties",
+      "parent": null
+    },
+    {
+      "name": "Centre for Academic Language and Development",
+      "kind": "centre",
+      "url": "https://www.bristol.ac.uk/academic-language/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "Centre for Innovation and Entrepreneurship",
+      "kind": "centre",
+      "url": "https://www.bristol.ac.uk/innovation/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "School of Arts",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/school-of-arts/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "School of Economics",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/economics/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/education/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "School of Humanities",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/humanities/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "School of Modern Languages",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/sml/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "School for Policy Studies",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/sps/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "School of Sociology, Politics and International Studies",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/spais/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "University of Bristol Business School",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/business-school/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "University of Bristol Law School",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/law/",
+      "source_key": "schools-faculties",
+      "parent": "Arts, Law and Social Sciences"
+    },
+    {
+      "name": "Health and Life Sciences",
+      "kind": "faculty",
+      "url": "https://www.bristol.ac.uk/health-life-sciences/",
+      "source_key": "schools-faculties",
+      "parent": null
+    },
+    {
+      "name": "Bristol Dental School",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/dental/",
+      "source_key": "schools-faculties",
+      "parent": "Health and Life Sciences"
+    },
+    {
+      "name": "Bristol Medical School",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/medical-school/",
+      "source_key": "schools-faculties",
+      "parent": "Health and Life Sciences"
+    },
+    {
+      "name": "Bristol Anatomy Centre",
+      "kind": "centre",
+      "url": "https://www.bristol.ac.uk/anatomy/",
+      "source_key": "schools-faculties",
+      "parent": "Health and Life Sciences"
+    },
+    {
+      "name": "Bristol Veterinary School",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/vet-school/",
+      "source_key": "schools-faculties",
+      "parent": "Health and Life Sciences"
+    },
+    {
+      "name": "School of Biochemistry and Biomedical Sciences",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/biochemistry-biomedical/",
+      "source_key": "schools-faculties",
+      "parent": "Health and Life Sciences"
+    },
+    {
+      "name": "School of Biological Sciences",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/biology/",
+      "source_key": "schools-faculties",
+      "parent": "Health and Life Sciences"
+    },
+    {
+      "name": "School of Psychology and Neuroscience",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/psychology-neuroscience/",
+      "source_key": "schools-faculties",
+      "parent": "Health and Life Sciences"
+    },
+    {
+      "name": "Science and Engineering",
+      "kind": "faculty",
+      "url": "https://www.bristol.ac.uk/science-engineering/",
+      "source_key": "schools-faculties",
+      "parent": null
+    },
+    {
+      "name": "School of Chemistry",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/chemistry/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Civil, Aerospace, and Design Engineering",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/science-engineering/schools/civil-aero-design/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Computer Science",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/science-engineering/schools/computer-science/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Earth Sciences",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/earthsciences/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Electrical, Electronic and Mechanical Engineering",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/science-engineering/schools/elec-mech/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Engineering Mathematics and Technology",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/science-engineering/schools/eng-maths-tech/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Geographical Sciences",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/geography/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Mathematics",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/maths/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "School of Physics",
+      "kind": "school",
+      "url": "https://www.bristol.ac.uk/physics/",
+      "source_key": "schools-faculties",
+      "parent": "Science and Engineering"
+    },
+    {
+      "name": "Brigstow Institute",
+      "kind": "institute",
+      "url": "https://www.bristol.ac.uk/brigstow/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Cabot Institute for the Environment",
+      "kind": "institute",
+      "url": "https://www.bristol.ac.uk/cabot/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Elizabeth Blackwell Institute for Health Research",
+      "kind": "institute",
+      "url": "https://www.bristol.ac.uk/blackwell/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Jean Golding Institute for Data and AI",
+      "kind": "institute",
+      "url": "https://www.bristol.ac.uk/golding/",
+      "source_key": "research-institutes",
+      "parent": null
+    }
+  ]
+}

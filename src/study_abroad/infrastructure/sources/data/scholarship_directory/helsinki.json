@@ -1,0 +1,403 @@
+{
+  "university_id": "helsinki",
+  "sources": [
+    {
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "coverage": "partial",
+      "note": "All explicitly named scholarship categories and external schemes on the English-language admissions tuition/scholarship page. Fee waivers are master’s awards; Dean’s award is for continuing bachelor students. Separate student grants and foundation funds are outside this page."
+    },
+    {
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "coverage": "partial",
+      "note": "Additional named current-student grant schemes verified on university study instructions. University fund application rounds and aggregate foundation directories are not themselves counted as individual scholarships."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#bio-ja-ympristtieteiden-rahasto---title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Akateemikko Ilkka Hanskin rahaston apuraha populaatio- ja luonnonsuojelubiologian tutkimukseen: Akateemikko Ilkka Hanskin rahastosta myönnetään apurahoja populaatio- ja luonnonsuojelubiologian jatko-opiskelijoille ja tutkijoille yhteensä enintään 2000 euroa. Tutkimussuunnitelma ja CV ovat pakollisia pdf-liitteitä. Suosituksia ei edellytetä. | Heinonsalon rahaston apuraha materiaalikustannuksiin: Heinonsalon rahastosta myönnetään 3000 euroa yhtenä tai useampana apurahana bio- ja ympäristötieteiden jatko-opiskelijan tai tutkijan materiaalikustannuksiin. | Bio- ja ympäristötieteiden rahaston apuraha perinnöllisyystieteen tutkimukseen: Bio- ja ympäristötieteiden rahastosta myönnetään tutkimus- ja matka-apurahoja perinnöllisyystieteen jatko-opiskelijoille ja tutkijoille yhteensä enintään 3000 euroa. Tutkimussuunnitelma ja CV on pakollinen. Suositus ei ole välttämätön."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#elinlketieteen-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Stipendi eläinakupunktion tutkimukseen: Eläinlääketieteellisen ja lääketieteellisen akupunktuurin tutkimusrahastosta on haettavana apurahoja enintään 3000 euroa eläinlääketieteen tai lääketieteen lisensiaateille tai lisensiaattityövaiheessa oleville perustutkinto-opiskelijoille, jotka tähtäävät tieteelliseen tutkimukseen akupunktioon liittyvistä aiheista. | Uuno Aukusti Toivosen rahaston stipendi eläinlääketieteen lisensiaattityövaiheeseen: Uuno Aukusti Toivosen rahastosta myönnetään enintään 1000 euron apurahoja yhteensä 3000 euroa eläinlääketieteen lisensiaattityövaiheen perustutkinto-opiskelijoille, jotka tähtäävät eläinlääketieteellisiin jatko-opintoihin ja tieteelliseen tutkimukseen. | Koirien terveystutkimusrahasto: Vuonna 2026 jaetaan Koirien terveystutkimusrahastosta ja Thelma Mäkikyrön säätiön rahastosta apurahoja yhteensä enintään 16 000 eurolla. Apuraha voidaan jakaa yhdelle tai useammalle hakijalle ja se voidaan myöntää jatko-opiskelijalle tai tohtorin tutkinnon suorittaneelle. Apuraha myönnetään koirien terveystutkimukseen, erityisesti kliiniseen potilas- ja geenitutkimukseen. Apurahaa ei myönnetä matkakustannuksiin. Helsingin yliopistoon työsuhteessa olevat voivat hakea apurahaa vain materiaalikustannuksiin. Hakijan on nimettävä hakemukseensa hakemansa euromäärä ja tämä on perusteltava hakemuksessa. Hakemukseen on liitettävä CV ja tutkimussuunnitelma."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#farmasian-rahasto---title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Farmasian rahasto: Farmasian rahastosta myönnetään farmasian perustutkinto-opiskelijoille stipendejä ja matka-apurahoja enintään 3000 eurolla."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Stipendi maisterivaiheen opiskelijalle: Humanististen tieteiden rahasto koostuu kolmestakymmenestä nimikkorahastosta, joista jaetaan vuosittain maisteritutkielmastipendejä humanististen tieteiden perustutkinto-opiskelijoille. Stipendit myönnetään opintomenestyksen perusteella (opintopisteiden määrä ja arvosanat huomioon ottaen käytetty opiskeluaika). HY:n rahastojen yleisten arviointikriteereiden lisäksi arvioinnin kriteerinä on tavoiteaikainen valmistuminen kandiksi sekä kanditutkielman arvosana. Haettavana on yhdeksäntoista (19) 1000 euron stipendiä. | Carl Backmanin rahaston matka-apuraha post doc-tutkijoille: Carl Backmanin rahasto perustuu saksan kielen lehtori Carl Backmanin testamenttiin vuodelta 1856. Rahastosta on haettavana 2000 euroa matka-apurahoina (apurahatutkijat) tai matkatukena (Helsingin yliopistoon työsuhteessa olevat) opetusta antaville humanististen tieteenalojen post doc -tutkijoille. | Maija Lehtosen rahaston matka-apuraha ranskan kielen, ranskalaisen kirjallisuuden, Ranskan historian, suomalais-ranskalaisten kulttuurisuhteiden tai suomalaisen kirjallisuuden aloille: Maija Lehtosen rahasto perustuu professori Maija Lehtosen vuonna 2017 realisoituneeseen n. 4,3 M euron testamenttilahjoitukseen. Rahaston tarkoituksena on tukea jatko-opiskelijoita, tutkijoita (erityisesti post doc -vaiheessa olevia) ja opettajia, joiden tutkimusalana on ranskan kieli, ranskankielinen kirjallisuus, Ranskan historia, suomalais-ranskalaiset kulttuurisuhteet tai suomalainen kirjallisuus. Rahastosta on haettavana yhteensä 20 000 euroa apurahoina ja avustuksina tieteellisiin kongresseihin osallistumista tai ulkomailla tapahtuvaa määräaikaista työskentelyä (ks. ohjeet liikkuvuustuesta ) varten Helsingin yliopiston postdoc-tutkijoille sekä opetus- ja tutkimushenkilöstölle rahaston tarkoittamille aloille. | Oskar Kajavan stipendirahaston apuraha ranskan kielen opiskeluun: Oskar Kajavan stipendirahasto myöntää varoja ranskalaisen filologian perusopiskelijoille, jotka täydentääkseen ranskan kielen opintojaan opiskelevat jossain ranskalaisessa korkeakoulussa (mutta ei Pariisissa). Haettavana on 3000 euroa yhtenä tai useampana apurahana ranskan kielen opiskeluun ranskalaisessa korkeakoulussa. Hakijan tulee hakemuksessaan kertoa opiskelupaikka, opiskelun kesto ja perustelut opiskelulle Ranskassa. | Rehtori Ilkka Niiniluodon rahaston stipendi teoreettisen filosofian opiskeluun: Rehtori Ilkka Niiniluodon rahasto perustuu hänen 60-vuotispäivän kunniaksi vuonna 2006 lahjoitettuihin varoihin.  Haettavana on yksi 1000 euron stipendi teoreettisen filosofian perustutkinto-opiskelijalle. | Naistutkimuksen tuki -rahaston väitöskirjapalkinto naistutkimuksen, feminismin tai naissukupuolen merkityksen tutkimuksen aloille: Naistutkimuksen tuki -rahasto perustuu Suomen YK-liiton pääsihteerinä toimineen Hilkka Pietilän tekemään testamenttilahjoitukseen. Naistutkimuksen tuki -rahastosta on haettavana yksi 2000 euron väitöskirjapalkinto, joka voidaan myöntää henkilölle, jonka tohtorintutkinto on hyväksytty vuonna 2025 Helsingin yliopistossa. Palkintoa voivat hakea henkilöt, joiden tutkimusalana on naistutkimus, feminismi tai naissukupuolen merkitys. Hakemukseen tulee liittää vastaväittäjän lausunto ja CV pdf-tiedostoina (max. 2 sivua). | Kaarlo ja Irma Koskimiehen rahaston stipendi: Kanslianeuvos Kaarlo Koskimiehen ja rouva Irma Koskimiehen stipendirahastosta myönnetään 1000 euron apuraha Etelä-Pohjalaiseen Osakuntaan kuuluvalle ahkeralle ja opinnoissaan hyvin edistyneelle pro gradu -tutkielman tekijälle. Osakunta ja yliopisto tarkastavat jäsenyyden, erillistä todistusta jäsenyydestä ei tarvitse liittää hakemukseen."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#kasvatustieteiden-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Niilo Koljosen rahaston stipendi: Jaetaan enintään 1000 euron stipendi varhaiskasvatuksen maisteritason opiskelijalle."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#lketieteen-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: English alias Ensio Hyvärinen fund scholarships is already present in baseline; not counted again. | Aarne I. Koskimiehen rahasto: Aarne I. Koskimiehen rahastosta avataan hakuun perustutkinto-opiskelijoille yksi pro gradu –stipendi (1000 euroa) lääketieteen tai muun tieteenalan opiskelijalle, joka käsittelee pro gradu –tutkielmassaan lapsettomuuteen ja lisääntymisterveyteen liittyviä kysymyksiä. | Duplicate of Stipendi eläinakupunktion tutkimukseen in the veterinary panel; not counted twice."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Stipendi maatalous-metsätieteiden perustutkinto-opiskelijalle: Maatalous-metsätieteiden rahastosta myönnetään enintään 10 kappaletta 1000 euron stipendejä tiedekunnan perustutkinto-opiskelijoille. | Apuraha eteläpohjalaiselle perustutkinto-opiskelijalle: Etelä-Pohjanmaan Maanviljelysseuran rahasto myöntää kaksi 1000 euron stipendiä Etelä-Pohjanmaalta kotoisin oleville maatalous-, kotitalous-, eläinlääke- ja elintarviketieteiden opiskelijoille, jotka tekevät perustutkinnon maisterin- tai lisensiaatin opinnäytetyötä. Eteläpohjalainen tausta tulee perustella hakemuksessa. | Liisa Syrjälä-Qvistin rahaston stipendi maatalous-metsätieteellisen tiedekunnan opiskelijalle: Liisa Syrjälä-Qvistin rahastosta jaetaan yksi 1100 euron stipendi maatalous-metsätieteellisen tiedekunnan opiskelijalle, joka opinnoissaan suuntautuu kotieläinten ravitsemukseen ja hyvinvointiin, ja on lähdössä ulkomaille opiskelijavaihtoon tai opintoihin liittyvään harjoitteluun. | Hyytiälän apuraha maisteritutkielmaa varten: Hyytiälän metsäaseman juhlarahastosta jaetaan yksi 1000 euron stipendi Hyytiälän metsäasemalla kokonaan tai osittain tehtävää maisteritutkielmaa varten."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#matematiikan-ja-luonnontieteiden-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Apuraha matematiikan tai luonnontieteiden opiskeluun: Matematiikan ja luonnontieteiden rahastosta myönnetään 15 kappaletta 1000 euron stipendejä opinnoissaan erinomaisesti menestyneille matematiikan ja luonnontieteiden perustutkinto-opiskelijoille. Stipendeistä osa on tarkoitettu erityisesti opintojen alkuvaiheessa oleville opiskelijoille ja osa kandidaatin tutkinnon suorittaneille opiskelijoille. Yksi arviointikriteeri on keskimäärin 55 opintopisteen suorittaminen per lukuvuosi. | FM Kai Fogelholmin rahaston stipendi maisterintutkintovaiheessa oleville opiskelijoille: Kai Fogelhomin rahastosta on jaossa yksi 1000 euron stipendi maisterintutkintovaiheessa olevalle opiskelijalle taloudelliseksi tueksi. Stipendejä voivat hakea hyvin menestyneet ja aktiiviset kandidaatin tutkinnon suorittaneet opiskelijat, jotka jatkavat myös maisterivaiheessa maantieteen tai aluetieteen opintoja tai em. mainittujen alojen opettajaopintoja. | Jouni Lestelinin rahaston maisteritutkielma-stipendi tietojenkäsittelytieteen opiskelijoille: Jouni Lestelinin rahastosta jaetaan tietojenkäsittelytieteen opiskelijoille 17 kappaletta 1000 euron maisteritutkielma-stipendejä siten, että etusijalla ovat selkäydinvammaiset opiskelijat."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#oikeustieteen-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Matka-apuraha oikeustieteen perustutkinto-opiskelijalle: Oikeustieteen perustutkinto-opiskelijoille korkeintaan 1000 euron stipendejä (yhteensä enintään 5000 euroa). Stipendejä voidaan myöntää myös oikeustapauskilpailuihin osallistujille."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#teologian-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Apuraha karjalaisen ortodoksisen kulttuuriperinteen tutkimukseen perustutkinto-opiskelijalle: Elna Pelkosen rahastosta myönnetään yksi enintään 1000 euron stipendi perustutkinto-opiskelijalle karjalaisen ortodoksisen kulttuuriperinteen tutkimuksen maisteritutkielma-työskentelyyn. | Apuraha opiskelijavaihtoon teologian opiskelijalle: Teologian rahastosta myönnetään korkeintaan 1000 euron stipendejä opiskelijavaihtoon tai muuhun lyhyempään kansainväliseen vierailuun lähteville teologian perustutkinto-opiskelijoille (yhteensä enintään 3000 euroa)."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#yhteiskuntatieteiden-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Stipendi valtiotieteellisen tiedekunnan maisterivaiheen opiskelijoille: Valtiotieteellisen tiedekunnan maisterivaiheen opiskelijoille 13 kappaletta korkeintaan 1000 euron stipendejä. | Liisa Rankaman rahaston stipendi valtiotieteellisen tiedekunnan opiskelijalle: Liisa Rankaman rahastosta yksi 1000 euron apuraha maisteritutkielmavaiheen valtiotieteellisen tiedekunnan opiskelijalle, joka käsittelee tutkielmassaan negatiivista talouskasvua tai talousjärjestelmää kriittisen, marxilaisen tradition näkökulmasta."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helen-oyn-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Helen Oy:n rahaston stipendi perustutkinto-opiskelijalle kestävyystieteen alaan: Helen Oy:n rahastosta on haettavana viisi a 1000 euron pro gradu stipendiä perustutkinto-opiskelijoille, joiden maisterintutkielma käsittelee kestävyystieteen tutkimusta, kuten energiaan, kaupunkeihin, vihreään siirtymään, Itämereen ja vesistöjen suojeluun liittyviä kestävyyskysymyksiä. Hakemusten arvioinnissa tullaan painottamaan erityisesti tutkimussuunnitelmaa."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Apuraha lahjakkaalle ja aktiiviselle opiskelijalle: Kaksi 1000 euron suuruista stipendiä lahjakkaille ja aktiivisille perustutkinto-opiskelijoille. Hakijoilta edellytetään näyttöä opintomenestyksestä, aktiivisuudesta ja yritteliäisyydestä. Eduksi katsotaan aktiivisuus yliopiston piirissä vaikuttavien järjestöjen toiminnassa. | Väinö Linna -stipendi: Helsingin yliopiston alumni ry:n rahastosta myönnetään yksi 1000 euron suuruinen Väinö Linna -stipendi kansantaloustieteen, erityisesti makrotaloustieteen, perustutkinto-opiskelijalle. | Ympäristön ystävät -rahaston apuraha: Ympäristön ystävät -rahastosta on haettavana 10 kpl 2000 euron stipendiä vähävaraisille perustutkinto-opiskelijoille, jotka tekevät ympäristöaiheisiin liittyvää maisterintutkielmaa. Hakijan tieteenalaa ei ole rajattu (esim. luonnontieteilijät, yhteiskuntatieteilijät ja oikeustieteilijät voivat saada stipendin). Hakijan on hakemuksessaan perusteltava vähävaraisuutensa sekä liitettävä hakemukseen PDF-muodossa verotodistus vuoden 2024 verotuksesta. | Timo Sahin rahaston matka-apuraha: Timo Sahin rahastosta myönnetään enintään yksi 1000 euron suuruinen matka-apuraha nuorelle tutkijalle väestön terveyttä edistävään, erityisesti liikuntaan tai ravitsemukseen kohdistuvaan tutkimukseen tai kansatieteelliseen tutkimukseen liittyviin matkoihin. | Taita-rahaston apuraha: Taitan tutkimusaseman rahastosta on haettavana yksi 1000 euron stipendi perustutkinto-opiskelijalle Taitan tutkimusasemalla suoritettavia opintoja tai tehtävää opinnäytetyötä varten."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-lahden-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Helsingin yliopiston Lahden rahasto: Helsingin yliopiston Lahden rahaston tarkoituksena on tukea Lahden seudun ja Päijät-Hämeen kehittämistä tukevaa innovatiivista ja käytäntölähtöistä tutkimus-, aikuiskoulutus- ja kehittämistoimintaa apurahoin, stipendein ja rahoitusosuuksin. Rahastosta jaetaan vuonna 2026 perustutkinto-opiskelijoille 2000 euron apurahoja ja tohtorikoulutettaville ja tutkijoille 4000–5000 euron apurahoja. Apurahat jaetaan Lahden seudun ja Päijät-Hämeen kehittämistä tukeviin opintoihin, opintojen lopputöihin ja tutkimukseen. Lahden Yliopistokampuksen strategian mukaisesti hoitokunta arvostaa arvioinnissaan hakemuksia, joista ilmenee sidos johonkin kestävyyden alueeseen (esimerkiksi taloudelliseen, sosiaaliseen, ekologiseen tai kulttuuriseen kestävyyteen). Hakijoille suositellaan vähintään yhden suosituksen liittämistä hakemukseen. Suosituksista on hyvä ilmetä yhteys rahaston käyttötarkoitukseen."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Matka-apuraha opiskeluun: Juhlarahastosta myönnetään perustutkinto-opiskelijoille eli kandi- ja maisterivaiheen opiskelijoille 1000–3000 euron matka-apurahoja, yhteensä enintään 16 000 euroa. Hae vain tämän suuruisia apurahoja. Perustutkinto-opiskelijoille myönnettävät matka-apurahat on tarkoitettu itsenäisesti järjestettävään opiskeluun ulkomailla, ensisijaisesti yliopiston ja opetushallituksen organisoimien vaihto-ohjelmien ja -sopimusten ulkopuolella liikkuville opiskelijoille. Matka-apurahoja myönnetään aikaisintaan 1.1.2026 alkaneille matkoille. Sisällytä hakemukseesi tiedot matkakohteesta, matkan kestosta (vähintään 1 kuukausi) ja perustele lyhyesti matkan sisältö. Kiinnitämme arvioinnissa erityistä huomiota matkasuunnitelman realistisuuteen, mahdollisen tutkimussuunnitelman sisältöön, esitettyihin perusteluihin matkan tarkoituksesta ja hyödystä, suosittelijoiden lausuntoihin sekä aiempaan opintomenestykseen eli suoritettujen opintojen arvosanoihin ja opintojen etenemiseen suositusaikataulussa. Emme myönnä apurahoja konferenssimatkoihin niiden lyhyen keston takia, emmekä myönnä apurahoja yliopiston ja Opetushallituksen kansainvälistymispalveluiden organisoimien vaihto-ohjelmien ja -sopimusten kautta liikkuville ja rahoitetuille opiskelijoille. Pyydä matka-apurahaasi suositus/suositukset, jotta saamme näyttöä matkan välttämättömyydestä ja liittymisestä opintoihin / opinnäytetyöhön. Tarkista lopuksi, että olet täydentänyt hakemukseesi kaikki pyydetyt oikeat liitteet. | Edit Saarelan rahaston stipendi: Edit Saarelan rahastosta vähävaraisille perustutkinto-opiskelijoille (kandi- ja maisterivaihe) 1000 – 3000 euron matka-apurahoja, yhteensä enintään 11 000 euroa. Hae vain tämän suuruisia apurahoja. Hakijan on hakemuksessaan perusteltava vähävaraisuutensa sekä liitettävä hakemukseen PDF-muodossa verotodistus vuoden 2024 verotuksesta. Perustutkinto-opiskelijoille myönnettävät matka-apurahat on tarkoitettu itsenäisesti järjestettävään opiskeluun ulkomailla. Matka-apurahoja myönnetään aikaisintaan 1.1.2026 alkaville matkoille. Sisällytä hakemukseesi tiedot matkakohteesta, matkan kestosta (vähintään 1 kuukausi) ja perustele lyhyesti matkan sisältö. Kiinnitämme arvioinnissa erityistä huomiota matkasuunnitelman realistisuuteen, mahdollisen tutkimussuunnitelman sisältöön, esitettyihin perusteluihin matkan tarkoituksesta ja hyödystä, suosittelijoiden lausuntoihin sekä aiempaan opintomenestykseen eli suoritettujen opintojen arvosanoihin ja opintojen etenemiseen suositusaikataulussa.  Emme myönnä apurahoja konferenssimatkoihin niiden lyhyen keston takia, emmekä myönnä apurahoja yliopiston ja Opetushallituksen kansainvälistymispalveluiden organisoimien vaihto-ohjelmien ja -sopimusten kautta liikkuville ja rahoitetuille opiskelijoille. Pyydä matka-apurahaasi suositus/suositukset, jotta saamme näyttöä matkan välttämättömyydestä ja liittymisestä opintoihin / opinnäytetyöhön. Tarkista lopuksi, että olet täydentänyt hakemukseesi kaikki pyydetyt oikeat liitteet. | Laura Kolben ja Thomas Forssin matka-apuraha opiskeluun: Enintään 1000 euroa yhtenä tai useampana matka-apurahana kansainvälisen yksityisoikeuden, kaupunkitutkimuksen tai Eurooppa-tutkimuksen opiskelijalle. | Helsingin yliopiston professorien puolisot ry:n rahaston stipendi vammaiselle opiskelijalle: Helsingin yliopiston professorien puolisot ry:n rahastosta myönnetään stipendejä vammaisille opiskelijoille (enintään 2000 eurolla). Keskeinen myöntökriteeri on opintojen eteneminen. Stipendejä voidaan myöntää myös vuoden 2025 aikana tutkinnon suorittaneille opiskelijoille."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#osuustoiminnan-opetus-ja-tutkimusrahasto--title",
+      "coverage": "complete",
+      "note": "Published 2025 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Historical 2025 call; no current 2026 opening inferred. Published scope/eligibility: Apuraha osuustoiminnan tutkimukseen: Osuustoiminnan opetus- ja tutkimusrahastosta julistetaan haettavaksi 1-4 stipendiä, yhteensä enintään 4000 euroa, paitsi Helsingin yliopiston, myös muiden yliopistojen perustutkinto-opiskelijoille, joiden opinnäytetöiden aiheet liittyvät osuustoiminnan tutkimukseen. Jatko-opiskelijoille stipendi voidaan myöntää osuustoiminnan tutkimukseen liittyvän väitöskirjan loppuunsaattamiseen."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#suoma-loimaranta-airilan-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Stipendi Satakuntalaiseen Osakuntaan kuuluvalle opiskelijalle: 3000 euron stipendejä opiskelijoille, jotka tekevät pro gradu -tutkielmaa tai muuta ylemmän korkeakoulututkinnon opinnäytetyötä. Osakunta ja yliopisto tarkastavat Satakuntalaisen Osakunnan jäsenyyden, erillistä todistusta jäsenyydestä ei tule liittää hakemukseen. Osakunnan jäsenyydellä tarkoitettaan, että hakija on kirjautunut osakuntaan ja että osakunnan kokous on hyväksynyt jäsenyyden. Hakijan on tullut maksaa kyseisen vuoden jäsenmaksu. Lääninrovasti Wilhelm Lindstedtin ja hänen puolisonsa Hilma Nyholmin jälkeläiset ovat etuoikeutettuja rahastojen stipendeihin, vaikka eivät kuuluisikaan Satakuntalaiseen Osakuntaan. Hakemukseen on tällöin liitettävä todistus sukulaisuudesta. | Stipendi Satakuntalaiseen Osakuntaan kuuluvalle opiskelijalle (opiskelijavaihtoa varten): Suoma Loimaranta-Airilan rahastosta myönnetään 1000 euron suuruisia stipendejä perustutkinto-opiskelijoille kansainvälistä opiskelijavaihtoa varten. Osakunta ja yliopisto tarkastavat Satakuntalaisen Osakunnan jäsenyyden, erillistä todistusta jäsenyydestä ei tule liittää hakemukseen. Osakunnan jäsenyydellä tarkoitettaan, että hakija on kirjautunut osakuntaan ja että osakunnan kokous on hyväksynyt jäsenyyden. Hakijan on tullut maksaa kyseisen vuoden jäsenmaksu. Lääninrovasti Wilhelm Lindstedtin ja hänen puolisonsa Hilma Nyholmin jälkeläiset ovat etuoikeutettuja rahastojen stipendeihin, vaikka eivät kuuluisikaan Satakuntalaiseen Osakuntaan. Hakemukseen on tällöin liitettävä todistus sukulaisuudesta."
+    },
+    {
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#sylff-rahasto--title",
+      "coverage": "complete",
+      "note": "Published 2026 named grant-call panel, not a list of donors. These are grants for enrolled students, thesis work, research or travel as specified below; listing does not establish eligibility for a new international applicant. Exact Finnish names retained; no nationality or teaching-language restriction is inferred from Finnish text. Fund-only headings are counted only where the panel explicitly announces an actual grant/scholarship call and beneficiary scope. Published scope/eligibility: Apuraha Aasian ja Afrikan tutkimukseen: Apurahat (a 25 000 euroa) on tarkoitettu vuoden päätoimiseen tutkimustyöhön Helsingin yliopiston jatko-opiskelijoille. Apurahan saajalla tulee olla voimassa oleva jatko-opiskeluoikeus. Tutkimussuunnitelma ja CV ovat pakollisia. Suosituksia ei edellytetä. SYLFF-apurahan saajilla on mahdollisuuksia jatkorahoitukseen . | Apuraha kansainvälisten suhteiden tutkimukseen: Apurahat (a 25 000 euroa) on tarkoitettu vuoden päätoimiseen tutkimustyöhön Helsingin yliopiston jatko-opiskelijoille. Apurahan saajalla tulee olla voimassa oleva jatko-opiskeluoikeus. Tutkimussuunnitelma ja CV ovat pakollisia. Suosituksia ei edellytetä. SYLFF-apurahan saajilla on mahdollisuuksia jatkorahoitukseen . | Apuraha sosiaali- ja kulttuuriantropologian tutkimukseen: Apurahat (a 25 000 euroa) on tarkoitettu vuoden päätoimiseen tutkimustyöhön Helsingin yliopiston jatko-opiskelijoille. Apurahan saajalla tulee olla voimassa oleva jatko-opiskeluoikeus. Tutkimussuunnitelma ja CV ovat pakollisia. Suosituksia ei edellytetä. SYLFF-apurahan saajilla on mahdollisuuksia jatkorahoitukseen ."
+    },
+    {
+      "url": "https://studies.helsinki.fi/ohjeet/node/191",
+      "coverage": "partial",
+      "note": "Official Finnish scholarship/grant instructions link the public annual fund descriptions and the application portal. English aliases already in the baseline (Ensio Hyvärinen, Valo and Get Your Master’s Thesis Written) are not duplicated. The linked portal presents a login page; no account/private content was accessed. Native-language pass does not establish exhaustive all-faculty or all external-funder coverage."
+    },
+    {
+      "url": "https://blogs.helsinki.fi/strahasto/apurahan-hakeminen/hakuilmoitus/",
+      "coverage": "complete",
+      "note": "Elli Sunisen ja Rachel Trobergin rahasto, Autumn 2026 call, updated 29 August 2026. One named fund-grant programme under its exact published call heading; its five generic categories are not inflated into unrelated awards. Categories: doctoral-training grants; postdoctoral research-project grants; scientific events/collaboration/network grants; travel/training grants; graduating/recent master’s graduate article-writing grants. Applicants must be current/former students, teachers or researchers of the University of Helsinki home-economics teacher study track and its predecessor units. Article-writing applicants must be studying there or have graduated no more than 2 years earlier; up to 6 months full-time work. Applications in English are recommended; Finnish accepted. Travel deadline 15 September 2026 and other deadline 30 September 2026 are historical, not future open deadlines. The page links a Spring 2026 PDF call; it is an earlier round of the same programme, not an additional award."
+    },
+    {
+      "url": "https://studies.helsinki.fi/system/files/inline-files/LK%20Ensio%20Hyv%C3%A4risen%20rahaston%20aktiivisuusstipendin%20pisteytysohje_12_2025.pdf",
+      "coverage": "partial",
+      "note": "Official Finnish/Swedish scoring PDF confirms the precise name LK Ensio Hyvärisen rahaston aktiivisuusstipendi. Medical-programme undergraduate study right required; at least 15 activity points, award up to EUR 2,000, no prior receipt of the same scholarship. This is the same award as the baseline English Ensio Hyvärinen fund scholarships entry; no additional award row is created."
+    }
+  ],
+  "awards": [
+    {
+      "title": "100 % Tuition fee waiver",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "50 % Tuition fee waiver",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Aarne I. Koskimiehen rahasto",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#lketieteen-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#lketieteen-rahasto--title"
+    },
+    {
+      "title": "Akateemikko Ilkka Hanskin rahaston apuraha populaatio- ja luonnonsuojelubiologian tutkimukseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#bio-ja-ympristtieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#bio-ja-ympristtieteiden-rahasto---title"
+    },
+    {
+      "title": "ANID - University of Helsinki ADVANCED HUMAN CAPITAL SCHOLARSHIP PROGRAM",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Apuraha Aasian ja Afrikan tutkimukseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#sylff-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#sylff-rahasto--title"
+    },
+    {
+      "title": "Apuraha eteläpohjalaiselle perustutkinto-opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title"
+    },
+    {
+      "title": "Apuraha kansainvälisten suhteiden tutkimukseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#sylff-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#sylff-rahasto--title"
+    },
+    {
+      "title": "Apuraha karjalaisen ortodoksisen kulttuuriperinteen tutkimukseen perustutkinto-opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#teologian-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#teologian-rahasto--title"
+    },
+    {
+      "title": "Apuraha lahjakkaalle ja aktiiviselle opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title"
+    },
+    {
+      "title": "Apuraha matematiikan tai luonnontieteiden opiskeluun",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#matematiikan-ja-luonnontieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#matematiikan-ja-luonnontieteiden-rahasto--title"
+    },
+    {
+      "title": "Apuraha opiskelijavaihtoon teologian opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#teologian-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#teologian-rahasto--title"
+    },
+    {
+      "title": "Apuraha osuustoiminnan tutkimukseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#osuustoiminnan-opetus-ja-tutkimusrahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#osuustoiminnan-opetus-ja-tutkimusrahasto--title"
+    },
+    {
+      "title": "Apuraha sosiaali- ja kulttuuriantropologian tutkimukseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#sylff-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#sylff-rahasto--title"
+    },
+    {
+      "title": "Apurahoja kotitalouden tutkimuksen ja opetuksen edistämiseen",
+      "url": "https://blogs.helsinki.fi/strahasto/apurahan-hakeminen/hakuilmoitus/",
+      "source_url": "https://blogs.helsinki.fi/strahasto/apurahan-hakeminen/hakuilmoitus/"
+    },
+    {
+      "title": "Bio- ja ympäristötieteiden rahaston apuraha perinnöllisyystieteen tutkimukseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#bio-ja-ympristtieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#bio-ja-ympristtieteiden-rahasto---title"
+    },
+    {
+      "title": "Carl Backmanin rahaston matka-apuraha post doc-tutkijoille",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title"
+    },
+    {
+      "title": "Dean’s award",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Edit Saarelan rahaston stipendi",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title"
+    },
+    {
+      "title": "Education Future International Scholarship",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Ensio Hyvärinen fund scholarships",
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "source_url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants"
+    },
+    {
+      "title": "Farmasian rahasto",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#farmasian-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#farmasian-rahasto---title"
+    },
+    {
+      "title": "FM Kai Fogelholmin rahaston stipendi maisterintutkintovaiheessa oleville opiskelijoille",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#matematiikan-ja-luonnontieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#matematiikan-ja-luonnontieteiden-rahasto--title"
+    },
+    {
+      "title": "Fulbright-University of Helsinki Graduate Award",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Get Your Master's Thesis Written! grant",
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "source_url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants"
+    },
+    {
+      "title": "Heinonsalon rahaston apuraha materiaalikustannuksiin",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#bio-ja-ympristtieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#bio-ja-ympristtieteiden-rahasto---title"
+    },
+    {
+      "title": "Helen Oy:n rahaston stipendi perustutkinto-opiskelijalle kestävyystieteen alaan",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helen-oyn-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helen-oyn-rahasto--title"
+    },
+    {
+      "title": "Helsingin yliopiston Lahden rahasto",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-lahden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-lahden-rahasto--title"
+    },
+    {
+      "title": "Helsingin yliopiston professorien puolisot ry:n rahaston stipendi vammaiselle opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title"
+    },
+    {
+      "title": "Hyytiälän apuraha maisteritutkielmaa varten",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title"
+    },
+    {
+      "title": "Indonesia Endowment Fund for Education (LPDP) Scholarship",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    },
+    {
+      "title": "Jouni Lestelinin rahaston maisteritutkielma-stipendi tietojenkäsittelytieteen opiskelijoille",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#matematiikan-ja-luonnontieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#matematiikan-ja-luonnontieteiden-rahasto--title"
+    },
+    {
+      "title": "Kaarlo ja Irma Koskimiehen rahaston stipendi",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title"
+    },
+    {
+      "title": "Koirien terveystutkimusrahasto",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#elinlketieteen-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#elinlketieteen-rahasto--title"
+    },
+    {
+      "title": "Laura Kolben ja Thomas Forssin matka-apuraha opiskeluun",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title"
+    },
+    {
+      "title": "Liisa Rankaman rahaston stipendi valtiotieteellisen tiedekunnan opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#yhteiskuntatieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#yhteiskuntatieteiden-rahasto--title"
+    },
+    {
+      "title": "Liisa Syrjälä-Qvistin rahaston stipendi maatalous-metsätieteellisen tiedekunnan opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title"
+    },
+    {
+      "title": "Maija Lehtosen rahaston matka-apuraha ranskan kielen, ranskalaisen kirjallisuuden, Ranskan historian, suomalais-ranskalaisten kulttuurisuhteiden tai suomalaisen kirjallisuuden aloille",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title"
+    },
+    {
+      "title": "Matka-apuraha oikeustieteen perustutkinto-opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#oikeustieteen-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#oikeustieteen-rahasto--title"
+    },
+    {
+      "title": "Matka-apuraha opiskeluun",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#juhlarahasto--title"
+    },
+    {
+      "title": "Naistutkimuksen tuki -rahaston väitöskirjapalkinto naistutkimuksen, feminismin tai naissukupuolen merkityksen tutkimuksen aloille",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title"
+    },
+    {
+      "title": "Niilo Koljosen rahaston stipendi",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#kasvatustieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#kasvatustieteiden-rahasto--title"
+    },
+    {
+      "title": "Oskar Kajavan stipendirahaston apuraha ranskan kielen opiskeluun",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title"
+    },
+    {
+      "title": "Rehtori Ilkka Niiniluodon rahaston stipendi teoreettisen filosofian opiskeluun",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title"
+    },
+    {
+      "title": "Stipendi eläinakupunktion tutkimukseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#elinlketieteen-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#elinlketieteen-rahasto--title"
+    },
+    {
+      "title": "Stipendi maatalous-metsätieteiden perustutkinto-opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#maatalous-metstieteiden-rahasto--title"
+    },
+    {
+      "title": "Stipendi maisterivaiheen opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#humanististen-tieteiden-rahasto---title"
+    },
+    {
+      "title": "Stipendi Satakuntalaiseen Osakuntaan kuuluvalle opiskelijalle",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#suoma-loimaranta-airilan-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#suoma-loimaranta-airilan-rahasto--title"
+    },
+    {
+      "title": "Stipendi Satakuntalaiseen Osakuntaan kuuluvalle opiskelijalle (opiskelijavaihtoa varten)",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#suoma-loimaranta-airilan-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#suoma-loimaranta-airilan-rahasto--title"
+    },
+    {
+      "title": "Stipendi valtiotieteellisen tiedekunnan maisterivaiheen opiskelijoille",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#yhteiskuntatieteiden-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#yhteiskuntatieteiden-rahasto--title"
+    },
+    {
+      "title": "Taita-rahaston apuraha",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title"
+    },
+    {
+      "title": "Timo Sahin rahaston matka-apuraha",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title"
+    },
+    {
+      "title": "Uuno Aukusti Toivosen rahaston stipendi eläinlääketieteen lisensiaattityövaiheeseen",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#elinlketieteen-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#elinlketieteen-rahasto--title"
+    },
+    {
+      "title": "Valo Fund's grants",
+      "url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants",
+      "source_url": "https://studies.helsinki.fi/instructions/article/scholarships-and-grants"
+    },
+    {
+      "title": "Väinö Linna -stipendi",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title"
+    },
+    {
+      "title": "Ympäristön ystävät -rahaston apuraha",
+      "url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title",
+      "source_url": "https://www.helsinki.fi/fi/innovaatiot-ja-yhteistyo/lahjoittajille/vuosikirjat#helsingin-yliopiston-alumni-ryn-rahasto--title"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

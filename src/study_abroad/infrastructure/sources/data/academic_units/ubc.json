@@ -1,0 +1,892 @@
+{
+  "schema_version": 1,
+  "key": "ubc",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties and Schools | The University of British Columbia",
+      "url": "https://www.ubc.ca/our-campuses/vancouver/directories/faculties-schools.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Faculties, Colleges, and Schools | UBC Academic Calendar",
+      "url": "https://vancouver.calendar.ubc.ca/faculties-colleges-and-schools",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Applied Science, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture and Landscape Architecture, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Community and Regional Planning, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Biomedical Engineering, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Chemical and Biological Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Civil Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Electrical and Computer Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Materials Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Mechanical Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Mining Engineering, Norman B. Keevil Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Nursing, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Science, Faculty of"
+    },
+    {
+      "name": "Arts, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Anthropology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Ancient Mediterranean and Near Eastern Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Art History, Visual Art and Theory, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Asian Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Central Eastern Northern European Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Creative Writing, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Vancouver School of Economics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "English Language & Literatures, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "French, Hispanic, & Italian Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Gender, Race, Sexuality and Social Justice, Institute for",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Geography, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "History, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Information, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Critical Indigenous Studies, Institute for",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Journalism, Writing, and Media, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Linguistics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Music, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Philosophy, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Political Science, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "European Studies, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Psychology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Public Policy and Global Affairs, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Social Work, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Sociology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Theatre and Film, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Faculty of"
+    },
+    {
+      "name": "Business, Sauder School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Accounting and Information Systems, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Business, Sauder School of"
+    },
+    {
+      "name": "Finance, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Business, Sauder School of"
+    },
+    {
+      "name": "Marketing & Behavioural Science, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Business, Sauder School of"
+    },
+    {
+      "name": "Operations and Logistics, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Business, Sauder School of"
+    },
+    {
+      "name": "Organizational Behaviour and Human Resources, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Business, Sauder School of"
+    },
+    {
+      "name": "Real Estate Division",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Business, Sauder School of"
+    },
+    {
+      "name": "Strategy and Business Economics, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Business, Sauder School of"
+    },
+    {
+      "name": "Dentistry, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Oral Biological and Medical Sciences, Department of (OBMS)",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Dentistry, Faculty of"
+    },
+    {
+      "name": "Oral Health Sciences, Department of (OHS)",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Dentistry, Faculty of"
+    },
+    {
+      "name": "Education, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Educational and Counselling Psychology, and Special Education, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Education, Faculty of"
+    },
+    {
+      "name": "Cross-Faculty Inquiry in Education, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Education, Faculty of"
+    },
+    {
+      "name": "Curriculum and Pedagogy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Education, Faculty of"
+    },
+    {
+      "name": "Educational Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Education, Faculty of"
+    },
+    {
+      "name": "English Language Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Education, Faculty of"
+    },
+    {
+      "name": "Kinesiology, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Education, Faculty of"
+    },
+    {
+      "name": "Language and Literacy Education, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Education, Faculty of"
+    },
+    {
+      "name": "Forestry & Environmental Stewardship, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Forest Resources Management, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Forestry & Environmental Stewardship, Faculty of"
+    },
+    {
+      "name": "Forest Sciences, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Forestry & Environmental Stewardship, Faculty of"
+    },
+    {
+      "name": "Wood Science, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Forestry & Environmental Stewardship, Faculty of"
+    },
+    {
+      "name": "Graduate and Postdoctoral Studies",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Green College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Graduate and Postdoctoral Studies"
+    },
+    {
+      "name": "St. John’s College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Graduate and Postdoctoral Studies"
+    },
+    {
+      "name": "Land and Food Systems, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Law, Peter A. Allard School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Medicine, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Anesthesiology, Pharmacology & Therapeutics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Audiology and Speech Sciences, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Cellular and Physiological Sciences, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Dermatology and Skin Science, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Family Practice, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Midwifery, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Medical Genetics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Medicine, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Allergy and Immunology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Cardiology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Critical Care Medicine, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Endocrinology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Experimental Medicine, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Gastroenterology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "General Internal Medicine, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Geriatric Medicine, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Hematology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Infectious Diseases, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Medical Oncology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Nephrology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Neurology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Physical Medicine and Rehabilitation, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Respiratory Medicine, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Rheumatology, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Obstetrics and Gynaecology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Occupational Science & Occupational Therapy, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Ophthalmology and Visual Sciences, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Orthopaedics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Pathology and Laboratory Medicine, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Pediatrics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Physical Therapy, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Population and Public Health, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Psychiatry, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Radiology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Nuclear Medicine, Division of",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Surgery, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Urologic Sciences, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Medicine, Faculty of"
+    },
+    {
+      "name": "Applied Ethics, W. Maurice Young Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Population and Public Health, School of"
+    },
+    {
+      "name": "Asian Research, Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Public Policy and Global Affairs, School of"
+    },
+    {
+      "name": "Liu Institute for Global Issues",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Public Policy and Global Affairs, School of"
+    },
+    {
+      "name": "Study of Democratic Institutions, Centre for the",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Public Policy and Global Affairs, School of"
+    },
+    {
+      "name": "Pharmaceutical Sciences, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Science, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Applied Mathematics, Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Botany, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Chemistry, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Computer Science, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Earth, Ocean and Atmospheric Sciences, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Oceans and Fisheries, Institute for the",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Mathematics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Microbiology and Immunology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Physics and Astronomy, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Resources, Environment and Sustainability, Institute for",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Statistics, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "Zoology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Science, Faculty of"
+    },
+    {
+      "name": "UBC Vantage College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Centre for Interdisciplinary Research and Collaboration in Autism",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

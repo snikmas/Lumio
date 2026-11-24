@@ -1,0 +1,2127 @@
+{
+  "schema_version": 1,
+  "key": "harvard",
+  "sources": [
+    {
+      "key": "college-concentrations",
+      "label": "Harvard College concentrations",
+      "url": "https://college.harvard.edu/academics/liberal-arts-sciences/concentrations",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The degree-bearing concentrations displayed in the Harvard College catalogue. Liberal Arts & Sciences gives a count of 51; the current public concentration list shows 50.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://college.harvard.edu/admissions/apply/international-applicants",
+        "scope": "Undergraduate admission for international applicants. Students apply to Harvard College and declare a concentration later."
+      }
+    },
+    {
+      "key": "gsas-programs",
+      "label": "Harvard Griffin GSAS degree programmes",
+      "url": "https://gsas.harvard.edu/programs",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All eight public directory pages checked. Includes clearly identified master’s and PhD awards. Nondegree programmes and Harvard-undergraduate-only joint options are excluded.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://gsas.harvard.edu/apply/applying-degree-programs",
+        "scope": "GSAS admission supports applicants with an international three- or four-year degree from a recognized institution."
+      }
+    },
+    {
+      "key": "university-programs",
+      "label": "Harvard University programme finder",
+      "url": "https://www.harvard.edu/programs/",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All 134 subjects returned by the central directory across nine pages were checked. These additional listings name specific degrees. Matching Harvard College concentrations and GSAS degrees remain under their original sources. Individual schools can publish more programmes and different entry conditions.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.hio.harvard.edu/visas-immigration/student",
+        "scope": "Harvard directs international applicants to their admitting school for specific requirements."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Art, Film, and Visual Studies (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://afvs.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Classics (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://classics.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Comparative Literature (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://complit.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Comparative Study of Religion (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://studyofreligion.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "East Asian Studies (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://eas.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "English (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://english.fas.harvard.edu/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Folklore and Mythology (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://folkmyth.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Germanic Languages and Literature (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://german.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "History and Literature (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://histlit.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "History of Art and Architecture (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://haa.fas.harvard.edu/undergraduate-program",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Linguistics (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://linguistics.fas.harvard.edu/pages/why-linguistics",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Music (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://music.fas.harvard.edu/academics/undergraduate-study-in-music-information-for-prospective-students/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Near Eastern Languages and Civilizations (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://nelc.fas.harvard.edu/undergradoverview",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Philosophy (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://philosophy.fas.harvard.edu/welcome-undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Romance Languages and Literature (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://rll.fas.harvard.edu/pages/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Slavic Literatures and Cultures (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://slavic.fas.harvard.edu/pages/why-choose-slavic-studies",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "South Asian Studies (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://sas.fas.harvard.edu/undergraduate-0",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Theater, Dance & Media (B.A.)",
+      "level": "bachelor",
+      "unit": "Arts and Humanities",
+      "languages": [],
+      "url": "https://tdm.fas.harvard.edu/academics",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Applied Math (B.A.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences",
+      "languages": [],
+      "url": "https://seas.harvard.edu/applied-mathematics/undergraduate-program",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Biomedical Engineering (B.A.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences",
+      "languages": [],
+      "url": "https://www.seas.harvard.edu/bioengineering/undergraduate-program",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Computer Science (B.A.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences",
+      "languages": [],
+      "url": "https://seas.harvard.edu/computer-science/undergraduate-program",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Electrical Engineering (B.A. B.S.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences",
+      "languages": [],
+      "url": "https://www.seas.harvard.edu/electrical-engineering/undergraduate-programs",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Engineering Sciences (B.A. B.S.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences",
+      "languages": [],
+      "url": "https://seas.harvard.edu/about-us/school-overview/accreditation-abet/engineering-sciences-sb",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Environmental Science and Engineering (B.A.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences",
+      "languages": [],
+      "url": "https://seas.harvard.edu/environmental-science-engineering/undergraduate-program",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Mechanical Engineering (B.S.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences",
+      "languages": [],
+      "url": "https://seas.harvard.edu/materials-science-mechanical-engineering",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Energy, Climate, and the Environment (B.A.)",
+      "level": "bachelor",
+      "unit": "Engineering & Applied Sciences, Sciences, Social Sciences",
+      "languages": [],
+      "url": "https://seas.harvard.edu/energy-climate-environment/bachelors-energy-climate-and-environment",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Astrophysics (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://astronomy.fas.harvard.edu/undergraduate-program",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Chemical and Physical Biology (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://lifesciences.fas.harvard.edu/cpb",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Chemistry (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://chemistry.harvard.edu/undergraduate-programs",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Chemistry and Physics (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://lifesciences.fas.harvard.edu/chemistry-and-physics",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Earth and Planetary Sciences (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://eps.harvard.edu/pages/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Environmental Science and Public Policy (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://espp.fas.harvard.edu/pages/academics",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Human Developmental and Regenerative Biology (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://hscrb.harvard.edu/undergraduate-students/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Human Evolutionary Biology (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://heb.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Integrative Biology (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://lifesciences.fas.harvard.edu/ib",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Mathematics (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://www.math.harvard.edu/undergraduate/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Molecular and Cellular Biology (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://www.mcb.harvard.edu/undergraduate/molecular-and-cellular-biology-mcb/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Neuroscience (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://www.mcb.harvard.edu/undergraduate/neuroscience/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Physics (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://www.physics.harvard.edu/undergrad",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Statistics (B.A.)",
+      "level": "bachelor",
+      "unit": "Sciences",
+      "languages": [],
+      "url": "https://statistics.fas.harvard.edu/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "African and African American Studies (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://aaas.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Anthropology (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://anthropology.fas.harvard.edu/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Economics (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://economics.harvard.edu/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Government (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://www.gov.harvard.edu/undergraduate/",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "History (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://history.fas.harvard.edu/undergraduate-programs",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "History and Science (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://histsci.fas.harvard.edu/history-and-science-concentration",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Psychology (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://psychology.fas.harvard.edu/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Social Studies (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://socialstudies.fas.harvard.edu/academics",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Sociology (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://sociology.fas.harvard.edu/pages/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "Studies of Women, Gender, and Sexuality (B.A.)",
+      "level": "bachelor",
+      "unit": "Social Sciences",
+      "languages": [],
+      "url": "https://wgs.fas.harvard.edu/undergraduate",
+      "source_key": "college-concentrations"
+    },
+    {
+      "name": "African and African American Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/african-and-african-american-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "American Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/american-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Anthropology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/anthropology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Applied Mathematics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/applied-mathematics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Applied Physics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/applied-physics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Architecture, Landscape Architecture, and Urban Planning (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/architecture-landscape-architecture-and-urban-planning",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Astronomy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/astronomy",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Bioengineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/bioengineering",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Biological and Biomedical Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/biological-and-biomedical-sciences",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Biological Sciences in Public Health (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/biological-sciences-public-health",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Biomedical Informatics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/biomedical-informatics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Biophysics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/biophysics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Biostatistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/biostatistics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Business Administration (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/business-administration",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Business Economics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/business-economics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Byzantine Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/byzantine-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Celtic Languages and Literatures (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/celtic-languages-and-literatures",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Chemical Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/chemical-biology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Chemical Physics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/chemical-physics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Chemistry and Chemical Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/chemistry-and-chemical-biology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Classics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/classics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Comparative Literature (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/comparative-literature",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Computational Science and Engineering (ME)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/computational-science-and-engineering",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Computational Science and Engineering (SM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/computational-science-and-engineering",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Computer Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/computer-science",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Data Science (SM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/data-science",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Earth and Planetary Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/earth-and-planetary-sciences",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "East Asian Languages and Civilizations (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/east-asian-languages-and-civilizations",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Economics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/economics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Education (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/education",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Electrical and Computer Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/electrical-and-computer-engineering",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Engineering and Applied Sciences (ME)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/engineering-and-applied-sciences",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Engineering and Applied Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/engineering-and-applied-sciences",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Engineering and Applied Sciences (SM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/engineering-and-applied-sciences",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "English (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/english",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Environmental Science and Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/environmental-science-and-engineering",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Film and Visual Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/film-and-visual-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Germanic Languages and Literatures (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/germanic-languages-and-literatures",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Government (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/government",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Health Policy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/health-policy",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "History (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/history",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "History of Art and Architecture (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/history-art-and-architecture",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "History of Science (AM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/history-science",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "History of Science (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/history-science",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Human Evolutionary Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/human-evolutionary-biology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Immunology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/immunology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Inner Asian and Altaic Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/inner-asian-and-altaic-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "JD/PhD (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/jdphd",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Linguistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/linguistics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Materials Science and Mechanical Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/materials-science-and-mechanical-engineering",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Mathematics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/mathematics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "MD/PhD (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/mdphd",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Middle Eastern Studies (AM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/middle-eastern-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Middle Eastern Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/middle-eastern-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Molecular and Cellular Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/molecular-and-cellular-biology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "MS/MBA (SM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/msmba",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Music (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/music",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Near Eastern Languages and Civilizations (AM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/near-eastern-languages-and-civilizations",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Near Eastern Languages and Civilizations (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/near-eastern-languages-and-civilizations",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Neuroscience (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/neuroscience",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Organismic and Evolutionary Biology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/organismic-and-evolutionary-biology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Organizational Behavior (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/organizational-behavior",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Philosophy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/philosophy",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Physics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/physics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Population Health Sciences (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/population-health-sciences",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Psychology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/psychology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Public Policy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/public-policy",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Quantum Science and Engineering (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/quantum-science-and-engineering",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Regional Studies–East Asia (AM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/regional-studies-east-asia",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Regional Studies–Russia, Eastern Europe, and Central Asia (AM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/regional-studies-russia-eastern-europe-and-central-asia",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Religion (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/religion",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Romance Languages and Literatures (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/romance-languages-and-literatures",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Slavic Languages and Literatures (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/slavic-languages-and-literatures",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Social Policy (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/social-policy",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Sociology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/sociology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "South Asian Studies (AM)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/south-asian-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "South Asian Studies (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/south-asian-studies",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Speech and Hearing Bioscience and Technology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/speech-and-hearing-bioscience-and-technology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Statistics (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/statistics",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Systems, Synthetic, and Quantitative Biology​ (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/systems-synthetic-and-quantitative-biology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Virology (PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gsas.harvard.edu/program/virology",
+      "source_key": "gsas-programs"
+    },
+    {
+      "name": "Anthropology (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/anthropology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Anthropology (M.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/anthropology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Anthropology (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/anthropology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Applied Mathematics (A.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/applied-mathematics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Architecture (M.Arch. )",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/master-in-architecture-i/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Bioengineering (A.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/bioengineering/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Bioengineering (S.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/bioengineering/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Bioethics (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/bioethics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Biology (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/biology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Biology (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/biology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Biomedical Informatics (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/biomedical-informatics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Biostatistics (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/biostatistics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Biotechnology (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/biotechnology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Biotechnology: Life Sciences (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/biotechnology-life-sciences/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Business Administration (M.B.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/business-administration/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Clinical Investigation (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/clinical-investigation/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Clinical Research (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/clinical-research/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Clinical Service Operations (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/clinical-service-operations/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Computational Biology and Quantitative Genetics (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/computational-biology-and-quantitative-genetics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Computational Science and Engineering (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/computational-science-and-engineering/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Computer Science (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/computer-science/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Computer Science (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/computer-science/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Creative Writing and Literature (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/creative-writing-and-literature/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Creative Writing and Literature (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/creative-writing-and-literature/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Cybersecurity (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/cybersecurity/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Data Science (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/data-science/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Data Science and Artificial Intelligence (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/data-science-and-artificial-intelligence/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Dental Education (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/dental-education/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Dental Medicine (D.M.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/dental-medicine/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Dental Public Health (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/dental-public-health/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Dental Public Health (D.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/dental-public-health/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Design (D.Des.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/design/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Design Engineering (M.D.E.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/master-in-design-engineering/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Design Studies (M.Des.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/design-studies/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Digital Media Design and Creative AI (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/digital-media-design/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Divinity (M.Div.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/divinity/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Economics (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/economics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Education Leadership (Ed.L.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/education-leadership/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Education Leadership (online) (Ed.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/education-leadership-online/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Education Leadership, Organizations, and Entrepreneurship (Ed.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/education-leadership-organizations-and-entrepreneurship/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Education Policy and Analysis (Ed.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/education-policy-and-analysis/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Electrical and Computer Engineering (A.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/electrical-engineering/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Endodontics (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/endodontics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Endodontics (D.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/endodontics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "English (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/english/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "English (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/english/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Environmental Health (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/environmental-health/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Environmental Science and Engineering (S.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/environmental-science-and-engineering-3/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Finance (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/finance/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Germanic Languages and Literatures (A.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/germanic-languages-and-literatures/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Global Development Practice (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/global-development-practice/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Global Health and Population (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/global-health-and-population/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Global Health Delivery (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/global-health-delivery/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Government (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/government/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Government (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/government/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Health Data Science (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/health-data-science/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Health Management (M.H.C.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/health-care-management/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Health Management (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/health-care-management/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Health Policy (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/health-policy/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Healthcare Quality and Safety (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/healthcare-quality-and-safety/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "History (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/history/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "History (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/history/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "History of Science (M.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/history-of-science/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Human Development and Education (Ed.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/human-development-and-education/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Immunology (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/immunology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Industrial-Organizational Psychology (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/industrial-organizational-psychology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "International Relations (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/international-relations/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "International Relations (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/international-relations/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Journalism (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/journalism/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Journalism (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/journalism/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Landscape Architecture (M.L.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/landscape-architecture/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Landscape Architecture (M.L.A.U.D.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/landscape-architecture/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Law (J.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/law/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Law (LL.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/law/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Law (S.J.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/law/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Learning Design, Innovation, and Technology (Ed.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/learning-design-innovation-and-technology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Life Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/life-sciences/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Management (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/management/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Materials Science and Mechanical Engineering (A.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/materials-science-and-mechanical-engineering/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Mathematics (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/mathematics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Mathematics for Teaching (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/mathematics-for-teaching/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Media, Medicine, and Health (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/science-in-media-medicine-and-health/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Medical Education (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/medical-education/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Medicine (M.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/md-program/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Medicine (M.D./M.A.D.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/md-program/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Medicine (M.D./M.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/md-program/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Middle Eastern Studies (M.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/middle-eastern-studies/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Museum Studies (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/museum-studies/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Oral Biology Research (D.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/oral-biology-research/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Oral Medicine (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/oral-medicine/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Oral Medicine (D.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/oral-medicine/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Orthodontics (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/orthodontics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Orthodontics (D.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/orthodontics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Periodontology (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/periodontology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Periodontology (D.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/periodontology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Philosophy (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/philosophy/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Prosthodontics (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/prosthodontics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Prosthodontics (D.M.Sc.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/prosthodontics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Psychology (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/psychology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Psychology (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/psychology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Administration (M.P.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-administration/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Administration (M.C./M.P.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-administration/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Administration in International Development (M.P.A./I.D.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-administration-in-international-development/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Health (M.P.H.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-health/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Health (M.P.H.-GEN)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-health/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Health (Dr.P.H.)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-health/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Health in Epidemiology (M.P.H.-Epi)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-health-in-epidemiology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Health in Epidemiology (M.S.-Epi.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-health-in-epidemiology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Public Policy (M.P.P.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/public-policy/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Real Estate (M.R.E.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/real-estate/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Regional Studies—East Asia (M.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/regional-studies-east-asia/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Regional Studies—Russia, Eastern Europe, and Central Asia (M.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/regional-studies-russia-eastern-europe-and-central-asia/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Religion (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/religion/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Religion (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/religion/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Religion and Public Life (M.R.P.L.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/religion-and-public-life-program/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Romance Languages and Literatures (A.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/romance-languages-and-literatures/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Slavic Languages and Literatures (A.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/slavic-languages-and-literatures/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Social and Behavioral Sciences (S.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/social-and-behavioral-sciences/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "South Asian Studies (M.A.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/south-asian-studies/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Statistics (A.L.B.)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/statistics/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Sustainability (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/sustainability/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Systems Engineering (A.L.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/systems-engineering/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Teaching and Teacher Leadership (Ed.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/teaching-and-teacher-leadership/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Theology (M.T.S.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/theology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Theology (Th.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/theology/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Therapeutic Sciences (M.M.Sc.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/therapeutic-sciences/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Urban Planning and Design (M.A.U.D.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/urban-planning-and-design/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Urban Planning and Design (M.L.A.U.D.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/urban-planning-and-design/",
+      "source_key": "university-programs"
+    },
+    {
+      "name": "Urban Planning and Design (M.U.P.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.harvard.edu/programs/urban-planning-and-design/",
+      "source_key": "university-programs"
+    }
+  ]
+}

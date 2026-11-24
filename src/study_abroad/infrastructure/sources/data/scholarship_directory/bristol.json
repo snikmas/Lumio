@@ -1,0 +1,168 @@
+{
+  "university_id": "bristol",
+  "sources": [
+    {
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "coverage": "complete",
+      "note": "All named scholarship/bursary headings on current international scholarships page. Broad Think Big umbrella headings excluded in favour of concrete undergraduate/postgraduate schemes. General student search contains additional domestic/research awards."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/",
+      "coverage": "blocked",
+      "note": "General scholarships search requires JavaScript. Its public client identifies a Cludo search service; unauthenticated public query returned 401. No credentials or private material accessed. General directory remains unenumerated."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Michael Wong Pakshong bursary",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Mr. and Mrs. M S Siriwardena Memorial Scholarship",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Business Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Comparative Literatures and Cultures Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Creative Writing Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Cultural Heritage Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about East Asian Development and the Global Economy Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Economics Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Economics Undergraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Education Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about English Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Environmental Humanities Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Games Design Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Global Health Policy Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Health and Life Sciences Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about History Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Innovation and Entrepreneurship Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about International Relations Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Law and Justice Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Law Undergraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Nutrition, Physical Activity and Public Health Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Policy Studies Undergraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Producing and Directing Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Public Policy Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Research Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Social Work Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big about Sociology Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Think Big Undergraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "University of Bristol India Excellence Scholarship",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "key": "mcgill",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties and Schools - McGill University",
+      "url": "https://www.mcgill.ca/faculties/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Departments, Schools & Institutes | Faculty of Engineering - McGill University",
+      "url": "https://www.mcgill.ca/engineering/departments-schools-institutes",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Agricultural and Environmental Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Continuing Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Desautels Faculty of Management",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Schulich School of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Dental Medicine and Oral Health Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medicine and Health Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Bioengineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Chemical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Civil Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Electrical and Computer Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Mechanical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Mining and Materials Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "The Peter Guo-hua Fu School of Architecture",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "School of Urban Planning",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Brace Water Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Centre for Intelligent Machines (CIM)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Centre for Systems, Technologies and Applications for Radiofrequency and Communication (STARaCom)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "McGill Energy Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "McGill Institute for Advanced Materials (MIAM)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "McGill Institute for Aerospace Engineering (MIAE)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "McGill Metals Processing Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Trottier Institute for Sustainability in Engineering and Design (TISED)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Faculty of Engineering"
+    }
+  ]
+}

@@ -1,0 +1,738 @@
+{
+  "university_id": "ubc",
+  "sources": [
+    {
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0",
+      "coverage": "complete",
+      "note": "Public directory page 1 of 6; all result links extracted. Scope is this central directory, not proof of every faculty/private award."
+    },
+    {
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1",
+      "coverage": "complete",
+      "note": "Public directory page 2 of 6; all result links extracted. Scope is this central directory, not proof of every faculty/private award."
+    },
+    {
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2",
+      "coverage": "complete",
+      "note": "Public directory page 3 of 6; all result links extracted. Scope is this central directory, not proof of every faculty/private award."
+    },
+    {
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3",
+      "coverage": "complete",
+      "note": "Public directory page 4 of 6; all result links extracted. Scope is this central directory, not proof of every faculty/private award."
+    },
+    {
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4",
+      "coverage": "complete",
+      "note": "Public directory page 5 of 6; all result links extracted. Scope is this central directory, not proof of every faculty/private award."
+    },
+    {
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5",
+      "coverage": "complete",
+      "note": "Public directory page 6 of 6; all result links extracted. Scope is this central directory, not proof of every faculty/private award."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Aboriginal Graduate Fellowship Bridge Funding",
+      "url": "https://www.grad.ubc.ca/awards/aboriginal-graduate-fellowship-bridge-funding",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "ACM Doctoral Dissertation Award",
+      "url": "https://www.grad.ubc.ca/awards/acm-doctoral-dissertation-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Affiliated Fellowships Doctoral Program",
+      "url": "https://www.grad.ubc.ca/awards/affiliated-fellowships-doctoral-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Affiliated Fellowships Master's Program",
+      "url": "https://www.grad.ubc.ca/awards/affiliated-fellowships-masters-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Andrew Nord Fellowships in Rheumatology",
+      "url": "https://www.grad.ubc.ca/awards/andrew-nord-fellowships-rheumatology",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Arthritis Society Graduate PhD Salary Award",
+      "url": "https://www.grad.ubc.ca/awards/arthritis-society-graduate-phd-salary-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "BC Indigenous Student Award",
+      "url": "https://www.grad.ubc.ca/awards/bc-indigenous-student-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "BC NEIHR Indigenous Graduate and Postdoctoral Funding",
+      "url": "https://www.grad.ubc.ca/awards/bc-neihr-indigenous-graduate-postdoctoral-funding",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Black Business and Professional Association National Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/black-business-professional-association-national-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "BPOC Graduate Excellence Award",
+      "url": "https://www.grad.ubc.ca/awards/bpoc-graduate-excellence-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "British Columbia Graduate Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/british-columbia-graduate-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Bullitt Prize",
+      "url": "https://www.grad.ubc.ca/awards/bullitt-prize",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "CAGS/ProQuest Distinguished Dissertation Awards",
+      "url": "https://www.grad.ubc.ca/awards/cagsproquest-distinguished-dissertation-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Canada Graduate Research Scholarships Doctoral (CGRS D) Program",
+      "url": "https://www.grad.ubc.ca/awards/canada-graduate-research-scholarships-doctoral-cgrs-d-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Canada Graduate Research Scholarships Master’s (CGRS M) Program",
+      "url": "https://www.grad.ubc.ca/awards/canada-graduate-research-scholarships-masters-cgrs-m-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Canada Graduate Scholarship Michael Smith Foreign Study Supplement",
+      "url": "https://www.grad.ubc.ca/awards/canada-graduate-scholarship-michael-smith-foreign-study-supplement",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Canada Graduate Scholarships Doctoral (CGS D) Program",
+      "url": "https://www.grad.ubc.ca/awards/canada-graduate-scholarships-doctoral-cgs-d-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Canada Graduate Scholarships Master’s (CGS M) Program",
+      "url": "https://www.grad.ubc.ca/awards/canada-graduate-scholarships-masters-cgs-m-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Canada Impact+ Research Training Awards",
+      "url": "https://www.grad.ubc.ca/awards/canada-impact-research-training-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Canada Research Training Awards Suite Research Travel Supplements",
+      "url": "https://www.grad.ubc.ca/awards/canada-research-training-awards-suite-research-travel-supplements",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Canada-US Fulbright Program",
+      "url": "https://www.grad.ubc.ca/awards/canada-us-fulbright-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Canadian Cancer Society Research Training Awards",
+      "url": "https://www.grad.ubc.ca/awards/canadian-cancer-society-research-training-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Canadian Dam Association Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/canadian-dam-association-scholarships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Canadian Liver Foundation Graduate Studentships",
+      "url": "https://www.grad.ubc.ca/awards/canadian-liver-foundation-graduate-studentships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Canadian Northern Studies Trust Awards",
+      "url": "https://www.grad.ubc.ca/awards/canadian-northern-studies-trust-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Canadian Student Health Research Forum (CSHRF) Travel Award",
+      "url": "https://www.grad.ubc.ca/awards/canadian-student-health-research-forum-cshrf-travel-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Canadian Water Resources Association Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/canadian-water-resources-association-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Centre for Applied Ethics Graduate Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/centre-applied-ethics-graduate-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Charles D. Gonthier Research Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/charles-d-gonthier-research-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "China Scholarship Council Doctoral Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/china-scholarship-council-doctoral-scholarships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "CIHR Doctoral Research Awards",
+      "url": "https://www.grad.ubc.ca/awards/cihr-doctoral-research-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "CIHR Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/cihr-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Clifford Alexander Robson and Else Loella Robson Memorial Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/clifford-alexander-robson-else-loella-robson-memorial-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "DAAD (Deutscher Akademischer Austausch Dienst) Scholarships and Research Grants",
+      "url": "https://www.grad.ubc.ca/awards/daad-deutscher-akademischer-austausch-dienst-scholarships-research-grants",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Dan David Prize Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/dan-david-prize-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "DEGIRS Bursary",
+      "url": "https://www.grad.ubc.ca/awards/degirs-bursary",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Doctoral Recruitment Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/doctoral-recruitment-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Douglas McRorie Memorial Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/douglas-mcrorie-memorial-scholarship-0",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Dr. Jim McDonald Scholarship for Northern Research",
+      "url": "https://www.grad.ubc.ca/awards/dr-jim-mcdonald-scholarship-northern-research",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "EduCanada Study in Canada Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/educanada-study-canada-scholarships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Edwin S.H. Leong CSC UBC PhD Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/edwin-sh-leong-csc-ubc-phd-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Edwin S.H. Leong CSC UBC Postdoctoral Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/edwin-sh-leong-csc-ubc-postdoctoral-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Elizabeth Henry Scholarship for Communities and Environmental Health",
+      "url": "https://www.grad.ubc.ca/awards/elizabeth-henry-scholarship-communities-environmental-health",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Foreign Government Awards Program - Korea",
+      "url": "https://www.grad.ubc.ca/awards/foreign-government-awards-program-korea",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Four Year Doctoral Fellowship (4YF)",
+      "url": "https://www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Friedman Award for Scholars in Health",
+      "url": "https://www.grad.ubc.ca/awards/friedman-award-scholars-health",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Future Forests Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/future-forests-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Global Scholarship Programme for Research Excellence",
+      "url": "https://www.grad.ubc.ca/awards/global-scholarship-programme-research-excellence-0",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Google Lime Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/google-lime-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Google PhD Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/google-phd-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Governor General's Gold Medal",
+      "url": "https://www.grad.ubc.ca/awards/governor-generals-gold-medal",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Graduate Covid Program Delay Tuition Award",
+      "url": "https://www.grad.ubc.ca/awards/graduate-covid-program-delay-tuition-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Graduate Global Leadership Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/graduate-global-leadership-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Graduate Research Awards for Disarmament, Arms Control and Non-Proliferation",
+      "url": "https://www.grad.ubc.ca/awards/graduate-research-awards-disarmament-arms-control-non-proliferation",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Graduate Research Stipend",
+      "url": "https://www.grad.ubc.ca/awards/graduate-research-stipend",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Graduate Student Travel and Research Dissemination Fund",
+      "url": "https://www.grad.ubc.ca/awards/graduate-student-travel-research-dissemination-fund",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Graduate Support Initiative (GSI) Awards",
+      "url": "https://www.grad.ubc.ca/awards/graduate-support-initiative-gsi-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Health System Impact Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/health-system-impact-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Heart & Stroke Foundation Personnel Awards for Indigenous Scholars",
+      "url": "https://www.grad.ubc.ca/awards/heart-stroke-foundation-personnel-awards-indigenous-scholars",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Hong Kong PhD Fellowship Scheme",
+      "url": "https://www.grad.ubc.ca/awards/hong-kong-phd-fellowship-scheme",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Hugh C. Morris Experiential Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/hugh-c-morris-experiential-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "IBM PhD Fellowship Award",
+      "url": "https://www.grad.ubc.ca/awards/ibm-phd-fellowship-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "IDRC Doctoral Research Awards",
+      "url": "https://www.grad.ubc.ca/awards/idrc-doctoral-research-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Indigenous Graduate Fellowships",
+      "url": "https://www.grad.ubc.ca/awards/indigenous-graduate-fellowships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Indigenous Graduate Fellowships (IGF) 5th Year Award",
+      "url": "https://www.grad.ubc.ca/awards/indigenous-graduate-fellowships-igf-5th-year-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Indigenous Graduate Fellowships (IGF) Research & Engagement Award",
+      "url": "https://www.grad.ubc.ca/awards/indigenous-graduate-fellowships-igf-research-engagement-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "International Development Research Centre (IDRC) Research Awards",
+      "url": "https://www.grad.ubc.ca/awards/international-development-research-centre-idrc-research-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "International Doctoral Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/international-doctoral-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "International Policy Ideas Challenge",
+      "url": "https://www.grad.ubc.ca/awards/international-policy-ideas-challenge",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "International Tuition Award",
+      "url": "https://www.grad.ubc.ca/awards/international-tuition-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "IODE War Memorial Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/iode-war-memorial-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "J.A. Campbell Research Award",
+      "url": "https://www.grad.ubc.ca/awards/ja-campbell-research-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "J.A. Campbell Young Investigator Award",
+      "url": "https://www.grad.ubc.ca/awards/ja-campbell-young-investigator-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "John G. Bene Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/john-g-bene-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "John Peters Humphrey Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/john-peters-humphrey-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "John W. Davies Memorial Award",
+      "url": "https://www.grad.ubc.ca/awards/john-w-davies-memorial-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Kappa Kappa Gamma Foundation of Canada Scholarship for Canadian Women",
+      "url": "https://www.grad.ubc.ca/awards/kappa-kappa-gamma-foundation-canada-scholarship-canadian-women",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Karl C. Ivarson Agricultural Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/karl-c-ivarson-agricultural-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Karl C. Ivarson Scholarship for Students in Soil Science and Related Studies",
+      "url": "https://www.grad.ubc.ca/awards/karl-c-ivarson-scholarship-students-soil-science-related-studies",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Killam Awards for Excellence in Mentoring",
+      "url": "https://www.grad.ubc.ca/awards/killam-awards-excellence-mentoring",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Killam Connection",
+      "url": "https://www.grad.ubc.ca/awards/killam-connection",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Killam Doctoral Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/killam-doctoral-scholarships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Killam Fellowship Travel and Research Allowance",
+      "url": "https://www.grad.ubc.ca/awards/killam-fellowship-travel-research-allowance",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Li Tze Fong Memorial Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/li-tze-fong-memorial-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Linda Michaluk Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/linda-michaluk-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "London Goodenough Association of Canada Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/london-goodenough-association-canada-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Mackenzie King Memorial Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/mackenzie-king-memorial-scholarships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Maple Leaf Scholarship in Food Insecurity",
+      "url": "https://www.grad.ubc.ca/awards/maple-leaf-scholarship-food-insecurity",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Margaret Meagher Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/margaret-meagher-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Mary B. Jordan YVR Scholarship for Women in Business",
+      "url": "https://www.grad.ubc.ca/awards/mary-b-jordan-yvr-scholarship-women-business",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "MCC Canadian Japanese-Mennonite Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/mcc-canadian-japanese-mennonite-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Microsoft Research PhD Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/microsoft-research-phd-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Mitacs Globalink Research Award",
+      "url": "https://www.grad.ubc.ca/awards/mitacs-globalink-research-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Musqueam First Nation Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/musqueam-first-nation-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Neporany Doctoral Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/neporany-doctoral-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "New Relationship Trust Foundation Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/new-relationship-trust-foundation-scholarships-0",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "NSERC CREATE",
+      "url": "https://www.grad.ubc.ca/awards/nserc-create",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "NSERC Foreign Study Supplements in Taiwan",
+      "url": "https://www.grad.ubc.ca/awards/nserc-foreign-study-supplements-taiwan",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "NSERC Postgraduate Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/nserc-postgraduate-scholarships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Organization of American States (OAS) Fellowships Programs",
+      "url": "https://www.grad.ubc.ca/awards/organization-american-states-oas-fellowships-programs",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Parliamentary Internship Programme",
+      "url": "https://www.grad.ubc.ca/awards/parliamentary-internship-programme",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "PEO International Peace Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/peo-international-peace-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "PEO Scholar Award",
+      "url": "https://www.grad.ubc.ca/awards/peo-scholar-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "President's Academic Excellence Initiative PhD Award",
+      "url": "https://www.grad.ubc.ca/awards/presidents-academic-excellence-initiative-phd-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Pursuit Award",
+      "url": "https://www.grad.ubc.ca/awards/pursuit-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Queen Elizabeth Scholars",
+      "url": "https://www.grad.ubc.ca/awards/queen-elizabeth-scholars-0",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "rare Scholarship in Graduate Research",
+      "url": "https://www.grad.ubc.ca/awards/rare-scholarship-graduate-research",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Rhodes Scholarships (China Constituency)",
+      "url": "https://www.grad.ubc.ca/awards/rhodes-scholarships-china-constituency",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Rick Hansen Man In Motion Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/rick-hansen-man-motion-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Robert Bertram Doctoral Research Awards",
+      "url": "https://www.grad.ubc.ca/awards/robert-bertram-doctoral-research-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Robert Caton and David Bates Scholarships",
+      "url": "https://www.grad.ubc.ca/awards/robert-caton-david-bates-scholarships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Ross C. Purse Doctoral Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/ross-c-purse-doctoral-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Royal Canadian Legion Masters Scholarship in Veteran Health Research",
+      "url": "https://www.grad.ubc.ca/awards/royal-canadian-legion-masters-scholarship-veteran-health-research",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Schmidt Science Fellowships",
+      "url": "https://www.grad.ubc.ca/awards/schmidt-science-fellowships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Scholarships for Exchange Students",
+      "url": "https://www.grad.ubc.ca/awards/scholarships-exchange-students",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Science & SciLifeLab Prize for Young Scientists",
+      "url": "https://www.grad.ubc.ca/awards/science-scilifelab-prize-young-scientists",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "SERB-UBC Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/serb-ubc-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Simons Award in Nuclear Disarmament and Global Security",
+      "url": "https://www.grad.ubc.ca/awards/simons-award-nuclear-disarmament-global-security",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Soroptimist Foundation of Canada Grants for Women Graduate Students",
+      "url": "https://www.grad.ubc.ca/awards/soroptimist-foundation-canada-grants-women-graduate-students",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Spring Graduate Awards Competition",
+      "url": "https://www.grad.ubc.ca/awards/spring-graduate-awards-competition",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "SRK Graduate Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/srk-graduate-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "SSHRC Doctoral Fellowships",
+      "url": "https://www.grad.ubc.ca/awards/sshrc-doctoral-fellowships",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "SSHRC Talent Award",
+      "url": "https://www.grad.ubc.ca/awards/sshrc-talent-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "Strengthening Mothers through Perinatal Research Award",
+      "url": "https://www.grad.ubc.ca/awards/strengthening-mothers-through-perinatal-research-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "TELUS Graduate Fellowship on Telecommunications Policy",
+      "url": "https://www.grad.ubc.ca/awards/telus-graduate-fellowship-telecommunications-policy",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "The ENTELLIGENCE Young Investigator Program",
+      "url": "https://www.grad.ubc.ca/awards/entelligence-young-investigator-program",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "The Kathryn Huget Leadership Award",
+      "url": "https://www.grad.ubc.ca/awards/kathryn-huget-leadership-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Transdisciplinary Understanding and Training on Research - Primary Health Care (TUTOR-PHC)",
+      "url": "https://www.grad.ubc.ca/awards/transdisciplinary-understanding-training-research-primary-health-care-tutor-phc",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Tri-Agency Indigenous Scholars Awards and Supplements Pilot Initiative",
+      "url": "https://www.grad.ubc.ca/awards/tri-agency-indigenous-scholars-awards-supplements-pilot-initiative",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Trudeau Foundation Doctoral Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/trudeau-foundation-doctoral-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Tyler Lewis Clean Energy Research Foundation Grant",
+      "url": "https://www.grad.ubc.ca/awards/tyler-lewis-clean-energy-research-foundation-grant",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "UBC Dissertation Prize",
+      "url": "https://www.grad.ubc.ca/awards/ubc-dissertation-prize",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=1"
+    },
+    {
+      "title": "UBC Public Scholars Award",
+      "url": "https://www.grad.ubc.ca/awards/ubc-public-scholars-award",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Vancouver Korean-Canadian Scholarship Foundation Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/vancouver-korean-canadian-scholarship-foundation-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Vanier Scholarship",
+      "url": "https://www.grad.ubc.ca/awards/vanier-scholarship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5"
+    },
+    {
+      "title": "Wall Research Awards",
+      "url": "https://www.grad.ubc.ca/awards/wall-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "Walter C. Sumner Memorial Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/walter-c-sumner-memorial-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=2"
+    },
+    {
+      "title": "WorkSafeBC Research Training Awards",
+      "url": "https://www.grad.ubc.ca/awards/worksafebc-research-training-awards",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+    },
+    {
+      "title": "Wounded Warriors Doctoral Scholarship in Military and Veteran Health Research",
+      "url": "https://www.grad.ubc.ca/awards/wounded-warriors-doctoral-scholarship-military-veteran-health-research",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=3"
+    },
+    {
+      "title": "Zonta International Amelia Earhart Fellowship",
+      "url": "https://www.grad.ubc.ca/awards/zonta-international-amelia-earhart-fellowship",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

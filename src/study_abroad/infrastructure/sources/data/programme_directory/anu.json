@@ -1,0 +1,4676 @@
+{
+  "schema_version": 1,
+  "key": "anu",
+  "sources": [
+    {
+      "key": "degree-finder",
+      "label": "ANU degree finder",
+      "url": "https://programsandcourses.anu.edu.au/program/find",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Programme search across degree levels.",
+      "audience": "general"
+    },
+    {
+      "key": "international-applications",
+      "label": "ANU international undergraduate and postgraduate coursework",
+      "url": "https://study.anu.edu.au/apply/international-applications",
+      "scope": "All 20 public international coursework result pages checked. Bachelor’s degrees including Honours and master’s degrees are included. This source also lists some online-only degrees. Diploma and certificate options are excluded. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability. The Applied Epidemiology MPhil also appears in this app’s research list and is listed there once.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "complete"
+    },
+    {
+      "key": "postgraduate-research",
+      "label": "ANU 2027 catalogue research awards",
+      "url": "https://programsandcourses.anu.edu.au/search",
+      "scope": "The 2027 Research index returned 56 records. This listing includes all named PhD and MPhil degrees, with their 2027 programme pages. Higher doctorates outside those awards are excluded. Faculty requirements and supervisor availability vary.",
+      "audience": "general",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "international_admissions": {
+        "url": "https://study.anu.edu.au/apply/postgraduate-research",
+        "scope": "Official ANU instructions for research applicants including international qualifications and English-language requirements."
+      }
+    },
+    {
+      "key": "anu-undergraduate-all",
+      "url": "https://programsandcourses.anu.edu.au/data/ProgramSearch/GetProgramsUnderGraduate?SearchText=&ShowAll=true&PageIndex=0&PageSize=1000&MaxPageSize=1000",
+      "label": "ANU public 2027 catalogue: Undergraduate programmes",
+      "scope": "University catalogue public JSON endpoint used by /catalogue. Show all response returned 99 items, agreeing with TotalCount 99; programme records identify academic year 2027. Added named degrees absent from existing snapshot; certificates/diplomas and non-award programmes excluded. Higher/professional doctorates classified as other, while explicit PhD routes are phd. No international eligibility inferred from this general listing.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    },
+    {
+      "key": "anu-postgraduate-all",
+      "url": "https://programsandcourses.anu.edu.au/data/ProgramSearch/GetProgramsPostGraduate?SearchText=&ShowAll=true&PageIndex=0&PageSize=1000&MaxPageSize=1000",
+      "label": "ANU public 2027 catalogue: Postgraduate programmes",
+      "scope": "University catalogue public JSON endpoint used by /catalogue. Show all response returned 190 items, agreeing with TotalCount 190; programme records identify academic year 2027. Added named degrees absent from existing snapshot; certificates/diplomas and non-award programmes excluded. Higher/professional doctorates classified as other, while explicit PhD routes are phd. No international eligibility inferred from this general listing.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    },
+    {
+      "key": "anu-research-all",
+      "url": "https://programsandcourses.anu.edu.au/data/ProgramSearch/GetProgramsResearch?SearchText=&ShowAll=true&PageIndex=0&PageSize=1000&MaxPageSize=1000",
+      "label": "ANU public 2027 catalogue: Research programmes",
+      "scope": "University catalogue public JSON endpoint used by /catalogue. Show all response returned 56 items, agreeing with TotalCount 56; programme records identify academic year 2027. Added named degrees absent from existing snapshot; certificates/diplomas and non-award programmes excluded. Higher/professional doctorates classified as other, while explicit PhD routes are phd. No international eligibility inferred from this general listing.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    },
+    {
+      "key": "anu-majors-2027",
+      "url": "https://programsandcourses.anu.edu.au/data/MajorSearch/GetMajors?SelectedYear=2027&SearchText=&ShowAll=true&PageIndex=0&PageSize=1000&MaxPageSize=1000",
+      "label": "ANU 2027 named majors",
+      "scope": "All Items in Show all JSON response read. Response returns 110 current 2027 records while TotalCount is 136; this mismatch remains unresolved, so coverage is partial. Titles explicitly marked (major) to distinguish within-degree study choices from standalone degrees. Career field controls undergraduate/master classification; minors excluded. International eligibility is not inferred.",
+      "coverage": "partial",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    },
+    {
+      "key": "anu-specialisations-2027",
+      "url": "https://programsandcourses.anu.edu.au/data/SpecialisationSearch/GetSpecialisations?SelectedYear=2027&SearchText=&ShowAll=true&PageIndex=0&PageSize=1000&MaxPageSize=1000",
+      "label": "ANU 2027 named specialisations",
+      "scope": "All Items in Show all JSON response read. Response returns 118 current 2027 records while TotalCount is 150; this mismatch remains unresolved, so coverage is partial. Titles explicitly marked (specialisation) to distinguish within-degree study choices from standalone degrees. Career field controls undergraduate/master classification; minors excluded. International eligibility is not inferred.",
+      "coverage": "partial",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor of Philosophy, Neuroscience, and Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/BPNP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Flexible Double Degree - Advanced Computing (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/4850FDD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Flexible Double Degree - Arts, Social Sciences, Business, Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/4050FDD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Flexible Double Degree - Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/4855FDD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Flexible Double Degree - Law (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/4350FDD",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Flexible Double Degree PhB Advanced Arts Social Sciences Business & Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/4569FDD",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Data Analytics",
+      "level": "master",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/MADAN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Financial Management and Law",
+      "level": "master",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/MFIML",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of International Law and Diplomacy",
+      "level": "master",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/MINLD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of International Law and Diplomacy - Online",
+      "level": "master",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/MINLDO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Political Science",
+      "level": "master",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/MPOLS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Political Science (Advanced)",
+      "level": "master",
+      "unit": null,
+      "url": "https://programsandcourses.anu.edu.au/program/VPLSC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BARTS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Criminology",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BCRIM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Criminology (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HCRIM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BDESN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Design (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HDESN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of International Relations",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BIR",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of International Relations (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HIR",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Languages",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BLANG",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Languages (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HLANG",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Music",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BMUSI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Music (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HMUSI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Political Science",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BPLSC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Political Science (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HPLSC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BPPE",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HPPE",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Public Policy",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BPPOL",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Public Policy (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HPPOL",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Visual Arts",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/BVART",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Visual Arts (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/HVART",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Flexible Double Masters",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/7051FDM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Anthropology and Planetary Futures",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MAPF",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Anthropology and Planetary Futures (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VAPF",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Criminology",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MACRI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Archaeological and Evolutionary Science",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MAESC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Archaeological and Evolutionary Science (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VAESC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Art History and Curatorial Studies",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MAHST",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Art History and Curatorial Studies (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VAHST",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Digital Humanities",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MDIHU",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Digital Humanities (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VDIHU",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of General and Applied Linguistics",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MGAL",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of General and Applied Linguistics (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VLING",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Heritage Tourism Management",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MHRTM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of History",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MHIT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of History (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VHIT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of History (Advanced) - Online",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VHITo",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of History - Online",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MHITO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Middle Eastern and Central Asian Studies",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MECAS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Middle Eastern and Central Asian Studies (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VMECA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Museum and Heritage Studies (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VMHES",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Social Research Methods",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/MSRM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Social Research Methods (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Arts and Social Sciences",
+      "url": "https://programsandcourses.anu.edu.au/program/VSRM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Asia-Pacific Affairs (Ritsumeikan)",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/BAPAR",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Asian Studies",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/BASIA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Asian Studies (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/HASIA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of International Security Studies",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/BINSS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of International Security Studies (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/HINSS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Pacific Studies",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/BPAST",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Pacific Studies (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/HPAST",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Philosophy (Honours) Humanities and Social Sciences",
+      "level": "bachelor",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/AHUSS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Asian and Pacific Studies",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MANPS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Asian Studies",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MASIA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Diplomacy",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MDIP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Diplomacy - Online",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MDIPOL",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Global Securities and Strategy - Online",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MGSS",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of International Relations",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MINTR",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Pacific Studies",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MPAST",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Pacific Studies - online",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MPASTO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Peace and Conflict Studies",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MPCS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Peace and Conflict Studies - Online",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MPCSO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Strategic and Defence Studies",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MSDES",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Strategic and Defence Studies - online",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MSDESO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Strategy and Defence",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MSDEF",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Strategy and Defence - online",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "url": "https://programsandcourses.anu.edu.au/program/MSDEFO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Accounting",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BACCT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Accounting (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HACCT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Actuarial Studies",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BACTS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Actuarial Studies (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HACTS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Business Administration",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BBUSA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Business Administration (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HBUSA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BCOMM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HCOMM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Economics",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BECON",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Economics (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HECON",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Finance",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BFINN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Finance (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HFINN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Finance, Economics and Statistics (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/AFEST",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of International Business",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BINBS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of International Business (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HINBS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Statistics",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/BSTAT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Statistics (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/HSTAT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Accounting",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/7414XMACCT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Accounting (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/VACCT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Actuarial Practice",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/7420XMACTP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Actuarial Studies",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/7410XMACTS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Accounting",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MAPAC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Accounting and Master of Financial Management",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MAAMFM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Economics",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MAPEC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Finance",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/7421XMAPFN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Business Information Systems",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MBINS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Economic Policy",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MECPO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Economics",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MECON",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Entrepreneurship and Innovation",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MEINV",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Finance",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/7418XMFIN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Financial Economics",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MFIEC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Financial Management",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MFINM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of International Management",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MIMGT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Management",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MMGNT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Marketing Management",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MMKMT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Professional Accounting",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/7413XMPACC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Project Leadership",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MPRLE",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Project Management",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MPROM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Statistical Data Analysis",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MSDA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Statistics",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "url": "https://programsandcourses.anu.edu.au/program/MSTAT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Laws (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/ALLB",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MJD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Climate Change",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MCLIM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Climate Change - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MCLIMO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Environmental and Resource Economics",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MEREC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Environmental and Resource Economics - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MERECO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Environmental Management and Development",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MEMDV",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Environmental Management and Development - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MEMDVO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Governance (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/VMGOV",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of International and Development Economics",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MIDEC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of International and Development Economics - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MIDECO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Laws",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MLLM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of National Security Policy",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MNSEP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of National Security Policy - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MNSEPO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Public Administration",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MPAD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Public Administration - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MPADO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MPUBH",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Public Health (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/VPUBH",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Public Policy",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MPUPP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Public Policy - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MPUPPO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Regulation and Governance",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MRGOVO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Regulation and Governance - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MRGOVO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Technology Governance",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MTGOV",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Technology Governance - Online",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "url": "https://programsandcourses.anu.edu.au/program/MTGOVO",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Biotechnology",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/BBIOT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Biotechnology (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/HBIOT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Genetics",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/BGENE",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Genetics (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/HGENE",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/BHLTH",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Health Science (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/HHLTH",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Medical Science",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/BMEDS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Medical Science (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/HMEDS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Philosophy (Honours) - Science",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/APHSC",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Science",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/BSC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Science (Advanced) (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/ASCAD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Science (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/HSC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Science (Psychology)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/BSPSY",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Science (Psychology) (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/HSPSY",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Doctor of Medicine and Surgery",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/8950XMCHD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Biotechnology",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/MBIOT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Biotechnology (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VBIOT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Clinical Psychology",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/7601XMCPSY",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Earth Sciences (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VEASC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Neuroscience",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/MNEUR",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Neuroscience (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VNEUR",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Professional Psychology",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/MPPSY",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Astronomy and Astrophysics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCAA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Biological Sciences",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCBS",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Materials Science",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCMC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Nuclear Science",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCNS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Precision Instrumentation and Measurement",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCPI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Quantitative Biology and Bioinformatics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCQB",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Quantum Technology",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCQT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Theoretical Physics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/VSCTP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Astronomy and Astrophysics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCAA",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Biological Sciences",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCBS",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Earth Sciences",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCES",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Materials Science",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCMC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Nuclear Science",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCNS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Precision Instrumentation and Measurement",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCPI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Quantitative Biology and Bioinformatics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCQB",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Quantum Technology",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCQT",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Theoretical Physics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "url": "https://programsandcourses.anu.edu.au/program/NSCTP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Advanced Computing (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/AACOM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Advanced Computing (Research and Development) (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/AACRD",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Applied Data Analytics",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/BADAN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Applied Data Analytics (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/HADAN",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Computing",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/BCOMP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Computing (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/HCOMP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/AENGI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) in Software Engineering",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/AENSE",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Engineering (Research and Development) (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/AENRD",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Environment and Sustainability",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/BENSU",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Environment and Sustainability (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/HENSU",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Mathematical Sciences",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/BMASC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Bachelor of Mathematical Sciences (Honours)",
+      "level": "bachelor",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/HMASC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Cybernetics",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/MACYB",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Applied Cybernetics (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/VACYB",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Computing",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/7706XMCOMP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Computing (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/7722XVCOMP",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Energy Change",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/MENCH",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Energy Change (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/VENCH",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Engineering in Electrical Engineering",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/NELENG",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Environment",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/MENVI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Environment (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/VENVI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Forests",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/MFORS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Forests (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/VFORS",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Machine Learning and Computer Vision",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/MMLCV",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Mathematical Sciences (Advanced)",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/VMASC",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science (Advanced) in Agricultural Innovation",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/7670XVSCAI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science Communication",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/MSCOM",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Agricultural Innovation",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/7670XNSCAI",
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Master of Science in Mathematical Sciences",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "url": "https://programsandcourses.anu.edu.au/program/7670XNSCMS",
+      "languages": [],
+      "source_key": "international-applications"
+    },
+    {
+      "name": "Doctor of Philosophy, Culture, History and Languages",
+      "level": "phd",
+      "unit": "ANU College of Asia and the Pacific",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9050XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, International, Political and Strategic Studies",
+      "level": "phd",
+      "unit": "ANU College of Asia and the Pacific",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9510XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Culture, History and Languages",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8050XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, International, Political and Strategic Studies",
+      "level": "master",
+      "unit": "ANU College of Asia and the Pacific",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8510XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, ANU College of Business and Economics",
+      "level": "phd",
+      "unit": "ANU College of Business and Economics",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9040XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, ANU College of Business and Economics",
+      "level": "master",
+      "unit": "ANU College of Business and Economics",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8040XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, ANU College of Law",
+      "level": "phd",
+      "unit": "ANU College of Law",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9030XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy (MPhil), ANU College of Law",
+      "level": "master",
+      "unit": "ANU College of Law",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8030XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Population Health",
+      "level": "phd",
+      "unit": "ANU College of Law, Governance and Policy",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9602XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Regulation and Governance",
+      "level": "phd",
+      "unit": "ANU College of Law, Governance and Policy",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9560XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy in Applied Epidemiology",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8721XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Population Health",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8601XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Regulation and Governance",
+      "level": "master",
+      "unit": "ANU College of Law, Governance and Policy",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8560XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy (Clinical Psychology)",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9064XCLPSY",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Astronomy and Astrophysics",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9670XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Biology",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9066XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Chemistry",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9620XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Earth Sciences",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9640XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Medicine",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9910XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Physics",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9680XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Psychology",
+      "level": "phd",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9723XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Astronomy and Astrophysics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8670XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Biology",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8066XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Chemistry",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8620XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Earth Sciences",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8640XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Medicine",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8910XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Physics",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8680XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Psychology",
+      "level": "master",
+      "unit": "ANU College of Science and Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8723XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Mathematical Sciences",
+      "level": "phd",
+      "unit": "ANU College of Systems and Society",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9650XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Science",
+      "level": "phd",
+      "unit": "ANU College of Systems and Society",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9060XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Mathematical Sciences",
+      "level": "master",
+      "unit": "ANU College of Systems and Society",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8650XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, ANU Colleges of Science",
+      "level": "master",
+      "unit": "ANU Colleges of Science",
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8060XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Australian National Centre for the Public Awareness of Science",
+      "level": "phd",
+      "unit": "Australian National Centre for the Public Awareness of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9603XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Australian National Centre for the Public Awareness of Science",
+      "level": "master",
+      "unit": "Australian National Centre for the Public Awareness of Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8603XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Crawford School of Public Policy",
+      "level": "phd",
+      "unit": "Crawford School of Public Policy",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9540XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Crawford School of Public Policy",
+      "level": "master",
+      "unit": "Crawford School of Public Policy",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8540XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Fenner School of Environment and Society",
+      "level": "phd",
+      "unit": "Fenner School of Environment and Society",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9065XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Fenner School of Environment and Society",
+      "level": "master",
+      "unit": "Fenner School of Environment and Society",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8065XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, John Curtin School of Medical Research",
+      "level": "phd",
+      "unit": "John Curtin School of Medical Research",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9710XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, John Curtin School of Medical Research",
+      "level": "master",
+      "unit": "John Curtin School of Medical Research",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8710XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, National Security College",
+      "level": "phd",
+      "unit": "National Security College",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9850XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, National Security College",
+      "level": "master",
+      "unit": "National Security College",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8850XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Research School of Humanities and the Arts",
+      "level": "phd",
+      "unit": "Research School of Humanities and the Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9552XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Research School of Humanities and the Arts",
+      "level": "master",
+      "unit": "Research School of Humanities and the Arts",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8551XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, Research School of Social Sciences",
+      "level": "phd",
+      "unit": "Research School of Social Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9520XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, Research School of Social Sciences",
+      "level": "master",
+      "unit": "Research School of Social Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8520XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, School of Computing",
+      "level": "phd",
+      "unit": "School of Computing",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9714XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, School of Computing",
+      "level": "master",
+      "unit": "School of Computing",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8714XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, School of Cybernetics",
+      "level": "phd",
+      "unit": "School of Cybernetics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9073XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, School of Cybernetics",
+      "level": "master",
+      "unit": "School of Cybernetics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8073XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Doctor of Philosophy, School of Engineering",
+      "level": "phd",
+      "unit": "School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/9715XPHD",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Master of Philosophy, School of Engineering",
+      "level": "master",
+      "unit": "School of Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://programsandcourses.anu.edu.au/2027/program/8715XMPHIL",
+      "source_key": "postgraduate-research"
+    },
+    {
+      "name": "Bachelor of Archaeological Practice (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/HAPRC",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Art History and Curatorship (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/HAHCR",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/HART2",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Arts (with Year in Asia)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BARTY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Asia-Pacific Affairs",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BAPAF",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Asian Studies (with Year in Asia)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BASY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Business Information Systems",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BBISY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Business Information Systems (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/HBISY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Classical Studies (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/HCLAS",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Development Studies (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/HDEVS",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Development Studies (with Year in Asia)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BDEVY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of International Relations (With Year in Asia)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BIRY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of International Security Studies (with Year in Asia)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BINSY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Languages (with Year in Asia)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BLANY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Bachelor of Science (with Year in Asia)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/BSCY",
+      "source_key": "anu-undergraduate-all"
+    },
+    {
+      "name": "Master of Anthropology (Advanced)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/VANTP",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Applied Anthropology and Development (Advanced)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/VAAAD",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/MBUSA",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Digital Transformation and Entrepreneurship",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/MDTE",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Museum and Heritage Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/MMHES",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Preclinical Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/MPSC",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Public Policy/Master of Public Policy ANU - U Tokyo",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/MPPAU",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Science (Advanced) in Quantum Technology and Instrumentation",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/VSCQI",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Science in Critical Resources",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/NSCCR",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Science in Quantum Technology and Instrumentation",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/NSCQI",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Master of Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/MSTD",
+      "source_key": "anu-postgraduate-all"
+    },
+    {
+      "name": "Doctor of Laws",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/9300XLLD",
+      "source_key": "anu-research-all"
+    },
+    {
+      "name": "Doctor of Letters",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/9101XLITTD",
+      "source_key": "anu-research-all"
+    },
+    {
+      "name": "Doctor of Medicine",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/9911XMD",
+      "source_key": "anu-research-all"
+    },
+    {
+      "name": "Doctor of Science",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/program/9600XDSCI",
+      "source_key": "anu-research-all"
+    },
+    {
+      "name": "Accounting (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ACCT-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Aerospace Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ASSY-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Agricultural Innovation (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/AGIN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Ancient Greek (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/AGRK-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Anthropology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ANTH-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Applied Statistics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/APST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Arabic (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ARAB-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Archaeology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ARCH-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Art History and Curatorial Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/AHCS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Asia-Pacific Security Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SECU-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Asian Capital Markets (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ACMK-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Asian History (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/AHIST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Asian Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ASIA-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Asian and Pacific Culture, Media and Gender (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ACMG-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Astronomy and Astrophysics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ASTR-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Australian Indigenous Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/AUIS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Biochemistry (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/BCHM-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Biodiversity Conservation (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/BIOD-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Biological Anthropology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/BIAN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Business Analytics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/BUSA-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Business Information Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/BUSN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Capital Markets (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CPMK-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Cell & Molecular Biology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CMBI-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Chemistry (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CHEM-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Chinese Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CHIN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Chinese Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CHST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Classical Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CLAS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Climate Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CLSC-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Computer Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CSCI-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Computer Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/COMS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Contemporary Music Production (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CMPR-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Corporate Sustainability (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CORP-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Criminology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CRIM-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Cyber Security (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/CSEC-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Data Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/DTSC-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Demography (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/DEMO-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Design (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/DESN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Development Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/DEST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Earth Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/EART-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Economic Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ECST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Electronic and Communication Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ELCO-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Engineering Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ENGS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "English (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ENGL-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Environmental Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ENVS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Environmental Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ENST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Environmental Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ESYS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Evolution, Ecology and Organismal Biology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/EEOB-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Finance (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/FINM-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Financial Data Analytics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/FIND-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "French Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/FRNS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Gender, Sexuality and Culture (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/GEND-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "German Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/GRMS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Hindi Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/HIND-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "History (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/HIST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Human Biology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/HBIO-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Human-Centred and Creative Computing (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/HCCC-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Indigenous Science and Knowledges (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ISCK-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Indonesian Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/INDN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Information Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/INFS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Intelligent Electronic Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/INES-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Intelligent Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/INSY-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Interdisciplinary Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/INSC-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "International Business (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/INTB-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "International Relations (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/IREL-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Italian Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/ITLS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Japanese Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/JPNS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Japanese Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/JPST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Korean Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/KORE-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Korean Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/KORS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Latin (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/LATN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Linguistics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/LING-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Management (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MGMT-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Marketing (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MARK-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Mathematical Economics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MECO-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Mathematical Finance (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MFIN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Mathematical Modelling (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MMOD-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Mathematics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MATH-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Mechatronic Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MTSY-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Middle Eastern and Central Asian Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MECA-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Music Practice (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MPRA-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Music Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/MUSS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Nuclear Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/NUSY-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Pacific Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PAST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Peace and Conflict Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PECO-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Persian (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PERS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Philosophy (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PHIL-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Physics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PHYS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Political Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/POLS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Probability and Stochastic Processes (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PSTO-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Psychology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PSYC-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Public Policy (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/PPOL-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Quantitative Biology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/QBIO-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Quantitative Environmental Modelling (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/QUEM-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Quantitative Finance (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/QFIN-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Renewable Energy Systems (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/RENE-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Sanskrit Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SANS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Science Communication (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SCOM-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Sociology (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SOCY-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Software Development (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SOFT-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "South Asian Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SASS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Southeast Asian Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SEAS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Spanish Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SPNS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Statistical Data Analytics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/STDA-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Statistics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/STAT-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Sustainability Studies (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/SUST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Thai Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/THAI-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Theoretical Statistics (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/THST-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Vietnamese Language (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/VIET-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Water Science (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/WASC-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Year in Asia (major)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/major/YIAS-MAJ",
+      "source_key": "anu-majors-2027"
+    },
+    {
+      "name": "Accounting Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ACCT-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Advanced Chemistry (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/CHEM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Advanced Mathematics (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ADMA-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Advanced Physics (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ADPH-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Agricultural Innovation (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/AGIN-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Analytics for Accounting (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ANAC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Anthropology Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ANTH-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Applied Finance (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/APFN-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Archaeology Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ARCH-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Art History and Curatorial Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/AHCS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Artificial Intelligence (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ARTIF-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Artificial Intelligence (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ARIN-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Asia-Pacific Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ASPA-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Asian Studies (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ASIA-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Asian and Pacific Studies (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ASPA-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Astronomy and Astrophysics (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ASAP-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Astronomy and Astrophysics Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ASTR-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Australian Indigenous Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/AINS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Bioarchaeology and Forensic Anthropology (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BAFA-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Biochemistry (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BCHM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Biodiversity and Forest: Science, Management and Policy (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BDFS-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Biological Anthropology Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BIAN-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Biology Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BIOL-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Biomedical Science (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BMSC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Business Information Systems (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BISY-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Business Information Systems Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BISS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Chemistry Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/CHEM-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Classical Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/CLAS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Computational Foundations (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/COMP-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Computer Science Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/COMP-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Computer Systems (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/CMSY-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Contemporary Europe Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/EURO-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Contemporary Regulation (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/CREG-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Corporate and Commercial Law (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/COCOM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Criminology Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/CRIM-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Cyber Security (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/CSEC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Data Science (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/DTSC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Demography Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/DEMO-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Development Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/DEST-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Digital Transformation (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/DITR-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Diplomacy (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/DIPL-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Earth and Marine Science Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/EMSC-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Economic Policy (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ECPL-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Economics Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ECON-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "English Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ENGL-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Entrepreneurship and Innovation (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ENIN-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Environment Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ENVI-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Environment and Public Policy (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ENPP-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Environmental Archaeology and Climate Change (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/EACC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Environmental Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/ENVS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Evolution and Ecology (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/EVEC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Finance Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/FINM-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Foreign and Defence Policy (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/FODF-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Gender, Sexuality and Culture Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/GSXC-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Genetics (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/GENE-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Geochemistry and Petrology (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/GOPT-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Global Development Policy (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/GLDV-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Health and Medicine Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/HLMD-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "History Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/HIST-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Human Evolution (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/HUEV-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Human-Centred and Creative Computing (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/HCCM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Human-Centred and Creative Computing (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/HCCC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Indigenous Policy and Development (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/IPDV-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Integrity and Anti-Corruption (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/INAC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "International Business (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/BUSI-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "International Business Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/INBS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "International Law (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/INTL-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "International Relations  (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/INTR-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "International Relations Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/IRH-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "International and Comparative Law (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/INTC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "LPDP Blue, Green, Digital (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/LPDP-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Land and Water: Science, Management and Policy (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/LDWT-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Language Studies or Linguistics Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/LANG-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Law Reform, Environmental and Social Justice (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/LRES-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Law Research (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/LRSH-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Leadership (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/LEAD-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Management Essentials (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MGME-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Management Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MGMT-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Marketing (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MKTG-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Marketing Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MKTG-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Mathematics Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MATH-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Medical Research Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MEDR-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Microbiology and Immunology (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MBIM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Middle Eastern and Central Asian Studies (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MEAS-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Middle Eastern and Central Asian Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MECA-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Music Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/MUSI-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Neuroscience and Physiology (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/NEUR-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Pacific Studies (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PAST-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Philosophy Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PHIL-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Physics Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PHYS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Physics of the Earth Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/POTE-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Plant Science (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PLNT-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Policy Analysis (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/POAN-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Policy Communication (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/POCM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Political Science Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/POLS-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Population Change (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/POPC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Population Health Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/POPH-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Private Commercial Law (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PRCO-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Project Management (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PROM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Psychology (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PSYC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Psychology Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PSYC-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Public Finance and Policy (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PUFN-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Public Law (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PUBL-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Public Law (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/PULA-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Science Communication Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SCOM-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Science Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SCNC-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Security Studies Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SEST-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Social Policy (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SOPL-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Social Research Methods (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SORM-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Society and Environment (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SOEN-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Sociology Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SOCY-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Software Development (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SOFT-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Statistics Honours (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/STAT-HSPC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Strategic Studies (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/STRT-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Sustainability and Accounting (postgraduate specialisation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SUAC-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Sustainability and Future Climate: Science, Management and Policy (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SFCL-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Systems and Architecture (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/SYAR-SPEC",
+      "source_key": "anu-specialisations-2027"
+    },
+    {
+      "name": "Theoretical Computer Science (undergraduate specialisation)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://programsandcourses.anu.edu.au/specialisation/THCS-SPEC",
+      "source_key": "anu-specialisations-2027"
+    }
+  ]
+}

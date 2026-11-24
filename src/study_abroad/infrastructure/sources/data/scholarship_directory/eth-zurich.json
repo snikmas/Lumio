@@ -1,0 +1,63 @@
+{
+  "university_id": "eth-zurich",
+  "sources": [
+    {
+      "url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html",
+      "coverage": "partial",
+      "note": "German central scholarships page read through official web snapshot after direct requests returned 404. All six named central/department schemes on page retained. Additional department and external foundations are not exhausted."
+    },
+    {
+      "url": "https://eaps.ethz.ch/en/studies/master/prospective-students/scholarships.html",
+      "coverage": "partial",
+      "note": "Earth and Planetary Sciences department page separately verifies EASE scheme; award availability depends on funds."
+    },
+    {
+      "url": "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-de/excellence_scholarship_nizzola.pdf",
+      "coverage": "partial",
+      "note": "ETH-hosted official scholarship PDF names Nizzola Excellence Scholarship. It is limited to qualified Ticino residents/citizens and specified engineering fields; source is not a general international award."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Earth Science Excellence Master’s Scholarship (EASE)",
+      "url": "https://eaps.ethz.ch/en/studies/master/prospective-students/scholarships.html",
+      "source_url": "https://eaps.ethz.ch/en/studies/master/prospective-students/scholarships.html"
+    },
+    {
+      "title": "Excellence Scholarship & Opportunity Programme (ESOP)",
+      "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+      "source_url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html"
+    },
+    {
+      "title": "Giorgio Pegoraro Stipendium",
+      "url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html",
+      "source_url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html"
+    },
+    {
+      "title": "H. Günthard Master Scholarship",
+      "url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html",
+      "source_url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html"
+    },
+    {
+      "title": "Markus-Meier-Fonds",
+      "url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html",
+      "source_url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html"
+    },
+    {
+      "title": "Nizzola Excellence Scholarship",
+      "url": "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-de/excellence_scholarship_nizzola.pdf",
+      "source_url": "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-de/excellence_scholarship_nizzola.pdf"
+    },
+    {
+      "title": "Oskar Jeger Stipendium",
+      "url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html",
+      "source_url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html"
+    },
+    {
+      "title": "Sozialstipendien der ETH Zürich",
+      "url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html",
+      "source_url": "https://ethz.ch/studierende/de/studium/finanzielles/stipendien.html"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

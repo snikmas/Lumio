@@ -1,0 +1,2719 @@
+{
+  "schema_version": 1,
+  "key": "hku",
+  "sources": [
+    {
+      "key": "taught-postgraduate",
+      "label": "Taught postgraduate programmes by faculty and school",
+      "url": "https://portal.hku.hk/tpg-admissions/programme-listing",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named taught degrees in the non-local programme finder, across full-time and part-time results including closed applications. Diplomas and certificates are excluded. A professional doctorate is separate from the research PhD.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://portal.hku.hk/tpg-admissions/applying/faq",
+        "scope": "Non-local applicant definitions and the taught postgraduate application process."
+      }
+    },
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate courses",
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes?page=0",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Undergraduate programme cards across 17 catalogue pages, grouped by the faculty label shown on each official card. Individual subject and partner routes can impose additional conditions.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://admissions.hku.hk/apply/international-qualifications",
+        "scope": "HKU provides an international-qualification application route for undergraduate programmes. Some programmes have separate applications and tests."
+      }
+    },
+    {
+      "key": "research-postgraduate",
+      "label": "Research postgraduate programmes",
+      "url": "https://gradsch.hku.hk/prospective_students/programmes",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The central Graduate School lists both award routes. Discipline-specific and joint programme entries are pending.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://gradsch.hku.hk/prospective_students/application/admission_requirement",
+        "scope": "The Graduate School accepts international educational credentials and specifies English-language and supporting-document requirements."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor of Arts (Major in General Linguistics)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Global and Area Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in History)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Hong Kong Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Japanese Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Korean Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Music)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Philosophy)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Translation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Art History)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Chinese History and Culture)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Chinese Language and Literature)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Comparative Literature)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in English Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Gender Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in General Linguistics)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Global and Area Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in History)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Hong Kong Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Japanese Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Korean Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Music)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Philosophy)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts Elite Programme (Major in Translation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Bachelor of Education in Language Education - English",
+      "level": "bachelor",
+      "unit": "Faculty of Arts / Faculty of Education",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-bachelor-of-education-language-education",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Bachelor of Laws",
+      "level": "bachelor",
+      "unit": "Faculty of Arts / Faculty of Law",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Bachelor of Education in Language Education - Chinese",
+      "level": "bachelor",
+      "unit": "Faculty of Arts / Faculty of Education",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-bachelor-of-education-language-education-0",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Education in Early Childhood Education and Special Education",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-education-early-childhood-education-and-special",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Dental Surgery",
+      "level": "bachelor",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-dental-surgery",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Education and Bachelor of Science",
+      "level": "bachelor",
+      "unit": "Faculty of Education / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-education-and-bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science in Speech-Language Pathology",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-speech-language-pathology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Sciences in Applied Artificial Intelligence",
+      "level": "bachelor",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-sciences-applied-artificial-intelligence",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Sciences in Design+",
+      "level": "bachelor",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-sciences-design",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Sciences in Financial Technology",
+      "level": "bachelor",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-sciences-financial-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Sciences in Global Health and Development",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-sciences-global-health-and-development",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts in Global Creative Industries",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences / School of Future Media",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-global-creative-industries",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts in Humanities and Digital Technologies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-humanities-and-digital-technologies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts and Bachelor of Engineering in Artificial Intelligence and Data Science",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-and-bachelor-of-engineering-artificial",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering Elite Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering in Data and Systems Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-data-and-systems-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering in Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-mechanical-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering in Civil Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-civil-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering and Master of Science in Engineering in Artificial Intelligence in Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-and-master-of-science-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering in Robotics Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-robotics-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Laws",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Nursing Advanced Leadership Track",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-nursing-advanced-leadership-track",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Medicine and Bachelor of Surgery",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-medicine-and-bachelor-of-surgery",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Medicine and Bachelor of Surgery (Distinguished MedScholar)",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-medicine-and-bachelor-of-surgery-distinguished",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Nursing",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-nursing",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Chinese Medicine",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-chinese-medicine",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Pharmacy",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-pharmacy",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science in Innovation and Technology",
+      "level": "bachelor",
+      "unit": "School of Innovation",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-innovation-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science Master Class (Major in Biological Sciences)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/science-master-class",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science Master Class (Major in Chemistry)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/science-master-class",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science Master Class (Major in Ecology & Biodiversity)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/science-master-class",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science Master Class (Major in Geology)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/science-master-class",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science Master Class (Major in Mathematics)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/science-master-class",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science Master Class (Major in Molecular Biology & Biotechnology)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/science-master-class",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science Master Class (Major in Physics)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/science-master-class",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Psychology",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-psychology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Cognitive Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Computational Social Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Counselling)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Criminology)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Geography)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Geospatial Data Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Media and Cultural Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Neuroscience)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Politics and Public Administration)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Psychology)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Social Policy and Social Development)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Sociology)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Major in Urban Governance)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Cognitive Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Computational Social Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Counselling)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Criminology)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Geography)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Geospatial Data Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Global Creative Industries)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Media and Cultural Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Neuroscience)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Politics and Public Administration)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Psychology)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Social Policy and Social Development)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Sociology)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences Elite Programme (Major in Urban Governance)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-elite-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science in Actuarial Science",
+      "level": "bachelor",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-actuarial-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Work",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-work",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration (Major in Entrepreneurship, Design and Innovation)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration (Major in Finance)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration (Major in Human Resource Management )",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration (Major in Information Systems and Analytics)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration (Major in Marketing)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Economics/ Bachelor of Economics and Finance (Major in Economics)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-economics-bachelor-of-economics-and-finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Economics/ Bachelor of Economics and Finance (Major in Economics and Finance)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-economics-bachelor-of-economics-and-finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Statistical Decision Sciences",
+      "level": "bachelor",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/statistical-decision-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration in Accounting and Finance / Bachelor of Business Administration in Accounting Data Analytics (Major in Professional Core in Accounting)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration-accounting-and-finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration in Accounting and Finance / Bachelor of Business Administration in Accounting Data Analytics (Major in Professional Core in Accounting Data Analytics)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration-accounting-and-finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration (Business Analytics)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration-business-analytics",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration (Law) and Bachelor of Laws",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Law",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration-law-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Social Sciences (Government and Laws) and Bachelor of Laws",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-sciences-government-and-laws-and-bachelor-of",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Journalism, Media and Artificial Intelligence",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences / School of Future Media",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-journalism-media-and-artificial-intelligence",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science in Marketing Analytics and Technology",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-marketing-analytics-and-technology",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Biochemistry)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Biological Sciences)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Chemistry)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Earth System Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Ecology & Biodiversity)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Environmental Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Food & Nutritional Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Geology)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Mathematics)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Molecular Biology & Biotechnology)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in Physics)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Laws (Major in LLB professional core)",
+      "level": "bachelor",
+      "unit": "Faculty of Law / Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-and-bachelor-of-laws",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Finance in Asset Management and Private Banking",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-finance-asset-management-and-private-banking",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science in Quantitative Finance",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-quantitative-finance",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Business Administration in International Business and Global Management",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration-international-business-and",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Biochemistry)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Biological Sciences)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Chemistry)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Earth System Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Ecology and Biodiversity)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Environmental Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Food and Nutritional Science)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Geology)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Mathematics)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Molecular Biology and Biotechnology)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science (Major in Physics)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering in Biomedical Engineering",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine / School of Biomedical Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-biomedical-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Global Leadership, Innovation and Society (Self-financed Programme) (Major in AI x Humanities x Business)",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-global-leadership-innovation-and-society-self",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Entrepreneurship, Design and Innovation)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Finance)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Human Resource Management)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Information Systems and Analytics)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Marketing)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Civil Engineering)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Computer Engineering)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Electrical Engineering)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Electronic Engineering)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Data and Systems Engineering)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Engineering and Business Programme (Major in Mechanical Engineering)",
+      "level": "bachelor",
+      "unit": "HKU Business School / Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/global-engineering-and-business-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Biomedical Sciences",
+      "level": "bachelor",
+      "unit": "Li Ka Shing Faculty of Medicine",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-biomedical-sciences",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering in Computer Engineering / Electrical Engineering / Electronic Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-computer-engineering-electrical",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computing and Data Science",
+      "level": "bachelor",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/computing-and-data-science",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computing and Data Science (Delta+)",
+      "level": "bachelor",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/computing-and-data-science-delta",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Engineering in Computer Engineering / Bachelor of Engineering in Electrical Engineering / Bachelor of Engineering in Electronic Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-engineering-computer-engineering-bachelor-of-0",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-Cambridge Joint Recruitment Scheme (Engineering)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/hku-cambridge-joint-recruitment-scheme-engineering",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-Geneva Graduate Institute Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://web.socsc.hku.hk/hkugeneva-bsocsc-ma/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-PKU Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://www.law.hku.hk/prospective-students/ug-hku-pku-dual-degree-programme-in-law",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-PKU Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://web.socsc.hku.hk/hku-pku-dual-degree-programme-in-politics-philosophy-and-economics/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-PKU Future Leaders Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://www.fbe.hku.hk/ug/hku-pku-future-leaders-dual-degree",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-Sciences Po Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Arts / HKU Business School / Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/university-collaborative-programmes/hku-sciences-po-dual-degree-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-UCL Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://hkuucl.law.hku.hk/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-University of British Columbia Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/university-collaborative-programmes/hku-university-of-british-columbia-dual-degree-programme",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "HKU-University of California, Berkeley Dual Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Arts / Faculty of Social Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts in Architectural Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-architectural-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Science in Surveying",
+      "level": "bachelor",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science-surveying",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts in Landscape Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-landscape-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts in Urban Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts-urban-studies",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Art History)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Chinese History and Culture)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Chinese Language and Literature)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Comparative Literature)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in English Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Arts (Major in Gender Studies)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-arts",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Doctor of Philosophy (PhD)",
+      "level": "phd",
+      "unit": "Graduate School",
+      "languages": [],
+      "url": "https://gradsch.hku.hk/prospective_students/programmes/doctor_of_philosophy",
+      "source_key": "research-postgraduate"
+    },
+    {
+      "name": "Master of Philosophy (MPhil)",
+      "level": "master",
+      "unit": "Graduate School",
+      "languages": [],
+      "url": "https://gradsch.hku.hk/node/351",
+      "source_key": "research-postgraduate"
+    },
+    {
+      "name": "Doctor of Business Administration",
+      "level": "other",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=doctor-of-business-administration-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Doctor of Education",
+      "level": "other",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=doctor-of-education-edu&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Doctor of Nursing",
+      "level": "other",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=doctor-of-nursing-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Doctor of Psychology in the field of Clinical Psychology",
+      "level": "other",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=doctor-of-psychology-in-the-field-of-clinical-psychology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Doctor of Psychology in the field of Educational Psychology",
+      "level": "other",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=doctor-of-psychology-in-the-field-of-educational-psychology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Doctor of Public Administration",
+      "level": "other",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=doctor-of-public-administration-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Executive Master of Business Administration",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=executive-master-of-business-administration-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Executive Master of Business Laws",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=executive-master-of-business-laws-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "other",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=juris-doctor-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Accounting",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-accounting-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Accounting Analytics",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-accounting-analytics-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Advanced Pharmacy",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-advanced-pharmacy-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Architecture (Design)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-architecture-%28design%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Architecture (UGC funded for HK Applicants)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-architecture-%28ugc-funded-for-hk-applicants%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Architecture (non-HK and International Applicants)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-architecture-%28non-hk-and-international-applicants%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Artificial Intelligence in Business",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-artificial-intelligence-in-business-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in Applied Linguistics",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-applied-linguistics-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in Creative Artificial Intelligence Film and Media",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-creative-artificial-intelligence-filmmaking-and-media-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in Teaching English to Speakers of Other Languages",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-teaching-english-to-speakers-of-other-languages-edu&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of AI, Ethics and Society",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-ai%2C-ethics-and-society-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Art History",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-art-history-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Chinese Historical Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-chinese-historical-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Chinese Language and Literature",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-chinese-language-and-literature-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Creative Communications",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-creative-communications-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of East Asian Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-east-asian-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of English Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-english-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of European Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-european-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Hong Kong Cultural Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-hong-kong-cultural-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Hong Kong History",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-hong-kong-history-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Linguistics",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-linguistics-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Literary and Cultural Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-literary-and-cultural-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Museum Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-museum-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Music Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-music-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Philosophy, Politics and Economics",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-philosophy%2C-politics-and-economics-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Arts in the field of Translation",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-the-field-of-translation-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Biomedical Innovation",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-biomedical-innovation-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Buddhist Counselling",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-buddhist-counselling-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Buddhist Studies",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-buddhist-studies-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Business Administration",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-business-administration-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Business Administration (International)",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-business-administration-%28international%29-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of China Development Studies",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-china-development-studies-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Chinese Medicine",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-chinese-medicine-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Climate Governance and Risk Management",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-climate-governance-and-risk-management-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Clinical Research and Product Development",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-clinical-research-and-product-development-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Common Law",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-common-law-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Community Health Care",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-community-health-care-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Data Science",
+      "level": "master",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-data-science-cds&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Dental Surgery in Endodontics",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-dental-surgery-in-endodontics-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Dental Surgery in Oral and Maxillofacial Surgery",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-dental-surgery-in-oral-and-maxillofacial-surgery-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Dental Surgery in Orthodontics and Dentofacial Orthopaedics",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-dental-surgery-in-orthodontics-and-dentofacial-orthopaedics-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Dental Surgery in Paediatric Dentistry",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-dental-surgery-in-paediatric-dentistry-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Dental Surgery in Periodontology",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-dental-surgery-in-periodontology-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Dental Surgery in Prosthodontics",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-dental-surgery-in-prosthodontics-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Digital Urban Management",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-digital-urban-management-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Economics",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-economics-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Education",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-education-edu&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Expressive Arts Therapy",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-expressive-arts-therapy-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Family Wealth Management",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-family-wealth-management-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Finance",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-finance-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Finance in Financial Technology",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-finance-in-financial-technology-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Fine Arts in the field of Creative Writing in English",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-fine-arts-in-the-field-of-creative-writing-in-english-arts&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Global Management",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-global-management-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Governance and Policy",
+      "level": "master",
+      "unit": "School of Governance and Policy",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-governance-and-policy-sgp&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of International and Public Affairs",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-international-and-public-affairs-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Journalism",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-journalism-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Journalism - Documentary Filmmaking Specialisation",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-arts-in-documentary-filmmaking-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Landscape Architecture",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-landscape-architecture-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Laws (General or with Specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-laws-%28general-or-with-specialisation%29-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Laws in Arbitration and Dispute Resolution",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-laws-in-arbitration-and-dispute-resolution-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Laws in Chinese Law",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-laws-in-chinese-law-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Laws in Compliance and Regulation",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-laws-in-compliance-and-regulation-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Laws in Corporate and Financial Law",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-laws-in-corporate-and-financial-law-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Laws in Human Rights",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-laws-in-human-rights-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Laws in Technology and Intellectual Property Law",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-laws-in-technology-and-intellectual-property-law-law&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Medical Sciences",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-medical-sciences-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Molecular and Diagnostic Pathology",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-molecular-and-diagnostic-pathology-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Nursing",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-nursing-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Psychological Medicine (Psychosis Studies)",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-psychological-medicine-%28psychosis-studies%29-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Public Administration",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-public-administration-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-public-health-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Research in Medicine",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-research-in-medicine-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Advanced Architectural Design (September 2026)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-advanced-architectural-design-%28sep-2026%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Artificial Intelligence",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-artificial-intelligence-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Audiology",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-audiology&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Building Artificial Intelligence",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-building-artificial-intelligence-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Business Analytics",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-business-analytics-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Community Dentistry",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-community-dentistry-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Computer Science (AI & Decentralized Technologies Stream), with Delta X Fellowship",
+      "level": "master",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-computer-science-%28ai-and-decentralized-technologies-stream%29%2C-with-delta-x-fellowship-cds&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Computer Science (General, Cyber Security, Financial Computing and Multimedia Computing Streams)",
+      "level": "master",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-computer-science-%28general%2C-cyber-security%2C-financial-computing-and-multimedia-computing-streams%29-cds&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Computer Science (General, Cyber Security, Financial Computing and Multimedia Computing Streams), with Delta X Fellowship",
+      "level": "master",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-computer-science-%28general%2C-cyber-security%2C-financial-computing-and-multimedia-computing-streams%29%2C-with-delta-x-fellowship-cds&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Conservation (Conservation Planning and Management Stream)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-conservation-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Conservation (Design for Conservation Stream)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-conservation-%28design-for-conservation-stream%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Construction Project Management",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-construction-project-management-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Dental Materials Science",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-dental-materials-science-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Digital Management of Built Assets",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-digital-management-of-built-assets-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Electronic Commerce and Internet Computing",
+      "level": "master",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-electronic-commerce-and-internet-computing-cds&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Building Services Engineering)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28building-services-engineering%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Civil Engineering) - Environmental Engineering Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28civil-engineering%29-environmental-engineering-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Civil Engineering) - General Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28civil-engineering%29-general-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Civil Engineering) - Geotechnical Engineering Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28civil-engineering%29-geotechnical-engineering-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Civil Engineering) - Structural Engineering Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28civil-engineering%29-structural-engineering-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Electrical and Electronic Engineering) - Communications Engineering Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28electrical-and-electronic-engineering%29-communications-engineering-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Electrical and Electronic Engineering) - General Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28electrical-and-electronic-engineering%29-general-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Electrical and Electronic Engineering) - Power Engineering Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28electrical-and-electronic-engineering%29-power-engineering-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Energy Engineering)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28energy-engineering%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Industrial Engineering and Logistics Management)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28industrial-engineering-and-logistics-management%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Infrastructure Engineering and Management) - Digital Infrastructure Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28infrastructure-engineering-and-management%29-digital-infrastructure-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Infrastructure Engineering and Management) - Infrastructure Project Management Stream",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28infrastructure-engineering-and-management%29-infrastructure-project-management-stream-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Innovative Design and Technology)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28innovative-design-and-technology%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Integrated Circuits and Electronic Systems)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28integrated-circuits-and-electronic-systems%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Intelligent Networks and Information Engineering)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28intelligent-networks-and-information-engineering%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Low-Altitude Technology)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28low-altitude-technology%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Materials Engineering and Advanced Manufacturing)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28materials-engineering-and-advanced-manufacturing%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Mechanical Engineering)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28mechanical-engineering%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Microelectronics Science and Technology)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28microelectronics-science-and-technology%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Robotics and Intelligent Systems)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28robotics-and-intelligent-systems%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Engineering (Sustainability Engineering)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-engineering-%28sustainability-engineering%29-engg&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Environmental Management",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-environmental-management-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Financial Technology and Data Analytics",
+      "level": "master",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-financial-technology-and-data-analytics-cds&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Geospatial Data Science",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-geospatial-data-science-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Implant Dentistry",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-implant-dentistry-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Innovation and Technology",
+      "level": "master",
+      "unit": "School of Innovation",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-innovation-and-technology&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Integrative Marine Ecology and Conservation",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-integrative-marine-ecology-and-conservation-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Library and Information Management",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-library-and-information-management-edu&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Marketing",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-marketing-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Nursing",
+      "level": "master",
+      "unit": "LKS Faculty of Medicine",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-nursing-med&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Oral and Maxillofacial Radiology & Diagnostic Imaging",
+      "level": "master",
+      "unit": "Faculty of Dentistry",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-oral-and-maxillofacial-radiology-and-diagnostic-imaging-facdent&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Real Estate",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-real-estate-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Sustainable Environmental Design",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-sustainable-environmental-design-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Technology, Design and Leadership for Learning",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-technology%2C-design-and-leadership-for-learning-edu&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Urban Analytics",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-urban-analytics-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Urban Design and Transport",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-urban-design-and-transport-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Urban Planning (Urban Planning Stream) [UGC-funded for HK Applicants]",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-urban-planning-%28for-general-applicants%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Urban Planning (Urban and Regional Planning Stream) [Self-funded for all applicants]",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-urban-planning-%28urban-and-regional-planning-stream%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in Urban Planning (For ADB-Japan Scholarship Programme applicants)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-urban-planning-%28for-adb-japan-scholarship-programme-applicants%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in the field of Applied Geosciences",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=msc-in-the-field-of-applied-geosciences-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in the field of Chemical Technologies for Health and Materials",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-the-field-of-chemical-technologies-for-health-and-materials-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in the field of Food Industry: Management and Marketing",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-the-field-of-food-industry%3A-management-and-marketing-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in the field of Food Safety and Toxicology",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-the-field-of-food-safety-and-toxicology-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Science in the field of Physics",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-the-field-of-physics-sci&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Applied Psychology",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-applied-psychology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Behavioral Health",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-behavioral-health-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Clinical Psychology",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-clinical-psychology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Counselling",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-counselling-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Criminology",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-criminology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Educational Psychology",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-educational-psychology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Gerontology",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-gerontology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Media, Culture and Creative Cities",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-media%2C-culture-and-creative-cities-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Mental Health",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-mental-health-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Nonprofit Management",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-nonprofit-management-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Population and Policy Analysis",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-population-and-policy-analysis-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Psychology",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-psychology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Social Data Analytics",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-social-data-analytics-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Social Service Management",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-social-service-management-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Sociology",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-sciences-in-the-field-of-sociology-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Sciences in the field of Sustainability Leadership and Governance",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=msocsc-sustainability-leadership-and-governance&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Social Work",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-social-work-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Statistics",
+      "level": "master",
+      "unit": "School of Computing and Data Science",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-statistics-cds&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Sustainable Accounting and Finance",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-sustainable-accounting-and-finance-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Transport Policy and Planning",
+      "level": "master",
+      "unit": "Faculty of Social Sciences",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-transport-policy-and-planning-socsc&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Urban Design (For ADB-Japan Scholarship Programme applicants)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-urban-design-%28for-adb-japan-scholarship-programme-applicants%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Urban Design (For general applicants)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-urban-design-%28for-general-applicants%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Urban Studies and Housing Management (Housing Management (Professional) Stream)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-urban-studies-and-housing-management-%28housing-management-%28professional%29-stream%29-foa&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Urban Studies and Housing Management (Urban Studies Stream)",
+      "level": "master",
+      "unit": "Faculty of Architecture",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-urban-studies-and-housing-management-foa-%28urban-studies-stream%29&mode=0",
+      "source_key": "taught-postgraduate"
+    },
+    {
+      "name": "Master of Wealth Management",
+      "level": "master",
+      "unit": "HKU Business School",
+      "languages": [],
+      "url": "https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-wealth-management-hkubs&mode=0",
+      "source_key": "taught-postgraduate"
+    }
+  ]
+}

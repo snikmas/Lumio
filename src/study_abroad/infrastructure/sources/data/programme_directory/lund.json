@@ -1,0 +1,2596 @@
+{
+  "schema_version": 1,
+  "key": "lund",
+  "sources": [
+    {
+      "key": "international-study-options",
+      "label": "Find degree programmes and courses",
+      "url": "https://www.lunduniversity.lu.se/study/find-education",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Bachelor’s and master’s studies taught in English, including the autumn 2027 intake.",
+      "audience": "international"
+    },
+    {
+      "key": "international-undergraduate",
+      "label": "Bachelor’s degree studies",
+      "url": "https://www.lunduniversity.lu.se/study/study-opportunities-lund-university/bachelors-degree-studies",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The 10 English-taught bachelor’s programmes Lund lists for eligible international students. Swedish-taught routes have separate language requirements.",
+      "audience": "international"
+    },
+    {
+      "key": "international-master-result",
+      "label": "Lund international programme search",
+      "url": "https://www.lunduniversity.lu.se/study/courses-programmes/%2A/educations/1/EducationsFilterByType-programme",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Master’s degree cards shown in 9 pages of the official international search. Consult individual course pages to confirm teaching language and the intake.",
+      "audience": "international"
+    },
+    {
+      "key": "swedish-admission",
+      "label": "Education in Swedish",
+      "url": "https://www.lunduniversity.lu.se/study/study-lund-university/study-opportunities-lund-university/education-swedish",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Lund’s foreign-qualification and language guidance for degrees taught in Swedish. Programme options are published in its Swedish catalogue and still need programme-level verification.",
+      "audience": "international"
+    },
+    {
+      "key": "doctoral",
+      "label": "Doctoral studies",
+      "url": "https://www.lunduniversity.lu.se/node/11",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "An applicant normally applies to an advertised doctoral vacancy. Degree and subject availability depend on the discipline and opening.",
+      "audience": "general"
+    },
+    {
+      "key": "swedish-programmes",
+      "label": "Selected Lund undergraduate degrees taught in Swedish",
+      "url": "https://www.lu.se/studera/valja-studier/program-och-kurser",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Three degree pages confirm instruction in Swedish. The rest of the Swedish programme directory remains to be checked.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.lunduniversity.lu.se/study/study-lund-university/study-opportunities-lund-university/education-swedish",
+        "scope": "Lund specifies general entry requirements for Swedish-taught degrees and accepts recognised foreign educational credentials. Swedish and English proficiency evidence may be required."
+      }
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "Doctoral studies",
+      "url": "https://www.lunduniversity.lu.se/node/11",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Lund usually recruits doctoral students through advertised positions. Faculties and departments set subject prerequisites and recruitment schedules.",
+      "audience": "general"
+    },
+    {
+      "key": "science-doctoral",
+      "label": "Faculty of Science doctoral subjects",
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Standing doctoral subjects and named specialisations from the Faculty of Science general syllabuses. Admission is normally through an advertised doctoral studentship. Other faculties have their own subject lists.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.lunduniversity.lu.se/node/11",
+        "scope": "Lund’s doctoral information covers applicants with equivalent prior study and international funding routes. Faculty and individual position requirements apply."
+      }
+    },
+    {
+      "key": "swedish-directory-degree-awards",
+      "label": "Lund complete Swedish catalogue degree listing",
+      "url": "https://www.lu.se/studera/kurser-program/%2A/educations/1/EducationsFilterByType-programme",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All 299 catalogue cards across 15 pages were retrieved. Directly identified Kandidatprogram (bachelor), Masterprogram and Magisterprogram (master) awards are included where their programme code is not already represented in the international catalogue. Programme languages are not inferred from the Swedish interface. Preparatory courses, two-year diplomas and professional awards without a directly verified bachelor/master classification are outside this extract; those omissions mean university-wide coverage remains partial.",
+      "audience": "general"
+    },
+    {
+      "key": "swedish-professional-entry",
+      "label": "Lund undergraduate-entry professional degrees",
+      "url": "https://www.lu.se/studera/kurser-program/%2A/educations/1/EducationsFilterByType-programme",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Professional degree cards were checked on their individual official detail pages. Entries whose summary explicitly states Nivå Grundnivå are included in the bachelor/undergraduate-entry group; several are integrated professional degrees rather than bachelor awards, as their original names indicate. This grouping does not rename the formal award. Native language is populated only when the summary explicitly states Språk Svenska. Advanced/professional entries without a directly verified summary level, preparatory courses and short diplomas remain excluded.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Biomedicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/biomedicine-bachelors-programme-MGBIM",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Development Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/development-studies-bachelor-of-science-programme-SGUTV",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Economy and Society",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/economy-and-society-bachelors-programme-EGESO",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Fine Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/fine-arts-bachelors-programme-KGFKO",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "International Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/international-business-bachelors-programme-EGIBU",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/sciences-mathematics-NGNAT-ENMA",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Music, Performance Programme in Folk and World Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/music-folk-and-world-music-bachelors-programme-KGMUS-FOV%C3%84",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Music, Individual Programme",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/music-individual-programme-bachelors-programme-KGMUS-INST",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Physical Geography and Ecosystem Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/sciences-physical-geography-and-ecosystem-science-NGNAT-INES",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.lunduniversity.lu.se/study/sciences-physics-NGNAT-ENFY",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Logistics and Supply Chain Management - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/logistics-and-supply-chain-management-masters-programme-TALSF",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Cultural Criminology - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/cultural-criminology-master-of-science-programme-SACCR",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Interpretation Diploma - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-interpretation-diploma-master-programme-KAMID",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Social Studies of Gender - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/social-studies-of-gender-master-of-science-programme-SAGEN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Virtual Reality and Augmented Reality - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/virtual-reality-and-augmented-reality-masters-programme-TAVAR",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "European Studies - Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/european-studies-master-of-arts-HAEUH",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Environmental Management and Policy - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/environmental-management-and-policy-masters-programme-XAMIS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Human Resources - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/human-resources-master-of-science-programme-SAHUR",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biotechnology - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biotechnology-masters-programme-TABIT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Master of Science Programme (One Year) in Societal Resilience and Comprehensive Defence",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/master-of-science-programme-one-year-in-societal-resilience-and-comprehensive-defence-SASTO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Visual Culture - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/visual-culture-masters-programme-HAVIC",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Religious Roots of Europe - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/religious-roots-of-europe-masters-programme-HARRE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Mathematics - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/mathematics-master-programme-NAMAT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Human Rights Studies - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/human-rights-studies-masters-programme-HAMRS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Accounting and Finance - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/accounting-and-finance-masters-programme-one-year-EAGAF",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Social Scientific Data Analysis - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/social-scientific-data-analysis-master-of-science-programme-SASSD",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Nanoscience - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/nanoscience-masters-programme-TANAV",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Bioinformatics - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/bioinformatics-master-programme-NABIN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Innovation and Societal Change - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/innovation-and-societal-change-master-of-science-programme-SAINS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Applied Cultural Analysis - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/applied-cultural-analysis-masters-programme-HATKA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "European and International Trade and Tax Law - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/european-and-international-trade-and-tax-law-masters-programme-EAEIT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Sociology of Law - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/sociology-of-law-master-of-science-programme-SASOL",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Human Geography - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/human-geography-master-of-science-programme-SASAG",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Welfare Policies and Management - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/welfare-policies-and-management-master-of-science-programme-SAWEM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Energy-efficient and Environmental Building Design - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/energy-efficient-and-environmental-building-design-masters-programme-TAEMB",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Digital Architecture and Emergent Futures - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/digital-architecture-and-emergent-futures-masters-programme-TAAEF",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Human Ecology - Culture, Power and Sustainability - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/human-ecology-culture-power-and-sustainability-master-of-science-programme-SAHUE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Wireless Communications - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/wireless-communications-masters-programme-TAWIR",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Managing People, Organisations and Change - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/managing-people-organisations-and-change-masters-programme-one-year-EAGMO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "International Human Rights Law - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/international-human-rights-law-master-programme-JAMRÄ",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Asian Studies - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/asian-studies-masters-programme-HAAST",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Architecture - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/architecture-masters-programme-TAMAR",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Entrepreneurship and Innovation - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/entrepreneurship-and-innovation-masters-programme-one-year-EAGEI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "GIS and Remote Sensing - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/gis-and-remote-sensing-master-programme-NAGIS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Politics and Society of the Contemporary Middle East - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/politics-and-society-of-the-contemporary-middle-east-master-of-science-programme-SAMSE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Pharmaceutical Technology: Discovery, Development and Production - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/pharmaceutical-technology-discovery-development-and-production-masters-programme-TALAK",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Environmental Studies and Sustainability Science - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/environmental-studies-and-sustainability-science-master-of-science-programme-SAESS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Geographical Information Science - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/geographical-information-science-masters-programme-NAGIV",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Climate Change and Society - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/climate-change-and-society-master-of-science-programme-SAKFS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Global Studies - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/global-studies-master-of-science-programme-SAGLO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Social Anthropology - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/social-anthropology-master-of-science-programme-SASAN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Production and Materials Engineering - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/production-and-materials-engineering-masters-programme-TAPRR",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Finance - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/finance-masters-programme-one-year-EAGFN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Global Development, Population and Economic Change - Master's Programme (Two Years)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/global-development-population-and-economic-change-masters-programme-two-years-EAEGD",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Media and Communication Studies - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/media-and-communication-studies-master-of-science-programme-SAMKV",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music - Composition, Arranging and Music Theory - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-composition-arranging-and-music-theory-masters-programme-KAMKA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Embedded Electronics Engineering - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/embedded-electronics-engineering-masters-programme-TAEEE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Mathematical Statistics - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/mathematical-statistics-master-programme-NAMAS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Information Systems - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/information-systems-masters-programme-one-year-EAGSY",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "European Affairs - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/european-affairs-master-of-science-programme-SAMEA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biomedicine - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biomedicine-masters-programme-VABME",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Water Resources Engineering - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/water-resources-engineering-masters-programme-TAWRE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Psychology - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/psychology-master-of-science-programme-SAMPS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Master's Programme in East and Central European Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/masters-programme-in-east-and-central-european-studies-HAECS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Economic Development and Growth - Master's Programme (Two Years)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/economic-development-and-growth-masters-programme-two-years-EAEUT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Development Studies - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/development-studies-master-of-science-programme-SADES",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Archaeology - theory and practice - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/archaeology-theory-and-practice-masters-programme-HAAAH",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Photonics - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/photonics-masters-programme-TAFOT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Astrophysics - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/astrophysics-master-programme-NAAFY",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Sustainable Urban Design - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/sustainable-urban-design-masters-programme-TASUD",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "European Economic Law - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/european-economic-law-masters-programme-JAEER",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Composition Diploma - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-composition-diploma-master-programme-KAMKD",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biology, Evolutionary Biology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biology-evolutionary-biology-master-programme-NABIO-EVBI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Sustainable Energy Engineering, Electrification - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/sustainable-energy-engineering-electrification-masters-programme-TAHET-ELFI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Jazz Improvisation - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-jazz-improvisation-master-programme-KAMUS-JAIN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Global Development, Population and Economic Change, Economic History - Master's Programme (Two Years)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/global-development-population-and-economic-change-economic-history-masters-programme-two-years-EAEGD-EKHI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Computational Science, Geoscience - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/computational-science-geoscience-master-programme-NABER-BEGE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Language and Linguistics, Swedish/Scandinavian Languages - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/language-and-linguistics-swedishscandinavian-languages-masters-programme-HASPV-SVNO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Music Drama - Répétiteur - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-music-drama-repetiteur-master-programme-KAMUS-MURE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Church Music, Organ and Keyboard - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/church-music-organ-and-keyboard-master-programme-KAKYM-ORKL",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Environmental Science, General - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/environmental-science-general-master-programme-NAMMV-ALLM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Physics, Experimental Particle and Nuclear Physics - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/physics-experimental-particle-and-nuclear-physics-master-programme-NAFYK-EXPK",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, English Literature - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-english-literature-masters-programme-HALKM-ENGE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Physics, Materials science - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/physics-materials-science-master-programme-NAFYK-MAVE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Church Music, Arrangement and Composition - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/church-music-arrangement-and-composition-master-programme-KAKYM-ARKO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "International Marketing & Brand Management, International Consumer Trends, Brands and Innovation - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/international-marketing-brand-management-international-consumer-trends-brands-and-innovation-masters-programme-one-year-EAGIB-INCT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Molecular Biology, Molecular Genetics and Biotechnology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/molecular-biology-molecular-genetics-and-biotechnology-master-programme-NAMOB-MGBI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "International Marketing & Brand Management, Strategies for Brands and International Markets - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/international-marketing-brand-management-strategies-for-brands-and-international-markets-masters-programme-one-year-EAGIB-STRA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Applied Computational Science, Earth and Environmental Science - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/applied-computational-science-earth-and-environmental-science-master-programme-NATBV-TBMG",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, General Literature - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-general-literature-masters-programme-HALKM-LITV",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Chemistry, Biochemistry - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/chemistry-biochemistry-master-programme-NAKEM-BIKE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Vocal and Drama Studies - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-vocal-and-drama-studies-master-programme-KAMUS-MUSÅ",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Physics, Theoretical Physics - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/physics-theoretical-physics-master-programme-NAFYK-TEFY",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Composition - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-composition-master-programme-KAMUS-KOMP",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Molecular Biology, Microbiology and Biotechnology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/molecular-biology-microbiology-and-biotechnology-master-programme-NAMOB-MIBT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Molecular Biology, Immunology and Infection Biology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/molecular-biology-immunology-and-infection-biology-master-programme-NAMOB-IMIN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Chemistry, Synthetic and Analytical Chemistry - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/chemistry-synthetic-and-analytical-chemistry-master-programme-NAKEM-SAKE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, Yiddish Literature - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-yiddish-literature-masters-programme-HALKM-JIDD",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, Spanish Literature - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-spanish-literature-masters-programme-HALKM-SPAN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "European and International Trade and Tax Law, European and International Tax Law - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/european-and-international-trade-and-tax-law-european-and-international-tax-law-masters-programme-EAEIT-TAXL",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Service Management, Supply Chain Management - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/service-management-supply-chain-management-master-of-science-programme-SASMA-SUCM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Vocal Studies - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-vocal-studies-master-programme-KAMUS-SÅNG",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Symphony Orchestra Instrument - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-symphony-orchestra-instrument-master-programme-KAMUS-SYMF",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, Russian Literature - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-russian-literature-masters-programme-HALKM-RYSK",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Physics, Quantum Science and Technology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/physics-quantum-science-and-technology-master-programme-NAFYK-KVAN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Physics, General - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/physics-general-master-programme-NAFYK-ALLM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Language and Linguistics, Cognitive Semiotics - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/language-and-linguistics-cognitive-semiotics-masters-programme-HASPV-KOSE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, Scandinavian Studies - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-scandinavian-studies-masters-programme-HALKM-SKAN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, Children's and Adolescent Literature - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-childrens-and-adolescent-literature-masters-programme-HALKM-BARN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Composition - Scoring for Film and Media - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-composition-scoring-for-film-and-media-master-programme-KAMUS-KOFM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Piano - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-piano-master-programme-KAMUS-PIAN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Language and Linguistics, English - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/language-and-linguistics-english-masters-programme-HASPV-ENGE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Physics, X-ray and Neutron Science - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/physics-x-ray-and-neutron-science-master-programme-NAFYK-XRAY",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biology, Animal Ecology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biology-animal-ecology-master-programme-NABIO-EKZO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Computational Science, Physics - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/computational-science-physics-master-programme-NABER-BEFY",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Physical Geography and Ecosystem Science, General - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/physical-geography-and-ecosystem-science-general-master-programme-NANEV-INES",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Computational Science, Scientific Computing - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/computational-science-scientific-computing-master-programme-NABER-BEMA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Language and Linguistics, Linguistics - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/language-and-linguistics-linguistics-masters-programme-HASPV-LING",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Chemistry, Physical Chemistry - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/chemistry-physical-chemistry-master-programme-NAKEM-FYKE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biology, General - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biology-general-master-programme-NABIO-ALLM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Service Management, Tourism - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/service-management-tourism-master-of-science-programme-SASMA-TURI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Harpsichord - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-harpsichord-master-programme-KAMUS-CEMB",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Literature - Culture - Media, German Literature - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/literature-culture-media-german-literature-masters-programme-HALKM-TYSK",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Language and Linguistics, Modern Languages - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/language-and-linguistics-modern-languages-masters-programme-HASPV-MODE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biology, Conservation Biology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biology-conservation-biology-master-programme-NABIO-EKNA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Applied Computational Science, Biology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/applied-computational-science-biology-master-programme-NATBV-TBBO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Language and Linguistics, Classical Languages - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/language-and-linguistics-classical-languages-masters-programme-HASPV-KLAS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biology, Aquatic Ecology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biology-aquatic-ecology-master-programme-NABIO-EKLI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Service Management, Culture and Creativity Management - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/service-management-culture-and-creativity-management-master-of-science-programme-SASMA-CACM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Language and Linguistics, Swedish as a Second Language - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/language-and-linguistics-swedish-as-a-second-language-masters-programme-HASPV-SVAN",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Computational Science, Life Sciences - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/computational-science-life-sciences-master-programme-NABER-BELI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Molecular Biology, General - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/molecular-biology-general-master-programme-NAMOB-ALLM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "European and International Trade and Tax Law, European and International Trade Law - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/european-and-international-trade-and-tax-law-european-and-international-trade-law-masters-programme-EAEIT-TRAD",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Service Management, Retailing and Consumption - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/service-management-retailing-and-consumption-master-of-science-programme-SASMA-RECO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Sustainable Energy Engineering, Energy Systems - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/sustainable-energy-engineering-energy-systems-masters-programme-TAHET-ENSY",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Global Development, Population and Economic Change, Economic Development - Master's Programme (Two Years)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/global-development-population-and-economic-change-economic-development-masters-programme-two-years-EAEGD-EKUT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Accounting and Finance, Corporate Finance - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/accounting-and-finance-corporate-finance-masters-programme-one-year-EAGAF-COFI",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Guitar - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-guitar-master-programme-KAMUS-GITA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Music, Recorder - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/music-recorder-master-programme-KAMUS-BLFL",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Applied Computational Science, Chemistry - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/applied-computational-science-chemistry-master-programme-NATBV-TAKM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Service Management, Sustainable Service Management - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/service-management-sustainable-service-management-master-of-science-programme-SASMA-SASM",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Accounting and Finance, Accounting and Management Control - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/accounting-and-finance-accounting-and-management-control-masters-programme-one-year-EAGAF-AMAC",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Global Development, Population and Economic Change, Population Studies - Master's Programme (Two Years)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/global-development-population-and-economic-change-population-studies-masters-programme-two-years-EAEGD-EKBE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Data Analytics and Business Economics - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/data-analytics-and-business-economics-masters-programme-EAGDA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Disaster Risk Management and Climate Change Adaptation - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/disaster-risk-management-and-climate-change-adaptation-masters-programme-TAKAK",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "International Development and Management - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/international-development-and-management-master-of-science-programme-SAMDE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Performing Arts as Critical Practice - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/performing-arts-as-critical-practice-master-programme-KASKP",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Management - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/management-masters-programme-one-year-EAGMA",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Fine Arts - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/fine-arts-master-programme-KAFKO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Economics - Master's Programme (Two Years)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/economics-masters-programme-two-years-EAECO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Strategic Communication - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/strategic-communication-master-of-science-programme-SASKO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "International Marketing & Brand Management - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/international-marketing-brand-management-masters-programme-one-year-EAGIB",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Geology - Master Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/geology-master-programme-NAGEL",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "International Strategic Management - Master's Programme (One Year)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/international-strategic-management-masters-programme-one-year-EAGIS",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Biomedical Engineering - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/biomedical-engineering-masters-programme-TABMT",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Public Health - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/public-health-masters-programme-VAPHE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Industrial Design - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/industrial-design-masters-programme-TAIDE",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Machine Learning, Systems and Control - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/machine-learning-systems-and-control-masters-programme-TAMSR",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Food Technology and Nutrition - Master's Programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/food-technology-and-nutrition-masters-programme-TALIV",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Sociology - Master of Science programme",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lunduniversity.lu.se/study/sociology-master-of-science-programme-SASCO",
+      "source_key": "international-master-result"
+    },
+    {
+      "name": "Ekonomie kandidatprogram",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/ekonomie-kandidatprogram-EGEKO?LU=80415",
+      "source_key": "swedish-programmes"
+    },
+    {
+      "name": "Praktisk filosofi, politik och ekonomi - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/praktisk-filosofi-politik-och-ekonomi-kandidatprogram-HGPPE?LU=80805",
+      "source_key": "swedish-programmes"
+    },
+    {
+      "name": "Politices kandidatprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/politices-kandidatprogrammet-SGPOL?LU=80407",
+      "source_key": "swedish-programmes"
+    },
+    {
+      "name": "Mathematical Statistics",
+      "level": "phd",
+      "unit": "Centre for Mathematical Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Mathematics",
+      "level": "phd",
+      "unit": "Centre for Mathematical Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Numerical Analysis",
+      "level": "phd",
+      "unit": "Centre for Mathematical Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Biology",
+      "level": "phd",
+      "unit": "Department of Biology",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Analytical Chemistry",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Biochemistry",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Chemical Physics",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Computational Chemistry",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Inorganic Chemistry",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Molecular Biophysics",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Organic Chemistry",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Physical Chemistry",
+      "level": "phd",
+      "unit": "Department of Chemistry",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Computational Science",
+      "level": "phd",
+      "unit": "Department of Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Environmental Science",
+      "level": "phd",
+      "unit": "Department of Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Geobiosphere Science with specialisation in Geographical Information Science",
+      "level": "phd",
+      "unit": "Department of Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Geobiosphere Science with specialisation in Lithosphere and Palaeobiosphere Sciences",
+      "level": "phd",
+      "unit": "Department of Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Geobiosphere Science with specialisation in Physical Geography and Ecosystem Science",
+      "level": "phd",
+      "unit": "Department of Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Geobiosphere Science with specialisation in Quaternary Geology",
+      "level": "phd",
+      "unit": "Department of Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Theoretical Physics with specialisation in Computational Biology",
+      "level": "phd",
+      "unit": "Department of Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Astronomy and Astrophysics",
+      "level": "phd",
+      "unit": "Department of Physics",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Physics",
+      "level": "phd",
+      "unit": "Department of Physics",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Theoretical Physics with specialisation in Theoretical Physics",
+      "level": "phd",
+      "unit": "Department of Physics",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Medical Radiation Physics",
+      "level": "phd",
+      "unit": "Medical Radiation Physics",
+      "languages": [],
+      "url": "https://www.science.lu.se/education/programmes-and-courses/doctoral-studies",
+      "source_key": "science-doctoral"
+    },
+    {
+      "name": "Socialantropologi - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/socialantropologi-kandidatprogram-SGSAN",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Samhällsplanering - urban och regional utveckling - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/samhallsplanering-urban-och-regional-utveckling-kandidatprogram-SGSPP",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt kandidatprogram i kyrkomusik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-kandidatprogram-i-kyrkomusik-KGKYM",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Historiska studier, Historia - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/historiska-studier-historia-masterprogram-HAHII-HIST",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Service management, Retail - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/service-management-retail-kandidatprogram-SGSEM-RETA",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Modevetenskap, Antagning till senare del, termin 2 - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/modevetenskap-antagning-till-senare-del-termin-2-kandidatprogram-HGMOV-SEDE",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Biologi",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-biologi-NGNAT-BIOL",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt kandidatprogram i musik, Arrangering/komposition klassisk inriktning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-kandidatprogram-i-musik-arrangeringkomposition-klassisk-inriktning-KGMUS-ARKK",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt masterprogram i musik, Musikdramatik - sång",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-masterprogram-i-musik-musikdramatik-sang-KAMUS-MUSÅ",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Historiska studier, Idé och lärdomshistoria - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/historiska-studier-ide-och-lardomshistoria-masterprogram-HAHII-ILHI",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt masterprogram i musik, Sång",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-masterprogram-i-musik-sang-KAMUS-SÅNG",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Service management, Hälsa - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/service-management-halsa-kandidatprogram-SGSEM-HEAL",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Molekylärbiologi",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-molekylarbiologi-NGNAT-MOBI",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt kandidatprogram i musik, Folk- och världsmusik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-kandidatprogram-i-musik-folk-och-varldsmusik-KGMUS-FOVÄ",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Språkkonsultprogrammet, Antagning till senare del, termin 3",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/sprakkonsultprogrammet-antagning-till-senare-del-termin-3-HGSPK-SED3",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "European Affairs, Offentlig förvaltning - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/european-affairs-offentlig-forvaltning-masterprogram-SAMEA-PUAD",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt kandidatprogram i musik, Sång",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-kandidatprogram-i-musik-sang-KGMUS-SÅNG",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Teoretisk fysik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-teoretisk-fysik-NGNAT-TEOF",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Kemi",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-kemi-NGNAT-KEMI",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Miljövetenskap",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-miljovetenskap-NGNAT-MIVE",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Astronomi och astrofysik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-astronomi-och-astrofysik-NGNAT-ASTR",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Geologi",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-geologi-NGNAT-GEOB",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Naturvetenskapligt kandidatprogram, Kemi/Molekylärbiologi",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/naturvetenskapligt-kandidatprogram-kemimolekylarbiologi-NGNAT-KEMO",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Service management, Turism och hotell - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/service-management-turism-och-hotell-kandidatprogram-SGSEM-TOHO",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Teoretisk filosofi: Kritisk utredare - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/teoretisk-filosofi-kritisk-utredare-kandidatprogram-HGKKU",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Litteraturvetenskap - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/litteraturvetenskap-kandidatprogram-HGLIT",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Ekonomie kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/ekonomie-kandidatprogram-EGEKO",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Europastudier med humanistisk profil - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/europastudier-med-humanistisk-profil-kandidatprogram-HGEUH",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Miljö- och hälsoskydd - Magisterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/miljo-och-halsoskydd-magisterprogram-NAMMH",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Systemvetenskapligt kandidatprogram - design av informationssystem",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/systemvetenskapligt-kandidatprogram-design-av-informationssystem-EGSYS",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Religionsvetenskap och teologi - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/religionsvetenskap-och-teologi-masterprogram-RARVT",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Digitala kulturer - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/digitala-kulturer-kandidatprogram-HGDIK",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Miljö- och hälsoskydd - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/miljo-och-halsoskydd-masterprogram-NAMIH",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Logistics service management - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/logistics-service-management-kandidatprogram-SGLOM",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Engelska - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/engelska-kandidatprogram-HGENG",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Kriminologi - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/kriminologi-kandidatprogram-SGKRI",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Human Resources - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/human-resources-kandidatprogram-SGHUR",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Arkivvetenskap, biblioteks- och informationsvetenskap respektive museologi (ABM) - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/arkivvetenskap-biblioteks-och-informationsvetenskap-respektive-museologi-abm-masterprogram-HAABM",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Sociologi - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/sociologi-kandidatprogram-SGSCO",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Freds- och konfliktvetenskap - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/freds-och-konfliktvetenskap-kandidatprogram-SGFKO",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Mänskliga rättigheter - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/manskliga-rattigheter-masterprogram-JAMRÄ",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Tillämpad klimatstrategi - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/tillampad-klimatstrategi-masterprogram-NATKL",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Mänskliga rättigheter - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/manskliga-rattigheter-kandidatprogram-RGMRS",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Statsvetenskap - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/statsvetenskap-masterprogram-SASTV",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Journalistik - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/journalistik-kandidatprogram-SGJOL",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Språkkonsultprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/sprakkonsultprogrammet-HGSPK",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Religionsvetenskap och teologi - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/religionsvetenskap-och-teologi-kandidatprogram-RGRVT",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Livsmedelsteknik - Kandidatutbildning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/livsmedelsteknik-kandidatutbildning-TGLMT",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Strategisk kommunikation - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/strategisk-kommunikation-kandidatprogram-SGSKO",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt kandidatprogram i dramatiskt skrivande",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-kandidatprogram-i-dramatiskt-skrivande-KGDSK",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Modevetenskap - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/modevetenskap-kandidatprogram-HGMOV",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konsthistoria och visuella studier - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konsthistoria-och-visuella-studier-kandidatprogram-HGKOV",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Kognitionsvetenskap - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/kognitionsvetenskap-masterprogram-HAKOG",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Totalförsvar och civil beredskap - Magisterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/totalforsvar-och-civil-beredskap-magisterprogram-SATCB",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Genusvetenskap - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/genusvetenskap-kandidatprogram-SGGNV",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Beteendevetenskap - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/beteendevetenskap-kandidatprogram-SGBVP",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Historia - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/historia-kandidatprogram-HGHIS",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Japanska - Kandidatprogram",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/japanska-kandidatprogram-HGJAP",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Industridesign - Kandidatutbildning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/industridesign-kandidatutbildning-TGIND",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Socialt arbete - Masterprogram",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/socialt-arbete-masterprogram-SASOA",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt kandidatprogram i skådespeleri",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-kandidatprogram-i-skadespeleri-KGSKS",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Konstnärligt kandidatprogram i musik, Arrangering/komposition jazzinriktning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lu.se/studera/konstnarligt-kandidatprogram-i-musik-arrangeringkomposition-jazzinriktning-KGMUS-ARKJ",
+      "source_key": "swedish-directory-degree-awards"
+    },
+    {
+      "name": "Juristprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/juristprogrammet-JAJUS",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i industriell ekonomi",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-industriell-ekonomi-TAINE",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i bioteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-bioteknik-TABTE",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning i musik med inriktning mot gymnasieskolan, Instrumental ensemble, Singer-songwriter",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-i-musik-med-inriktning-mot-gymnasieskolan-instrumental-ensemble-singer-songwriter-LAMGY-SISO",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning i musik med inriktning mot gymnasieskolan, Instrumental ensemble, rock",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-i-musik-med-inriktning-mot-gymnasieskolan-instrumental-ensemble-rock-LAMGY-ROCK",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning med inriktning mot gymnasieskolan, Ingång svenska som andraspråk",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-med-inriktning-mot-gymnasieskolan-ingang-svenska-som-andrasprak-LAÄGN-INSA",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Kompletterande pedagogisk utbildning (grundnivå), Inriktning mot gymnasieskolan, ett ämne",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/kompletterande-pedagogisk-utbildning-grundniva-inriktning-mot-gymnasieskolan-ett-amne-LGKPD-1ÄGY",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning med inriktning mot gymnasieskolan, Ingång matematik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-med-inriktning-mot-gymnasieskolan-ingang-matematik-LAÄGN-INMT",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Kompletterande pedagogisk utbildning, Inriktning mot gymnasieskolan, två ämnen",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/kompletterande-pedagogisk-utbildning-inriktning-mot-gymnasieskolan-tva-amnen-LAKPE-2ÄGY",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Kompletterande pedagogisk utbildning (grundnivå), Inriktning mot årskurs 7-9, ett ämne",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/kompletterande-pedagogisk-utbildning-grundniva-inriktning-mot-arskurs-7-9-ett-amne-LGKPD-1Ä79",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning med inriktning mot gymnasieskolan, Ingång engelska",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-med-inriktning-mot-gymnasieskolan-ingang-engelska-LAÄGN-INEN",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Kompletterande pedagogisk utbildning, Inriktning mot årskurs 7-9, 2 ämnen",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/kompletterande-pedagogisk-utbildning-inriktning-mot-arskurs-7-9-2-amnen-LAKPE-2N79",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning i musik med inriktning mot gymnasieskolan, Instrumental ensemble, jazz",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-i-musik-med-inriktning-mot-gymnasieskolan-instrumental-ensemble-jazz-LAMGY-JAZZ",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning i musik med inriktning mot gymnasieskolan, Instrumental ensemble, Sång - genrebredd",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-i-musik-med-inriktning-mot-gymnasieskolan-instrumental-ensemble-sang-genrebredd-LAMGY-SÅGB",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Ämneslärarutbildning med inriktning mot gymnasieskolan, Ingång svenska",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/amneslararutbildning-med-inriktning-mot-gymnasieskolan-ingang-svenska-LAÄGN-INSV",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i kemiteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-kemiteknik-TAKEM",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Högskoleingenjörsutbildning i byggteknik - infrastruktur",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/hogskoleingenjorsutbildning-i-byggteknik-infrastruktur-TGBYT",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Högskoleingenjörsutbildning i byggteknik med arkitektur",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/hogskoleingenjorsutbildning-i-byggteknik-med-arkitektur-TGBYA",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Audionomprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/audionomprogrammet-VGAUD",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i datateknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-datateknik-TADAT",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Arbetsterapeutprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/arbetsterapeutprogrammet-VGATP",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i maskinteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-maskinteknik-TAMAS",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Fysioterapeutprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/fysioterapeutprogrammet-VGFYT",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i riskhantering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-riskhantering-TARIH",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Högskoleingenjörsutbildning i datateknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/hogskoleingenjorsutbildning-i-datateknik-TGDAT",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Logopedprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/logopedprogrammet-VALGP",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i medicin och teknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-medicin-och-teknik-TAMTE",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i brandteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-brandteknik-TABRA",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i ekosystemteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-ekosystemteknik-TAEKO",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Röntgensjuksköterskeprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/rontgensjukskoterskeprogrammet-VGRRS",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Sjukhusfysikerutbildning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/sjukhusfysikerutbildning-NASJF",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i informations- och kommunikationsteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-informations-och-kommunikationsteknik-TADIC",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i teknisk matematik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-teknisk-matematik-TATPI",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Läkarprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/lakarprogrammet-MALÄB",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i väg- och vattenbyggnad",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-vag-och-vattenbyggnad-TAVOV",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Socionomprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/socionomprogrammet-SGSOC",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i maskinteknik - teknisk design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-maskinteknik-teknisk-design-TAMAD",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i lantmäteri",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-lantmateri-TALAN",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Sjuksköterskeprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/sjukskoterskeprogrammet-VGSJU",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Psykologprogrammet",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/psykologprogrammet-SAPSP",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i teknisk fysik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-teknisk-fysik-TATFY",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Arkitektutbildning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/arkitektutbildning-TAARK",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Högskoleingenjörsutbildning i elektroteknik med automationsteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/hogskoleingenjorsutbildning-i-elektroteknik-med-automationsteknik-TGELT",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i teknisk nanovetenskap",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-teknisk-nanovetenskap-TATNA",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Trafikflygare i kommersiell luftfart med MPL-certifikat",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/trafikflygare-i-kommersiell-luftfart-med-mpl-certifikat-TGTF1",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Kompletterande pedagogisk utbildning, inriktning musik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/kompletterande-pedagogisk-utbildning-inriktning-musik-KGKPU",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i risk, säkerhet och krishantering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-risk-sakerhet-och-krishantering-TARSK",
+      "source_key": "swedish-professional-entry"
+    },
+    {
+      "name": "Civilingenjörsutbildning i elektroteknik",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.lu.se/studera/civilingenjorsutbildning-i-elektroteknik-TAELT",
+      "source_key": "swedish-professional-entry"
+    }
+  ]
+}

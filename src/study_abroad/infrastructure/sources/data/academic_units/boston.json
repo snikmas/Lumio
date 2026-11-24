@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "key": "boston",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Schools & Colleges » Academics | Boston University",
+      "url": "https://www.bu.edu/academics/schools-colleges/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "About Our Schools & Colleges | Admissions",
+      "url": "https://www.bu.edu/admissions/why-bu/academics/schools-and-colleges/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Departments » Academics | Boston University",
+      "url": "https://www.bu.edu/academics/cas/departments/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "cas-divisions",
+      "label": "Arts & Sciences divisional research connections",
+      "url": "https://www.bu.edu/cas/discovery/research/research-administration-strategy/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "College of Arts & Sciences names its four divisions."
+    }
+  ],
+  "units": [
+    {
+      "name": "Arvind & Chandan Nandlal Kilachand Honors College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Chobanian & Avedisian School of Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Arts & Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Communication",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Mass Communication, Advertising & Public Relations",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Communication"
+    },
+    {
+      "name": "Journalism",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Communication"
+    },
+    {
+      "name": "Film & Television",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Communication"
+    },
+    {
+      "name": "College of Engineering",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Fine Arts",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Fine Arts"
+    },
+    {
+      "name": "Theatre",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Fine Arts"
+    },
+    {
+      "name": "Visual Arts",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Fine Arts"
+    },
+    {
+      "name": "College of General Studies",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Computing & Data Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Frederick S. Pardee School of Global Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Graduate Medical Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Arts & Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Henry M. Goldman School of Dental Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Metropolitan College & Extended Education",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Questrom School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sargent College of Health & Rehabilitation Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Health Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Sargent College of Health & Rehabilitation Sciences"
+    },
+    {
+      "name": "Occupational Therapy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Sargent College of Health & Rehabilitation Sciences"
+    },
+    {
+      "name": "Physical Therapy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Sargent College of Health & Rehabilitation Sciences"
+    },
+    {
+      "name": "Speech, Language & Hearing Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Sargent College of Health & Rehabilitation Sciences"
+    },
+    {
+      "name": "School of Hospitality Administration",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Social Work",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Theology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Wheelock College of Education & Human Development",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Division of Military Education",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Humanities",
+      "kind": "division",
+      "url": null,
+      "source_key": "cas-divisions",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Natural Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "cas-divisions",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Social Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "cas-divisions",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Mathematical & Computational Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "cas-divisions",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "International Studies",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Frederick S. Pardee School of Global Studies"
+    },
+    {
+      "name": "Regional Studies",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "Frederick S. Pardee School of Global Studies"
+    },
+    {
+      "name": "Anthropology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Astronomy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Chemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Classical Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Computer Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Earth & Environment",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Elie Wiesel Center for Jewish Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "English",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "History of Art & Architecture",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Linguistics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Mathematics & Statistics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Political Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Psychological & Brain Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Religion",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Romance Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "Sociology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    },
+    {
+      "name": "World Languages & Literatures",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "College of Arts & Sciences"
+    }
+  ]
+}

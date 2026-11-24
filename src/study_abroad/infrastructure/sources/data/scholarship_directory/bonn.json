@@ -1,0 +1,213 @@
+{
+  "university_id": "bonn",
+  "sources": [
+    {
+      "url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships",
+      "coverage": "partial",
+      "note": "All concrete named internal support schemes in central scholarship overview plus explicitly described Aufstiegsstipendium. Thirteen funding foundations and DAAD/database links are resource providers, not counted as scholarships. Departmental/research awards remain unenumerated."
+    },
+    {
+      "url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students",
+      "coverage": "partial",
+      "note": "Official international-student funding page names STIBET scholarship types and NRWege support. Excluded the expired 2024 Palestinian bridge-funding call and generic database links. Source retains prior-year calls, so current availability must be checked."
+    },
+    {
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding",
+      "coverage": "complete",
+      "note": "Read all published intramural doctoral funding cards. Retained concrete grant/scholarship/support funding lines described as financial support; excluded generic guides, joint PhD programme labels and already-covered Pathways umbrella."
+    },
+    {
+      "url": "https://www.medfak.uni-bonn.de/en/research/research-funding/bonfor/funding-tools/scimed-promotionststipendium-4",
+      "coverage": "partial",
+      "note": "Medical Faculty page verifies SciMed doctoral scholarship and a separately named Danielewski Foundation Fund scholarship for diabetes-related research. No salaried research positions included."
+    },
+    {
+      "url": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-a-scholarship",
+      "coverage": "partial",
+      "note": "Official joint Bonn-Cologne graduate school page explicitly verifies the MSc scholarship programme and current application process."
+    },
+    {
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards",
+      "coverage": "partial",
+      "note": "Read complete public external-funding overview. Retained explicitly named scholarships/grants rather than foundations/providers/databases. Includes outgoing research and external doctoral-study options; being listed here does not establish that a grant funds enrolment at Bonn or that applications are open."
+    },
+    {
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "coverage": "partial",
+      "note": "Read complete public external-funding overview. Retained explicitly named scholarships/grants rather than foundations/providers/databases. Includes outgoing research and external doctoral-study options; being listed here does not establish that a grant funds enrolment at Bonn or that applications are open."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Alfred Toepfer Natural Heritage Scholarships",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards"
+    },
+    {
+      "title": "Aufstiegsstipendium",
+      "url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    },
+    {
+      "title": "Carl-Duisberg-Stipendien",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards"
+    },
+    {
+      "title": "Center for Chinese Studies Research Grant",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Danielewski Foundation Fund doctoral scholarship",
+      "url": "https://www.medfak.uni-bonn.de/en/research/research-funding/bonfor/funding-tools/scimed-promotionststipendium-4",
+      "source_url": "https://www.medfak.uni-bonn.de/en/research/research-funding/bonfor/funding-tools/scimed-promotionststipendium-4"
+    },
+    {
+      "title": "Degree Completion Scholarship",
+      "url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students",
+      "source_url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students"
+    },
+    {
+      "title": "Deutschlandstipendium scholarship",
+      "url": "https://www.uni-bonn.de/de/studium/beratung-und-service/finanzierung-und-foerderung/deutschlandstipendium/deutschlandstipendium",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    },
+    {
+      "title": "Doctoral Workshops with International Speakers in Bonn",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/funding-workshops-doctoral-students",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding"
+    },
+    {
+      "title": "Equal opportunity scholarship",
+      "url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students",
+      "source_url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students"
+    },
+    {
+      "title": "Evonik Scholarships",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Fulbright Scholarships",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Gerald D. Feldman Travel Grants",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards"
+    },
+    {
+      "title": "Hardiman PhD Scholarships",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Immanuel-Kant-Scholarship",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Invitation of International Second Supervisor",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/international-secondary-supervisor",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding"
+    },
+    {
+      "title": "Kind-Philipp-Reisestipendien",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards"
+    },
+    {
+      "title": "Lieselotte and Dr. Karl Otto Winkler PhD Scholarships",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Ließem scholarship",
+      "url": "https://www.stiftung.uni-bonn.de/de/liessem-stipendium",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    },
+    {
+      "title": "M. Sc. Scholarship Program Universities of Bonn and Cologne",
+      "url": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-a-scholarship",
+      "source_url": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-a-scholarship"
+    },
+    {
+      "title": "Otto Bayer Scholarship",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards"
+    },
+    {
+      "title": "Participation in International Conferences",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/participation-international-conferences",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding"
+    },
+    {
+      "title": "Pathways to Research program",
+      "url": "https://www.chancengerechtigkeit.uni-bonn.de/en/support-programs/pathways-to-research-program/pathways-to-research-program?set_language=en",
+      "source_url": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/scholarships"
+    },
+    {
+      "title": "Rhodes Scholarships",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Santander International Exchange Grants",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/santander-exchange-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding"
+    },
+    {
+      "title": "Scholarship recognizing exceptional voluntary work or community engagement",
+      "url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students",
+      "source_url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students"
+    },
+    {
+      "title": "Scholarships for students with a refugee background (NRWege ins Studium)",
+      "url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students",
+      "source_url": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students"
+    },
+    {
+      "title": "SciMed-Doctoral Scholarship",
+      "url": "https://www.medfak.uni-bonn.de/en/research/research-funding/bonfor/funding-tools/scimed-promotionststipendium-4",
+      "source_url": "https://www.medfak.uni-bonn.de/en/research/research-funding/bonfor/funding-tools/scimed-promotionststipendium-4"
+    },
+    {
+      "title": "Short-Term Mobility within Erasmus+",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/shot-term-mobility",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding"
+    },
+    {
+      "title": "Short-Term Support for Parents in the Finishing or Qualification Phases of their (Doctoral) Degree Program",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/shot-term-support",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding"
+    },
+    {
+      "title": "Singapore International Graduate Award",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Werner Schwarze Scholarship",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "Wolfgang Gentner Scholarships",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-subsidies-awards"
+    },
+    {
+      "title": "Zeit-Stiftung: Trajectories of Change Scholarship",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/external-doctoral-grants"
+    },
+    {
+      "title": "“Get finished” Scholarship for Doctoral Students",
+      "url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/get-finished-global-south",
+      "source_url": "https://www.uni-bonn.de/en/research-and-teaching/ecrs/during-your-doctorate/support/intramural-funding"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

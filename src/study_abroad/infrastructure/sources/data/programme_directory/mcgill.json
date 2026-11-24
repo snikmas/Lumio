@@ -1,0 +1,4536 @@
+{
+  "schema_version": 1,
+  "key": "mcgill",
+  "sources": [
+    {
+      "key": "graduate-table",
+      "label": "McGill Graduate Course Catalogue 2026–2027, Graduate Studies at a Glance",
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=46",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Master’s, PhD and other graduate degree entries in the faculty-and-unit summary table. The calendar’s other chapters contain more specific tracks, options and requirements. Certificates, diplomas, postdoctoral entries and joint law or medical pathways requiring separate eligibility review are outside this snapshot.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.mcgill.ca/gradapplicants/how-apply",
+        "scope": "McGill’s minimum graduate admission requirements apply to applicants regardless of country. Programmes may have additional and degree-specific requirements."
+      }
+    },
+    {
+      "key": "graduate-search",
+      "label": "Graduate Programs by Faculty",
+      "url": "https://www.mcgill.ca/gradapplicants/programs",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "McGill’s official searchable graduate programme list grouped by faculty.",
+      "audience": "general"
+    },
+    {
+      "key": "undergraduate",
+      "label": "Find an Undergraduate Program",
+      "url": "https://www.mcgill.ca/undergraduate-admissions/programs",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "McGill’s searchable programme catalogue includes undergraduate degree paths, majors and minors.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.mcgill.ca/undergraduate-admissions/international-students",
+        "scope": "McGill’s official international undergraduate admissions page links to the programme search and explains the international application process."
+      }
+    },
+    {
+      "key": "mcgill-undergraduate-calendar",
+      "label": "McGill Undergraduate and Professional Course Catalogue 2026–2027",
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Bachelor’s degree pathways identified by degree in the 2026–2027 calendar and attributed to its faculty or school chapter. Majors, options, specializations and honours routes follow the calendar. Non-degree, restricted Indigenous teacher-education, and separately regulated professional entry programmes are outside this snapshot. The BNI route restricted to holders of a Quebec nursing diploma is also excluded.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.mcgill.ca/undergraduate-admissions/international-students",
+        "scope": "McGill’s international undergraduate admissions guidance directs prospective international applicants to its programme search and application steps."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Desautels Faculty of Management (E.M.B.A.)",
+      "level": "master",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=345",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Desautels Faculty of Management (M.B.A.)",
+      "level": "master",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=345",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Desautels Faculty of Management (M.B.A./Japan)",
+      "level": "master",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=345",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Desautels Faculty of Management (M.M.)",
+      "level": "master",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=345",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Desautels Faculty of Management (Ph.D.)",
+      "level": "phd",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=345",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Agricultural Economics (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=86",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Animal Science (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=87",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Animal Science (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=87",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Animal Science (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=87",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Bioresource Engineering (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=91",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Bioresource Engineering (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=91",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Bioresource Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=91",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biotechnology (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=98",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Food Science and Agricultural Chemistry (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=100",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Food Science and Agricultural Chemistry (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=100",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Human Nutrition (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=103",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Human Nutrition (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=103",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Human Nutrition (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=103",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Natural Resource Sciences (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=108",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Natural Resource Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=108",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Parasitology (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=113",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Parasitology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=113",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Plant Science (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=115",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Plant Science (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=115",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Plant Science (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=115",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Anthropology (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=122",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Anthropology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=122",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Art History (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=126",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Art History (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=126",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Communication Studies (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=130",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Communication Studies (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=130",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "East Asian Studies (M.A. (Ad Hoc))",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=133",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "East Asian Studies (Ph.D. (Ad Hoc))",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=133",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Economics (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=134",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Economics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=134",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "English (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=138",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "English (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=138",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "French Language and Literature (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=140",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "French Language and Literature (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=140",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Geography (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=144",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Geography (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=144",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "History and Classical Studies (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=149",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "History and Classical Studies (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=149",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Information Studies (M.I.St.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=154",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Information Studies (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=154",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Islamic Studies (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=162",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Islamic Studies (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=162",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Jewish Studies (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=166",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Jewish Studies (Ph.D. (Ad Hoc))",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=166",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Languages, Literatures, and Cultures (M.A. (Ad Hoc))",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=168",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Languages, Literatures, and Cultures (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=168",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Languages, Literatures, and Cultures (Ph.D. (Ad Hoc))",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=168",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Languages, Literatures, and Cultures (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=168",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Linguistics (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=175",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Linguistics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=175",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mathematics and Statistics (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=178",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mathematics and Statistics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=178",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Philosophy (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=180",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Philosophy (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=180",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Political Science (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=186",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Political Science (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=186",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Psychology (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=194",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Psychology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=194",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Public Policy (M.P.P.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=198",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Religious Studies (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=201",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Religious Studies (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=201",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Religious Studies (S.T.M.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=201",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Social Work (M.S.W.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=207",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Social Work (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=207",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Social Work (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=207",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Sociology (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=215",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Sociology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=215",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Faculty of Dental Medicine and Oral Health Sciences (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Dental Medicine and Oral Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=228",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Faculty of Dental Medicine and Oral Health Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Dental Medicine and Oral Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=228",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Educational and Counselling Psychology (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=232",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Educational and Counselling Psychology (M.Ed.)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=232",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Educational and Counselling Psychology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=232",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Integrated Studies in Education (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=249",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Integrated Studies in Education (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=249",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Kinesiology and Physical Education (M.A.)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=278",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Kinesiology and Physical Education (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=278",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Kinesiology and Physical Education (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=278",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Architecture (M.Arch.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=282",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Architecture (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=282",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Chemical Engineering (M.Eng.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=288",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Chemical Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=288",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Civil Engineering (M.Eng.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=292",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Civil Engineering (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=292",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Civil Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=292",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Electrical and Computer Engineering (M.Eng.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=296",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Electrical and Computer Engineering (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=296",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Electrical and Computer Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=296",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mechanical Engineering (M.Eng.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=301",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mechanical Engineering (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=301",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mechanical Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=301",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mining and Materials Engineering (M.Eng.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=305",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mining and Materials Engineering (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=305",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mining and Materials Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=305",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Trottier Institute for Sustainability in Engineering and Design (TISED) (M.Eng.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=311",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Urban Planning (M.U.P.)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=314",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Urban Planning (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=314",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Law (D.C.L.)",
+      "level": "other",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=334",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Law (LL.M.)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=334",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Anatomy and Cell Biology (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=395",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Anatomy and Cell Biology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=395",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biochemistry (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=386",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biochemistry (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=386",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Communication Sciences and Disorders (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=411",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Communication Sciences and Disorders (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=411",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Communication Sciences and Disorders (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=411",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Epidemiology and Biostatistics (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=422",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Epidemiology and Biostatistics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=422",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Human Genetics (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=402",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Human Genetics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=402",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Medical Physics (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=362",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Medicine, Experimental (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=362",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Medicine, Experimental (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=362",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Medicine, Family (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=362",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Medicine, Family (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=362",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Microbiology and Immunology (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=405",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Microbiology and Immunology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=405",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Occupational Health (M.Sc.A.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=429",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Occupational Health (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=429",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Otolaryngology – Head and Neck Surgery (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Pathology (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=377",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Pathology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=377",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Pharmacology and Therapeutics (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=405",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Pharmacology and Therapeutics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=405",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Physiology (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=408",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Physiology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=408",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Psychiatry (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=378",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Surgical and Interventional Sciences (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=384",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Surgical and Interventional Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Medicine and Health Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=384",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=479",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=479",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biology (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=483",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=483",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Chemistry (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=487",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Chemistry (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=487",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Computer Science (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=490",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Computer Science (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=490",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Earth and Planetary Sciences (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=495",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Earth and Planetary Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=495",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Geography (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Geography (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mathematics and Statistics (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Mathematics and Statistics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Physics (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=506",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Physics (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=506",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Psychology (M.Sc.)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Psychology (Ph.D.)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Nursing (M.Sc.A.)",
+      "level": "master",
+      "unit": "Ingram School of Nursing",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=454",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Nursing (Ph.D.)",
+      "level": "phd",
+      "unit": "Ingram School of Nursing",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=454",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biological and Biomedical Engineering (M.Eng.)",
+      "level": "master",
+      "unit": "Interfaculty Studies",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=322",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biological and Biomedical Engineering (M.Sc.)",
+      "level": "master",
+      "unit": "Interfaculty Studies",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=322",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Biological and Biomedical Engineering (Ph.D.)",
+      "level": "phd",
+      "unit": "Interfaculty Studies",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=322",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Neuroscience (Integrated Program) (M.Sc.)",
+      "level": "master",
+      "unit": "Interfaculty Studies",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=329",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Neuroscience (Integrated Program) (Ph.D.)",
+      "level": "phd",
+      "unit": "Interfaculty Studies",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=329",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Quantitative Life Sciences (Ph.D.)",
+      "level": "phd",
+      "unit": "Interfaculty Studies",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=332",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Physical and Occupational Therapy (M.Sc.)",
+      "level": "master",
+      "unit": "School of Physical and Occupational Therapy",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=469",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Physical and Occupational Therapy (M.Sc.A.)",
+      "level": "master",
+      "unit": "School of Physical and Occupational Therapy",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=469",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Physical and Occupational Therapy (Ph.D.)",
+      "level": "phd",
+      "unit": "School of Physical and Occupational Therapy",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=469",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Schulich School of Music (D.Mus.)",
+      "level": "other",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=432",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Schulich School of Music (M.A.)",
+      "level": "master",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=432",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Schulich School of Music (M.Mus.)",
+      "level": "master",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=432",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Schulich School of Music (Ph.D.)",
+      "level": "phd",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/graduate_course_catalogue_26-27.pdf#page=432",
+      "source_key": "graduate-table"
+    },
+    {
+      "name": "Livestock Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=99",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Bioresource Engineering Honours (B.Eng.(Bioresource))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=102",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Bioresource Engineering Major (B.Eng.(Bioresource))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=103",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Bioresource Engineering - Professional Agrology (B.Eng.(Bioresource))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=104",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Food Science - Food Chemistry Option (B.Sc.(F.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=111",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Food Science/Nutritional Science Honours (Concurrent) (B.Sc.(F.Sc.)) and (B.Sc.(Nutr.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=112",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Food Science/Nutritional Science Major (Concurrent) (B.Sc.(F.Sc.)) and (B.Sc.(Nutr.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=114",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Food Science - Food Science Option (B.Sc.(F.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=115",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Food Science - Food Science Option Honours (B.Sc.(F.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=116",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Dietetics Major (B.Sc.(Nutr.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=119",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Nutrition Honours (B.Sc.(Nutr.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=120",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Nutrition Major - Food Function and Safety (B.Sc.(Nutr.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=121",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Nutrition Major - Global Nutrition (B.Sc.(Nutr.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=122",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Nutrition Major - Metabolism, Health and Disease (B.Sc.(Nutr.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=124",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Nutrition Major - Sports Nutrition (B.Sc.(Nutr.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=125",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Agribusiness Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=128",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Agricultural Economics Honours (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=129",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Agricultural Economics Major (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=130",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Animal Biology Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=131",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Animal Health and Disease Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=131",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Applied Ecology Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=131",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environmental Biology Honours (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=132",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environmental Biology Major (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=133",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environmental Economics Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=134",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Life Sciences (Biological and Agricultural) Honours (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=134",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Life Sciences (Biological and Agricultural) Major (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=135",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Life Sciences (Multidisciplinary) Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=136",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Microbiology and Molecular Biotechnology Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=137",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Plant Biology Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=137",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Professional Agrology for Agribusiness Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=138",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Professional Agrology Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=138",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Wildlife Biology Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=139",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Field Crops and Horticulture Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=145",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Global Food Security Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=145",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Soil and Water Resources Specialization (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=146",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sustainable Agriculture Systems Major (B.Sc.(Ag.Env.Sc.))",
+      "level": "bachelor",
+      "unit": "Faculty of Agricultural and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=146",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Anthropology Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=169",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Anthropology Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=170",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Anthropology Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=170",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Art History Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=174",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Art History Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=175",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Art History Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=176",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=180",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Software Engineering Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=181",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "East Asian Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=185",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "East Asian Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=187",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "East Asian Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=189",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=192",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=192",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=193",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics / Accounting Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=194",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics / Finance Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=196",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Literature Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=204",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Cultural Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=206",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Drama and Theatre Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=208",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Literature Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=209",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Drama and Theatre Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=211",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Cultural Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=213",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Literature Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=215",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Drama and Theatre Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=217",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Cultural Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=219",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Gender, Sexuality, Feminist, and Social Justice Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=227",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Gender, Sexuality, Feminist, and Social Justice Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=229",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Gender, Sexuality, Feminist, and Social Justice Studies Jt Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=231",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=237",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography (Urban Studies) Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=238",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=240",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Urban Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=241",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=243",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "History Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=245",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "History Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=247",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "History Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=248",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Classics Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=250",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Classics Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=251",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Classics Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=252",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "African Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=258",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "African Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=259",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "World Islamic and Middle East Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=264",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "World Islamic and Middle East Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=266",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "World Islamic and Middle East Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=268",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Canadian Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=273",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Canadian Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=274",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Canadian Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=276",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "International Development Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=283",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "International Development Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=287",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "International Development Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=291",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Jewish Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=297",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Jewish Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=299",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Jewish Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=302",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "German Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=310",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "German Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=310",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "German Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=312",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Hispanic Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=313",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Hispanic Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=314",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Hispanic Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=314",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Italian Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=316",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Italian Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=317",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Italian Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=318",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Latin American and Caribbean Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=320",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Latin American and Caribbean Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=322",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Latin American and Caribbean Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=323",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Liberal Arts Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=324",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Liberal Arts Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=328",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Russian Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=334",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Russian Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=335",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Russian Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=336",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Linguistics Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=339",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Linguistics Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=340",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Linguistics Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=341",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Baccalauréat ès Arts (B.A.) - Concentration mineure Langue et littérature françaises - Études et pratiques littéraires",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=343",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Baccalauréat ès Arts (B.A.) - Concentration majeure Langue et littérature françaises - Études et pratiques littéraires",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=345",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Baccalauréat ès Arts (B.A.) - Spécialisation enrichie Langue & littérature françaises - Études et pratiques littéraires",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=346",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Baccalauréat ès Arts (B.A.) - Double Spécialisation Langue & littérature françaises - Études et pratiques littéraires",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=349",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Baccalauréat ès Arts (B.A.) - Concentration mineure Langue & littérature françaises - Langue française",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=351",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Baccalauréat ès Arts (B.A.) - Concentration mineure Langue et litt. françaises - Traduction",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=352",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Baccalauréat ès Arts (B.A.) - Concentration majeure Langue et littérature françaises - Traduction",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=353",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=360",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=361",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=363",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=365",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Applied Mathematics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=365",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=367",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics and Computer Science Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=368",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Philosophy Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=374",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Philosophy Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=375",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Philosophy Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=376",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Political Science Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=380",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Political Science Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=381",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Political Science Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=384",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Faculty Program in Population and Global Health (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=388",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=394",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=396",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=399",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Religious Studies Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=406",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Religious Studies Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=408",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Religious Studies Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=410",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Religious Studies (B.Th.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=412",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Religious Studies Honours (B.Th.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=414",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Social Work (Three-Year Program) (B.S.W.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=421",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sociology Major Concentration (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=423",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sociology Honours (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=425",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sociology Joint Honours Component (B.A.)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=427",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Bachelor of Arts & Science",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=429",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Anthropology Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=442",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Anthropology Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=443",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Art History Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=447",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Art History Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=448",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Biology Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=455",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=458",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Cognitive Science Honours (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=459",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Cognitive Science Interfaculty Program (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=462",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=468",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Software Engineering Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=469",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "East Asian Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=475",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "East Asian Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=477",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=480",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=481",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Cultural Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=486",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Drama and Theatre Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=487",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Literature Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=489",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Cultural Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=491",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Drama and Theatre Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=493",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "English - Literature Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=494",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Interfaculty Program (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=504",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Honours (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=506",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Gender, Sexuality, Feminist, & Social Justice Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=512",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Gender, Sexuality, Feminist, & Social Justice Studies Jt Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=514",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography - Physical Geography Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=521",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=522",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography (Urban Studies) Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=523",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=525",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Classics Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=529",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "History Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=530",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Classics Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=531",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "History Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=532",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Canadian Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=538",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Canadian Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=539",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "International Development Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=549",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "International Development Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=553",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "African Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=560",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "African Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=561",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "World Islamic and Middle East Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=566",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "World Islamic and Middle East Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=568",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Jewish Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=573",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Jewish Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=575",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Concentration mineure Langue & littérature françaises - Langue française(B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=579",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Double Spécialisation Langue & littérature françaises - Études et pratiques littéraires (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=580",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Concentration mineure Langue et litt. françaises - Traduction (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=582",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Concentration majeure Langue et littérature françaises - Traduction (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=583",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Concentration majeure Langue et littérature françaises - Études et pratiques littéraires(B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=584",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Concentration mineure Langue et littérature françaises - Études et pratiques littéraires (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=586",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "German Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=593",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "German Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=595",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Hispanic Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=596",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Hispanic Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=597",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Italian Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=599",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Italian Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=600",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Latin American & Caribbean Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=602",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Latin American & Caribbean Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=604",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Russian Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=606",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Russian Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=607",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Linguistics Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=610",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Linguistics Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=611",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=615",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=616",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=618",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Philosophy Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=622",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Philosophy Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=623",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=626",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Political Science Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=630",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Political Science Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=632",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=635",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=638",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Religious Studies Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=645",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Religious Studies Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=647",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sociology Major Concentration (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=652",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sociology Joint Honours Component (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=654",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sustainability, Science and Society Honours (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=657",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Sustainability, Science and Society Interfaculty Program (B.A. & Sc.)",
+      "level": "bachelor",
+      "unit": "Interfaculty Studies (Arts and Science)",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=659",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Kindergarten and Elementary Education (B.Ed.) (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=702",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Kindergarten and Elementary Education (B.Ed.) - First Nations and Inuit Studies (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=705",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Kindergarten and Elementary Jewish Studies (B.Ed.) (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=708",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Kindergarten and Elementary Pédagogie de l'Immersion Française (B.Ed.) (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=709",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Major Education in Global Contexts (B.A. Education) (90 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=711",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Music Education / Music Elementary and Secondary Concurrent Major (B.Mus./B.Ed.) (170 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=713",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Secondary English (B.Ed.) (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=715",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Secondary Mathematics (B.Ed.) (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=718",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Secondary Science and Technology (B.Ed.) (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=720",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Secondary Social Sciences (B.Ed.) - History and Citizenship, Culture and Citizenship in Quebec (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=723",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Secondary Social Sciences (B.Ed.) - History and Citizenship, Geography (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=725",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Teaching English as a Second Language (TESL) (B.Ed.) - Elementary and Secondary: Teaching Greek Language and Culture (120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=728",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Teaching English as a Second Language-TESL Elementary and Secondary (B.Ed.)(120 credits)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=729",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physical and Health Education (B.Ed.)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=739",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Kinesiology (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=740",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Kinesiology - Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=742",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Architecture (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=747",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Bioengineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=750",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemical Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=755",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Civil Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=759",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Electrical Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=763",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Electrical Engineering Honours (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=767",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=770",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Co-op in Software Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=773",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Global Engineering (B.G.E.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=777",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mechanical Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=783",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mechanical Engineering Honours (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=785",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mechanical Engineering - Design (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=787",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mechanical Engineering - Design Honours (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=788",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Materials Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=790",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Co-op in Materials Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=792",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mining Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=795",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Co-op in Mining Engineering (B.Eng.)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=798",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Faculty Program Environment - Ecological Determinants of Health in Society (B.A.) (54 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=830",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Faculty Program Environment - Economics and the Earth's Environment (B.A.) (54 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=833",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Faculty Program Environment - Environment and Development (B.A.) (54 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=835",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Bachelor of Arts and Science (B.A. & Sc.) - Interfaculty Programs",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=838",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Interfaculty Program (B.A. & Sc.) (54 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=838",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Biodiversity and Conservation (B.Sc.(Ag.Env.Sc.)) or (B.Sc.) (63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=841",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Ecological Determinants of Health - Cellular (B.Sc.(Ag.Env.Sc.)) or (B.Sc.) (63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=843",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Ecological Determinants of Health - Population (B.Sc.(Ag.Env.Sc.)) or (B.Sc.) (63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=846",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Environmetrics (B.Sc.(Ag.Env.Sc.)) or (B.Sc.) (63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=849",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Food Production and Environment (B.Sc.(Ag.Env.Sc.)) or (B.Sc.) (63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=851",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Land Surface Processes and Environmental Change (B.Sc.(Ag.Env.Sc.)) or (B.Sc.) (63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=854",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Renewable Resource Management (B.Sc.(Ag.Env.Sc.)) or (B.Sc.) (63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=856",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Water Environments and Ecosystems (B.Sc.(Ag.Env.Sc.)) or (B.Sc.)(63 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=858",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Atmospheric Environment and Air Quality (B.Sc.) (60 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=862",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Major - Earth Sciences and Economics (B.Sc.) (66 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=864",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Honours (B.A. & Sc.) (60 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=866",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Honours (B.A.) (60 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=866",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Honours (B.Sc.(Ag.Env.Sc.)) (69 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=867",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Honours (B.Sc.) (72 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=867",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Environment Joint Honours Component (B.A.) (36 credits)",
+      "level": "bachelor",
+      "unit": "Bieler School of Environment",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=869",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Accounting Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=916",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Business Analytics Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=916",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Entrepreneurship Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=917",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Ethics Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=918",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Finance Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=918",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Information Technology Management Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=918",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "International Business Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=919",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Labour-Management Relations and Human Resources Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=919",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Managing for Sustainability Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=920",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Marketing Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=920",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Operations Management Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=921",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Organizational Behaviour Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=921",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Retail Management Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=922",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Strategic Management - Global Strategy Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=922",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Strategic Management - Social Business & Enterprise Concentration (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=923",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Accounting Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=926",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Business Analytics Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=926",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Economics for Management Students Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=927",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Finance Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=928",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Information Technology Management Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=928",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "International Management Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=929",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Managing for Sustainability Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=932",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Marketing Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=934",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics and Statistics for Management Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=935",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Organizational Behaviour and Human Resources Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=936",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Retail Management Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=936",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Strategic Management Major (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=937",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Investment Management Honours (B.Com.)",
+      "level": "bachelor",
+      "unit": "Desautels Faculty of Management",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=938",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Composition Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1024",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Music Studies Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1026",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Music Education / Music Elementary and Secondary Concurrent Major (B.Mus./B.Ed.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1028",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Music History Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1032",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Theory Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1034",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Performance Piano Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1036",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Performance Voice Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1038",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Performance (Orchestral Instruments) Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1039",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Early Music Performance Major (Baroque Violin, Viola, Cello, Viola da Gamba, Flute, Recorder, Oboe, Organ, Harpsichord and Early Brass Instruments) (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1041",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Early Music Performance Major (Voice) (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1043",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Performance Jazz Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1045",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Performance (Organ and Guitar) Major (B.Mus.)",
+      "level": "bachelor",
+      "unit": "Schulich School of Music",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1046",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Nursing (B.Sc.(N.))",
+      "level": "bachelor",
+      "unit": "Ingram School of Nursing",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1081",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Occupational Therapy Major (B.Sc.) (Rehabilitation Science)",
+      "level": "bachelor",
+      "unit": "School of Physical and Occupational Therapy",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1102",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physical Therapy Major (B.Sc.) (Rehabilitation Science)",
+      "level": "bachelor",
+      "unit": "School of Physical and Occupational Therapy",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1103",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Bachelor of Science Program Groups",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1113",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Anatomy and Cell Biology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1122",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Anatomy and Cell Biology Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1123",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Honours Anatomy and Cell Biology (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1124",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1128",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Atmospheric Science Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1129",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Atmospheric Science and Physics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1131",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Atmospheric Science Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1132",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Biochemistry Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1138",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Biochemistry Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1139",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Biochemistry Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1140",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Biology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1146",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Biology - Quantitative Biology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1147",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Biology and Mathematics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1149",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Honours Biology (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1151",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Honours Biology - Quantitative Biology (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1152",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry - General Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1158",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1159",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry - Bio-organic Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1160",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry: Biophysical Chemistry Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1161",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1162",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry - Bio-organic Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1163",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Chemistry: Biophysical Chemistry Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1164",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1170",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Software Engineering Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1171",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1171",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science - Artificial Intelligence Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1172",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science and Biology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1173",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science - Computer Games Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1175",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1176",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Computer Science and Biology Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1176",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Software Engineering Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1178",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Software Engineering Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1179",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Earth and Planetary Sciences Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1182",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1183",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geology Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1184",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Planetary Sciences Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1185",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Earth System Science Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1187",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Earth System Science Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1189",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1199",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1201",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Geography Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1202",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Immunology (Interdepartmental) Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1204",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1213",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1215",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1216",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1218",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics and Computer Science Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1219",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics and Computer Science Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1220",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Applied Mathematics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1222",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1223",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1225",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Statistics and Computer Science Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1227",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics and Computer Science Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1229",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Microbiology and Immunology Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1231",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Microbiology and Immunology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1233",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Microbiology and Immunology Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1234",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Neuroscience Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1240",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Neuroscience Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1242",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Pharmacology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1247",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Pharmacology Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1249",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1254",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1255",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics: Biological Physics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1256",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics and Geophysics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1257",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics and Computer Science Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1258",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1259",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics: Biological Physics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1261",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics and Chemistry Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1262",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physics and Computer Science Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1263",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Mathematics and Physics Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1264",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physiology Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1268",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physiology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1269",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physiology and Mathematics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1271",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physiology and Physics Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1272",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Physiology Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1273",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Liberal Program - Core Science Component (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1277",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Major (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1279",
+      "source_key": "mcgill-undergraduate-calendar"
+    },
+    {
+      "name": "Psychology Honours (B.Sc.)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://www.mcgill.ca/students/courses/files/students.courses/undergraduate_course_catalogue_26-27.pdf#page=1281",
+      "source_key": "mcgill-undergraduate-calendar"
+    }
+  ]
+}

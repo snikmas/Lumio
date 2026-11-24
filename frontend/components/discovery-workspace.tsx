@@ -22,6 +22,8 @@ import {api, type Evidence} from '@/lib/workspace-api'
 import {Heading, PreparationPanel} from './connected-workspace'
 import {FundingPreparationPanel} from './funding-preparation-panel'
 import {ResearchJobsPanel} from './research-jobs'
+import {UniversityScholarshipDirectory} from './university-scholarship-directory'
+import {UniversityProgrammeDirectory} from './university-programme-directory'
 import styles from './discovery-workspace.module.css'
 
 type Props = {
@@ -165,6 +167,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
         <UniversityDetail university={currentUniversity} model={model}/>
       </div> : location === 'list' ? <>
         <CatalogueFiltersPanel model={model} entries={entries}/>
+        <p className="section-description">{t("筛选精选项目与资助。打开大学可搜索本校的专业与奖学金目录。")}</p>
         <details className="manual-research"><summary>{t("已有官方项目链接？手动准备")}</summary><PreparationPanel workspace={workspace} openApplication={onPrepare}/></details>
         <div className="catalogue-view-switch" role="group" aria-label={t("目录视图")}>
           <button aria-pressed={view.group} onClick={() => navigation.update({group: true})}>{t("大学卡片")}</button>
@@ -173,15 +176,15 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
         <Comparison model={model}/>
         <div className={styles.resultsSummary}>
           <p className={styles.resultCount} aria-live="polite">{grid
-            ? t("{0} 所匹配大学 · {1} 个匹配项目 · {2} 项匹配资助", knownUniversities.length, shown.filter(item => item.kind === 'programme').length, shown.filter(item => item.kind === 'scholarship').length)
-            : t("{0} 个匹配条目（项目和资助分别计数）", shown.length)}</p>
+            ? t("{0} 所匹配大学 · {1} 个精选项目匹配 · {2} 项资助匹配", knownUniversities.length, shown.filter(item => item.kind === 'programme').length, shown.filter(item => item.kind === 'scholarship').length)
+            : t("{0} 个匹配条目（精选项目与资助）", shown.length)}</p>
           <CoverageNote model={model}/>
         </div>
         {shown.length === 0 ? entries.length > 0 ? <Empty title={t("已覆盖目录中没有匹配结果")} action={t("清除筛选")} onAction={clearFilters}>{t("可以减少筛选条件，或查看大学官方目录了解更多项目。")}</Empty>
           : <p className="empty-state">{t("目录中还没有可浏览的项目与资助。")}</p>
           : grid ? <>
             <div className="university-grid">{knownUniversities.map(university => <UniversityCard key={university.university_id} university={university} programmeCount={shown.filter(item => item.university_id === university.university_id && item.kind === 'programme').length} onOpen={openUniversity}/>)}</div>
-            {narrowed && <section aria-label={t("匹配项目与资助")}><h2 className="section-title">{t("匹配项目与资助")}</h2><OpportunityList items={shown} model={model}/></section>}
+            {narrowed && <section aria-label={t("匹配项目与资助")}><h2 className="section-title">{t("匹配的精选项目与资助")}</h2><OpportunityList items={shown} model={model}/></section>}
             {!narrowed && ungrouped.length > 0 && <section className="independent-awards"><h2 className="section-title">{t("联合项目与独立资助")}</h2><OpportunityList items={ungrouped} model={model}/></section>}
           </> : <OpportunityList items={shown} model={model}/>}
       </> : <><UnavailableSelection model={model}/>
@@ -303,7 +306,7 @@ function UnavailableSelection({model}: {model: DiscoveryModel}) {
 
 function CoverageNote({model}: {model: DiscoveryModel}) {
   return <details className={`coverage-note ${styles.coverage}`}>
-    <summary>{t("目录覆盖")}</summary>
+    <summary>{t("精选项目与资助的收录范围")}</summary>
     <p>{model.catalogue?.coverage}</p>
     <p>{t("目前收录部分项目与资助。准备前请核对最新官方信息。")}</p>
   </details>
@@ -378,8 +381,11 @@ function UniversityCard({university, programmeCount, onOpen}: {university: Unive
         <span className="university-location"><MapPin aria-hidden size={14}/>{university.city && `${catalogueText(university.city)} · `}{countryLabel(university.country)}</span>
         <h2>{(currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))}</h2>
         <div className="university-card-counts">
-          <span>{programmeCount} {t("个匹配项目")}</span>
-          {university.award_count != null && <span>{university.award_count} {t("项已收录资助")}</span>}
+          {Boolean(university.programme_directory_count) && <span>{t("{0} 条项目目录记录", university.programme_directory_count)}</span>}
+          <span>{t("{0} 个精选项目匹配", programmeCount)}</span>
+          {university.scholarship_directory_count != null
+            ? <span>{t("{0} 条奖学金目录记录", university.scholarship_directory_count)}</span>
+            : <span>{t("{0} 项精选资助", university.award_count)}</span>}
           {links.map(({url, label}) => <span key={url}>{label}</span>)}
         </div>
         {gap && <p className={styles.cardGap}>{gap}</p>}
@@ -408,26 +414,32 @@ function UniversityDetail({university, model}: {university: UniversityResources;
       </div>
       <UniversityImageCredit university={university}/>
       <div className={styles.campusSummary}>
+        <div className="action-row" aria-label={t("浏览本校目录")}>
+          <button className="outline-button" onClick={() => document.getElementById('university-programme-directory')?.focus()}>{t("浏览专业与学位")}</button>
+          <button className="outline-button" onClick={() => document.getElementById('scholarships-title')?.focus()}>{t("浏览奖学金")}</button>
+        </div>
         {links.length > 0 && <div className={`action-row ${styles.campusLinks}`}>
           {links.map(({url, label, scope}) => <div key={url}>
             <a href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={14}/></a>
             {scope && <p className="section-description">{catalogueText(scope)}</p>}
           </div>)}
         </div>}
-        <details><summary>{t("收录范围 · 核对日期")} {checkDate(university.checked_at)}</summary>
+        <details><summary>{t("精选项目与资助的核对范围 ·")} {checkDate(university.checked_at)}</summary>
           <p>{university.coverage_note}</p>
           {university.gaps?.map(gap => <p key={gap}>{gap}</p>)}
         </details>
       </div>
     </section>
+    <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id}/>
+    <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id}/>
     <div className={styles.campusSections}>
       <section className={styles.itemSection}>
-        <h2 className="section-title">{t("学位项目（")}{programmes.length}）</h2>
+        <h2 className="section-title">{t("项目详情与申请准备（{0}）", programmes.length)}</h2>
         <OpportunityList items={programmes} model={model} campus/>
       </section>
       <section className={`${styles.itemSection} ${styles.campusAwards}`}>
-        <h2 className="section-title">{t("资助（")}{awards.length}）</h2>
-        {awards.length > 0 ? <OpportunityList items={awards} model={model} campus/> : <p className={`section-description ${styles.awardGap}`}>{t("目录已收录 0 项资助。")}{university.funding_directory_url && t("可通过上方的资助来源继续核对。")}</p>}
+        <h2 className="section-title">{t("资助详情与申请准备（{0}）", awards.length)}</h2>
+        {awards.length > 0 ? <OpportunityList items={awards} model={model} campus/> : <p className={`section-description ${styles.awardGap}`}>{t("暂无附申请准备资料的精选资助。")}{university.funding_directory_url && t('可通过上方的资助来源继续核对。')}</p>}
       </section>
     </div>
     <Comparison model={model}/>

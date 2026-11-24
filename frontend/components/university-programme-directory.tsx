@@ -1,0 +1,247 @@
+'use client'
+
+import {useCallback, useMemo, useRef, useState} from 'react'
+import {ExternalLink} from 'lucide-react'
+import {localizedLabels, t} from '@/lib/language'
+import {useCatalogueRead} from '@/lib/use-catalogue'
+import {api} from '@/lib/workspace-api'
+import styles from './university-programme-directory.module.css'
+
+type DirectoryReference = {
+  key: string
+  label: string
+  url: string
+  checked_on: string
+  coverage: 'linked' | 'partial' | 'complete'
+  scope: string
+}
+
+type DirectorySource = DirectoryReference & {
+  audience: 'international' | 'general'
+  international_admissions?: {url: string; scope: string} | null
+}
+
+type DirectoryProgramme = {
+  applicant_scope?: 'domestic_only' | 'not_listed_for_international' | null
+  name: string
+  campus?: string | null
+  additional_levels?: ('bachelor' | 'master' | 'phd' | 'other')[]
+  level: 'bachelor' | 'master' | 'phd' | 'other' | null
+  unit: string | null
+  languages: string[]
+  url: string | null
+  source_key: string
+}
+
+const unitKinds = localizedLabels({
+  faculty: '学部', school: '学院', institute: '研究所', college: '学院',
+  department: '系', division: '学部', centre: '研究中心', other: '学术机构',
+})
+
+type AcademicUnits = {
+  sources: DirectoryReference[]
+  units: {name: string; kind: keyof typeof unitKinds; url: string | null; source_key: string; parent?: string | null}[]
+}
+
+type Directory = {sources: DirectorySource[]; programmes: DirectoryProgramme[]; academic_units?: AcademicUnits | null}
+
+const pageSize = 24
+const unspecified = '__unspecified__'
+const coverageLabels = localizedLabels({linked: '仅提供官方链接', partial: '部分收录', complete: '已收录来源所列全部项目'})
+const levels: Record<string, string> = localizedLabels({bachelor: '本科', master: '硕士', phd: '博士', other: '其他学位或方向', [unspecified]: '学位待核实'})
+const unitUnspecified = '院系待核实'
+const emptyFilters = {query: '', unit: '', level: '', language: ''}
+
+function searchText(value: string) {
+  return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+}
+
+function programmeUnits(unit: string, academic: Map<string, string | null>) {
+  const labels = new Set([unit])
+  // Prefer an exact institutional name. Resolve a composite only when every part is a known unit.
+  if (!academic.has(unit)) {
+    const parts = unit.split(' / ')
+    if (parts.length > 1 && parts.every(part => academic.has(part))) {
+      for (const part of parts) labels.add(part)
+    }
+  }
+  for (const label of [...labels]) {
+    let parent = academic.get(label)
+    while (parent && !labels.has(parent)) {
+      labels.add(parent)
+      parent = academic.get(parent)
+    }
+  }
+  return labels
+}
+
+function SourceList({sources, labels}: {sources: (DirectoryReference | DirectorySource)[]; labels: typeof coverageLabels}) {
+  return <ul>{sources.map(source => <li key={source.key}>
+      <a href={source.url} target="_blank" rel="noreferrer">{source.label} <ExternalLink aria-hidden size={14}/></a>
+      <p>{labels[source.coverage]}{'audience' in source && (source.audience === 'international' ? t(' · 面向国际申请人') : t(' · 通用课程目录'))}{t(' · 核对日期 {0}', source.checked_on)}</p>
+      <p>{source.scope}</p>
+      {'international_admissions' in source && source.international_admissions && <p>
+        <a href={source.international_admissions.url} target="_blank" rel="noreferrer">{t('国际申请说明')} <ExternalLink aria-hidden size={14}/></a>
+        {' · '}{source.international_admissions.scope}
+      </p>}
+    </li>)}</ul>
+}
+
+function AcademicUnitList({academic, counts, mapped, programmeCount, choose}: {academic: AcademicUnits; counts: Map<string, number>; mapped: number; programmeCount: number; choose: (name: string) => void}) {
+  if (!academic.sources.length) return null
+  const sources = new Map(academic.sources.map(source => [source.key, source.url]))
+  const labels = {...coverageLabels, complete: t('已收录来源所列全部机构')}
+  return <details className={styles.sourcePanel}>
+    <summary>{academic.units.length > 0 ? t('院系、学院与研究机构（{0}）', academic.units.length) : t('院系、学院与研究机构')}</summary>
+    {academic.units.length > 0 && <>
+      {programmeCount > 0 && mapped < programmeCount && <p>{mapped
+        ? t('已标注院系的项目可以按机构筛选。其余项目的所属院系有待核实。')
+        : t('项目来源暂未提供与本名单对应的院系信息。')}</p>}
+      {mapped > 0 && academic.units.some(unit => unit.parent) && <p>{t('项目数量包含已核实的下属机构。')}</p>}
+      <ul className={styles.academicUnits}>{academic.units.map(unit => {
+        const count = counts.get(unit.name) ?? 0
+        return <li key={unit.name}>
+          <a href={unit.url ?? sources.get(unit.source_key)} target="_blank" rel="noreferrer">{unit.name}{!unit.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/></a>
+          <p>{unitKinds[unit.kind]}{unit.parent && ` · ${unit.parent}`}</p>
+          {count > 0 && <button className="outline-button" aria-label={t('浏览 {0} 的 {1} 个项目', unit.name, count)} onClick={() => choose(unit.name)}>{t('浏览 {0} 个项目', count)}</button>}
+        </li>
+      })}</ul>
+    </>}
+    <details className={styles.unitSources} open={!academic.units.length || undefined}>
+      <summary>{t('学术机构来源与收录范围')}</summary>
+      <SourceList sources={academic.sources} labels={labels}/>
+    </details>
+  </details>
+}
+
+function DirectoryListings({directory}: {directory: Directory}) {
+  const [filters, setFilters] = useState(emptyFilters)
+  const [limit, setLimit] = useState(pageSize)
+  const queryInput = useRef<HTMLInputElement>(null)
+  const catalog = useMemo(() => {
+    const collator = new Intl.Collator(undefined, {sensitivity: 'base', numeric: true})
+    const academic = new Map(directory.academic_units?.units.map(unit => [unit.name, unit.parent ?? null]))
+    const rows = [...directory.programmes].sort((a, b) => {
+      if (a.unit !== b.unit) return a.unit && b.unit ? collator.compare(a.unit, b.unit) : a.unit ? -1 : 1
+      return collator.compare(a.name, b.name)
+    }).map((row, id) => {
+      const units = row.unit ? programmeUnits(row.unit, academic) : new Set([unspecified])
+      return {...row, id, units, degreeLevels: [row.level ?? unspecified, ...(row.additional_levels ?? [])], search: searchText([row.name, row.campus ?? '', ...units, ...row.languages].join(' '))}
+    })
+    const counts = new Map<string, number>()
+    let mapped = 0
+    for (const row of rows) {
+      const units = [...row.units]
+      if (units.some(unit => academic.has(unit))) mapped++
+      for (const unit of units) counts.set(unit, (counts.get(unit) ?? 0) + 1)
+    }
+    return {
+      counts,
+      mapped,
+      sources: new Map(directory.sources.map(source => [source.key, source])),
+      rows,
+      units: [...counts.keys()].sort(collator.compare),
+      degrees: Object.keys(levels).filter(level => rows.some(row => row.degreeLevels.includes(level))),
+      languages: [...new Set(rows.flatMap(row => row.languages))].sort(collator.compare),
+      hasUnspecifiedLanguage: rows.some(row => !row.languages.length),
+    }
+  }, [directory])
+
+  const searchTerms = searchText(filters.query.trim()).split(/\s+/).filter(Boolean)
+  const results = catalog.rows.filter(row => (
+    (!filters.unit || row.units.has(filters.unit)) &&
+    (!filters.level || row.degreeLevels.includes(filters.level)) &&
+    (!filters.language || (filters.language === unspecified ? row.languages.length === 0 : row.languages.includes(filters.language))) &&
+    searchTerms.every(term => row.search.includes(term))
+  ))
+  const displayed = results.slice(0, limit)
+  const groups = new Map<string | null, typeof displayed>()
+  for (const row of displayed) {
+    const group = groups.get(row.unit)
+    if (group) group.push(row)
+    else groups.set(row.unit, [row])
+  }
+
+  function update(field: keyof typeof emptyFilters, value: string) {
+    setFilters(current => ({...current, [field]: value}))
+    setLimit(pageSize)
+  }
+
+  return <>
+    {directory.academic_units && <AcademicUnitList academic={directory.academic_units} counts={catalog.counts} mapped={catalog.mapped} programmeCount={directory.programmes.length} choose={unit => {
+      setFilters({...emptyFilters, unit})
+      setLimit(pageSize)
+      queryInput.current?.focus()
+    }}/>}
+    {directory.programmes.length > 0 && <>
+    <div className={styles.filters} role="search" aria-label={t('本校学位项目')}>
+      <div><label htmlFor="directory-query">{t('搜索项目')}</label>
+        <input id="directory-query" ref={queryInput} type="search" value={filters.query} placeholder={t('项目或院系名称')} onChange={event => update('query', event.target.value)}/>
+      </div>
+      <div><label htmlFor="directory-unit">{t('院系')}</label>
+        <select id="directory-unit" value={filters.unit} onChange={event => update('unit', event.target.value)}>
+          <option value="">{t('全部院系')}</option>
+          {catalog.units.map(unit => <option value={unit} key={unit}>{unit === unspecified ? t(unitUnspecified) : unit}</option>)}
+        </select>
+      </div>
+      <div><label htmlFor="directory-level">{t('学位')}</label>
+        <select id="directory-level" value={filters.level} onChange={event => update('level', event.target.value)}>
+          <option value="">{t('全部学位')}</option>
+          {catalog.degrees.map(level => <option value={level} key={level}>{levels[level]}</option>)}
+        </select>
+      </div>
+      <div><label htmlFor="directory-language">{t('授课语言')}</label>
+        <select id="directory-language" value={filters.language} onChange={event => update('language', event.target.value)}>
+          <option value="">{t('全部语言')}</option>
+          {catalog.languages.map(language => <option value={language} key={language}>{language}</option>)}
+          {catalog.hasUnspecifiedLanguage && <option value={unspecified}>{t('语言待核实')}</option>}
+        </select>
+      </div>
+    </div>
+    <div className={styles.resultSummary}>
+      <p role="status">{results.length ? t('显示 {0} 个，共 {1} 个匹配项目', displayed.length, results.length) : t('没有符合当前筛选的项目。')}</p>
+      {Object.values(filters).some(Boolean) && <button className="outline-button" onClick={() => {setFilters(emptyFilters); setLimit(pageSize)}}>{t('重置项目筛选')}</button>}
+    </div>
+    {[...groups].map(([unit, rows]) => <div className={styles.group} key={unit ?? unspecified}>
+      <h3>{unit ?? t(unitUnspecified)}</h3>
+      <ul>{rows.map(row => {
+        const source = catalog.sources.get(row.source_key)!
+        return <li key={row.id}>
+          <a href={row.url ?? source.url} target="_blank" rel="noreferrer">
+            {row.name}{!row.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/>
+          </a>
+          {row.campus && <p>{t('校区 · {0}', row.campus)}</p>}
+          {row.applicant_scope && <p><strong>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</strong></p>}
+          <p>{row.degreeLevels.map(level => levels[level]).join(' / ')} · {row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</p>
+          <p><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>{source.audience === 'international' ? t(' · 国际申请目录') : !source.international_admissions && !row.applicant_scope && t(' · 国际申请资格待核实')}</p>
+        </li>
+      })}</ul>
+    </div>)}
+    {displayed.length < results.length && <button className="outline-button" onClick={() => setLimit(current => current + pageSize)}>{t('显示更多项目')}</button>}
+    </>}
+  </>
+}
+
+export function UniversityProgrammeDirectory({universityId}: {universityId: string}) {
+  const read = useCallback(() => api<Directory>(`/catalogue/universities/${universityId}/programme-directory`), [universityId])
+  const {data, loading, error, load} = useCatalogueRead(read)
+  return <section className={styles.directory} aria-labelledby="university-programme-directory">
+    <h2 className="section-title" id="university-programme-directory" tabIndex={-1}>{t('专业与学位目录')}</h2>
+    {error && <div className="connection-notice" role="alert">
+      <p>{data ? t('暂时无法读取专业与学位目录。正在显示上次读取的内容。') : t('暂时无法读取专业与学位目录。')}</p>
+      <button className="outline-button" onClick={() => void load()}>{t('重试')}</button>
+    </div>}
+    {!data && loading && <p className={styles.note} role="status">{t('正在读取专业与学位目录…')}</p>}
+    {data && <>
+      <p className={styles.note}>{data.programmes.length
+        ? t('已收录 {0} 条学位、专业或研究方向记录。申请资格请查看各项目的官方说明。', data.programmes.length)
+        : t('项目条目尚未收录。请查看大学官方来源。')}</p>
+      {data.academic_units === null && <p className={styles.note} role="status">{t('暂时无法读取大学的学术机构名单。')}</p>}
+      {data.sources.length > 0 && <details className={styles.sourcePanel} open={data.programmes.length === 0 ? true : undefined}>
+        <summary>{t('官方来源与收录范围（{0}）', data.sources.length)}</summary>
+        <SourceList sources={data.sources} labels={coverageLabels}/>
+      </details>}
+      <DirectoryListings directory={data}/>
+    </>}
+  </section>
+}

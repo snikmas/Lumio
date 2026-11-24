@@ -1,3 +1,4 @@
+import {t} from '../lib/language'
 import type {AnswerCitation} from './answer-citations'
 import {formatAssistantReply, type ReplyInline} from '@/lib/assistant-message-format'
 import {useChineseText} from '@/lib/chinese-display'
@@ -23,7 +24,7 @@ export default function AssistantReply({text, original, citations}: {text: strin
   })
   return <><div className={styles.reply}>{blocks}</div>
     {(original || translated) && <details className={styles.diagnostics}>
-      <summary>{translated ? '本机参考译文 · 查看原始回复' : '查看原始回复'}</summary><p>{original || text}</p>
+      <summary>{translated ? t("本机参考译文 · 查看原始回复") : t("查看原始回复")}</summary><p>{original || text}</p>
     </details>}
   </>
 }

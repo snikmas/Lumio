@@ -1,5 +1,7 @@
 'use client'
 
+import {useNotice} from "../lib/use-notice"
+import {localizedLabels, t} from '../lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
 import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react'
 import {FileText, Search, Upload} from 'lucide-react'
@@ -23,20 +25,20 @@ type UpdateFile = (file: LibraryFile) => LibraryFile
 
 const PAGE_SIZE = 20
 const MAX_PREVIEW_BYTES = 20 * 1024 * 1024
-const CATEGORIES: Record<string, string> = {
+const CATEGORIES: Record<string, string> = localizedLabels({
   other: '其他',
   transcript: '成绩单',
   language_test: '语言成绩',
   identity: '身份证明',
   statement: '个人陈述',
   cv: '简历',
-}
-const ACTION_TITLES: Record<FileAction, string> = {
+})
+const ACTION_TITLES: Record<FileAction, string> = localizedLabels({
   preview: '文档预览',
   rename: '重命名',
   attach: '关联到申请',
   links: '查看关联',
-}
+})
 
 function fileName(file: LibraryFile) {
   if (file.display_name && file.display_name !== file.filename) return file.display_name
@@ -53,7 +55,7 @@ function documentPath(id: string, action: string) {
 }
 
 function downloadName(file: LibraryFile) {
-  return file.entry_type === 'export' ? '下载此版本' : '下载原件'
+  return file.entry_type === 'export' ? t("下载此版本") : t("下载原件")
 }
 
 export function Documents({workspace: w, openDraft, onStartWriting, attachmentRequest, onAttachmentRequestHandled}: {
@@ -134,15 +136,15 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
 
   return <div className="page-content">
     <header className={`page-heading ${styles.heading}`}>
-      <div><h1>文档库</h1><p>上传的原件、写作文稿和已保存的导出文件都在这里。</p></div>
+      <div><h1>{t("文档库")}</h1><p>{t("上传的原件、写作文稿和已保存的导出文件都在这里。")}</p></div>
       <button className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
-        onClick={() => setUploadOpen(open => !open)}><Upload size={16} aria-hidden="true"/>上传文档</button>
+        onClick={() => setUploadOpen(open => !open)}><Upload size={16} aria-hidden="true"/>{t("上传文档")}</button>
     </header>
-    {attachmentTargetId && <section className={styles.attachmentTarget} aria-label="材料关联目标">
+    {attachmentTargetId && <section className={styles.attachmentTarget} aria-label={t("材料关联目标")}>
       <div><strong>{attachmentTarget ? applicationLabel(attachmentTarget.draft.target, attachmentTarget.draft.application_kind,
-        selectedAwardName(attachmentTarget.draft)) : '原申请暂时无法读取'}</strong>
-        <p>选择已有文件，或上传新原件后确认关联。保存文件不会自动关联申请。</p></div>
-      <button type="button" className="outline-button" onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>取消关联目标</button>
+        selectedAwardName(attachmentTarget.draft)) : t("原申请暂时无法读取")}</strong>
+        <p>{t("选择已有文件，或上传新原件后确认关联。保存文件不会自动关联申请。")}</p></div>
+      <button type="button" className="outline-button" onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>{t("取消关联目标")}</button>
     </section>}
     {uploadOpen && <UploadForm workspace={w} onStored={file => {
       refreshLibrary()
@@ -151,33 +153,33 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
     <div className="document-toolbar">
       <label className="search-box">
         <Search size={17} aria-hidden="true"/>
-        <input type="search" aria-label="搜索文档" value={query}
-          onChange={event => {setQuery(event.target.value); setPage(0)}} placeholder="搜索文档名称…"/>
+        <input type="search" aria-label={t("搜索文档")} value={query}
+          onChange={event => {setQuery(event.target.value); setPage(0)}} placeholder={t("搜索文档名称…")}/>
       </label>
-      {entries && <span>{matches.length} 项</span>}
+      {entries && <span>{matches.length} {t("项")}</span>}
     </div>
     {readError && <div className={`connection-notice ${styles.notice}`}>
-      <p role="alert">无法读取文档库。</p>
-      <button className="outline-button" onClick={refreshLibrary}>重新读取文档库</button>
+      <p role="alert">{t("无法读取文档库。")}</p>
+      <button className="outline-button" onClick={refreshLibrary}>{t("重新读取文档库")}</button>
     </div>}
-    {!entries && !readError && <p role="status">正在读取文档库…</p>}
-    <ul className={styles.list} aria-label="文档列表">
+    {!entries && !readError && <p role="status">{t("正在读取文档库…")}</p>}
+    <ul className={styles.list} aria-label={t("文档列表")}>
       {shown.map(entry => entry.entry_type === 'draft'
         ? <li className="document-row" key={`draft:${entry.draft_id}`}>
           <FileIcon/>
-          <span className="document-title"><strong>{entry.title}</strong><small>可编辑文稿 · v{entry.version}</small></span>
-          <button className="outline-button" onClick={() => openDraft(entry.draft_id)}>继续写作</button>
+          <span className="document-title"><strong>{entry.title}</strong><small>{t("可编辑文稿 · v")}{entry.version}</small></span>
+          <button className="outline-button" onClick={() => openDraft(entry.draft_id)}>{t("继续写作")}</button>
         </li>
         : <FileRow key={entry.document_id} file={entry} attachmentTargetId={attachmentTargetId}
           show={action => setSelection({file: entry, action, applicationId: action === 'attach' ? attachmentTargetId || undefined : undefined})}/>)}
     </ul>
-    {entries && !shown.length && <div className="empty-state"><p>{search ? '没有匹配的文档。' : '文档库为空。上传文档或保存一份写作文稿即可开始。'}</p>
-      {!search && onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>开始写作</button>}
+    {entries && !shown.length && <div className="empty-state"><p>{search ? t("没有匹配的文档。") : t("文档库为空。上传文档或保存一份写作文稿即可开始。")}</p>
+      {!search && onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
     </div>}
-    {pageCount > 1 && <nav className={`action-row ${styles.pagination}`} aria-label="文档库分页">
-      <button className="outline-button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>上一页</button>
-      <span>第 {currentPage + 1} 页 / 共 {pageCount} 页</span>
-      <button className="outline-button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>下一页</button>
+    {pageCount > 1 && <nav className={`action-row ${styles.pagination}`} aria-label={t("文档库分页")}>
+      <button className="outline-button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>{t("上一页")}</button>
+      <span>{t("第")} {currentPage + 1} {t("页 / 共")} {pageCount} {t("页")}</span>
+      <button className="outline-button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>{t("下一页")}</button>
     </nav>}
     {selection && <FileDialog selection={selection} latestFile={selectedFile || selection.file}
       workspace={w} blocked={blocked} readError={readError} refresh={refreshLibrary}
@@ -193,14 +195,14 @@ function UploadForm({workspace: w, onStored}: {workspace: Workspace; onStored: (
   const [file, setFile] = useState<File | null>(null)
   const [kind, setKind] = useState('other')
   const [stored, setStored] = useState(false)
-  const [validationError, setValidationError] = useState('')
+  const [validationError, setValidationError] = useNotice()
   const input = useRef<HTMLInputElement>(null)
   const blocked = w.busy || w.uncertain
 
   function submit() {
     if (!file) return
     if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name) || file.size === 0 || file.size > MAX_PREVIEW_BYTES) {
-      setValidationError('请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。')
+      setValidationError("请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。")
       return
     }
     const actionId = crypto.randomUUID()
@@ -219,20 +221,20 @@ function UploadForm({workspace: w, onStored}: {workspace: Workspace; onStored: (
 
   return <form id="document-upload" className={`preparation-form ${styles.upload}`}
     onSubmit={event => {event.preventDefault(); submit()}}>
-    <label>选择文档 <small>PDF / DOCX / JPEG / PNG，最多 20 MiB</small>
+    <label>{t("选择文档")} <small>{t("PDF / DOCX / JPEG / PNG，最多 20 MiB")}</small>
       <span className={styles.fileChooser}>
-        <span>选择文件</span><span className={styles.chosenName}>{file?.name || '尚未选择文件'}</span>
+        <span>{t("选择文件")}</span><span className={styles.chosenName}>{file?.name || t("尚未选择文件")}</span>
         <input ref={input} type="file" required accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked}
           onChange={event => {setFile(event.target.files?.[0] || null); setStored(false); setValidationError('')}}/>
       </span>
     </label>
-    <label>文档类型<select value={kind} disabled={blocked} onChange={event => setKind(event.target.value)}>
+    <label>{t("文档类型")}<select value={kind} disabled={blocked} onChange={event => setKind(event.target.value)}>
       {Object.entries(CATEGORIES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
     </select></label>
-    <button className="primary-button" disabled={!file || blocked}>保存本地原件</button>
+    <button className="primary-button" disabled={!file || blocked}>{t("保存本地原件")}</button>
     {validationError && <p className={styles.uploadNote} role="alert">{validationError}</p>}
-    {stored && <p className={`section-description ${styles.uploadNote}`} role="status">原件已保存。</p>}
-    <p className={`section-description ${styles.uploadNote}`}>原件保存在本机文档库，不会提交给学校。保存后可预览、下载，或手动关联到申请。上传和关联不验证材料是否满足申请要求。</p>
+    {stored && <p className={`section-description ${styles.uploadNote}`} role="status">{t("原件已保存。")}</p>}
+    <p className={`section-description ${styles.uploadNote}`}>{t("原件保存在本机文档库，不会提交给学校。保存后可预览、下载，或手动关联到申请。上传和关联不验证材料是否满足申请要求。")}</p>
   </form>
 }
 
@@ -254,25 +256,25 @@ function FileRow({file, show, attachmentTargetId}: {file: LibraryFile; show: (ac
       <button type="button" className={styles.fileTitle} onClick={() => show('preview')}
         aria-haspopup="dialog" aria-label={fileLabel(file)}>{fileName(file)}</button>
       <small>
-        {file.entry_type === 'export' ? `导出文件 · v${file.draft_version} · ${file.format.toUpperCase()}` : `上传原件 · ${CATEGORIES[file.kind] || CATEGORIES.other}`}
-        {' · '}{Math.ceil(file.size / 1024)} KB · {file.application_ids?.length || 0} 个关联申请（项目）
-        {file.profile_associated && ' · 已关联我的资料'}
+        {file.entry_type === 'export' ? t("导出文件 · v{0} · {1}", file.draft_version, file.format.toUpperCase()) : t("上传原件 · {0}", CATEGORIES[file.kind] || CATEGORIES.other)}
+        {' · '}{Math.ceil(file.size / 1024)} KB · {file.application_ids?.length || 0} {t("个关联申请（项目）")}
+        {file.profile_associated && t(" · 已关联我的资料")}
       </small>
     </span>
     {attachmentTargetId && <button type="button" className="outline-button"
       disabled={file.application_ids?.includes(attachmentTargetId)} onClick={() => show('attach')}>
-      {file.application_ids?.includes(attachmentTargetId) ? '已关联此申请' : '关联到此申请'}
+      {file.application_ids?.includes(attachmentTargetId) ? t("已关联此申请") : t("关联到此申请")}
     </button>}
     <details ref={menu} className={styles.actions} onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
     }} onKeyDown={event => {
       if (event.key === 'Escape' && menu.current?.open) closeMenu()
     }}>
-      <summary className="outline-button" aria-label={`${fileLabel(file)}的更多操作`}>更多操作</summary>
+      <summary className="outline-button" aria-label={t("{0}的更多操作", fileLabel(file))}>{t("更多操作")}</summary>
       <ul className={styles.menu}>
-        <li><button type="button" aria-haspopup="dialog" onClick={() => select('rename')}>重命名</button></li>
-        <li><button type="button" aria-haspopup="dialog" onClick={() => select('attach')}>关联到申请</button></li>
-        <li><button type="button" aria-haspopup="dialog" onClick={() => select('links')}>查看关联</button></li>
+        <li><button type="button" aria-haspopup="dialog" onClick={() => select('rename')}>{t("重命名")}</button></li>
+        <li><button type="button" aria-haspopup="dialog" onClick={() => select('attach')}>{t("关联到申请")}</button></li>
+        <li><button type="button" aria-haspopup="dialog" onClick={() => select('links')}>{t("查看关联")}</button></li>
         <li><DocumentDownload documentId={file.document_id} filename={file.filename}
           onDownloaded={closeMenu}>{downloadName(file)}</DocumentDownload></li>
       </ul>
@@ -292,7 +294,7 @@ function DocumentDialog({title, file, wide, close, children}: {
     aria-labelledby="document-action-heading" onClose={close}>
     <div className={styles.dialogHeader}>
       <div><h2 id="document-action-heading">{title}</h2><p>{fileLabel(file)}</p></div>
-      <button type="button" className="outline-button" onClick={() => dialog.current?.close()}>关闭</button>
+      <button type="button" className="outline-button" onClick={() => dialog.current?.close()}>{t("关闭")}</button>
     </div>
     {children}
   </dialog>
@@ -353,15 +355,15 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
           : {...previous, display_name: result.display_name, metadata_version: result.metadata_version})
     }}>
       {checkingAlias && (readError ? <div className="connection-notice">
-        <p role="alert">无法读取当前名称。你输入的名称已保留。</p>
-        <button type="button" className="outline-button" onClick={refresh}>重新读取名称</button>
-      </div> : <p className="connection-notice" role="status">名称已被修改。正在读取当前名称，保留你输入的名称。</p>)}
+        <p role="alert">{t("无法读取当前名称。你输入的名称已保留。")}</p>
+        <button type="button" className="outline-button" onClick={refresh}>{t("重新读取名称")}</button>
+      </div> : <p className="connection-notice" role="status">{t("名称已被修改。正在读取当前名称，保留你输入的名称。")}</p>)}
       {!checkingAlias && aliasChanged && <p className="connection-notice" role="status">
-        当前名称为「{fileName(latestFile)}」。你输入的名称已保留。
+        {t("当前名称为「")}{fileName(latestFile)}{t("」。你输入的名称已保留。")}
       </p>}
-      <label>显示名称<input value={name} required maxLength={200} disabled={blocked} autoFocus
+      <label>{t("显示名称")}<input value={name} required maxLength={200} disabled={blocked} autoFocus
         onChange={event => setName(event.target.value)}/></label>
-      <button className="primary-button" disabled={!canRename}>{aliasChanged ? '确认保存名称' : '保存名称'}</button>
+      <button className="primary-button" disabled={!canRename}>{aliasChanged ? t("确认保存名称") : t("保存名称")}</button>
     </form>}
     {action === 'attach' && (available.length ? <form ref={submitDialog} className={styles.form} onSubmit={event => {
       event.preventDefault()
@@ -374,20 +376,20 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
         ...previous, application_ids: [...new Set([...(previous.application_ids || []), result.application_id])],
       }))
     }}>
-      {selection.applicationId && <p>请核对下方申请后确认。本次关联目标已固定；如需更换，请关闭并取消关联目标。</p>}
-      {selection.applicationId && !target && <p role="alert">原申请暂时无法读取。请关闭后重新读取记录，不会改为关联其他申请。</p>}
-      <label>文档关联目标<select value={applicationId} required disabled={blocked || Boolean(selection.applicationId)}
+      {selection.applicationId && <p>{t("请核对下方申请后确认。本次关联目标已固定；如需更换，请关闭并取消关联目标。")}</p>}
+      {selection.applicationId && !target && <p role="alert">{t("原申请暂时无法读取。请关闭后重新读取记录，不会改为关联其他申请。")}</p>}
+      <label>{t("文档关联目标")}<select value={applicationId} required disabled={blocked || Boolean(selection.applicationId)}
         onChange={event => setApplicationId(event.target.value)}>
-        <option value="">选择已保存的申请</option>
+        <option value="">{t("选择已保存的申请")}</option>
         {available.map(app => <option key={app.application_id} value={app.application_id}>
           {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
         </option>)}
       </select></label>
-      <button className="primary-button" disabled={blocked || !target || !available.includes(target)}>确认关联</button>
-    </form> : <p>{w.applications.length ? '此文件已关联到所有已保存的申请。' : '请先保存要关联的申请。'}</p>)}
+      <button className="primary-button" disabled={blocked || !target || !available.includes(target)}>{t("确认关联")}</button>
+    </form> : <p>{w.applications.length ? t("此文件已关联到所有已保存的申请。") : t("请先保存要关联的申请。")}</p>)}
     {submitted && w.error && staleMetadataVersion === null && <div className="connection-notice">
       <p role="alert">{w.error}</p>
-      {w.uncertain && <button className="outline-button" disabled={w.busy} onClick={() => void w.retry()}>重试同一请求</button>}
+      {w.uncertain && <button className="outline-button" disabled={w.busy} onClick={() => void w.retry()}>{t("重试同一请求")}</button>}
     </div>}
   </DocumentDialog>
 }
@@ -395,12 +397,12 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
 function DocumentLinks({file, applications}: {file: LibraryFile; applications: Application[]}) {
   const applicationLabel = useApplicationLabel()
   const applicationIds = file.application_ids || []
-  if (!applicationIds.length && !file.profile_associated) return <p>此文件尚未关联我的资料或已保存的项目申请。独立资助材料的关联请在对应的资助清单中查看。</p>
+  if (!applicationIds.length && !file.profile_associated) return <p>{t("此文件尚未关联我的资料或已保存的项目申请。独立资助材料的关联请在对应的资助清单中查看。")}</p>
   return <ul className={styles.links}>
-    {file.profile_associated && <li>我的资料</li>}
+    {file.profile_associated && <li>{t("我的资料")}</li>}
     {applicationIds.map(id => {
       const app = applications.find(item => item.application_id === id)
-      return <li key={id}>{app ? applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft)) : '已保存的申请'}</li>
+      return <li key={id}>{app ? applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft)) : t("已保存的申请")}</li>
     })}
   </ul>
 }
@@ -457,13 +459,13 @@ function PreviewContent({file, page, onPageCount}: {file: LibraryFile; page: num
     }
   }, [file.document_id, page, onPageCount])
 
-  if (preview === 'failed') return <p role="status">此文件暂时无法预览。可下载后用本机应用打开。</p>
-  if (!preview) return <p role="status">正在生成本地预览…</p>
+  if (preview === 'failed') return <p role="status">{t("此文件暂时无法预览。可下载后用本机应用打开。")}</p>
+  if (!preview) return <p role="status">{t("正在生成本地预览…")}</p>
   if ('text' in preview) return <>
-    <p className="section-description">仅预览文字。下载文件查看原始排版。</p>
+    <p className="section-description">{t("仅预览文字。下载文件查看原始排版。")}</p>
     <pre className={styles.previewText}>{preview.text}</pre>
   </>
-  return <img src={preview.url} alt={`${fileName(file)}，第 ${page} 页`} onError={() => setPreview('failed')}/>
+  return <img src={preview.url} alt={t("{0}，第 {1} 页", fileName(file), page)} onError={() => setPreview('failed')}/>
 }
 
 function DocumentPreview({file}: {file: LibraryFile}) {
@@ -472,10 +474,10 @@ function DocumentPreview({file}: {file: LibraryFile}) {
   return <div className={styles.preview}>
     <PreviewContent key={page} file={file} page={page} onPageCount={setTotal}/>
     <div className={`action-row ${styles.previewControls}`}>
-      {total > 1 && <nav className="action-row" aria-label="预览分页">
-        <button className="outline-button" disabled={page === 1} onClick={() => setPage(page - 1)}>上一页</button>
-        <span>第 {page} 页 / 共 {total} 页</span>
-        <button className="outline-button" disabled={page >= total} onClick={() => setPage(page + 1)}>下一页</button>
+      {total > 1 && <nav className="action-row" aria-label={t("预览分页")}>
+        <button className="outline-button" disabled={page === 1} onClick={() => setPage(page - 1)}>{t("上一页")}</button>
+        <span>{t("第")} {page} {t("页 / 共")} {total} {t("页")}</span>
+        <button className="outline-button" disabled={page >= total} onClick={() => setPage(page + 1)}>{t("下一页")}</button>
       </nav>}
       <DocumentDownload className="outline-button" documentId={file.document_id} filename={file.filename}>{downloadName(file)}</DocumentDownload>
     </div>

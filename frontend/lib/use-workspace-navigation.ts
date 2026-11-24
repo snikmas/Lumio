@@ -1,5 +1,6 @@
 'use client'
 
+import {localizedLabels} from './language'
 import {useCallback, useEffect, useRef, useState, type FocusEvent} from 'react'
 
 export type WorkspacePage = '首页' | '探索' | '收藏' | '申请' | '我的资料' | '文档' | '写作' | '指南' | '设置'
@@ -13,11 +14,11 @@ type EditorSelection =
   | {kind: 'rich'; anchorNode: Node; anchorOffset: number; focusNode: Node; focusOffset: number}
 
 const emptyDrafts: Record<EditablePage, boolean> = {'我的资料': false, '写作': false, '设置': false}
-const discardPrompt: Record<EditablePage, string> = {
+const discardPrompt: Record<EditablePage, string> = localizedLabels({
   '我的资料': '资料还有未保存的编辑。放弃本次编辑并离开？',
   '设置': '默认模型还有未保存的更改。放弃更改并离开？',
   '写作': '这份文稿还有未保存的编辑。放弃本次编辑并离开？',
-}
+})
 
 function editablePage(page: WorkspacePage): page is EditablePage {
   return page === '我的资料' || page === '写作' || page === '设置'

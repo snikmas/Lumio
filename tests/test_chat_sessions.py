@@ -512,3 +512,18 @@ def test_historical_saved_list_uses_its_own_receipt():
     assert chinese_readback(old_answer, receipt, fixture=False) is None
     assert chinese_readback(old_answer, {"type": "tool"}, fixture=True) is None
     assert chinese_readback(old_answer, {}, fixture=True) is None
+
+
+def test_reply_language_applies_to_one_turn_and_preserves_message_text(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    english = service.send(identifier, "hello", reply_language="en")["messages"]
+    assert english[0]["data"]["content"] == "hello"
+    assert english[0]["data"]["additional_kwargs"]["reply_language"] == "en"
+    assert "Hi, I’m Lumio" in english[-1]["data"]["content"]
+    listed = service.send(identifier, "View saved applications", reply_language="en")["messages"]
+    assert listed[-2]["data"]["name"] == "list_applications"
+    assert "No saved applications yet" in listed[-1]["data"]["content"]
+    chinese = service.send(identifier, "hello")["messages"]
+    assert "你好" in chinese[-1]["data"]["content"]
+    assert chinese[: len(english)] == english

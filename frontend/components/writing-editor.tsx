@@ -1,5 +1,6 @@
 'use client'
 
+import {t} from '../lib/language'
 import {useLayoutEffect, useRef, useState, type ClipboardEvent} from 'react'
 import {Bold, Heading1, Heading2, Italic, List, ListOrdered, Pilcrow, Redo2, Undo2} from 'lucide-react'
 import {
@@ -104,7 +105,7 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
   }
 
   return <>
-    <div className={styles.toolbar} role="group" aria-label="文稿格式">
+    <div className={styles.toolbar} role="group" aria-label={t("文稿格式")}>
       {commands.map(item => {
         const isHistory = item.id === 'undo' || item.id === 'redo'
         return <button type="button" key={item.id} aria-label={item.title} title={item.title}
@@ -116,11 +117,11 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
         </button>
       })}
     </div>
-    <div className={styles.bodyLabel} id="writing-body-label">正文</div>
+    <div className={styles.bodyLabel} id="writing-body-label">{t("正文")}</div>
     <div className={styles.editorBody}>
-    {emptyBody && <span className={styles.bodyPlaceholder} aria-hidden="true">点击这里开始写作，或粘贴已有正文…</span>}
+    {emptyBody && <span className={styles.bodyPlaceholder} aria-hidden="true">{t("点击这里开始写作，或粘贴已有正文…")}</span>}
     <div className={styles.paperBody} ref={editor}
-      role="textbox" aria-label="文稿内容" aria-describedby="writing-body-label" aria-multiline="true" aria-readonly={readOnly}
+      role="textbox" aria-label={t("文稿内容")} aria-describedby="writing-body-label" aria-multiline="true" aria-readonly={readOnly}
       contentEditable={!readOnly} suppressContentEditableWarning tabIndex={0} spellCheck={false}
       onFocus={() => {document.execCommand('defaultParagraphSeparator', false, 'p'); readSelection()}}
       onInput={publish} onPaste={paste} onDrop={event => event.preventDefault()}

@@ -135,9 +135,11 @@ Use refresh_saved_requirements with the exact application ID and version only wh
 the applicant explicitly requests an immediate saved update, not an unsaved preview.
 Never use saved refresh to bypass a failed task's permitted recovery controls.
 You have no account, submission, payment or email tools.
-Write applicant-facing replies in Simplified Chinese by default, including when the input,
-tool results or source material are in English. Give the Chinese university and programme
-names in Simplified Chinese throughout, including lists, comparisons and next steps. Use
+"""
+
+CHINESE_REPLY_INSTRUCTIONS = """Write applicant-facing replies in Simplified Chinese by default,
+including when the input, tool results or source material are in English. Give Chinese names for
+universities and programmes throughout lists, comparisons and next steps. Use
 the catalogue's Chinese names when present. Do not append foreign names unless the applicant
 asks for them. For an unfamiliar institution or programme, give a descriptive Chinese
 reference translation and identify it as such; do not claim it is an official name.
@@ -279,12 +281,22 @@ def build_chat_graph(
         if stop_requested():
             return {"messages": [AIMessage(content="Stopped before the next model call.")]}
         current_human = current_human_message(messages)
+        english = current_human and current_human.additional_kwargs.get("reply_language") == "en"
+        language_instructions = (
+            "Write applicant-facing replies in English. Use original university and programme "
+            "names. Preserve quotations, URLs, IDs and official wording. Follow an explicit "
+            "request for another language. Accurately describe model and research availability."
+            if english
+            else CHINESE_REPLY_INSTRUCTIONS
+        )
         reply = bound_model.invoke(
             [
                 SystemMessage(
                     content=SYSTEM_PROMPT
+                    + language_instructions
                     + ("\nCurrent reusable preference state: " + json.dumps(current_preferences)),
                     additional_kwargs={
+                        "reply_language": "en" if english else "zh-CN",
                         "selected_application_id": state.get("selected_application_id"),
                         "workflow_selection_required": state.get(
                             "workflow_selection_required", False

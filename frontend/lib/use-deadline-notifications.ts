@@ -1,5 +1,6 @@
 'use client'
 
+import {useNotice} from "./use-notice"
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {api, ApiError, json} from './workspace-api'
 
@@ -44,7 +45,7 @@ export function useDeadlineNotifications() {
   const [inbox, setInbox] = useState<Inbox | null>(null)
   const [readError, setReadError] = useState(false)
   const [pending, setPending] = useState(false)
-  const [writeError, setWriteError] = useState('')
+  const [writeError, setWriteError] = useNotice()
   const reader = useRef<{controller: AbortController; done: Promise<void>} | null>(null)
   const writing = useRef(false)
 
@@ -96,7 +97,7 @@ export function useDeadlineNotifications() {
       return true
     } catch (failure) {
       setWriteError(failure instanceof ApiError && failure.code === 'outcome_unknown'
-        ? '连接曾中断，请核对当前保存状态。'
+        ? "连接曾中断，请核对当前保存状态。"
         : failureMessage)
     } finally {
       writing.current = false
@@ -112,11 +113,11 @@ export function useDeadlineNotifications() {
     refresh,
     clearWriteError: () => setWriteError(''),
     mark: (id: string, action: 'read' | 'dismiss') =>
-      update(encodeURIComponent(id), {action}, '提醒可能已更新。请查看最新提醒后重试。'),
+      update(encodeURIComponent(id), {action}, "提醒可能已更新。请查看最新提醒后重试。"),
     saveSettings: (settings: Partial<DeadlineSettings>) =>
-      update('settings', settings, '无法保存提醒设置，请检查输入后重试。'),
+      update('settings', settings, "无法保存提醒设置，请检查输入后重试。"),
     watch: (id: string, watch: boolean) =>
-      update(`watch/${encodeURIComponent(id)}`, {watch}, '无法更新收藏提醒，请重新读取后重试。'),
+      update(`watch/${encodeURIComponent(id)}`, {watch}, "无法更新收藏提醒，请重新读取后重试。"),
   }
 }
 

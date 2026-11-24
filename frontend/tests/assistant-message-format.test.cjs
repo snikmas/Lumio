@@ -1,17 +1,7 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
-const fs = require('node:fs')
-const ts = require('typescript')
-
-function load(path) {
-  const source = fs.readFileSync(require.resolve(path), 'utf8')
-  const compiled = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText
-  const target = {exports: {}}
-  new Function('module', 'exports', compiled)(target, target.exports)
-  return target.exports
-}
-const {formatAssistantReply} = load('../lib/assistant-message-format.ts')
-const {assistantHistoryLabel, assistantHistoryPreview} = load('../lib/assistant-history.ts')
+const {formatAssistantReply} = require('../lib/assistant-message-format.ts')
+const {assistantHistoryLabel, assistantHistoryPreview} = require('../lib/assistant-history.ts')
 const source = {url: 'https://source.example.invalid/retained', provenance: 'maintained'}
 
 test('assistant replies preserve paragraph, list and emphasis structure', () => {

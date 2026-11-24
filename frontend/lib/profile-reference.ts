@@ -1,3 +1,4 @@
+import {englishLabel} from './language.ts'
 import { intendedSubjects, priorMajors, schools } from "./profile-reference-data"
 
 export { PROFILE_REFERENCE_VERSION } from "./profile-reference-data"
@@ -42,7 +43,7 @@ function matchScore(query: string, name: string): number {
 function makeIndex<T extends { id: string; label: string }>(entries: readonly T[], names: (entry: T) => readonly string[]) {
   return entries.map((entry) => ({
     entry,
-    names: Array.from(new Set([entry.label, ...names(entry)].map(compact))),
+    names: Array.from(new Set([entry.label, englishLabel(entry.label), ...names(entry)].map(compact))),
   }))
 }
 

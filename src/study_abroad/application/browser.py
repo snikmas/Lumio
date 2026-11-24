@@ -337,6 +337,7 @@ class BrowserWorkspace:
                 payload["message"],
                 expected_context=expected,
                 catalogue_reference=payload.get("catalogue_reference"),
+                reply_language=payload.get("reply_language"),
             )
         elif operation == "continue":
             self.chat.continue_pending(identifier, expected_context=expected)

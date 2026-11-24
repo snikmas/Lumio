@@ -1,5 +1,6 @@
 'use client'
 
+import {t} from '../lib/language'
 import {useState, type ReactNode} from 'react'
 import styles from './document-download.module.css'
 
@@ -38,9 +39,9 @@ export function DocumentDownload({documentId, filename, children, className, onD
 
   return <span className={styles.download}>
     <a href={href} className={className} aria-disabled={busy || undefined}
-      onClick={event => {event.preventDefault(); void download()}}>{busy ? '正在下载…' : children}</a>
-    {failed && <span className={styles.error} role="alert">无法下载此文件。请检查本地服务后重试。
-      <button type="button" className="outline-button" disabled={busy} onClick={() => void download()}>重试下载</button>
+      onClick={event => {event.preventDefault(); void download()}}>{busy ? t("正在下载…") : children}</a>
+    {failed && <span className={styles.error} role="alert">{t("无法下载此文件。请检查本地服务后重试。")}
+      <button type="button" className="outline-button" disabled={busy} onClick={() => void download()}>{t("重试下载")}</button>
     </span>}
   </span>
 }

@@ -168,6 +168,9 @@ class FixtureChatModel(BaseChatModel):
         )
 
     _starter_commands: ClassVar[dict[str, str]] = {
+        "View saved applications": "list",
+        "Check application progress": "status",
+        "How do I start an application?": "help",
         "查看已保存的申请": "list",
         "查看当前申请进度": "status",
         "查看准备预览": "preview",
@@ -295,6 +298,7 @@ class FixtureChatModel(BaseChatModel):
 
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):
         latest = messages[-1]
+        english = messages[0].additional_kwargs.get("reply_language") == "en"
         call = None
         if isinstance(latest, ToolMessage):
             result = json.loads(latest.content)
@@ -302,8 +306,49 @@ class FixtureChatModel(BaseChatModel):
                 (m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), ""
             )
             if latest.name == "get_catalogue_detail" and result.get("ok"):
-                answer = catalogue_reply(result["data"]["record"])
-            elif isinstance(prompt, str) and prompt.strip() in self._starter_commands:
+                record = result["data"]["record"]
+                if english:
+                    requirements = (record.get("catalogue") or {}).get("requirements", [])
+                    answer = "\n".join(
+                        [
+                            f"[Offline demo] {record['name']}",
+                            *(f"- {item['text']}" for item in requirements),
+                        ]
+                    )
+                    if not requirements:
+                        answer += (
+                            "\nNo verified requirements are listed. Check the official source."
+                        )
+                else:
+                    answer = catalogue_reply(record)
+            elif english and latest.name == "get_application_status" and result.get("ok"):
+                data = result["data"]
+                answer = f"{data['progress']}\nNext step: {data['next_action']['description']}"
+            elif english and latest.name == "list_applications" and result.get("ok"):
+                rows = result["data"]["applications"]
+                answer = (
+                    "Saved applications:\n"
+                    + "\n".join(
+                        "- "
+                        + " · ".join(
+                            filter(
+                                None,
+                                (
+                                    r["target"].get("institution"),
+                                    r["target"].get("programme"),
+                                    r["target"].get("intake"),
+                                ),
+                            )
+                        )
+                        for r in rows
+                    )
+                    if rows
+                    else "No saved applications yet. Choose a programme in Explore, "
+                    "review its requirements and save the application."
+                )
+            elif (
+                not english and isinstance(prompt, str) and prompt.strip() in self._starter_commands
+            ):
                 answer = self._starter_result(latest.name, result)
             elif not result.get("ok"):
                 answer = f"[fixture] Tool failed: {result['error']['code']}."
@@ -347,6 +392,11 @@ class FixtureChatModel(BaseChatModel):
                 "可以先到探索页面，打开「项目与资助」，按目标学位和学科筛选本地项目，"
                 "再打开感兴趣的项目核对申请要求。已有申请可以输入「查看已保存的申请」。"
             )
+            if english:
+                answer = (
+                    "In the offline demo you can explore the local catalogue, review requirements "
+                    "and view your saved applications. Open Explore to choose a programme."
+                )
             if verb == "help" or prompt.casefold().rstrip(" .!！?？。") in {
                 "hi",
                 "hello",
@@ -361,6 +411,11 @@ class FixtureChatModel(BaseChatModel):
                     "输入「查看已保存的申请」可以看看本机记录。"
                     "第一次选校，可以先去探索页面，打开大学，再查看感兴趣的项目。"
                 )
+                if english:
+                    answer = (
+                        "Hi, I’m Lumio. This offline demo uses local examples. Open Explore, "
+                        "choose a university and programme, or view your saved applications."
+                    )
             reference = messages[0].additional_kwargs.get("catalogue_reference")
             task_decision = (
                 self._task_decision(messages, text)

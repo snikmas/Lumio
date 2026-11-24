@@ -63,6 +63,7 @@ class ChatAction(Input):
         "dismiss_preference",
     ]
     message: str | None = Field(default=None, min_length=1, max_length=20000)
+    reply_language: Literal["en", "zh-CN"] | None = None
     catalogue_reference: CatalogueReference | None = None
     application_id: UUID | None = None
     preparation_operation: (
@@ -426,6 +427,10 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         payload = body.model_dump(mode="json")
         operation = payload.pop("operation")
         # Omit the new optional field for unchanged request fingerprints.
+        if body.reply_language is None:
+            payload.pop("reply_language")
+        elif operation != "message":
+            raise ChatError("invalid_request", "Only messages carry a reply language.")
         if body.catalogue_reference is None:
             payload.pop("catalogue_reference")
         elif operation != "message":

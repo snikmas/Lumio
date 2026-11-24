@@ -690,5 +690,18 @@ def test_fixture_citations_keep_provenance_and_context_blocks_mutations(tmp_path
             catalogue_reference={"opportunity_id": str(opportunity.opportunity_id)},
         )
         response = view(c, chat)["messages"][-1]
+        from study_abroad.domain.academic_display import chinese_name
+
+        assert chinese_name(opportunity.name) in response["text"]
+        assert response["citations"]
+        act(
+            c,
+            chat,
+            "message",
+            message="What does this programme require?",
+            reply_language="en",
+            catalogue_reference={"opportunity_id": str(opportunity.opportunity_id)},
+        )
+        response = view(c, chat)["messages"][-1]
         assert opportunity.name in response["text"]
         assert response["citations"]

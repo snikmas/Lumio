@@ -1,5 +1,6 @@
 'use client'
 
+import {t} from './language'
 import {useChineseText} from './chinese-display'
 import type {ApplicationKind, Target} from './workspace-api'
 import {applicationLabel} from './application-label'
@@ -15,7 +16,7 @@ export function OriginalAcademicNames({values}: {values: (string | null | undefi
   const chinese = useAcademicLabel()
   const originals = [...new Set(values.filter((value): value is string => !!value && chinese(value) !== value))]
   if (!originals.length) return null
-  return <details className="academic-originals"><summary>查看外文名称</summary>
+  return <details className="academic-originals"><summary>{t("查看外文名称")}</summary>
     {originals.map(value => <p key={value}>{value}</p>)}
   </details>
 }

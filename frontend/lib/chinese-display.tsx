@@ -1,5 +1,6 @@
 'use client'
 
+import {currentLanguage} from './language'
 import {createContext, useContext, useEffect, useMemo, useState, type ReactNode} from 'react'
 import {api, json, type Connection} from './workspace-api'
 import {catalogueText} from './catalogue-display'
@@ -77,7 +78,7 @@ export function useChineseText(markReference = true) {
     return source
   }
   return (source?: string | null): string => {
-    if (!source) return ''
+    if (!source || currentLanguage() === 'en') return source || ''
     // Fit long historical paragraphs into bounded API requests without dropping their tail.
     const result = displayPieces(source).map(lookup).join('')
     return markReference && isMachineTranslation(source, translated) ? result + '（参考译文）' : result

@@ -1,5 +1,7 @@
 'use client'
 
+import {useNotice} from "../lib/use-notice"
+import {localizedLabels, t} from '../lib/language'
 import {intakeLabel} from '../lib/catalogue-display'
 import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useRef, useState} from 'react'
@@ -8,18 +10,18 @@ import {api, json, modelChoice, type ResearchJob} from '@/lib/workspace-api'
 import {DraftDetails} from './connected-workspace'
 import {ManualSourceReview} from './manual-source-review'
 
-const states: Record<ResearchJob['state'], string> = {
+const states: Record<ResearchJob['state'], string> = localizedLabels({
   queued: '已排队', running: '正在研究', completed: '研究结果已保留', awaiting_clarification: '需要补充信息',
   failed: '研究受阻', interrupted: '研究已中断', cancelled: '已取消',
-}
-const stages: Record<string, string> = {
+})
+const stages: Record<string, string> = localizedLabels({
   resolve_target: '确认项目', gather_sources: '收集官方来源', extract_requirements: '整理要求',
   validate_evidence: '核对证据', present_preview: '保留研究结果', prepare_programme: '准备研究',
-}
+})
 function jobLabel(job: ResearchJob, label: (name: string | null) => string) {
   if (job.preview?.draft) return [label(job.preview.draft.target.institution), label(job.preview.draft.target.programme)].filter(Boolean).join(' · ')
   try {return new URL(job.request.source_url || '').hostname}
-  catch {return '项目研究'}
+  catch {return t("项目研究")}
 }
 
 function savedApplicationForJob(job: ResearchJob) {
@@ -36,10 +38,10 @@ function savedApplicationForJob(job: ResearchJob) {
 }
 
 function jobStatus(job: ResearchJob, applicationId = savedApplicationForJob(job)) {
-  if (applicationId) return '已保存申请'
+  if (applicationId) return t("已保存申请")
   if (job.state !== 'completed') return states[job.state]
-  if (job.current_workflow_revision !== job.workflow_revision) return '历史研究预览'
-  if (job.workflow_phase === 'preview_ready') return '研究预览 · 待确认保存'
+  if (job.current_workflow_revision !== job.workflow_revision) return t("历史研究预览")
+  if (job.workflow_phase === 'preview_ready') return t("研究预览 · 待确认保存")
   return states.completed
 }
 
@@ -69,7 +71,7 @@ export function ResearchJobsPanel({workspace: w, openApplication}: {workspace: W
     let disposed = false
     const scope = {chatId, jobId, listing: w.research, receipt}
     void api<ResearchJob>(`/chats/${chatId}/research-jobs/${jobId}`).then(result => {
-      if (result.chat_id !== chatId || result.job_id !== jobId) throw new Error('无法确认研究记录的身份。')
+      if (result.chat_id !== chatId || result.job_id !== jobId) throw new Error(t("无法确认研究记录的身份。"))
       if (!disposed) setRead({...scope, result: {job: result}})
     }).catch(failure => {
       if (!disposed) setRead({...scope, result: {error: (failure as Error).message}})
@@ -109,18 +111,18 @@ export function ResearchJobsPanel({workspace: w, openApplication}: {workspace: W
   const refreshRequired = applicationId && (error || (receipt?.refreshRequired && !refreshedAfterSave))
   const refreshDetails = () => setReload(value => value + 1)
   if (!chatId || !jobId) return null
-  return <section className="research-jobs" aria-label="保留的项目研究">
-    <div className="section-toolbar"><div><h2 ref={heading} tabIndex={-1} className="section-title">项目研究</h2><p className="section-description">离开页面后仍会保留进度。研究完成后，由你确认保存申请。</p></div><span className="status-badge">{jobs.filter(job => ['queued', 'running'].includes(job.state)).length} 项进行中</span></div>
-    <label className="task-selector">当前对话的研究<select aria-label="当前对话的研究" value={jobId} onChange={event => w.selectResearchJob(event.target.value)}>
-      {!summary && <option value={jobId}>{detail ? jobLabel(detail, label) : '正在读取所选研究…'}</option>}
-      {jobs.map((job, index) => <option key={job.job_id} value={job.job_id}>{jobLabel(job, label)} · {intakeLabel(job.request.intake)} · {jobStatus(job, w.researchSaveReceipts[job.job_id]?.applicationId)} · 研究 {jobs.length - index}</option>)}
+  return <section className="research-jobs" aria-label={t("保留的项目研究")}>
+    <div className="section-toolbar"><div><h2 ref={heading} tabIndex={-1} className="section-title">{t("项目研究")}</h2><p className="section-description">{t("离开页面后仍会保留进度。研究完成后，由你确认保存申请。")}</p></div><span className="status-badge">{jobs.filter(job => ['queued', 'running'].includes(job.state)).length} {t("项进行中")}</span></div>
+    <label className="task-selector">{t("当前对话的研究")}<select aria-label={t("当前对话的研究")} value={jobId} onChange={event => w.selectResearchJob(event.target.value)}>
+      {!summary && <option value={jobId}>{detail ? jobLabel(detail, label) : t("正在读取所选研究…")}</option>}
+      {jobs.map((job, index) => <option key={job.job_id} value={job.job_id}>{jobLabel(job, label)} · {intakeLabel(job.request.intake)} · {jobStatus(job, w.researchSaveReceipts[job.job_id]?.applicationId)} {t("· 研究")} {jobs.length - index}</option>)}
     </select></label>
-    {w.research.has_more && <p className="section-description">显示最近 {w.research.limit} 项研究。</p>}
-    {refreshRequired && <div className="connection-notice"><span role="status">申请已保存，研究详情需要刷新。</span><button className="outline-button" onClick={refreshDetails}>重新读取研究</button></div>}
-    {error && !refreshRequired && <div className="connection-notice" role="alert">{error}<button className="outline-button" onClick={refreshDetails}>重新读取研究</button></div>}
+    {w.research.has_more && <p className="section-description">{t("显示最近")} {w.research.limit} {t("项研究。")}</p>}
+    {refreshRequired && <div className="connection-notice"><span role="status">{t("申请已保存，研究详情需要刷新。")}</span><button className="outline-button" onClick={refreshDetails}>{t("重新读取研究")}</button></div>}
+    {error && !refreshRequired && <div className="connection-notice" role="alert">{error}<button className="outline-button" onClick={refreshDetails}>{t("重新读取研究")}</button></div>}
     {shown ? <ResearchDetail key={`${shown.chat_id}:${shown.job_id}:${shown.attempts}`} job={shown} workspace={w} detailCurrent={Boolean(freshDetail) && !error} applicationId={applicationId} reload={refreshDetails} openApplication={openApplication}/>
-      : applicationId ? <button className="outline-button" onClick={() => openApplication(applicationId)}>查看已保存的申请</button>
-      : !error && <p role="status">正在读取保留的研究…</p>}
+      : applicationId ? <button className="outline-button" onClick={() => openApplication(applicationId)}>{t("查看已保存的申请")}</button>
+      : !error && <p role="status">{t("正在读取保留的研究…")}</p>}
   </section>
 }
 
@@ -128,7 +130,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
   const [answer, setAnswer] = useState<{questionRevision: number; text: string} | null>(null)
   const [cancelling, setCancelling] = useState(false)
   const chinese = useAcademicLabel()
-  const [cancelError, setCancelError] = useState('')
+  const [cancelError, setCancelError] = useNotice()
   const cancelAction = useRef<string | null>(null)
   const mounted = useRef(true)
   useEffect(() => {mounted.current = true; return () => {mounted.current = false}}, [])
@@ -164,33 +166,33 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
     finally {if (mounted.current) setCancelling(false)}
   }
   return <div className="preparation-result research-result" data-job-id={job.job_id} data-job-state={job.state}>
-    <div className="research-status"><strong role="status">{jobStatus(job, applicationId)}</strong><span>{job.current_stage ? stages[job.current_stage] || '正在处理' : ''}</span></div>
-    <p className="section-description">{intakeLabel(job.request.intake)} · {modelChoice(w.aiSettings, job.session_route)?.model_label ?? (job.session_route === 'fixture' ? '离线样例' : '当前对话模型')} · 第 {job.attempts} 次尝试</p>
-    {job.request.source_url && <a className="research-source" href={job.request.source_url} target="_blank" rel="noreferrer">研究的官方项目链接</a>}
-    {job.state === 'queued' && <p className="section-description">等待本地研究服务处理。请保持启动程序运行。</p>}
-    {job.state === 'interrupted' && <p className="connection-notice">已完成的阶段仍保留。确认重试后才会继续，不会自动重新发送请求。</p>}
-    {job.state === 'cancelled' && <p className="section-description">后续研究已停止。已经发送的请求可能仍在结束，结果不会自动保存为申请。</p>}
+    <div className="research-status"><strong role="status">{jobStatus(job, applicationId)}</strong><span>{job.current_stage ? stages[job.current_stage] || t("正在处理") : ''}</span></div>
+    <p className="section-description">{intakeLabel(job.request.intake)} · {modelChoice(w.aiSettings, job.session_route)?.model_label ?? (job.session_route === 'fixture' ? t("离线样例") : t("当前对话模型"))} {t("· 第")} {job.attempts} {t("次尝试")}</p>
+    {job.request.source_url && <a className="research-source" href={job.request.source_url} target="_blank" rel="noreferrer">{t("研究的官方项目链接")}</a>}
+    {job.state === 'queued' && <p className="section-description">{t("等待本地研究服务处理。请保持启动程序运行。")}</p>}
+    {job.state === 'interrupted' && <p className="connection-notice">{t("已完成的阶段仍保留。确认重试后才会继续，不会自动重新发送请求。")}</p>}
+    {job.state === 'cancelled' && <p className="section-description">{t("后续研究已停止。已经发送的请求可能仍在结束，结果不会自动保存为申请。")}</p>}
     {(job.failure || job.error_code) && <p className="connection-notice">{chinese(job.failure?.message || job.error_code)}</p>}
-    {job.state === 'failed' && (canRevalidateIntake ? <p className="section-description">可以用这次已保留的官方来源重新核对入学年份。</p> : <p className="section-description">
-      {job.request.source_url ? '先核对上方的官方项目链接。' : '先从大学的官方目录核对该项目。'}
-      {job.allowed_actions.includes('retry') ? '确认来源可用后，可以重新研究。' : '如果找到可用的官方链接，可手动开始准备。'}
+    {job.state === 'failed' && (canRevalidateIntake ? <p className="section-description">{t("可以用这次已保留的官方来源重新核对入学年份。")}</p> : <p className="section-description">
+      {job.request.source_url ? t("先核对上方的官方项目链接。") : t("先从大学的官方目录核对该项目。")}
+      {job.allowed_actions.includes('retry') ? t("确认来源可用后，可以重新研究。") : t("如果找到可用的官方链接，可手动开始准备。")}
     </p>)}
     {cancelError && <p className="connection-notice" role="alert">{cancelError}</p>}
-    {conflict && <div className="connection-notice" role="alert"><p>对话或研究已更新。请核对最新内容，再确认一次。</p><button className="outline-button" disabled={w.busy} onClick={() => {reload(); void w.refresh()}}>重新读取对话和研究</button></div>}
-    {canReview && syncing && (clarification || canSave || canRetry) && !selectWorkflow && <p className="section-description" role="status">正在同步对话和研究进度…</p>}
-    {canReview && selectWorkflow && <div className="connection-notice"><p>继续之前，请将这项研究选为当前准备任务。</p><button className="outline-button" disabled={blocked} onClick={() => void w.action('preparation', {preparation_operation: 'activate', arguments: {selector: job.workflow_id}})}>用于当前准备任务</button></div>}
+    {conflict && <div className="connection-notice" role="alert"><p>{t("对话或研究已更新。请核对最新内容，再确认一次。")}</p><button className="outline-button" disabled={w.busy} onClick={() => {reload(); void w.refresh()}}>{t("重新读取对话和研究")}</button></div>}
+    {canReview && syncing && (clarification || canSave || canRetry) && !selectWorkflow && <p className="section-description" role="status">{t("正在同步对话和研究进度…")}</p>}
+    {canReview && selectWorkflow && <div className="connection-notice"><p>{t("继续之前，请将这项研究选为当前准备任务。")}</p><button className="outline-button" disabled={blocked} onClick={() => void w.action('preparation', {preparation_operation: 'activate', arguments: {selector: job.workflow_id}})}>{t("用于当前准备任务")}</button></div>}
     {canReview && clarification && <form className="preparation-form" onSubmit={event => {
       event.preventDefault()
       if (answerBlocked) return
       void w.researchAction('answer', job, {workflow_revision: job.workflow_revision, question_revision: clarification.question_revision, answer: answerText})
-    }}><label>{chinese(clarification.clarification.question)}<input value={answerText} maxLength={2000} onChange={event => setAnswer({questionRevision: clarification.question_revision, text: event.target.value})} required/></label><button className="primary-button" disabled={answerBlocked}>确认回答</button></form>}
+    }}><label>{chinese(clarification.clarification.question)}<input value={answerText} maxLength={2000} onChange={event => setAnswer({questionRevision: clarification.question_revision, text: event.target.value})} required/></label><button className="primary-button" disabled={answerBlocked}>{t("确认回答")}</button></form>}
     {job.preview?.draft && <DraftDetails draft={job.preview.draft}/>}
     {detailCurrent && job.manual_review_available && <ManualSourceReview job={job} workspace={w} openApplication={openApplication}/>}
     <div className="action-row">
-      {!applicationId && job.allowed_actions.includes('cancel') && <button className="outline-button" disabled={cancelling} onClick={() => void cancel()}>{cancelling ? '正在取消…' : '取消这次研究'}</button>}
-      {canReview && canRetry && <button className="outline-button" disabled={blocked || syncing} onClick={() => void w.researchAction('retry', job)}>{canRevalidateIntake ? '用已保留的证据重新核对' : '重新研究'}</button>}
-      {canReview && canSave && <button className="primary-button" disabled={blocked || syncing || !job.result_ref} onClick={() => void w.researchAction('save', job, {workflow_revision: job.workflow_revision, result_ref: job.result_ref})}>确认保存申请</button>}
-      {applicationId && <button className="outline-button" onClick={() => openApplication(applicationId)}>查看已保存的申请</button>}
+      {!applicationId && job.allowed_actions.includes('cancel') && <button className="outline-button" disabled={cancelling} onClick={() => void cancel()}>{cancelling ? t("正在取消…") : t("取消这次研究")}</button>}
+      {canReview && canRetry && <button className="outline-button" disabled={blocked || syncing} onClick={() => void w.researchAction('retry', job)}>{canRevalidateIntake ? t("用已保留的证据重新核对") : t("重新研究")}</button>}
+      {canReview && canSave && <button className="primary-button" disabled={blocked || syncing || !job.result_ref} onClick={() => void w.researchAction('save', job, {workflow_revision: job.workflow_revision, result_ref: job.result_ref})}>{t("确认保存申请")}</button>}
+      {applicationId && <button className="outline-button" onClick={() => openApplication(applicationId)}>{t("查看已保存的申请")}</button>}
     </div>
   </div>
 }

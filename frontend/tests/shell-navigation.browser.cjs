@@ -38,6 +38,12 @@ async function fixturePage(run, viewport = {width: 1440, height: 1000}) {
 }
 
 const button = (scope, name) => scope.getByRole('button', {name, exact: true})
+
+async function openWorkspaceGuide(page) {
+  await page.locator('.workspace-menu > summary').click()
+  await button(page.locator('.workspace-menu'), '指南与帮助').click()
+}
+
 const heading = (page, name) => page.getByRole('heading', {name, exact: true})
 const nav = (page, name) => button(page.getByRole('navigation', {name: '主导航'}), name)
 const textbox = (page, name) => page.getByRole('textbox', {name, exact: true})
@@ -189,7 +195,7 @@ test('Guide opens Plan with selection intact, then a different Plan row opens it
   await selection.selectOption(first)
   await heading(page, '下一步').waitFor()
 
-  await button(page, '指南与帮助').click()
+  await openWorkspaceGuide(page)
   await heading(page, '指南与帮助').waitFor()
   await button(page, '查看申请计划').click()
   await heading(page, '我的计划').waitFor()
@@ -313,7 +319,7 @@ test('desktop destinations survive refresh and Back can be cancelled without los
 }))
 
 test('Guide topics use matching destinations and keyboard selection survives returning from a destination', {timeout: 45000}, async () => fixturePage(async page => {
-  await button(page, '指南与帮助').click()
+  await openWorkspaceGuide(page)
   const topic = name => page.getByRole('tab', {name, exact: true})
   await topic('找方向').click()
   await button(page, '填写申请意向').click()

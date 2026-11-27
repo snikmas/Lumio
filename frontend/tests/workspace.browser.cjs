@@ -394,7 +394,7 @@ test('a new chat has no inherited target and keeps its draft through keyboard re
   await navigate(page, '问小渡')
   await navigate(page, '开始新对话')
   await page.waitForFunction(() => sessionStorage.getItem('jingdong-chat-id'))
-  await page.locator('.assistant-target').getByText('通用咨询', {exact:true}).waitFor()
+  await page.getByPlaceholder('你想处理什么？').waitFor()
   await page.locator('#assistant-input').fill('Synthetic unsent draft')
   const divider = page.getByRole('separator', {name: '调整 小渡 对话宽度；方向键调整，Home 最窄，End 最宽'})
   await divider.focus()

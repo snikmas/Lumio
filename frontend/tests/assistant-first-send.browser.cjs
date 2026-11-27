@@ -65,7 +65,7 @@ test('first Send reserves one local chat and declining keeps its draft outside h
     const before = (await api('/chats')).map(chat => chat.session_id)
     const writes = observeWrites(page)
     await start(page, question)
-    await assistant(page).getByText('通用咨询', {exact: true}).waitFor()
+    await assistant(page).getByPlaceholder('你想处理什么？').waitFor()
     assert.equal(await selectedChat(page), null)
     await send(page).dblclick()
     await approve(page).waitFor()
@@ -521,7 +521,7 @@ for (const pinned of [false, true]) {
       const panel = assistant(page)
       const reference = panel.locator('.assistant-read-scope')
       await reference.getByText(chinese(programme.name), {exact: true}).waitFor()
-      if (pinned) await panel.locator('.assistant-session').getByText(/录取申请/).waitFor()
+      if (pinned) await panel.locator('.assistant-target').getByText(/录取申请/).waitFor()
       const question = prompt('requirements for this programme')
       await input(page).fill(question)
       await send(page).click()
@@ -550,55 +550,93 @@ for (const pinned of [false, true]) {
 }
 
 
-test('a first-use starter sends after cloud consent without using the composer', options, async () => {
+test('explicit application switches, scoped history and collapse preserve the original draft', options, async () => {
   await withAssistant(async (page, api) => {
-    await page.goto('/')
-    await openAssistant(page)
+    const [first, second] = await api('/_test/application-pair', 'POST')
+    async function chatFor(applicationId) {
+      const {session_id: id} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic programme'})
+      const {context_revision} = await api(`/chats/${id}`)
+      await api(`/chats/${id}/actions`, 'POST', {
+        action_id: crypto.randomUUID(), expected_context: context_revision, operation: 'select', application_id: applicationId,
+      })
+      return id
+    }
+    const a = {id: await chatFor(first), applicationId: first}
+    const otherChatForA = await chatFor(first)
+    const b = {applicationId: second}
+    const detail = await api('/applications/' + second)
+    if (detail.journey) {
+      await api('/applications/' + second + '/lifecycle', 'PUT', {
+        action_id: crypto.randomUUID(), expected_version: detail.journey.version,
+        operation: 'institution_acknowledged', value: 'Synthetic acknowledgement',
+      })
+      assert.equal((await api('/applications/' + first)).journey.stage, 'prepare')
+      assert.equal((await api('/applications/' + second)).journey.stage, 'waiting')
+    } else {
+      // Exercise Home's optional detail contract when running against the older backend.
+      const stages = new Map([[first, 'prepare'], [second, 'waiting']])
+      await page.route(url => url.pathname.startsWith('/api/applications/') && stages.has(url.pathname.split('/').at(-1)), async route => {
+        const response = await route.fetch()
+        const envelope = await response.json()
+        const id = envelope.data.application.application_id
+        envelope.data.journey = {application_id: id, stage: stages.get(id)}
+        await route.fulfill({response, json: envelope})
+      })
+    }
+    await page.addInitScript(({a}) => {
+      sessionStorage.setItem('jingdong-chat-id', a.id)
+      sessionStorage.setItem('jingdong-application-id', a.applicationId)
+      localStorage.setItem('lumio-language', 'en')
+    }, {a})
+    await page.goto('/#applications')
+    const selectRecord = page.locator('.task-selector select')
+    await selectRecord.selectOption(a.applicationId)
+    await button(page, 'Ask Lumio').click()
     const panel = assistant(page)
-    await panel.getByRole('heading', {name: '你好，我是小渡', exact: true}).waitFor()
-    await panel.getByText('通用咨询', {exact: true}).waitFor()
-    await panel.getByText('可以聊选校与申请规划。要处理具体申请，请先明确选择目标。', {exact: true}).waitFor()
-    assert.equal(await selectedChat(page), null)
-    assert.equal(await panel.getByText('新对话默认模型', {exact: true}).isVisible(), false)
-    const modelMenu = panel.locator('summary').filter({hasText: '模型与授权'})
-    await modelMenu.click()
-    await panel.getByText('新对话默认模型', {exact: true}).waitFor()
-
-    const question = '我想规划留学申请，请先问我需要了解哪些背景信息。'
-    const writes = observeWrites(page)
-    await button(panel, '帮我规划选校').click()
-    await approve(page).waitFor()
-    assert.equal(await modelMenu.evaluate(summary => summary.parentElement.open), false)
-    assert.equal(await input(page).inputValue(), '')
-    assert.deepEqual(writes.map(write => write.path), ['/api/chats'])
-    assert.deepEqual(await callsFor(api, question), [])
-
-    await approve(page).click()
-    await assertOneTurn(page, api, question)
-  })
-})
-
-test('an authorized chat sends a starter immediately and keeps a separate draft', options, async () => {
-  await withAssistant(async (page, api) => {
-    const {session_id: id, route} = await api('/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic authorized chat'})
-    await grant(api, id)
-    await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), id)
-    await page.goto('/')
-    await openAssistant(page)
-
-    const draft = prompt('unsent draft')
-    const question = '我还没有选定项目，想先了解申请材料通常有哪些，以及哪些要求必须按项目核实。'
-    const writes = observeWrites(page)
+    await panel.getByPlaceholder('Which documents do I still need?').waitFor()
+    assert.equal(await panel.getByText(/Select a preparation task using Change/).count(), 0)
+    const draft = prompt('transcript draft')
     await input(page).fill(draft)
-    await button(assistant(page), '我需要准备哪些材料？').click()
-    await submitted(page, question).waitFor()
-    await answer(page).waitFor()
-
+    const writes = observeWrites(page)
+    await selectRecord.selectOption(b.applicationId)
+    const resume = panel.getByRole('button', {name: /^Continue with /})
+    await resume.waitFor()
+    assert.equal(await selectedChat(page), a.id)
     assert.equal(await input(page).inputValue(), draft)
-    assert.equal(await selectedChat(page), id)
-    assert.deepEqual(writes.map(write => write.path), [`/api/chats/${id}/actions`])
-    assert.deepEqual(await callsFor(api, question), [{message: question, route}])
-    assert.deepEqual(await callsFor(api, draft), [])
+    assert.equal(await input(page).getAttribute('placeholder'), 'Which documents do I still need?')
+    assert.deepEqual(writes, [])
+    await resume.click()
+    await panel.getByPlaceholder('Is there a follow-up due?').waitFor()
+    const bChat = await selectedChat(page)
+    assert.notEqual(bChat, a.id)
+    const fresh = await api(`/chats/${bChat}`)
+    assert.equal(fresh.selected_application_id, b.applicationId)
+    assert.equal(fresh.cloud_consent, false)
+    assert.deepEqual(fresh.messages, [])
+    // A has two conversations with the same title. Select the exact session that owns the draft.
+    await selectRecord.selectOption(a.applicationId)
+    await resume.click()
+    const history = panel.locator('#assistant-chat')
+    await history.waitFor()
+    const entries = await history.locator('option').evaluateAll(items => items.filter(o => o.value).map(o => o.value))
+    assert.deepEqual(new Set(entries), new Set([a.id, otherChatForA]))
+    assert.match(await history.locator(`option[value="${a.id}"]`).innerText(), /Draft/)
+    await history.selectOption(a.id)
+    await panel.getByPlaceholder('Which documents do I still need?').waitFor()
+    assert.equal(await input(page).inputValue(), draft)
+    await panel.getByRole('button', {name: 'Minimize Lumio'}).click()
+    await button(page, 'Ask Lumio').click()
+    assert.equal(await input(page).inputValue(), draft)
+    await selectRecord.selectOption(b.applicationId)
+    await resume.click()
+    await panel.getByPlaceholder('Is there a follow-up due?').waitFor()
+    assert.equal(await selectedChat(page), bChat)
+    await panel.getByRole('button', {name: 'Start a new conversation'}).click()
+    await panel.getByPlaceholder('What would you like to work on?').waitFor()
+    const general = await api(`/chats/${await selectedChat(page)}`)
+    assert.equal(general.selected_application_id, null)
+    assert.equal(general.cloud_consent, false)
+    assert.equal(writes.filter(write => write.body?.operation === 'message').length, 0)
   })
 })
 
@@ -660,7 +698,7 @@ test('assistant formatting keeps sources bounded and diagnostics separate from t
     await page.route(url => url.pathname === `/api/chats/${id}`, route =>
       route.fulfill({json: {ok: true, data: {...snapshot, messages}}}))
     await page.route(url => url.pathname === '/api/chats', route => route.request().method() === 'GET'
-      ? route.fulfill({json: {ok: true, data: [{session_id: id, title: snapshot.title, route: snapshot.route, status: 'idle', created_at: '2026-11-18T09:35:00Z', updated_at: '2026-11-19T09:35:00Z'}]}})
+      ? route.fulfill({json: {ok: true, data: [{session_id: id, title: snapshot.title, route: snapshot.route, selected_application_id: null, status: 'idle', created_at: '2026-11-18T09:35:00Z', updated_at: '2026-11-19T09:35:00Z'}]}})
       : route.continue())
     await page.goto('/')
     await openAssistant(page)
@@ -677,13 +715,11 @@ test('assistant formatting keeps sources bounded and diagnostics separate from t
     await reply.getByText('<img src=x onerror="window.syntheticMarkupExecuted=true">', {exact: true}).waitFor()
     assert.equal(await page.evaluate(() => window.syntheticMarkupExecuted), undefined)
 
-    await panel.getByText('对话历史', {exact: true}).click()
+    await panel.getByText('历史', {exact: true}).click()
     const historyLabel = await panel.locator(`#assistant-chat option[value="${id}"]`).innerText()
     assert.match(historyLabel, /最近活动 2026\/11\/19/)
     assert.match(historyLabel, /Latest synthetic question/)
-    await panel.getByText('对话历史', {exact: true}).click()
-    await panel.getByText('对话详情', {exact: true}).click()
-    await panel.getByText('可以继续对话', {exact: true}).waitFor()
+    await panel.getByText('历史', {exact: true}).click()
     assert.equal(await panel.getByText(id, {exact: true}).isVisible(), false)
     assert.equal(await panel.getByText('工具结果 · synthetic_tool', {exact: true}).isVisible(), false)
     await panel.getByText('技术诊断（原始记录）', {exact: true}).click()
@@ -768,5 +804,53 @@ test('an English provider reply displays in Chinese on first send and after reop
     await body.getByText('The university offers academic support throughout the semester.', {exact: true}).waitFor()
     assert.equal((await callsFor(api, question)).length, 1)
     assert.equal((await api(`/chats/${id}`)).messages.at(-1).text, 'The university offers academic support throughout the semester.')
+  })
+})
+
+test('history restores each draft when its conversation is outside the recent list', options, async () => {
+  await withAssistant(async (page, api) => {
+    const general = prompt('general draft')
+    const older = prompt('draft in an older chat')
+    await start(page, general)
+    const panel = assistant(page)
+    await button(panel, '开始新对话').click()
+    const olderId = await eventually(() => selectedChat(page), 'explicit new chat')
+    await input(page).fill(older)
+    await panel.getByText('历史', {exact: true}).click()
+    const history = panel.locator('#assistant-chat')
+    const olderOption = history.locator(`option[value="${olderId}"]`)
+    await olderOption.waitFor({state: 'attached'})
+    await button(panel, '通用咨询 · 草稿').click()
+    assert.equal(await selectedChat(page), null)
+    assert.equal(await input(page).inputValue(), general)
+
+    await send(page).click()
+    await approve(page).waitFor()
+    const reservedId = await selectedChat(page)
+    await decline(page).click()
+    assert.notEqual(reservedId, olderId)
+    assert.ok((await api('/chats')).some(chat => chat.session_id === olderId))
+    assert.ok(!(await api('/chats')).some(chat => chat.session_id === reservedId))
+
+    const truncatedHistory = (await api('/chats')).filter(chat => chat.session_id !== olderId)
+    await page.route(/\/api\/chats$/, route => route.fulfill({json: {ok: true, data: truncatedHistory}}))
+    const refreshed = page.waitForResponse(response => pathOf(response.request()) === '/api/chats')
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await refreshed
+    await panel.getByText('历史', {exact: true}).click()
+    const reservationOption = history.locator(`option[value="${reservedId}"]`)
+    await reservationOption.waitFor({state: 'attached'})
+    await olderOption.waitFor({state: 'attached'})
+    const labels = [await olderOption.textContent(), await reservationOption.textContent()]
+    assert.notEqual(labels[0], labels[1])
+    assert.ok(labels.every(label => label.endsWith('草稿')))
+    await history.selectOption(olderId)
+    assert.equal(await selectedChat(page), olderId)
+    assert.equal(await input(page).inputValue(), older)
+    await history.selectOption(reservedId)
+    assert.equal(await selectedChat(page), reservedId)
+    assert.equal(await input(page).inputValue(), general)
+    assert.deepEqual(await callsFor(api, general), [])
+    assert.deepEqual(await callsFor(api, older), [])
   })
 })

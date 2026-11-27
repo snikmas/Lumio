@@ -16,6 +16,12 @@ const heroAvatars: Record<string,string> = {
   '/avatars/boy-01.png': '/avatars/boy-01-hero.webp',
 }
 
+export function homeApplication(workspace: Workspace) {
+  const detailed = workspace.detail?.application
+  if (detailed?.application_id === workspace.applicationId) return detailed
+  return workspace.applications.find(item => item.application_id === workspace.applicationId) ?? workspace.applications[0]
+}
+
 export default function HomeWorkspace({workspace:w,avatar,onNavigate,onContinue,onOpenApplication,onOpenResearch}:{
   workspace: Workspace
   avatar: AssistantAvatar
@@ -41,7 +47,7 @@ export default function HomeWorkspace({workspace:w,avatar,onNavigate,onContinue,
   }, [attempt])
 
   const detail = w.detail?.application.application_id === w.applicationId ? w.detail : null
-  const application = detail?.application ?? w.applications.find(item=>item.application_id === w.applicationId) ?? w.applications[0]
+  const application = homeApplication(w)
   const current = application?.draft.target
   const task = w.chat?.workflow_summary
   const applicationId = application?.application_id ?? task?.result_application_id ?? undefined

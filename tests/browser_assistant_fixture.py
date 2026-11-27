@@ -13,6 +13,7 @@ from study_abroad.agent.models import FixtureChatModel
 from study_abroad.api.browser import create_browser_app
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.domain.models import ApplicationDraft
 from study_abroad.infrastructure.providers.codex_subscription import (
     SUBSCRIPTION_MODELS,
     SubscriptionError,
@@ -121,6 +122,33 @@ def make_app(workspace, frontend_port, api_port):
         response = await call_next(request)
         response.headers["X-Lumio-Test-Fixture"] = "assistant-synthetic-model-only"
         return response
+
+    @app.post("/api/_test/application-pair")
+    def application_pair():
+        ids = []
+        for institution, programme in (
+            ("Northbridge", "MSc Design"),
+            ("Eastmere", "MSc Computing"),
+        ):
+            draft = ApplicationDraft.model_validate(
+                {
+                    "target": {
+                        "institution": institution,
+                        "programme": programme,
+                        "qualification": "master",
+                        "intake": "September 2027",
+                        "candidate_url": f"https://example.invalid/{institution}",
+                    },
+                    "preparation_state": "needs_evidence_review",
+                    "next_action": {
+                        "owner": "applicant",
+                        "description": "Review the transcript requirement",
+                        "reason": "Synthetic application walkthrough",
+                    },
+                }
+            )
+            ids.append(str(runtime.applications.save(draft)))
+        return {"ok": True, "data": ids}
 
     @app.get("/api/_test/assistant-calls")
     def model_calls():

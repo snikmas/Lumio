@@ -205,6 +205,34 @@ def test_explore_route_uses_shipped_directories(tmp_path):
             identity("university:waterloo")
         )
 
+        english = read(tab="universities", query="Nursing", limit=100)
+        chinese = read(tab="universities", query="护理", limit=100)
+        assert english["items"] == chinese["items"]
+        assert any(
+            group["university"]["university_id"] == str(identity("university:edinburgh"))
+            for group in chinese["items"]
+        )
+
+        manchester_ids = {item.name: str(item.opportunity_id) for item in entries()}
+        programme_id = manchester_ids["MSc Advanced Computer Science"]
+        award_id = manchester_ids["Manchester Alumni Loyalty Discount"]
+
+        def programme(query):
+            groups = read(tab="universities", query=query)["items"]
+            return next(
+                row
+                for group in groups
+                for row in group["matching_programmes"]
+                if row["opportunity_id"] == programme_id
+            )
+
+        def award(query):
+            rows = read(tab="scholarships", query=query)["items"]
+            return next(row for row in rows if row["opportunity_id"] == award_id)
+
+        assert programme("MSc Advanced Computer Science") == programme("高级计算机科学理学硕士")
+        assert award("Manchester Alumni Loyalty Discount") == award("曼彻斯特大学校友学费优惠")
+
         all_awards = read(tab="scholarships", limit=2)
         assert all_awards["total"] > 21000 and len(all_awards["items"]) == 2
         destinations = all_awards["facets"]["countries"]

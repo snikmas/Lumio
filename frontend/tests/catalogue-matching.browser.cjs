@@ -122,7 +122,7 @@ test('Chinese catalogue searches and the localized subject selector match stable
     await page.getByRole('button', {name: '清除全部筛选', exact: true}).click()
 
     await search.fill('Master of Clinical Psychology')
-    await page.locator('.university-card').getByRole('button', {name: /^.*梅西.*大学$/}).click()
+    await page.locator('.university-card').getByRole('button', {name: '梅西大学', exact: true}).click()
     const restricted = page.getByRole('region', {name: '匹配项目'}).getByRole('listitem')
       .filter({hasText: /Master of Clinical Psychology/}).first()
     await restricted.getByRole('link', {name: /Master of Clinical Psychology/}).waitFor()

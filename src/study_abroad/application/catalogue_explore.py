@@ -14,6 +14,7 @@ from study_abroad.application.catalogue_matching import (
     subject_key,
     subject_matches,
 )
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.infrastructure.sources.programme_directory import (
     ProgrammeDirectory,
     read_programme_directory,
@@ -39,6 +40,15 @@ PROGRAMME_VARIANT = re.compile(
     r"|\s+and\s+(?:concentration|specialization)\b"
 )
 PARENTHETICAL_FOCUS = re.compile(r" \([^()]+\)$")
+LOCALIZED_SUBJECTS = {
+    search_key(alias): search_key(label)
+    for label, aliases in SUBJECTS.items()
+    for alias in aliases
+    if re.search(r"[\u3400-\u9fff]", alias)
+}
+LOCALIZED_SUBJECT = re.compile(
+    "|".join(re.escape(alias) for alias in sorted(LOCALIZED_SUBJECTS, key=len, reverse=True))
+)
 
 
 @lru_cache(maxsize=4096)
@@ -64,8 +74,18 @@ def _text_matches(terms, *values):
     return all(term in available for term in terms)
 
 
-def _subject_terms(value):
-    return (value, *SUBJECTS.get(value, ()))
+@lru_cache(maxsize=65536)
+def _programme_search_value(value):
+    # Translate reviewed labels in queries and searchable source text. Tagging
+    # remains separate: a partial title match is evidence for search, not a facet.
+    return LOCALIZED_SUBJECT.sub(
+        lambda match: f" {LOCALIZED_SUBJECTS[match[0]]} ", _search_value(value)
+    )
+
+
+def _programme_matches(terms, *values):
+    available = " ".join(_programme_search_value(value) for value in values if value)
+    return all(term in available for term in terms)
 
 
 def _url(link):
@@ -208,6 +228,7 @@ def _university_groups(service, country, selected_id):
 
 def _university_results(service, query, country, degree, subject, university_id, programme_offset):
     degrees, subjects, results = set(), set(), []
+    translations = academic_names()
     for university, destination, rows, directory_count in _university_groups(
         service, country, university_id
     ):
@@ -217,7 +238,7 @@ def _university_results(service, query, country, degree, subject, university_id,
             else ()
         )
         institution_terms = (*identity, *COUNTRIES.get(country_key(destination), (destination,)))
-        institution_match = _text_matches(query, *institution_terms)
+        institution_match = _programme_matches(query, *institution_terms)
         matches = []
         for row, row_subject, extra in rows:
             degrees.update(row["levels"])
@@ -227,17 +248,18 @@ def _university_results(service, query, country, degree, subject, university_id,
                 continue
             if subject and (not row_subject or not subject_matches(subject, row_subject)):
                 continue
-            if query and not _text_matches(
-                query, *institution_terms, row["name"], *extra, *_subject_terms(row_subject)
+            if query and not _programme_matches(
+                query,
+                *institution_terms,
+                row["name"],
+                translations.get(row["name"]),
+                *extra,
+                row_subject,
+                *SUBJECTS.get(row_subject, ()),
             ):
                 continue
             matches.append(row)
-        if matches or (
-            university
-            and not degree
-            and not subject
-            and institution_match
-        ):
+        if matches or (university and not degree and not subject and institution_match):
             results.append(
                 (
                     search_key(university["name"] if university else matches[0]["name"]),
@@ -250,7 +272,8 @@ def _university_results(service, query, country, degree, subject, university_id,
                         else None,
                         "country": destination,
                         "programme_contributed_match": bool(
-                            matches and (degree or subject or not institution_match or not university)
+                            matches
+                            and (degree or subject or not institution_match or not university)
                         ),
                         "matching_programme_offset": programme_offset,
                         "matching_programmes": matches[
@@ -321,6 +344,7 @@ def _scholarship_rows(snapshot, university_id, university_name, country):
 
 def _scholarship_results(service, query, country):
     awards = {}
+    translations = academic_names()
     for profile in service.university_profiles.values():
         if country and country != country_key(profile.country):
             continue
@@ -332,12 +356,16 @@ def _scholarship_results(service, query, country):
         )
         if query:
             awards.update(
-                (key, award) for key, award in rows if all(term in key[0] for term in query)
+                (key, award)
+                for key, award in rows
+                if _text_matches(query, key[0], translations.get(award.title))
             )
         else:
             awards.update(rows)
     for item in service.catalogue.values():
-        if item.kind != "scholarship" or (query and not _text_matches(query, item.name)):
+        if item.kind != "scholarship" or (
+            query and not _text_matches(query, item.name, translations.get(item.name))
+        ):
             continue
         profile = service.university_profiles.get(item.university_id)
         # "Multiple countries" is an unstructured scope label.
@@ -371,13 +399,19 @@ def explore(
     university_id=None,
     programme_offset=0,
 ):
-    query, country = search_key(query).split(), country_key(country)
+    country = country_key(country)
     if tab == "universities":
         items, facets = _university_results(
-            service, query, country, degree, subject, university_id, programme_offset
+            service,
+            _programme_search_value(query).split(),
+            country,
+            degree,
+            subject,
+            university_id,
+            programme_offset,
         )
     else:
-        items = _scholarship_results(service, query, country)
+        items = _scholarship_results(service, search_key(query).split(), country)
         facets = {"degrees": [], "subjects": []}
     page = items[offset : offset + limit]
     return {

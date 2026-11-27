@@ -36,6 +36,7 @@ async function fixturePage(run) {
     await page.getByRole('button', {name:'申请',exact:true}).click()
     await page.locator('.manual-research > summary').click()
     await page.getByRole('button', {name:'创建准备对话',exact:true}).click()
+    await page.waitForFunction(() => Boolean(sessionStorage.getItem('jingdong-chat-id')))
     await page.locator('input[type=url]').fill(programme)
     await run(page)
   } finally {

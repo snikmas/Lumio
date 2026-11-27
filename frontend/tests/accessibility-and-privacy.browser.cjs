@@ -467,7 +467,7 @@ test('school lookup keeps typed queries local, exposes match status, and require
   assert.equal(await school.inputValue(), '郑州大学')
   await school.and(page.locator(':focus')).waitFor()
   await list.waitFor({state: 'hidden'})
-  await main(page).getByText(/Zhengzhou University.*河南.*郑州/).waitFor()
+  await main(page).getByText('河南 · 郑州 · 公办本科', {exact: true}).waitFor()
   assert.deepEqual(requests.slice(start).filter(path => !/^GET \/(?:_next|api\/profile)(?:\/|$)/.test(path)), [],
     'typing and selecting a local reference must not fetch resources or submit data')
   assert.deepEqual(lookupLeaks, [], 'typed school queries must not appear in local request paths, query strings, or bodies')

@@ -116,7 +116,7 @@ test('avatar changes preserve chat, target, draft, consent, provider, profile an
   await settings(page)
   await page.getByRole('button', {name: '问小渡'}).click()
   await page.locator('.assistant-message-agent').first().waitFor()
-  await page.locator('.assistant-target').getByText(/Manchester/).waitFor()
+  await page.locator('.assistant-target').getByText(/曼彻斯特大学/).waitFor()
   await page.locator('#assistant-input').fill('Unsent draft stays with this chat')
   const target = await page.locator('.assistant-target').innerText()
   const snapshot = async () => ({chat: await api(page, `/chats/${chat.session_id}`), profile: await api(page, '/profile'), docs: await api(page, '/documents'), chats: await api(page, '/chats')})

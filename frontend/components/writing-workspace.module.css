@@ -227,7 +227,7 @@
   padding-block: clamp(20px, 5cqi, 58px);
   padding-inline: max(clamp(14px, 5cqi, 52px), calc((100% - min(70ch, 40ic)) / 2));
   font-size: 1.0625rem;
-  font-family: 'Noto Serif SC', 'Noto Serif CJK SC', Georgia, serif;
+  font-family: var(--display-font);
   cursor: text;
 }
 

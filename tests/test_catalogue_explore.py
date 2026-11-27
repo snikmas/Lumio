@@ -1,0 +1,206 @@
+from datetime import date
+from types import SimpleNamespace
+from uuid import uuid4
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from study_abroad.api.discovery import create_discovery_router
+from study_abroad.application import catalogue_explore
+from study_abroad.application.discovery import DiscoveryService
+from study_abroad.infrastructure.sources.catalogue_data import identity
+from study_abroad.infrastructure.sources.maintained_catalogue import entries, universities
+from study_abroad.infrastructure.sources.programme_directory import (
+    DirectoryProgramme,
+    DirectorySource,
+    ProgrammeDirectory,
+)
+from study_abroad.infrastructure.sources.scholarship_directory import (
+    ListedScholarship,
+    ScholarshipDirectory,
+    ScholarshipSource,
+)
+
+
+def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
+    profile = universities()[0].model_copy(
+        update={"name": "Northbridge", "name_zh": "北桥大学", "country": "Canada"}
+    )
+    source = DirectorySource(
+        key="courses",
+        url="https://example.edu/programmes",
+        label="Programmes",
+        checked_on=date(2026, 11, 27),
+        coverage="partial",
+        scope="Source lists degree routes",
+    )
+    programme = {
+        "url": "https://example.edu/science",
+        "languages": [],
+        "unit": None,
+        "source_key": source.key,
+    }
+    rows = [
+        DirectoryProgramme(
+            name="Computer Science", level="bachelor", applicant_scope="domestic_only", **programme
+        ),
+        DirectoryProgramme(name="History", level="master", **programme),
+        DirectoryProgramme(
+            name="Mountain Heritage", level="bachelor", additional_levels=["master"], **programme
+        ),
+    ]
+    monkeypatch.setattr(
+        catalogue_explore,
+        "read_programme_directory",
+        lambda profile, **kwargs: ProgrammeDirectory(sources=[source], programmes=rows),
+    )
+    search = DiscoveryService(None, catalogue=[], university_profiles=[profile])
+    params = {"tab": "universities", "country": "ca"}
+    mismatch = catalogue_explore.explore(
+        search, query="北桥大学 Computer Science", degree="master", subject="CS", **params
+    )
+    assert mismatch["total"] == 0
+    assert mismatch["facets"]["subjects"] == ["Computer Science", "History"]
+    assert mismatch["facets"]["degrees"] == ["bachelor", "master"]
+
+    match = catalogue_explore.explore(
+        search, query="北桥大学 计算机科学", degree="bachelor", subject="CS", **params
+    )["items"][0]
+    assert match["university"]["name"] == "Northbridge"
+    assert match["matching_programmes"] == [
+        {
+            "name": "Computer Science",
+            "levels": ["bachelor"],
+            "url": "https://example.edu/science",
+            "source_url": "https://example.edu/programmes",
+            "source_key": "courses",
+            "applicant_scope": "domestic_only",
+            "opportunity_id": None,
+        }
+    ]
+    untagged = catalogue_explore.explore(search, degree="master", query="Heritage", **params)
+    assert untagged["items"][0]["matching_programmes"][0]["name"] == "Mountain Heritage"
+
+
+def test_awards_keep_host_associations_and_independent_unknown_destination(monkeypatch):
+    first, second = universities()[:2]
+    first = first.model_copy(update={"country": "Canada"})
+    second = second.model_copy(update={"country": "Germany"})
+    source = ScholarshipSource(
+        url="https://example.edu/funding", coverage="partial", note="Official funding list"
+    )
+    listing = ListedScholarship(
+        title="Shared Travel Award",
+        url="https://example.edu/shared",
+        source_url=source.url,
+        applicant_scope="uk_home_fee_status",
+        not_expected_for_new_entrants_in="2026/27",
+    )
+
+    def read_directory(profile):
+        return ScholarshipDirectory(
+            university_id=str(profile.university_id),
+            checked_on=date(2026, 11, 27),
+            sources=[source],
+            awards=[listing],
+        )
+
+    monkeypatch.setattr(catalogue_explore, "read_scholarship_directory", read_directory)
+    award = next(item for item in entries() if item.name.startswith("Copernicus"))
+    search = DiscoveryService(None, catalogue=[award], university_profiles=[first, second])
+    params = {"tab": "scholarships", "query": "shared award"}
+    page_one = catalogue_explore.explore(search, limit=1, **params)
+    page_two = catalogue_explore.explore(search, offset=1, limit=1, degree="phd", **params)
+    results = page_one["items"] + page_two["items"]
+    assert page_one["total"] == page_two["total"] == 2
+    assert len({item["id"] for item in results}) == 2
+    assert {item["university_id"] for item in results} == {
+        str(first.university_id),
+        str(second.university_id),
+    }
+    assert all(item["applicant_scope"] == "uk_home_fee_status" for item in results)
+    assert all(item["not_expected_for_new_entrants_in"] == "2026/27" for item in results)
+    assert all(item["source_url"] == str(source.url) for item in results)
+
+    canadian = catalogue_explore.explore(search, country="Canada", **params)
+    assert canadian["items"][0]["university_id"] == str(first.university_id)
+    joint_params = {"tab": "scholarships", "query": "Copernicus"}
+    joint = catalogue_explore.explore(search, **joint_params)["items"][0]
+    assert joint["country"] is None and joint["university_id"] is None
+    assert joint["opportunity_id"] == str(award.opportunity_id)
+    assert catalogue_explore.explore(search, country="Germany", **joint_params)["total"] == 0
+
+
+def test_curated_joint_programme_without_synthetic_university():
+    # Fixtures exercise independent programme identity without adding a fictitious institution.
+    curated = next(item for item in entries() if item.kind == "programme")
+    joint = curated.model_copy(
+        update={"university_id": None, "name": "Consortium Engineering", "opportunity_id": uuid4()}
+    )
+    search = DiscoveryService(None, catalogue=[joint], university_profiles=[])
+    result = catalogue_explore.explore(search, tab="universities", query="Consortium")
+    assert result["total"] == 1
+    assert result["items"][0]["university"] is None
+    assert result["items"][0]["matching_programmes"][0]["opportunity_id"] == str(
+        joint.opportunity_id
+    )
+
+
+def test_explore_route_uses_shipped_directories(tmp_path):
+    app = FastAPI()
+    runtime = SimpleNamespace(applications=SimpleNamespace(path=tmp_path / "workflow.sqlite3"))
+    app.include_router(create_discovery_router(runtime))
+    with TestClient(app) as api:
+        url = "/api/catalogue/explore"
+
+        def read(**params):
+            response = api.get(url, params=params)
+            assert response.status_code == 200, response.text
+            return response.json()["data"]
+
+        assert api.get(url, params={"tab": "universities", "limit": 101}).status_code == 422
+        summaries = api.get("/api/catalogue/universities").json()["data"]
+        aalto = next(school for school in summaries if school["name"] == "Aalto University")
+        found = read(tab="universities", query="Aalto University")["items"][0]["university"]
+        assert found["scholarship_directory_count"] == aalto["scholarship_directory_count"] > 0
+        assert found["programme_directory_count"] == aalto["programme_directory_count"] > 0
+        uppsala = read(tab="universities", query="Palaeobiology PANGEA", degree="master")
+        assert uppsala["total"] == 1
+        university = uppsala["items"][0]
+        assert university["university"]["university_id"] == str(identity("university:uppsala"))
+        assert (
+            university["matching_programmes"][0]["name"]
+            == "Palaeobiology (PANGEA) - joint programme"
+        )
+        assert university["matching_programmes"][0]["opportunity_id"] is None
+
+        university_id = university["university"]["university_id"]
+        preview = read(tab="universities", university_id=university_id)["items"][0]
+        more = read(tab="universities", university_id=university_id, programme_offset=20)["items"][
+            0
+        ]
+        assert preview["matching_programme_count"] == more["matching_programme_count"] > 20
+        assert len(preview["matching_programmes"]) == len(more["matching_programmes"]) == 20
+        assert preview["matching_programmes"] != more["matching_programmes"]
+
+        waterloo = read(
+            tab="universities",
+            country="ca",
+            degree="master",
+            subject="Computer Science",
+            query="Waterloo Computer Science",
+        )
+        assert waterloo["total"] == 1
+        assert waterloo["items"][0]["university"]["university_id"] == str(
+            identity("university:waterloo")
+        )
+
+        all_awards = read(tab="scholarships", limit=2)
+        assert all_awards["total"] > 21000 and len(all_awards["items"]) == 2
+        destinations = all_awards["facets"]["countries"]
+        assert "Germany" in destinations and "Multiple countries" not in destinations
+        assert destinations == uppsala["facets"]["countries"]
+        directory_award = next(row for row in all_awards["items"] if not row["opportunity_id"])
+        named = read(tab="scholarships", query=directory_award["title"])
+        assert directory_award in named["items"]
+        assert read(tab="scholarships", query="Chevening", country="gb")["total"] >= 1

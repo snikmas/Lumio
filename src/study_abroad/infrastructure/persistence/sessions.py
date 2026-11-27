@@ -141,7 +141,7 @@ class SessionStore:
         result["policy"] = json.loads(result["policy"])
         return result
 
-    def list(self, *, limit=50) -> list[dict]:
+    def list(self, *, limit: int | None = 50) -> list[dict]:
         if not self.database.exists():
             return []
         with self.connection() as connection:
@@ -149,7 +149,7 @@ class SessionStore:
                 "SELECT session_id,title,route,status,created_at,updated_at,error_code "
                 "FROM chat_sessions WHERE reservation=0 "
                 "ORDER BY updated_at DESC,session_id LIMIT ?",
-                (limit,),
+                (-1 if limit is None else limit,),
             ).fetchall()
         return [dict(row) for row in rows]
 

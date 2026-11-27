@@ -10,7 +10,9 @@ export function assistantHistoryPreview(messages: {role: string; text: string}[]
 export function assistantHistoryLabel(chat: HistoryItem, chats: HistoryItem[], preview?: string) {
   const duplicates = chats.filter(item => item.title === chat.title)
     .sort((a, b) => (a.created_at || '').localeCompare(b.created_at || '') || a.session_id.localeCompare(b.session_id))
-  const title = duplicates.length > 1 ? `${chat.title}（${duplicates.findIndex(item => item.session_id === chat.session_id) + 1}）` : chat.title
+  const number = duplicates.findIndex(item => item.session_id === chat.session_id) + 1
+  const suffix = currentLanguage() === 'en' ? ` (${number})` : `（${number}）`
+  const title = duplicates.length > 1 && number > 0 ? chat.title + suffix : chat.title
   const timestamp = chat.updated_at || chat.created_at
   const date = timestamp ? new Date(timestamp) : null
   const activity = date && !Number.isNaN(date.getTime())

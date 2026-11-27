@@ -46,6 +46,8 @@ export function researchJobMatchesChat(chat: Chat | null, job: ResearchJob) {
       || workflow.pending_clarification?.question_revision === job.clarification?.question_revision)
 }
 
+type DraftChat = Pick<ChatSummary, 'session_id' | 'title' | 'selected_application_id'>
+
 export function useWorkspace() {
   const [connection, setConnection] = useState<Connection | null>(null)
   const [aiSettings, setAiSettings] = useState<AISettings | null>(null)
@@ -53,7 +55,8 @@ export function useWorkspace() {
   const [recordsLoaded, setRecordsLoaded] = useState(false)
   const [recordsReadError, setRecordsReadError] = useState(false)
   const [documents, setDocuments] = useState<Document[]>([])
-  const [chats, setChats] = useState<ChatSummary[]>([])
+  const [recentChats, setChats] = useState<ChatSummary[]>([])
+  const [scopedChats, setScopedChats] = useState<Record<string, ChatSummary[]>>({})
   const [chatId, setChatId] = useState<string | null>(null)
   const [applicationId, setApplicationId] = useState<string | null>(null)
   const [chat, setChat] = useState<Chat | null>(null)
@@ -70,7 +73,10 @@ export function useWorkspace() {
   const [busy, setBusy] = useState(false)
   const [uncertain, setUncertain] = useState(false)
   const [assistantDrafts, setAssistantDrafts] = useState<Record<string, string>>({})
-  const [assistantReference, setAssistantReference] = useState<CatalogueReference | null>(null)
+  const [draftChatDetails, setDraftChatDetails] = useState<Record<string, DraftChat>>({})
+  const assistantDraft = assistantDrafts[chatId ?? ''] ?? ''
+  const hasAssistantDraft = Boolean(assistantDraft.trim())
+  const [assistantReferences, setAssistantReferences] = useState<Record<string, CatalogueReference | null>>({})
   const [assistantApproval, setAssistantApproval] = useState<AssistantAttempt | null>(null)
   const [assistantReadback, setAssistantReadback] = useState<AssistantReceiptMarker | null>(null)
   const [assistantStatus, setAssistantStatus] = useNotice()
@@ -86,7 +92,8 @@ export function useWorkspace() {
   const generation = useRef(0)
   const mounted = useRef(true)
   const identity = useRef({chatId, applicationId})
-  identity.current = {chatId, applicationId}
+  const chatNavigation = useRef(0)
+  const applicationNavigation = useRef(0)
 
   useEffect(() => {
     mounted.current = true
@@ -193,6 +200,7 @@ export function useWorkspace() {
 
   function selectChat(id: string | null, reserving = false) {
     if (identity.current.chatId === id) return
+    chatNavigation.current++
     if (!reserving) {
       cancelAssistantRequest()
       setAssistantError('')
@@ -209,6 +217,8 @@ export function useWorkspace() {
     } catch {}
   }
   function selectApplication(id: string | null) {
+    if (identity.current.applicationId === id) return
+    applicationNavigation.current++
     identity.current = {...identity.current, applicationId: id}
     generation.current++; setDetail(null); setApplicationId(id)
     try {
@@ -270,16 +280,92 @@ export function useWorkspace() {
   }
 
   async function newChat() {
-    const action_id = crypto.randomUUID()
-    return execute(async () => {
-      const result = await api<{session_id: string}>('/chats', json({action_id, title: t("申请准备")}))
-      if (chat?.reservation) moveAssistantDraft(chat.session_id, result.session_id)
-      selectChat(result.session_id)
+    const origin = chatNavigation.current
+    const current = () => mounted.current && chatNavigation.current === origin
+    const id = crypto.randomUUID()
+    const create = assistantMutation<ReservedChat>('/chats', `/chats/actions/${id}`, id, {
+      title: t("新对话"),
     })
+    return execute(async () => {
+      if (!current()) return
+      const result = await create.perform(() => {
+        if (!current()) throw new Error('Chat selection changed')
+      }).catch(failure => {
+        if (current()) throw failure
+      })
+      if (result && current()) selectChat(result.session_id)
+    })
+  }
+
+  async function continueWithApplication(
+    applicationId: string, isStillViewing = () => true,
+  ): Promise<'history' | 'selected' | 'unavailable'> {
+    if (!connection || !applications.some(item => item.application_id === applicationId)) return 'unavailable'
+    const origin = chatNavigation.current
+    const viewed = applicationNavigation.current
+    const current = () => mounted.current && chatNavigation.current === origin
+      && applicationNavigation.current === viewed && isStillViewing()
+    const checkCurrent = () => {
+      if (!current()) throw new Error('Chat or application selection changed')
+    }
+    const id = crypto.randomUUID()
+    const create = assistantMutation<ReservedChat>('/chats', `/chats/actions/${id}`, id, {
+      title: t("新对话"), reservation: true,
+    }, {recoverReservation: true})
+    let candidates: ChatSummary[] | undefined
+    let chooseFromHistory = false
+    let selected = false
+    let select: ReturnType<typeof assistantMutation<{session_id: string}>> | undefined
+    const ok = await execute(async () => {
+      if (!current()) return
+      try {
+        if (!candidates) {
+          const rows = await api<ChatSummary[]>(`/chats?application_id=${encodeURIComponent(applicationId)}`)
+          if (!current()) return
+          if (rows.some(row => row.selected_application_id !== applicationId)) {
+            throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
+          }
+          candidates = rows
+          const fresh = new Map(rows.map(row => [row.session_id, row]))
+          setChats(previous => previous.map(row => fresh.get(row.session_id) ?? row))
+          setScopedChats(previous => ({...previous, [applicationId]: rows}))
+        }
+        if (candidates.length > 1) {
+          chooseFromHistory = true
+          return
+        }
+        if (candidates.length === 1) {
+          selectChat(candidates[0].session_id)
+          selected = true
+          return
+        }
+        const reserved = await create.perform(checkCurrent)
+        if (!current()) return
+        if (!select) {
+          const snapshot = await api<Chat>(`/chats/${reserved.session_id}`)
+          if (!current()) return
+          const action = crypto.randomUUID()
+          const path = `/chats/${reserved.session_id}/actions`
+          select = assistantMutation<{session_id: string}>(path, `${path}/${action}`, action, {
+            operation: 'select', application_id: applicationId, expected_context: snapshot.context_revision,
+          })
+        }
+        await select.perform(checkCurrent)
+        if (!current()) return
+        selectChat(reserved.session_id)
+        selected = true
+      } catch (failure) {
+        if (current()) throw failure
+      }
+    })
+    if (ok && chooseFromHistory && current()) return 'history'
+    if (ok && selected) return 'selected'
+    return 'unavailable'
   }
 
   function action(operation: string, fields: object = {}) {
     if (!chat) {setError("请先创建或选择一个对话。"); return Promise.resolve(false)}
+    if (identity.current.chatId !== chat.session_id) return Promise.resolve(false)
     const path = `/chats/${chat.session_id}/actions`
     const body = {action_id: crypto.randomUUID(), expected_context: chat.context_revision, operation, ...fields}
     const target = {...identity.current}
@@ -356,16 +442,34 @@ export function useWorkspace() {
   function enqueueResearch(request: ResearchRequest, opportunity_id?: string) {
     return researchAction('enqueue', null, {request, ...(opportunity_id ? {opportunity_id} : {})})
   }
+  useEffect(() => {
+    if (!chat || chat.session_id !== chatId || !hasAssistantDraft) return
+    const {session_id, title, selected_application_id} = chat
+    setDraftChatDetails(previous => {
+      const retained = previous[session_id]
+      return retained?.title === title && retained.selected_application_id === selected_application_id
+        ? previous : {...previous, [session_id]: {session_id, title, selected_application_id}}
+    })
+  }, [chat, chatId, hasAssistantDraft])
+
   function setAssistantDraft(value: string) {
-    const key = identity.current.chatId ?? ''
+    if (identity.current.chatId !== chatId) return
+    const key = chatId ?? ''
     setAssistantDrafts(previous => ({...previous, [key]: value}))
   }
 
+  function setAssistantReference(reference: CatalogueReference | null) {
+    if (identity.current.chatId !== chatId) return
+    setAssistantReferences(previous => ({...previous, [chatId ?? '']: reference}))
+  }
+
   function moveAssistantDraft(from: string | null, to: string) {
-    setAssistantDrafts(previous => {
-      const key = from ?? ''
-      return previous[key] ? {...previous, [to]: previous[key], [key]: ''} : previous
-    })
+    const key = from ?? ''
+    setAssistantReferences(previous => previous[key]
+      ? {...previous, [to]: previous[key], [key]: null}
+      : previous)
+
+    setAssistantDrafts(previous => previous[key] ? {...previous, [to]: previous[key], [key]: ''} : previous)
   }
 
   function clearRestoredAssistantReceipt() {
@@ -418,7 +522,8 @@ export function useWorkspace() {
   function clearAssistantReference(attempt: AssistantAttempt) {
     if (attempt.intent.operation === 'message' && attempt.intent.reference) {
       const {reference} = attempt.intent
-      setAssistantReference(current => current === reference ? null : current)
+      const key = attempt.chatId ?? ''
+      setAssistantReferences(previous => previous[key] === reference ? {...previous, [key]: null} : previous)
     }
   }
 
@@ -493,7 +598,7 @@ export function useWorkspace() {
   function startAssistant(intent: AssistantIntent) {
     if (running.current || pending.current || approval.current || chatControls.current || !connection) return
     const selected = identity.current.chatId
-    if (selected && chat?.session_id !== selected) return
+    if (selected !== chatId || (selected !== null && chat?.session_id !== selected)) return
     if (intent.operation !== 'message' && !chat) return
     if (intent.operation === 'message' && pendingTurn) return
     const restored = restoredReceipt.current
@@ -633,13 +738,19 @@ export function useWorkspace() {
   const assistantMayHaveConsent = Boolean(assistantConsentRecorded || assistantRequest.current?.granting ||
     (assistantReadback?.stage === 'approval' && assistantReadback.chatId === chatId))
   const visibleChat = chat && assistantConsentNeedsReview ? {...chat, cloud_consent: false} : chat
-  const assistantUnlistedDraftId = Object.entries(assistantDrafts).findLast(([id, draft]) =>
-    id && id !== chatId && draft.trim() && !chats.some(item => item.session_id === id)
-  )?.[0]
+  const recentIds = new Set(recentChats.map(item => item.session_id))
+  const olderChats = new Map(Object.values(scopedChats).flat().map(item => [item.session_id, item]))
+  const chats = [...recentChats, ...[...olderChats.values()].filter(item => !recentIds.has(item.session_id))]
+  const assistantReference = assistantReferences[chatId ?? ''] ?? null
+  const listedIds = new Set(chats.map(item => item.session_id))
+  const assistantUnlistedDraftChats = Object.entries(assistantDrafts).flatMap(([id, draft]) => {
+    if (!id || !draft.trim() || listedIds.has(id)) return []
+    return [draftChatDetails[id] ?? {session_id: id, title: t("新对话"), selected_application_id: null}]
+  })
   return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, busy,
     research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
-    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, cancelWork, canStopAssistant, consent, upload,
-    assistantDraft: assistantDrafts[chatId ?? ''] ?? '', assistantUnlistedDraftId, setAssistantDraft,
+    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent, upload,
+    assistantDraft, assistantDrafts, assistantUnlistedDraftChats, setAssistantDraft,
     assistantReference, setAssistantReference,
     assistantApprovalReference: assistantApproval?.intent.operation === 'message' ? assistantApproval.intent.reference : null,
     sendAssistantMessage: (message: string, fromDraft = false) => {

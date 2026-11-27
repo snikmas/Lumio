@@ -10,6 +10,12 @@ const {
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 60_000}
 const button = (scope, name) => scope.getByRole('button', {name, exact: true})
+
+async function openWorkspaceGuide(page) {
+  await page.locator('.workspace-menu > summary').click()
+  await button(page.locator('.workspace-menu'), '指南与帮助').click()
+}
+
 const heading = (scope, name) => scope.getByRole('heading', {name, exact: true})
 const side = (page, name) => button(page.getByRole('navigation', {name: '主导航'}), name)
 const main = (page, name) => page.getByRole('main', {name, exact: true})
@@ -77,7 +83,8 @@ test('University scholarships can be searched and opened with their source', opt
     assert.equal(await section.getByRole('link', {name: awards[27].title}).getAttribute('href'), awards[27].url)
     assert.equal(await section.getByRole('link', {name: '查看收录来源'}).count(), 1)
     await section.getByText('校方预计 2027/28 学年不向新生提供此奖项。').waitFor()
-    await page.getByRole('button', {name: 'Switch to English'}).click()
+    await button(page, '显示语言').click()
+    await page.getByRole('menuitemradio', {name: 'English', exact: true}).click()
     const english = page.getByRole('region', {name: 'Scholarship directory', exact: true})
     await english.getByText('UK home fee status required').waitFor()
     await english.getByText('Application deadline: 2026-11-23.').waitFor()
@@ -314,7 +321,7 @@ test('Compare two to four saved options with currencies, fee periods and unknown
 
 test('Guide offers one example and one working action at each stage for a new student', options, async () => {
   await withWorkspace(workspaceFixture(), async page => {
-    const openGuide = () => button(page.getByRole('main'), '指南与帮助').click()
+    const openGuide = () => openWorkspaceGuide(page)
     await openGuide()
     const stages = page.getByRole('tablist', {name: '申请阶段', exact: true})
     await stages.waitFor()
@@ -380,7 +387,7 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
       }
     }
 
-    await button(page, '指南与帮助').click()
+    await openWorkspaceGuide(page)
     const requirements = page.getByRole('tab', {name: '查要求', exact: true})
     assert.equal(await requirements.getAttribute('aria-selected'), 'true')
     const guidePanel = page.getByRole('tabpanel', {name: '查要求', exact: true})

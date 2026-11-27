@@ -26,6 +26,7 @@ import {ResearchJobsPanel} from './research-jobs'
 import {UniversityScholarshipDirectory} from './university-scholarship-directory'
 import {UniversityProgrammeDirectory} from './university-programme-directory'
 import {ExploreControls, exploreText} from './explore-controls'
+import PhotoCredits from './photo-credits'
 import type {ExploreProgramme, ExploreResponse, ExploreScholarship, ExploreUniversity} from '@/lib/explore-catalogue'
 import styles from './discovery-workspace.module.css'
 
@@ -271,6 +272,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
           {view.selected === cdeAwardId && <FundingPreparationPanel opportunityId={view.selected} workspace={workspace} openDetails/>}
         </>}
     </div>
+    {(!listVisible || (page?.total ?? 0) > 0) && <PhotoCredits/>}
   </div>
 }
 
@@ -383,6 +385,7 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
             </>}
           </>}
     </div>
+    {(location !== 'list' || total > 0) && <PhotoCredits/>}
   </div>
 }
 

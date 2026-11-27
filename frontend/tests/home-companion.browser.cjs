@@ -104,67 +104,38 @@ async function visit(run, {failBinding = false, multiple = false} = {}) {
   } finally {await browser.close()}
 }
 
-async function selectMaterials(page) {
-  await page.locator('.sample-marker').waitFor()
-  await page.locator('.assistant-launcher').click()
-  const input = page.locator('#assistant-input')
-  await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
-  await input.fill(firstDraft)
-  await page.getByRole('button', {name: /MSc Materials Design.*Waiting/}).click()
-  await page.getByText('Current stage: Waiting', {exact: true}).waitFor()
-  const start = page.getByRole('button', {name: /Continue with .*MSc Materials Design/})
-  await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
-  assert.equal(await input.inputValue(), firstDraft)
-  return {input, start}
-}
-
-test('Home keeps the old draft and source visible until a new chat is bound to the selected application',
-  {skip: !origin, timeout: 60_000}, async () => visit(async (page, {bindingStarted, releaseBinding, mutations, revisions}) => {
-    const {input, start} = await selectMaterials(page)
-    assert.deepEqual(mutations, [])
-    await start.click()
-    await bindingStarted
-    assert.equal(await page.locator('#assistant-chat').inputValue(), F.chatId)
-    assert.equal(await input.inputValue(), firstDraft)
-    assert.equal(mutations[0].body.reservation, true)
-    assert.deepEqual(mutations[1].body, {
-      action_id: mutations[1].body.action_id, expected_context: revisions.unbound, operation: 'select', application_id: secondId,
-    })
-    releaseBinding()
-    await page.locator('.assistant-selected-application').filter({hasText: /MSc Materials Design/}).waitFor()
-    assert.equal(await input.inputValue(), '')
-    assert.equal(await page.getByText('Engineering conversation only.', {exact: true}).count(), 0)
-    await page.getByText('History', {exact: true}).click()
-    await page.locator('#assistant-chat').selectOption(F.chatId)
+test('Home selection retains the current conversation without a continuation banner',
+  {skip: !origin, timeout: 60_000}, async () => visit(async (page, {mutations}) => {
+    await page.locator('.sample-marker').waitFor()
+    await page.locator('.assistant-launcher').click()
     await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
+    const input = page.locator('#assistant-input')
+    await input.fill(firstDraft)
+    await page.getByRole('button', {name: /MSc Materials Design.*Waiting/}).click()
+    const panel = page.locator('#agent-chat-panel')
+    assert.equal(await panel.getByRole('button', {name: /^Continue with /}).count(), 0)
+    assert.equal(await panel.getByText(/^Current stage:/).count(), 0)
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-chat-id')), F.chatId)
     assert.equal(await input.inputValue(), firstDraft)
-    assert.equal(mutations.length, 2)
+    assert.deepEqual(mutations, [])
+    await panel.getByRole('button', {name: 'Change', exact: true}).click()
+    await panel.locator('#assistant-target-select').waitFor()
   }))
 
-test('Home retains the old chat and draft when binding a new conversation fails',
-  {skip: !origin, timeout: 60_000}, async () => visit(async (page, {bindingStarted, releaseBinding}) => {
-    const {input, start} = await selectMaterials(page)
-    await start.click()
-    await bindingStarted
-    releaseBinding()
-    await page.getByText(bindError, {exact: true}).first().waitFor()
-    assert.equal(await page.locator('#assistant-chat').inputValue(), F.chatId)
-    assert.equal(await input.inputValue(), firstDraft)
-    await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
-  }, {failBinding: true}))
-
-
-test('Home shows matching history and never rebinds the current chat when several conversations exist',
+test('history switches explicit conversations and restores the original draft',
   {skip: !origin, timeout: 60_000}, async () => visit(async (page, {mutations}) => {
-    const {input, start} = await selectMaterials(page)
-    await start.click()
-    const history = page.locator('#assistant-chat')
-    await history.waitFor()
-    assert.deepEqual(await history.locator('option:not([disabled])').evaluateAll(options => options.map(option => option.value)),
-      [freshChatId, alternateChatId])
-    assert.equal(await input.inputValue(), firstDraft)
-    await history.selectOption(alternateChatId)
+    await page.locator('.assistant-launcher').click()
+    await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
+    const input = page.locator('#assistant-input')
+    await input.fill(firstDraft)
+    const panel = page.locator('#agent-chat-panel')
+    await panel.getByText('History', {exact: true}).click()
+    await panel.locator(`[data-chat-id="${alternateChatId}"]`).click()
     await page.getByText('Materials follow-up only.', {exact: true}).waitFor()
     assert.equal(await input.inputValue(), '')
+    await panel.getByText('History', {exact: true}).click()
+    await panel.locator(`[data-chat-id="${F.chatId}"]`).press('Enter')
+    await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
+    assert.equal(await input.inputValue(), firstDraft)
     assert.deepEqual(mutations, [])
   }, {multiple: true}))

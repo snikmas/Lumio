@@ -394,12 +394,9 @@ test('first chat uses offline replies and an explicit preference proposal can be
   assert.equal(await proposal.count(), 1)
   assert.equal(await transcript.getByText(/Proposed preference change:/).count(), 0)
   assert.equal((await readProfile(page)).version, original.version)
-  await transcript.getByText('技术诊断（原始记录）', {exact: true}).click()
-  await transcript.getByText('工具结果 · update_preferences', {exact: true}).click()
-  await transcript.getByText(/"operation":\s*"update_preferences"/).waitFor()
+  assert.equal(await transcript.getByText('技术诊断（原始记录）', {exact: true}).count(), 0)
   assert.equal(await transcript.getByText(/confirm preference [a-f0-9]{20}/).count(), 0)
   assert.equal(await transcript.getByText(/"token":/).count(), 0)
-  await transcript.getByText('技术诊断（原始记录）', {exact: true}).click()
 
   const dismissed = await reviewPreference(page, button(proposal, '暂不保存'), 'dismiss_preference', 'dismissed')
   assert.equal(dismissed.saved, false)

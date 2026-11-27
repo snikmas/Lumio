@@ -4,6 +4,7 @@ import hashlib
 import json
 import sqlite3
 from contextlib import contextmanager, nullcontext
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -447,13 +448,13 @@ class ChatSessions:
             def record_first_turn(messages):
                 # Sync invocation checkpoints the input before the model node starts.
                 nonlocal reserved
-                if reserved:
+                if reserved or info["title"] in {"New chat", "新对话"}:
                     reserved = not self._accept_reservation(identifier, messages)
 
             with self._graph(
                 identifier,
                 consent_revision=revision,
-                on_model_start=record_first_turn if reserved else None,
+                on_model_start=record_first_turn,
                 foreground=True,
             ) as (graph, config):
                 snapshot = graph.get_state(config)
@@ -492,7 +493,9 @@ class ChatSessions:
                     )
                 ):
                     raise ChatError("session_stopped", "Another Stop arrived before dispatch.")
-                metadata = {"reply_language": "en"} if reply_language == "en" else {}
+                metadata = {"created_at": datetime.now(UTC).isoformat()}
+                if reply_language == "en":
+                    metadata["reply_language"] = "en"
                 if catalogue_reference is not None:
                     if self.catalogue_reference_resolver is None:
                         raise ChatError("catalogue_unavailable", "This chat has no catalogue.")
@@ -557,7 +560,20 @@ class ChatSessions:
                 finally:
                     if reserved:
                         record_first_turn(graph.get_state(config).values.get("messages", []))
-                self.store.finish_turn(identifier, pending=bool(graph.get_state(config).next))
+                completed = graph.get_state(config)
+                if not completed.next and self.route != "fixture":
+                    title = next(
+                        (
+                            item.additional_kwargs.get("conversation_title")
+                            for item in completed.values.get("messages", [])
+                            if isinstance(item, AIMessage)
+                            and item.additional_kwargs.get("conversation_title")
+                        ),
+                        None,
+                    )
+                    if title:
+                        self.store.save_generated_title(identifier, title)
+                self.store.finish_turn(identifier, pending=bool(completed.next))
         return self.view(identifier)
 
     def preparation_control(
@@ -657,10 +673,11 @@ class ChatSessions:
                         AIMessage(
                             content=text,
                             additional_kwargs={
+                                "created_at": datetime.now(UTC).isoformat(),
                                 "preference_review": {
                                     "proposal_message_id": message_id,
                                     "status": status,
-                                }
+                                },
                             },
                         )
                     ]
@@ -837,7 +854,13 @@ class ChatSessions:
                     graph.update_state(
                         config,
                         {
-                            "messages": [*cancelled, AIMessage(content="Pending work stopped.")],
+                            "messages": [
+                                *cancelled,
+                                AIMessage(
+                                    content="Pending work stopped.",
+                                    additional_kwargs={"created_at": datetime.now(UTC).isoformat()},
+                                ),
+                            ],
                             "model_steps": 0,
                         },
                         as_node="model",

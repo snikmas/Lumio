@@ -15,6 +15,9 @@
   "调整 {0} 对话宽度；方向键调整，Home 最窄，End 最宽": "Resize the {0} chat using the arrow keys, Home for minimum width and End for maximum width",
   "开始新对话": "Start a new conversation",
   "新对话": "New chat",
+  "新建对话": "New chats",
+  "选择新对话的模型": "Choose a model for new chats",
+  "保存中…": "Saving…",
   "收起 {0} 助手": "Minimize {0}",
   "准备任务": "Preparation task",
   "当前申请": "Current application",
@@ -1891,5 +1894,13 @@
   "仅显示部分项目。": "Some programmes may be missing.",
   "打开官方目录": "Open official catalogue",
   "国际申请资格待核实": "International eligibility unverified",
-  "申请说明": "Admissions notes"
+  "申请说明": "Admissions notes",
+  "最近对话": "Recent chats",
+  "你的对话将显示在这里。": "Your conversations will appear here.",
+  "未发送的草稿": "Unsent draft",
+  "连接模型": "Connect model",
+  "模型": "Model",
+  "已复制": "Copied",
+  "复制消息": "Copy message",
+  "无法复制，请选中文字后复制。": "Couldn’t copy. Select the text to copy it."
 }

@@ -3,6 +3,8 @@
 import hashlib
 import json
 from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
+from functools import wraps
 from typing import NotRequired
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -326,7 +328,12 @@ def build_chat_graph(
             or any(call["name"] not in by_name for call in reply.tool_calls)
         ):
             raise ChatError("invalid_model_response", "Model returned an invalid tool decision.")
-        reply = reply.model_copy(update={"additional_kwargs": {}})
+        from study_abroad.domain.chat_metadata import conversation_title
+
+        title = conversation_title(reply.additional_kwargs.get("conversation_title"))
+        reply = reply.model_copy(
+            update={"additional_kwargs": {"conversation_title": title} if title else {}}
+        )
         if reply.tool_calls and reply.tool_calls[0]["name"] in REQUESTS:
             call = reply.tool_calls[0]
             reply = reply.model_copy(
@@ -346,7 +353,7 @@ def build_chat_graph(
         if not reply.tool_calls:
             # Store host provenance on the answer. Model metadata and URLs written in
             # its prose have no authority to add or replace a source.
-            meta = {"citations": answer_citations(messages)}
+            meta = {**reply.additional_kwargs, "citations": answer_citations(messages)}
             if isinstance(messages[-1], ToolMessage) and messages[-1].name == "research_job":
                 outcome = json.loads(messages[-1].content)
                 if outcome.get("ok") and (job_id := outcome["data"].get("job_id")):
@@ -636,12 +643,32 @@ def build_chat_graph(
         messages = state.get("messages", [])
         return "tools" if messages and getattr(messages[-1], "tool_calls", []) else END
 
+    def timestamped(node):
+        @wraps(node)
+        def run(*args, **kwargs):
+            result = node(*args, **kwargs)
+            now = datetime.now(UTC).isoformat()
+            result["messages"] = [
+                message.model_copy(
+                    update={
+                        "additional_kwargs": {
+                            **message.additional_kwargs,
+                            "created_at": now,
+                        }
+                    }
+                )
+                for message in result.get("messages", [])
+            ]
+            return result
+
+        return run
+
     graph = StateGraph(ChatState)
-    graph.add_node("model", call_model)
-    graph.add_node("tools", call_tool)
-    graph.add_node("report_failure", report_failure)
-    graph.add_node("report_workspace_result", report_workspace_result)
-    graph.add_node("report_saved_result", report_saved_result)
+    graph.add_node("model", timestamped(call_model))
+    graph.add_node("tools", timestamped(call_tool))
+    graph.add_node("report_failure", timestamped(report_failure))
+    graph.add_node("report_workspace_result", timestamped(report_workspace_result))
+    graph.add_node("report_saved_result", timestamped(report_saved_result))
     graph.add_edge(START, "model")
     graph.add_conditional_edges("model", next_node, {"tools": "tools", END: END})
     graph.add_conditional_edges(

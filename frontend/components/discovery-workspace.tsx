@@ -196,7 +196,6 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
     return Boolean(id && entries.some(item => item.opportunity_id === id))
   }
 
-  const showMatches = Boolean(query.trim() || view.degree || view.subject)
   return <div className={`page-content discovery-content ${styles.explorePage}`}>
     <ReadStatus resource={context} label={t("大学目录")}/>
     {model.saved.error && <ReadStatus resource={model.saved} label={t("收藏")}/>}
@@ -222,7 +221,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
             {page.total === 0 && <p className="empty-state">{exploreText('No results match your search.', '没有符合搜索条件的结果。')}</p>}
             {universityTab ? <div className="university-grid">
               {universityMatches.map(match => match.university ?
-                <UniversityCard key={match.university.university_id} university={match.university} match={showMatches ? match.matching_programmes[0] : undefined} model={model}/>
+                <UniversityCard key={match.university.university_id} university={match.university} match={match.programme_contributed_match ? match.matching_programmes[0] : undefined} model={model}/>
                 : match.matching_programmes.map(programme => <article className={styles.exploreListing}
                   key={programme.opportunity_id ?? programme.url ?? programme.name}>
                   <p className="opportunity-kind">{exploreText('Joint programme', '联合项目')}</p>
@@ -249,7 +248,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
       </div>
       {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
         <BackButton onClick={back}>{t("返回大学列表")}</BackButton>
-        <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} active={Boolean(campusPage)} model={model} matching={showMatches && campusMatch ? {
+        <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} active={Boolean(campusPage)} model={model} matching={campusMatch?.programme_contributed_match ? {
           listing: view.programmeOffset ? matchingPage ?? null : campusMatch,
           count: campusMatch.matching_programme_count,
           pageSize: campusMatch.matching_programmes.length,

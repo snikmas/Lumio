@@ -78,11 +78,14 @@ test('Chinese catalogue searches and the localized subject selector match stable
 
     for (const query of ['曼彻斯特大学', 'Manchester']) {
       await search.fill(query)
-      const university = page.getByRole('button', {name: '查看大学详情 · 曼彻斯特大学', exact: true})
+      const university = page.getByRole('button', {name: '曼彻斯特大学', exact: true})
       await university.waitFor()
       assert.equal(await university.getAttribute('id'), 'university-63aeb941-3434-54bd-9add-4cd60040b76b')
-      assert.equal(await page.locator('.university-card').count(), 1)
+      const cards = page.locator('.university-card')
+      assert.equal(await cards.count(), 1)
+      assert.equal(await cards.first().getByText('匹配项目', {exact: false}).count(), 0)
       await university.click()
+      assert.equal(await page.getByRole('region', {name: '匹配项目'}).count(), 0)
       for (const id of manchesterIds) {
         const item = entries.find(entry => entry.opportunity_id === id)
         if (item.kind === 'scholarship') {
@@ -97,23 +100,29 @@ test('Chinese catalogue searches and the localized subject selector match stable
           await match.filter({visible:true}).first().waitFor()
         }
       }
-      if (query === 'Manchester') {
-        const section = page.getByRole('region', {name: '匹配项目'})
-        const firstPage = await section.locator('li').allTextContents()
-        const next = section.getByRole('button', {name: '下一页项目', exact: true})
-        await next.click()
-        await section.locator('li').first().waitFor()
-        assert.notDeepEqual(await section.locator('li').allTextContents(), firstPage)
-        await section.getByRole('button', {name: '上一页项目', exact: true}).click()
-        await section.locator('li').first().waitFor()
-        assert.deepEqual(await section.locator('li').allTextContents(), firstPage)
-      }
-
       await returnFromCampus(page)
     }
 
+    await filters.click()
+    await page.getByRole('combobox', {name: '学位', exact: true}).selectOption('master')
+    await page.getByRole('button', {name: '显示大学', exact: true}).click()
+    const manchester = page.locator('.university-card').filter({hasText: '曼彻斯特大学'})
+    await manchester.getByText('匹配项目', {exact: false}).waitFor()
+    await manchester.getByRole('button', {name: '曼彻斯特大学', exact: true}).click()
+    const section = page.getByRole('region', {name: '匹配项目'})
+    const firstPage = await section.locator('li').allTextContents()
+    assert.ok(firstPage.length > 0)
+    await section.getByRole('button', {name: '下一页项目', exact: true}).click()
+    await section.locator('li').first().waitFor()
+    assert.notDeepEqual(await section.locator('li').allTextContents(), firstPage)
+    await section.getByRole('button', {name: '上一页项目', exact: true}).click()
+    await section.locator('li').first().waitFor()
+    assert.deepEqual(await section.locator('li').allTextContents(), firstPage)
+    await returnFromCampus(page)
+    await page.getByRole('button', {name: '清除全部筛选', exact: true}).click()
+
     await search.fill('Master of Clinical Psychology')
-    await page.getByRole('button', {name: /^查看大学详情 · .*梅西/}).click()
+    await page.locator('.university-card').getByRole('button', {name: /^.*梅西.*大学$/}).click()
     const restricted = page.getByRole('region', {name: '匹配项目'}).getByRole('listitem')
       .filter({hasText: /Master of Clinical Psychology/}).first()
     await restricted.getByRole('link', {name: /Master of Clinical Psychology/}).waitFor()

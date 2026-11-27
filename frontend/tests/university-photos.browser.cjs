@@ -37,10 +37,10 @@ function exploreFixture(params, university, extraResults) {
     const programmeMatch = query.length > 0 && !matches(identity) && matches(`${identity} ${degree.name}`)
     if (matches(identity) || programmeMatch) items.push({
       university, matching_programmes: programmeMatch ? [programme(degree)] : [],
-      matching_programme_count: Number(programmeMatch),
+      matching_programme_count: Number(programmeMatch), programme_contributed_match: programmeMatch,
     })
     if (extraResults && matches(joint.name)) items.push({
-      university: null, matching_programmes: [programme(joint)], matching_programme_count: 1,
+      university: null, matching_programmes: [programme(joint)], matching_programme_count: 1, programme_contributed_match: true,
     })
   }
   return {ok: true, data: {items, total: items.length, offset: 0, limit: 25,
@@ -140,14 +140,14 @@ test('compact cards and school detail keep photo credits and programme actions r
     await assertFullBleed(profile.locator('.university-visual').locator('..'), 340)
     await assertCredit(profile, page)
     await profile.getByRole('link', {name: '官方课程信息', exact: true}).waitFor()
-    const title = page.locator('#explore-matching-programmes').getByRole('button', {name: degree.name, exact: true})
+    const title = page.getByRole('region', {name: '匹配项目', exact: true}).getByRole('button', {name: degree.name, exact: true})
     await title.click()
     const detail = page.locator('.opportunity-detail')
     await detail.getByRole('heading', {name: degree.name, exact: true}).waitFor()
     await detail.getByRole('button', {name: '加入对比', exact: true}).waitFor()
     await page.getByRole('button', {name: '返回大学', exact: true}).click()
     await profile.getByRole('heading', {name: university.name_zh, exact: true}).waitFor()
-    assert(await title.evaluate(button => button === document.activeElement), 'Back restores the programme opener')
+    await title.and(page.locator(':focus')).waitFor()
     const scholarships = profile.getByRole('button', {name: '奖学金', exact: true})
     await scholarships.click()
     assert.equal(await scholarships.getAttribute('aria-pressed'), 'true')
@@ -158,7 +158,7 @@ test('compact cards and school detail keep photo credits and programme actions r
     await page.getByRole('button', {name: '浏览所有项目', exact: true}).click()
     await page.locator('#university-programme-directory').waitFor()
     await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
-    assert(await open.evaluate(button => button === document.activeElement), 'Back restores the school opener')
+    await open.and(page.locator(':focus')).waitFor()
     assert.equal(await search.inputValue(), 'Tidal Engineering')
     await card.locator('.university-card-open').getByText(university.name_zh, {exact: true}).waitFor()
   })

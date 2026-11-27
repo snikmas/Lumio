@@ -701,7 +701,8 @@ test('Explore shares the destination, keeps each search and returns to the same 
   const fixture = workspaceFixture({activeJob: previewJob, scholarshipDirectories: {[institution.university_id]: directory}})
   await withWorkspace(fixture, async page => {
     await side(page, '探索').click()
-    await button(page, 'Switch to English').click()
+    await button(page, '显示语言').click()
+    await page.getByRole('menuitemradio', {name: 'English', exact: true}).click()
     await page.locator('.assistant-launcher').click()
     const companion = page.locator('#agent-chat-panel')
     await companion.waitFor()

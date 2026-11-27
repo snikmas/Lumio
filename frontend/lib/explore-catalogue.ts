@@ -12,6 +12,7 @@ export type ExploreProgramme = {
 
 export type ExploreUniversity = {
   university: University | null
+  programme_contributed_match: boolean
   matching_programmes: ExploreProgramme[]
   matching_programme_count: number
 }

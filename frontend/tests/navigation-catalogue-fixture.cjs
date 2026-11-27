@@ -178,10 +178,11 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
           source_url: directory.sources.find(s => s.key === row.source_key)?.url}))
         const curated = entries.filter(e => e.kind === 'programme' && e.university_id === school.university_id)
           .map(e => ({name: e.name, levels: [e.target.qualification], url: e.target.candidate_url, subject: e.catalogue.subject, opportunity_id: e.opportunity_id}))
-        const programmes = [...curated, ...sourced].filter(row => matches(school.name, school.name_zh, row.name) &&
+        const programmes = [...curated, ...sourced].filter(row => matches(school.name, school.name_zh, school.country, row.name) &&
           (!params.get('degree') || row.levels.includes(params.get('degree'))) && (!params.get('subject') || row.subject === params.get('subject')))
         if (programmes.length) items.push({university: {...school, programme_directory_count: directory?.programmes.length ?? null,
           scholarship_directory_count: scholarshipDirectories[school.university_id]?.awards.length ?? null},
+          programme_contributed_match: Boolean(params.get('degree') || params.get('subject') || !matches(school.name, school.name_zh, school.country)),
           matching_programme_count: programmes.length, matching_programme_offset: programmeOffset,
           matching_programmes: programmes.slice(programmeOffset, programmeOffset + 20)})
       }

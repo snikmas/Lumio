@@ -239,6 +239,8 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
   await universityOpener.press('Enter')
   const msc = 'MSc Advanced Computer Science'
   const award = 'Manchester Alumni Loyalty Discount'
+  const allProgrammes = button(page, '浏览所有项目')
+  if (await allProgrammes.isVisible()) await allProgrammes.press('Enter')
   const programme = button(programmeRow(page, msc), msc)
   await programme.focus()
   const universityScroll = await page.evaluate(() => scrollY)

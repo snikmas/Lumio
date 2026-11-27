@@ -217,6 +217,7 @@ def _university_results(service, query, country, degree, subject, university_id,
             else ()
         )
         institution_terms = (*identity, *COUNTRIES.get(country_key(destination), (destination,)))
+        institution_match = _text_matches(query, *institution_terms)
         matches = []
         for row, row_subject, extra in rows:
             degrees.update(row["levels"])
@@ -235,7 +236,7 @@ def _university_results(service, query, country, degree, subject, university_id,
             university
             and not degree
             and not subject
-            and (not query or _text_matches(query, *institution_terms))
+            and institution_match
         ):
             results.append(
                 (
@@ -248,6 +249,9 @@ def _university_results(service, query, country, degree, subject, university_id,
                         if university
                         else None,
                         "country": destination,
+                        "programme_contributed_match": bool(
+                            matches and (degree or subject or not institution_match or not university)
+                        ),
                         "matching_programme_offset": programme_offset,
                         "matching_programmes": matches[
                             programme_offset : programme_offset + PROGRAMME_PREVIEW_LIMIT

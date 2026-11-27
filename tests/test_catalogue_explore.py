@@ -67,6 +67,16 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
         search, query="北桥大学 计算机科学", degree="bachelor", subject="CS", **params
     )["items"][0]
     assert match["university"]["name"] == "Northbridge"
+    assert match["programme_contributed_match"] is True
+    for identity_only in ("Northbridge", "北桥大学", "Canada", "Canada Northbridge", ""):
+        item = catalogue_explore.explore(search, query=identity_only, **params)["items"][0]
+        assert item["programme_contributed_match"] is False
+    for query_only in ("Northbridge Computer Science", "Canada History"):
+        item = catalogue_explore.explore(search, query=query_only, **params)["items"][0]
+        assert item["programme_contributed_match"] is True
+        assert len(item["matching_programmes"]) == 1
+    filtered = catalogue_explore.explore(search, query="Northbridge", degree="master", **params)
+    assert filtered["items"][0]["programme_contributed_match"] is True
     assert match["matching_programmes"] == [
         {
             "name": "Computer Science",

@@ -47,6 +47,58 @@ Explore and save maintained Manchester records
 4. Open **收藏** from the workspace navigation and confirm both records appear.
    The maintained records show retained sources and their check dates.
 
+Bilingual public catalogue names
+--------------------------------
+
+Programme and scholarship records retain their exact original ``name`` or
+``title`` and identity. Optional ``name_en``/``name_zh`` (or
+``title_en``/``title_zh`` for scholarship listings) are persisted display
+translations, not official-name claims. Explore, directories, saved cards and
+comparisons use the selected language and search all three variants. Original
+names remain accessible in details. Missing translations fall back to the
+original; they do not count as translated coverage. Existing reviewed academic
+Chinese labels are retained in the source-bound public-name registry.
+
+Import public names offline; no provider credentials or runtime translation
+service are needed:
+
+.. code-block:: sh
+
+   PYTHONPATH=src .venv/bin/python -m study_abroad.infrastructure.sources.catalogue_names export --output /tmp/lumio-names --batch-size 100
+   PYTHONPATH=src .venv/bin/python -m study_abroad.infrastructure.sources.catalogue_names import --manifest /tmp/lumio-names/manifest.json --translations '/tmp/lumio-translations/output-*.json'
+   PYTHONPATH=src .venv/bin/python -m study_abroad.infrastructure.sources.catalogue_names coverage
+
+Each exported input array contains distinct ``id``, ``kind`` and ``original``
+names. Return JSON arrays containing exactly ``id``, ``original``, ``en`` and
+``zh``; ``zh`` must use Simplified Chinese. The ID is SHA-256 of the UTF-8 bytes
+of ``kind + "\\0" + original``; kinds are ``programme`` and ``scholarship``.
+Keep exact originals, numeric tokens/years, currency symbols/codes and degree
+codes (reviewed Chinese degree expansions are accepted). Family-named awards
+such as ``MA FAMILY SCHOLARSHIP`` do not make the surname a qualification;
+explicit degree annotations remain protected. The validator also protects
+parenthesized acronyms; uppercase words are not automatically acronyms.
+English labels for alphabetic originals must contain Latin letters, not just
+punctuation. Number-/symbol-only originals can retain those English labels.
+Review other acronyms and translated terms semantically. Use batches
+of at most 500 rows. Pass multiple paths/glob patterns after ``--translations``
+when outputs are split across workers. The manifest binds names to exact source
+records, including both programme URLs and their resolved directory source URLs;
+source-URL changes require a fresh export. Never edit the manifest or match
+translated labels to records.
+
+Import validates the entire export against current sources, rejects missing,
+extra or duplicate translations and changed names/tokens, then atomically
+replaces ``src/study_abroad/infrastructure/sources/data/catalogue_names.json``.
+Review semantic quality and Simplified Chinese separately; structural checks
+cannot prove linguistic accuracy. Restart Lumio after import to reload curated
+records. Legacy saved snapshots can acquire names from their exact source
+binding without replacing saved facts. Persisted ``name_translation_reference``
+binds snapshot labels to their original, source URL and identity; edited
+originals or sources cannot inherit them. Display-only updates do not mark
+bookmarks or funding preparation changed, or invalidate source review tokens.
+Keep manifests and changing worker outputs in ``/tmp`` or the ignored
+``.scratch`` directory.
+
 Prepare a synthetic Manchester BSc application
 -----------------------------------------------
 

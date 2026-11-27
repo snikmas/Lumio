@@ -13,6 +13,9 @@ export type Opportunity = {
   university_id: string | null
   kind: 'programme' | 'scholarship'
   name: string
+  name_en?: string | null
+  name_zh?: string | null
+  name_translation_reference?: string | null
   target: Target & {qualification?: string | null; campus?: string | null; major?: string | null; study_mode?: string | null}
   fees: Fee[]
   evidence: Evidence[]
@@ -281,7 +284,7 @@ function intakeMatches(requested: string, indexed?: string | null) {
 
 function programmeSearchFields(item: Opportunity, subjects: (string | null | undefined)[], chinese: Record<string, string>) {
   return [
-    item.name, Object.hasOwn(chinese, item.name) ? chinese[item.name] : null, item.target.programme,
+    item.name, item.name_en, item.name_zh, Object.hasOwn(chinese, item.name) ? chinese[item.name] : null, item.target.programme,
     ...subjects.flatMap(subject => {
       const canonical = subjectAliases.get(normalizedSearch(subject))
       return [subject, ...(canonical ? [canonical, ...subjectTerms[canonical]] : [])]
@@ -294,7 +297,7 @@ function contextSearchFields(item: Opportunity, university: University | undefin
   return [
     target.institution, target.campus, university?.name, university?.name_zh, ...(university?.aliases ?? []),
     target.country, ...(countryTerms[countryKey(target.country)] ?? []),
-    ...awards.flatMap(award => [award.name, Object.hasOwn(chinese, award.name) ? chinese[award.name] : null]),
+    ...awards.flatMap(award => [award.name, award.name_en, award.name_zh, Object.hasOwn(chinese, award.name) ? chinese[award.name] : null]),
   ]
 }
 

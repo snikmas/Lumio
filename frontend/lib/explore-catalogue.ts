@@ -2,6 +2,8 @@ import type {University} from './catalogue'
 
 export type ExploreProgramme = {
   name: string
+  name_en?: string | null
+  name_zh?: string | null
   levels: string[]
   url: string | null
   source_key: string | null
@@ -20,6 +22,8 @@ export type ExploreUniversity = {
 export type ExploreScholarship = {
   id: string
   title: string
+  title_en?: string | null
+  title_zh?: string | null
   url: string | null
   source_url: string | null
   university_id: string | null

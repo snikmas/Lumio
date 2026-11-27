@@ -18,11 +18,13 @@ from study_abroad.application.catalogue_matching import (
 )
 from study_abroad.application.preparation_contracts import normalize_intake
 from study_abroad.domain.workflow import BookmarkRemoval, Opportunity, UniversityBookmark, utcnow
+from study_abroad.infrastructure.sources.catalogue_names import enrich_opportunity
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
 
 BOOKMARK_UNDO_WINDOW = timedelta(minutes=5)
 SNAPSHOT_MAX_AGE = timedelta(days=30)
 BOOKMARK_FIELDS = {"bookmark_note", "bookmark_saved_at", "bookmark_revision", "bookmark_watched"}
+DISPLAY_FIELDS = {"name_en", "name_zh", "name_translation_reference"}
 
 
 class DiscoveryService:
@@ -30,7 +32,7 @@ class DiscoveryService:
         self.workspace = workspace
         self.clock = clock
         records = entries() if catalogue is None else catalogue
-        self.catalogue = {item.opportunity_id: item for item in records}
+        self.catalogue = {item.opportunity_id: enrich_opportunity(item) for item in records}
         if len(self.catalogue) != len(records):
             raise ValueError("Duplicate catalogue identity")
         profiles = universities() if university_profiles is None else university_profiles
@@ -103,13 +105,16 @@ class DiscoveryService:
                     needle,
                     [
                         item.name,
+                        item.name_en,
+                        item.name_zh,
                         target.institution,
                         target.programme,
                         target.campus,
                         target.country,
                         country_label(target.country),
                         *subjects,
-                        *[award.name for award in related_awards if award is not None],
+                        *[name for award in related_awards if award is not None
+                          for name in (award.name, award.name_en, award.name_zh)],
                     ],
                 )
                 or country_key(needle) == country_key(target.country)
@@ -227,13 +232,14 @@ class DiscoveryService:
 
     def view(self, snapshot):
         current = self.catalogue.get(snapshot.opportunity_id)
+        snapshot = enrich_opportunity(snapshot)
         status = (
             "unavailable"
             if current is None
             else (
                 "current"
-                if current.model_dump(exclude=BOOKMARK_FIELDS)
-                == snapshot.model_dump(exclude=BOOKMARK_FIELDS)
+                if current.model_dump(exclude=BOOKMARK_FIELDS | DISPLAY_FIELDS)
+                == snapshot.model_dump(exclude=BOOKMARK_FIELDS | DISPLAY_FIELDS)
                 else "changed"
             )
         )

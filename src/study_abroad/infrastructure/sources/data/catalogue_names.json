@@ -1,0 +1,901 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "reference": "000ad0be79164cabe3afb13599f26d975d0336fd53de4ba3f9a25b2205208aca",
+      "id": "0f8dca653fbcaa818437aa92953a5409bc99c5a059f63417c842c36cb56b0d4a",
+      "original": "Bachelor of Science in Music Business",
+      "en": "Bachelor of Science in Music Business",
+      "zh": "音乐产业理学学士"
+    },
+    {
+      "reference": "00175cbf0841337cc43823ce2407d4d243259e570b92c496efdce80279eae559",
+      "id": "01f67fc4de2f4f8108bae109c72675a603eb55d94e28e35272d9e9f3a7e0a304",
+      "original": "DAAD Study Scholarships – Master Studies for All Academic Disciplines",
+      "en": "DAAD Study Scholarships – Master Studies for All Academic Disciplines",
+      "zh": "德意志学术交流中心全学科硕士留学奖学金"
+    },
+    {
+      "reference": "0174129fca7652d9eecdb8cc0a8851a9696c912f397f98db9a8a57b24dbeadc7",
+      "id": "e1eac8cc549fc34c2079670a56a41778b2fbdd5c1b0844ae057c04160a8163da",
+      "original": "BA in Psychology",
+      "en": "BA in Psychology",
+      "zh": "心理学文学学士"
+    },
+    {
+      "reference": "07180c0b714ff8d91b8b27483ad340c3c22355827920a403a084900e46a754be",
+      "id": "0dec72417e1c6321224ff667d7557a43dafca594962d9aff12e5031db86bc1ce",
+      "original": "PhD Mathematics",
+      "en": "PhD Mathematics",
+      "zh": "数学博士"
+    },
+    {
+      "reference": "0f9014fa016795f8803e2ac077ffba45d73029d1a86a29f382f9a14e887bc1f3",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "a6880778b7403424b7b7cab342a47f64586c0ddefbf5cf18591bb14d6ca3e70d",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "09122fb1315d63ca00937e3b71897251e6df2b407ced201db4d24a7c11b7b976",
+      "id": "c57bb7403541f36bc3da96aa78c812056eb847d452cb02a3459120a7ea6512cb",
+      "original": "Chevening Scholarship",
+      "en": "Chevening Scholarship",
+      "zh": "志奋领奖学金"
+    },
+    {
+      "reference": "0976d96cfa81f88546331172fa9f6bd8bff93c4384668c64e0c0e77deb4f5a11",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "09940949bb17e3820b263941989877977527164e6f5297cb51f6e22ace00157f",
+      "id": "fff308d20fbdd9da5ceae40360c6827d5ebc5aa53900ba8b939350bbe6c0baee",
+      "original": "Biological Sciences BSc",
+      "en": "Biological Sciences BSc",
+      "zh": "生物科学理学学士"
+    },
+    {
+      "reference": "0a2ad53faaaa008ba0e7e854cf60314fb94c7ef12270e3ae80e481e013fb1521",
+      "id": "38ef8d64ef4864668a7975ab578cebf76257963d0e346d0debed8816e17a6044",
+      "original": "Global Talent in Adult Nursing Scholarship",
+      "en": "Global Talent in Adult Nursing Scholarship",
+      "zh": "成人护理全球人才奖学金"
+    },
+    {
+      "reference": "0d1be1af0ddf161ea0df3f4d2c7ddb6ca813323637e5a6b700ee0d0bc9591563",
+      "id": "a9e2d03fbc334c79c84e0a3ca6e4ea4d8bf4e61f3e62a55bdcbac4784794d36e",
+      "original": "KTH Scholarship",
+      "en": "KTH Scholarship",
+      "zh": "瑞典皇家理工学院奖学金"
+    },
+    {
+      "reference": "1478630cad9d7dd20a3d88c68c9fe8bd0b2fcc76dcf441907c834e3f28a82687",
+      "id": "34e9116b7cb7ff86a8aeeff786ccf2d404616a01e4f1b290db3242a8014a9081",
+      "original": "Doctorate in Philosophy History",
+      "en": "Doctorate in Philosophy History",
+      "zh": "历史学博士"
+    },
+    {
+      "reference": "0e764cf9962338a5a1e2fd0800ba3279f629855c3e904afd24aea842f2371997",
+      "id": "fff308d20fbdd9da5ceae40360c6827d5ebc5aa53900ba8b939350bbe6c0baee",
+      "original": "Biological Sciences BSc",
+      "en": "Biological Sciences BSc",
+      "zh": "生物科学理学学士"
+    },
+    {
+      "reference": "a5896ebd5f0e59bb73fb13b160d0ee751068d4fc2af75577adba78c4fcd92ee3",
+      "id": "08afb9bf2f500c7cd4303027cb2839425bc4fa6a558684364beb206933727a50",
+      "original": "Master of Computing",
+      "en": "Master of Computing",
+      "zh": "计算机硕士"
+    },
+    {
+      "reference": "17dc2d7416283c6263c53c32f3e04dfff3a8843b8f3d83dc2f4baa726281b3eb",
+      "id": "ee48103db59e778a92cd668f6aca5bec93e4111c9b709181da1e4e549b5c4164",
+      "original": "Chemistry PhD",
+      "en": "Chemistry PhD",
+      "zh": "化学博士"
+    },
+    {
+      "reference": "263bb475082cf51ba07f34471c5d920a1cad5984cebdb3023a7bb766f04a3fb9",
+      "id": "49c5f63e885013d35b94b5af210397ebcc21082be2c994b1b6887837a0915a1e",
+      "original": "Mechanical Engineering BEng",
+      "en": "Mechanical Engineering BEng",
+      "zh": "机械工程工学学士"
+    },
+    {
+      "reference": "19ff1eed5758ce511e0d47c7c0b5480ca21d6ea864e11ded9ae1a8038e96cdb5",
+      "id": "5d3337e4b65e5ae302fa7c0bfe29fc00553d92336a856c959dbaf2fdcdead0a3",
+      "original": "BSc Biological Science (School of Science)",
+      "en": "BSc Biological Science (School of Science)",
+      "zh": "生物科学理学学士（理学院）"
+    },
+    {
+      "reference": "1a33ded2c5ac80e3291645a4f975d188b36e3e7593300cf957604b8b9d03a7dc",
+      "id": "c81b9ddd128dd6dbb266871c8d789de8deb71ccf83796570a5831188c26b4f1a",
+      "original": "Second Cycle Degree in International Relations",
+      "en": "Second Cycle Degree in International Relations",
+      "zh": "国际关系硕士"
+    },
+    {
+      "reference": "b0af02f8388f463cd84b2ac1c8bc945e91b2f04ffb49ac8af8dc4b702608a3d8",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "1d0c5bccf73be6803820377721660fcaa9d0ab09919244a49238c169a1cd0d2b",
+      "id": "a016b5757ebc70e6db7fb37f8fded0b9fc90b4687f62cc51d0b4838e46d03754",
+      "original": "Nursing (Adult) BSc",
+      "en": "Nursing (Adult) BSc",
+      "zh": "成人护理理学学士"
+    },
+    {
+      "reference": "4936164c3f4fb739649336c73cf17017da9e34adf316abb9e0ebc30809096e2d",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "dad8b1598ada7796c7247aca90e07894f6067f5dc1f8406a283c519dc8da00f8",
+      "id": "5eb9c336531da755cebc395d52930ea97d9c017ad5c520c9827e3ea0ac0e4e56",
+      "original": "Bachelor of Nursing",
+      "en": "Bachelor of Nursing",
+      "zh": "护理学学士"
+    },
+    {
+      "reference": "bbd414d4308d007a71ec420cb581d47bf2a73266b708377ed749c57e526f23a8",
+      "id": "ee48103db59e778a92cd668f6aca5bec93e4111c9b709181da1e4e549b5c4164",
+      "original": "Chemistry PhD",
+      "en": "Chemistry PhD",
+      "zh": "化学博士"
+    },
+    {
+      "reference": "96a1d861305f7d67654846991ab97a6263d1b64f4dcb4e21cf65c8b04e408366",
+      "id": "297543413b7959c99072462a4cd32410d9100b46f60163fd51eeddde44540a18",
+      "original": "Bachelor of Engineering (Honours)",
+      "en": "Bachelor of Engineering (Honours)",
+      "zh": "工程学荣誉学士"
+    },
+    {
+      "reference": "e24cd747283c1adb26d2640aac5fd84ffd5dd04b5f2c7f9f4f1ab75664a1d60a",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "b44fae315ae9de10bfb5ca1f6d4b4a8ab5b1620bfa16675ed6def53adccc4b94",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "238cf64e6ee5e30cd62e6f79d9c2b529806ed23dae183cc7de7934863c660460",
+      "id": "297543413b7959c99072462a4cd32410d9100b46f60163fd51eeddde44540a18",
+      "original": "Bachelor of Engineering (Honours)",
+      "en": "Bachelor of Engineering (Honours)",
+      "zh": "工程学荣誉学士"
+    },
+    {
+      "reference": "32faf2a0f518f7e50725f4aac9b45209b25a940fb49068c29ad007cbc92c0581",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "575cea747d116a6f5a0d6ee7a496554fd79dc71462c7c7b60cc578d67525621e",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "372795aa85d5d35eb6c02d61b86705da3286b240b83b097acafd75678a4907a8",
+      "id": "1f6e9f8a70360d2b266708937ddb75957f6da914eccc025162ba4a8265b15222",
+      "original": "Astrophysics PhD",
+      "en": "Astrophysics PhD",
+      "zh": "天体物理学博士"
+    },
+    {
+      "reference": "346f63dfc74381aa660d7738175b2b5d5d6d4f5f0e0e428cb42149c0a08892e9",
+      "id": "3223d0c673e24383d2f03c91933fc9d781a7947245dcfcddba76382b38858cdd",
+      "original": "Master's Programme in Public Health",
+      "en": "Master's Programme in Public Health",
+      "zh": "公共卫生硕士项目"
+    },
+    {
+      "reference": "349c506eb20d7f7d965aeb823822a75a1b81639c19907138e1a6dd42f57b1339",
+      "id": "afcc834795b80784b354a7526ce8eddaaa19345959981c9970d7cab7ccfc35f8",
+      "original": "Bachelor of Nursing (Full-time)",
+      "en": "Bachelor of Nursing (Full-time)",
+      "zh": "护理学学士（全日制）"
+    },
+    {
+      "reference": "37075656dd7f596281368531ff455ee79a3f787458c33004cd5815ea0c7b5877",
+      "id": "08afb9bf2f500c7cd4303027cb2839425bc4fa6a558684364beb206933727a50",
+      "original": "Master of Computing",
+      "en": "Master of Computing",
+      "zh": "计算机硕士"
+    },
+    {
+      "reference": "374426d44045071972717d81883d48e1062cdd288d41b6225f7417c2b0673bff",
+      "id": "43b916c6c94eab961480c0372743e99be12109da5027044e9df36714a2e06b64",
+      "original": "Bachelor of Veterinary Science Pre-Selection",
+      "en": "Bachelor of Veterinary Science Pre-Selection",
+      "zh": "兽医学学士预选项目"
+    },
+    {
+      "reference": "3b87b8e32cfee082d4a8a5f0314c8987f643b8e4038442304114120f87857bd9",
+      "id": "d80798a0e4965d49ec1ca31f2b22f5a73041c50bae685233e8e4dfab1e196741",
+      "original": "Bachelor of Communication Studies (Honours)",
+      "en": "Bachelor of Communication Studies (Honours)",
+      "zh": "传播学荣誉学士"
+    },
+    {
+      "reference": "e25b10d67e47bccd4e5d2e0d908bd6efe9f572f0aa6ad8b535d40eebdaa9e0aa",
+      "id": "8074fe1284e22212b724f24ec6ed59948cadb48b11a5195da91d10742a0d1f7a",
+      "original": "Public Health MPH",
+      "en": "Public Health MPH",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "527d9bcea9fbc2aa26f8f7dd1adba2422e3c1df9bd8eadb41ac1d0eeea991067",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "441a3ea2b2bb42adfa59f3d6ee75c3d09478deecbcd8660236b3c9974f25e092",
+      "id": "ec753ae778130618f05199ed35d614b831dde1a284659ebe0fd943c28a09d423",
+      "original": "PhD Pharmacology",
+      "en": "PhD Pharmacology",
+      "zh": "药理学博士"
+    },
+    {
+      "reference": "36f0885a4491054c2aa89699a6b4817403187a6085d1887c86876c95fe94124b",
+      "id": "cd4fcfd81f67b8904675e3504891b1774674bdb8e58eda843ad8484e6644b757",
+      "original": "MSc Aerospace Engineering",
+      "en": "MSc Aerospace Engineering",
+      "zh": "航空航天工程理学硕士"
+    },
+    {
+      "reference": "49d12f362fcb5230a4f22737f4af6ca89a9b5ba295d7a8b550f44bba58f7856c",
+      "id": "7a8e306e8bf49700ab29acdc8488f68117eb201825f7e5a19f64057764e6f295",
+      "original": "Manchester Alumni Loyalty Discount",
+      "en": "Manchester Alumni Loyalty Discount",
+      "zh": "曼彻斯特大学校友学费优惠"
+    },
+    {
+      "reference": "4a198eabc6957b85f3e58b91cf0eb1168d586b35f8e588b12737d53fb836fe39",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "1ff8e74e0639b9f5f031f2f9f90fcc9ba69c99e91d1d84edf3ecdff3ed475122",
+      "id": "8760817a9c7cc9fb238ae46d42833ee83e8c4852596d3046ebde932cca03b2ce",
+      "original": "PhD in Anthropology",
+      "en": "PhD in Anthropology",
+      "zh": "人类学博士"
+    },
+    {
+      "reference": "9db66b8a8aaa5bab2f8168530e012671ed5ecc9c0679d1905ff21271a8caa2c5",
+      "id": "1c3321a4bac3d6cba00f1d0aac46ef2cf3d46ca9b88235a7d77e089f12f979a1",
+      "original": "Psychology BSc (Hons)",
+      "en": "Psychology BSc (Hons)",
+      "zh": "心理学荣誉理学学士"
+    },
+    {
+      "reference": "51d7309c357ca39edad1ba8ba4abb8fd8c5dbd990e6b9c6ab0cf1bb74fe99caf",
+      "id": "872aa38a68cd6f6fcadc5eee1556b9e7d4c3e1341133336b1459d513eef8d16f",
+      "original": "Environmental Science BSc",
+      "en": "Environmental Science BSc",
+      "zh": "环境科学理学学士"
+    },
+    {
+      "reference": "3eeb80687003c04c2553554f130f814efe2997877008a5335d6f840f15064229",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "59df782d3cef12a02298cefdfbb80dfc6d6296f7e2947eedc0979154148ae277",
+      "id": "e7ba682237924312793c7783e196e9d1e633f933053721f1a16e4f85e7c1b2e4",
+      "original": "Copernicus Master in Digital Earth – Erasmus Mundus Scholarship",
+      "en": "Copernicus Master in Digital Earth – Erasmus Mundus Scholarship",
+      "zh": "哥白尼数字地球硕士——伊拉斯谟世界奖学金"
+    },
+    {
+      "reference": "e776c54ee3f76cf5ad2b4606f967c8e12091c9cc7f08e01632326640537dbda3",
+      "id": "297543413b7959c99072462a4cd32410d9100b46f60163fd51eeddde44540a18",
+      "original": "Bachelor of Engineering (Honours)",
+      "en": "Bachelor of Engineering (Honours)",
+      "zh": "工程学荣誉学士"
+    },
+    {
+      "reference": "5ef3151145a3096afa83ea6cb0262f50bf11f4664bc79a894e6e2c7e84f991ce",
+      "id": "c5aab0777481267d9f9580a2e082bb159ea076b6641e7fa3eec29d7a5929b81c",
+      "original": "MSc Environmental Sciences",
+      "en": "MSc Environmental Sciences",
+      "zh": "环境科学理学硕士"
+    },
+    {
+      "reference": "607a9aa7d14515b63843475cce3bc42482ec6f99104e1ca55c20021b003ce925",
+      "id": "5e4597a0471d919eaae9efc1ffdc6fcc79ade09a6267b67b2d191b40a7192486",
+      "original": "Master of Public Health in Global Health",
+      "en": "Master of Public Health in Global Health",
+      "zh": "全球卫生方向公共卫生硕士"
+    },
+    {
+      "reference": "030fe109f2a6325d0a53ac91df49446e141f4aafc5bef626cf0028236dabf541",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "ffcb7bbe51d19cb16328ec96ae4e11df5909665fcf6fb623a68d97c4dcdb1008",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "4dcf2d87bb0b06bd78c842023be4586bf30af24ad5b171ad93c8090cd0e8b309",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "9a68f7d2018bc1b0d8be90b9b0b1087cbf0e382f1ada2666a7ce89b5af7a831f",
+      "id": "a016b5757ebc70e6db7fb37f8fded0b9fc90b4687f62cc51d0b4838e46d03754",
+      "original": "Nursing (Adult) BSc",
+      "en": "Nursing (Adult) BSc",
+      "zh": "成人护理理学学士"
+    },
+    {
+      "reference": "646540928622730f7909605a47126c0f20cb511328e3575775638c3df9de247c",
+      "id": "7c58d41d22e0428e6d361071adffb8da34f77f3a28af1b0c1317a3dda341cc50",
+      "original": "Bachelor Programme in Peace and Development Studies",
+      "en": "Bachelor Programme in Peace and Development Studies",
+      "zh": "和平与发展研究学士"
+    },
+    {
+      "reference": "5553400294bae6716e76e4fbd43dafe62d55fce9882a8845df3bfb89730b133b",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "163070dcd15ddd4537c76f6a75428f4203d8ca38f26ba10077cf2947a8e42485",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "6859a8cec7944d8b69d1cc2ecb922c9d68191255d812a889fdaad9fc175463ba",
+      "id": "6c9b41945bd80ed841546a8cfa1b09057adf3b645c0dcbf9438b64cef248face",
+      "original": "Architecture BA (Hons)",
+      "en": "Architecture BA (Hons)",
+      "zh": "建筑学荣誉文学学士"
+    },
+    {
+      "reference": "f82a101c9cb7d96b2230931cb8ad1dff722a304a760d654940c150a6dfefb85e",
+      "id": "ee48103db59e778a92cd668f6aca5bec93e4111c9b709181da1e4e549b5c4164",
+      "original": "Chemistry PhD",
+      "en": "Chemistry PhD",
+      "zh": "化学博士"
+    },
+    {
+      "reference": "6ec4e7509bfd4c48481f2aa1a6c085692cb96f43c987223536b12cb4c9f27a1a",
+      "id": "8760817a9c7cc9fb238ae46d42833ee83e8c4852596d3046ebde932cca03b2ce",
+      "original": "PhD in Anthropology",
+      "en": "PhD in Anthropology",
+      "zh": "人类学博士"
+    },
+    {
+      "reference": "a64c90402ce9c168e384f849b755a47a2c67bdf8ab236884d0b16f8e16926e0a",
+      "id": "297543413b7959c99072462a4cd32410d9100b46f60163fd51eeddde44540a18",
+      "original": "Bachelor of Engineering (Honours)",
+      "en": "Bachelor of Engineering (Honours)",
+      "zh": "工程学荣誉学士"
+    },
+    {
+      "reference": "5bdd1ed78f924da6fd00aeddb8555223a0af5f29e724e1bacb2a1d3afbf1e50e",
+      "id": "297543413b7959c99072462a4cd32410d9100b46f60163fd51eeddde44540a18",
+      "original": "Bachelor of Engineering (Honours)",
+      "en": "Bachelor of Engineering (Honours)",
+      "zh": "工程学荣誉学士"
+    },
+    {
+      "reference": "261b0ad1d99ecf466dd496c7a90910c7a4251b40a05392fc43882daaaff7cf04",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "aaad0eef904de5fb17b1b4157f8c73f7f4bbc45ef0045c54920a05d77b926e87",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "73aa96fed370997b92d7e6dda684e464849f989d9880641c40ec131df4b7d9fc",
+      "id": "297543413b7959c99072462a4cd32410d9100b46f60163fd51eeddde44540a18",
+      "original": "Bachelor of Engineering (Honours)",
+      "en": "Bachelor of Engineering (Honours)",
+      "zh": "工程学荣誉学士"
+    },
+    {
+      "reference": "77c1fc80d13ac05a7855a793ab932756079fed4fdc5323adeb5df28200473e65",
+      "id": "7185c8b7978e34f5f8c8cfea5be031286b71208cc82b649d895045a94af05fed",
+      "original": "Curriculum and Instruction PhD",
+      "en": "Curriculum and Instruction PhD",
+      "zh": "课程与教学论博士"
+    },
+    {
+      "reference": "9c150fc0c1788802ab07de4b3980b22e19c12855790f0b89e9f90bf16b30d090",
+      "id": "8074fe1284e22212b724f24ec6ed59948cadb48b11a5195da91d10742a0d1f7a",
+      "original": "Public Health MPH",
+      "en": "Public Health MPH",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "7083e3eb45f261d6f9be446075581d51390826a800937e404906c0351ba6bbf3",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "7b0eb78f4dfa874edc5189c71b0153959ca2dc1b7b5146e962940cc7d433dc05",
+      "id": "cd4fcfd81f67b8904675e3504891b1774674bdb8e58eda843ad8484e6644b757",
+      "original": "MSc Aerospace Engineering",
+      "en": "MSc Aerospace Engineering",
+      "zh": "航空航天工程理学硕士"
+    },
+    {
+      "reference": "3bd4a6319f0152374fb169a15460074d43f3a36db2e215a2cc0ecda7051a3033",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "d6c913603db4cecfd3917f664767f1306ecf1fc53db3868c31212674c68c3a0e",
+      "id": "fff308d20fbdd9da5ceae40360c6827d5ebc5aa53900ba8b939350bbe6c0baee",
+      "original": "Biological Sciences BSc",
+      "en": "Biological Sciences BSc",
+      "zh": "生物科学理学学士"
+    },
+    {
+      "reference": "38bb317cc180b0696532b9b5734749498725e99a01a88c4e7258a3c6aaaa7ba9",
+      "id": "4d7f7baa681ea89dc9b0bb0cb6cb1452524f9fb16ce3ea31436f336b003369fb",
+      "original": "Computing and Data Science",
+      "en": "Computing and Data Science",
+      "zh": "计算与数据科学"
+    },
+    {
+      "reference": "f21d732b3a6c6a811a2efb57435c7c8d80e05203c62f681ebef516c6cb38c5ce",
+      "id": "297543413b7959c99072462a4cd32410d9100b46f60163fd51eeddde44540a18",
+      "original": "Bachelor of Engineering (Honours)",
+      "en": "Bachelor of Engineering (Honours)",
+      "zh": "工程学荣誉学士"
+    },
+    {
+      "reference": "876e8bf7405e2cb8d16551f229a88b44e7890cc156ab4dde57f3b36ab3d0a814",
+      "id": "1f6e9f8a70360d2b266708937ddb75957f6da914eccc025162ba4a8265b15222",
+      "original": "Astrophysics PhD",
+      "en": "Astrophysics PhD",
+      "zh": "天体物理学博士"
+    },
+    {
+      "reference": "7886e0ca5276e70bc7536ad5a5c4aa38ebe8d52e84e006085c025a3dfdbd28bf",
+      "id": "fff308d20fbdd9da5ceae40360c6827d5ebc5aa53900ba8b939350bbe6c0baee",
+      "original": "Biological Sciences BSc",
+      "en": "Biological Sciences BSc",
+      "zh": "生物科学理学学士"
+    },
+    {
+      "reference": "09c75e8f43448b703bc18887b253ce243a7dec0c59299126e1b55eca9004d2f6",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "f383e9841d72e29692e1d7c3cf0ce51d19b3b1e233f5e98cdc77ff27a6a89bc0",
+      "id": "ad0f2a4654df757c4787f41752414b4e5d4ed772cf131d4c0de1296da4d28a6e",
+      "original": "BA History",
+      "en": "BA History",
+      "zh": "历史学文学学士"
+    },
+    {
+      "reference": "92bcbe208ed17edebfcec5e33281b9df3fe9f7b504cbba7fc998999afa0816de",
+      "id": "34a09ff80459be579be39396561d531f1423bc70938bfff93034b664a19e4cc1",
+      "original": "Master of Public Policy and Global Affairs",
+      "en": "Master of Public Policy and Global Affairs",
+      "zh": "公共政策与全球事务硕士"
+    },
+    {
+      "reference": "95d43d09db23386d08e1d97604be9f1debe0e75b86f53f9668c7b1c305149b57",
+      "id": "fd00f1992403bfbe8d833cadfd31dc8a94afa4c582f7eccaf6fae96654c93415",
+      "original": "Doctor of Philosophy in Law",
+      "en": "Doctor of Philosophy in Law",
+      "zh": "法学博士"
+    },
+    {
+      "reference": "55144b5d9ff5a5635804a9c91afb6c554cb111eeb40530bf671eddc11c8a5e4b",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "9745b97fd43e64c1d2903799463c318ee2e60f711d52f624be8565cdc10f5900",
+      "id": "af4589a058d8d67d6d1feb56c8d81daf72b1001e4b51938d33ddc43935fc1d92",
+      "original": "MSc Advanced Computer Science",
+      "en": "MSc Advanced Computer Science",
+      "zh": "高级计算机科学理学硕士"
+    },
+    {
+      "reference": "97ac9d6ef568c5ae8878fcd6d82e3543ca4cc39fb013e78ed5a3158a2a901091",
+      "id": "5ad2d0078755bdaf8ad3655a3bbfa3e88229d49d421ed5d100ada454ab982af0",
+      "original": "PhD Education (Flexible)",
+      "en": "PhD Education (Flexible)",
+      "zh": "教育学博士（弹性学制）"
+    },
+    {
+      "reference": "9bb25bb4b4321f1a7522aa4dc8209333f529510635a34e32d48263bf1c31b4af",
+      "id": "49c5f63e885013d35b94b5af210397ebcc21082be2c994b1b6887837a0915a1e",
+      "original": "Mechanical Engineering BEng",
+      "en": "Mechanical Engineering BEng",
+      "zh": "机械工程工学学士"
+    },
+    {
+      "reference": "62b3220fb96814e89889be1862da6a64d506d0861d92694c30951691cf1b99a5",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "9c6731c80114e3d1604adc2a30ecb85ff7b4c5be2f045a11cf0cc006f14e02b5",
+      "id": "f988a7c59c5143aba47aab7891771ce68ed60d9963c9bbd779d19160d7c6afa1",
+      "original": "MSc Sustainable Energy Systems (InnoEnergy)",
+      "en": "MSc Sustainable Energy Systems (InnoEnergy)",
+      "zh": "可持续能源系统理学硕士（欧洲创新能源联盟）"
+    },
+    {
+      "reference": "a14a628575f21288ead97bf1908aff5b30edc80be0b85790f6038f7c77b8f094",
+      "id": "1c3321a4bac3d6cba00f1d0aac46ef2cf3d46ca9b88235a7d77e089f12f979a1",
+      "original": "Psychology BSc (Hons)",
+      "en": "Psychology BSc (Hons)",
+      "zh": "心理学荣誉理学学士"
+    },
+    {
+      "reference": "bf4745c915284864f7179f0760958144926fba65ba7c2ea6818df90e961341c4",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "a36610e51f06d28896c2d541b29f423f062e10f894c2e407a59210427c10faa5",
+      "id": "c57bb7403541f36bc3da96aa78c812056eb847d452cb02a3459120a7ea6512cb",
+      "original": "Chevening Scholarship",
+      "en": "Chevening Scholarship",
+      "zh": "志奋领奖学金"
+    },
+    {
+      "reference": "aaec6ea76d8e39e263e2b4087e0ad37d7348058ca6ac1945c518323415e9afdd",
+      "id": "ab371d87c2ee6f092a82c9a6828f7dfe4fca103141a8d815681cbb2de2e59605",
+      "original": "BA (Hons) Economics",
+      "en": "BA (Hons) Economics",
+      "zh": "经济学荣誉文学学士"
+    },
+    {
+      "reference": "528e8aaffe4092db341cbf964d60029bd05e0d1721040557b928bec87ff290d0",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "ad625a08c27ee2fd5394041b64681cc0ae94d1bf0fb57e39353f5738f82592ce",
+      "id": "959cadb5a085d5091d53b3669b7d570f2e6bc79f940329db41e8721a4e633c12",
+      "original": "MSc Mathematics",
+      "en": "MSc Mathematics",
+      "zh": "数学理学硕士"
+    },
+    {
+      "reference": "adc8e2f4af5cdf478dd785a0b6fdba588a2d688e7cb42111e6ad11209a46e3f0",
+      "id": "c837f1de32bea243fba2d9b249ff569a421b39ea9eae25ae92715360dee1253b",
+      "original": "Master of Environmental Studies in Social and Ecological Sustainability",
+      "en": "Master of Environmental Studies in Social and Ecological Sustainability",
+      "zh": "环境研究硕士（社会与生态可持续发展方向）"
+    },
+    {
+      "reference": "ebc9a7e50934d1fb6ed5ec73ec5ef9bac463e607498a6d9c6bc5da1d7f26dd17",
+      "id": "872aa38a68cd6f6fcadc5eee1556b9e7d4c3e1341133336b1459d513eef8d16f",
+      "original": "Environmental Science BSc",
+      "en": "Environmental Science BSc",
+      "zh": "环境科学理学学士"
+    },
+    {
+      "reference": "b0ce2a1f6b135aafb2b569134e793c55f55c7b77fb078ea618b24ca94008c5b8",
+      "id": "8a3a48199bda163e3c0526c86e8efa48c8cb818bf9cb34941bc7184770ac9418",
+      "original": "MSc Architecture",
+      "en": "MSc Architecture",
+      "zh": "建筑学理学硕士"
+    },
+    {
+      "reference": "abd848a8c3723f1f0099389d969ca6229eb87bd8ea06106e0290dedfc3f551d2",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "b2e95a9b3f7ecd0a3ae266195911916f695c8e775d85222ce14f8b2418c69333",
+      "id": "ad0f2a4654df757c4787f41752414b4e5d4ed772cf131d4c0de1296da4d28a6e",
+      "original": "BA History",
+      "en": "BA History",
+      "zh": "历史学文学学士"
+    },
+    {
+      "reference": "39a3d9892e1e23be16261baa4724b4dd52a722fbc9e1d80f0997c3ca03c0d7b3",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "d0fb026a1d019d0d542e6eafb6741000a4a61d0a1657721d62f1c5a4fafb9705",
+      "id": "5eb9c336531da755cebc395d52930ea97d9c017ad5c520c9827e3ea0ac0e4e56",
+      "original": "Bachelor of Nursing",
+      "en": "Bachelor of Nursing",
+      "zh": "护理学学士"
+    },
+    {
+      "reference": "b88ff9f04a965783292c10505a22021abbf1be6308a1f2257898a2f2309a2173",
+      "id": "be4bc269bfa6bc2eec755063700ba4d804a6e48c17fe968374559aafd952e347",
+      "original": "Master of Public Health (course-based)",
+      "en": "Master of Public Health (course-based)",
+      "zh": "公共卫生硕士（授课型）"
+    },
+    {
+      "reference": "7c02e4431ae1dc8cda970acd7092e4ef0d1e63ae5d50dbb956e8af857b876e3b",
+      "id": "5eb9c336531da755cebc395d52930ea97d9c017ad5c520c9827e3ea0ac0e4e56",
+      "original": "Bachelor of Nursing",
+      "en": "Bachelor of Nursing",
+      "zh": "护理学学士"
+    },
+    {
+      "reference": "4f34c0ccf635409b9e5afa2d7a1b87b22bdb2e2e413dbbd44e1009b89d0976cb",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "783304cb8033cec79877fa5f1052fe78f49aeb07626bd80bd79ee36f3a0e8171",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "423da05fa0b028454eac015000cdaab14060c071384b59578fce9bcf3aea6b77",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "bd6977c5c172b6d01f076b2e7981dabcf49454185bada5bbf3e69c5b1bd97736",
+      "id": "a9e2d03fbc334c79c84e0a3ca6e4ea4d8bf4e61f3e62a55bdcbac4784794d36e",
+      "original": "KTH Scholarship",
+      "en": "KTH Scholarship",
+      "zh": "瑞典皇家理工学院奖学金"
+    },
+    {
+      "reference": "be0f4f48d6c1ebcb04c374491908a0718d0951763abc612263ccf611be5a0841",
+      "id": "41e16dd8752d3e8782950afd4839b84223aaa17615724b0c48f6be0980d1fb7b",
+      "original": "BSc Major Biology",
+      "en": "BSc Major Biology",
+      "zh": "生物学专业理学学士"
+    },
+    {
+      "reference": "1699d3f9a0c6e7ed20437ceb1e1420c342ec16b5e973a4f2098b90098fcb5013",
+      "id": "49c5f63e885013d35b94b5af210397ebcc21082be2c994b1b6887837a0915a1e",
+      "original": "Mechanical Engineering BEng",
+      "en": "Mechanical Engineering BEng",
+      "zh": "机械工程工学学士"
+    },
+    {
+      "reference": "bfd27a43f595838652d07aeb829d0026c587e4e859d54eb7c585d15362e25036",
+      "id": "0e6d8a555cc5a2d89152ebd83549a960a95315271a9dbc47f25f4582ff462f0f",
+      "original": "Bachelor of Arts in Design and Media",
+      "en": "Bachelor of Arts in Design and Media",
+      "zh": "设计与媒体文学学士"
+    },
+    {
+      "reference": "f9a665d8a82e5cd98a6005f8a30c1f3da90d88a0acd779624c195b728db2beba",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "c5a7ae0a8189b5f1b882213ddadfbf5c1bbdb596ab647f9eb17f18330c424dff",
+      "id": "5eb9c336531da755cebc395d52930ea97d9c017ad5c520c9827e3ea0ac0e4e56",
+      "original": "Bachelor of Nursing",
+      "en": "Bachelor of Nursing",
+      "zh": "护理学学士"
+    },
+    {
+      "reference": "4849ec81f6e457afe90f4f7dba87cc3e6e38ea1f87b6ae5b3331ea15c9831407",
+      "id": "1ecc4d59cb792d7d3dff6fc7d911d811152d2c86828c2070a496d44e97db7afa",
+      "original": "Bachelor of Commerce",
+      "en": "Bachelor of Commerce",
+      "zh": "商学学士"
+    },
+    {
+      "reference": "bbe165d3e192867e1059b2292ab2e58d2503a3b1ba359ab239565e498095a690",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "cd82d0a71ea8269ae491310cd4b36b6cd4c5a96c7fa83d1d50bf078b41ed271e",
+      "id": "8074fe1284e22212b724f24ec6ed59948cadb48b11a5195da91d10742a0d1f7a",
+      "original": "Public Health MPH",
+      "en": "Public Health MPH",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "cde804af0844781e3d68f38a5b2c4e84ba3bfd63dc416fb12fcbc4f4e59dd3d7",
+      "id": "4abe562877e3a0ed059b53ec54c4f0c974057c8895f9e2660535df5ff717df06",
+      "original": "Bachelor of Environmental Studies (Honours)",
+      "en": "Bachelor of Environmental Studies (Honours)",
+      "zh": "环境研究荣誉学士"
+    },
+    {
+      "reference": "cf60eadc69dc47b2a2d36a2c9eef0c282d07c19d23a0af5e7670d469f665e1fc",
+      "id": "494ac7e4c469f30df7aceede373ef4342b8a466435fb617e6ddb5a16bbb058e7",
+      "original": "MSc (Agriculture and Forestry), Agricultural Sciences",
+      "en": "MSc (Agriculture and Forestry), Agricultural Sciences",
+      "zh": "农业科学硕士（农林学）"
+    },
+    {
+      "reference": "9476cf4f0d7f53c66a27b5db682ac8bc656f526f147ceb1bbf6a4fbf572949e8",
+      "id": "49c5f63e885013d35b94b5af210397ebcc21082be2c994b1b6887837a0915a1e",
+      "original": "Mechanical Engineering BEng",
+      "en": "Mechanical Engineering BEng",
+      "zh": "机械工程工学学士"
+    },
+    {
+      "reference": "d20322fb164c9b1dcdee09d16098ef952989ba07e7ce53cd2cf507f35ac2e4bc",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "369c4aded7aa2f3f225a400efae48886f5264ac28a6e2f4268e66e40712a5475",
+      "id": "5eb9c336531da755cebc395d52930ea97d9c017ad5c520c9827e3ea0ac0e4e56",
+      "original": "Bachelor of Nursing",
+      "en": "Bachelor of Nursing",
+      "zh": "护理学学士"
+    },
+    {
+      "reference": "371dc7a14a1230f8b2441708e4dc0f7998c03baa6754bf5062b6323e54a3d2b4",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "1090543fa840a562789d88a04978d6a3527c79cb4c98170c80b3e028b1eaf5d7",
+      "id": "0bba081910dd3b301cc936d58a93b723be0c42fa45e577917d54d29f736bb538",
+      "original": "Bachelor of Science",
+      "en": "Bachelor of Science",
+      "zh": "理学学士"
+    },
+    {
+      "reference": "e8163a12e3f39485e5b143922336017993defbf4990b66b28b4445ea957c1368",
+      "id": "af9f5befe54a808c0e2458d711634b843fccbcc50a4d958c181988505efff1d9",
+      "original": "PhD Psychology",
+      "en": "PhD Psychology",
+      "zh": "心理学博士"
+    },
+    {
+      "reference": "70dedcb41abb75e7aae77417f9c9be84875c9c59b246e354554b12958a6edfb0",
+      "id": "7bd73485c243efa36df458ec4dbdf36507f1c7330a4b75b345ddbbe15bb5ca08",
+      "original": "Master of Public Health",
+      "en": "Master of Public Health",
+      "zh": "公共卫生硕士"
+    },
+    {
+      "reference": "c57a0a038129914eb13f87ac080ace485a95aa540762cd76f31a34b1febe6488",
+      "id": "34e9116b7cb7ff86a8aeeff786ccf2d404616a01e4f1b290db3242a8014a9081",
+      "original": "Doctorate in Philosophy History",
+      "en": "Doctorate in Philosophy History",
+      "zh": "历史学博士"
+    },
+    {
+      "reference": "f6a0067a58b360673bc79ba7813db2e0e76fc4f4f27997c8895683bc566e115a",
+      "id": "7a8e306e8bf49700ab29acdc8488f68117eb201825f7e5a19f64057764e6f295",
+      "original": "Manchester Alumni Loyalty Discount",
+      "en": "Manchester Alumni Loyalty Discount",
+      "zh": "曼彻斯特大学校友学费优惠"
+    },
+    {
+      "reference": "c11d76fefecf97f0674f5d695050a4f8acd1a63f04c6a90995bf8e4ecd2988fd",
+      "id": "5eb9c336531da755cebc395d52930ea97d9c017ad5c520c9827e3ea0ac0e4e56",
+      "original": "Bachelor of Nursing",
+      "en": "Bachelor of Nursing",
+      "zh": "护理学学士"
+    },
+    {
+      "reference": "ac8756136f65d76d864c20183deda0e14c9a6771b4246a81b2101f71113b670c",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "fbb5d323ec872d55cbe3ceb112ba6358748875513324a874c94b6545c7a5ffc1",
+      "id": "38ef8d64ef4864668a7975ab578cebf76257963d0e346d0debed8816e17a6044",
+      "original": "Global Talent in Adult Nursing Scholarship",
+      "en": "Global Talent in Adult Nursing Scholarship",
+      "zh": "成人护理全球人才奖学金"
+    },
+    {
+      "reference": "432fc3c4205238c3e1c6cb1daa40966b42727b17a3ed6efcdd31746b23d54b97",
+      "id": "872aa38a68cd6f6fcadc5eee1556b9e7d4c3e1341133336b1459d513eef8d16f",
+      "original": "Environmental Science BSc",
+      "en": "Environmental Science BSc",
+      "zh": "环境科学理学学士"
+    },
+    {
+      "reference": "fdc7325f17d6e400cfe2da334c867f3e35b380a02cc02b7f1c28f9b88a81313e",
+      "id": "84a631c558b91410d02ae12469aeb40d38c1c31907b357ce0efbfdc474fdafd5",
+      "original": "Bachelor of Arts",
+      "en": "Bachelor of Arts",
+      "zh": "文学学士"
+    },
+    {
+      "reference": "ff51bcd8dda3513b5b2eed7b588da780498d2d69b963cf3f240c680c49f6fb20",
+      "id": "2d44ef8d9f617cdd5d90e90a5f4db1a14a1aca4bd38889093ae8de26fc9930bc",
+      "original": "MPhil Creative Writing",
+      "en": "MPhil Creative Writing",
+      "zh": "创意写作研究型硕士"
+    }
+  ]
+}

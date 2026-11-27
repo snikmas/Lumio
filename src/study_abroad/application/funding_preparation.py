@@ -9,7 +9,7 @@ from uuid import UUID, uuid4
 from pydantic import AwareDatetime, Field, HttpUrl
 
 from study_abroad.agent.chat import ChatError
-from study_abroad.application.discovery import BOOKMARK_FIELDS, SNAPSHOT_MAX_AGE
+from study_abroad.application.discovery import BOOKMARK_FIELDS, DISPLAY_FIELDS, SNAPSHOT_MAX_AGE
 from study_abroad.application.source_dates import catalogue_date
 from study_abroad.domain.models import DomainModel
 from study_abroad.domain.workflow import Document, Opportunity
@@ -67,11 +67,11 @@ def preparation_evidence_ids(item: Opportunity):
 
 
 def preparation_terms(item: Opportunity):
-    """Compare material terms and cited evidence, ignoring routine check metadata."""
+    """Compare material terms and cited evidence, ignoring display and check metadata."""
     terms = item.model_dump(
         mode="json",
         exclude={
-            **dict.fromkeys(BOOKMARK_FIELDS, True),
+            **dict.fromkeys(BOOKMARK_FIELDS | DISPLAY_FIELDS, True),
             "evidence": True,
             "target": {"target_id"},
             "scholarship": {"scholarship_id"},

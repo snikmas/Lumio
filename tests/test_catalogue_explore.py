@@ -80,6 +80,8 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
     assert match["matching_programmes"] == [
         {
             "name": "Computer Science",
+            "name_en": None,
+            "name_zh": None,
             "levels": ["bachelor"],
             "url": "https://example.edu/science",
             "source_url": "https://example.edu/programmes",

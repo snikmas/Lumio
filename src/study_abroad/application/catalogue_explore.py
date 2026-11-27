@@ -117,6 +117,8 @@ def _programme_rows(snapshot):
         rows.append(
             (
                 {
+                    "name_en": row.name_en,
+                    "name_zh": row.name_zh,
                     "name": row.name,
                     "levels": list(
                         dict.fromkeys(
@@ -142,6 +144,8 @@ def _curated_programme(item):
     return (
         {
             "name": item.name,
+            "name_en": item.name_en,
+            "name_zh": item.name_zh,
             "levels": [target.qualification] if target.qualification else [],
             "url": str(target.candidate_url),
             "source_key": None,
@@ -199,7 +203,12 @@ def _university_groups(service, country, selected_id):
             else:
                 directory_row, directory_subject, directory_extra = rows[index]
                 rows[index] = (
-                    {**directory_row, "opportunity_id": row["opportunity_id"]},
+                    {
+                        **directory_row,
+                        "opportunity_id": row["opportunity_id"],
+                        "name_en": directory_row.get("name_en") or row.get("name_en"),
+                        "name_zh": directory_row.get("name_zh") or row.get("name_zh"),
+                    },
                     subject or directory_subject,
                     (*directory_extra, *extra),
                 )
@@ -253,6 +262,8 @@ def _university_results(service, query, country, degree, subject, university_id,
                 *institution_terms,
                 row["name"],
                 translations.get(row["name"]),
+                row.get("name_en"),
+                row.get("name_zh"),
                 *extra,
                 row_subject,
                 *SUBJECTS.get(row_subject, ()),
@@ -299,11 +310,15 @@ class _AwardMatch(NamedTuple):
     checked_on: str | None
     listing: ListedScholarship | None = None
     opportunity_id: str | None = None
+    title_en: str | None = None
+    title_zh: str | None = None
 
     def result(self, key):
         return {
             "id": str(uuid5(NAMESPACE_URL, f"lumio:explore:award:{key}")),
             "title": self.title,
+            "title_en": self.title_en,
+            "title_zh": self.title_zh,
             "url": self.url,
             "source_url": str(self.listing.source_url) if self.listing else self.url,
             "university_id": self.university_id,
@@ -335,7 +350,15 @@ def _scholarship_rows(snapshot, university_id, university_name, country):
             (
                 key,
                 _AwardMatch(
-                    listing.title, url, university_id, university_name, country, checked_on, listing
+                    listing.title,
+                    url,
+                    university_id,
+                    university_name,
+                    country,
+                    checked_on,
+                    listing,
+                    title_en=listing.title_en,
+                    title_zh=listing.title_zh,
                 ),
             )
         )
@@ -358,13 +381,22 @@ def _scholarship_results(service, query, country):
             awards.update(
                 (key, award)
                 for key, award in rows
-                if _text_matches(query, key[0], translations.get(award.title))
+                if _text_matches(
+                    query,
+                    award.title,
+                    award.title_en,
+                    award.title_zh,
+                    translations.get(award.title),
+                )
             )
         else:
             awards.update(rows)
     for item in service.catalogue.values():
         if item.kind != "scholarship" or (
-            query and not _text_matches(query, item.name, translations.get(item.name))
+            query
+            and not _text_matches(
+                query, item.name, item.name_en, item.name_zh, translations.get(item.name)
+            )
         ):
             continue
         profile = service.university_profiles.get(item.university_id)
@@ -381,8 +413,21 @@ def _scholarship_results(service, query, country):
         if record is None:
             name = profile.name if profile else item.target.institution if university_id else None
             checked_on = item.catalogue.checked_at.date().isoformat() if item.catalogue else None
-            record = _AwardMatch(item.name, url, university_id, name, destination, checked_on)
-        awards[key] = record._replace(opportunity_id=str(item.opportunity_id))
+            record = _AwardMatch(
+                item.name,
+                url,
+                university_id,
+                name,
+                destination,
+                checked_on,
+                title_en=item.name_en,
+                title_zh=item.name_zh,
+            )
+        awards[key] = record._replace(
+            opportunity_id=str(item.opportunity_id),
+            title_en=record.title_en or item.name_en,
+            title_zh=record.title_zh or item.name_zh,
+        )
     return sorted(awards.items())
 
 

@@ -8,7 +8,7 @@ import {api, json} from './workspace-api'
 import {normalizeOpportunity, normalizeSaved, type Catalogue, type Opportunity, type SavedItem, type University} from './catalogue'
 
 type UndoReceipt = {undo_id: string; undo_expires_at: string}
-type RemovedBookmark = UndoReceipt & {opportunity_id: string; label: string}
+type RemovedBookmark = UndoReceipt & Pick<Opportunity, 'name_en' | 'name_zh'> & {opportunity_id: string; label: string}
 const noRemovedBookmarks: RemovedBookmark[] = []
 let pendingUndo: RemovedBookmark[] = noRemovedBookmarks
 const undoStorageKey = 'lumio-bookmark-undo'
@@ -27,7 +27,9 @@ function undoSnapshot() {
           || typeof item.label !== 'string' || !item.label.trim() || item.label.length > 500
           || typeof item.undo_expires_at !== 'string' || !Number.isFinite(Date.parse(item.undo_expires_at))
           || Date.parse(item.undo_expires_at) <= Date.now()) return []
-        return [{opportunity_id: item.opportunity_id, label: item.label, undo_id: item.undo_id, undo_expires_at: item.undo_expires_at}]
+        return [{opportunity_id: item.opportunity_id, label: item.label, undo_id: item.undo_id, undo_expires_at: item.undo_expires_at,
+          name_en: typeof item.name_en === 'string' ? item.name_en : null,
+          name_zh: typeof item.name_zh === 'string' ? item.name_zh : null}]
       })
     } catch { /* Keep the current tab usable when browser storage is unavailable. */ }
   }
@@ -232,7 +234,8 @@ export function useCatalogue(workspace: Workspace) {
     const ok = await workspace.execute(async () => {
       if (existing) {
         const receipt = await api<UndoReceipt>(`${path}?expected_revision=${existing.revision}&action_id=${action}`, {method: 'DELETE'})
-        if (receipt.undo_id) replaceUndo({...receipt, opportunity_id: existing.opportunity_id, label: existing.snapshot.name})
+        if (receipt.undo_id) replaceUndo({...receipt, opportunity_id: existing.opportunity_id,
+          label: existing.snapshot.name, name_en: existing.snapshot.name_en, name_zh: existing.snapshot.name_zh})
         updateSaved(null, opportunity.opportunity_id)
       } else {
         const item = await api<SavedItem>(path, json({action_id: action, expected_revision: 0}, 'PUT'))

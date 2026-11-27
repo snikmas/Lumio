@@ -17,7 +17,7 @@ from study_abroad.application.catalogue_matching import (
     university_matches,
 )
 from study_abroad.application.preparation_contracts import normalize_intake
-from study_abroad.domain.workflow import BookmarkRemoval, Opportunity, utcnow
+from study_abroad.domain.workflow import BookmarkRemoval, Opportunity, UniversityBookmark, utcnow
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
 
 BOOKMARK_UNDO_WINDOW = timedelta(minutes=5)
@@ -256,6 +256,36 @@ class DiscoveryService:
         for removal in tx.list("bookmark_undo", BookmarkRemoval):
             if removal.expires_at <= self.clock():
                 tx.remove_record("bookmark_undo", removal.snapshot.opportunity_id)
+
+    def saved_universities(self):
+        if not self.workspace.applications.path.exists():
+            return []
+        with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+            return sorted(
+                tx.list("university_bookmark", UniversityBookmark),
+                key=lambda item: (item.saved_at, item.university_id),
+                reverse=True,
+            )
+
+    def save_university(self, university_id: UUID):
+        if university_id not in self.university_profiles:
+            raise ChatError(
+                "university_not_found", "This university is no longer in the covered catalogue."
+            )
+        with (
+            self.workspace.workflow(initialize=True) as workflow,
+            workflow.records.transaction() as tx,
+        ):
+            bookmark = tx.maybe("university_bookmark", university_id, UniversityBookmark)
+            if bookmark is None:
+                bookmark = UniversityBookmark(university_id=university_id, saved_at=self.clock())
+                tx.put("university_bookmark", university_id, bookmark)
+            return bookmark
+
+    def unsave_university(self, university_id: UUID):
+        if self.workspace.applications.path.exists():
+            with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
+                tx.remove_record("university_bookmark", university_id)
 
     def saved(self):
         if not self.workspace.applications.path.exists():

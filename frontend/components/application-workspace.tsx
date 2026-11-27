@@ -22,6 +22,7 @@ import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
 import HomeWorkspace from './home-workspace'
 import WorkspaceLanguageMenu from './workspace-language-menu'
+import PhotoCredits from './photo-credits'
 import WritingWorkspace from './writing-workspace'
 import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notifications'
 
@@ -111,7 +112,8 @@ export default function ApplicationWorkspace() {
     const sidebar=sidebarRef.current
     sidebar?.querySelector<HTMLButtonElement>('.mobile-nav-close')?.focus()
     const handleKey=(event:globalThis.KeyboardEvent)=>{
-      if(event.defaultPrevented)return
+      // Native child dialogs own their Escape key and focus trap.
+      if(event.defaultPrevented||sidebar?.querySelector('dialog[open]'))return
       if(event.key==='Escape'){event.preventDefault();setMobileOpen(false)}
       if(event.key!=='Tab'||!sidebar)return
       const controls=[...sidebar.querySelectorAll<HTMLElement>('button:not([disabled]),summary')].filter(el=>el.getClientRects().length>0)
@@ -216,10 +218,10 @@ export default function ApplicationWorkspace() {
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}
     <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={t("工作台导航")} inert={modalOpen} className={`sidebar ${collapsed?'sidebar-collapsed':''} ${mobileNavOpen?'mobile-open':''}`}>
       <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label={t("关闭导航")}><X size={20}/></button>
-      <button className="brand" onClick={()=>changePage('首页')} aria-label={t("{0}首页", t(BRAND_NAME))}><span className="brand-mark"><GraduationCap size={23}/></span>{!collapsed&&<span><strong>{t(BRAND_NAME)}</strong><small>{t("留学申请工作台")}</small></span>}</button>
+      <button className="brand" onClick={()=>changePage('首页')} aria-label={t("{0}首页", t(BRAND_NAME))}><span className="brand-mark"><GraduationCap size={23}/></span>{!collapsed&&<span><strong>{t(BRAND_NAME)}</strong></span>}</button>
       <nav className="side-nav" aria-label={t("主导航")}>{destinations.map(({label,icon:Icon})=><button key={label} className={`nav-item ${page===label?'active':''}`} onClick={()=>changePage(label)} title={t(label)} aria-label={t(label)} aria-current={page===label?'page':undefined}><Icon size={20}/>{!collapsed&&<span>{t(label)}</span>}</button>)}</nav>
-      <div className="sidebar-bottom"><button className="collapse-button" onClick={()=>{if(layout.automaticallyCollapsed)setAssistantOpen(false);layout.toggleSidebar()}} aria-label={layout.automaticallyCollapsed?t("展开侧栏并收起助手"):collapsed?t("展开侧栏"):t("折叠侧栏")} title={layout.automaticallyCollapsed?t("展开侧栏并收起助手，以保留主区域空间"):collapsed?t("展开侧栏"):t("折叠侧栏")} aria-expanded={!collapsed}><PanelLeftClose size={19} className={collapsed?'rotate-icon':''}/>{!collapsed&&t("折叠侧栏")}</button>
-        <details className="workspace-menu" ref={accountRef} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary aria-label={t("打开工作台菜单")} title={t("工作台菜单")}><span className="user-avatar">{t(BRAND_NAME).slice(0,1)}</span>{!collapsed&&<><span><strong>{t("我的工作台")}</strong><small>{t("资料与偏好")}</small></span><ChevronDown size={16}/></>}</summary><div className="workspace-menu-content"><button onClick={()=>changePage('我的资料')}><UserRound size={18}/>{t("我的资料")}</button><button onClick={()=>changePage('设置')}><Settings2 size={18}/>{t("设置")}</button><button onClick={()=>changePage('指南')}><BookOpen size={18}/>{t("指南与帮助")}</button></div></details>
+      <div className="sidebar-bottom"><PhotoCredits collapsed={collapsed}/><button className="collapse-button" onClick={()=>{if(layout.automaticallyCollapsed)setAssistantOpen(false);layout.toggleSidebar()}} aria-label={layout.automaticallyCollapsed?t("展开侧栏并收起助手"):collapsed?t("展开侧栏"):t("折叠侧栏")} title={layout.automaticallyCollapsed?t("展开侧栏并收起助手，以保留主区域空间"):collapsed?t("展开侧栏"):t("折叠侧栏")} aria-expanded={!collapsed}><PanelLeftClose size={19} className={collapsed?'rotate-icon':''}/></button>
+        <details className="workspace-menu" ref={accountRef} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary aria-label={t("打开工作台菜单")} title={t("工作台菜单")}><span className="user-avatar">{t(BRAND_NAME).slice(0,1)}</span>{!collapsed&&<><span><strong>{t("我的工作台")}</strong></span><ChevronDown size={16}/></>}</summary><div className="workspace-menu-content"><button onClick={()=>changePage('我的资料')}><UserRound size={18}/>{t("我的资料")}</button><button onClick={()=>changePage('设置')}><Settings2 size={18}/>{t("设置")}</button><button onClick={()=>changePage('指南')}><BookOpen size={18}/>{t("指南与帮助")}</button></div></details>
       </div>
       {!layout.mobile&&!collapsed&&<div className="sidebar-resize-handle" role="separator" aria-label={t("调整导航宽度；方向键调整，Home 最窄，End 最宽")} aria-orientation="vertical" aria-controls="workspace-navigation" aria-valuemin={192} aria-valuemax={layout.maxSidebar} aria-valuenow={layout.sidebarWidth} tabIndex={0} onDoubleClick={()=>layout.setSidebarWidth(224)} onKeyDown={resizeSidebar} onPointerDown={event=>{if(event.button!==0)return;event.currentTarget.setPointerCapture(event.pointerId);event.preventDefault();setResizing(true)}} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))layout.setSidebarWidth(event.clientX-16)}} onPointerUp={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);setResizing(false)}} onPointerCancel={()=>setResizing(false)} onLostPointerCapture={()=>setResizing(false)}/>}
     </aside>

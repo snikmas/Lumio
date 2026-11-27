@@ -34,12 +34,16 @@ test('Home keeps five horizontal milestones and opens Explore at wide, docked, a
       const journey = page.getByRole('region', {name: '申请旅程', exact: true})
       const stops = journey.getByRole('list', {name: '申请里程碑'}).getByRole('button')
       await stops.last().waitFor()
-      assert.deepEqual(await stops.locator('span:last-child').allTextContents(), ['选择','准备','提交','等待','结果'])
-      assert(await stops.evaluateAll(buttons => {
+      await page.evaluate(() => document.fonts.ready)
+      // The bootstrap refresh can replace the initial journey while fonts settle.
+      await page.waitForFunction(() => {
+        const buttons = [...document.querySelectorAll('[aria-label="申请里程碑"] button')]
+        const labels = ['选择','准备','提交','等待','结果']
+        if (buttons.length !== labels.length || buttons.some((button,index) => button.querySelector('span:last-child')?.textContent !== labels[index])) return false
         const bounds = buttons.map(button => button.getBoundingClientRect())
         return bounds.every((rect,index) => rect.top === bounds[0].top && rect.width > 0 &&
           (index === 0 || rect.left >= bounds[index - 1].right - 1))
-      }))
+      })
       await stops.nth(3).focus()
       await page.keyboard.press('Tab')
       assert(await stops.last().evaluate(button => button === document.activeElement &&

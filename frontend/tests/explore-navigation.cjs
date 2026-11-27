@@ -19,7 +19,7 @@ async function campusProgrammeRow(page, name, {query = name, item} = {}) {
   const browseAll = page.getByRole('button', {name: /^(浏览所有项目|Browse all programmes)$/})
   await title.or(browseAll).filter({visible: true}).first().waitFor()
   if (!(await title.isVisible())) await browseAll.click()
-  const row = page.locator('.opportunity-row').filter({has: page.locator(`[id="title-${item.opportunity_id}"]`)})
+  const row = page.locator('.opportunity-row, [data-programme-row]').filter({has: page.locator(`[id="title-${item.opportunity_id}"]`)})
   await row.waitFor()
   return row
 }

@@ -201,3 +201,47 @@
   gap: 4px;
   color: var(--home-green);
 }
+
+.viewToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--home-green);
+  font-size: 13px;
+}
+.viewToggle:hover { background: var(--muted); }
+.landscape {
+  --scene-height: clamp(150px, 22cqi, 260px);
+  margin-top: 16px;
+  padding-top: var(--scene-height);
+  border-radius: 9px;
+  position: relative;
+  isolation: isolate;
+}
+.compact { --scene-height: clamp(84px, 12cqi, 120px); }
+.landscape .milestones { margin: -19px 0 10px; }
+.landscape .milestones::before { background: #8ba07b; }
+.programmeName strong { font-weight: 600; }
+.programmeName small { font-size: 13px; }
+.detail { border: 0; border-top: 1px solid var(--home-line); border-radius: 0; padding: 12px 0 0; }
+.detail h3 { font-weight: 600; }
+
+.landscape::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--scene-height);
+  border-radius: 9px 9px 0 0;
+  background: #eee1c4 url('/illustrations/campus-walk.webp') center 38% / cover no-repeat;
+}
+
+.welcome:global(.home-hero) { min-height: 0; background: transparent; border: 0; box-shadow: none; }
+.welcome:global(.home-hero)::before { display: none; }
+.welcome :global(.home-hero-copy) { max-width: none; padding: 0 0 6px; }
+.welcome:global(.home-hero) h1 { font-size: 26px; font-weight: 500; margin-bottom: 8px; }

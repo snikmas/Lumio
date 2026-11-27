@@ -120,7 +120,8 @@ test('saving a scholarship and a university keeps the welcome until the applican
   fixture.savedUniversities.set(F.institution.university_id, {university_id:F.institution.university_id, saved_at:F.checkedAt})
   await visit(fixture, async page => {
     const hero = page.locator('.home-hero')
-    await hero.getByText('Find a programme that fits your goals.').waitFor()
+    await hero.getByRole('button', {name: 'Explore universities', exact: true}).waitFor()
+    assert.equal(await hero.getByText('Find a programme that fits your goals.').count(), 0)
     await button(hero, 'Dismiss').press('Enter')
     const next = await page.context().newPage()
     await next.goto(origin)

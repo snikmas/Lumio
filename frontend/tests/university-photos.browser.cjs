@@ -108,9 +108,9 @@ async function assertFullBleed(frame, minimumHeight) {
 }
 
 async function assertCredit(scope, page) {
-  await scope.getByRole('button', {name: '图片署名', exact: true}).click()
+  await page.getByRole('button', {name: '图片署名', exact: true}).click()
   const credit = page.getByRole('dialog', {name: '图片署名'})
-  assert.equal(await credit.getByRole('listitem').count(), scope === page ? manifest.length : 1)
+  assert.equal(await credit.getByRole('listitem').count(), manifest.length)
   const entry = credit.getByRole('listitem').filter({hasText: campus.name}).filter({hasText: media.credit})
   assert.equal(await entry.getByRole('link', {name: media.credit, exact: true}).getAttribute('href'), media.creatorUrl || media.sourceUrl)
   assert.equal(await entry.getByRole('link', {name: media.license, exact: true}).getAttribute('href'), media.licenseUrl)
@@ -118,14 +118,14 @@ async function assertCredit(scope, page) {
   await credit.getByRole('button', {name: '关闭', exact: true}).click()
 }
 
-test('compact cards and school detail keep photo credits and programme actions reachable', options, async () => {
+test('photo-led cards and school detail keep photo credits and programme actions reachable', options, async () => {
   await withPhotos(async (page, university) => {
     const card = page.locator('.university-card')
-    const image = card.locator('.university-card-open img')
+    const image = card.locator('img')
     await image.evaluate(image => image.decode())
     assert.equal(await image.getAttribute('src'), media.image)
     assert.equal(await image.getAttribute('alt'), '')
-    assert((await image.boundingBox()).width < 90)
+    assert(Math.abs((await image.boundingBox()).width - (await card.boundingBox()).width) < 3)
     assert.equal(await card.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
     await assertCredit(page, page)
     const search = page.getByRole('searchbox', {name: '搜索大学或项目'})
@@ -169,7 +169,7 @@ test('photo cards and campus hero fit narrow and docked layouts', options, async
     for (const width of [1280, 760, 390]) {
       await page.setViewportSize({width, height: 1000})
       const card = page.locator('.university-card')
-      assert((await card.locator('img').boundingBox()).width < 90)
+      assert(Math.abs((await card.locator('img').boundingBox()).width - (await card.boundingBox()).width) < 3)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Card overflows at ${width}`)
       await card.locator('.university-card-open').click()
       const profile = page.locator('.university-profile')
@@ -202,7 +202,7 @@ for (const [scenario, settings] of [['unknown university', {unknown: true}], ['f
       await profile.locator('.university-visual-fallback').waitFor()
       await profile.getByText('暂无校园照片', {exact: true}).waitFor()
       await profile.getByRole('heading', {name: university.name_zh, exact: true}).waitFor()
-      assert.equal(await profile.getByRole('button', {name: '图片署名', exact: true}).count(), settings.unknown ? 0 : 1)
+      assert.equal(await profile.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
       await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
       await card.waitFor()
     }, settings)
@@ -239,7 +239,7 @@ test('Explore tabs keep matching programmes and independent awards reachable wit
     assert.equal(await awardSearch.inputValue(), 'Independent')
     assert.equal(await jointTitle.count(), 0)
     assert.equal(await page.locator('.university-card').count(), 0)
-    assert.equal(await page.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
+    assert.equal(await page.getByRole('button', {name: '图片署名', exact: true}).count(), 1)
     await page.getByRole('tab', {name: '大学', exact: true}).click()
     assert.equal(await search.inputValue(), 'Tidal')
     await match.waitFor()
@@ -266,7 +266,7 @@ test('Explore tabs keep matching programmes and independent awards reachable wit
     assert.equal(await directorySearch.inputValue(), 'Tidal')
     await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
     await search.fill('no results fixture only')
-    await page.getByText('大学搜索结果 · 0', {exact: true}).waitFor()
+    await page.getByText('0 条结果', {exact: true}).waitFor()
     assert.equal(await page.locator('.university-card').count(), 0)
     assert.equal(await jointTitle.count(), 0)
   }, {extraResults: true})

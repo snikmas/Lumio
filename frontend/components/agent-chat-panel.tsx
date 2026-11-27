@@ -41,8 +41,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const [resizing, setResizing] = useState(false)
   const [changingTarget, setChangingTarget] = useState(false)
   const historyMenu = useRef<HTMLDetailsElement>(null)
-  const [defaultRoute, setDefaultRoute] = useState<string | null>(null)
-  const [defaultSaved, setDefaultSaved] = useState(false)
+  const [savingRoute, setSavingRoute] = useState<string | null>(null)
   const [copyStatus, setCopyStatus] = useState<{id: string; ok: boolean} | null>(null)
   const panel = useRef<HTMLElement>(null)
   const composer = useRef<HTMLTextAreaElement>(null)
@@ -128,8 +127,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
       if (modelMenu.current) modelMenu.current.open = false
       if (historyMenu.current) historyMenu.current.open = false
       setChangingTarget(false)
-      setDefaultRoute(null)
-      setDefaultSaved(false)
     }
     return () => {if (frame !== null) cancelAnimationFrame(frame)}
   }, [open])
@@ -204,13 +201,27 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
     w.sendAssistantMessage(text, fromDraft)
   }
 
-  async function saveDefaultModel() {
+  async function saveDefaultModel(nextRoute: string) {
     const settings = w.aiSettings
-    if (!settings || !defaultRoute || !choices.some(choice => choice.route === defaultRoute && choice.selectable)) return
-    if (await w.saveAiSettings(defaultRoute, settings.version)) {
-      setDefaultRoute(null)
-      setDefaultSaved(true)
+    if (!settings || savingRoute || chatSwitchBlocked || approvalOpen || nextRoute === settings.route ||
+      !choices.some(choice => choice.route === nextRoute && choice.selectable)) return
+    setSavingRoute(nextRoute)
+    try {
+      await w.saveAiSettings(nextRoute, settings.version)
+    } finally {
+      setSavingRoute(null)
     }
+  }
+
+  function modelMenuKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+    const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
+    if (!items.length) return
+    event.preventDefault()
+    const index = items.indexOf(document.activeElement as HTMLButtonElement)
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 :
+      (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
+    items[next].focus()
   }
 
   async function changeTarget(value: string) {
@@ -316,38 +327,31 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           <details className={styles.models} ref={modelMenu} onToggle={event => {
             if (event.currentTarget.open && historyMenu.current) historyMenu.current.open = false
           }}>
-            <summary title={w.chatId ? t("查看此对话的模型与授权") : t("查看新对话的默认模型")}>
+            <summary title={t("选择新对话的模型")}>
               <span className={`${styles.modelDot} ${!offline && model ? styles.modelConnected : ''}`} aria-hidden/><span>{offline ? t("连接模型") : (model && t(model.model_label)) ?? t("模型")}</span><ChevronDown aria-hidden size={14}/>
             </summary>
-            <div className={styles.modelPopover}>
-              {offline && <strong>{t("当前为离线体验")}</strong>}
-              {!offline && w.chatId && <strong>{t("当前对话模型")} · {(model && t(model.model_label)) ?? route ?? t("模型连接中")}</strong>}
-              <p>{t("提供方：")} {(model && t(model.provider_label)) ?? route ?? t("尚未读取模型")}{model?.reasoning === 'high' && t(" · 推理强度高")}</p>
-              {model && !model.selectable && <p>{t(model.reason)}</p>}
-              {w.chat && route !== 'fixture' && <p>{w.assistantConsentRecorded
-                ? t("已允许此对话使用云端模型")
-                : w.assistantMayHaveConsent ? t("正在核实授权状态") : t("此对话尚未授权")}</p>}
-              {w.assistantConsentNeedsReview && <p>{t("继续发送前需再次确认授权。")}</p>}
-              {w.chat && route !== 'fixture' && w.assistantMayHaveConsent && !showRevoke &&
-                <button type="button" className="outline-button" disabled={w.chatControlBusy} onClick={() => void w.consent(false)}>{t("撤销此对话授权")}</button>}
-              {w.aiSettings && <div className={styles.modelChoices}>
-                <label htmlFor="assistant-default-model">{t("新对话默认模型")}</label>
-                <select id="assistant-default-model" aria-describedby="assistant-default-model-scope"
-                  value={defaultRoute ?? w.aiSettings.route} disabled={chatSwitchBlocked || approvalOpen}
-                  onChange={event => {
-                    setDefaultRoute(event.target.value)
-                    setDefaultSaved(false)
-                  }}>
-                  {choices.map(choice => <option key={choice.route} value={choice.route} disabled={!choice.selectable}>
-                    {t(choice.model_label)}{!choice.selectable && t("（当前不可用）")}
-                  </option>)}
-                </select>
-                <p id="assistant-default-model-scope">{t("用于之后创建的对话。已有对话继续使用原模型。")}</p>
-                <button type="button" className="outline-button" disabled={chatSwitchBlocked || approvalOpen || !choices.some(choice => choice.selectable && choice.route === defaultRoute && choice.route !== w.aiSettings?.route)}
-                  onClick={() => void saveDefaultModel()}>{t("保存默认模型")}</button>
-                {defaultSaved && <p role="status">{t("默认模型已保存，仅用于新对话。")}</p>}
-              </div>}
-              {onOpenSettings && <button type="button" className="outline-button" onClick={openSettings}>{t("模型设置")}</button>}
+            <div className={styles.modelPopover} onKeyDown={modelMenuKeyDown} aria-busy={Boolean(savingRoute)}>
+              <div className={styles.modelHeading}>{t("新建对话")}</div>
+              <div className={styles.modelChoices} role="group" aria-label={t("新对话默认模型")}>
+                {choices.filter(choice => choice.selectable || choice.route === route || choice.route === w.aiSettings?.route).map(choice =>
+                  <button type="button" key={choice.route} className={styles.modelRow} data-model-route={choice.route}
+                    aria-pressed={choice.route === w.aiSettings?.route}
+                    disabled={!choice.selectable || chatSwitchBlocked || approvalOpen || Boolean(savingRoute)}
+                    title={!choice.selectable ? t(choice.reason) : undefined}
+                    onClick={() => void saveDefaultModel(choice.route)}>
+                    <span className={styles.modelCopy}>
+                      <span className={styles.modelProvider}>{t(choice.provider_label)}</span>
+                      <span className={styles.modelName}>{t(choice.model_label)}</span>
+                    </span>
+                    <span className={styles.modelIndicators}>
+                      {savingRoute === choice.route ? <span role="status">{t("保存中…")}</span> : <>
+                        {choice.route === w.aiSettings?.route && <span className={styles.modelBadge}>{t("默认")}</span>}
+                        {choice.route === route && <Check size={14} aria-label={t("当前")}/>}
+                      </>}
+                    </span>
+                  </button>)}
+              </div>
+              {onOpenSettings && <button type="button" className={styles.modelSettings} onClick={openSettings}>{t("模型设置")}</button>}
             </div>
           </details>
         </div>

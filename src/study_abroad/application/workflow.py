@@ -487,11 +487,25 @@ class WorkflowService:
 
     def application_status(self, tx, app):
         """Derive current status for an application loaded in the caller's transaction."""
+        from study_abroad.application.home_journey import journey_status
+
         state = tx.preparation(app.application_id)
         readiness = self._readiness(tx, app, state)
         unresolved_target = bool(self._blocking_target_choices(tx, app))
+        journey = journey_status(
+            tx,
+            app,
+            state,
+            unresolved_target=(
+                unresolved_target
+                or not app.draft.target.has_core_identity
+                or app.draft.preparation_state == "needs_target_clarification"
+            ),
+            ready_for_review=readiness.ready_for_review,
+        )
         status = WorkflowStatus(
             **preparation.build_application_status(app).model_dump(),
+            journey=journey,
             paused=state.paused,
             pause_reason=state.pause_reason,
             sources=app.draft.evidence,
@@ -507,7 +521,24 @@ class WorkflowService:
         next_action = app.draft.next_action
         owner = "applicant"
         reason = "Derived from the durable preparation state."
-        if state.paused:
+        blocker = status.blockers[0] if status.blockers else None
+        if journey.stage == "result":
+            status.progress = "An application result is recorded."
+            description = "Review the recorded application result."
+            blocker = None
+        elif journey.closed:
+            status.progress = "This application record is archived."
+            description = "Review the archived application record."
+            blocker = None
+        elif journey.stage == "waiting":
+            status.progress = "Submission is recorded. An application result is pending."
+            description = (
+                "Follow up with the institution on the recorded date."
+                if journey.follow_up_at
+                else "Check the institution application portal for an update."
+            )
+            blocker = None
+        elif state.paused:
             description = "Resume this paused application before starting preparation work."
         elif state.refresh_error:
             description = (
@@ -532,7 +563,7 @@ class WorkflowService:
             description=description,
             owner=owner,
             reason=reason,
-            blocker=status.blockers[0] if status.blockers else None,
+            blocker=blocker,
         )
         return status
 
@@ -1023,9 +1054,61 @@ class WorkflowService:
             if action_callback:
                 action_callback(tx, code)
 
-    def _readiness(self, tx, app, state):
+    def _original_integrity(self, tx, document_id, integrity):
+        if document_id not in integrity:
+            document = tx.maybe("document", document_id, Document)
+            problem = None
+            if document is None:
+                problem = "The registered document is missing or unreadable."
+            else:
+                try:
+                    self.documents.verify(document)
+                except ValueError as exc:
+                    problem = str(exc)
+            integrity[document_id] = (document, problem)
+        return integrity[document_id]
+
+    def _requirement_blockers(self, tx, app, state, requirement, integrity):
+        evidence = []
+        fulfilment = []
+        if any(
+            value and normalized(value) not in normalized(requirement.applicable_scope)
+            for value in (app.draft.target.programme, app.draft.target.intake)
+        ):
+            evidence.append(
+                f"Requirement scope does not establish this programme/intake: {requirement.text}"
+            )
+        if requirement.evidence_state != EvidenceState.SUPPORTED:
+            evidence.append(f"Requirement evidence needs review: {requirement.text}")
+            return evidence, fulfilment
+
+        confirmation = state.confirmations.get(str(requirement.requirement_id))
+        if not confirmation:
+            fulfilment.append(f"Applicant fulfilment is unconfirmed: {requirement.text}")
+        if requirement.fulfilment in {"unassessed", "human"}:
+            fulfilment.append(
+                f"Requirement needs source review or human action: {requirement.text}"
+            )
+        elif confirmation and requirement.fulfilment == "fact" and not confirmation.fact_keys:
+            fulfilment.append(f"Required confirmed facts are missing: {requirement.text}")
+        elif confirmation and requirement.fulfilment == "document":
+            originals = (
+                self._original_integrity(tx, did, integrity) for did in confirmation.document_ids
+            )
+            if not any(
+                document is not None and document.kind == requirement.document_kind and not problem
+                for document, problem in originals
+            ):
+                fulfilment.append(f"Required original is missing: {requirement.text}")
+        return evidence, fulfilment
+
+    def _readiness(self, tx, app, state, requirement_blockers=None, *, integrity=None):
+        integrity = integrity if integrity is not None else {}
         blockers = []
-        unknowns = [*app.draft.source_gaps, "No verified live submission route is configured."]
+        unknowns = [
+            *app.draft.source_gaps,
+            "No verified live submission route is configured.",
+        ]
         if state.paused:
             blockers.append("Application preparation is paused; explicitly resume it to continue.")
         if state.refresh_error:
@@ -1066,41 +1149,22 @@ class WorkflowService:
             )
         if not app.draft.requirements:
             blockers.append("No sourced requirements have been established.")
-        for requirement in app.draft.requirements:
-            if any(
-                value and normalized(value) not in normalized(requirement.applicable_scope)
-                for value in (app.draft.target.programme, app.draft.target.intake)
-            ):
-                blockers.append(
-                    f"Requirement scope does not establish this programme/intake: "
-                    f"{requirement.text}"
+        if requirement_blockers is None:
+            requirement_blockers = []
+            for requirement in app.draft.requirements:
+                evidence, fulfilment = self._requirement_blockers(
+                    tx, app, state, requirement, integrity
                 )
-            if requirement.evidence_state != EvidenceState.SUPPORTED:
-                blockers.append(f"Requirement evidence needs review: {requirement.text}")
-                continue
-            if str(requirement.requirement_id) not in state.confirmations:
-                blockers.append(f"Applicant fulfilment is unconfirmed: {requirement.text}")
-            confirmation = state.confirmations.get(str(requirement.requirement_id))
-            if requirement.fulfilment in {"unassessed", "human"}:
-                blockers.append(
-                    f"Requirement needs source review or human action: {requirement.text}"
-                )
-            elif confirmation and requirement.fulfilment == "fact" and not confirmation.fact_keys:
-                blockers.append(f"Required confirmed facts are missing: {requirement.text}")
-            elif confirmation and requirement.fulfilment == "document":
-                documents = [tx.get("document", did, Document) for did in confirmation.document_ids]
-                if not any(doc.kind == requirement.document_kind for doc in documents):
-                    blockers.append(f"Required original is missing: {requirement.text}")
+                requirement_blockers.extend(evidence + fulfilment)
+        blockers.extend(requirement_blockers)
         if self._sources_stale(app.draft):
             blockers.append("Source checks are stale or future-dated; refresh the requirements.")
         if state.conflicts:
             blockers.append("Conflicting applicant facts require resolution.")
         for document_id in state.document_ids:
-            document = tx.get("document", document_id, Document)
-            try:
-                self.documents.verify(document)
-            except ValueError as exc:
-                blockers.append(str(exc))
+            _, problem = self._original_integrity(tx, document_id, integrity)
+            if problem:
+                blockers.append(problem)
         if not app.draft.fees:
             unknowns.append("Fees and other costs are unknown.")
         for fee in app.draft.fees:

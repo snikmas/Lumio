@@ -14,6 +14,7 @@ from study_abroad.application.errors import (
     RecordNotFound,
     WorkflowConflict,
 )
+from study_abroad.application.home_journey import application_journey
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.profile import BrowserProfile, read_profile
 from study_abroad.application.workflow import deadline_source_needs_review
@@ -115,6 +116,16 @@ class BrowserWorkspace:
     def application_list(self):
         return [app.model_dump(mode="json") for app in self.applications.list()]
 
+    def home_journey(self):
+        if not self.applications.path.exists():
+            return []
+        with self.workflow() as service, service.records.transaction(write=False) as tx:
+            integrity = {}
+            return [
+                application_journey(service, tx, app, integrity=integrity)
+                for app in tx.applications()
+            ]
+
     def application_plan(self):
         if not self.applications.path.exists():
             return []
@@ -211,9 +222,12 @@ class BrowserWorkspace:
                 with service.records.transaction(write=False) as tx:
                     app = tx.application(UUID(identifier))
                     state = tx.preparation(app.application_id)
-                    from study_abroad.application.manual_source_review import application_reviews
+                    from study_abroad.application.manual_source_review import (
+                        application_reviews,
+                    )
 
                     manual_reviews = application_reviews(tx, app.application_id)
+                    journey = application_journey(service, tx, app, state)
                     docs = [
                         self.document_view(tx.get("document", d, Document))
                         for d in state.document_ids
@@ -222,6 +236,7 @@ class BrowserWorkspace:
                     return {
                         "application": app.model_dump(mode="json"),
                         "status": status.model_dump(mode="json"),
+                        "journey": journey,
                         "documents": docs,
                         "manual_reviews": manual_reviews,
                         "profile_snapshot": (

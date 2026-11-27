@@ -235,3 +235,21 @@
 .composerBottom.composerBottom {
   justify-content: flex-end;
 }
+
+.applicationStage {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.viewedApplication {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.viewedApplication .continue {
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}

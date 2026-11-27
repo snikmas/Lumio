@@ -13,9 +13,11 @@ async function run(fn){const context=await browser.newContext({viewport:{width:1
 const nav=(page,name)=>page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name,exact:true}).click()
 async function read(page,path){return page.evaluate(async path=>(await(await fetch('/api'+path)).json()).data,path)}
 
-test('both Home maps navigate to real country-filtered university cards and details',{timeout:45000},async()=>run(async page=>{
- const journey=page.getByRole('region',{name:'申请旅程地图'})
- assert.equal(await journey.locator('.journey-stops button').count(),5)
+test('Home preserves the journey alongside country-filtered university navigation',{timeout:45000},async()=>run(async page=>{
+ const journey=page.getByRole('region',{name:'申请旅程',exact:true})
+ const milestones=journey.getByRole('list',{name:'申请里程碑'}).getByRole('button')
+ await milestones.last().waitFor()
+ assert.equal(await milestones.count(),5)
  const map=page.getByRole('region',{name:'留学目的地地图'})
  await map.getByRole('button',{name:/北美，\d+ 所已收录大学/}).click()
  const universities=await read(page,'/catalogue/universities')
@@ -83,9 +85,9 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
 test('maps and cards fit narrow and docked layouts with keyboard navigation',{timeout:60000},async()=>run(async page=>{
  for(const width of [1440,1000,760,390]){
    await page.setViewportSize({width,height:1000})
-   await page.goto(origin);await page.getByRole('region',{name:'申请旅程地图'}).waitFor()
+   await page.goto(origin);await page.getByRole('region',{name:'申请旅程',exact:true}).waitFor()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Home overflows at ${width}`)
-   const explore=page.getByRole('button',{name:'探索大学',exact:true})
+   const explore=page.getByRole('region',{name:'留学目的地地图'}).getByRole('button',{name:/浏览全部/})
    await explore.focus();await explore.press('Enter');await page.locator('.university-card').first().waitFor()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Catalogue overflows at ${width}`)
    await page.getByRole('button',{name:'问小渡',exact:true}).click()

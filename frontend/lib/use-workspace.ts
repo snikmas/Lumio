@@ -1,5 +1,6 @@
 'use client'
 
+import {retireHomeWelcome} from './home-welcome'
 import {useNotice} from "./use-notice"
 import {t, currentLanguage, type Language} from './language'
 import {useCallback, useEffect, useRef, useState} from 'react'
@@ -137,7 +138,10 @@ export function useWorkspace() {
         setAiSettings(settings.value)
         setConnection({...link, route:settings.value.route})
       }
-      if (apps.status === 'fulfilled') setApplications(apps.value)
+      if (apps.status === 'fulfilled') {
+        if (apps.value.length) retireHomeWelcome()
+        setApplications(apps.value)
+      }
       if (docs.status === 'fulfilled') setDocuments(docs.value)
       if (apps.status === 'fulfilled' && docs.status === 'fulfilled') setRecordsLoaded(true)
       if (conversations.status === 'fulfilled') setChats(conversations.value)
@@ -334,9 +338,17 @@ export function useWorkspace() {
           chooseFromHistory = true
           return
         }
-        if (candidates.length === 1) {
-          selectChat(candidates[0].session_id)
+        async function openBoundChat(sessionId: string) {
+          const latest = await api<Chat>(`/chats/${sessionId}`)
+          if (!current()) return
+          if (latest.selected_application_id !== applicationId) {
+            throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
+          }
+          selectChat(sessionId)
           selected = true
+        }
+        if (candidates.length === 1) {
+          await openBoundChat(candidates[0].session_id)
           return
         }
         const reserved = await create.perform(checkCurrent)
@@ -351,9 +363,7 @@ export function useWorkspace() {
           })
         }
         await select.perform(checkCurrent)
-        if (!current()) return
-        selectChat(reserved.session_id)
-        selected = true
+        if (current()) await openBoundChat(reserved.session_id)
       } catch (failure) {
         if (current()) throw failure
       }

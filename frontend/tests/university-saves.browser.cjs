@@ -69,7 +69,7 @@ test('University saves retry in place and reopen separately from saved programme
     await row.getByText('备注已保存').waitFor()
 
     await nav(page, '首页').click()
-    await page.getByText('2 个已收藏条目', {exact: true}).waitFor()
+    await page.getByRole('group', {name: '申请概览'}).getByRole('button', {name: /^2\s*收藏$/}).waitFor()
     await nav(page, '收藏').click()
     await page.reload()
     await opener.click()

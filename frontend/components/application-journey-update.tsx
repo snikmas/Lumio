@@ -1,0 +1,106 @@
+'use client'
+
+import {useId, useState} from 'react'
+import {api, json} from '../lib/workspace-api'
+import type {HomeJourneyApplication} from '../lib/home-journey'
+import {t} from '../lib/language'
+import styles from './deadline-notifications.module.css'
+
+const operations = {
+  applicant_reported: '本人提交记录',
+  institution_acknowledged: '学校回执',
+  follow_up: '跟进日期',
+  result: '录取结果',
+} as const
+type Operation = keyof typeof operations
+
+function recordedValue(row: HomeJourneyApplication, operation: Operation) {
+  switch (operation) {
+    case 'applicant_reported': return row.applicant_reported
+    case 'institution_acknowledged': return row.submission?.state === 'institution_acknowledged' ? row.submission.receipt ?? '' : ''
+    case 'follow_up': return row.follow_up_at ?? ''
+    case 'result': return row.result?.text ?? ''
+  }
+}
+
+export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
+  applicationId: string
+  onSaved: () => void
+}) {
+  const [row, setRow] = useState<HomeJourneyApplication | null>(null)
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [operation, setOperation] = useState<Operation>('applicant_reported')
+  const [value, setValue] = useState<boolean | string>(false)
+  const heading = useId()
+  const typeId = useId()
+  const path = '/applications/' + encodeURIComponent(applicationId)
+
+  function choose(next: Operation, record: HomeJourneyApplication) {
+    setOperation(next)
+    setValue(recordedValue(record, next))
+    setMessage('')
+  }
+
+  async function load() {
+    setOpen(true)
+    setBusy(true)
+    setMessage('')
+    try {
+      const data = await api<{journey: HomeJourneyApplication}>(path)
+      if (data.journey.application_id !== applicationId) throw new Error()
+      setRow(data.journey)
+      choose(operation, data.journey)
+    } catch {
+      setRow(null)
+      setMessage('暂时无法读取申请进展。')
+    } finally {setBusy(false)}
+  }
+
+  async function save(event: React.FormEvent) {
+    event.preventDefault()
+    if (!row || busy) return
+    setBusy(true)
+    setMessage('')
+    try {
+      await api<HomeJourneyApplication>(path + '/lifecycle', json({
+        operation, value: typeof value === 'string' ? value.trim() || null : value,
+        expected_version: row.version, action_id: crypto.randomUUID(),
+      }, 'PUT'))
+      setRow(null)
+      setOpen(false)
+      setMessage('已保存申请进展。')
+      onSaved()
+    } catch {
+      setRow(null)
+      setMessage('请重新读取申请，核对保存状态后再试。')
+    } finally {setBusy(false)}
+  }
+
+  if (!open) return <div>
+    <button type="button" className="outline-button" onClick={() => void load()}>{t('记录申请进展')}</button>
+    {message && <p role="status">{t(message)}</p>}
+  </div>
+
+  return <form className={styles.deadlineForm} aria-labelledby={heading} onSubmit={save}>
+    <h3 id={heading}>{t('记录申请进展')}</h3>
+    {row && <fieldset disabled={busy}>
+      <label htmlFor={typeId}>{t('记录类型')}</label><select id={typeId} value={operation} onChange={event => choose(event.target.value as Operation, row)}>
+        {Object.entries(operations).map(([key, label]) => <option key={key} value={key} disabled={key === 'follow_up' && !row.follow_up_at && !row.applicant_reported && row.submission?.state !== 'institution_acknowledged'}>{t(label)}</option>)}
+      </select>
+      {operation === 'applicant_reported'
+        ? <label className={styles.check}><input type="checkbox" checked={value === true} onChange={event => setValue(event.target.checked)}/>{t('我已提交这份申请')}</label>
+        : <label>{t(operation === 'institution_acknowledged' ? '学校回执编号或原文' : operations[operation])}
+          <input type={operation === 'follow_up' ? 'date' : 'text'} maxLength={1000} value={String(value)} onChange={event => setValue(event.target.value)}/>
+        </label>}
+    </fieldset>}
+    {message && <p role="alert">{t(message)}</p>}
+    <div className={styles.actions}>
+      {row
+        ? <button className="primary-button" type="submit" disabled={busy || value === recordedValue(row, operation)}>{t('保存进展')}</button>
+        : <button className="outline-button" type="button" disabled={busy} onClick={() => void load()}>{t('读取最新申请')}</button>}
+      <button className="outline-button" type="button" disabled={busy} onClick={() => {setOpen(false); setMessage('')}}>{t('取消')}</button>
+    </div>
+  </form>
+}

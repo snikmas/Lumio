@@ -358,15 +358,16 @@ test('Guide offers one example and one working action at each stage for a new st
   })
 })
 
-test('Home resume opens the intended record and Home, Applications and Guide next steps reach its Plan', options, async () => {
+test('Home programme selection and Guide reach the intended application plan', options, async () => {
   const fixture = workspaceFixture({applications: [firstApplication, secondApplication]})
   const currentId = secondApplication.application.application_id
   await withWorkspace(fixture, async page => {
     const home = main(page, '首页')
-    const resume = home.locator('.home-resume-item').filter({hasText: secondApplication.application.draft.target.programme})
-    await button(resume, '继续准备这份申请').click()
-    await heading(page, recordTitle(secondApplication)).waitFor()
-    assert.equal(await selectedApplication(page), currentId)
+    const journey = home.getByRole('region', {name: '申请旅程'})
+    const programme = journey.getByRole('button', {name: new RegExp(secondApplication.application.draft.target.programme)})
+    await programme.waitFor()
+    assert.equal(await programme.getAttribute('aria-pressed'), 'true')
+    await button(journey, '查看申请计划').click()
 
     const tabs = page.getByRole('group', {name: '申请视图', exact: true})
     const currentPlan = page.locator('.plan-row').filter({hasText: secondApplication.application.draft.target.programme})
@@ -377,22 +378,7 @@ test('Home resume opens the intended record and Home, Applications and Guide nex
       await currentPlan.getByText('当前申请', {exact: true}).waitFor()
     }
 
-    await button(main(page, '申请'), '查看全部申请计划').click()
     await requireCurrentPlan()
-
-    await side(page, '首页').click()
-    await resume.waitFor()
-    const homeNextSteps = home.getByRole('button', {name: /查看下一步|核对下一步|查看申请计划/})
-    const homeNextStepCount = await homeNextSteps.count()
-    assert.ok(homeNextStepCount > 0, 'Home offers a Plan action')
-    for (let index = 0; index < homeNextStepCount; index += 1) {
-      await homeNextSteps.nth(index).click()
-      await requireCurrentPlan()
-      if (index + 1 < homeNextStepCount) {
-        await side(page, '首页').click()
-        await resume.waitFor()
-      }
-    }
 
     await openWorkspaceGuide(page)
     const requirements = page.getByRole('tab', {name: '查要求', exact: true})

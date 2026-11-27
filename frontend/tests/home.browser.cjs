@@ -14,7 +14,7 @@ async function goHome(page) {
   await page.getByRole('main', {name: '首页', exact: true}).waitFor()
 }
 
-test('Home A keeps five journey captions and usable destination controls at wide, docked, and narrow widths', {timeout: 60000}, async () => {
+test('Home keeps five horizontal milestones and usable destination controls at wide, docked, and narrow widths', {timeout: 60000}, async () => {
   const browser = await chromium.launch({headless: true})
   try {
     const context = await browser.newContext({reducedMotion: 'reduce'})
@@ -31,18 +31,23 @@ test('Home A keeps five journey captions and usable destination controls at wide
         await page.locator('.assistant-docked').waitFor()
       }
 
-      const journey = page.getByRole('region', {name: '申请旅程地图'})
-      const stops = journey.locator('.journey-stops button')
-      assert.deepEqual(await stops.locator('strong').allTextContents(), ['找到方向','探索与收藏','建立申请','整理材料','核对下一步'])
-      assert(await stops.locator('.journey-caption').evaluateAll(captions => captions.every(caption => {
-        const rect = caption.getBoundingClientRect()
-        const parent = caption.closest('button').getBoundingClientRect()
-        return rect.left >= parent.left && rect.right <= parent.right && rect.height > 0
-      })))
+      const journey = page.getByRole('region', {name: '申请旅程', exact: true})
+      const stops = journey.getByRole('list', {name: '申请里程碑'}).getByRole('button')
+      await stops.last().waitFor()
+      assert.deepEqual(await stops.locator('span:last-child').allTextContents(), ['选择','准备','提交','等待','结果'])
+      assert(await stops.evaluateAll(buttons => {
+        const bounds = buttons.map(button => button.getBoundingClientRect())
+        return bounds.every((rect,index) => rect.top === bounds[0].top && rect.width > 0 &&
+          (index === 0 || rect.left >= bounds[index - 1].right - 1))
+      }))
       await stops.nth(3).focus()
       await page.keyboard.press('Tab')
       assert(await stops.last().evaluate(button => button === document.activeElement &&
         button.matches(':focus-visible') && getComputedStyle(button).outlineStyle === 'solid'))
+
+      await page.keyboard.press('Enter')
+      assert.equal(await stops.last().getAttribute('aria-expanded'), 'true')
+      await journey.locator('#home-milestone-detail').getByRole('heading', {name: '结果'}).waitFor()
 
       const destination = page.getByRole('region', {name: '留学目的地地图'})
       const map = await destination.locator('.destination-map').boundingBox()
@@ -66,13 +71,11 @@ test('Home A keeps five journey captions and usable destination controls at wide
       if (width === 1440) {
         const asia = destination.getByRole('button', {name: /亚洲，[1-9]\d* 所已收录大学/})
         await asia.click()
-        const pages = ['我的资料','探索','申请','文档','申请']
-        for (const [index, name] of pages.entries()) {
-          await stops.nth(index).click()
-          await page.getByRole('main', {name, exact: true}).waitFor()
-          if (index === 2 || index === 4) {
-            const tab = index === 2 ? '申请记录' : '计划与下一步'
-            assert.equal(await page.getByRole('button', {name: tab, exact: true}).getAttribute('aria-pressed'), 'true')
+        for (const [label, pageName] of [[/^\d+\s*进行中的申请$/, '申请'], [/^\d+\s*收藏$/, '收藏']]) {
+          await journey.getByRole('button', {name: label}).click()
+          await page.getByRole('main', {name: pageName, exact: true}).waitFor()
+          if (pageName === '申请') {
+            assert.equal(await page.getByRole('button', {name: '申请记录', exact: true}).getAttribute('aria-pressed'), 'true')
           }
           await goHome(page)
           assert.equal(await asia.getAttribute('aria-pressed'), 'true')
@@ -102,7 +105,7 @@ test('Home A keeps five journey captions and usable destination controls at wide
         await card.click()
         await back.waitFor()
         await goHome(page)
-        await page.getByRole('button', {name: '探索大学', exact: true}).click()
+        await destination.getByRole('button', {name: /浏览全部/}).click()
         await page.waitForFunction(count => document.querySelectorAll('.university-card').length > count, expectedCards)
         assert.equal(await page.locator('.filter-grid select').first().inputValue(), '')
       }

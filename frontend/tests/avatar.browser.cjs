@@ -8,7 +8,7 @@ const storageKey = 'jingdong-assistant-avatar-v1'
 let browser
 before(async () => {browser = await chromium.launch({headless: true})})
 after(async () => {await browser?.close()})
-async function run(fn, options = {}) {
+async function run(fn, {emptyApplicant = false, ...options} = {}) {
   const context = await browser.newContext({viewport: {width: 1440, height: 1000}, ...options})
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
@@ -17,6 +17,11 @@ async function run(fn, options = {}) {
   try {
     const bootstrap = (await (await context.request.get(`${origin}/api/bootstrap`)).json()).data
     assert.equal(bootstrap.mode, 'fixture', 'never run against a live workspace')
+    if (emptyApplicant) {
+      for (const path of ['/applications', '/home/journey', '/saved']) {
+        await context.route(origin + '/api' + path, route => route.fulfill({json: {ok: true, data: []}}))
+      }
+    }
     await page.goto(origin)
     await page.getByText('离线样例', {exact: true}).waitFor()
     await fn(page, context)
@@ -94,9 +99,11 @@ test('知渡 and 小渡 defaults, keyboard selection, all identity surfaces, per
   await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
   assert.equal(await choice(page, '红发相机女孩').isChecked(), true)
   await page.reload()
+  await page.getByRole('main', {name: '设置', exact: true}).waitFor()
+  await page.getByRole('button', {name: '知渡首页', exact: true}).click()
   await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
   await imageSource(page, '.home-hero-avatar', '/avatars/girl-02-hero.webp')
-}))
+}, {emptyApplicant: true}))
 
 test('avatar changes preserve chat, target, draft, consent, provider, profile and documents without API writes', {timeout: 60000}, async () => run(async page => {
   const chat = await api(page, '/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic avatar isolation'})
@@ -109,7 +116,7 @@ test('avatar changes preserve chat, target, draft, consent, provider, profile an
   await settings(page)
   await page.getByRole('button', {name: '问小渡'}).click()
   await page.locator('.assistant-message-agent').first().waitFor()
-  await page.locator('.assistant-target').getByText(/Manchester/).waitFor()
+  await page.locator('.assistant-target').getByText(/曼彻斯特大学/).waitFor()
   await page.locator('#assistant-input').fill('Unsent draft stays with this chat')
   const target = await page.locator('.assistant-target').innerText()
   const snapshot = async () => ({chat: await api(page, `/chats/${chat.session_id}`), profile: await api(page, '/profile'), docs: await api(page, '/documents'), chats: await api(page, '/chats')})

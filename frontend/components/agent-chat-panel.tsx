@@ -14,6 +14,7 @@ import {assistantHistoryLabel, assistantHistoryPreview} from '@/lib/assistant-hi
 import {selectedAwardName} from '@/lib/application-label'
 import {api, modelChoice, reasoningLabel, type ApplicationJourney, type Detail} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
+import type {HomeJourneyApplication, HomeJourneyStage} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
 import type {useWorkspaceLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
@@ -21,6 +22,7 @@ import styles from './agent-chat-panel.module.css'
 type Props = {
   avatar: AssistantAvatar
   workspace: Workspace
+  journeyApplications: readonly HomeJourneyApplication[]
   open: boolean
   viewedApplicationId?: string | null
   onOpenChange: (open: boolean) => void
@@ -30,9 +32,13 @@ type Props = {
   onOpenSettings?: () => boolean
 }
 
+const journeyStages: Record<HomeJourneyStage, string> = localizedLabels({
+  choose: '选择', prepare: '准备', submit: '提交', waiting: '等待', result: '结果',
+})
+
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({avatar, workspace: w, open, viewedApplicationId, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
+export default function AgentChatPanel({avatar, workspace: w, open, viewedApplicationId, journeyApplications, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, maxWidth, setWidth} = layout
@@ -51,7 +57,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
   const modelMenu = useRef<HTMLDetailsElement>(null)
   const followMessages = useRef(true)
   const viewedId = useRef(viewedApplicationId)
-  useEffect(() => { viewedId.current = viewedApplicationId }, [viewedApplicationId])
+  viewedId.current = viewedApplicationId
   const selectedId = w.chat?.selected_application_id
   const selected = w.applications.find(app => app.application_id === selectedId)
   const labelFor = (application: Workspace['applications'][number]) =>
@@ -61,7 +67,9 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
   const currentDetail = w.detail?.application.application_id === selectedId ? w.detail : null
   const selectedJourney = currentDetail?.journey ??
     (readJourney?.version === selectedVersion ? readJourney?.journey : undefined)
-  const stage = selectedJourney?.application_id === selectedId ? selectedJourney?.stage : undefined
+  const projectedStage = journeyApplications.find(app => app.application_id === selectedId && app.version === selectedVersion)?.stage
+  const stage = projectedStage ?? (selectedJourney?.application_id === selectedId ? selectedJourney?.stage : undefined)
+  const viewedStage = journeyApplications.find(app => app.application_id === viewedApplicationId)?.stage
   const composerHint = stage === 'prepare' ? t("我还需要哪些材料？")
     : stage === 'waiting' ? t("有需要跟进的事项吗？") : t("你想处理什么？")
   const viewed = (!w.chatId || w.chat) &&
@@ -111,7 +119,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
   }
 
   useEffect(() => {
-    if (!open || !selectedId || selectedVersion === undefined) return
+    if (!open || !selectedId || selectedVersion === undefined || projectedStage) return
     function rememberJourney(detail: Detail) {
       const journey = detail.journey
       if (!journey || journey.application_id !== selectedId || selectedVersion === undefined) return
@@ -130,7 +138,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
       // Stage-specific guidance is optional when the application detail is unavailable.
     })
     return () => controller.abort()
-  }, [open, selectedId, selectedVersion, currentDetail])
+  }, [open, selectedId, selectedVersion, currentDetail, projectedStage])
 
   useEffect(() => {
     setChangingTarget(false)
@@ -301,7 +309,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
             {(targetLabel || w.chat) && <div className={`assistant-target ${styles.target}`}>
               {targetLabel && <span><strong className={selected ? 'assistant-selected-application' : undefined} title={targetLabel}>
                 {targetLabel}
-              </strong></span>}
+              </strong>{stage && <small className={styles.applicationStage}>{t("当前阶段：{0}", journeyStages[stage])}</small>}</span>}
               {w.chat && <button disabled={targetBlocked} onClick={() => setChangingTarget(!changingTarget)}
                 aria-expanded={changingTarget} aria-controls="assistant-target-choice">{targetLabel ? t("更换") : t("选择工作目标")}</button>}
             </div>}
@@ -385,8 +393,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
             </div>
           </details>
         </div>
-        {viewed && <button className={`outline-button ${styles.continue}`} disabled={targetBlocked}
-          onClick={() => void continueViewedApplication()}>{t("继续处理 {0}", labelFor(viewed))}</button>}
+        {viewed && <div className={styles.viewedApplication}>
+          <button className={`outline-button ${styles.continue}`} disabled={targetBlocked || approvalOpen}
+            onClick={() => void continueViewedApplication()}>{t("继续处理 {0}", labelFor(viewed))}</button>
+          {viewedStage && <small className={styles.applicationStage}>{t("当前阶段：{0}", journeyStages[viewedStage])}</small>}
+        </div>}
         {selectedLabel && workflowTarget && workflowTarget !== selectedLabel && !w.chat?.workflow_selection_required &&
           <p className={styles.workflow}>{workflowTarget}</p>}
         {w.assistantReference && <div className="assistant-read-scope" aria-label={t("本次提问的目录参考")}>

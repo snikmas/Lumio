@@ -11,7 +11,8 @@ import {ASSISTANT_NAME,BRAND_NAME} from '@/lib/branding'
 import {setExploreCountry,setExploreFundingPreparation,setSavedOpportunity} from '@/lib/catalogue-view-state'
 import {useDeadlineNotifications,type DeadlineNotification} from '@/lib/use-deadline-notifications'
 import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
-import {useWorkspaceNavigation,type ApplicationTab,type WorkspaceDestination,type WorkspacePage} from '@/lib/use-workspace-navigation'
+import {useHomeJourney} from '@/lib/home-journey'
+import {useWorkspaceNavigation,type ApplicationFocus,type ApplicationTab,type WorkspaceDestination,type WorkspacePage} from '@/lib/use-workspace-navigation'
 import {Applications,Plan} from './connected-workspace'
 import {Discovery,Saved} from './discovery-workspace'
 import {Documents, type DocumentAttachmentRequest} from './documents-workspace'
@@ -19,7 +20,7 @@ import GuidePage from './guide-page'
 import {Profile} from './profile-workspace'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
-import HomeWorkspace, {homeApplication,initialHomeDestinationSelection} from './home-workspace'
+import HomeWorkspace, {initialHomeDestinationSelection} from './home-workspace'
 import WorkspaceLanguageMenu from './workspace-language-menu'
 import WritingWorkspace from './writing-workspace'
 import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notifications'
@@ -49,12 +50,33 @@ export default function ApplicationWorkspace() {
   const deadlines=useDeadlineNotifications()
   const refreshDeadlines=deadlines.refresh
   const applicationRevisions=w.applications.map(app=>`${app.application_id}:${app.version}`).join('|')
+  const journey=useHomeJourney(applicationRevisions)
+  const [chosenHomeApplication,setChosenHomeApplication]=useState<string|null>(null)
+  const [rememberedHomeApplications,setRememberedHomeApplications]=useState<(string|null)[]>([])
+  useEffect(()=>{
+    try {
+      setRememberedHomeApplications([
+        sessionStorage.getItem('lumio-home-application'),
+        localStorage.getItem('lumio-home-application'),
+        sessionStorage.getItem('jingdong-application-id'),
+      ])
+    } catch {}
+  },[])
+  const homeApplication=journey.applications.find(app=>app.application_id===chosenHomeApplication)
+    ?? rememberedHomeApplications.map(id=>journey.ongoing.find(app=>app.application_id===id)).find(Boolean)
+    ?? journey.actionable[0] ?? journey.ongoing[0] ?? journey.applications[0]
+  function chooseHomeApplication(id:string) {
+    setChosenHomeApplication(id)
+    setRememberedHomeApplications([id])
+    try {sessionStorage.setItem('lumio-home-application',id)} catch {}
+    try {localStorage.setItem('lumio-home-application',id)} catch {}
+  }
   useEffect(()=>{void refreshDeadlines()},[applicationRevisions,refreshDeadlines])
   const appearance=useAssistantAppearance()
   const [homeDestinationSelection,setHomeDestinationSelection]=useState(initialHomeDestinationSelection)
   const navigation=useWorkspaceNavigation(w.applicationId,w.selectApplication)
   const {page,applicationTab,restoreEditorFocus}=navigation
-  const viewedApplicationId = page === '首页' ? homeApplication(w)?.application_id : page === '申请' ? w.applicationId : null
+  const viewedApplicationId = page === '首页' ? homeApplication?.application_id : page === '申请' ? w.applicationId : null
   const [attachmentRequest,setAttachmentRequest]=useState<DocumentAttachmentRequest|null>(null)
   const [assistantOpen,setAssistantOpen]=useState(false)
   const assistantLauncher=useRef<HTMLButtonElement>(null)
@@ -128,8 +150,8 @@ export default function ApplicationWorkspace() {
     })
     return true
   }
-  function openApplication(tab:ApplicationTab,applicationId?:string) {
-    return changePage('申请',{applicationTab:tab,applicationId})
+  function openApplication(tab:ApplicationTab,applicationId?:string|null,applicationFocus?:ApplicationFocus) {
+    return changePage('申请',{applicationTab:tab,applicationId,applicationFocus},!applicationFocus)
   }
   function openApplicationRecord(applicationId?:string) {
     return openApplication('records',applicationId)
@@ -219,18 +241,22 @@ export default function ApplicationWorkspace() {
       </header>
       {w.error&&<div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={()=>{w.clearError();void w.refresh()}}>{t("重新读取记录")}</button>{w.uncertain&&<><button className="outline-button" disabled={w.busy} onClick={()=>void w.retry()}>{t("重试同一请求")}</button><button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button></>}<details><summary>{t("恢复选项")}</summary><button className="outline-button" onClick={()=>{w.selectChat(null);w.selectApplication(null)}} disabled={w.busy||w.uncertain}>{t("清除页面选择")}</button></details></div>}
       {w.busy&&<div className="connection-notice" role="status">{t("正在处理请求，成功的工作会保存在本地。")}{w.canStopAssistant&&<button className="outline-button" disabled={w.chatControlBusy} onClick={()=>void w.stop()}>{t("停止助手回复")}</button>}</div>}
-      {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} destinationSelection={homeDestinationSelection} onDestinationSelectionChange={setHomeDestinationSelection} onNavigate={changePage} onCountry={openCountry} onContinue={resumeFromHome} onOpenResearch={openAssistantResearch} onOpenApplication={openApplication}/>:
+      {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} destinationSelection={homeDestinationSelection} onDestinationSelectionChange={setHomeDestinationSelection} onNavigate={changePage} onCountry={openCountry} onContinue={resumeFromHome} onOpenResearch={openAssistantResearch}
+        journey={journey} selectedApplicationId={homeApplication?.application_id ?? null} onSelectApplication={chooseHomeApplication}
+        onOpenOngoing={()=>openApplication('records',null,{kind:'ongoing'})}
+        onOpenAction={(id,requirementId)=>requirementId ? openApplication('records',id,{kind:'requirement',id:requirementId}) : openApplication('plan',id)}
+        onOpenAcknowledgement={id=>openApplication('records',id,{kind:'acknowledgement'})}/>:
        page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onExplore={openExplore} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} onDirtyChange={navigation.onProfileDirtyChange}/>:
        page==='文档'?<Documents workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace key={navigation.writingEntry} workspace={w} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange}/>:
-       page==='申请'?<><div className="application-tabs" role="group" aria-label={t("申请视图")}><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>openApplication('records')}>{t("申请记录")}</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>openApplication('plan')}>{t("计划与下一步")}</button></div>{applicationTab==='records'?<Applications workspace={w} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:<Plan workspace={w} openApplication={openApplicationRecord} onExplore={openExplore}/>}</>:
+       page==='申请'?<><div className="application-tabs" role="group" aria-label={t("申请视图")}><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>openApplication('records')}>{t("申请记录")}</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>openApplication('plan')}>{t("计划与下一步")}</button></div>{applicationTab==='records'?<Applications workspace={w} journey={journey} focus={navigation.applicationFocus} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:<Plan workspace={w} onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={openExplore}/>}</>:
        page==='设置'?<WorkspaceSettings onOpenAssistant={openAssistant} onDirtyChange={navigation.onSettingsDirtyChange} appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset} layoutStorageUnavailable={layout.storageUnavailable}/>:<GuidePage workspace={w} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>
     <div className="assistant-host" inert={mobileNavOpen}>
       <AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen}
-        layout={layout.assistant} viewedApplicationId={viewedApplicationId} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings}
+        layout={layout.assistant} viewedApplicationId={viewedApplicationId} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings}
         onOpenApplication={applicationId=>{
           if(openApplicationRecord(applicationId)&&modalOpen){assistantOpener.current=null;setAssistantOpen(false)}
         }}/>

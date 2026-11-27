@@ -130,6 +130,15 @@ function assertResearchSave(payload, job, chat) {
   assert.match(payload.action_id, /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/)
 }
 
+function journeyRecord(detail) {
+  if (detail.journey) return detail.journey
+  const {application_id, version, draft} = detail.application
+  const requirements = draft.requirements.map(r => ({requirement_id: r.requirement_id, text: r.text, complete: false}))
+  return {application_id, version, target: draft.target, stage: 'prepare', requirements, closed: false,
+    tasks: requirements.map(({requirement_id, text}) => ({kind: 'requirement', requirement_id, text})),
+    applicant_reported: false, submission: null, follow_up_at: null, result: null}
+}
+
 function workspaceFixture({bookmarks = [], applications = [], activeJob = null, watched = [], scholarshipDirectories = {}, programmeDirectories = {}} = {}) {
   const watchedIds = new Set(watched)
   const removals = new Map()
@@ -184,6 +193,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (path === '/documents') return ok([])
       if (path === '/library') return ok({entries: [], total_count: 0})
       if (path === '/profile') return ok(emptyProfile)
+      if (path === '/home/journey') return ok([...records.values()].map(journeyRecord))
       if (path === '/applications') return ok([...records.values()].map(record => record.application))
       if (path === '/plan') return ok([...records.values()].map(({application}) => ({
         application_id: application.application_id, version: application.version, target: application.draft.target,
@@ -282,5 +292,5 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
 module.exports = {
   award, blockedJob, chatId, checkedAt, degree, firstApplication, fourth, institution,
   otherUniversities, previewApplication, previewJob, retainedPreviewJob, second, secondApplication, third, workspaceFixture,
-  assertResearchSave, researchChatProjection, researchJobList,
+  assertResearchSave, researchChatProjection, researchJobList, journeyRecord,
 }

@@ -2,7 +2,7 @@
 
 import {t, type Language} from '../lib/language'
 import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
-import {Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,Globe,GraduationCap,House,Menu,PanelLeftClose,PenLine,Settings2,UserRound,X} from 'lucide-react'
+import {Bookmark,BookOpen,ChevronDown,Compass,FileText,FolderCheck,GraduationCap,House,Menu,PanelLeftClose,PenLine,Settings2,UserRound,X} from 'lucide-react'
 import {ChineseDisplayProvider} from '@/lib/chinese-display'
 import AgentChatPanel from './agent-chat-panel'
 import CompanionArt from './companion-art'
@@ -21,6 +21,7 @@ import {Profile} from './profile-workspace'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
 import HomeWorkspace, {initialHomeDestinationSelection} from './home-workspace'
+import WorkspaceLanguageMenu from './workspace-language-menu'
 import WritingWorkspace from './writing-workspace'
 import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notifications'
 
@@ -41,8 +42,7 @@ export default function ApplicationWorkspace() {
   useEffect(() => {
     try { applyLanguage(localStorage.getItem('lumio-language') === 'en' ? 'en' : 'zh-CN') } catch {}
   }, [])
-  function switchLanguage() {
-    const next = language === 'en' ? 'zh-CN' : 'en'
+  function switchLanguage(next: Language) {
     applyLanguage(next)
     try { localStorage.setItem('lumio-language', next) } catch {}
   }
@@ -76,6 +76,7 @@ export default function ApplicationWorkspace() {
   const [homeDestinationSelection,setHomeDestinationSelection]=useState(initialHomeDestinationSelection)
   const navigation=useWorkspaceNavigation(w.applicationId,w.selectApplication)
   const {page,applicationTab,restoreEditorFocus}=navigation
+  const viewedApplicationId = page === '首页' ? homeApplication?.application_id : page === '申请' ? w.applicationId : null
   const [attachmentRequest,setAttachmentRequest]=useState<DocumentAttachmentRequest|null>(null)
   const [assistantOpen,setAssistantOpen]=useState(false)
   const assistantLauncher=useRef<HTMLButtonElement>(null)
@@ -229,11 +230,7 @@ export default function ApplicationWorkspace() {
         <div className="topbar-actions">
           {w.connection?.mode==='fixture'&&<span className="sample-marker">{t("离线样例")}</span>}
           <DeadlineNotificationsButton notifications={deadlines} onOpenRecord={openReminderRecord} onOpenSaved={()=>changePage('收藏')} onOpenPlan={()=>openApplication('plan')}/>
-          <button type="button" className="language-switch" onClick={switchLanguage} lang={language === 'en' ? 'zh-CN' : 'en'}
-            aria-label={language === 'en' ? '切换到简体中文' : 'Switch to English'}>
-            <Globe size={16} aria-hidden="true"/>{language === 'en' ? '中文' : 'English'}
-          </button>
-          <button className="guide-link" onClick={()=>changePage('指南')}>{t("指南与帮助")} <BookOpen size={16}/></button>
+          <WorkspaceLanguageMenu language={language} onChange={switchLanguage}/>
           <button ref={assistantLauncher} type="button" className="assistant-launcher" hidden={assistantOpen}
             onClick={event=>showAssistant(null,event.currentTarget)} aria-controls="agent-chat-panel" aria-expanded={assistantOpen}>
             <CompanionArt avatar={appearance.avatar} className="assistant-launcher-avatar"/><span>{t('问{0}', t(ASSISTANT_NAME))}</span>
@@ -258,8 +255,8 @@ export default function ApplicationWorkspace() {
        page==='设置'?<WorkspaceSettings onOpenAssistant={openAssistant} onDirtyChange={navigation.onSettingsDirtyChange} appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset} layoutStorageUnavailable={layout.storageUnavailable}/>:<GuidePage workspace={w} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>
     <div className="assistant-host" inert={mobileNavOpen}>
-      <AgentChatPanel avatar={appearance.avatar} workspace={w} homeApplication={page==='首页' ? homeApplication : undefined} open={assistantOpen} onOpenChange={setAssistantOpen}
-        layout={layout.assistant} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings}
+      <AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen}
+        layout={layout.assistant} viewedApplicationId={viewedApplicationId} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings}
         onOpenApplication={applicationId=>{
           if(openApplicationRecord(applicationId)&&modalOpen){assistantOpener.current=null;setAssistantOpen(false)}
         }}/>

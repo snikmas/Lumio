@@ -429,9 +429,13 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         )
 
     @app.get("/api/chats")
-    def chats():
-        # Old chats retain their route; opening with the wrong runtime fails explicitly.
-        return {"ok": True, "data": runtime.list()}
+    def chats(application_id: UUID | None = None):
+        return {
+            "ok": True,
+            "data": runtime.browser_summaries(
+                application_id=str(application_id) if application_id is not None else None
+            ),
+        }
 
     @app.post("/api/chats")
     def create_chat(body: CreateChat):

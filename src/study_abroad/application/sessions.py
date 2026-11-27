@@ -60,6 +60,23 @@ class ChatSessions:
     def list(self):
         return self.store.list()
 
+    def browser_summaries(self, *, application_id: str | None = None):
+        """Read the persisted selection without opening each chat on its model route."""
+        rows = self.store.list(limit=None if application_id is not None else 50)
+        if not rows:
+            return []
+        with self._checkpointer() as saver:
+            for row in rows:
+                checkpoint = saver.get_tuple({"configurable": {"thread_id": row["session_id"]}})
+                row["selected_application_id"] = (
+                    checkpoint.checkpoint["channel_values"].get("selected_application_id")
+                    if checkpoint
+                    else None
+                )
+        if application_id is not None:
+            return [row for row in rows if row["selected_application_id"] == application_id]
+        return rows
+
     def _session(self, identifier: str):
         info = self.store.get(identifier)
         if info["route"] != self.route or info["policy"] != self.policy:
@@ -102,6 +119,53 @@ class ChatSessions:
             info = self.store.get(identifier)
             if (info["route"], info["policy"]) != expected_configuration:
                 raise ChatError("context_conflict", "Chat configuration changed; reload it.")
+        with self._checkpointer() as saver:
+
+            def stop_requested():
+                return self._stop_requested(identifier, consent_revision, foreground=foreground)
+
+            def permission():
+                if stop_requested():
+                    raise ChatError("session_stopped", "Work stopped before publishing.")
+
+            graph = build_chat_graph(
+                model=self.model,
+                preference_context=self.preference_context,
+                tools=self.tools,
+                checkpointer=saver,
+                stop_requested=stop_requested,
+                on_model_start=on_model_start,
+                fixture_commands=self.route == "fixture",
+                interrupt_after=self.interrupt_after,
+                select_application=(
+                    self.preparation_tasks.select_application if self.preparation_tasks else None
+                ),
+                workflow_context=(
+                    (lambda chat_id: self.preparation_tasks.context(chat_id, recovery_allowed=True))
+                    if self.preparation_tasks
+                    else None
+                ),
+            )
+            # Only our explicit, redacted recorder may export chat content.
+            from study_abroad.application.preparation_graph import preparation_execution
+
+            with (
+                tracing_context(enabled=False),
+                preparation_execution(saver, stop_requested),
+            ):
+                yield (
+                    graph,
+                    {
+                        "configurable": {
+                            "thread_id": identifier,
+                            "saved_preparation_permission_check": permission,
+                        },
+                        "recursion_limit": 24,
+                    },
+                )
+
+    @contextmanager
+    def _checkpointer(self):
         path = self.store.checkpoints
         try:
             private_file(path)
@@ -113,54 +177,7 @@ class ChatSessions:
                 saver.setup()
                 private_sidecars(path)
 
-                def stop_requested():
-                    return self._stop_requested(identifier, consent_revision, foreground=foreground)
-
-                def permission():
-                    if stop_requested():
-                        raise ChatError("session_stopped", "Work stopped before publishing.")
-
-                graph = build_chat_graph(
-                    model=self.model,
-                    preference_context=self.preference_context,
-                    tools=self.tools,
-                    checkpointer=saver,
-                    stop_requested=stop_requested,
-                    on_model_start=on_model_start,
-                    fixture_commands=self.route == "fixture",
-                    interrupt_after=self.interrupt_after,
-                    select_application=(
-                        self.preparation_tasks.select_application
-                        if self.preparation_tasks
-                        else None
-                    ),
-                    workflow_context=(
-                        (
-                            lambda chat_id: self.preparation_tasks.context(
-                                chat_id, recovery_allowed=True
-                            )
-                        )
-                        if self.preparation_tasks
-                        else None
-                    ),
-                )
-                # Only our explicit, redacted recorder may export chat content.
-                from study_abroad.application.preparation_graph import preparation_execution
-
-                with (
-                    tracing_context(enabled=False),
-                    preparation_execution(saver, stop_requested),
-                ):
-                    yield (
-                        graph,
-                        {
-                            "configurable": {
-                                "thread_id": identifier,
-                                "saved_preparation_permission_check": permission,
-                            },
-                            "recursion_limit": 24,
-                        },
-                    )
+                yield saver
             finally:
                 connection.close()
                 private_sidecars(path)

@@ -72,14 +72,14 @@ test('settings leads with the saved model and history retains its original route
       assert.equal(await region.getByRole('combobox', {name: '新对话默认模型', exact: true}).inputValue(), luna)
       await openAssistant(page)
       const assistant = page.locator('#agent-chat-panel')
-      const modelMenu = assistant.locator('summary').filter({hasText: '模型与授权'})
+      const modelMenu = assistant.locator('summary[title="查看此对话的模型与授权"]')
       await modelMenu.click()
-      await modelMenu.locator('..').getByText('GPT-6 Luna', {exact: true}).waitFor()
+      assert.match(await modelMenu.innerText(), /GPT-6 Luna/)
       await modelMenu.click()
-      await assistant.getByText('对话历史', {exact: true}).click()
+      await assistant.getByText('历史', {exact: true}).click()
       await assistant.getByRole('combobox', {name: '选择对话', exact: true}).selectOption(oldId)
       await modelMenu.click()
-      await modelMenu.locator('..').getByText('GPT-6.1 Sol', {exact: true}).waitFor()
+      await modelMenu.getByText('GPT-6.1 Sol', {exact: true}).waitFor()
       assert.equal(await selectedChat(page), oldId)
       assert.deepEqual(await api(`/chats/${oldId}`), oldBefore)
       assert.equal((await api('/settings/ai')).route, luna)
@@ -110,5 +110,53 @@ test('privacy settings keep a failed revoke visible and retry only for the curre
     await button(privacy, '打开当前对话管理授权').click()
     await page.locator('#assistant-input').waitFor()
     assert.equal(await selectedChat(page), id)
+  }, settingsFixture)
+})
+
+test('the companion saves a new-chat default without changing the active model or consent', {...options, skip: !settingsFixture.origin}, async () => {
+  await withAssistant(async (page, api) => {
+    const initial = await api('/settings/ai')
+    const nextRoute = initial.route === sol ? luna : sol
+    const initialModel = initial.choices.find(choice => choice.route === initial.route)
+    const nextModel = initial.choices.find(choice => choice.route === nextRoute)
+    assert.equal(nextModel?.selectable, true)
+    const {session_id: oldId} = await api('/chats', 'POST', {
+      action_id: crypto.randomUUID(), title: 'Synthetic panel model selection',
+    })
+    await grant(api, oldId)
+    const oldChat = await api(`/chats/${oldId}`)
+    await page.addInitScript(id => sessionStorage.setItem('jingdong-chat-id', id), oldId)
+
+    try {
+      await page.goto('/')
+      await openAssistant(page)
+      const panel = page.locator('#agent-chat-panel')
+      const modelMenu = panel.locator('summary[title="查看此对话的模型与授权"]')
+      await modelMenu.getByText(initialModel.model_label, {exact: true}).waitFor()
+      await modelMenu.click()
+      await panel.getByText('用于之后创建的对话。已有对话继续使用原模型。', {exact: true}).waitFor()
+      await panel.getByRole('combobox', {name: '新对话默认模型', exact: true}).selectOption(nextRoute)
+      assert.equal((await api('/settings/ai')).route, initial.route)
+      await button(panel, '保存默认模型').click()
+      await panel.getByText('默认模型已保存，仅用于新对话。', {exact: true}).waitFor()
+      assert.equal((await api('/settings/ai')).route, nextRoute)
+      await modelMenu.getByText(initialModel.model_label, {exact: true}).waitFor()
+      assert.deepEqual(await api(`/chats/${oldId}`), oldChat)
+
+      await button(panel, '开始新对话').click()
+      await modelMenu.getByText(nextModel.model_label, {exact: true}).waitFor()
+      const newId = await selectedChat(page)
+      assert.notEqual(newId, oldId)
+      const fresh = await api(`/chats/${newId}`)
+      assert.equal(fresh.route, nextRoute)
+      assert.equal(fresh.cloud_consent, false)
+      assert.equal(fresh.selected_application_id, null)
+      assert.deepEqual(fresh.messages, [])
+    } finally {
+      const saved = await api('/settings/ai')
+      if (saved.route !== initial.route) {
+        await api('/settings/ai', 'PUT', {action_id: crypto.randomUUID(), route: initial.route, expected_version: saved.version})
+      }
+    }
   }, settingsFixture)
 })

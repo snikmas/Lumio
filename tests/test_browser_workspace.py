@@ -106,6 +106,28 @@ def save_payload(c, chat):
     )
 
 
+def test_chat_summaries_use_saved_application_ids_after_restart(tmp_path):
+    with client(runtime(tmp_path)) as c:
+        chat = create(c)
+        duplicate_title = create(c)
+        general = create(c)
+        inspect(c, chat)
+        response = c.post(f"/api/chats/{chat}/actions", json=save_payload(c, chat))
+        application_id = response.json()["data"]["result"]["data"]["application_id"]
+        act(c, duplicate_title, "select", application_id=application_id)
+
+    with client(runtime(tmp_path)) as c:
+        rows = {row["session_id"]: row for row in c.get("/api/chats").json()["data"]}
+        assert rows[chat]["title"] == rows[duplicate_title]["title"]
+        assert rows[chat]["selected_application_id"] == application_id
+        assert rows[duplicate_title]["selected_application_id"] == application_id
+        assert rows[general]["selected_application_id"] is None
+        assert "messages" not in rows[chat]
+        scoped = c.get("/api/chats", params={"application_id": application_id}).json()["data"]
+        assert {row["session_id"] for row in scoped} == {chat, duplicate_title}
+        assert c.get("/api/chats", params={"application_id": str(uuid4())}).json()["data"] == []
+
+
 def test_full_journey_save_upload_attach_restart_and_replay(tmp_path):
     rt = runtime(tmp_path)
     with client(rt) as c:

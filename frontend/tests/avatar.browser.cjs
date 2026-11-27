@@ -133,7 +133,7 @@ test('avatar changes preserve chat, target, draft, consent, provider, profile an
     assert.equal(await page.locator('#assistant-chat').inputValue(), chat.session_id)
     assert.equal(await page.locator('#assistant-input').inputValue(), 'Unsent draft stays with this chat')
     assert.equal(await page.locator('.assistant-target').innerText(), target)
-    assert.equal(await page.locator('.assistant-identity strong').textContent(), '小渡')
+    assert.equal(await page.locator('.assistant-identity strong').first().textContent(), '小渡')
   }
   await page.getByRole('button', {name: '恢复默认形象'}).click()
   await imageSource(page, '.assistant-avatar img, .assistant-message-avatar img', '/avatars/girl-02-portrait.png')

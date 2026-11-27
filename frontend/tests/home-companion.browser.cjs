@@ -5,6 +5,7 @@ const F = require('./navigation-catalogue-fixture.cjs')
 
 const origin = process.env.JINGDONG_QA_URL
 const freshChatId = '2a5be909-18bc-4773-8c62-000000000291'
+const alternateChatId = '2a5be909-18bc-4773-8c62-000000000292'
 const firstId = F.firstApplication.application.application_id
 const secondId = F.secondApplication.application.application_id
 const firstDraft = 'A private unsent draft about Tidal Engineering.'
@@ -21,7 +22,7 @@ function projection(detail, stage) {
   }
 }
 
-async function visit(run, {failBinding = false} = {}) {
+async function visit(run, {failBinding = false, multiple = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
   try {
@@ -41,8 +42,9 @@ async function visit(run, {failBinding = false} = {}) {
     const bindingReleased = new Promise(resolve => {releaseBinding = resolve})
     const mutations = []
     const summary = (session_id, title) => ({session_id, title, route: 'fixture', status: 'idle'})
-    const original = summary(F.chatId, 'Existing Engineering conversation')
-    const fresh = summary(freshChatId, 'New Materials conversation')
+    const original = {...summary(F.chatId, 'Existing Engineering conversation'), selected_application_id: firstId}
+    const fresh = summary(freshChatId, 'Materials application questions')
+    const alternate = {...summary(alternateChatId, 'Materials follow-up questions'), selected_application_id: secondId}
     const chat = (item, applicationId, contextRevision, messages) => ({
       ...item, selected_application_id: applicationId, context_revision: contextRevision, messages,
       reservation: false, error_code: null, pending: [], cloud_consent: false, consent_revision: 0,
@@ -57,7 +59,15 @@ async function visit(run, {failBinding = false} = {}) {
       const method = request.method()
       const ok = data => route.fulfill({json: {ok: true, data}})
       if (path === '/home/journey') return ok(records)
-      if (path === '/chats' && method === 'GET') return ok(created ? [fresh, original] : [original])
+      if (path === '/chats' && method === 'GET') {
+        const selected = url.searchParams.get('application_id')
+        const main = {...fresh, selected_application_id: multiple ? secondId : confirmed}
+        if (selected) {
+          assert.equal(selected, secondId)
+          return ok(multiple ? [main, alternate] : confirmed ? [main] : [])
+        }
+        return ok(multiple ? [main, alternate, original] : created ? [main, original] : [original])
+      }
       if (path === '/chats' && method === 'POST') {
         mutations.push({path, body: request.postDataJSON()})
         created = true
@@ -67,7 +77,11 @@ async function visit(run, {failBinding = false} = {}) {
         return ok(chat(original, firstId, revisions.existing, [{role: 'ai', text: 'Engineering conversation only.'}]))
       }
       if (path === `/chats/${freshChatId}`) {
-        return ok(chat(fresh, confirmed, confirmed ? revisions.bound : revisions.unbound, []))
+        const application = multiple ? secondId : confirmed
+        return ok(chat(fresh, application, application ? revisions.bound : revisions.unbound, []))
+      }
+      if (path === `/chats/${alternateChatId}`) {
+        return ok(chat(alternate, secondId, revisions.bound, [{role: 'ai', text: 'Materials follow-up only.'}]))
       }
       if (path === `/chats/${freshChatId}/actions` && method === 'POST') {
         const body = request.postDataJSON()
@@ -90,10 +104,6 @@ async function visit(run, {failBinding = false} = {}) {
   } finally {await browser.close()}
 }
 
-function button(page, name) {
-  return page.getByRole('button', {name, exact: true})
-}
-
 async function selectMaterials(page) {
   await page.locator('.sample-marker').waitFor()
   await page.locator('.assistant-launcher').click()
@@ -101,12 +111,11 @@ async function selectMaterials(page) {
   await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
   await input.fill(firstDraft)
   await page.getByRole('button', {name: /MSc Materials Design.*Waiting/}).click()
-  const selected = page.locator('[aria-label="Selected on Home"]')
-  await selected.getByText('Current stage: Waiting', {exact: true}).waitFor()
-  assert.match(await selected.innerText(), /MSc Materials Design/)
+  await page.getByText('Current stage: Waiting', {exact: true}).waitFor()
+  const start = page.getByRole('button', {name: /Continue with .*MSc Materials Design/})
   await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
   assert.equal(await input.inputValue(), firstDraft)
-  return {input, start: button(selected, 'Start a new conversation for this application')}
+  return {input, start}
 }
 
 test('Home keeps the old draft and source visible until a new chat is bound to the selected application',
@@ -117,16 +126,15 @@ test('Home keeps the old draft and source visible until a new chat is bound to t
     await bindingStarted
     assert.equal(await page.locator('#assistant-chat').inputValue(), F.chatId)
     assert.equal(await input.inputValue(), firstDraft)
-    assert.match(mutations[0].body.title, /MSc Materials Design/)
+    assert.equal(mutations[0].body.reservation, true)
     assert.deepEqual(mutations[1].body, {
       action_id: mutations[1].body.action_id, expected_context: revisions.unbound, operation: 'select', application_id: secondId,
     })
     releaseBinding()
-    await page.waitForFunction(id => document.querySelector('#assistant-chat')?.value === id, freshChatId)
     await page.locator('.assistant-selected-application').filter({hasText: /MSc Materials Design/}).waitFor()
     assert.equal(await input.inputValue(), '')
     assert.equal(await page.getByText('Engineering conversation only.', {exact: true}).count(), 0)
-    await page.locator('details').filter({has: page.locator('#assistant-chat')}).locator('summary').click()
+    await page.getByText('History', {exact: true}).click()
     await page.locator('#assistant-chat').selectOption(F.chatId)
     await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
     assert.equal(await input.inputValue(), firstDraft)
@@ -144,3 +152,19 @@ test('Home retains the old chat and draft when binding a new conversation fails'
     assert.equal(await input.inputValue(), firstDraft)
     await page.getByText('Engineering conversation only.', {exact: true}).waitFor()
   }, {failBinding: true}))
+
+
+test('Home shows matching history and never rebinds the current chat when several conversations exist',
+  {skip: !origin, timeout: 60_000}, async () => visit(async (page, {mutations}) => {
+    const {input, start} = await selectMaterials(page)
+    await start.click()
+    const history = page.locator('#assistant-chat')
+    await history.waitFor()
+    assert.deepEqual(await history.locator('option:not([disabled])').evaluateAll(options => options.map(option => option.value)),
+      [freshChatId, alternateChatId])
+    assert.equal(await input.inputValue(), firstDraft)
+    await history.selectOption(alternateChatId)
+    await page.getByText('Materials follow-up only.', {exact: true}).waitFor()
+    assert.equal(await input.inputValue(), '')
+    assert.deepEqual(mutations, [])
+  }, {multiple: true}))

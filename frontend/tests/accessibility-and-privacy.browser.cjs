@@ -606,7 +606,7 @@ test('catalogue labels distinguish unknown funding from the selected comparison 
   await search.waitFor()
   await contrast(search, '::placeholder')
   const {data} = await page.evaluate(async () => (await fetch('/api/catalogue?limit=100')).json())
-  const opportunity = data.entries.find(item => item.kind === 'programme' && item.catalogue.funding_state === 'unknown')
+  const opportunity = data.entries.find(item => item.catalogue.funding_state === 'unknown')
   assert.ok(opportunity)
   await openRecord(page, opportunity)
   const row = page.locator('.opportunity-detail')

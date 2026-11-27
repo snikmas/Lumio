@@ -111,8 +111,7 @@ export default function ApplicationWorkspace() {
     const sidebar=sidebarRef.current
     sidebar?.querySelector<HTMLButtonElement>('.mobile-nav-close')?.focus()
     const handleKey=(event:globalThis.KeyboardEvent)=>{
-      // Native child dialogs own their Escape key and focus trap.
-      if(event.defaultPrevented||sidebar?.querySelector('dialog[open]'))return
+      if(event.defaultPrevented)return
       if(event.key==='Escape'){event.preventDefault();setMobileOpen(false)}
       if(event.key!=='Tab'||!sidebar)return
       const controls=[...sidebar.querySelectorAll<HTMLElement>('button:not([disabled]),summary')].filter(el=>el.getClientRects().length>0)

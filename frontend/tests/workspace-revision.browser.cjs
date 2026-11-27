@@ -198,7 +198,7 @@ test('shell language and collapse controls remain keyboard accessible',options,a
 }))
 
 
-test('photo credits sit with the university results and keep dialog keyboard focus',options,async()=>visit(async page=>{
+test('photo credits sit with the university results and stay reachable from Saved',options,async()=>visit(async page=>{
   await page.getByRole('navigation').getByRole('button',{name:'Explore',exact:true}).click()
   await page.locator('.university-card').first().waitFor()
   assert.equal(await page.locator('.sidebar').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
@@ -209,6 +209,14 @@ test('photo credits sit with the university results and keep dialog keyboard foc
   assert.equal(await modal.getByRole('listitem').count(),50)
   await snap(page,'credits-explore')
   await page.keyboard.press('Escape');assert(await credits.evaluate(el=>el===document.activeElement))
+  await page.getByRole('navigation').getByRole('button',{name:'Saved',exact:true}).click()
+  await page.locator('.opportunity-row').first().waitFor()
+  const savedCredits=button(page,'Photo credits')
+  assert.equal(await savedCredits.count(),1)
+  await savedCredits.click()
+  const savedModal=page.getByRole('dialog',{name:'Photo credits'})
+  assert.equal(await savedModal.getByRole('listitem').count(),50)
+  await page.keyboard.press('Escape');assert(await savedCredits.evaluate(el=>el===document.activeElement))
   await noOverflow(page)
 }))
 
@@ -217,6 +225,7 @@ test('mobile navigation keeps its focus restore without a photo credits entry',o
   await page.setViewportSize({width:390,height:844})
   await button(page,'Toggle sidebar').click()
   const nav=page.locator('.sidebar.mobile-open')
+  await nav.waitFor()
   assert.equal(await nav.getByRole('button',{name:'Photo credits',exact:true}).count(),0)
   await page.keyboard.press('Escape')
   await nav.waitFor({state:'hidden'})

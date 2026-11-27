@@ -272,7 +272,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
           {view.selected === cdeAwardId && <FundingPreparationPanel opportunityId={view.selected} workspace={workspace} openDetails/>}
         </>}
     </div>
-    {(page?.total ?? 0) > 0 && <PhotoCredits/>}
+    {(!listVisible || (page?.total ?? 0) > 0) && <PhotoCredits/>}
   </div>
 }
 
@@ -384,7 +384,7 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
             </>}
           </>}
     </div>
-    {total > 0 && <PhotoCredits/>}
+    {(location !== 'list' || total > 0) && <PhotoCredits/>}
   </div>
 }
 

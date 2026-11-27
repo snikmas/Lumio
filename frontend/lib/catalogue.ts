@@ -279,10 +279,40 @@ function intakeMatches(requested: string, indexed?: string | null) {
   ))
 }
 
+function programmeSearchFields(item: Opportunity, subjects: (string | null | undefined)[], chinese: Record<string, string>) {
+  return [
+    item.name, Object.hasOwn(chinese, item.name) ? chinese[item.name] : null, item.target.programme,
+    ...subjects.flatMap(subject => {
+      const canonical = subjectAliases.get(normalizedSearch(subject))
+      return [subject, ...(canonical ? [canonical, ...subjectTerms[canonical]] : [])]
+    }),
+  ]
+}
+
+function contextSearchFields(item: Opportunity, university: University | undefined, awards: Opportunity[], chinese: Record<string, string>) {
+  const {target} = item
+  return [
+    target.institution, target.campus, university?.name, university?.name_zh, ...(university?.aliases ?? []),
+    target.country, ...(countryTerms[countryKey(target.country)] ?? []),
+    ...awards.flatMap(award => [award.name, Object.hasOwn(chinese, award.name) ? chinese[award.name] : null]),
+  ]
+}
+
+function searchHaystack(fields: (string | null | undefined)[]) {
+  return fields.filter(Boolean).map(normalizedSearch).join(' ')
+}
+
+function termMatches(term: string, haystack: string) {
+  // Bound short Latin aliases (AI, CS, UK) so they do not match inside words.
+  return /^[a-z]{1,3}$/.test(term)
+    ? new RegExp(`(^|[^a-z0-9])${term}($|[^a-z0-9])`).test(haystack)
+    : haystack.includes(term)
+}
+
 export function filterOpportunities(entries: Opportunity[], catalogue: Opportunity[], universities: University[], view: CatalogueFilters, chinese: Record<string, string> = {}) {
   const byId = new Map(catalogue.map(item => [item.opportunity_id, item]))
   const byUniversityId = new Map(universities.map(university => [university.university_id, university]))
-  const query = normalizedSearch(view.query)
+  const terms = normalizedSearch(view.query).split(' ').filter(Boolean)
 
   return entries.filter(item => {
     const {target} = item
@@ -304,22 +334,38 @@ export function filterOpportunities(entries: Opportunity[], catalogue: Opportuni
     ))) return false
 
     const university = byUniversityId.get(item.university_id ?? '')
-    const searchValues = [
-      item.name, (Object.hasOwn(chinese, item.name) ? chinese[item.name] : null), target.institution, target.programme, target.campus,
-      university?.name, university?.name_zh, ...(university?.aliases ?? []),
-      target.country, ...(countryTerms[countryKey(target.country)] ?? []),
-      ...subjects.flatMap(subject => {
-        const canonical = subjectAliases.get(normalizedSearch(subject))
-        return [subject, ...(canonical ? [canonical, ...subjectTerms[canonical]] : [])]
-      }),
-      ...awards.flatMap(award => [award.name, (Object.hasOwn(chinese, award.name) ? chinese[award.name] : null)]),
-    ]
-    const haystack = searchValues.filter(Boolean).map(normalizedSearch).join(' ')
-    // Each typed word can match a different field or its indexed aliases.
-    // Bound short Latin aliases (AI, CS, UK) so they do not match inside words.
-    return !query || query.split(' ').every(term => /^[a-z]{1,3}$/.test(term)
-      ? new RegExp(`(^|[^a-z0-9])${term}($|[^a-z0-9])`).test(haystack)
-      : haystack.includes(term))
+    const haystack = searchHaystack([
+      ...programmeSearchFields(item, subjects, chinese),
+      ...contextSearchFields(item, university, awards, chinese),
+    ])
+    return terms.every(term => termMatches(term, haystack))
+  })
+}
+
+export function directoryOpportunity(opportunities: Opportunity[], title: string, sourceUrl?: string | null) {
+  // Directory listings link to their official sources if their identity is ambiguous.
+  if (!sourceUrl) return undefined
+  const matches = opportunities.filter(item => item.name === title && item.target.candidate_url === sourceUrl)
+  return matches.length === 1 ? matches[0] : undefined
+}
+
+// Explore already applied all filters. Require a programme field to contribute
+// to the query so a school, country or linked award alone cannot suggest a match.
+export function programmeSearchMatches(shown: Opportunity[], catalogue: Opportunity[], universities: University[], view: CatalogueFilters, chinese: Record<string, string> = {}) {
+  const query = normalizedSearch(view.query)
+  if (!query && !view.subject) return []
+  const programmes = shown.filter(item => item.kind === 'programme')
+  if (view.subject) return programmes
+  const terms = query.split(' ')
+  const byId = new Map(catalogue.map(item => [item.opportunity_id, item]))
+  const byUniversity = new Map(universities.map(university => [university.university_id, university]))
+
+  return programmes.filter(item => {
+    const awards = item.catalogue.funding_ids.flatMap(id => byId.get(id) ?? [])
+    const university = byUniversity.get(item.university_id ?? '')
+    const context = searchHaystack(contextSearchFields(item, university, awards, chinese))
+    const programme = searchHaystack(programmeSearchFields(item, [item.catalogue.subject, item.target.major], chinese))
+    return terms.some(term => !termMatches(term, context) && termMatches(term, programme))
   })
 }
 

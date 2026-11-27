@@ -115,14 +115,16 @@ test('read failures show unavailable counts and recover on retry', options, asyn
   })
 })
 
-test('a scholarship-only save keeps the welcome until the applicant dismisses it', options, async () => {
-  await visit(F.workspaceFixture({bookmarks:[F.award]}), async page => {
+test('saving a scholarship and a university keeps the welcome until the applicant dismisses it', options, async () => {
+  const fixture = F.workspaceFixture({bookmarks:[F.award]})
+  fixture.savedUniversities.set(F.institution.university_id, {university_id:F.institution.university_id, saved_at:F.checkedAt})
+  await visit(fixture, async page => {
     const hero = page.locator('.home-hero')
     await hero.getByText('Find a programme that fits your goals.').waitFor()
     await button(hero, 'Dismiss').press('Enter')
     const next = await page.context().newPage()
     await next.goto(origin)
-    await next.getByRole('button', {name:/1\s*Saved/i}).waitFor()
+    await next.getByRole('button', {name:/2\s*Saved/i}).waitFor()
     assert.equal(await next.locator('.home-hero').count(), 0)
     await next.getByRole('navigation').getByRole('button', {name:'Explore', exact:true}).click()
     await next.getByRole('main', {name:'Explore', exact:true}).waitFor()

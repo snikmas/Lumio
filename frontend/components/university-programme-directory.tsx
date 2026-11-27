@@ -4,6 +4,7 @@ import {useCallback, useMemo, useRef, useState} from 'react'
 import {ExternalLink} from 'lucide-react'
 import {localizedLabels, t} from '@/lib/language'
 import {useCatalogueRead} from '@/lib/use-catalogue'
+import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import styles from './university-programme-directory.module.css'
 
@@ -114,7 +115,9 @@ function AcademicUnitList({academic, counts, mapped, programmeCount, choose}: {a
   </details>
 }
 
-function DirectoryListings({directory}: {directory: Directory}) {
+type OpportunityLinks = {opportunities: Opportunity[]; onOpen: (id: string, opener: HTMLElement) => void}
+
+function DirectoryListings({directory, opportunities, onOpen}: {directory: Directory} & OpportunityLinks) {
   const [filters, setFilters] = useState(emptyFilters)
   const [limit, setLimit] = useState(pageSize)
   const queryInput = useRef<HTMLInputElement>(null)
@@ -206,10 +209,11 @@ function DirectoryListings({directory}: {directory: Directory}) {
       <h3>{unit ?? t(unitUnspecified)}</h3>
       <ul>{rows.map(row => {
         const source = catalog.sources.get(row.source_key)!
+        const opportunity = directoryOpportunity(opportunities, row.name, row.url)
         return <li key={row.id}>
-          <a href={row.url ?? source.url} target="_blank" rel="noreferrer">
+          {opportunity ? <button type="button" id={`directory-${row.id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}>{row.name}</button> : <a href={row.url ?? source.url} target="_blank" rel="noreferrer">
             {row.name}{!row.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/>
-          </a>
+          </a>}
           {row.campus && <p>{t('校区 · {0}', row.campus)}</p>}
           {row.applicant_scope && <p><strong>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</strong></p>}
           <p>{row.degreeLevels.map(level => levels[level]).join(' / ')} · {row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</p>
@@ -222,7 +226,7 @@ function DirectoryListings({directory}: {directory: Directory}) {
   </>
 }
 
-export function UniversityProgrammeDirectory({universityId}: {universityId: string}) {
+export function UniversityProgrammeDirectory({universityId, opportunities, onOpen}: {universityId: string} & OpportunityLinks) {
   const read = useCallback(() => api<Directory>(`/catalogue/universities/${universityId}/programme-directory`), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   return <section className={styles.directory} aria-labelledby="university-programme-directory">
@@ -241,7 +245,7 @@ export function UniversityProgrammeDirectory({universityId}: {universityId: stri
         <summary>{t('官方来源与收录范围（{0}）', data.sources.length)}</summary>
         <SourceList sources={data.sources} labels={coverageLabels}/>
       </details>}
-      <DirectoryListings directory={data}/>
+      <DirectoryListings directory={data} opportunities={opportunities} onOpen={onOpen}/>
     </>}
   </section>
 }

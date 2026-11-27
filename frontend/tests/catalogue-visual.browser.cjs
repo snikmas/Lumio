@@ -1,3 +1,4 @@
+const {openRecord,backToResults}=require('./catalogue-navigation.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
@@ -42,10 +43,10 @@ test('the maintained Manchester record matches its Chinese name in Explore',{tim
  const cards=page.locator('.university-card')
  await cards.getByText(manchester.name_zh,{exact:true}).waitFor()
  assert.equal(await cards.count(),1)
- await cards.getByRole('button',{name:`查看大学详情 · ${manchester.name_zh}`,exact:true}).click()
+ await cards.locator('button[id^="university-"]').click()
  const profile=page.locator('.university-profile')
  await profile.getByRole('heading',{name:manchester.name_zh,exact:true}).waitFor()
- const original=profile.getByText(manchester.name,{exact:true})
+ const original=profile.locator('.academic-originals').getByText(manchester.name,{exact:true})
  assert.equal(await original.isVisible(),false)
  await profile.getByText('查看外文名称',{exact:true}).click()
  await original.waitFor()
@@ -57,12 +58,10 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
  const names=(await read(page,'/bootstrap')).academic_names
  const routes=catalogue.entries.filter(item=>dossierIds.includes(item.opportunity_id))
  assert.equal(routes.length,8)
- await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click()
+ await nav(page,'探索')
  for(const item of routes){
-   await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助',exact:true}).fill(item.name)
    const title=names[item.name] || item.name
-   const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:title,exact:true})})
-   await row.getByRole('button',{name:'查看详情',exact:true}).click()
+   await openRecord(page,item)
    const detail=page.locator('.opportunity-detail')
    await detail.getByRole('heading',{name:title,exact:true}).waitFor()
    assert.equal(await detail.locator('.sourced-deadlines article').count(),item.catalogue.deadlines.length)
@@ -74,7 +73,7 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
    }
    if(await detail.getByRole('button',{name:'收藏这个条目',exact:true}).count())await detail.getByRole('button',{name:'收藏这个条目',exact:true}).click()
    await detail.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
-   await page.getByRole('button',{name:'返回列表',exact:true}).click()
+   await backToResults(page)
  }
  await page.reload();await nav(page,'收藏')
  const saved=await read(page,'/saved')

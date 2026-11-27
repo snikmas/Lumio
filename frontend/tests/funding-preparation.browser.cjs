@@ -117,7 +117,7 @@ async function visit(state, run, {selectApplication = true, editable = false} = 
 
 async function openFunding(page) {
   await nav(page, '探索').click()
-  await button(page, '查看详情').click()
+  await page.locator('#title-' + id).click()
   await button(panel(page), '继续准备这项资助').click()
   await panel(page).getByText('准备记录编号', {exact: false}).waitFor()
 }
@@ -267,7 +267,7 @@ test('fresh Plan reaches a withdrawn checklist and linked original without bookm
   state.record = null
   await visit(state, async page => {
     await nav(page, '探索').click()
-    await button(page, '查看详情').click()
+    await page.locator('#title-' + id).click()
     const funding = panel(page)
     await button(funding, '开始准备这项资助').click()
     await funding.getByText('准备记录编号', {exact: false}).waitFor()

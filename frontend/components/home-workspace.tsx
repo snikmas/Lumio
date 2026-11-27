@@ -73,13 +73,13 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
     }).catch(() => {
       if (alive) setError(true)
     })
-    void api<SavedItem[]>('/saved').then(items => {
+    void Promise.all([api<SavedItem[]>('/saved'), api<unknown[]>('/saved/universities')]).then(([items, schools]) => {
       if (!alive) return
       if (items.some(item => savedOpportunity(item)?.kind === 'programme')) {
         retireHomeWelcome()
         setWelcomeRetired(true)
       }
-      setSavedCount(items.length)
+      setSavedCount(items.length + schools.length)
     }).catch(() => {if (alive) setSavedError(true)})
     return () => {alive = false}
   }, [attempt])

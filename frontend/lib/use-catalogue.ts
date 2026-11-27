@@ -113,15 +113,81 @@ export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, re
     }
   }, [load, refreshInterval, revisionKey])
 
-  function replace(update: (current: T | null) => T) {
+  const replace = useCallback((update: (current: T | null) => T) => {
     if (!active.current) return
     ++sequence.current
     setData(update)
     setError(false)
     setLoading(false)
-  }
+  }, [])
 
   return {data, loading, error, load, replace}
+}
+
+type SavedUniversity = {university_id: string; saved_at: string}
+type SchoolSaveAction = {id: string; save: boolean}
+const schoolSaveChanges = new Set<(id: string, item: SavedUniversity | null) => void>()
+const readSavedUniversities = () => api<SavedUniversity[]>('/saved/universities')
+
+function useSchoolSaves() {
+  const resource = useCatalogueRead(readSavedUniversities)
+  const {load, replace} = resource
+  const hasData = resource.data !== null
+  const inFlight = useRef(new Set<string>())
+  const [pending, setPending] = useState<ReadonlySet<string>>(new Set())
+  const [error, setError] = useState<SchoolSaveAction | null>(null)
+
+  useEffect(() => {
+    const onChange = (id: string, item: SavedUniversity | null) => {
+      if (!hasData) {
+        void load()
+        return
+      }
+      replace(current => {
+        const remaining = (current ?? []).filter(bookmark => bookmark.university_id !== id)
+        return item ? [...remaining, item] : remaining
+      })
+    }
+    schoolSaveChanges.add(onChange)
+    return () => {schoolSaveChanges.delete(onChange)}
+  }, [hasData, load, replace])
+
+  function isSaved(id: string) {
+    return Boolean(resource.data?.some(item => item.university_id === id))
+  }
+
+  async function update(action: SchoolSaveAction) {
+    const {id, save} = action
+    if (inFlight.current.has(id)) return false
+    inFlight.current.add(id)
+    setPending(new Set(inFlight.current))
+    setError(current => current?.id === id ? null : current)
+    try {
+      const path = `/saved/universities/${encodeURIComponent(id)}`
+      let item: SavedUniversity | null = null
+      if (save) item = await api<SavedUniversity>(path, {method: 'PUT'})
+      else await api(path, {method: 'DELETE'})
+      schoolSaveChanges.forEach(listener => listener(id, item))
+      return true
+    } catch {
+      setError(action)
+      return false
+    } finally {
+      inFlight.current.delete(id)
+      setPending(new Set(inFlight.current))
+    }
+  }
+
+  function toggle(id: string) {
+    if (!hasData || resource.error) return Promise.resolve(false)
+    return update({id, save: !isSaved(id)})
+  }
+
+  return {
+    resource, isSaved, toggle, error,
+    retry: () => error ? update(error) : Promise.resolve(false),
+    busy: (id: string) => pending.has(id) || !hasData || resource.error,
+  }
 }
 
 export function useCatalogue(workspace: Workspace) {
@@ -134,6 +200,7 @@ export function useCatalogue(workspace: Workspace) {
   }, [removals])
   const context = useCatalogueRead(readContext)
   const saved = useCatalogueRead(readSaved)
+  const schoolSaves = useSchoolSaves()
   const {load: loadSaved} = saved
   const receipt = workspace.chat?.messages.filter(message => message.role === 'tool' && message.name === 'catalogue_bookmark').at(-1)?.id
   const previousReceipt = useRef(receipt)
@@ -207,5 +274,5 @@ export function useCatalogue(workspace: Workspace) {
     return ok
   }
 
-  return {context, saved, blocked, actionsBlocked, bookmark, note, pendingUndos: removals, undoBookmark}
+  return {context, saved, schoolSaves, blocked, actionsBlocked, bookmark, note, pendingUndos: removals, undoBookmark}
 }

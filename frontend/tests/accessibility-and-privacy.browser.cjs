@@ -6,6 +6,7 @@ const os = require('node:os')
 const path = require('node:path')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
+const {campusProgrammeRow, universitySearch} = require('./explore-navigation.cjs')
 
 // Use tests/browser_profile_fixture.py with a fresh /tmp workspace and an
 // isolated Next frontend pointed at that API. The marker is checked before UI access.
@@ -601,11 +602,15 @@ test('failed library requests and saved drafts expose text status without relyin
 
 test('catalogue labels distinguish unknown funding from the selected comparison row', options, async () => fixturePage(async page => {
   await openPage(page, '探索')
-  const search = main(page).getByRole('textbox', {name: '搜索大学、项目、学科或资助'})
+  const search = universitySearch(page)
   await search.waitFor()
   await contrast(search, '::placeholder')
-  await button(main(page), '项目与资助').press('Enter')
-  const row = main(page).getByRole('article').filter({hasText: '资助情况待核实'}).first()
+  const catalogue = await page.request.get(origin + '/api/catalogue?limit=100')
+  assert.ok(catalogue.ok())
+  const item = (await catalogue.json()).data.entries.find(entry =>
+    entry.kind === 'programme' && entry.university_id && entry.catalogue?.funding_state === 'unknown')
+  assert.ok(item, 'Expected a sourced programme with unknown funding in this fixture')
+  const row = await campusProgrammeRow(page, item.name, {item})
   const funding = row.getByText('资助情况待核实', {exact: true})
   await funding.waitFor()
   await contrast(funding)

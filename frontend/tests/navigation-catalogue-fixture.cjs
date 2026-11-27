@@ -151,6 +151,43 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
     return {opportunity_id: item.opportunity_id, snapshot: item, current: item, note: '', revision: 1, status: 'saved', stale: false}
   }
 
+  function explore(params) {
+    const country = params.get('country')
+    const matches = (...parts) => parts.filter(Boolean).join(' ').toLowerCase().includes((params.get('query') || '').toLowerCase())
+    const universityId = params.get('university_id')
+    const programmeOffset = Number(params.get('programme_offset') || 0)
+    const schools = universities.filter(u => (!country || u.country === country) && (!universityId || u.university_id === universityId))
+    const items = []
+    if (params.get('tab') === 'scholarships') {
+      for (const school of schools) {
+        const directory = scholarshipDirectories[school.university_id]
+        const sourced = (directory?.awards || []).map(row => ({...row, opportunity_id: null}))
+        const curated = entries.filter(e => e.kind === 'scholarship' && e.university_id === school.university_id)
+          .map(e => ({title: e.name, url: e.target.candidate_url, source_url: e.target.candidate_url, opportunity_id: e.opportunity_id}))
+        for (const item of [...sourced, ...curated].filter(row => matches(row.title))) {
+          items.push({...item, id: item.opportunity_id || createHash('sha256').update(school.university_id + item.title).digest('hex'),
+            university_name: school.name, university_id: school.university_id, country: school.country, checked_on: directory?.checked_on})
+        }
+      }
+    } else {
+      for (const school of schools) {
+        const directory = programmeDirectories[school.university_id]
+        const sourced = (directory?.programmes || []).map(row => ({...row, levels: [row.level, ...(row.additional_levels || [])],
+          source_url: directory.sources.find(s => s.key === row.source_key)?.url}))
+        const curated = entries.filter(e => e.kind === 'programme' && e.university_id === school.university_id)
+          .map(e => ({name: e.name, levels: [e.target.qualification], url: e.target.candidate_url, subject: e.catalogue.subject, opportunity_id: e.opportunity_id}))
+        const programmes = [...curated, ...sourced].filter(row => matches(school.name, school.name_zh, row.name) &&
+          (!params.get('degree') || row.levels.includes(params.get('degree'))) && (!params.get('subject') || row.subject === params.get('subject')))
+        if (programmes.length) items.push({university: {...school, programme_directory_count: directory?.programmes.length ?? null,
+          scholarship_directory_count: scholarshipDirectories[school.university_id]?.awards.length ?? null},
+          matching_programme_count: programmes.length, matching_programme_offset: programmeOffset,
+          matching_programmes: programmes.slice(programmeOffset, programmeOffset + 20)})
+      }
+    }
+    const offset = Number(params.get('offset') || 0), limit = Number(params.get('limit') || 25)
+    return {items: items.slice(offset, offset + limit), total: items.length, offset, limit, facets: {degrees: ['master'], subjects: ['Engineering']}}
+  }
+
   async function handle(route) {
     const request = route.request()
     const {pathname, searchParams} = new URL(request.url())
@@ -167,6 +204,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (path === '/settings/ai') return ok({version: 1, route: fixtureRoute, scope: 'new_chats_only', choices: []})
       if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
         settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
+      if (path === '/catalogue/explore') return ok(explore(searchParams))
       if (path === '/catalogue') return ok(catalogue)
       if (path === '/catalogue/universities') return ok(universities.map(item => ({...item,
         scholarship_directory_count: scholarshipDirectories[item.university_id]?.awards.length ?? null,

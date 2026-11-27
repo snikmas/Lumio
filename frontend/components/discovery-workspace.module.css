@@ -910,3 +910,135 @@
   margin-block: 12px;
   background: var(--card);
 }
+
+.exploreControls {
+  --explore-overlay-left: 0px;
+  --explore-overlay-right: 0px;
+  display: grid;
+  gap: .75rem;
+  margin-block: .75rem 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 856px) {
+  .exploreControls {
+    --explore-overlay-left: calc(var(--sidebar-width, 224px) + 48px);
+  }
+}
+
+:global(.assistant-docked) .exploreControls {
+  --explore-overlay-right: var(--assistant-width, 0px);
+}
+
+.explorePage h1[data-catalogue-title] {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.exploreTabs,
+.exploreToolbarRow,
+.exploreChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+.exploreTabs {
+  border-bottom: 1px solid var(--border, #d7ded9);
+}
+
+.exploreTabs button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: .6rem .75rem;
+  cursor: pointer;
+}
+
+.exploreTabs button[aria-selected='true'] {
+  font-weight: 700;
+  border-bottom-color: currentColor;
+}
+
+.exploreToolbarRow label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+}
+
+.exploreToolbarRow select,
+.exploreFilterDialog select {
+  max-width: 100%;
+  min-width: 0;
+  padding: .45rem;
+  border: 1px solid var(--border, #d7ded9);
+  border-radius: .35rem;
+}
+
+.exploreControls input {
+  min-width: 0;
+}
+
+.exploreFilterDialog {
+  inset-inline: var(--explore-overlay-left) var(--explore-overlay-right);
+  width: min(26rem, calc(100% - var(--explore-overlay-left) - var(--explore-overlay-right) - 2rem));
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1.1rem;
+  color: inherit;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #d7ded9);
+  border-radius: .8rem;
+}
+
+.exploreFilterDialog::backdrop {
+  background: rgb(20 32 29 / .15);
+}
+
+.exploreFilterDialog form,
+.exploreFilterDialog label,
+.exploreAwards {
+  display: grid;
+  gap: .75rem;
+}
+
+.exploreFilterDialog h2 {
+  margin: 0 auto 0 0;
+  font-size: 1.1rem;
+}
+
+.exploreMatches {
+  margin-block: 1.25rem;
+}
+
+.exploreMatches ul {
+  padding-inline-start: 1.25rem;
+}
+
+.exploreControls :global(.search-box) {
+  min-width: 0;
+}
+
+.exploreControls :global(.search-box) button {
+  flex-shrink: 0;
+}
+
+.exploreListing {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border: 1px solid var(--input, #d7ded9);
+  border-radius: .65rem;
+  background: var(--surface, #fff);
+}
+
+.exploreListing h2 {
+  margin: 0 0 .4rem;
+  font-size: 1.15rem;
+}

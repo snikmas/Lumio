@@ -24,6 +24,8 @@ import {FundingPreparationPanel} from './funding-preparation-panel'
 import {ResearchJobsPanel} from './research-jobs'
 import {UniversityScholarshipDirectory} from './university-scholarship-directory'
 import {UniversityProgrammeDirectory} from './university-programme-directory'
+import {ExploreControls, exploreText} from './explore-controls'
+import type {ExploreProgramme, ExploreResponse, ExploreScholarship, ExploreUniversity} from '@/lib/explore-catalogue'
 import styles from './discovery-workspace.module.css'
 
 type Props = {
@@ -141,58 +143,172 @@ function useDiscovery(name: 'explore' | 'saved', workspace: Workspace, onBookmar
 export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener) {
   const model = useDiscovery('explore', workspace, onBookmarkChange)
   const {context, entries, universities, navigation} = model
-  const {view, location, body, openUniversity, back, clearFilters} = navigation
-  const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId)
+  const {view, location, body, openUniversity, openOpportunity, back, update} = navigation
+  const universityTab = view.tab === 'universities'
+  const query = universityTab ? view.query : view.scholarshipQuery
+  const filters = new URLSearchParams({tab: view.tab, offset: String(view.offset), limit: '25'})
+  if (query.trim()) filters.set('query', query.trim().slice(0, 200))
+  if (view.country) filters.set('country', view.country.slice(0, 100))
+  if (universityTab && ['bachelor', 'master', 'phd', 'other'].includes(view.degree)) filters.set('degree', view.degree)
+  if (universityTab && view.subject) filters.set('subject', view.subject.slice(0, 100))
+  const params = filters.toString()
+  const readResults = useCallback(async () => ({
+    params, result: await api<ExploreResponse>(`/catalogue/explore?${params}`),
+  }), [params])
+  const results = useCatalogueRead(readResults, {revisionKey: workspace.connection?.mode})
+  const page = results.data?.params === params ? results.data.result : null
+  const countries = Array.from(new Set([
+    ...universities.map(university => university.country).filter(Boolean),
+    ...(results.data?.result.facets.countries ?? []),
+  ]))
+  const universityMatches = page?.items.filter(item => 'university' in item) ?? []
+  const scholarshipMatches = page?.items.filter(item => 'title' in item) ?? []
+  const campusMatch = universityMatches.find(item => item.university?.university_id === view.selectedUniversityId)
+  const matchingPageParams = new URLSearchParams(params)
+  matchingPageParams.set('offset', '0')
+  matchingPageParams.set('limit', '1')
+  if (view.selectedUniversityId) matchingPageParams.set('university_id', view.selectedUniversityId)
+  matchingPageParams.set('programme_offset', String(view.programmeOffset))
+  const matchingPageKey = view.selectedUniversityId && view.programmeOffset ? matchingPageParams.toString() : ''
+  const readMatchingPage = useCallback(async () => matchingPageKey ? {
+    key: matchingPageKey, result: await api<ExploreResponse>(`/catalogue/explore?${matchingPageKey}`),
+  } : null, [matchingPageKey])
+  const matchingResource = useCatalogueRead(readMatchingPage)
+  const matchingPage = matchingResource.data?.key === matchingPageKey
+    ? matchingResource.data.result.items.find(item => 'university' in item) : null
+  const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId) ?? campusMatch?.university
   const selected = view.selected && (entries.find(item => item.opportunity_id === view.selected) ?? model.savedItem(view.selected)?.snapshot)
-  const shown = filterOpportunities(entries, entries, universities, view, workspace.connection?.academic_names)
-  const knownUniversities = universities.filter(university => shown.some(item => item.university_id === university.university_id))
-  const indexedUniversities = new Set(knownUniversities.map(university => university.university_id))
-  const ungrouped = shown.filter(item => !indexedUniversities.has(item.university_id ?? ''))
-  const narrowed = filterKeys.some(key => Boolean(view[key]))
-  const grid = view.group && universities.length > 0
-  const campusPage = currentUniversity && location === 'university'
+  const matchedProgramme = (view.programmeOffset ? matchingPage : campusMatch)?.matching_programmes.find(
+    programme => programme.opportunity_id === view.selected,
+  )
+  const directoryAward = scholarshipMatches.find(item => `directory-award-${item.id}` === view.selected)
+  const listVisible = location === 'list'
+  const resultLabel = universityTab ? exploreText('University results', '大学搜索结果') : exploreText('Scholarship results', '奖学金搜索结果')
 
+  function goToPage(offset: number) {
+    update({offset, scrollY: 0})
+    document.getElementById('explore-tab-panel')?.focus()
+  }
+
+  function hasOpportunity(id?: string | null) {
+    return Boolean(id && entries.some(item => item.opportunity_id === id))
+  }
+
+  const showMatches = Boolean(query.trim() || view.degree || view.subject)
   return <div className={`page-content discovery-content ${styles.explorePage}`}>
-    {!campusPage && !selected && <Heading title={t("大学与资助")} description={t("按目的地、学位与资助查找项目，了解官方要求。")}/>}
     <ReadStatus resource={context} label={t("大学目录")}/>
     {model.saved.error && <ReadStatus resource={model.saved} label={t("收藏")}/>}
     <MutationStatus model={model}/>
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
-    {context.data && <div ref={body} tabIndex={-1} className="catalogue-results" aria-label={t("探索内容")}>
+    <div ref={body} tabIndex={-1} className="catalogue-results" aria-label={t("探索内容")}>
+      <div hidden={!listVisible}>
+        <h1 data-catalogue-title tabIndex={-1}>{exploreText('Explore', '探索')}</h1>
+        <ExploreControls view={view} update={update} countries={countries}
+          facets={page?.facets ?? (universityTab && results.data?.params.startsWith('tab=universities&') ? results.data.result.facets : undefined)}/>
+        <div role="tabpanel" tabIndex={-1} id="explore-tab-panel" aria-labelledby={`explore-tab-${view.tab}`}>
+          {listVisible && <Comparison model={model}/>}
+          {results.error && <div role="alert" className="connection-notice">
+            <p>{exploreText('Could not load the search results.', '无法加载搜索结果。')}</p>
+            <button type="button" className="outline-button" onClick={() => void results.load()}>{t("重试")}</button>
+          </div>}
+          {!page && !results.error && <p role="status">{exploreText('Searching the catalogue…', '正在搜索目录…')}</p>}
+          {page && <>
+            <p className={styles.resultCount} role="status">{resultLabel} · {page.total}</p>
+            {page.total === 0 && <p className="empty-state">{exploreText('No results match your search.', '没有符合搜索条件的结果。')}</p>}
+            {universityTab ? <div className="university-grid">
+              {universityMatches.map(match => match.university ?
+                <UniversityCard key={match.university.university_id} university={match.university} programmeCount={match.matching_programme_count} onOpen={openUniversity}/>
+                : match.matching_programmes.map(programme => <article className={styles.exploreListing}
+                  key={programme.opportunity_id ?? programme.url ?? programme.name}>
+                  <p className="opportunity-kind">{exploreText('Joint programme', '联合项目')}</p>
+                  <ExploreProgrammeLink programme={programme} hasOpportunity={hasOpportunity} openOpportunity={openOpportunity}/>
+                </article>))}
+            </div> : <div className={styles.exploreAwards}>
+              {scholarshipMatches.map(item => {
+                const id = hasOpportunity(item.opportunity_id) ? item.opportunity_id! : `directory-award-${item.id}`
+                return <article className={styles.exploreListing} key={item.id}>
+                  <h2><button type="button" id={`explore-award-${item.id}`} className={styles.titleButton}
+                    onClick={event => openOpportunity(id, event.currentTarget)}><AcademicName value={item.title}/></button></h2>
+                  <AwardDestination item={item}/>
+                </article>
+              })}
+            </div>}
+            {page.total > page.limit && <div className={styles.exploreToolbarRow}>
+              <button type="button" className="outline-button" disabled={!view.offset}
+                onClick={() => goToPage(Math.max(0, view.offset - page.limit))}>{exploreText('Previous results', '上一页结果')}</button>
+              <button type="button" className="outline-button" disabled={view.offset + page.limit >= page.total}
+                onClick={() => goToPage(view.offset + page.limit)}>{exploreText('Next results', '下一页结果')}</button>
+            </div>}
+          </>}
+        </div>
+      </div>
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : currentUniversity ? t("返回大学") : t("返回列表")}</BackButton>
-        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} renderDeadlineWatch={renderDeadlineWatch}/>
-      </> : campusPage ? <div className={styles.campusPage}>
+        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} renderDeadlineWatch={renderDeadlineWatch} applicantScope={matchedProgramme?.applicant_scope}/>
+      </> : directoryAward ? <>
+        <BackButton onClick={back}>{t("返回列表")}</BackButton>
+        <DirectoryAwardDetail item={directoryAward}/>
+      </> : currentUniversity && location === 'university' ? <div className={styles.campusPage}>
         <BackButton onClick={back}>{t("返回大学列表")}</BackButton>
-        <UniversityDetail university={currentUniversity} model={model}/>
-      </div> : location === 'list' ? <>
-        <CatalogueFiltersPanel model={model} entries={entries}/>
-        <p className="section-description">{t("筛选精选项目与资助。打开大学可搜索本校的专业与奖学金目录。")}</p>
-        <details className="manual-research"><summary>{t("已有官方项目链接？手动准备")}</summary><PreparationPanel workspace={workspace} openApplication={onPrepare}/></details>
-        <div className="catalogue-view-switch" role="group" aria-label={t("目录视图")}>
-          <button aria-pressed={view.group} onClick={() => navigation.update({group: true})}>{t("大学卡片")}</button>
-          <button aria-pressed={!view.group} onClick={() => navigation.update({group: false})}>{t("项目与资助")}</button>
-        </div>
-        <Comparison model={model}/>
-        <div className={styles.resultsSummary}>
-          <p className={styles.resultCount} aria-live="polite">{grid
-            ? t("{0} 所匹配大学 · {1} 个精选项目匹配 · {2} 项资助匹配", knownUniversities.length, shown.filter(item => item.kind === 'programme').length, shown.filter(item => item.kind === 'scholarship').length)
-            : t("{0} 个匹配条目（精选项目与资助）", shown.length)}</p>
-          <CoverageNote model={model}/>
-        </div>
-        {shown.length === 0 ? entries.length > 0 ? <Empty title={t("已覆盖目录中没有匹配结果")} action={t("清除筛选")} onAction={clearFilters}>{t("可以减少筛选条件，或查看大学官方目录了解更多项目。")}</Empty>
-          : <p className="empty-state">{t("目录中还没有可浏览的项目与资助。")}</p>
-          : grid ? <>
-            <div className="university-grid">{knownUniversities.map(university => <UniversityCard key={university.university_id} university={university} programmeCount={shown.filter(item => item.university_id === university.university_id && item.kind === 'programme').length} onOpen={openUniversity}/>)}</div>
-            {narrowed && <section aria-label={t("匹配项目与资助")}><h2 className="section-title">{t("匹配的精选项目与资助")}</h2><OpportunityList items={shown} model={model}/></section>}
-            {!narrowed && ungrouped.length > 0 && <section className="independent-awards"><h2 className="section-title">{t("联合项目与独立资助")}</h2><OpportunityList items={ungrouped} model={model}/></section>}
-          </> : <OpportunityList items={shown} model={model}/>}
-      </> : <><UnavailableSelection model={model}/>
-        {view.selected === cdeAwardId && <FundingPreparationPanel
-          opportunityId={view.selected} workspace={workspace} openDetails/>}
-      </>}
-    </div>}
+        <UniversityDetail university={currentUniversity} model={model} matching={showMatches && campusMatch ? {
+          listing: view.programmeOffset ? matchingPage ?? null : campusMatch,
+          count: campusMatch.matching_programme_count,
+          pageSize: campusMatch.matching_programmes.length,
+          offset: view.programmeOffset,
+          error: Boolean(view.programmeOffset && matchingResource.error),
+          paginate: programmeOffset => {
+            update({programmeOffset})
+            document.getElementById('explore-matching-programmes')?.focus()
+          },
+          retry: matchingResource.load,
+        } : undefined}/>
+      </div> : !listVisible && (context.loading || (!page && !results.error && view.selected?.startsWith('directory-award-')))
+        ? <p role="status">{exploreText('Loading details…', '正在读取详情…')}</p>
+        : !listVisible && <UnavailableSelection model={model}/>}
+    </div>
   </div>
+}
+
+function AwardDestination({item}: {item: ExploreScholarship}) {
+  if (!item.university_name && !item.country) return null
+  return <p>{item.university_name && <AcademicName value={item.university_name}/>}
+    {item.university_name && item.country && ' · '}{item.country && countryLabel(item.country)}</p>
+}
+
+function DirectoryAwardDetail({item}: {item: ExploreScholarship}) {
+  const source = item.url || item.source_url
+  return <article className="opportunity-detail">
+    <h1 data-catalogue-title tabIndex={-1}><AcademicName value={item.title}/></h1>
+    <AwardDestination item={item}/>
+    {item.applicant_scope === 'domestic_only' && <p>{t('仅限本地申请者')}</p>}
+    {item.applicant_scope === 'uk_home_fee_status' && <p>{t('仅限符合英国本地学费标准的申请者')}</p>}
+    {item.closes_on && <p>{exploreText('Recorded closing date', '记录的截止日期')} · {item.closes_on}</p>}
+    {item.not_expected_for_new_entrants_in && <p>{exploreText('Not expected for new entrants in', '预计不面向该批次新生')} {item.not_expected_for_new_entrants_in}</p>}
+    {item.checked_on && <p>{t("核对日期")} {checkDate(item.checked_on)}</p>}
+    <p>{exploreText('Check the official listing for eligibility and current availability.', '请查看官方目录，确认资格与当前开放情况。')}</p>
+    {source && <a href={source} target="_blank" rel="noreferrer">{exploreText('Official scholarship source', '官方奖学金来源')} <ExternalLink aria-hidden size={15}/></a>}
+  </article>
+}
+
+function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity}: {
+  programme: ExploreProgramme
+  hasOpportunity: (id?: string | null) => boolean
+  openOpportunity: (id: string, target: HTMLElement) => void
+}) {
+  const {opportunity_id: id, name} = programme
+  const source = programme.url || programme.source_url
+  const scope = programmeRestriction(programme.applicant_scope)
+  const link = id && hasOpportunity(id) ? <button type="button" className={styles.titleButton} id={`explore-programme-${id}`}
+    onClick={event => openOpportunity(id, event.currentTarget)}><AcademicName value={name}/></button>
+    : source ? <a href={source} target="_blank" rel="noreferrer"><AcademicName value={name}/> <ExternalLink aria-hidden size={15}/></a>
+      : <AcademicName value={name}/>
+  return <>{link}{scope && <p><strong>{scope}</strong></p>}</>
+}
+
+function programmeRestriction(scope?: string | null) {
+  if (scope === 'domestic_only') return t('仅限本地申请者')
+  if (scope === 'not_listed_for_international') return t('官网未列为国际生可申请项目')
+  return null
 }
 
 export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener & {
@@ -304,14 +420,6 @@ function UnavailableSelection({model}: {model: DiscoveryModel}) {
   </>
 }
 
-function CoverageNote({model}: {model: DiscoveryModel}) {
-  return <details className={`coverage-note ${styles.coverage}`}>
-    <summary>{t("精选项目与资助的收录范围")}</summary>
-    <p>{model.catalogue?.coverage}</p>
-    <p>{t("目前收录部分项目与资助。准备前请核对最新官方信息。")}</p>
-  </details>
-}
-
 const narrowFilters = '(max-width: 640px)'
 function subscribeFilterWidth(listener: () => void) {
   const media = window.matchMedia(narrowFilters)
@@ -382,7 +490,7 @@ function UniversityCard({university, programmeCount, onOpen}: {university: Unive
         <h2>{(currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))}</h2>
         <div className="university-card-counts">
           {Boolean(university.programme_directory_count) && <span>{t("{0} 条项目目录记录", university.programme_directory_count)}</span>}
-          <span>{t("{0} 个精选项目匹配", programmeCount)}</span>
+          <span>{exploreText(`${programmeCount} matching ${programmeCount === 1 ? "programme" : "programmes"}`, `${programmeCount} 个项目匹配`)}</span>
           {university.scholarship_directory_count != null
             ? <span>{t("{0} 条奖学金目录记录", university.scholarship_directory_count)}</span>
             : <span>{t("{0} 项精选资助", university.award_count)}</span>}
@@ -396,7 +504,17 @@ function UniversityCard({university, programmeCount, onOpen}: {university: Unive
   </article>
 }
 
-function UniversityDetail({university, model}: {university: UniversityResources; model: DiscoveryModel}) {
+type MatchingProgrammes = {
+  listing: ExploreUniversity | null
+  count: number
+  pageSize: number
+  offset: number
+  error: boolean
+  paginate: (offset: number) => void
+  retry: () => Promise<void>
+}
+
+function UniversityDetail({university, model, matching}: {university: UniversityResources; model: DiscoveryModel; matching?: MatchingProgrammes}) {
   const items = model.entries.filter(item => item.university_id === university.university_id)
   const programmes = items.filter(item => item.kind === 'programme')
   const awards = items.filter(item => item.kind === 'scholarship')
@@ -430,6 +548,24 @@ function UniversityDetail({university, model}: {university: UniversityResources;
         </details>
       </div>
     </section>
+    {matching && matching.count > 0 && <section className={styles.exploreMatches} aria-labelledby="explore-matching-programmes">
+      <h2 id="explore-matching-programmes" tabIndex={-1}>{exploreText('Matching programmes', '匹配项目')}</h2>
+      {matching.error ? <div className="connection-notice" role="alert">
+        <p>{exploreText('Could not load matching programmes.', '无法加载匹配项目。')}</p>
+        <button type="button" className="outline-button" onClick={() => void matching.retry()}>{t("重试")}</button>
+      </div> : matching.listing ? <ul>{matching.listing.matching_programmes.map(programme =>
+        <li key={programme.opportunity_id ?? JSON.stringify([programme.source_key, programme.url, programme.name, programme.levels])}>
+          <ExploreProgrammeLink programme={programme} hasOpportunity={id => model.entries.some(item => item.opportunity_id === id)}
+            openOpportunity={model.navigation.openOpportunity}/>
+        </li>)}</ul> : <p role="status">{exploreText('Loading matching programmes…', '正在读取匹配项目…')}</p>}
+      {matching.pageSize < matching.count && <div className={styles.exploreToolbarRow}>
+        <button type="button" className="outline-button" disabled={!matching.offset}
+          onClick={() => matching.paginate(Math.max(0, matching.offset - matching.pageSize))}>{exploreText('Previous programmes', '上一页项目')}</button>
+        <button type="button" className="outline-button" disabled={matching.offset + matching.pageSize >= matching.count}
+          onClick={() => matching.paginate(matching.offset + matching.pageSize)}>{exploreText('Next programmes', '下一页项目')}</button>
+      </div>}
+    </section>}
+
     <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id}/>
     <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id}/>
     <div className={styles.campusSections}>
@@ -603,7 +739,7 @@ function tuitionGap(fee: CatalogueFee, budget: Budget) {
     : t("预算高于学费 {0}（资助前，未计其他费用）。", amount)
 }
 
-function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted, renderDeadlineWatch}: Props & {item: Opportunity; model: DiscoveryModel; shortlisted?: boolean}) {
+function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted, renderDeadlineWatch, applicantScope}: Props & {item: Opportunity; model: DiscoveryModel; shortlisted?: boolean; applicantScope?: string | null}) {
   const saved = model.savedItem(item.opportunity_id)
   const capability = model.capability(item)
   const preparing = model.navigation.view.preparing === item.opportunity_id
@@ -651,6 +787,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted,
         <div className={styles.recordIntro}>
           <p className="opportunity-kind">{kindLabel(item)}{item.mode === 'fixture' && t(" · 离线样例")}</p>
           <h1 tabIndex={-1} data-catalogue-title><AcademicName value={item.name}/></h1>
+          {applicantScope && <p><strong>{programmeRestriction(applicantScope)}</strong></p>}
           {shortlisted && !saved && <p className="section-description">{t("尚未收藏")}</p>}
           <p><AcademicName value={item.target.institution || item.catalogue.provider_name || t(unknown)}/></p>
           <OriginalAcademicNames values={[item.name, item.target.institution]}/>

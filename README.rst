@@ -50,7 +50,7 @@ Explore and save maintained Manchester records
 Prepare a synthetic Manchester BSc application
 -----------------------------------------------
 
-1. Return to **探索** and open **已有官方项目链接？手动准备**. Choose
+1. Open **申请** and choose **已有官方项目链接？手动准备**. Choose
    **创建准备对话** if the panel asks you to create one.
 2. Paste the following URL into **官方项目链接**. In fixture mode this acts
    as the key for a shipped synthetic programme. The worker reads local evidence.

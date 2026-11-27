@@ -33,7 +33,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
   function openUniversity(id: string, target: HTMLElement) {
     linkedAwardOrigin.current = null
     restoredProgramme.current = null
-    update({...rememberPosition(target), selectedUniversityId: id, selected: null, preparing: null})
+    update({...rememberPosition(target), selectedUniversityId: id, programmeOffset: 0, selected: null, preparing: null})
   }
 
   function openOpportunity(id: string, target?: HTMLElement, prepare = false) {
@@ -86,10 +86,12 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
       (location === 'list' ? list.current : location === 'university' ? university.current : null)
     pendingReturn.current = null
     if (location === 'list') list.current.y = view.scrollY
-    const opener = position?.returnId && document.getElementById(position.returnId)
+    const opener = position?.returnId ? document.getElementById(position.returnId) : null
 
     if (shouldFocus.current) {
-      const target = opener || body.current.querySelector<HTMLElement>('[data-catalogue-title]') || body.current
+      const title = Array.from(body.current.querySelectorAll<HTMLElement>('[data-catalogue-title]'))
+        .find(element => !element.closest('[hidden]'))
+      const target = opener && !opener.closest('[hidden]') ? opener : title || body.current
       target.focus({preventScroll: true})
       shouldFocus.current = false
     }

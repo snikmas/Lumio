@@ -1,4 +1,5 @@
 const {chinese} = require('./academic-labels.cjs')
+const {campusProgrammeRow} = require('./explore-navigation.cjs')
 const assert = require('node:assert/strict')
 const {test, before, after} = require('node:test')
 const {spawn} = require('node:child_process')
@@ -32,7 +33,7 @@ async function fixturePage(run) {
   try {
     assert.equal((await read(page, '/bootstrap')).mode, 'fixture')
     await page.goto(origin)
-    await page.getByRole('button', {name:'探索',exact:true}).click()
+    await page.getByRole('button', {name:'申请',exact:true}).click()
     await page.locator('.manual-research > summary').click()
     await page.getByRole('button', {name:'创建准备对话',exact:true}).click()
     await page.locator('input[type=url]').fill(programme)
@@ -403,9 +404,9 @@ test('JOB-01/02 Saved opens the enqueue receipt immediately and assistant opens 
     return route.fallback()
   })
   try {
-    await page.getByRole('button', {name:'项目与资助',exact:true}).click()
-    await page.getByRole('textbox', {name:'搜索大学、项目、学科或资助'}).fill(name)
-    await page.locator('.opportunity-row').filter({hasText:name}).getByRole('button', {name:'查看详情',exact:true}).click()
+    await page.getByRole('navigation', {name:'主导航'}).getByRole('button', {name:'探索',exact:true}).click()
+    const programme = await campusProgrammeRow(page, name, {item:entry})
+    await programme.getByRole('button', {name:'查看详情',exact:true}).click()
     await page.getByRole('button', {name:'收藏这个条目',exact:true}).click()
     await page.getByRole('button', {name:'取消收藏',exact:true}).waitFor()
     await page.getByRole('button', {name:'收藏',exact:true}).click()
@@ -477,7 +478,7 @@ async function enqueueAfterWorkerRefresh(page, job, readyAction) {
   // The browser's normal poll must sync both the retained job and its active chat before setup writes again.
   await result.getByRole('button', {name:readyAction,exact:true}).and(page.locator('button:enabled')).waitFor()
   assert.equal(await page.getByRole('combobox', {name:'当前对话的研究',exact:true}).inputValue(), job.job_id)
-  assert.equal(await page.locator('.manual-research').getByRole('combobox').inputValue(), job.workflow_id)
+  assert.equal(await page.locator('.preparation-panel').getByRole('combobox').inputValue(), job.workflow_id)
   const refreshed = await read(page, chatPath)
   assert.equal(refreshed.workflow_summary.workflow_id, job.workflow_id)
   assert.equal(refreshed.workflow_summary.workflow_revision, job.workflow_revision)

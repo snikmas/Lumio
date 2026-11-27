@@ -8,27 +8,68 @@ if(!origin||!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin))throw Error(
 let browser
 before(async()=>{browser=await chromium.launch({headless:true})})
 after(async()=>{await browser?.close()})
-async function run(fn){const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',error=>errors.push(error.message));try{const bootstrap=(await(await context.request.get(`${origin}/api/bootstrap`)).json()).data;assert.equal(bootstrap.mode,'fixture');await page.goto(origin);await page.getByText('离线样例',{exact:true}).waitFor();await fn(page);assert.deepEqual(errors,[])}finally{await context.close()}}
+async function run(fn){const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce',hasTouch:true}),page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',error=>errors.push(error.message));try{const bootstrap=(await(await context.request.get(`${origin}/api/bootstrap`)).json()).data;assert.equal(bootstrap.mode,'fixture');await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});await page.getByText('离线样例',{exact:true}).waitFor();await fn(page);assert.deepEqual(errors,[])}finally{await context.close()}}
 const nav=(page,name)=>page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name,exact:true}).click()
 async function read(page,path){return page.evaluate(async path=>(await(await fetch('/api'+path)).json()).data,path)}
 
-test('both Home maps navigate to real country-filtered university cards and details',{timeout:45000},async()=>run(async page=>{
+test('Explore map applies a country and preserves results through details and tab switches',{timeout:45000},async()=>run(async page=>{
  const journey=page.getByRole('region',{name:'申请旅程地图'})
  assert.equal(await journey.locator('.journey-stops button').count(),5)
- const map=page.getByRole('region',{name:'留学目的地地图'})
- await map.getByRole('button',{name:/北美，\d+ 所已收录大学/}).click()
+ assert.equal(await page.getByRole('region',{name:'留学目的地地图'}).count(),0)
  const universities=await read(page,'/catalogue/universities')
- const canadian=universities.filter(u=>u.country==='Canada')
- await map.getByRole('button',{name:new RegExp(`加拿大 ${canadian.length} 所大学`)}).click()
- await page.waitForFunction(()=>document.querySelector('.filter-grid select')?.value==='Canada')
- assert.equal(await page.getByRole('combobox',{name:'国家或地区',exact:true}).inputValue(),'Canada')
+ const canadian=universities.filter(university=>university.country==='Canada')
+ await page.getByRole('button',{name:'探索大学',exact:true}).click()
+ const mapTrigger=page.getByRole('button',{name:'地图',exact:true})
+ const country=page.getByRole('combobox',{name:'国家或地区',exact:true})
+ const map=page.getByRole('dialog',{name:'留学目的地地图'})
+ await country.locator('option[value="Canada"]').waitFor({state:'attached'})
+ const pickerNames=await country.locator('option[value]:not([value=""])').allTextContents()
+ const canada=map.getByRole('button',{name:'加拿大',exact:true})
+ await mapTrigger.click()
+ assert.deepEqual((await map.locator('button[aria-pressed]').allTextContents()).sort(), pickerNames.sort())
+ await canada.hover()
+ assert.equal(await canada.getAttribute('aria-pressed'),'false')
+ assert.equal(await map.locator('path[data-active=true]').count(),1)
+ await map.getByRole('button',{name:'关闭',exact:true}).focus()
+ await canada.focus()
+ assert.equal(await canada.getAttribute('aria-pressed'),'false')
+ assert.equal(await map.locator('path[data-active=true]').count(),1)
+ await canada.press('Enter')
+ await map.waitFor({state:'hidden'})
+ assert.equal(await country.inputValue(),'Canada')
+ await page.locator('.university-card').first().waitFor()
  assert.equal(await page.locator('.university-card').count(),canadian.length)
  const title=await page.locator('.university-card h2').first().textContent()
- await page.locator('.university-card-open').first().click()
+ await page.locator('.university-card-footer').first().click()
  await page.locator('.university-profile').getByRole('heading',{name:title,exact:true}).waitFor()
  await page.getByRole('button',{name:'返回大学列表',exact:true}).click()
- assert.equal(await page.getByRole('combobox',{name:'国家或地区',exact:true}).inputValue(),'Canada')
+ assert.equal(await country.inputValue(),'Canada')
+ await page.locator('.university-card').first().waitFor()
  assert.equal(await page.locator('.university-card').count(),canadian.length)
+
+ await page.getByRole('tab',{name:'奖学金',exact:true}).click()
+ await mapTrigger.click()
+ await map.getByRole('button',{name:'新加坡',exact:true}).tap()
+ await map.waitFor({state:'hidden'})
+ assert.equal(await country.inputValue(),'Singapore')
+ const awardStatus=page.getByRole('status').filter({hasText:/^奖学金搜索结果/})
+ const awardHeadings=page.getByRole('tabpanel').getByRole('heading',{level:2})
+ await awardStatus.waitFor()
+ const mapResults={count:await awardStatus.textContent(), titles:await awardHeadings.allTextContents()}
+ await country.selectOption('Canada')
+ await awardStatus.waitFor()
+ await country.selectOption('Singapore')
+ await awardStatus.waitFor()
+ assert.equal(await country.inputValue(),'Singapore')
+ assert.deepEqual({count:await awardStatus.textContent(), titles:await awardHeadings.allTextContents()},mapResults)
+ await mapTrigger.click()
+ await map.waitFor()
+ await page.keyboard.press('Escape')
+ await map.waitFor({state:'hidden'})
+ assert.equal(await country.inputValue(),'Singapore')
+ await mapTrigger.and(page.locator(':focus')).waitFor()
+ await page.getByRole('tab',{name:'大学',exact:true}).click()
+ assert.equal(await country.inputValue(),'Singapore')
 }))
 
 test('the maintained Manchester record matches its Chinese name in Explore',{timeout:45000},async()=>run(async page=>{
@@ -36,7 +77,7 @@ test('the maintained Manchester record matches its Chinese name in Explore',{tim
  const manchester=universities.find(university=>university.university_id==='63aeb941-3434-54bd-9add-4cd60040b76b')
  assert.equal(manchester?.name_zh,'曼彻斯特大学')
  await nav(page,'探索')
- await page.getByLabel('搜索大学、项目、学科或资助',{exact:true}).fill(manchester.name_zh)
+ await page.getByLabel('搜索大学或项目',{exact:true}).fill(manchester.name_zh)
  const cards=page.locator('.university-card')
  await cards.getByText(manchester.name_zh,{exact:true}).waitFor()
  assert.equal(await cards.count(),1)
@@ -55,12 +96,23 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
  const names=(await read(page,'/bootstrap')).academic_names
  const routes=catalogue.entries.filter(item=>dossierIds.includes(item.opportunity_id))
  assert.equal(routes.length,8)
- await nav(page,'探索');await page.getByRole('button',{name:'项目与资助',exact:true}).click()
+ const universities=await read(page,'/catalogue/universities')
+ await nav(page,'探索')
  for(const item of routes){
-   await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助',exact:true}).fill(item.name)
    const title=names[item.name] || item.name
-   const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:title,exact:true})})
-   await row.getByRole('button',{name:'查看详情',exact:true}).click()
+   const campus=universities.find(university=>university.university_id===item.university_id)
+   const scholarship=item.kind==='scholarship'
+   await page.getByRole('tab',{name:scholarship ? '奖学金' : '大学',exact:true}).click()
+   const query=page.getByLabel(scholarship ? '搜索奖学金' : '搜索大学或项目',{exact:true})
+   await query.fill(!scholarship && campus ? campus.name : item.name)
+   if(campus && !scholarship){
+     const card=page.locator('.university-card').filter({has:page.getByRole('heading',{name:campus.name_zh || campus.name,exact:true})})
+     await card.locator('.university-card-footer').click()
+     const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:title,exact:true})})
+     await row.getByRole('button',{name:'查看详情',exact:true}).click()
+   }else{
+     await page.getByRole('button',{name:title,exact:true}).click()
+   }
    const detail=page.locator('.opportunity-detail')
    await detail.getByRole('heading',{name:title,exact:true}).waitFor()
    assert.equal(await detail.locator('.sourced-deadlines article').count(),item.catalogue.deadlines.length)
@@ -72,7 +124,12 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
    }
    if(await detail.getByRole('button',{name:'收藏这个条目',exact:true}).count())await detail.getByRole('button',{name:'收藏这个条目',exact:true}).click()
    await detail.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
-   await page.getByRole('button',{name:'返回列表',exact:true}).click()
+   if(campus && !scholarship){
+     await page.getByRole('button',{name:'返回大学',exact:true}).click()
+     await page.getByRole('button',{name:'返回大学列表',exact:true}).click()
+   }else{
+     await page.getByRole('button',{name:'返回列表',exact:true}).click()
+   }
  }
  await page.reload();await nav(page,'收藏')
  const saved=await read(page,'/saved')
@@ -84,13 +141,32 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
 test('maps and cards fit narrow and docked layouts with keyboard navigation',{timeout:60000},async()=>run(async page=>{
  for(const width of [1440,1000,760,390]){
    await page.setViewportSize({width,height:1000})
-   await page.goto(origin);await page.getByRole('region',{name:'申请旅程地图'}).waitFor()
+   await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000})
+   await page.getByText('离线样例',{exact:true}).waitFor()
+   await page.getByRole('region',{name:'申请旅程地图'}).waitFor()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Home overflows at ${width}`)
    const explore=page.getByRole('button',{name:'探索大学',exact:true})
    await explore.focus();await explore.press('Enter');await page.locator('.university-card').first().waitFor()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Catalogue overflows at ${width}`)
    await page.getByRole('button',{name:'问小渡',exact:true}).click()
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Docked catalogue overflows at ${width}`)
-   await page.getByRole('button',{name:'收起 小渡 助手',exact:true}).click()
+   const closeCompanion=page.getByRole('button',{name:'收起 小渡 助手',exact:true})
+   const overlay=await page.locator('.assistant-backdrop').isVisible()
+   if(overlay)await closeCompanion.click()
+   await page.getByRole('button',{name:'地图',exact:true}).click()
+   const dialog=page.getByRole('dialog',{name:'留学目的地地图'})
+   await dialog.waitFor()
+   assert(await dialog.evaluate(element=>element.scrollWidth<=element.clientWidth+1),`Map overflows at ${width}`)
+   assert(await dialog.evaluate(element=>{
+     const map=element.getBoundingClientRect()
+     const main=element.closest('.main-area').getBoundingClientRect()
+     return map.left>=main.left-1 && map.right<=main.right+1
+   }),`Map leaves the Explore column at ${width}`)
+   const label=dialog.getByRole('button',{name:'新加坡',exact:true})
+   await label.focus()
+   assert.equal(await label.evaluate(button=>button===document.activeElement),true)
+   await page.keyboard.press('Escape')
+   await dialog.waitFor({state:'hidden'})
+   if(!overlay)await closeCompanion.click()
  }
 }))

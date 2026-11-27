@@ -1,68 +1,39 @@
 'use client'
 
-import {localizedLabels, t} from '../lib/language'
+import {t} from '../lib/language'
 import {intakeLabel} from '../lib/catalogue-display'
 import {OriginalAcademicNames, useAcademicLabel, useWorkflowLabel} from '@/lib/academic-names'
 import {useEffect, useState} from 'react'
 import {ArrowRight, Compass, FileCheck2, Files, GraduationCap, UserRound} from 'lucide-react'
 import {avatarSource, type AssistantAvatar} from '@/lib/assistant-avatars'
 import {api} from '@/lib/workspace-api'
-import type {UniversityResources} from '@/lib/catalogue-resource-links'
 import type {Workspace} from '@/lib/use-workspace'
 import {applicationStatusText, preparationStateText} from '@/lib/application-status-text'
 
 type DestinationPage = '探索' | '收藏' | '我的资料' | '文档'
-const regions = [
-  {id: 'europe', label: '欧洲', x: 51, y: 20, countries: ['United Kingdom','Ireland','Netherlands','Germany','Switzerland','Italy','Sweden','Finland']},
-  {id: 'america', label: '北美', x: 22, y: 25, countries: ['United States','Canada']},
-  {id: 'asia', label: '亚洲', x: 79, y: 35, countries: ['Hong Kong','Singapore','Japan']},
-  {id: 'oceania', label: '大洋洲', x: 84, y: 70, countries: ['Australia','New Zealand']},
-] as const
-
-export type HomeDestinationSelection = {regionId: typeof regions[number]['id']; country: string}
-export const initialHomeDestinationSelection: HomeDestinationSelection = {regionId: 'europe', country: ''}
-
-const countryNames: Record<string,string> = localizedLabels({
-  'United Kingdom':'英国', Ireland:'爱尔兰', Netherlands:'荷兰', Germany:'德国',
-  Switzerland:'瑞士', Italy:'意大利', Sweden:'瑞典', Finland:'芬兰', 'United States':'美国',
-  Canada:'加拿大', 'Hong Kong':'中国香港', Singapore:'新加坡', Japan:'日本', Australia:'澳大利亚',
-  'New Zealand':'新西兰',
-})
-
 const heroAvatars: Record<string,string> = {
   '/avatars/girl-02.png': '/avatars/girl-02-hero.webp',
   '/avatars/boy-01.png': '/avatars/boy-01-hero.webp',
 }
 
-export default function HomeWorkspace({workspace:w,avatar,destinationSelection,onDestinationSelectionChange,onNavigate,onCountry,onContinue,onOpenApplication,onOpenResearch}:{
+export default function HomeWorkspace({workspace:w,avatar,onNavigate,onContinue,onOpenApplication,onOpenResearch}:{
   workspace: Workspace
   avatar: AssistantAvatar
-  destinationSelection: HomeDestinationSelection
-  onDestinationSelectionChange: (selection:HomeDestinationSelection) => void
   onNavigate: (page:DestinationPage) => void
-  onCountry: (country:string) => void
   onContinue: (applicationId?:string) => void
   onOpenApplication: (tab:'records'|'plan', applicationId?:string) => void
   onOpenResearch?: (jobId:string) => void
 }) {
   const chineseName = useAcademicLabel()
   const workflowLabel = useWorkflowLabel()
-  const [universities,setUniversities] = useState<UniversityResources[]|null>(null)
   const [savedCount,setSavedCount] = useState<number|null>(null)
-  const [error,setError] = useState(false)
   const [savedError,setSavedError] = useState(false)
   const [attempt,setAttempt] = useState(0)
   const welcomeArt = avatarSource(avatar,'welcome')
 
   useEffect(() => {
     let alive = true
-    setError(false)
     setSavedError(false)
-    void api<UniversityResources[]>('/catalogue/universities').then(items => {
-      if (alive) setUniversities(items)
-    }).catch(() => {
-      if (alive) setError(true)
-    })
     void api<unknown[]>('/saved').then(items => {
       if (alive) setSavedCount(items.length)
     }).catch(() => {if (alive) setSavedError(true)})
@@ -78,20 +49,9 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
   const researchJob = w.researchChatCurrent ? w.research.jobs.find(job=>job.workflow_id === task?.workflow_id && job.allowed_actions.includes('show')) : undefined
   const unfinishedResearch = task && !task.result_application_id
   const recordsCaption = (count:number, empty:string, noun:string) => w.recordsReadError ? t("记录暂未读到") : !w.recordsLoaded ? t("正在读取记录…") : count ? `${count} ${noun}` : empty
-  const region = regions.find(item=>item.id === destinationSelection.regionId) ?? regions[0]
-
-  function openDestination(country: string) {
-    onDestinationSelectionChange({regionId:region.id, country})
-    onCountry(country)
-  }
-
-  const countryCounts = new Map<string,number>()
-  for (const university of universities ?? []) {
-    countryCounts.set(university.country, (countryCounts.get(university.country) ?? 0) + 1)
-  }
   const steps = [
     {title:t("找到方向"), detail:t("填写学位和入学季"), open:()=>onNavigate('我的资料'), icon:UserRound},
-    {title:t("探索与收藏"), detail:savedError ? t("收藏暂未读到") : savedCount === null ? t("正在读取收藏…") : savedCount ? t("{0} 个已收藏条目", savedCount) : t("收藏想申请的项目"), open:()=>openDestination(''), icon:Compass},
+    {title:t("探索与收藏"), detail:savedError ? t("收藏暂未读到") : savedCount === null ? t("正在读取收藏…") : savedCount ? t("{0} 个已收藏条目", savedCount) : t("收藏想申请的项目"), open:()=>onNavigate('探索'), icon:Compass},
     {title:t("建立申请"), detail:recordsCaption(w.applications.length,t("核对项目与入学季"),t("份已保存申请")), open:()=>onOpenApplication('records'), icon:GraduationCap},
     {title:t("整理材料"), detail:recordsCaption(w.documents.length,t("上传成绩单等原件"),t("份本地原件")), open:()=>onNavigate('文档'), icon:Files},
     {title:t("核对下一步"), detail:t("查看还缺哪些材料"), open:()=>onOpenApplication('plan',applicationId), icon:FileCheck2},
@@ -117,7 +77,7 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
         <div className="home-hero-copy">
           <h1>{t("想去哪所大学？")}</h1>
           <p>{t("逛逛校园，看看各校有哪些专业，再去官网核对入学要求。")}</p>
-          <button className="primary-button" onClick={()=>openDestination('')}>{t("探索大学")} <ArrowRight size={18}/></button>
+          <button className="primary-button" onClick={()=>onNavigate('探索')}>{t("探索大学")} <ArrowRight size={18}/></button>
         </div>
         <div className="home-hero-artwork" aria-hidden="true">
           <img src="/illustrations/campus-autumn-background.webp" width={1440} height={480} alt="" className="home-campus-art"/>
@@ -125,7 +85,7 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
         </div>
       </section>
 
-      <div className="home-maps">
+      <div className="home-journey">
         <section className="journey-section" aria-label={t("申请旅程地图")}>
           <div className="home-section-heading">
             <div><h2>{t("申请旅程")}</h2></div>
@@ -140,47 +100,6 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
             </li>)}</ol>
           </div>
           {savedError && <p role="alert">{t("暂时无法读取收藏数量。")}<button className="text-action" onClick={()=>setAttempt(value=>value+1)}>{t("重新读取收藏")}</button></p>}
-        </section>
-
-        <section className="destination-section" aria-label={t("留学目的地地图")}>
-          <div className="home-section-heading">
-            <div><h2>{t("按目的地探索")}</h2><p aria-live="polite">{error ? t("目录暂时未读到，请重新读取。") :
-              universities ? t("收录 {0} 所大学，覆盖 {1} 个国家与地区。", universities.length, countryCounts.size) : t("正在读取已覆盖目的地")}</p></div>
-            <button className="text-action" onClick={()=>openDestination('')}>{t("浏览全部")} <ArrowRight size={16}/></button>
-          </div>
-          {error && <button className="outline-button" onClick={()=>setAttempt(value=>value+1)}>{t("重新读取目的地")}</button>}
-          <div className="destination-layout">
-            <div className="destination-map">
-              <div className="destination-map-window">
-                <img src="/illustrations/world-land.svg" width={1000} height={500} alt={t("世界陆地示意图")}/>
-                <div className="destination-regions" role="group" aria-label={t("地区")}>
-                  {regions.map(item=>{
-                    const count = item.countries.reduce((sum,country)=>sum + (countryCounts.get(country) ?? 0), 0)
-                    return <button key={item.id} className="map-region" style={{left:`${item.x}%`,top:`${item.y}%`}} onClick={()=>onDestinationSelectionChange({...destinationSelection, regionId:item.id})} aria-pressed={region.id === item.id} aria-label={`${t(item.label)}，${error ? t("大学数量暂不可用") : universities === null ? t("正在读取大学数量") : t("{0} 所已收录大学", count)}`}>
-                      <strong>{t(item.label)}</strong><small>{error ? t("待读取") : universities === null ? t("读取中") : count}</small>
-                    </button>
-                  })}
-                </div>
-              </div>
-              <small className="destination-map-note">{t("区域示意")}</small>
-            </div>
-            <div className="destination-countries">
-              <div className="destination-country-heading">
-                <img className="destination-guide" src={avatarSource(avatar,'portrait')} width={44} height={44} alt=""/>
-                <div><h3 aria-live="polite">{t(region.label)}</h3><p>{t("选一个目的地，查看当地大学。")}</p></div>
-              </div>
-              <div className="destination-lists">{regions.map(item =>
-                <div key={item.id} className="destination-country-grid" inert={item.id !== region.id} aria-hidden={item.id !== region.id}>
-                  {item.countries.map(country=>{
-                    const count = countryCounts.get(country) ?? 0
-                    return <button key={country} disabled={error || universities === null || !count} aria-current={destinationSelection.country === country ? 'true' : undefined} onClick={()=>openDestination(country)}>
-                      <span>{countryNames[country] || country}</span><small>{error ? t("数量暂不可用") : universities === null ? t("读取中") : t("{0} 所大学", count)}</small>
-                    </button>
-                  })}
-                </div>
-              )}</div>
-            </div>
-          </div>
         </section>
       </div>
     </div>

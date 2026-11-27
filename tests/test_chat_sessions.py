@@ -461,7 +461,7 @@ def test_offline_first_time_planning_question_offers_local_next_steps(tmp_path):
     reply = view["messages"][-1]["data"]["content"]
     assert reply != greeting
     assert "离线体验暂时无法回答" in reply
-    assert "项目与资助" in reply
+    assert "打开「大学」" in reply
     assert "按目标学位和学科筛选本地项目" in reply
     assert service.applications.list() == []
 

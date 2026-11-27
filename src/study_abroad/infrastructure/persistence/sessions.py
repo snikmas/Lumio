@@ -43,9 +43,9 @@ class SessionStore:
             with closing(sqlite3.connect(self.database, timeout=5)) as connection, connection:
                 connection.row_factory = sqlite3.Row
                 version = connection.execute("PRAGMA user_version").fetchone()[0]
-                if version not in (0, 1, 2, 3):
+                if version not in (0, 1, 2, 3, 4):
                     raise ChatError("session_schema", "This chat store version is unsupported.")
-                if version < 3:
+                if version < 4:
                     self._migrate(connection)
                 yield connection
             private_sidecars(self.database)
@@ -94,6 +94,20 @@ class SessionStore:
                     "turn_stop_requested INTEGER NOT NULL DEFAULT 0"
                 )
             connection.execute("PRAGMA user_version=3")
+        if version < 4:
+            columns = {
+                row["name"] for row in connection.execute("PRAGMA table_info(chat_sessions)")
+            }
+            if "title_source" not in columns:
+                connection.execute(
+                    "ALTER TABLE chat_sessions ADD COLUMN "
+                    "title_source TEXT NOT NULL DEFAULT 'custom'"
+                )
+                connection.execute(
+                    "UPDATE chat_sessions SET title_source='pending' "
+                    "WHERE title IN ('New chat','新对话')"
+                )
+            connection.execute("PRAGMA user_version=4")
         connection.commit()
 
     def create(
@@ -113,8 +127,8 @@ class SessionStore:
             connection.execute(
                 "INSERT INTO chat_sessions "
                 "(session_id,title,route,policy,cloud_consent,created_at,updated_at,"
-                "status,reservation) "
-                "VALUES (?,?,?,?,?,?,?,?,?)",
+                "status,reservation,title_source) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?)",
                 (
                     identifier,
                     title.strip(),
@@ -125,6 +139,7 @@ class SessionStore:
                     now,
                     "idle",
                     int(reservation_id is not None),
+                    "pending" if title.strip() in {"New chat", "新对话"} else "custom",
                 ),
             )
         return self.get(identifier)
@@ -160,8 +175,21 @@ class SessionStore:
             connection.execute(
                 "UPDATE chat_sessions SET reservation=0, title=CASE "
                 "WHEN title IN ('新对话','New chat') AND ? != '' THEN ? ELSE title END "
-                "WHERE session_id=? AND reservation=1",
+                "WHERE session_id=? AND (reservation=1 OR title IN ('New chat','新对话'))",
                 (title, title, session_id(identifier)),
+            )
+
+    def save_generated_title(self, identifier: str, title: str):
+        from study_abroad.domain.chat_metadata import conversation_title
+
+        title = conversation_title(title)
+        if not title:
+            return
+        with self.connection() as connection:
+            connection.execute(
+                "UPDATE chat_sessions SET title=?,title_source='generated' "
+                "WHERE session_id=? AND title_source='pending'",
+                (title, session_id(identifier)),
             )
 
     def update(

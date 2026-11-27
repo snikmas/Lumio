@@ -26,7 +26,7 @@ export type Workflow = { workflow_id: string; workflow_revision: number; label: 
 export type Preparation = { ok: boolean; kind?: string; error?: {code: string; message: string}; data?: { draft?: Draft; application?: Application; application_id?: string; historical_preview?: {draft: Draft}; workflow?: Workflow } }
 export type ActionReceipt<T = unknown> = {id: string; operation: string; state: string; created_at: string; result: {ok: true; data: T} | {ok: false; error: {code: string; message: string}} | null}
 type ChatMessage = {
-  id: string; role: string; text: string; display_text?: string; name?: string
+  id: string; role: string; text: string; created_at?: string; display_text?: string; name?: string
   citations?: AnswerCitation[]
   preference_reply?: 'proposal' | 'cancelled' | 'forgotten' | 'saved'
   preference_review_status?: 'pending' | 'confirmed' | 'dismissed' | 'expired'

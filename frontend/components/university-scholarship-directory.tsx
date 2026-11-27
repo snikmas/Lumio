@@ -36,7 +36,7 @@ export function UniversityScholarshipDirectory({universityId, opportunities, onO
       <button className="outline-button" onClick={() => void load()}>{t('重试')}</button></div>}
     {loading && !data && <p role="status">{t('正在读取奖学金…')}</p>}
     {data && <>
-      <p className={styles.note}>{data.awards.length ? t('已收录大学官网列出的 {0} 项资助。申请资格、金额和开放时间请以官方页面为准。', data.awards.length) : t('此目录暂无已核实名称的奖学金。')}</p>
+      {!data.awards.length && <p className={styles.note}>{t('此目录暂无已核实名称的奖学金。')}</p>}
       {data.sources.length > 0 && <details className={styles.sourcePanel}><summary>{t('奖学金来源与收录范围 · {0}', data.checked_on ?? '')}</summary>
         <ul>{data.sources.map(source => <li key={source.url}>
           <a href={source.url} target="_blank" rel="noreferrer">{new URL(source.url).hostname}</a> · {coverage[source.coverage]}
@@ -56,7 +56,6 @@ export function UniversityScholarshipDirectory({universityId, opportunities, onO
             {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
             {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
             {award.closes_on && <p>{t('申请截止日期为 {0}。', award.closes_on)}</p>}
-            {award.source_url !== award.url && <p><a href={award.source_url} target="_blank" rel="noreferrer">{t('查看收录来源')}</a></p>}
           </li>
         })}</ul>
         {limit < matches.length && <button className="outline-button" onClick={() => setLimit(limit + pageSize)}>{t('显示更多奖学金')}</button>}

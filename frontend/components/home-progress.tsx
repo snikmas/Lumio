@@ -1,7 +1,7 @@
 'use client'
 
 import {useState} from 'react'
-import {Check, Clock3, Compass, FileCheck2, Flag, Send} from 'lucide-react'
+import {Check, Clock3, Compass, FileCheck2, Flag, Send, Maximize2, Minimize2} from 'lucide-react'
 import {OriginalAcademicNames, useAcademicLabel} from '@/lib/academic-names'
 import {intakeLabel} from '@/lib/catalogue-display'
 import type {HomeJourney, HomeJourneyApplication, HomeJourneyStage} from '@/lib/home-journey'
@@ -78,7 +78,8 @@ function milestoneComplete(application: HomeJourneyApplication, stage: Stage) {
   }
 }
 
-function MilestoneDetail({stage, application, onExplore, onOpenSaved, onOpenAction, onOpenAcknowledgement}: {
+function MilestoneDetail({compact, stage, application, onExplore, onOpenSaved, onOpenAction, onOpenAcknowledgement}: {
+  compact: boolean
   stage: Stage
   application?: HomeJourneyApplication
   onExplore: () => void
@@ -106,7 +107,7 @@ function MilestoneDetail({stage, application, onExplore, onOpenSaved, onOpenActi
     const missing = requirements.filter(requirement => !requirement.complete)
     return <>
       <p>{requirements.length ? t('已完成 {0} 项，共 {1} 项', requirements.length - missing.length, requirements.length) : t('尚无已确认的申请要求。')}</p>
-      {requirements.length > 0 && <ul className={styles.taskList}>{requirements.map(requirement =>
+      {requirements.length > 0 && <ul className={styles.taskList}>{(compact ? missing.slice(0, 1) : requirements).map(requirement =>
         <li key={requirement.requirement_id}>
           <span>{academicLabel(requirement.text)}</span>
           {requirement.complete ? <span className={styles.completedRequirement}><Check size={16} aria-hidden="true"/>{t('已完成')}</span> :
@@ -135,7 +136,7 @@ function MilestoneDetail({stage, application, onExplore, onOpenSaved, onOpenActi
       <p>{t(submission?.state === 'institution_acknowledged' ? '学校已确认收到申请。' : '尚无学校确认收到申请的记录。')}</p>
       {submission?.state === 'institution_acknowledged' && submission.receipt && <p>{submission.receipt}</p>}
       {submission?.state === 'applicant_reported' && <p>{t('申请人已报告提交。')}</p>}
-      {followUpAt ? <p>{t('跟进日期：{0}', followUpAt)}</p> : <p>{t('尚未安排跟进。')}</p>}
+      {followUpAt && <p>{t('跟进日期：{0}', followUpAt)}</p>}
       {submission?.state === 'institution_acknowledged' && <button type="button" className="outline-button" onClick={() => onOpenAcknowledgement(id)}>{t('查看学校确认')}</button>}
     </>
   }
@@ -150,6 +151,7 @@ export default function HomeProgress({
   const application = journey.applications.find(item => item.application_id === selectedApplicationId)
   const [inspection, setInspection] = useState<{applicationId: string | null; stage: Stage} | null>(null)
   const [showActions, setShowActions] = useState(false)
+  const [expanded, setExpanded] = useState(true)
   const currentStage = application?.stage ?? 'choose'
   const viewedStage = inspection && inspection.applicationId === selectedApplicationId ? inspection.stage : currentStage
   const reachableTasks = journey.actionable.flatMap(item => item.tasks.map(task => ({item, task})))
@@ -181,7 +183,14 @@ export default function HomeProgress({
         <button type="button" className="text-action" onClick={() => onOpenAction(item.application_id, task.requirement_id ?? undefined)}>{taskLabel(task, academicLabel)}</button>
       </li>)}</ul>
     </div>}
-    <div className={`home-section-heading ${styles.journeyHeading}`}><h2 id="home-journey-heading" tabIndex={-1}>{t('申请旅程')}</h2></div>
+    <div className={`home-section-heading ${styles.journeyHeading}`}>
+      <h2 id="home-journey-heading" tabIndex={-1}>{t('申请旅程')}</h2>
+      <button type="button" className={styles.viewToggle} aria-expanded={expanded} aria-controls="home-journey-map"
+        onClick={() => setExpanded(value => !value)}>
+        {expanded ? <Minimize2 size={16} aria-hidden="true"/> : <Maximize2 size={16} aria-hidden="true"/>}
+        {t(expanded ? '紧凑视图' : '展开旅程')}
+      </button>
+    </div>
     {ready && <>
       {journey.applications.length > 0 && <ul className={styles.programmes} role="list" aria-label={t('我的申请项目')}>{journey.applications.map(item =>
         <li key={item.application_id}><button type="button" aria-pressed={item.application_id === selectedApplicationId} onClick={() => {
@@ -192,6 +201,7 @@ export default function HomeProgress({
           <span className={styles.stageLabel}>{t(milestones[stageIndex(item.stage)].label)}</span>
         </button></li>
       )}</ul>}
+      <div id="home-journey-map" className={`${styles.landscape} ${expanded ? styles.expanded : styles.compact}`}>
       <ol className={styles.milestones} role="list" aria-label={t('申请里程碑')}>{milestones.map(({stage, label, icon: Icon}, index) => {
         const completed = application && index < stageIndex(currentStage) && milestoneComplete(application, stage)
         return <li key={stage}>
@@ -202,9 +212,10 @@ export default function HomeProgress({
           </button>
         </li>
       })}</ol>
+      </div>
       <div className={styles.detail} id="home-milestone-detail" aria-live="polite">
         <h3>{t(milestones[stageIndex(viewedStage)].label)}</h3>
-        <MilestoneDetail stage={viewedStage} application={application} onExplore={onExplore} onOpenSaved={onOpenSaved} onOpenAction={onOpenAction} onOpenAcknowledgement={onOpenAcknowledgement}/>
+        <MilestoneDetail compact={!expanded} stage={viewedStage} application={application} onExplore={onExplore} onOpenSaved={onOpenSaved} onOpenAction={onOpenAction} onOpenAcknowledgement={onOpenAcknowledgement}/>
         {application && <button type="button" className={`outline-button ${styles.openPlan}`}
           onClick={() => onOpenAction(application.application_id)}>{t('查看申请计划')}</button>}
       </div>

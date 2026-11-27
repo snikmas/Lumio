@@ -1,0 +1,52 @@
+.creditsTrigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  min-height: 44px;
+}
+
+.creditsDialog {
+  margin: auto;
+  width: min(660px, calc(100vw - 32px));
+  max-width: min(660px, calc(100vw - 32px));
+  max-height: 80vh;
+  overflow: auto;
+  padding: 24px;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.creditsDialog::backdrop {
+  background: #0008;
+}
+
+.creditsDialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.creditsDialog > ul {
+  padding-inline-start: 20px;
+}
+
+.creditsDialog li {
+  margin-block: 16px;
+  overflow-wrap: anywhere;
+}
+
+.creditsDialog li > p {
+  margin-block: 4px;
+}

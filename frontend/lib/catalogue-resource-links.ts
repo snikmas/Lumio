@@ -31,7 +31,7 @@ export function universityResourceLinks(university: UniversityResources): {url: 
     // One URL serves both roles. Prefer the narrower source description if kinds differ.
     const label = programmeKind === 'programme_page' || fundingKind === 'programme_page'
       ? programmeLabels.programme_page : programmeLabel
-    return [{url: programme, label, scope: t("课程与资助信息指向同一页面。")}]
+    return [{url: programme, label}]
   }
   if (programme) links.push({url: programme, label: programmeLabel})
   if (funding) links.push({url: funding, label: fundingLabel})

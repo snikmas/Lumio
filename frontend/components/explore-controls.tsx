@@ -93,7 +93,7 @@ export function ExploreControls({view, update, countries, facets}: Props) {
       }}>{exploreText('Clear search', '清除搜索')}</button>}
     </div>
     <div className={styles.exploreToolbarRow}>
-      <label>{exploreText('Country', '国家或地区')}<select value={country} onChange={event => change({country: event.target.value})}>
+      <label className={styles.countryControl}>{exploreText('Country', '国家或地区')}<select value={country} onChange={event => change({country: event.target.value})}>
         <option value="">{exploreText('All destinations', '所有目的地')}</option>
         {selectOptions(countryOptions, countryLabel)}
       </select></label>
@@ -129,12 +129,12 @@ export function ExploreControls({view, update, countries, facets}: Props) {
           <button type="button" className="outline-button" onClick={closeFilters}>{closeLabel}</button>
         </div>
         <label>{exploreText('Degree', '学位')}<select autoFocus value={draft.degree} onChange={event => setDraft({...draft, degree: event.target.value})}>
-          <option value="">{exploreText('Any degree', '所有学位')}</option>
+          <option value="">{exploreText('All degrees', '所有学位')}</option>
           {selectOptions(options(facets?.degrees ?? [], draft.degree), value => degreeLabels[value] || value)}
         </select></label>
         {(facets?.subjects.length || draft.subject) ? <label>{exploreText('Subject', '学科')}
           <select value={draft.subject} onChange={event => setDraft({...draft, subject: event.target.value})}>
-            <option value="">{exploreText('Any subject', '所有学科')}</option>
+            <option value="">{exploreText('All subjects', '所有学科')}</option>
             {selectOptions(options(facets?.subjects ?? [], draft.subject), subjectLabel)}
           </select></label> : null}
         <div className={styles.exploreToolbarRow}>

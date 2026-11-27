@@ -16,7 +16,6 @@ import {useCatalogue, useCatalogueRead} from '@/lib/use-catalogue'
 import {useCatalogueComparison} from '@/lib/use-catalogue-comparison'
 import {useCatalogueLocation} from '@/lib/use-catalogue-location'
 import {universityMedia} from '@/lib/university-media'
-import campusAttributions from '../public/universities/attributions.json'
 import type {CatalogueReference, Workspace} from '@/lib/use-workspace'
 import type {ProfileFields} from '@/lib/profile-editor'
 import {api, type Evidence} from '@/lib/workspace-api'
@@ -185,7 +184,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
   const directoryAward = scholarshipMatches.find(item => `directory-award-${item.id}` === view.selected)
   const campusPage = currentUniversity && location === 'university'
   const listVisible = location === 'list'
-  const resultLabel = universityTab ? exploreText('University results', '大学搜索结果') : exploreText('Scholarship results', '奖学金搜索结果')
+  const resultLabel = exploreText(page?.total === 1 ? 'result' : 'results', '条结果')
 
   function goToPage(offset: number) {
     update({offset, scrollY: 0})
@@ -215,8 +214,7 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
           {!page && !results.error && <p role="status">{exploreText('Searching the catalogue…', '正在搜索目录…')}</p>}
           {page && <>
             <div className={styles.resultsSummary}>
-              <p className={styles.resultCount} role="status">{resultLabel} · {page.total}</p>
-              {universityTab && <PhotoCredits/>}
+              <p className={styles.resultCount} role="status">{page.total} {resultLabel}</p>
             </div>
             {page.total === 0 && <p className="empty-state">{exploreText('No results match your search.', '没有符合搜索条件的结果。')}</p>}
             {universityTab ? <div className="university-grid">
@@ -550,20 +548,16 @@ function UniversityCard({university, match, model}: {university: University; mat
   const [failedImage, setFailedImage] = useState<string>()
   const photo = media?.image !== failedImage ? media?.image : undefined
   const restriction = programmeRestriction(match?.applicant_scope)
-  return <article className={`university-card ${styles.compactCard}`}>
-    <h2 className={styles.schoolHeading}>
-      <button type="button" id={`university-${university.university_id}`} className={`university-card-open ${styles.schoolCardOpen}`}
-        onClick={event => model.navigation.openUniversity(university.university_id, event.currentTarget)}>
-        <img src={photo || '/illustrations/world-land.svg'} alt="" loading="lazy"
-          onError={() => {if (photo) setFailedImage(photo)}}/>
-        <span className={styles.schoolIdentity}>{name}</span>
-      </button>
-    </h2>
-    <div className={styles.schoolMetadata}>
-      <span className="university-location">{universityLocation(university)}</span>
-      {match && <span className={styles.schoolMatch}>{copy('Matching programme', '匹配项目')}
-        <strong><AcademicName value={match.name}/></strong>{restriction && <span>{restriction}</span>}
-      </span>}
+  return <article className={`university-card ${styles.photoCard}`}>
+    <img className={styles.cardPhoto} src={photo || '/illustrations/world-land.svg'} alt="" loading="lazy"
+      onError={() => {if (photo) setFailedImage(photo)}}/>
+    <div className={styles.cardIdentity}>
+      <p className="university-location"><MapPin size={14} aria-hidden="true"/>{universityLocation(university)}</p>
+      <h2 className={styles.schoolHeading}>
+        <button type="button" id={`university-${university.university_id}`} className={`university-card-open ${styles.schoolCardOpen}`}
+          onClick={event => model.navigation.openUniversity(university.university_id, event.currentTarget)}>{name}</button>
+      </h2>
+      {match && <p className={styles.schoolMatch}><AcademicName value={match.name}/>{restriction && <span>{restriction}</span>}</p>}
     </div>
     <UniversityBookmark university={university} name={name} model={model}/>
   </article>
@@ -605,7 +599,6 @@ function UniversityDetail({university, model, matching, active = true}: {univers
           {((currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))) !== university.name && <details className="academic-originals"><summary>{t("查看外文名称")}</summary><p>{university.name}</p></details>}
         </div>
       </div>
-      <PhotoCredits university={university}/>
       <div className={styles.campusSummary}>
         <div className="action-row" aria-label={t("浏览本校目录")}>
           <button type="button" className="outline-button" aria-pressed={section === 'programmes'} aria-controls="campus-programmes"
@@ -614,15 +607,10 @@ function UniversityDetail({university, model, matching, active = true}: {univers
             onClick={() => setSection('scholarships')}>{copy('Scholarships', '奖学金')}</button>
         </div>
         {links.length > 0 && <div className={`action-row ${styles.campusLinks}`}>
-          {links.map(({url, label, scope}) => <div key={url}>
+          {links.map(({url, label}) => <div key={url}>
             <a href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={14}/></a>
-            {scope && <p className="section-description">{catalogueText(scope)}</p>}
           </div>)}
         </div>}
-        <details><summary>{t("精选项目与资助的核对范围 ·")} {checkDate(university.checked_at)}</summary>
-          <p>{university.coverage_note}</p>
-          {university.gaps?.map(gap => <p key={gap}>{gap}</p>)}
-        </details>
       </div>
     </section>
     <div id="campus-programmes" hidden={section !== 'programmes'}>
@@ -646,7 +634,6 @@ function UniversityDetail({university, model, matching, active = true}: {univers
       </section>}
       <div className={styles.itemSection} hidden={!allProgrammes}>
         {allProgrammes && <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity}/>}
-        {allProgrammes && <OpportunityList items={programmes} model={model} campus/>}
       </div>
       {allProgrammes && Boolean(matching?.count) && <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(false)}}>{copy('Show matching programmes', '显示匹配项目')}</button>}
     </div>
@@ -685,7 +672,6 @@ function OpportunityList({items, model, shortlist = false, campus = false, rende
         </div>
         {campusPhoto && <figure className={styles.savedPhoto}>
           <div><UniversityVisual university={campusPhoto}/></div>
-          <figcaption><PhotoCredits university={campusPhoto}/></figcaption>
         </figure>}
         {shortlist && actions}
         {campus && <p>{t("校区")} {catalogueText(item.target.campus) || t(unknown)}</p>}
@@ -871,7 +857,6 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted,
         </div>
         {showCampus && <figure className={styles.recordPhoto}>
           <div className={styles.recordPhotoFrame}><UniversityVisual university={university} eager/></div>
-          <figcaption><PhotoCredits university={university}/></figcaption>
         </figure>}
       </header>
       <div className={`action-row ${styles.detailActions}`}>
@@ -1083,24 +1068,4 @@ function UniversityVisual({university, eager = false}: {university: University; 
     <img src={photograph || '/illustrations/world-land.svg'} alt={photograph ? media?.imageAlt || university.name : ''} onError={() => {if (photograph) setFailed(photograph)}} loading={eager ? 'eager' : 'lazy'}/>
     {!photograph && <><span className="university-cover-country">{countryLabel(university.country)}</span><span className="university-initials" aria-hidden>{initials}</span><small>{t("暂无校园照片")}</small></>}
   </div>
-}
-
-function PhotoCredits({university}: {university?: University}) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const image = university && universityMedia[university.university_id]?.image
-  const credits = university ? campusAttributions.filter(credit => credit.image === image) : campusAttributions
-  if (!credits.length) return null
-  const title = copy('Photo credits', '图片署名')
-  return <>
-    <button type="button" className={styles.creditsTrigger} onClick={() => dialog.current?.showModal()}>{title}</button>
-    <dialog ref={dialog} className={styles.creditsDialog} aria-label={title}>
-      <header><h2>{title}</h2><form method="dialog"><button className="outline-button">{copy('Close', '关闭')}</button></form></header>
-      <ul>{credits.map(credit => <li key={credit.key}>
-        <strong>{credit.university}</strong>
-        <p><a href={credit.sourceUrl} target="_blank" rel="noreferrer">{credit.fileTitle.replace(/^File:/, '')}</a></p>
-        <p><a href={credit.creatorUrl || credit.sourceUrl} target="_blank" rel="noreferrer">{credit.credit}</a> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a></p>
-        <p>{credit.localEdits}</p>
-      </li>)}</ul>
-    </dialog>
-  </>
 }

@@ -44,7 +44,7 @@
   min-width: 0;
   border: 1px solid #b2c7b7;
   border-radius: 10px;
-  background: #e1eeed;
+  background: #d8e8dd url('/illustrations/atlas-ocean.webp') center / 100% 100% no-repeat;
 }
 
 .world {
@@ -70,17 +70,17 @@
 }
 
 .land, .territory {
-  fill: #bbccbc;
+  fill: #adb984;
   fill-rule: evenodd;
-  stroke: #eef5ee;
+  stroke: #e5e6c7;
   stroke-width: .55;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
 .territory {
-  fill: #76a99b;
-  stroke: #f3faf3;
+  fill: #859f70;
+  stroke: #e5e6c7;
   cursor: pointer;
 }
 
@@ -136,3 +136,5 @@
   .compactLine { display: none; }
   .wideLine { display: initial; }
 }
+
+.geometry { mix-blend-mode: multiply; }

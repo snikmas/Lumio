@@ -440,9 +440,6 @@
   margin: 0;
 }
 
-.universityProfile > .creditsTrigger {
-  padding-inline: 2px;
-}
 
 .campusSummary {
   display: flex;
@@ -775,56 +772,46 @@
   background: var(--card);
 }
 
-.compactCard:global(.university-card) {
+.photoCard:global(.university-card) {
   position: relative;
-  min-height: calc(24px + clamp(46px, 16cqw, 76px));
-  background: var(--card);
-}
-
-.schoolCardOpen:global(.university-card-open) {
+  isolation: isolate;
   display: flex;
-  align-items: flex-start;
-  width: 100%;
-  padding: 12px 50px 4px calc(24px + clamp(46px, 16cqw, 76px));
-  text-align: left;
-  color: inherit;
-  background: none;
-  border: 0;
-  border-radius: inherit;
+  align-items: end;
+  justify-content: flex-end;
+  min-height: 300px;
+  background: #183b31;
+  color: #fff;
 }
-
-.schoolCardOpen > img {
+.cardPhoto {
   position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
-  width: clamp(46px, 16cqw, 76px);
-  aspect-ratio: 1;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 8px;
-  flex: none;
-  background: #203e35;
 }
-
-.schoolIdentity, .schoolMatch {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.photoCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 12%, #102c2380 42%, #102c23f5 100%);
 }
-
-.schoolIdentity > span {
-  color: var(--muted-foreground);
-  font-size: 14px;
+.cardIdentity { width: 100%; padding: 72px 22px 24px; }
+.cardIdentity :global(.university-location) { color: #fff; font-size: 13px; }
+.schoolCardOpen:global(.university-card-open) {
+  padding: 0;
+  height: auto;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: inherit;
 }
-
-.schoolMatch {
-  margin-top: 7px;
-}
-
-.schoolMatch > strong {
-  color: var(--foreground);
-}
-
+.schoolCardOpen::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.schoolCardOpen:hover { text-decoration: underline; text-underline-offset: 4px; }
+.schoolCardOpen:focus-visible { outline: none; }
+.schoolCardOpen:focus-visible::after { outline: 3px solid white; outline-offset: -5px; }
+.schoolMatch { display: grid; gap: 4px; margin: 12px 0 0; font-size: 14px; line-height: 1.5; }
 .schoolBookmark {
   display: grid;
   place-items: center;
@@ -836,10 +823,13 @@
   border-radius: 8px;
 }
 
-.compactCard .schoolBookmark {
+.photoCard .schoolBookmark {
+  z-index: 1;
+  background: #fffefa;
+  border-radius: 50%;
   position: absolute;
-  top: 3px;
-  inset-inline-end: 3px;
+  top: 12px;
+  inset-inline-end: 12px;
   border-color: transparent;
 }
 
@@ -852,62 +842,7 @@
   cursor: wait;
 }
 
-.creditsTrigger {
-  font: inherit;
-  color: inherit;
-  border: 0;
-  background: transparent;
-  text-decoration: underline;
-  min-height: 44px;
-}
-
-.creditsDialog {
-  max-width: min(660px, calc(100vw - 32px));
-  max-height: 80vh;
-  overflow: auto;
-  padding: 24px;
-  background: var(--card);
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.creditsDialog::backdrop {
-  background: #0008;
-}
-
-.creditsDialog > header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.creditsDialog > ul {
-  padding-inline-start: 20px;
-}
-
-.creditsDialog li {
-  margin-block: 16px;
-  overflow-wrap: anywhere;
-}
-
-.creditsDialog li > p {
-  margin-block: 4px;
-}
-
-
-.schoolHeading {
-  margin: 0;
-  font-size: 16px;
-}
-
-.schoolMetadata {
-  padding: 0 12px 12px calc(24px + clamp(46px, 16cqw, 76px));
-  color: var(--muted-foreground);
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
+.schoolHeading { margin: 8px 0 0; }
 
 .campusSummary button[aria-pressed="true"] {
   border-color: currentColor;
@@ -968,7 +903,6 @@
 
 .exploreToolbarRow label {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: .4rem;
   min-width: 0;
@@ -978,7 +912,10 @@
 .exploreFilterDialog select {
   max-width: 100%;
   min-width: 0;
-  padding: .45rem;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  background: var(--card);
+  color: var(--foreground);
   border: 1px solid var(--border, #d7ded9);
   border-radius: .35rem;
 }
@@ -1044,4 +981,17 @@
 .exploreListing h2 {
   margin: 0 0 .4rem;
   font-size: 1.15rem;
+}
+
+.countryControl { flex: 1 1 220px; max-width: 360px; }
+.countryControl select { flex: 1; width: 0; }
+.exploreFilterDialog label { gap: 4px; }
+.exploreFilterDialog select { width: 100%; }
+.exploreControls :global(.search-box) { flex-wrap: nowrap; }
+.exploreControls :global(.search-box) > button { flex: none; }
+.exploreToolbarRow > button { flex: none; }
+@container workspace (max-width: 420px) {
+  .countryControl { flex-basis: 100%; max-width: none; }
+  .exploreControls :global(.search-box) { flex-wrap: wrap; }
+  .exploreControls :global(.search-box) input { flex: 1; width: 0; }
 }

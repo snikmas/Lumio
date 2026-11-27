@@ -29,7 +29,7 @@ async function fixturePage(run) {
 }
 async function navigate(page, name) {
   if (name === '大学') {
-    await page.getByRole('button', {name:'探索', exact:true}).click()
+    await page.getByRole('button', {name:'申请', exact:true}).click()
     await page.locator('.manual-research > summary').click()
   } else await page.getByRole('button', {name, exact: true}).click()
 }

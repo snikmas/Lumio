@@ -8,7 +8,7 @@ import AgentChatPanel from './agent-chat-panel'
 import CompanionArt from './companion-art'
 import {useWorkspace,type CatalogueReference} from '@/lib/use-workspace'
 import {ASSISTANT_NAME,BRAND_NAME} from '@/lib/branding'
-import {setExploreCountry,setExploreFundingPreparation,setSavedOpportunity} from '@/lib/catalogue-view-state'
+import {setExploreFundingPreparation,setSavedOpportunity,startUniversityBrowse} from '@/lib/catalogue-view-state'
 import {useDeadlineNotifications,type DeadlineNotification} from '@/lib/use-deadline-notifications'
 import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import {useHomeJourney} from '@/lib/home-journey'
@@ -20,7 +20,7 @@ import GuidePage from './guide-page'
 import {Profile} from './profile-workspace'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
-import HomeWorkspace, {initialHomeDestinationSelection} from './home-workspace'
+import HomeWorkspace from './home-workspace'
 import WorkspaceLanguageMenu from './workspace-language-menu'
 import WritingWorkspace from './writing-workspace'
 import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notifications'
@@ -73,7 +73,6 @@ export default function ApplicationWorkspace() {
   }
   useEffect(()=>{void refreshDeadlines()},[applicationRevisions,refreshDeadlines])
   const appearance=useAssistantAppearance()
-  const [homeDestinationSelection,setHomeDestinationSelection]=useState(initialHomeDestinationSelection)
   const navigation=useWorkspaceNavigation(w.applicationId,w.selectApplication)
   const {page,applicationTab,restoreEditorFocus}=navigation
   const viewedApplicationId = page === '首页' ? homeApplication?.application_id : page === '申请' ? w.applicationId : null
@@ -188,9 +187,6 @@ export default function ApplicationWorkspace() {
     w.focusResearchJob(jobId)
     return true
   }
-  function openCountry(country:string) {
-    if(changePage('探索'))setExploreCountry(country)
-  }
   function resumeFromHome(applicationId?:string) {
     if(typeof applicationId==='string'&&applicationId)openApplicationRecord(applicationId)
     else if(changePage('探索'))openAssistant()
@@ -198,6 +194,9 @@ export default function ApplicationWorkspace() {
   function resizeSidebar(event:KeyboardEvent<HTMLDivElement>){
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return
     event.preventDefault();layout.setSidebarWidth(event.key==='Home'?192:event.key==='End'?layout.maxSidebar:layout.sidebarPreference+(event.key==='ArrowRight'?16:-16))
+  }
+  function navigateFromHome(next: WorkspacePage) {
+    if (changePage(next) && next === '探索') startUniversityBrowse()
   }
   const openExplore=()=>changePage('探索')
   function showAssistant(reference:CatalogueReference|null,opener:HTMLElement|null) {
@@ -241,7 +240,7 @@ export default function ApplicationWorkspace() {
       </header>
       {w.error&&<div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={()=>{w.clearError();void w.refresh()}}>{t("重新读取记录")}</button>{w.uncertain&&<><button className="outline-button" disabled={w.busy} onClick={()=>void w.retry()}>{t("重试同一请求")}</button><button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button></>}<details><summary>{t("恢复选项")}</summary><button className="outline-button" onClick={()=>{w.selectChat(null);w.selectApplication(null)}} disabled={w.busy||w.uncertain}>{t("清除页面选择")}</button></details></div>}
       {w.busy&&<div className="connection-notice" role="status">{t("正在处理请求，成功的工作会保存在本地。")}{w.canStopAssistant&&<button className="outline-button" disabled={w.chatControlBusy} onClick={()=>void w.stop()}>{t("停止助手回复")}</button>}</div>}
-      {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} destinationSelection={homeDestinationSelection} onDestinationSelectionChange={setHomeDestinationSelection} onNavigate={changePage} onCountry={openCountry} onContinue={resumeFromHome} onOpenResearch={openAssistantResearch}
+      {page==='首页'?<HomeWorkspace workspace={w} avatar={appearance.avatar} onNavigate={navigateFromHome} onContinue={resumeFromHome} onOpenResearch={openAssistantResearch}
         journey={journey} selectedApplicationId={homeApplication?.application_id ?? null} onSelectApplication={chooseHomeApplication}
         onOpenOngoing={()=>openApplication('records',null,{kind:'ongoing'})}
         onOpenAction={(id,requirementId)=>requirementId ? openApplication('records',id,{kind:'requirement',id:requirementId}) : openApplication('plan',id)}

@@ -124,14 +124,14 @@ class AcademicUnitSnapshot(AcademicUnitDirectory):
 
 
 def read_programme_directory(
-    profile: UniversityProfile, directory: Path = DATA_PATH
+    profile: UniversityProfile, directory: Path = DATA_PATH, *, copy: bool = True
 ) -> ProgrammeDirectory:
+    """Read a directory. Callers using the shared snapshot must treat it as read-only."""
     path = directory_files(directory).get(profile.university_id)
     if path is None:
         return ProgrammeDirectory(sources=[], programmes=[])
-    return _read_snapshot(
-        path, tuple(profile.official_domains), path.stat().st_mtime_ns
-    ).model_copy(deep=True)
+    snapshot = _read_snapshot(path, tuple(profile.official_domains), path.stat().st_mtime_ns)
+    return snapshot.model_copy(deep=True) if copy else snapshot
 
 
 def read_academic_units(

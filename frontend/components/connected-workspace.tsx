@@ -18,6 +18,7 @@ import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
 import {ProfileSnapshot} from './profile-workspace'
 import {ApplicationDeadlineForm} from './application-deadline-form'
 import {FundingPreparationList} from './funding-preparation-panel'
+import {ResearchJobsPanel} from './research-jobs'
 import {DocumentDownload} from './document-download'
 import type {Draft, Workflow} from '@/lib/workspace-api'
 import {api} from '@/lib/workspace-api'
@@ -206,6 +207,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const issues = detail ? applicationIssues(detail.status) : []
   const requirements = useRef<HTMLDivElement>(null)
   const deadlineButton = useRef<HTMLButtonElement>(null)
+  const [preparing, setPreparing] = useState(false)
+  const [startedPreparation, setStartedPreparation] = useState(false)
   const [deadlineApplicationId, setDeadlineApplicationId] = useState<string | null>(null)
   useEffect(() => {setDeadlineApplicationId(null)}, [w.applicationId])
   const destination = useRef<HTMLElement>(null)
@@ -227,6 +230,10 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
     setDeadlineApplicationId(null)
     deadlineButton.current?.focus()
   }
+  function openPreparedApplication(id?: string) {
+    if (id) (onSelectApplication ?? w.selectApplication)(id)
+    setPreparing(false)
+  }
   if (focus?.kind === 'ongoing') return <section className="page-content" ref={destination} tabIndex={-1}>
     <div className="page-heading"><h1>{t("进行中的申请")}</h1></div>
     {journey.status === 'loading' ? <p role="status">{t("正在读取已保存的申请…")}</p>
@@ -237,6 +244,14 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   </section>
   return <div className="page-content">
     <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
+    <details className="manual-research" open={preparing} onToggle={event => {
+      setPreparing(event.currentTarget.open)
+      if (event.currentTarget.open) setStartedPreparation(true)
+    }}>
+      <summary>{t("已有官方项目链接？手动准备")}</summary>
+      {startedPreparation && <PreparationPanel workspace={w} openApplication={openPreparedApplication}/>}
+      {preparing && <ResearchJobsPanel workspace={w} openApplication={openPreparedApplication}/>}
+    </details>
     {w.applications.length > 0 && <label className="task-selector">{t("选择申请")}
       <select value={w.applicationId || ''} onChange={event => (onSelectApplication ?? w.selectApplication)(event.target.value || null)}>
         <option value="">{t("请选择")}</option>
@@ -314,7 +329,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           {w.chat
             ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>{t("用于当前助手对话")}</button>
             : <button type="button" className="outline-button" onClick={openAssistant}>{t("打开助手并创建对话")}</button>}
-          <p className="section-description">{t("需要帮助时，可让助手使用这份申请。若有多个准备项目，请在探索页面选择要继续的项目。")}</p>
+          <p className="section-description">{t("需要帮助时，可让助手使用这份申请。")}</p>
         </aside>
       </div>
       <ProfileSnapshot workspace={w} />

@@ -1,4 +1,5 @@
 const {openRecord, backToResults} = require('./catalogue-navigation.cjs')
+const {catalogueTab, universitySearch} = require('./explore-navigation.cjs')
 const assert=require('node:assert/strict')
 const {test,before,after}=require('node:test')
 const {chromium}=require('playwright')
@@ -24,7 +25,10 @@ test('maintained catalogue boundaries, notes, filter return and refresh persist'
  assert.ok(manchester)
  assert.equal(catalogue.preparation_by_id[manchester.opportunity_id].available,false)
  await nav(page,'探索')
- await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).fill('not-covered-university');await page.getByRole('heading',{name:'已覆盖目录中没有匹配结果'}).waitFor();await page.getByRole('button',{name:'清除筛选'}).click()
+ const search=universitySearch(page)
+ await search.fill('not-covered-university')
+ await page.getByText('没有符合搜索条件的结果。',{exact:true}).waitFor()
+ await page.getByRole('button',{name:'清除搜索',exact:true}).click()
  await openRecord(page,manchester)
  const detail=page.locator('.opportunity-detail')
  assert.equal(await detail.getByRole('button',{name:'开始准备这个项目',exact:true}).count(),0)
@@ -97,23 +101,19 @@ test('delayed profile snapshot cannot be accepted after application version chan
 
 test('university breadth, funding classification and comparison use current catalogue', {timeout:45000},async()=>run(async page=>{
  await nav(page,'探索');await page.locator('.university-card').first().waitFor()
- assert((await page.locator('.university-card').count())>=50)
- await page.getByText('更多筛选',{exact:true}).click()
- await page.getByRole('combobox',{name:'资助提供方',exact:true}).selectOption('university')
- await page.getByRole('combobox',{name:'资助类型',exact:true}).selectOption('tuition_discount')
+ const total=await page.getByRole('status').filter({hasText:/^大学搜索结果 · /}).innerText()
+ assert(Number(total.split(' · ')[1])>=50)
  const filtered=(await request(page,'/catalogue?provider_category=university&benefit_type=tuition_discount&limit=100')).data.entries
- const expectedSchools=new Set(filtered.map(item=>item.university_id).filter(Boolean))
- assert(expectedSchools.size>0)
- for(const id of expectedSchools) await page.locator('#university-'+id).waitFor()
- assert.equal(await page.locator('.university-card').count(),expectedSchools.size)
- await page.getByRole('combobox',{name:'资助提供方',exact:true}).selectOption('')
- await page.getByRole('combobox',{name:'资助类型',exact:true}).selectOption('')
- const {entries}=(await request(page,'/catalogue?limit=100')).data
- for(const item of entries.filter(item=>item.kind==='programme').slice(0,2)){
-   await openRecord(page,item)
-   await page.locator('.opportunity-detail').getByRole('button',{name:'加入对比',exact:true}).click()
-   await backToResults(page)
- }
+ const discount=filtered.find(item=>item.kind==='scholarship'&&item.name==='Manchester Alumni Loyalty Discount')
+ assert.ok(discount)
+ await openRecord(page,discount)
+ const award=page.locator('.opportunity-detail')
+ await award.getByText(/学费 10%/).first().waitFor()
+ await award.getByRole('button',{name:'加入对比',exact:true}).click()
+ await backToResults(page)
+ await openRecord(page,'MSc Advanced Computer Science')
+ await page.locator('.opportunity-detail').getByRole('button',{name:'加入对比',exact:true}).click()
+ await backToResults(page)
  const comparison=page.getByRole('region',{name:'项目对比'})
  const expandComparison=async()=>{await comparison.locator('summary').filter({hasText:/^展开详细对比/}).click();await comparison.getByRole('table').waitFor()}
  assert.equal(await comparison.getByRole('table').isVisible(),false)
@@ -123,11 +123,14 @@ test('university breadth, funding classification and comparison use current cata
  await page.evaluate(()=>sessionStorage.clear());await page.reload();await nav(page,'探索');await expandComparison();assert.equal(await comparison.getByRole('columnheader').count(),3)
  await comparison.getByRole('button',{name:'清空对比'}).click()
  assert.equal(await comparison.count(),0)
+ const {entries}=(await request(page,'/catalogue?limit=100')).data
+ const search=universitySearch(page)
+ await catalogueTab(page).click()
  const toronto=entries.find(item=>item.kind==='programme'&&item.target.institution==='University of Toronto')
  assert.ok(toronto)
  await openRecord(page,toronto,'University of Toronto')
  await backToResults(page)
- assert.equal(await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助'}).inputValue(),'University of Toronto')
+ assert.equal(await search.inputValue(),'University of Toronto')
 }))
 
 test('preference receipt submits the displayed proposal directly to the host', {timeout:45000},async()=>run(async page=>{

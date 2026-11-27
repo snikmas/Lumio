@@ -3,8 +3,13 @@
 import {useSyncExternalStore} from 'react'
 
 type CatalogueView = 'explore' | 'saved'
+export type ExploreTab = 'universities' | 'scholarships'
 
 export type CatalogueViewState = Readonly<{
+  tab: ExploreTab
+  scholarshipQuery: string
+  offset: number
+  programmeOffset: number
   query: string
   country: string
   degree: string
@@ -21,6 +26,10 @@ export type CatalogueViewState = Readonly<{
 }>
 
 const exploreDefaults: CatalogueViewState = {
+  tab: 'universities',
+  scholarshipQuery: '',
+  offset: 0,
+  programmeOffset: 0,
   query: '',
   country: '',
   degree: '',
@@ -37,7 +46,7 @@ const exploreDefaults: CatalogueViewState = {
 }
 const savedDefaults = {...exploreDefaults, group: false}
 
-const filterKeys = ['query', 'country', 'degree', 'subject', 'intake', 'funding', 'provider', 'benefit'] as const
+const filterKeys = ['query', 'scholarshipQuery', 'country', 'degree', 'subject', 'intake', 'funding', 'provider', 'benefit'] as const
 const selectionKeys = ['selectedUniversityId', 'selected', 'preparing'] as const
 const legacyExploreKey = 'jingdong-discovery-filters'
 
@@ -56,6 +65,9 @@ function restoreView(defaults: CatalogueViewState, raw: string | null): Catalogu
     const value = stored[key]
     if (typeof value === 'string') view[key] = value
   }
+  if (stored.tab === 'scholarships') view.tab = stored.tab
+  if (typeof stored.offset === 'number' && Number.isSafeInteger(stored.offset) && stored.offset >= 0) view.offset = stored.offset
+  if (typeof stored.programmeOffset === 'number' && Number.isSafeInteger(stored.programmeOffset) && stored.programmeOffset >= 0) view.programmeOffset = stored.programmeOffset
   if (typeof stored.group === 'boolean') view.group = stored.group
   if (typeof stored.scrollY === 'number' && Number.isFinite(stored.scrollY) && stored.scrollY >= 0) {
     view.scrollY = stored.scrollY
@@ -116,8 +128,9 @@ export function useCatalogueViewState(name: CatalogueView) {
   return [view, store.update] as const
 }
 
-export function setExploreCountry(country: string) {
-  stores.explore.update({...exploreDefaults, country})
+export function startUniversityBrowse() {
+  const {scholarshipQuery} = stores.explore.getSnapshot()
+  stores.explore.update({...exploreDefaults, scholarshipQuery})
 }
 
 export function setSavedOpportunity(id: string) {

@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
+from study_abroad.application.catalogue_explore import explore
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
 from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.funding_preparation import FundingPreparationService
@@ -114,6 +115,34 @@ def create_discovery_router(runtime):
                 benefit_type=benefit_type,
                 offset=offset,
                 limit=limit,
+            ),
+        }
+
+    @router.get("/api/catalogue/explore")
+    def explore_catalogue(
+        tab: Literal["universities", "scholarships"],
+        query: str = Query(default="", max_length=200),
+        country: str | None = Query(default=None, max_length=100),
+        degree: Literal["bachelor", "master", "phd", "other"] | None = None,
+        subject: str | None = Query(default=None, max_length=100),
+        offset: int = Query(default=0, ge=0),
+        limit: int = Query(default=25, ge=1, le=100),
+        university_id: UUID | None = None,
+        programme_offset: int = Query(default=0, ge=0),
+    ):
+        return {
+            "ok": True,
+            "data": explore(
+                service,
+                tab=tab,
+                query=query,
+                country=country,
+                degree=degree,
+                subject=subject,
+                offset=offset,
+                limit=limit,
+                university_id=university_id,
+                programme_offset=programme_offset,
             ),
         }
 

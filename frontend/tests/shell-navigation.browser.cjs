@@ -1,8 +1,9 @@
-const {openRecord, backToResults} = require('./catalogue-navigation.cjs')
+const {openRecord} = require('./catalogue-navigation.cjs')
 const {chinese, names} = require('./academic-labels.cjs')
 const assert = require('node:assert/strict')
 const {after, before, test} = require('node:test')
 const {chromium} = require('playwright')
+const {returnFromCampus, universitySearch} = require('./explore-navigation.cjs')
 
 // Run against a fresh loopback workspace started with --provider fixture.
 const origin = process.env.JINGDONG_QA_URL
@@ -218,7 +219,8 @@ test('Guide opens Plan with selection intact, then a different Plan row opens it
 test('Explore and Saved retain independent query and detail state with a docked assistant', {timeout: 45_000}, async () => fixturePage(async page => {
   const programme = await manchesterProgramme(page)
   await nav(page, '探索').click()
-  const search = page.getByLabel('搜索大学、项目、学科或资助', {exact: true})
+  const search = universitySearch(page)
+  const savedSearch = page.getByRole('textbox', {name: '搜索大学、项目、学科或资助', exact: true})
   const exploreQuery = 'Manchester'
   const savedQuery = programme.name
   await openRecord(page, programme, exploreQuery)
@@ -230,19 +232,24 @@ test('Explore and Saved retain independent query and detail state with a docked 
   await back.waitFor()
   await heading(page, chinese(programme.name)).waitFor()
 
-  await nav(page, '收藏').click()
-  assert.equal(await search.inputValue(), '')
-  await search.fill(savedQuery)
+  await nav(page, '收藏').press('Enter')
+  await page.waitForURL('**/#saved')
+  await savedSearch.waitFor({timeout: 15_000})
+  assert.equal(await savedSearch.inputValue(), '')
+  await savedSearch.fill(savedQuery)
   const savedRow = page.locator('.opportunity-row').filter({has: heading(page, names[programme.name])})
   await button(savedRow, '移出对比').waitFor()
-  await nav(page, '探索').click()
+  await nav(page, '探索').press('Enter')
   await back.waitFor()
   await heading(page, chinese(programme.name)).waitFor()
-  await backToResults(page)
+  await back.press('Enter')
+  await returnFromCampus(page)
   assert.equal(await search.inputValue(), exploreQuery)
 
-  await nav(page, '收藏').click()
-  assert.equal(await search.inputValue(), savedQuery)
+  await nav(page, '收藏').press('Enter')
+  await page.waitForURL('**/#saved')
+  await savedSearch.waitFor({timeout: 15_000})
+  assert.equal(await savedSearch.inputValue(), savedQuery)
   await page.setViewportSize({width: 1280, height: 900})
   const main = page.getByRole('main')
   const undocked = (await main.boundingBox()).width
@@ -250,7 +257,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   await page.locator('.workspace-shell.assistant-docked').waitFor()
   await page.waitForFunction(width => document.querySelector('main').getBoundingClientRect().width < width - 200, undocked)
   assert.equal(await main.evaluate(element => getComputedStyle(element).containerName), 'workspace')
-  assert.equal(await search.inputValue(), savedQuery)
+  assert.equal(await savedSearch.inputValue(), savedQuery)
   await savedRow.waitFor()
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
 }))

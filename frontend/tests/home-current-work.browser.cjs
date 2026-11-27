@@ -98,7 +98,7 @@ test('retained research still opens its exact result from Home', options, async 
 
 test('read failures show unavailable counts and recover on retry', options, async () => {
   const fixture = F.workspaceFixture({applications: linApplications(), bookmarks:[F.award]})
-  for (const path of ['/home/journey', '/saved', '/catalogue/universities']) fixture.failing.add(path)
+  for (const path of ['/home/journey', '/saved']) fixture.failing.add(path)
   await visit(fixture, async page => {
     const area = page.getByRole('region', {name:'Your journey'})
     const unavailable = area.getByRole('button', {name:/unavailable.*ongoing applications/i})
@@ -111,7 +111,7 @@ test('read failures show unavailable counts and recover on retry', options, asyn
     await area.getByRole('button', {name:/reload.*saved/i}).click()
     await button(area, /2\s*Ongoing applications/i).waitFor()
     await button(area, /1\s*Saved/i).waitFor()
-    await page.getByRole('button', {name:/Europe.*[1-9]/i}).waitFor()
+    assert.equal(fixture.requests.some(({path}) => path === '/catalogue/universities'), false)
   })
 })
 
@@ -163,5 +163,21 @@ test('a due follow-up appears on an open Home without an application revision ch
     await button(journey, /1\s*Needs your action/i).waitFor()
     await button(journey, /1\s*Needs your action/i).click()
     await page.getByRole('button', {name:'Record application progress', exact:true}).waitFor()
+  })
+})
+
+test('Home Explore CTA opens the destination map in Explore', options, async () => {
+  await visit(F.workspaceFixture(), async page => {
+    const hero = page.locator('.home-hero')
+    const browse = button(hero, 'Explore universities')
+    await browse.waitFor()
+    assert.equal(await page.getByRole('region', {name: 'Study destinations map'}).count(), 0)
+    await browse.press('Enter')
+    await page.getByRole('main', {name: 'Explore', exact: true}).waitFor()
+    await button(page, 'Map').click()
+    const map = page.getByRole('dialog', {name: 'Study destinations map'})
+    await button(map, 'Canada').press('Enter')
+    await map.waitFor({state: 'hidden'})
+    assert.equal(await page.getByRole('combobox', {name: 'Country', exact: true}).inputValue(), 'Canada')
   })
 })

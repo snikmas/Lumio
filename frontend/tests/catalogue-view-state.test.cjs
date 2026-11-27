@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
-const {createCatalogueViewStore, setExploreCountry} = require('../lib/catalogue-view-state.ts')
+const {createCatalogueViewStore, startUniversityBrowse} = require('../lib/catalogue-view-state.ts')
 
 function sessionStorage(entries = []) {
   const data = new Map(entries)
@@ -48,22 +48,20 @@ test('legacy shared filters restore to Explore while Saved starts independently'
   assert.equal(saved.getSnapshot().query, '')
 })
 
-test('Home opens a grouped Explore country list and preserves Saved', t => {
+test('Home opens a fresh university list and preserves the award query and Saved details', t => {
   const storage = sessionStorage()
   const open = name => createCatalogueViewStore(name, () => storage)
-  open('explore').update({query: 'old filter', group: false, selected: 'synthetic-programme', scrollY: 300})
+  open('explore').update({query: 'old filter', tab: 'scholarships', scholarshipQuery: 'award query', degree: 'masters', offset: 25, group: false, selected: 'synthetic-programme', scrollY: 300})
   open('saved').update({query: 'retained shortlist filter', selected: 'synthetic-award'})
   globalThis.window = {sessionStorage: storage}
   t.after(() => { delete globalThis.window })
 
-  setExploreCountry('Canada')
+  startUniversityBrowse()
   const explore = open('explore')
-  assert.deepEqual(explore.getSnapshot(), {...explore.getServerSnapshot(), country: 'Canada'})
+  assert.deepEqual(explore.getSnapshot(), {...explore.getServerSnapshot(), scholarshipQuery: 'award query'})
   assert.equal(open('saved').getSnapshot().query, 'retained shortlist filter')
   assert.equal(open('saved').getSnapshot().selected, 'synthetic-award')
 
-  setExploreCountry('')
-  assert.deepEqual(open('explore').getSnapshot(), explore.getServerSnapshot())
 })
 
 test('invalid stored fields or blocked storage leave the view usable', () => {

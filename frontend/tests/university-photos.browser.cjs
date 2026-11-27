@@ -17,6 +17,36 @@ const independent = {...award, university_id: null, name: 'Independent Tidal Awa
 const directorySource = {key: 'general', url: 'https://example.edu/directory', label: 'Official directory', coverage: 'partial',
   checked_on: checkedAt, scope: 'Fixture listings', audience: 'general'}
 
+function exploreFixture(params, university, extraResults) {
+  const query = (params.get('query') ?? '').toLowerCase().trim().split(/\s+/).filter(Boolean)
+  const matches = text => query.every(token => text.toLowerCase().includes(token))
+  const programme = item => ({
+    name: item.name, opportunity_id: item.opportunity_id, levels: ['master'],
+    url: item.target.candidate_url, source_url: null, source_key: null, applicant_scope: null,
+  })
+  const items = []
+  if (params.get('tab') === 'scholarships') {
+    if (extraResults && matches(independent.name)) items.push({
+      id: independent.opportunity_id, title: independent.name, opportunity_id: independent.opportunity_id,
+      url: independent.target.candidate_url, source_url: null, university_id: null, university_name: null,
+      country: independent.target.country, applicant_scope: null, not_expected_for_new_entrants_in: null,
+      closes_on: null, checked_on: checkedAt,
+    })
+  } else {
+    const identity = `${university.name} ${university.country}`
+    const programmeMatch = query.length > 0 && !matches(identity) && matches(`${identity} ${degree.name}`)
+    if (matches(identity) || programmeMatch) items.push({
+      university, matching_programmes: programmeMatch ? [programme(degree)] : [],
+      matching_programme_count: Number(programmeMatch), programme_contributed_match: programmeMatch,
+    })
+    if (extraResults && matches(joint.name)) items.push({
+      university: null, matching_programmes: [programme(joint)], matching_programme_count: 1, programme_contributed_match: true,
+    })
+  }
+  return {ok: true, data: {items, total: items.length, offset: 0, limit: 25,
+    facets: {degrees: ['master'], subjects: ['Engineering'], countries: [university.country]}}}
+}
+
 async function withPhotos(run, {failedImage = false, unknown = false, extraResults = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
@@ -35,6 +65,7 @@ async function withPhotos(run, {failedImage = false, unknown = false, extraResul
       const url = new URL(route.request().url())
       if (url.origin !== origin) return route.abort('blockedbyclient')
       if (url.pathname === media.image && failedImage) return route.abort('failed')
+      if (url.pathname === '/api/catalogue/explore') return route.fulfill({json: exploreFixture(url.searchParams, university, extraResults)})
       if (url.pathname === '/api/catalogue/universities') return route.fulfill({json: {ok: true, data: [university]}})
       if (url.pathname === '/api/catalogue') {
         // Reuse the fixture's complete catalogue envelope, retaining only this synthetic programme.
@@ -51,7 +82,7 @@ async function withPhotos(run, {failedImage = false, unknown = false, extraResul
     const page = await context.newPage()
     page.setDefaultTimeout(12_000)
     page.on('pageerror', error => errors.push(error.message))
-    await page.goto(origin)
+    await page.goto(origin, {waitUntil: 'domcontentloaded', timeout: 30_000})
     await page.getByText('离线样例', {exact: true}).waitFor()
     await page.getByRole('navigation', {name: '主导航'}).getByRole('button', {name: '探索', exact: true}).click()
     await page.locator('.university-card').waitFor()
@@ -97,7 +128,7 @@ test('compact cards and school detail keep photo credits and programme actions r
     assert((await image.boundingBox()).width < 90)
     assert.equal(await card.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
     await assertCredit(page, page)
-    const search = page.getByRole('textbox', {name: '搜索大学、项目、学科或资助'})
+    const search = page.getByRole('searchbox', {name: '搜索大学或项目'})
     await search.fill('Tidal Engineering')
     await card.getByText(degree.name, {exact: true}).waitFor()
     assert.equal(await page.locator('.university-profile').count(), 0, 'Credit disclosure must not open the university')
@@ -109,15 +140,14 @@ test('compact cards and school detail keep photo credits and programme actions r
     await assertFullBleed(profile.locator('.university-visual').locator('..'), 340)
     await assertCredit(profile, page)
     await profile.getByRole('link', {name: '官方课程信息', exact: true}).waitFor()
-    const programme = page.locator('.opportunity-row').filter({has: page.getByRole('button', {name: degree.name, exact: true})})
-    const title = programme.getByRole('button', {name: degree.name, exact: true})
+    const title = page.getByRole('region', {name: '匹配项目', exact: true}).getByRole('button', {name: degree.name, exact: true})
     await title.click()
     const detail = page.locator('.opportunity-detail')
     await detail.getByRole('heading', {name: degree.name, exact: true}).waitFor()
     await detail.getByRole('button', {name: '加入对比', exact: true}).waitFor()
     await page.getByRole('button', {name: '返回大学', exact: true}).click()
     await profile.getByRole('heading', {name: university.name_zh, exact: true}).waitFor()
-    assert(await title.evaluate(button => button === document.activeElement), 'Back restores the programme opener')
+    await title.and(page.locator(':focus')).waitFor()
     const scholarships = profile.getByRole('button', {name: '奖学金', exact: true})
     await scholarships.click()
     assert.equal(await scholarships.getAttribute('aria-pressed'), 'true')
@@ -128,7 +158,7 @@ test('compact cards and school detail keep photo credits and programme actions r
     await page.getByRole('button', {name: '浏览所有项目', exact: true}).click()
     await page.locator('#university-programme-directory').waitFor()
     await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
-    assert(await open.evaluate(button => button === document.activeElement), 'Back restores the school opener')
+    await open.and(page.locator(':focus')).waitFor()
     assert.equal(await search.inputValue(), 'Tidal Engineering')
     await card.locator('.university-card-open').getByText(university.name_zh, {exact: true}).waitFor()
   })
@@ -179,29 +209,40 @@ for (const [scenario, settings] of [['unknown university', {unknown: true}], ['f
   })
 }
 
-test('mixed searches preserve genuine matches and keep other programmes and independent awards reachable', options, async () => {
+test('Explore tabs keep matching programmes and independent awards reachable with their own search', options, async () => {
   await withPhotos(async page => {
-    const search = page.getByRole('textbox', {name: '搜索大学、项目、学科或资助'})
+    const search = page.getByRole('searchbox', {name: '搜索大学或项目'})
     const card = page.locator('.university-card')
     assert.equal(await card.locator('.university-location').textContent(), '英国')
     const match = card.getByText(degree.name, {exact: true})
     assert.equal(await match.count(), 0)
-    const verifyOtherResults = async () => {
-      for (const [heading, record] of [['其他项目', joint], ['独立资助', independent]]) {
-        const title = page.locator('section').filter({has: page.getByRole('heading', {name: heading, exact: true})})
-          .getByRole('button', {name: record.name, exact: true})
-        await title.click()
-        await page.locator('.opportunity-detail').getByRole('heading', {name: record.name, exact: true}).waitFor()
-        await page.getByRole('button', {name: '返回列表', exact: true}).click()
-        assert(await title.evaluate(button => button === document.activeElement))
-      }
+
+    async function openAndReturn(title, record) {
+      await title.click()
+      await page.locator('.opportunity-detail').getByRole('heading', {name: record.name, exact: true}).waitFor()
+      await page.getByRole('button', {name: '返回列表', exact: true}).click()
+      await title.and(page.locator(':focus')).waitFor()
     }
-    await verifyOtherResults()
+
+    const jointTitle = page.getByRole('button', {name: joint.name, exact: true})
+    await openAndReturn(jointTitle, joint)
+    assert.equal(await page.getByRole('button', {name: independent.name, exact: true}).count(), 0)
     await search.fill('Tidal')
     await match.waitFor()
-    await verifyOtherResults()
-    assert.equal(await page.locator('.catalogue-view-switch, .coverage-note').count(), 0)
-    assert.equal(await page.locator('.opportunity-row').count(), 2)
+    await openAndReturn(jointTitle, joint)
+
+    await page.getByRole('tab', {name: '奖学金', exact: true}).click()
+    const awardSearch = page.getByRole('searchbox', {name: '搜索奖学金'})
+    assert.equal(await awardSearch.inputValue(), '')
+    await awardSearch.fill('Independent')
+    await openAndReturn(page.getByRole('button', {name: independent.name, exact: true}), independent)
+    assert.equal(await awardSearch.inputValue(), 'Independent')
+    assert.equal(await jointTitle.count(), 0)
+    assert.equal(await page.locator('.university-card').count(), 0)
+    assert.equal(await page.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
+    await page.getByRole('tab', {name: '大学', exact: true}).click()
+    assert.equal(await search.inputValue(), 'Tidal')
+    await match.waitFor()
 
     for (const query of ['United Kingdom', 'Manchester']) {
       await search.fill(query)
@@ -221,11 +262,12 @@ test('mixed searches preserve genuine matches and keep other programmes and inde
     await directoryTitle.press('Enter')
     await page.locator('.opportunity-detail').getByRole('heading', {name: degree.name, exact: true}).waitFor()
     await page.getByRole('button', {name: '返回大学', exact: true}).click()
-    assert(await directoryTitle.evaluate(button => button === document.activeElement), 'Back restores the filtered directory row')
+    await directoryTitle.and(page.locator(':focus')).waitFor()
     assert.equal(await directorySearch.inputValue(), 'Tidal')
     await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
     await search.fill('no results fixture only')
-    await page.getByText('0 所大学', {exact: true}).waitFor()
-    assert.equal(await page.locator('.university-card, .opportunity-row').count(), 0)
+    await page.getByText('大学搜索结果 · 0', {exact: true}).waitFor()
+    assert.equal(await page.locator('.university-card').count(), 0)
+    assert.equal(await jointTitle.count(), 0)
   }, {extraResults: true})
 })

@@ -33,9 +33,10 @@ async function fixturePage(run) {
   try {
     assert.equal((await read(page, '/bootstrap')).mode, 'fixture')
     await page.goto(origin)
-    await page.getByRole('button', {name:'探索',exact:true}).click()
+    await page.getByRole('button', {name:'申请',exact:true}).click()
     await page.locator('.manual-research > summary').click()
     await page.getByRole('button', {name:'创建准备对话',exact:true}).click()
+    await page.waitForFunction(() => Boolean(sessionStorage.getItem('jingdong-chat-id')))
     await page.locator('input[type=url]').fill(programme)
     await run(page)
   } finally {
@@ -404,6 +405,7 @@ test('JOB-01/02 Saved opens the enqueue receipt immediately and assistant opens 
     return route.fallback()
   })
   try {
+    await page.getByRole('navigation', {name:'主导航'}).getByRole('button', {name:'探索',exact:true}).click()
     await openRecord(page, entry)
     const detail = page.locator('.opportunity-detail')
     const bookmark = detail.getByRole('button', {name:'收藏这个条目',exact:true})
@@ -479,7 +481,7 @@ async function enqueueAfterWorkerRefresh(page, job, readyAction) {
   // The browser's normal poll must sync both the retained job and its active chat before setup writes again.
   await result.getByRole('button', {name:readyAction,exact:true}).and(page.locator('button:enabled')).waitFor()
   assert.equal(await page.getByRole('combobox', {name:'当前对话的研究',exact:true}).inputValue(), job.job_id)
-  assert.equal(await page.locator('.manual-research').getByRole('combobox').inputValue(), job.workflow_id)
+  assert.equal(await page.locator('.preparation-panel').getByRole('combobox').inputValue(), job.workflow_id)
   const refreshed = await read(page, chatPath)
   assert.equal(refreshed.workflow_summary.workflow_id, job.workflow_id)
   assert.equal(refreshed.workflow_summary.workflow_revision, job.workflow_revision)

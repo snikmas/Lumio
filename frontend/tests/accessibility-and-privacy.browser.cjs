@@ -7,6 +7,7 @@ const os = require('node:os')
 const path = require('node:path')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
+const {universitySearch} = require('./explore-navigation.cjs')
 
 // Use tests/browser_profile_fixture.py with a fresh /tmp workspace and an
 // isolated Next frontend pointed at that API. The marker is checked before UI access.
@@ -21,7 +22,7 @@ const main = page => page.getByRole('main')
 const nav = page => page.getByRole('navigation', {name: '主导航'})
 const launcher = page => button(page, '问小渡')
 const composer = scope => scope.getByRole('textbox', {name: /小渡.*消息/})
-const explore = page => page.getByRole('region', {name: '留学目的地地图'}).getByRole('button', {name: /浏览全部/})
+const explore = page => button(main(page), '探索大学').first()
 
 async function fixturePage(run, settings = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
@@ -383,15 +384,20 @@ test('Chromium desktop zoom at 200% preserves keyboard access after reflow', opt
   await page.getByRole('main', {name: '探索', exact: true}).waitFor()
 }, {nativeZoom: true}))
 
-test('Home destination and stage choices work with artwork blocked and reduced motion', options, async () => fixturePage(async page => {
-  const destinations = page.getByRole('region', {name: /留学目的地/})
-  const unitedKingdom = button(destinations, /英国.*所大学/)
-  await unitedKingdom.and(page.locator('button:enabled')).waitFor()
+test('Explore destination and Home stage choices work with artwork blocked and reduced motion', options, async () => fixturePage(async page => {
   assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true)
+  await openPage(page, '探索')
+  const map = button(main(page), '地图')
+  await tabTo(page, map)
+  await page.keyboard.press('Enter')
+  const destinations = page.getByRole('dialog', {name: '留学目的地地图', exact: true})
+  const unitedKingdom = button(destinations, '英国')
+  await unitedKingdom.waitFor()
   await tabTo(page, unitedKingdom)
   await visibleFocus(unitedKingdom)
   await page.keyboard.press('Enter')
-  await page.getByRole('main', {name: '探索', exact: true}).waitFor()
+  await destinations.waitFor({state: 'hidden'})
+  assert.equal(await main(page).getByRole('combobox', {name: '国家或地区', exact: true}).inputValue(), 'United Kingdom')
   await openPage(page, '首页')
   const journey = page.getByRole('region', {name: /申请旅程/})
   const nextStep = button(journey.getByRole('list', {name: '申请里程碑'}), '等待')
@@ -604,12 +610,12 @@ test('failed library requests and saved drafts expose text status without relyin
 
 test('catalogue labels distinguish unknown funding from the selected comparison row', options, async () => fixturePage(async page => {
   await openPage(page, '探索')
-  const search = main(page).getByRole('textbox', {name: '搜索大学、项目、学科或资助'})
+  const search = universitySearch(page)
   await search.waitFor()
   await contrast(search, '::placeholder')
   const {data} = await page.evaluate(async () => (await fetch('/api/catalogue?limit=100')).json())
-  const opportunity = data.entries.find(item => item.catalogue.funding_state === 'unknown')
-  assert.ok(opportunity)
+  const opportunity = data.entries.find(item => (item.catalogue?.funding_state ?? 'unknown') === 'unknown')
+  assert.ok(opportunity, 'Expected a catalogue opportunity with unknown funding')
   await openRecord(page, opportunity)
   const row = page.locator('.opportunity-detail')
   const funding = row.getByText('资助情况待核实', {exact: true}).first()

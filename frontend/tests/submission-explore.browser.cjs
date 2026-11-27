@@ -3,12 +3,13 @@ const assert = require('node:assert/strict')
 const {randomUUID} = require('node:crypto')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
+const {catalogueTab, universitySearch} = require('./explore-navigation.cjs')
 
 const origin = process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 65000}
 const {chinese, names} = require('./academic-labels.cjs')
 const button = (scope, name) => scope.getByRole('button', {name: chinese(name), exact: true})
-const search = page => page.getByRole('textbox', {name: '搜索大学、项目、学科或资助', exact: true})
+const search = universitySearch
 const detail = page => page.locator('.opportunity-detail')
 const programmeRow = (page, title) => page.locator('.opportunity-row').filter({has: button(page, title)})
 const universityCard = (page, title) => page.locator('.university-card').filter({has: page.getByRole('heading', {name: names[title] || title, exact: true})})
@@ -48,6 +49,7 @@ async function data(context, path, options) {
 }
 
 async function nav(page, label) {
+  await page.getByText('离线样例', {exact: true}).waitFor()
   const menu = button(page, '切换侧栏')
   if (await menu.isVisible()) await menu.click()
   const navigation = page.getByRole('navigation', {name: '主导航'})
@@ -64,6 +66,7 @@ async function grouped(page, text, name) {
 
 async function programmes(page) {
   await nav(page, '探索')
+  await catalogueTab(page).click()
 }
 
 async function openProgramme(page, title, query = title) {
@@ -83,8 +86,7 @@ async function exactFocus(locator) {
 
 test('EXP-01 identifies course pages, genuine directories, shared URLs and indexed award gaps', options, async () => run(async (page, context) => {
   const universities = await data(context, '/catalogue/universities')
-  const map = page.getByRole('region', {name: '留学目的地地图'})
-  await map.getByText(/^收录 [1-9]\d* 所大学/).waitFor()
+  assert.equal(await page.getByRole('region', {name: '留学目的地地图'}).count(), 0)
   assert.equal(await page.getByRole('region', {name: '近期来源核查'}).count(), 0)
 
   await nav(page, '探索')
@@ -173,6 +175,7 @@ test('EXP-04 compares confirmed budget with supported tuition and retains the aw
   await chooseComparison(page, msc)
   await chooseComparison(page, award)
   await compare(page).locator('summary').filter({hasText: /^展开详细对比/}).click()
+  await catalogueTab(page).click()
   await search(page).fill(msc)
   const funding = comparisonRow(page, '资助')
   const tuition = comparisonRow(page, '学费与预算')
@@ -236,6 +239,8 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
   await universityOpener.press('Enter')
   const msc = 'MSc Advanced Computer Science'
   const award = 'Manchester Alumni Loyalty Discount'
+  const allProgrammes = button(page, '浏览所有项目')
+  if (await allProgrammes.isVisible()) await allProgrammes.press('Enter')
   const programme = button(programmeRow(page, msc), msc)
   await programme.focus()
   const universityScroll = await page.evaluate(() => scrollY)
@@ -269,7 +274,7 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
   assert.equal(await search(page).inputValue(), 'Manchester')
 }))
 
-test('EXP-07 and CAT-01 fit the first photo card at 390×844 and retain keyboard filters and Chinese matching', options, async () => run(async page => {
+test('EXP-07 and CAT-01 fit the first photo card at 390×844 and retain keyboard filter editing', options, async () => run(async page => {
   await nav(page, '探索')
   const card = page.locator('.university-card').first()
   const title = card.getByRole('heading')
@@ -282,32 +287,32 @@ test('EXP-07 and CAT-01 fit the first photo card at 390×844 and retain keyboard
   assert.equal(await card.locator('img').count(), 1)
   assert(await search(page).isVisible())
   assert.equal(await page.locator('.coverage-note').count(), 0)
-  const filters = page.locator('summary').filter({hasText: /^筛选/})
+  const filters = page.getByRole('button', {name: /^筛选(?: · \d+)?$/})
   const degree = page.getByRole('combobox', {name: '学位', exact: true})
+  const subject = page.getByRole('combobox', {name: '学科', exact: true})
   assert.equal(await degree.isVisible(), false)
   await filters.press('Enter')
-  await degree.focus()
-  await degree.press('ArrowDown')
-  assert.notEqual(await degree.inputValue(), '')
-  await page.locator('summary').filter({hasText: /^筛选（1）$/}).waitFor()
-  function result() {return page.locator('.catalogue-results p[aria-live="polite"]').first()}
-  const filtered = await result().innerText()
-  await button(page, '重置当前筛选').press('Enter')
-  assert.notEqual(await result().innerText(), filtered)
-  assert.equal(await degree.inputValue(), '')
-
   await degree.selectOption('bachelor')
-  const subject = page.getByRole('combobox', {name: '学科', exact: true})
-  const nursing = subject.locator('option[value="Nursing"]')
-  assert.equal(await nursing.textContent(), '护理')
+  await page.keyboard.press('Escape')
+  await exactFocus(filters)
   await filters.press('Enter')
+  assert.equal(await degree.inputValue(), '')
+  await degree.selectOption('bachelor')
+  await subject.selectOption({label: '护理'})
+  await button(page, '显示大学').press('Enter')
+  await page.getByRole('button', {name: '筛选 · 2', exact: true}).waitFor()
+  await button(page, '清除全部筛选').press('Enter')
+  assert.equal(await filters.innerText(), '筛选')
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   const rows = page.locator('.university-card h2')
-  await search(page).fill('护理')
-  await rows.nth(2).waitFor()
-  const chineseMatches = await rows.allTextContents()
-  await search(page).fill('Nursing')
-  assert.deepEqual(await rows.allTextContents(), chineseMatches)
-  assert.equal(chineseMatches.length, 3)
+  const matchingSchools = async query => {
+    await search(page).fill('no results expected')
+    await page.getByText('没有符合搜索条件的结果。', {exact: true}).waitFor()
+    await search(page).fill(query)
+    await rows.first().waitFor()
+    return rows.allTextContents()
+  }
+  assert.deepEqual(await matchingSchools('护理'), await matchingSchools('Nursing'))
 }, {width: 390, height: 844}))
 
 test('EXP-08 retains per-record note drafts, saves explicitly and shows a concurrent revision conflict', options, async () => run(async (page, context, put) => {

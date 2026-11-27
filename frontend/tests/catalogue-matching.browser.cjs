@@ -1,3 +1,4 @@
+const {scholarships} = require('./catalogue-navigation.cjs')
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
@@ -27,45 +28,47 @@ test('Chinese catalogue searches and the localized subject selector match stable
     page.setDefaultTimeout(12_000)
     await page.goto(origin)
     await page.getByText('离线样例', {exact: true}).waitFor()
-    const shownIds = async count => {
-      await page.waitForFunction(
-        count => document.querySelectorAll('.opportunity-row').length === count, count,
-      )
-      const titles = page.locator('.opportunity-row').getByRole('heading').getByRole('button')
-      return titles.evaluateAll(buttons => buttons.map(button => button.id.slice('title-'.length)).sort())
+    const catalogue = await page.evaluate(async () => (await (await fetch('/api/catalogue?limit=100')).json()).data.entries)
+    const schools = [...new Set(nursingIds.map(id => catalogue.find(item => item.opportunity_id === id).university_id))].sort()
+    const shownSchools = async count => {
+      const cards = page.locator('.university-card button[id^="university-"]')
+      await page.waitForFunction(count => document.querySelectorAll('.university-card').length === count, count)
+      return cards.evaluateAll(buttons => buttons.map(button => button.id.slice('university-'.length)).sort())
     }
-    const grouped = page.getByRole('button', {name: '大学卡片', exact: true})
-    const programmes = page.getByRole('button', {name: '项目与资助', exact: true})
     const search = page.getByLabel('搜索大学、项目、学科或资助', {exact: true})
     const explore = page.getByRole('navigation', {name: '主导航'}).getByRole('button', {name: '探索', exact: true})
     await explore.click()
-    await programmes.click()
     const degree = page.getByRole('combobox', {name: '学位', exact: true})
     await degree.selectOption('bachelor')
     for (const query of ['护理', 'Nursing']) {
       await search.fill('no matches expected')
-      assert.deepEqual(await shownIds(0), [])
+      assert.deepEqual(await shownSchools(0), [])
       await search.fill(query)
-      assert.deepEqual(await shownIds(4), [...nursingIds].sort())
+      assert.deepEqual(await shownSchools(schools.length), schools)
     }
     await search.fill('')
     const subject = page.getByRole('combobox', {name: '学科', exact: true})
     await subject.selectOption({label: '护理'})
-    assert.deepEqual(await shownIds(4), [...nursingIds].sort())
+    assert.deepEqual(await shownSchools(schools.length), schools)
     await subject.selectOption('')
     await degree.selectOption('')
 
-    const university = page.getByRole('button', {name: '查看大学详情 · 曼彻斯特大学', exact: true})
+    const university = page.getByRole('button', {name: '曼彻斯特大学', exact: true})
     for (const query of ['曼彻斯特大学', 'Manchester']) {
-      await grouped.click()
       await search.fill('no matches expected')
       await university.waitFor({state: 'hidden'})
       await search.fill(query)
       await university.waitFor()
       assert.equal(await university.getAttribute('id'), 'university-63aeb941-3434-54bd-9add-4cd60040b76b')
       assert.equal(await page.locator('.university-card').count(), 1)
-      await programmes.click()
-      assert.deepEqual(await shownIds(2), [...manchesterIds].sort())
+      await university.click()
+      for (const id of manchesterIds) {
+        const item = catalogue.find(entry => entry.opportunity_id === id)
+        if (item.kind === 'scholarship') await scholarships(page)
+        else await page.getByRole('button', {name: '项目', exact: true}).click()
+        await page.locator('#title-' + id).waitFor()
+      }
+      await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
     }
   } finally {
     await browser.close()

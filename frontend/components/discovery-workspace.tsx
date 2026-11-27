@@ -5,17 +5,18 @@ import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {catalogueText, intakeLabel} from '../lib/catalogue-display'
 import {AcademicName, OriginalAcademicNames, useAcademicLabel} from '@/lib/academic-names'
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode} from 'react'
-import {ArrowLeft, ArrowRight, Bookmark, ExternalLink, MapPin, Search} from 'lucide-react'
+import {ArrowLeft, Bookmark, ExternalLink, MapPin, Search} from 'lucide-react'
 import {
   benefitLabels, benefitTerms, checkDate, countryLabel, degreeLabels, feeTerms, filterOpportunities, filters,
-  fundingLabels, nextCatalogueDeadline, providerLabels, savedOpportunity, sortByCatalogueDeadline, staleDate, subjectLabel, unknown, type CatalogueFilters, type Opportunity,
+  fundingLabels, nextCatalogueDeadline, programmeSearchMatches, providerLabels, savedOpportunity, sortByCatalogueDeadline, staleDate, subjectLabel, unknown, type CatalogueFilters, type Opportunity,
   type SavedItem, type University,
 } from '@/lib/catalogue'
-import {universityCoverageSummary, universityResourceLinks, type UniversityResources} from '@/lib/catalogue-resource-links'
+import {universityResourceLinks, type UniversityResources} from '@/lib/catalogue-resource-links'
 import {useCatalogue, useCatalogueRead} from '@/lib/use-catalogue'
 import {useCatalogueComparison} from '@/lib/use-catalogue-comparison'
 import {useCatalogueLocation} from '@/lib/use-catalogue-location'
 import {universityMedia} from '@/lib/university-media'
+import campusAttributions from '../public/universities/attributions.json'
 import type {CatalogueReference, Workspace} from '@/lib/use-workspace'
 import type {ProfileFields} from '@/lib/profile-editor'
 import {api, type Evidence} from '@/lib/workspace-api'
@@ -141,15 +142,16 @@ function useDiscovery(name: 'explore' | 'saved', workspace: Workspace, onBookmar
 export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener) {
   const model = useDiscovery('explore', workspace, onBookmarkChange)
   const {context, entries, universities, navigation} = model
-  const {view, location, body, openUniversity, back, clearFilters} = navigation
+  const {view, location, body, back, clearFilters} = navigation
   const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId)
   const selected = view.selected && (entries.find(item => item.opportunity_id === view.selected) ?? model.savedItem(view.selected)?.snapshot)
   const shown = filterOpportunities(entries, entries, universities, view, workspace.connection?.academic_names)
   const knownUniversities = universities.filter(university => shown.some(item => item.university_id === university.university_id))
   const indexedUniversities = new Set(knownUniversities.map(university => university.university_id))
   const ungrouped = shown.filter(item => !indexedUniversities.has(item.university_id ?? ''))
-  const narrowed = filterKeys.some(key => Boolean(view[key]))
-  const grid = view.group && universities.length > 0
+  const matches = programmeSearchMatches(shown, entries, universities, view, workspace.connection?.academic_names)
+  const otherProgrammes = ungrouped.filter(item => item.kind === 'programme')
+  const independentAwards = ungrouped.filter(item => item.kind === 'scholarship')
   const campusPage = currentUniversity && location === 'university'
 
   return <div className={`page-content discovery-content ${styles.explorePage}`}>
@@ -159,34 +161,32 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
     <MutationStatus model={model}/>
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
     {context.data && <div ref={body} tabIndex={-1} className="catalogue-results" aria-label={t("探索内容")}>
+      {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
+        <BackButton onClick={back}>{t("返回大学列表")}</BackButton>
+        <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} model={model} matches={matches.filter(item => item.university_id === currentUniversity.university_id)}/>
+      </div>}
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : currentUniversity ? t("返回大学") : t("返回列表")}</BackButton>
         <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} renderDeadlineWatch={renderDeadlineWatch}/>
-      </> : campusPage ? <div className={styles.campusPage}>
-        <BackButton onClick={back}>{t("返回大学列表")}</BackButton>
-        <UniversityDetail university={currentUniversity} model={model}/>
-      </div> : location === 'list' ? <>
+      </> : campusPage ? null : location === 'list' ? <>
         <CatalogueFiltersPanel model={model} entries={entries}/>
         <p className="section-description">{t("筛选精选项目与资助。打开大学可搜索本校的专业与奖学金目录。")}</p>
         <details className="manual-research"><summary>{t("已有官方项目链接？手动准备")}</summary><PreparationPanel workspace={workspace} openApplication={onPrepare}/></details>
-        <div className="catalogue-view-switch" role="group" aria-label={t("目录视图")}>
-          <button aria-pressed={view.group} onClick={() => navigation.update({group: true})}>{t("大学卡片")}</button>
-          <button aria-pressed={!view.group} onClick={() => navigation.update({group: false})}>{t("项目与资助")}</button>
-        </div>
         <Comparison model={model}/>
         <div className={styles.resultsSummary}>
-          <p className={styles.resultCount} aria-live="polite">{grid
-            ? t("{0} 所匹配大学 · {1} 个精选项目匹配 · {2} 项资助匹配", knownUniversities.length, shown.filter(item => item.kind === 'programme').length, shown.filter(item => item.kind === 'scholarship').length)
-            : t("{0} 个匹配条目（精选项目与资助）", shown.length)}</p>
-          <CoverageNote model={model}/>
+          <p className={styles.resultCount} aria-live="polite">{copy(
+            `${knownUniversities.length} ${knownUniversities.length === 1 ? 'university' : 'universities'}`,
+            `${knownUniversities.length} 所大学`,
+          )}</p>
+          <PhotoCredits/>
         </div>
         {shown.length === 0 ? entries.length > 0 ? <Empty title={t("已覆盖目录中没有匹配结果")} action={t("清除筛选")} onAction={clearFilters}>{t("可以减少筛选条件，或查看大学官方目录了解更多项目。")}</Empty>
           : <p className="empty-state">{t("目录中还没有可浏览的项目与资助。")}</p>
-          : grid ? <>
-            <div className="university-grid">{knownUniversities.map(university => <UniversityCard key={university.university_id} university={university} programmeCount={shown.filter(item => item.university_id === university.university_id && item.kind === 'programme').length} onOpen={openUniversity}/>)}</div>
-            {narrowed && <section aria-label={t("匹配项目与资助")}><h2 className="section-title">{t("匹配的精选项目与资助")}</h2><OpportunityList items={shown} model={model}/></section>}
-            {!narrowed && ungrouped.length > 0 && <section className="independent-awards"><h2 className="section-title">{t("联合项目与独立资助")}</h2><OpportunityList items={ungrouped} model={model}/></section>}
-          </> : <OpportunityList items={shown} model={model}/>}
+          : <>
+            <div className="university-grid">{knownUniversities.map(university => <UniversityCard key={university.university_id} university={university} match={matches.find(item => item.university_id === university.university_id)} model={model}/>)}</div>
+            {otherProgrammes.length > 0 && <section><h2 className="section-title">{copy('Other programmes', '其他项目')}</h2><OpportunityList items={otherProgrammes} model={model}/></section>}
+            {independentAwards.length > 0 && <section className="independent-awards"><h2 className="section-title">{copy('Independent awards', '独立资助')}</h2><OpportunityList items={independentAwards} model={model}/></section>}
+          </>}
       </> : <><UnavailableSelection model={model}/>
         {view.selected === cdeAwardId && <FundingPreparationPanel
           opportunityId={view.selected} workspace={workspace} openDetails/>}
@@ -199,39 +199,72 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
   onExplore: () => void
 }) {
   const model = useDiscovery('saved', workspace, onBookmarkChange)
-  const {saved, entries, universities, navigation} = model
-  const {view, location, body, back, clearFilters} = navigation
+  const label = useAcademicLabel()
+  const {saved, schoolSaves, entries, universities, context, navigation} = model
+  const {view, location, body, back, clearFilters, openUniversity} = navigation
   const savedEntries = saved.data?.map(savedOpportunity) ?? []
+  const savedSchools = schoolSaves.resource.data ?? []
   const [deadlineSort, setDeadlineSort] = useState(false)
   const matching = filterOpportunities(savedEntries, entries, universities, view, workspace.connection?.academic_names)
   const shown = deadlineSort ? sortByCatalogueDeadline(matching) : matching
   const selected = view.selected && (savedEntries.find(item => item.opportunity_id === view.selected) ?? entries.find(item => item.opportunity_id === view.selected))
+  const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId)
+  const campusPage = currentUniversity && location === 'university'
+  const total = savedEntries.length + savedSchools.length
 
   return <div className={`page-content discovery-content ${styles.savedPage}`}>
-    {!selected && <Heading title={t("我的收藏")} description={t("整理有意向的项目与资助，添加备注并对比。")}/>}
+    {!selected && !campusPage && <Heading title={t("我的收藏")} description={t("查看收藏的大学，为项目与资助添加备注并对比。")}/>}
     <ReadStatus resource={saved} label={t("收藏")}/>
-    {model.context.error && savedEntries.length > 0 && <ReadStatus resource={model.context} label={t("补充目录信息")}/>}
+    {!schoolSaves.resource.error && <ReadStatus resource={schoolSaves.resource} label={t("收藏的大学")}/>}
+    {context.error && (total > 0 || location !== 'list') && <ReadStatus resource={context} label={t("补充目录信息")}/>}
     <MutationStatus model={model}/>
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
-    {saved.data && <div className="catalogue-results" ref={body} tabIndex={-1} aria-label={t("收藏内容")}>
+    <div className="catalogue-results" ref={body} tabIndex={-1} aria-label={t("收藏内容")}>
+      {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
+        <BackButton onClick={back}>{t("返回列表")}</BackButton>
+        <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} model={model}/>
+      </div>}
       {selected ? <>
-        <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : t("返回列表")}</BackButton>
-        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} shortlisted renderDeadlineWatch={renderDeadlineWatch}/>
-      </> : location !== 'list' ? <UnavailableSelection model={model}/>
-        : saved.data.length === 0 && !saved.error && !saved.loading ? <Empty title={t("还没有收藏")} action={t("去探索大学")} onAction={onExplore}>{t("在探索中收藏感兴趣的学位项目或资助。")}</Empty>
-        : saved.data.length > 0 && <>
-          <CatalogueFiltersPanel model={model} entries={savedEntries} shortlist/>
-          <Comparison model={model}/>
-          <label className={styles.sortControl}>{t("排序")}<select aria-label={t("收藏排序")} value={deadlineSort ? 'deadline' : 'name'} onChange={event => setDeadlineSort(event.target.value === 'deadline')}><option value="name">{t("项目名称")}</option><option value="deadline">{t("记录的日期（最近在前）")}</option></select></label>
-          <p className={styles.savedCount} aria-live="polite">{t("已收藏")} {saved.data.length} {t("项")}{shown.length !== saved.data.length && t(" · {0} 个匹配收藏", shown.length)}</p>
-          {shown.length ? <OpportunityList items={shown} model={model} shortlist renderDeadlineWatch={renderDeadlineWatch}/>
-            : <Empty title={t("没有符合筛选条件的收藏")} action={t("清除筛选")} onAction={clearFilters}/>}
-        </>}
-    </div>}
+        <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : view.selectedUniversityId ? t("返回大学") : t("返回列表")}</BackButton>
+        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk}
+          shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/>
+      </> : campusPage ? null : location !== 'list' ? (context.data || context.error) && <UnavailableSelection model={model}/>
+        : total === 0 && saved.data && schoolSaves.resource.data && !saved.error && !schoolSaves.resource.error
+          ? <Empty title={t("还没有收藏")} action={t("去探索大学")} onAction={onExplore}>{t("在探索中收藏感兴趣的大学、项目或资助。")}</Empty>
+          : <>
+            {total > 0 && <p className={styles.savedCount} aria-live="polite">{t("已收藏")} {total} {t("项")}</p>}
+            {savedSchools.length > 0 && <section aria-label={t("收藏的大学")}>
+              <h2 className="section-title">{t("收藏的大学")}</h2>
+              {context.loading && !context.data && <ReadStatus resource={context} label={t("大学目录")}/>}
+              {(context.data || context.error) && <ul className={styles.itemList}>{savedSchools.map(({university_id: id}) => {
+                const university = universities.find(item => item.university_id === id)
+                const name = university && (currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))
+                return <li key={id} className={`opportunity-row ${styles.row} ${styles.cardRow}`}>
+                  <div>
+                    {university && name ? <>
+                      <h3><button id={`university-${id}`} className="text-action" onClick={event => openUniversity(id, event.currentTarget)}>{name}</button></h3>
+                      <p>{universityLocation(university)}</p>
+                    </> : <p>{t("目录中暂时找不到这所大学。")}</p>}
+                  </div>
+                  {(university || context.data) && <button className="outline-button" aria-label={name ? t("取消收藏大学：{0}", name) : undefined}
+                    disabled={schoolSaves.busy(id)} onClick={() => void schoolSaves.toggle(id)}>{t("取消收藏")}</button>}
+                </li>
+              })}</ul>}
+            </section>}
+            {savedEntries.length > 0 && <>
+              <CatalogueFiltersPanel model={model} entries={savedEntries} shortlist/>
+              <Comparison model={model}/>
+              <label className={styles.sortControl}>{t("排序")}<select aria-label={t("收藏排序")} value={deadlineSort ? 'deadline' : 'name'} onChange={event => setDeadlineSort(event.target.value === 'deadline')}><option value="name">{t("项目名称")}</option><option value="deadline">{t("记录的日期（最近在前）")}</option></select></label>
+              {shown.length !== savedEntries.length && <p className={styles.savedCount} aria-live="polite">{t("{0} 个匹配收藏", shown.length)}</p>}
+              {shown.length ? <OpportunityList items={shown} model={model} shortlist renderDeadlineWatch={renderDeadlineWatch}/>
+                : <Empty title={t("没有符合筛选条件的收藏")} action={t("清除筛选")} onAction={clearFilters}/>}
+            </>}
+          </>}
+    </div>
   </div>
 }
 
-function ReadStatus({resource, label}: {resource: DiscoveryModel['context'] | DiscoveryModel['saved']; label: string}) {
+function ReadStatus({resource, label}: {resource: DiscoveryModel['context'] | DiscoveryModel['saved'] | DiscoveryModel['schoolSaves']['resource']; label: string}) {
   if (resource.error) return <div className={`connection-notice ${styles.readStatus}`} role="alert">
     <p>{t("暂时无法读取{0}。", label)}{resource.data && t("正在显示上次读取的内容。")}</p>
     <button className="outline-button" onClick={() => void resource.load()}>{t("重试")}</button>
@@ -243,6 +276,11 @@ function ReadStatus({resource, label}: {resource: DiscoveryModel['context'] | Di
 function MutationStatus({model}: {model: DiscoveryModel}) {
   return <>
     <p className="sr-only" role="status">{model.announcement}</p>
+    {model.schoolSaves.resource.error && <ReadStatus resource={model.schoolSaves.resource} label={t("收藏的大学")}/>}
+    {model.schoolSaves.error && <div className={`connection-notice ${styles.readStatus}`} role="alert">
+      <p>{t("未能更新大学收藏，请重试。")}</p>
+      <button className="outline-button" onClick={() => void model.schoolSaves.retry()}>{t("重试")}</button>
+    </div>}
     {model.removal && <RemoveBookmarkDialog model={model}/>}
     {model.pendingUndos.map(removal => <div key={removal.undo_id} className={styles.undoNotice} role="status"><span>{t("已取消收藏")} <AcademicName value={removal.label}/>{t("。备注和提醒设置可在 5 分钟内恢复。")}</span><button className="outline-button" disabled={model.blocked || Boolean(model.savedItem(removal.opportunity_id))} onClick={() => void model.undoBookmark(removal.opportunity_id)}>{t("撤销取消收藏")}</button>{model.savedItem(removal.opportunity_id) && <span>{t("此条目已重新收藏，保留最新记录。")}</span>}</div>)}
     {model.comparison.storageWarning && <p className="section-description" role="status">{t("对比选择将保留在当前页面。")}</p>}
@@ -304,14 +342,6 @@ function UnavailableSelection({model}: {model: DiscoveryModel}) {
   </>
 }
 
-function CoverageNote({model}: {model: DiscoveryModel}) {
-  return <details className={`coverage-note ${styles.coverage}`}>
-    <summary>{t("精选项目与资助的收录范围")}</summary>
-    <p>{model.catalogue?.coverage}</p>
-    <p>{t("目前收录部分项目与资助。准备前请核对最新官方信息。")}</p>
-  </details>
-}
-
 const narrowFilters = '(max-width: 640px)'
 function subscribeFilterWidth(listener: () => void) {
   const media = window.matchMedia(narrowFilters)
@@ -370,33 +400,59 @@ function CatalogueFiltersPanel({model, entries, shortlist = false}: {model: Disc
   </div>
 }
 
-function UniversityCard({university, programmeCount, onOpen}: {university: University; programmeCount: number; onOpen: (id: string, target: HTMLElement) => void}) {
+function copy(en: string, zh: string) {
+  return currentLanguage() === 'en' ? en : zh
+}
+
+function universityLocation(university: University) {
+  const city = university.city && catalogueText(university.city)
+  const country = countryLabel(university.country)
+  return [city && city.trim().toLowerCase() !== country.trim().toLowerCase() ? city : '', country].filter(Boolean).join(' · ')
+}
+
+function UniversityBookmark({university, name, model}: {university: University; name: string; model: DiscoveryModel}) {
+  const id = university.university_id
+  const saved = model.schoolSaves.isSaved(id)
+  return <button type="button" className={styles.schoolBookmark} aria-label={copy(`Save ${name}`, `收藏 ${name}`)}
+    aria-pressed={saved} aria-disabled={model.schoolSaves.busy(id)}
+    onClick={() => {if (!model.schoolSaves.busy(id)) void model.schoolSaves.toggle(id)}}>
+    <Bookmark aria-hidden size={19} fill={saved ? 'currentColor' : 'none'}/>
+  </button>
+}
+
+function UniversityCard({university, match, model}: {university: University; match?: Opportunity; model: DiscoveryModel}) {
   const label = useAcademicLabel()
-  const links = universityResourceLinks(university)
-  const gap = universityCoverageSummary(university)
-  return <article className={`university-card ${styles.photoCard}`}>
-    <div className={`university-card-open ${styles.cardFrame}`}>
-      <UniversityVisual university={university}/>
-      <div className={`university-card-body ${styles.cardBody}`}>
-        <span className="university-location"><MapPin aria-hidden size={14}/>{university.city && `${catalogueText(university.city)} · `}{countryLabel(university.country)}</span>
-        <h2>{(currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))}</h2>
-        <div className="university-card-counts">
-          {Boolean(university.programme_directory_count) && <span>{t("{0} 条项目目录记录", university.programme_directory_count)}</span>}
-          <span>{t("{0} 个精选项目匹配", programmeCount)}</span>
-          {university.scholarship_directory_count != null
-            ? <span>{t("{0} 条奖学金目录记录", university.scholarship_directory_count)}</span>
-            : <span>{t("{0} 项精选资助", university.award_count)}</span>}
-          {links.map(({url, label}) => <span key={url}>{label}</span>)}
-        </div>
-        {gap && <p className={styles.cardGap}>{gap}</p>}
-        <button id={`university-${university.university_id}`} className={`university-card-footer ${styles.cardOpen}`} onClick={event => onOpen(university.university_id, event.currentTarget)} aria-label={t("查看大学详情 · {0}", (currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name)))}>{t("查看大学")} <ArrowRight aria-hidden size={17}/></button>
-      </div>
+  const name = copy(university.name, university.name_zh || label(university.name))
+  const media = universityMedia[university.university_id]
+  const [failedImage, setFailedImage] = useState<string>()
+  const photo = media?.image !== failedImage ? media?.image : undefined
+  return <article className={`university-card ${styles.compactCard}`}>
+    <h2 className={styles.schoolHeading}>
+      <button type="button" id={`university-${university.university_id}`} className={`university-card-open ${styles.schoolCardOpen}`}
+        onClick={event => model.navigation.openUniversity(university.university_id, event.currentTarget)}>
+        <img src={photo || '/illustrations/world-land.svg'} alt="" loading="lazy"
+          onError={() => {if (photo) setFailedImage(photo)}}/>
+        <span className={styles.schoolIdentity}>{name}</span>
+      </button>
+    </h2>
+    <div className={styles.schoolMetadata}>
+      <span className="university-location">{universityLocation(university)}</span>
+      {match && <span className={styles.schoolMatch}>{copy('Matching programme', '匹配项目')}<strong><AcademicName value={match.name}/></strong></span>}
     </div>
-    <UniversityImageCredit university={university}/>
+    <UniversityBookmark university={university} name={name} model={model}/>
   </article>
 }
 
-function UniversityDetail({university, model}: {university: UniversityResources; model: DiscoveryModel}) {
+function UniversityDetail({university, model, matches = noEntries}: {university: UniversityResources; model: DiscoveryModel; matches?: Opportunity[]}) {
+  const [section, setSection] = useState<'programmes' | 'scholarships'>('programmes')
+  const [browseAll, setBrowseAll] = useState(false)
+  const allProgrammes = browseAll || matches.length === 0
+  const focusProgrammeList = useRef(false)
+  useEffect(() => {
+    if (!focusProgrammeList.current) return
+    focusProgrammeList.current = false
+    document.getElementById(allProgrammes ? 'university-programme-directory' : 'campus-matches-heading')?.focus()
+  }, [allProgrammes])
   const items = model.entries.filter(item => item.university_id === university.university_id)
   const programmes = items.filter(item => item.kind === 'programme')
   const awards = items.filter(item => item.kind === 'scholarship')
@@ -407,16 +463,19 @@ function UniversityDetail({university, model}: {university: UniversityResources;
       <div className={styles.campusHero}>
         <UniversityVisual key={university.university_id} university={university} eager/>
         <div className={styles.campusHeroBody}>
-          <p className={styles.campusLocation}><MapPin aria-hidden size={16}/>{university.city && `${catalogueText(university.city)} · `}{countryLabel(university.country)}</p>
+          <p className={styles.campusLocation}><MapPin aria-hidden size={16}/>{universityLocation(university)}</p>
           <h1 tabIndex={-1} data-catalogue-title>{(currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))}</h1>
+          <UniversityBookmark university={university} name={copy(university.name, university.name_zh || label(university.name))} model={model}/>
           {((currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))) !== university.name && <details className="academic-originals"><summary>{t("查看外文名称")}</summary><p>{university.name}</p></details>}
         </div>
       </div>
-      <UniversityImageCredit university={university}/>
+      <PhotoCredits university={university}/>
       <div className={styles.campusSummary}>
         <div className="action-row" aria-label={t("浏览本校目录")}>
-          <button className="outline-button" onClick={() => document.getElementById('university-programme-directory')?.focus()}>{t("浏览专业与学位")}</button>
-          <button className="outline-button" onClick={() => document.getElementById('scholarships-title')?.focus()}>{t("浏览奖学金")}</button>
+          <button type="button" className="outline-button" aria-pressed={section === 'programmes'} aria-controls="campus-programmes"
+            onClick={() => setSection('programmes')}>{copy('Programmes', '项目')}</button>
+          <button type="button" className="outline-button" aria-pressed={section === 'scholarships'} aria-controls="campus-scholarships"
+            onClick={() => setSection('scholarships')}>{copy('Scholarships', '奖学金')}</button>
         </div>
         {links.length > 0 && <div className={`action-row ${styles.campusLinks}`}>
           {links.map(({url, label, scope}) => <div key={url}>
@@ -430,17 +489,21 @@ function UniversityDetail({university, model}: {university: UniversityResources;
         </details>
       </div>
     </section>
-    <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id}/>
-    <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id}/>
-    <div className={styles.campusSections}>
-      <section className={styles.itemSection}>
-        <h2 className="section-title">{t("项目详情与申请准备（{0}）", programmes.length)}</h2>
-        <OpportunityList items={programmes} model={model} campus/>
-      </section>
-      <section className={`${styles.itemSection} ${styles.campusAwards}`}>
-        <h2 className="section-title">{t("资助详情与申请准备（{0}）", awards.length)}</h2>
-        {awards.length > 0 ? <OpportunityList items={awards} model={model} campus/> : <p className={`section-description ${styles.awardGap}`}>{t("暂无附申请准备资料的精选资助。")}{university.funding_directory_url && t('可通过上方的资助来源继续核对。')}</p>}
-      </section>
+    <div id="campus-programmes" hidden={section !== 'programmes'}>
+      {!allProgrammes && <section className={styles.itemSection}>
+        <h2 id="campus-matches-heading" className="section-title" tabIndex={-1}>{copy('Matching programmes', '匹配项目')}</h2>
+        <OpportunityList items={matches} model={model} campus/>
+        <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(true)}}>{copy('Browse all programmes', '浏览所有项目')}</button>
+      </section>}
+      <div className={styles.itemSection} hidden={!allProgrammes}>
+        {allProgrammes && <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity}/>}
+        {allProgrammes && <OpportunityList items={programmes} model={model} campus/>}
+      </div>
+      {allProgrammes && matches.length > 0 && <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(false)}}>{copy('Show matching programmes', '显示匹配项目')}</button>}
+    </div>
+    <div id="campus-scholarships" className={styles.itemSection} hidden={section !== 'scholarships'}>
+      <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id} opportunities={awards} onOpen={model.navigation.openOpportunity}/>
+      <OpportunityList items={awards} model={model} campus/>
     </div>
     <Comparison model={model}/>
   </>
@@ -457,7 +520,7 @@ function OpportunityList({items, model, shortlist = false, campus = false, rende
     const actions = <div className="opportunity-actions">
       <BookmarkButton item={item} model={model}/>
       <CompareButton item={item} model={model}/>
-      <button id={`details-${item.opportunity_id}`} className="outline-button" onClick={open}>{t("查看详情")}</button>
+      {shortlist && <button id={`details-${item.opportunity_id}`} className="outline-button" onClick={open}>{t("查看详情")}</button>}
       {item.kind === 'programme' && capability && <button id={`prepare-${item.opportunity_id}`} className="primary-button" disabled={model.actionsBlocked || !capability.available} aria-describedby={!capability.available ? `preparation-reason-${item.opportunity_id}` : undefined} onClick={event => model.navigation.openOpportunity(item.opportunity_id, event.currentTarget, true)}>{t("开始准备")}</button>}
     </div>
     const campusPhoto = shortlist && item.kind === 'programme' && item.university_id && universityMedia[item.university_id]?.image
@@ -473,17 +536,17 @@ function OpportunityList({items, model, shortlist = false, campus = false, rende
         </div>
         {campusPhoto && <figure className={styles.savedPhoto}>
           <div><UniversityVisual university={campusPhoto}/></div>
-          <figcaption><UniversityImageCredit university={campusPhoto} compact/></figcaption>
+          <figcaption><PhotoCredits university={campusPhoto}/></figcaption>
         </figure>}
-        {cardLayout && actions}
+        {shortlist && actions}
         {campus && <p>{t("校区")} {catalogueText(item.target.campus) || t(unknown)}</p>}
         {campus && item.kind === 'scholarship' ? <AwardTerms item={item}/> : <p>{fundingLabels[item.catalogue.funding_state] || t(unknown)}</p>}
-        <p className={styles.sourceLine}><SourceLink item={item}/><small>{t("核对日期")} {checkDate(item.catalogue.checked_at)}{staleDate(item.catalogue.checked_at) ? t(" · 准备前需复核") : ''}</small></p>
+        {!campus && <p className={styles.sourceLine}><SourceLink item={item}/><small>{t("核对日期")} {checkDate(item.catalogue.checked_at)}{staleDate(item.catalogue.checked_at) ? t(" · 准备前需复核") : ''}</small></p>}
         {saved?.stale && <p className="connection-notice">{saved.status === 'unavailable' ? t("当前目录无此条目，已保留收藏时的记录。") : t("收藏来源有变动或已过核对期，请查看详情。")}</p>}
-        {item.kind === 'programme' && capability?.available === false && <p id={`preparation-reason-${item.opportunity_id}`} className="section-description">{t(catalogueText(capability.reason)) || t("此项目暂不可自动准备。")}</p>}
+        {!campus && item.kind === 'programme' && capability?.available === false && <p id={`preparation-reason-${item.opportunity_id}`} className="section-description">{t(catalogueText(capability.reason)) || t("此项目暂不可自动准备。")}</p>}
       </div>
       {shortlist && <ShortlistSummary item={item} saved={saved} renderDeadlineWatch={renderDeadlineWatch}/>}
-      {!cardLayout && actions}
+      {!cardLayout && !campus && actions}
       {shortlist && saved && <NoteEditor key={item.opportunity_id} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
     </article>
   })}</div>
@@ -658,7 +721,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted,
         </div>
         {showCampus && <figure className={styles.recordPhoto}>
           <div className={styles.recordPhotoFrame}><UniversityVisual university={university} eager/></div>
-          <figcaption><UniversityImageCredit university={university}/></figcaption>
+          <figcaption><PhotoCredits university={university}/></figcaption>
         </figure>}
       </header>
       <div className={`action-row ${styles.detailActions}`}>
@@ -872,11 +935,22 @@ function UniversityVisual({university, eager = false}: {university: University; 
   </div>
 }
 
-function UniversityImageCredit({university, compact = false}: {university: University; compact?: boolean}) {
-  const media = universityMedia[university.university_id]
-  if (!media?.image) return null
-  return <details className={`university-image-credit ${styles.imageCredit}`}><summary>{compact ? t("图片来源") : t("图片来源与许可")}</summary><p>
-    <a href={media.creatorUrl || media.sourceUrl} target="_blank" rel="noreferrer">{media.credit || t("图片作者")}</a> · <a href={media.sourceUrl} target="_blank" rel="noreferrer">{t("原始图片")}</a>
-    {media.licenseUrl && <> · <a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.license}</a></>}
-  </p></details>
+function PhotoCredits({university}: {university?: University}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const image = university && universityMedia[university.university_id]?.image
+  const credits = university ? campusAttributions.filter(credit => credit.image === image) : campusAttributions
+  if (!credits.length) return null
+  const title = copy('Photo credits', '图片署名')
+  return <>
+    <button type="button" className={styles.creditsTrigger} onClick={() => dialog.current?.showModal()}>{title}</button>
+    <dialog ref={dialog} className={styles.creditsDialog} aria-label={title}>
+      <header><h2>{title}</h2><form method="dialog"><button className="outline-button">{copy('Close', '关闭')}</button></form></header>
+      <ul>{credits.map(credit => <li key={credit.key}>
+        <strong>{credit.university}</strong>
+        <p><a href={credit.sourceUrl} target="_blank" rel="noreferrer">{credit.fileTitle.replace(/^File:/, '')}</a></p>
+        <p><a href={credit.creatorUrl || credit.sourceUrl} target="_blank" rel="noreferrer">{credit.credit}</a> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a></p>
+        <p>{credit.localEdits}</p>
+      </li>)}</ul>
+    </dialog>
+  </>
 }

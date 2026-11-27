@@ -3,6 +3,7 @@
 import {useCallback, useState} from 'react'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {localizedLabels, t} from '@/lib/language'
+import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import styles from './university-programme-directory.module.css'
 
@@ -21,7 +22,7 @@ type Directory = {
 const coverage = localizedLabels({partial: '部分收录', complete: '已收齐此来源所列奖项', blocked: '未能完整读取'})
 const pageSize = 25
 
-export function UniversityScholarshipDirectory({universityId}: {universityId: string}) {
+export function UniversityScholarshipDirectory({universityId, opportunities, onOpen}: {universityId: string; opportunities: Opportunity[]; onOpen: (id: string, opener: HTMLElement) => void}) {
   const read = useCallback(() => api<Directory>(`/catalogue/universities/${universityId}/scholarship-directory`), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   const [query, setQuery] = useState('')
@@ -47,14 +48,17 @@ export function UniversityScholarshipDirectory({universityId}: {universityId: st
           <input id="scholarship-query" type="search" value={query} onChange={event => {setQuery(event.target.value); setLimit(pageSize)}}/>
         </div></div>
         <p className={styles.note} role="status">{t('显示 {0} 项，共 {1} 项匹配', Math.min(limit, matches.length), matches.length)}</p>
-        <ul>{matches.slice(0, limit).map(award => <li key={award.url + ' ' + award.title}>
-          <a href={award.url} target="_blank" rel="noreferrer">{award.title}</a>
-          {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
-          {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
-          {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
-          {award.closes_on && <p>{t('申请截止日期为 {0}。', award.closes_on)}</p>}
-          {award.source_url !== award.url && <p><a href={award.source_url} target="_blank" rel="noreferrer">{t('查看收录来源')}</a></p>}
-        </li>)}</ul>
+        <ul>{matches.slice(0, limit).map((award, index) => {
+          const opportunity = directoryOpportunity(opportunities, award.title, award.url)
+          return <li key={award.url + ' ' + award.title}>
+            {opportunity ? <button type="button" id={`award-directory-${index}-${opportunity.opportunity_id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}>{award.title}</button> : <a href={award.url} target="_blank" rel="noreferrer">{award.title}</a>}
+            {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
+            {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
+            {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
+            {award.closes_on && <p>{t('申请截止日期为 {0}。', award.closes_on)}</p>}
+            {award.source_url !== award.url && <p><a href={award.source_url} target="_blank" rel="noreferrer">{t('查看收录来源')}</a></p>}
+          </li>
+        })}</ul>
         {limit < matches.length && <button className="outline-button" onClick={() => setLimit(limit + pageSize)}>{t('显示更多奖学金')}</button>}
       </>}
     </>}

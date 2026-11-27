@@ -89,7 +89,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     const opener = position?.returnId && document.getElementById(position.returnId)
 
     if (shouldFocus.current) {
-      const target = opener || body.current.querySelector<HTMLElement>('[data-catalogue-title]') || body.current
+      const target = opener || body.current.querySelector<HTMLElement>('[data-catalogue-title]:not([hidden] *)') || body.current
       target.focus({preventScroll: true})
       shouldFocus.current = false
     }

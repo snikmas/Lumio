@@ -4,7 +4,7 @@ const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {
   award: savedAward, chatId, firstApplication, previewJob, workspaceFixture,
-  assertResearchSave, researchChatProjection, researchJobList,
+  assertResearchSave, researchChatProjection, researchJobList, journeyRecord,
 } = require('./navigation-catalogue-fixture.cjs')
 
 // Run against an isolated frontend. All API data and mutations are intercepted.
@@ -120,6 +120,7 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false, rev
         }
         if (path === '/documents') return ok(documents)
         if (path === '/library') return ok({entries: documents.map(document => ({...document, entry_type: 'original'})), total_count: documents.length})
+        if (path === '/home/journey') return ok([...records.values()].map(journeyRecord))
         if (path === '/applications') return ok([...records.values()].map(detail => detail.application))
         if (path === '/plan') return ok([...records.values()].map(({application}) => ({
           application_id: application.application_id, version: application.version, target: draft.target,

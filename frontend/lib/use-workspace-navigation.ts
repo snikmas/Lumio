@@ -7,8 +7,9 @@ export type WorkspacePage = '首页' | '探索' | '收藏' | '申请' | '我的�
 export type ApplicationTab = 'records' | 'plan'
 export type OpenApplication = (tab: ApplicationTab, applicationId?: string) => void
 
+export type ApplicationFocus = {kind: 'ongoing'} | {kind: 'acknowledgement'} | {kind: 'requirement'; id: string}
 type EditablePage = '我的资料' | '写作' | '设置'
-export type WorkspaceDestination = {applicationTab?: ApplicationTab; applicationId?: string | null; draftId?: string | null}
+export type WorkspaceDestination = {applicationTab?: ApplicationTab; applicationId?: string | null; draftId?: string | null; applicationFocus?: ApplicationFocus}
 type EditorSelection =
   | {kind: 'text'; start: number; end: number; direction: 'forward' | 'backward' | 'none'}
   | {kind: 'rich'; anchorNode: Node; anchorOffset: number; focusNode: Node; focusOffset: number}
@@ -32,14 +33,23 @@ const pagePaths: Record<WorkspacePage, string> = {
   '首页': '', '探索': 'explore', '收藏': 'saved', '申请': 'applications', '我的资料': 'profile',
   '文档': 'documents', '写作': 'writing', '指南': 'guide', '设置': 'settings',
 }
-type Location = {page: WorkspacePage; tab: ApplicationTab; record: string | null}
+type Location = {page: WorkspacePage; tab: ApplicationTab; record: string | null; focus?: ApplicationFocus}
 const home: Location = {page: '首页', tab: 'records', record: null}
 const recordId = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i
 
 function readLocation(): Location {
-  const [path, section, id] = window.location.hash.slice(1).split('/')
+  const [path, section, id, focus, requirement] = window.location.hash.slice(1).split('/')
   const page = (Object.keys(pagePaths) as WorkspacePage[]).find(key => pagePaths[key] === path) ?? '首页'
-  if (page === '申请') return {page, tab: section === 'plan' ? 'plan' : 'records', record: recordId.test(id || '') ? id.toLowerCase() : null}
+  if (page === '申请') {
+    const tab = section === 'plan' ? 'plan' : 'records'
+    const record = recordId.test(id || '') ? id.toLowerCase() : null
+    if (tab === 'records' && !record && id === 'ongoing') return {page, tab, record, focus: {kind: 'ongoing'}}
+    if (tab === 'records' && record && focus === 'acknowledgement') return {page, tab, record, focus: {kind: focus}}
+    if (tab === 'records' && record && focus === 'requirement' && requirement) {
+      try { return {page, tab, record, focus: {kind: focus, id: decodeURIComponent(requirement)}} } catch {}
+    }
+    return {page, tab, record}
+  }
   return {page, tab: 'records', record: page === '写作' && recordId.test(section || '') ? section.toLowerCase() : null}
 }
 
@@ -47,6 +57,10 @@ function locationUrl(location: Location) {
   const parts = [pagePaths[location.page]]
   if (location.page === '申请') parts.push(location.tab)
   if (location.record) parts.push(location.record)
+  if (location.focus) {
+    parts.push(location.focus.kind)
+    if (location.focus.kind === 'requirement') parts.push(encodeURIComponent(location.focus.id))
+  }
   // Local fragments keep applicant record identifiers out of HTTP requests.
   return window.location.pathname + window.location.search + (parts[0] ? '#' + parts.join('/') : '')
 }
@@ -54,6 +68,7 @@ function locationUrl(location: Location) {
 export function useWorkspaceNavigation(applicationId: string | null, selectApplication: (id: string | null) => void) {
   const [page, setPage] = useState<WorkspacePage>('首页')
   const [applicationTab, setApplicationTab] = useState<ApplicationTab>('records')
+  const [applicationFocus, setApplicationFocus] = useState<ApplicationFocus>()
   const [writingDraftId, setWritingDraftId] = useState<string | null>(null)
   const [writingEntry, setWritingEntry] = useState(0)
   const location = useRef<Location>(home)
@@ -135,6 +150,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     }
     if (next.page === '申请') {
       setApplicationTab(next.tab)
+      setApplicationFocus(next.focus)
       if (initial || next.record !== applicationId) selectApplication(next.record)
     }
     if (next.page === '写作') {
@@ -199,7 +215,9 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     // The server can clear a missing record, or the assistant can select a
     // saved result. Keep the open application URL in sync in both cases.
     if (location.current.page !== '申请' || location.current.record === applicationId) return
-    const next = {...location.current, record: applicationId}
+    if (location.current.focus?.kind === 'ongoing') return
+    const next = {...location.current, record: applicationId, focus: undefined}
+    setApplicationFocus(undefined)
     writeHistory(next, true)
     location.current = next
   }, [applicationId])
@@ -208,7 +226,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     const record = next === '申请'
       ? destination?.applicationId === undefined ? applicationId : destination.applicationId
       : next === '写作' ? destination?.draftId ?? (location.current.page === '写作' ? location.current.record : null) : null
-    const target: Location = {page: next, tab: next === '申请' ? destination?.applicationTab ?? applicationTab : 'records', record}
+    const target: Location = {page: next, tab: next === '申请' ? destination?.applicationTab ?? applicationTab : 'records', record, focus: next === '申请' ? destination?.applicationFocus : undefined}
     if (!canNavigate(target)) return false
     writeHistory(target, false)
     applyLocation(target)
@@ -224,5 +242,5 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     location.current = next
   }
 
-  return {page, applicationTab, writingDraftId, writingEntry, rememberWritingDraft, navigate, rememberEditorControl, rememberEditorSelection, restoreEditorFocus, onProfileDirtyChange, onWritingDirtyChange, onSettingsDirtyChange}
+  return {page, applicationTab, applicationFocus, writingDraftId, writingEntry, rememberWritingDraft, navigate, rememberEditorControl, rememberEditorSelection, restoreEditorFocus, onProfileDirtyChange, onWritingDirtyChange, onSettingsDirtyChange}
 }

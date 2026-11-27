@@ -14,7 +14,7 @@ async function goHome(page) {
   await page.getByRole('main', {name: '首页', exact: true}).waitFor()
 }
 
-test('Home keeps five usable journey stops and opens university browsing at wide, docked, and narrow widths', {timeout: 60000}, async () => {
+test('Home keeps five horizontal milestones and opens Explore at wide, docked, and narrow widths', {timeout: 60000}, async () => {
   const browser = await chromium.launch({headless: true})
   try {
     const context = await browser.newContext({reducedMotion: 'reduce'})
@@ -23,58 +23,81 @@ test('Home keeps five usable journey stops and opens university browsing at wide
     const page = await context.newPage()
     for (const [width, docked] of [[1440,false], [1280,true], [1094,false], [760,false], [390,false], [320,false]]) {
       await page.setViewportSize({width, height: 950})
-      await page.goto(origin)
-      await page.getByText('离线样例', {exact:true}).waitFor()
+      await page.goto(origin, {waitUntil: 'domcontentloaded'})
+      await page.getByText('离线样例', {exact: true}).waitFor()
       const launcher = page.getByRole('button', {name: '问小渡', exact: true})
       if (docked) {
         await launcher.click()
         await page.locator('.assistant-docked').waitFor()
       }
 
-      const journey = page.getByRole('region', {name: '申请旅程地图'})
-      const stops = journey.locator('.journey-stops button')
-      assert.deepEqual(await stops.locator('strong').allTextContents(), ['找到方向','探索与收藏','建立申请','整理材料','核对下一步'])
-      assert(await stops.locator('.journey-caption').evaluateAll(captions => captions.every(caption => {
-        const rect = caption.getBoundingClientRect()
-        const parent = caption.closest('button').getBoundingClientRect()
-        return rect.left >= parent.left && rect.right <= parent.right && rect.height > 0
-      })))
+      const journey = page.getByRole('region', {name: '申请旅程', exact: true})
+      const stops = journey.getByRole('list', {name: '申请里程碑'}).getByRole('button')
+      await stops.last().waitFor()
+      assert.deepEqual(await stops.locator('span:last-child').allTextContents(), ['选择','准备','提交','等待','结果'])
+      assert(await stops.evaluateAll(buttons => {
+        const bounds = buttons.map(button => button.getBoundingClientRect())
+        return bounds.every((rect,index) => rect.top === bounds[0].top && rect.width > 0 &&
+          (index === 0 || rect.left >= bounds[index - 1].right - 1))
+      }))
       await stops.nth(3).focus()
       await page.keyboard.press('Tab')
       assert(await stops.last().evaluate(button => button === document.activeElement &&
         button.matches(':focus-visible') && getComputedStyle(button).outlineStyle === 'solid'))
 
-      const destination = page.getByRole('region', {name: '留学目的地地图'})
-      assert.equal(await destination.count(), 0)
+      await page.keyboard.press('Enter')
+      assert.equal(await stops.last().getAttribute('aria-expanded'), 'true')
+      await journey.locator('#home-milestone-detail').getByRole('heading', {name: '结果'}).waitFor()
+
+      assert.equal(await page.getByRole('region', {name: '留学目的地地图'}).count(), 0)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
 
       if (width === 1440) {
-        const pages = ['我的资料','探索','申请','文档','申请']
-        for (const [index, name] of pages.entries()) {
-          await stops.nth(index).click()
-          await page.getByRole('main', {name, exact: true}).waitFor()
-          if (index === 2 || index === 4) {
-            const tab = index === 2 ? '申请记录' : '计划与下一步'
-            assert.equal(await page.getByRole('button', {name: tab, exact: true}).getAttribute('aria-pressed'), 'true')
+        for (const [label, pageName] of [[/^\d+\s*进行中的申请$/, '申请'], [/^\d+\s*收藏$/, '收藏']]) {
+          await journey.getByRole('button', {name: label}).click()
+          await page.getByRole('main', {name: pageName, exact: true}).waitFor()
+          if (pageName === '申请') {
+            assert.equal(await page.getByRole('button', {name: '申请记录', exact: true}).getAttribute('aria-pressed'), 'true')
           }
           await goHome(page)
         }
       }
 
-      const browse = page.getByRole('button', {name: '探索大学', exact: true})
-      await browse.click()
+      const browse = async () => {
+        const hero = page.locator('.home-hero').getByRole('button', {name: '探索大学', exact: true})
+        if (await hero.isVisible()) {
+          await hero.click()
+        } else {
+          const choose = journey.getByRole('button', {name: '选择', exact: true})
+          await choose.click()
+          const milestoneLink = journey.getByRole('button', {name: '探索大学', exact: true})
+          if (await milestoneLink.isVisible()) {
+            await milestoneLink.click()
+          } else {
+            const mobileMenu = page.getByRole('button', {name: '切换侧栏'})
+            if (await mobileMenu.isVisible()) await mobileMenu.click()
+            await page.getByRole('navigation', {name: '主导航'}).getByRole('button', {name: '探索', exact: true}).click()
+            return false
+          }
+        }
+        return true
+      }
+
+      await browse()
       const country = page.getByRole('combobox', {name: '国家或地区', exact: true})
       await country.selectOption('Canada')
-      const firstResult = page.locator('.university-grid .university-location').first()
-      await firstResult.filter({hasText: '加拿大'}).waitFor()
-      await page.locator('.university-grid .university-card button[id^="university-"]').first().click()
-      await page.getByRole('button', {name: '返回大学列表', exact: true}).waitFor()
+      const card = page.locator('.university-grid .university-card').first()
+      await card.locator('.university-location').filter({hasText: '加拿大'}).waitFor()
+      if (width === 1094) {
+        await card.locator('button[id^="university-"]').click()
+        await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
+        assert.equal(await country.inputValue(), 'Canada')
+      }
       await goHome(page)
-      await browse.click()
-      assert.equal(await country.inputValue(), '')
+      const resetByCta = await browse()
+      assert.equal(await country.inputValue(), resetByCta ? '' : 'Canada')
       assert.equal(await page.getByRole('tab', {name: '大学', exact: true}).getAttribute('aria-selected'), 'true')
       await goHome(page)
-
     }
   } finally {
     await browser.close()

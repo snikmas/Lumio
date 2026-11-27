@@ -54,6 +54,8 @@ def _summary(application: Application, status: ApplicationStatus | None = None) 
         summary["next_action"] = status.next_action.model_dump(mode="json")
         summary["blockers"] = status.blockers
         summary["unknowns"] = status.unknowns
+        if journey := getattr(status, "journey", None):
+            summary["stage"] = journey.stage
     return summary
 
 
@@ -146,6 +148,7 @@ def build_application_tools(
                 "Load the authoritative saved application by ID, including stored requirements, "
                 "evidence and source labels. Current status.next_action and status.blockers, when "
                 "provided, take precedence over the draft's original suggestion. "
+                "Use status.journey to report saved stage and submission provenance. "
                 "Does not research, refresh, or create "
                 "a record; missing records and storage failures are errors."
             ),
@@ -166,9 +169,9 @@ def build_application_tools(
         make_tool(
             name="get_application_status",
             description=(
-                "Summarize persisted preparation, evidence gaps, unknowns and next action "
-                "for a saved application ID. This is stored preparation status, not live "
-                "admission status, eligibility or submission readiness. Does not refresh sources."
+                "Summarize saved journey stage, recorded submission, follow-up, result, "
+                "preparation evidence and next action for a saved application ID. "
+                "It does not check live admissions portals or refresh sources."
             ),
             args_schema=ApplicationIdInput,
             func=get_application_status,

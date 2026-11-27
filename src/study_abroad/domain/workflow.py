@@ -1,6 +1,6 @@
 """Typed catalogue, preparation and immutable review records."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Literal
 from uuid import UUID, uuid4
 
@@ -165,6 +165,37 @@ class AdministrativeAnswer(DomainModel):
     fact_version: int = Field(ge=1)
 
 
+class RecordedLifecycleText(DomainModel):
+    text: NonEmptyText
+    recorded_at: AwareDatetime
+
+
+class ApplicationLifecycle(DomainModel):
+    applicant_reported_at: AwareDatetime | None = None
+    institution_receipt: RecordedLifecycleText | None = None
+    follow_up_at: date | None = None
+    result: RecordedLifecycleText | None = None
+
+
+class JourneySubmission(DomainModel):
+    state: Literal[
+        "simulated_success", "failed", "outcome_unknown", "human_handoff",
+        "applicant_reported", "institution_acknowledged",
+    ]
+    provenance: Literal["fixture", "applicant_report", "institution_receipt_entered_by_applicant"]
+    receipt: str | None = None
+    recorded_at: AwareDatetime
+
+
+class ApplicationJourneyStatus(DomainModel):
+    stage: Literal["choose", "prepare", "submit", "waiting", "result"]
+    closed: bool
+    applicant_reported: bool
+    submission: JourneySubmission | None
+    follow_up_at: date | None
+    result: RecordedLifecycleText | None
+
+
 class PreparationRecord(DomainModel):
     application_id: UUID
     document_ids: list[UUID] = Field(default_factory=list)
@@ -186,6 +217,7 @@ class PreparationRecord(DomainModel):
     deadline_evidence_id: UUID | None = None
     deadline_needs_review: bool = False
     archived: bool = False
+    lifecycle: ApplicationLifecycle = Field(default_factory=ApplicationLifecycle)
 
 
 class TargetMatch(DomainModel):
@@ -215,6 +247,7 @@ class TargetClarifications(DomainModel):
 
 
 class WorkflowStatus(ApplicationStatus):
+    journey: ApplicationJourneyStatus | None = None
     paused: bool = False
     pause_reason: str | None = None
     sources: list[SourceEvidence] = Field(default_factory=list)

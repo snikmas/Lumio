@@ -22,7 +22,7 @@ const main = page => page.getByRole('main')
 const nav = page => page.getByRole('navigation', {name: '主导航'})
 const launcher = page => button(page, '问小渡')
 const composer = scope => scope.getByRole('textbox', {name: /小渡.*消息/})
-const explore = page => button(main(page), '探索大学')
+const explore = page => page.getByRole('region', {name: '留学目的地地图'}).getByRole('button', {name: /浏览全部/})
 
 async function fixturePage(run, settings = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
@@ -287,7 +287,9 @@ for (const {width, height, scale, compact, description} of [
 ]) {
   test(`Home and assistant remain keyboard operable at ${description}`, options, async () => fixturePage(async page => {
     assert.deepEqual(await page.evaluate(() => [innerWidth, devicePixelRatio]), [width, scale])
-    await explore(page).waitFor()
+    const journey = page.getByRole('region', {name: '申请旅程', exact: true})
+    await journey.getByRole('button', {name: /^\d+\s*收藏$/}).waitFor()
+    await journey.getByRole('list', {name: '申请里程碑'}).getByRole('button').last().waitFor()
     await tabTo(page, explore(page))
     await visibleFocus(explore(page))
     await inReach(explore(page))
@@ -398,12 +400,12 @@ test('Explore destination and Home stage choices work with artwork blocked and r
   assert.equal(await main(page).getByRole('combobox', {name: '国家或地区', exact: true}).inputValue(), 'United Kingdom')
   await openPage(page, '首页')
   const journey = page.getByRole('region', {name: /申请旅程/})
-  const nextStep = button(journey, /核对下一步/)
+  const nextStep = button(journey.getByRole('list', {name: '申请里程碑'}), '等待')
   await tabTo(page, nextStep)
+  await visibleFocus(nextStep)
   await page.keyboard.press('Enter')
-  const plan = button(main(page), '计划与下一步')
-  await plan.waitFor()
-  assert.equal(await plan.getAttribute('aria-pressed'), 'true')
+  assert.equal(await nextStep.getAttribute('aria-expanded'), 'true')
+  await journey.locator('#home-milestone-detail').getByRole('heading', {name: '等待', exact: true}).waitFor()
 
   const workspaceMenu = page.locator('summary[aria-label="打开工作台菜单"]')
   await tabTo(page, workspaceMenu)
@@ -471,7 +473,7 @@ test('school lookup keeps typed queries local, exposes match status, and require
   assert.equal(await school.inputValue(), '郑州大学')
   await school.and(page.locator(':focus')).waitFor()
   await list.waitFor({state: 'hidden'})
-  await main(page).getByText(/Zhengzhou University.*河南.*郑州/).waitFor()
+  await main(page).getByText('河南 · 郑州 · 公办本科', {exact: true}).waitFor()
   assert.deepEqual(requests.slice(start).filter(path => !/^GET \/(?:_next|api\/profile)(?:\/|$)/.test(path)), [],
     'typing and selecting a local reference must not fetch resources or submit data')
   assert.deepEqual(lookupLeaks, [], 'typed school queries must not appear in local request paths, query strings, or bodies')

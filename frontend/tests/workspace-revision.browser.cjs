@@ -101,7 +101,8 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
   const card=page.locator('.university-card').filter({has:button(page,F.institution.name)})
   await card.locator('img').evaluate(img=>img.decode())
   assert.match(await card.locator('img').getAttribute('src'),/manchester.jpg/)
-  assert.equal(await page.getByRole('main').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
+  assert.equal(await page.locator('.sidebar').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
+  assert.equal(await page.getByRole('main').getByRole('button',{name:'Photo credits',exact:true}).count(),1)
   await snap(page,'explore-desktop')
   for(const docked of [false,true]) {
     if(docked){await page.setViewportSize({width:1280,height:1000});await page.locator('.assistant-launcher').click();await page.locator('.assistant-docked').waitFor()}
@@ -178,7 +179,7 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
   assert(fixture.requests.some(r=>r.path==='/catalogue/explore'))
 }))
 
-test('global credits and icon controls remain keyboard accessible with collapsed navigation',options,async()=>visit(async page=>{
+test('shell language and collapse controls remain keyboard accessible',options,async()=>visit(async page=>{
   const globe=button(page,'Display language')
   await globe.focus();await page.keyboard.press('Enter')
   await snap(page,'language-menu-desktop')
@@ -191,27 +192,32 @@ test('global credits and icon controls remain keyboard accessible with collapsed
   assert.equal((await collapse.innerText()).trim(),'');assert(await collapse.getAttribute('title'))
   await collapse.click();await page.setViewportSize({width:1280,height:1000});await page.locator('.assistant-launcher').click()
   await page.locator('.sidebar-collapsed').waitFor()
+  assert.equal(await page.locator('.sidebar').getByRole('button',{name:'Photo credits',exact:true}).count(),0,'Photo credits must not sit in the navigation')
   await snap(page,'shell-collapsed-companion')
-  const credits=button(page,'Photo credits');await credits.focus();await page.keyboard.press('Enter')
+  await noOverflow(page)
+}))
+
+
+test('photo credits sit with the university results and keep dialog keyboard focus',options,async()=>visit(async page=>{
+  await page.getByRole('navigation').getByRole('button',{name:'Explore',exact:true}).click()
+  await page.locator('.university-card').first().waitFor()
+  assert.equal(await page.locator('.sidebar').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
+  const credits=button(page,'Photo credits')
+  assert.equal(await credits.count(),1)
+  await credits.focus();await page.keyboard.press('Enter')
   const modal=page.getByRole('dialog',{name:'Photo credits'})
   assert.equal(await modal.getByRole('listitem').count(),50)
-  await snap(page,'credits-companion')
+  await snap(page,'credits-explore')
   await page.keyboard.press('Escape');assert(await credits.evaluate(el=>el===document.activeElement))
   await noOverflow(page)
 }))
 
 
-test('mobile credits close before the navigation and restore their own keyboard focus',options,async()=>visit(async page=>{
+test('mobile navigation keeps its focus restore without a photo credits entry',options,async()=>visit(async page=>{
   await page.setViewportSize({width:390,height:844})
   await button(page,'Toggle sidebar').click()
   const nav=page.locator('.sidebar.mobile-open')
-  await button(nav,'Photo credits').click()
-  const modal=page.getByRole('dialog',{name:'Photo credits',exact:true})
-  await modal.waitFor()
-  await page.keyboard.press('Escape')
-  await modal.waitFor({state:'hidden'})
-  await nav.waitFor()
-  assert(await button(nav,'Photo credits').evaluate(el=>el===document.activeElement))
+  assert.equal(await nav.getByRole('button',{name:'Photo credits',exact:true}).count(),0)
   await page.keyboard.press('Escape')
   await nav.waitFor({state:'hidden'})
   assert(await button(page,'Toggle sidebar').evaluate(el=>el===document.activeElement))

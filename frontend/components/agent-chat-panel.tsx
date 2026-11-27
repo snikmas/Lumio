@@ -14,6 +14,7 @@ import {assistantHistoryLabel, assistantHistoryPreview} from '@/lib/assistant-hi
 import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
+import type {HomeJourneyApplication, HomeJourneyStage} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
 import type {useWorkspaceLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
@@ -21,6 +22,7 @@ import styles from './agent-chat-panel.module.css'
 type Props = {
   avatar: AssistantAvatar
   workspace: Workspace
+  homeApplication?: HomeJourneyApplication
   open: boolean
   onOpenChange: (open: boolean) => void
   layout: ReturnType<typeof useWorkspaceLayout>['assistant']
@@ -29,9 +31,13 @@ type Props = {
   onOpenSettings?: () => boolean
 }
 
+const journeyStages: Record<HomeJourneyStage, string> = localizedLabels({
+  choose: '选择', prepare: '准备', submit: '提交', waiting: '等待', result: '结果',
+})
+
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
+export default function AgentChatPanel({avatar, workspace: w, homeApplication, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, maxWidth, setWidth} = layout
@@ -46,6 +52,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const followMessages = useRef(true)
   const selected = w.applications.find(app => app.application_id === w.chat?.selected_application_id)
   const selectedLabel = selected && applicationLabel(selected.draft.target, selected.draft.application_kind, selectedAwardName(selected.draft))
+  const homeLabel = homeApplication && applicationLabel(homeApplication.target, homeApplication.application_kind, homeApplication.scholarship_name)
   const task = w.chat?.workflow_summary
   const matchingJob = task && !w.chat?.workflow_selection_required ? w.research.jobs.find(job =>
     job.chat_id === w.chat?.session_id && job.workflow_id === task.workflow_id &&
@@ -215,6 +222,12 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
         <div className={styles.scopeNote}>
           <p>{task || selected ? t("浏览其他学校不会切换已选任务或申请。") : t("可以聊选校与申请规划。要处理具体申请，请先明确选择目标。")}</p>
           {(task || w.chat?.workflow_selection_required) && selectedLabel && <p>{t("已选申请 ·")} {selectedLabel}</p>}
+          {homeApplication && homeLabel && <div className={`assistant-read-scope ${styles.homeContext}`} aria-label={t("首页所选申请")}>
+            <span><small>{t("首页所选申请")}</small><strong>{homeLabel}</strong><small>{t("当前阶段：{0}", journeyStages[homeApplication.stage])}</small></span>
+            {(w.chat?.selected_application_id !== homeApplication.application_id || task) &&
+              <button type="button" disabled={w.busy || w.uncertain || w.pendingTurn || w.chatControlBusy || w.assistantReadbackRequired || approvalOpen}
+                onClick={() => void w.startApplicationChat(homeApplication.application_id, homeLabel)}>{t("为此申请开始新对话")}</button>}
+          </div>}
           {w.assistantReference && <div className="assistant-read-scope" aria-label={t("本次提问的目录参考")}>
             <span><small>{t("本次提问的目录参考 · 只读")}</small><strong><AcademicName value={w.assistantReference.label}/></strong></span>
             <button type="button" disabled={approvalOpen || w.busy || w.uncertain} onClick={() => w.setAssistantReference(null)}>{t("移除参考")}</button>

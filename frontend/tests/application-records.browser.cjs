@@ -4,14 +4,14 @@ const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {
   award: savedAward, chatId, firstApplication, previewJob, workspaceFixture,
-  assertResearchSave, researchChatProjection, researchJobList,
+  assertResearchSave, researchChatProjection, researchJobList, journeyRecord,
 } = require('./navigation-catalogue-fixture.cjs')
 
 // Run against an isolated frontend. All API data and mutations are intercepted.
 const origin = process.env.JINGDONG_APPLICATION_RECORDS_QA_URL
 const options = {skip: !origin, timeout: 45_000}
 const awardName = 'Synthetic Doctoral Stipend'
-const scholarshipLabel = `Tideline Institute · Synthetic PhD Mathematics · September 2027 · 奖学金申请：${awardName}`
+const scholarshipLabel = `Tideline Institute · Synthetic PhD Mathematics · 2027 年 9 月 · 奖学金申请：${awardName}`
 const scope = 'Mathematics PhD, September 2027'
 const feeURL = 'https://example.invalid/math-fees'
 const fundingURL = 'https://example.invalid/math-funding'
@@ -120,6 +120,7 @@ async function appFixture(run, {savedPair = false, fundingChecklist = false, rev
         }
         if (path === '/documents') return ok(documents)
         if (path === '/library') return ok({entries: documents.map(document => ({...document, entry_type: 'original'})), total_count: documents.length})
+        if (path === '/home/journey') return ok([...records.values()].map(journeyRecord))
         if (path === '/applications') return ok([...records.values()].map(detail => detail.application))
         if (path === '/plan') return ok([...records.values()].map(({application}) => ({
           application_id: application.application_id, version: application.version, target: draft.target,

@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
@@ -6,7 +7,9 @@ import pytest
 
 from study_abroad.agent.application_tools import build_application_tools
 from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
+from study_abroad.application.home_journey import update_lifecycle
 from study_abroad.application.preparation import preview_preparation, save_application
+from study_abroad.application.tool_runtime import WorkspaceApplications, fixture_tools
 from study_abroad.infrastructure.persistence.applications import SQLiteApplicationRepository
 from study_abroad.infrastructure.persistence.database import (
     create_sqlite_engine,
@@ -214,3 +217,57 @@ def test_programming_errors_are_not_masked_as_expected_storage_failures():
 
     with pytest.raises(TypeError, match="Unexpected implementation defect"):
         tools_for(BrokenRepository())["get_application"].invoke({"application_id": str(uuid4())})
+
+
+def test_fixture_runtime_reads_lifecycle_for_the_requested_application_only(database, draft):
+    path, _, repository = database
+    applications = WorkspaceApplications(path)
+    waiting = save_application(draft, repository=repository)
+    other = save_application(programme_draft("melbourne"), repository=repository)
+    tools = {tool.name: tool for tool in fixture_tools(database=path, fixtures=FIXTURES)}
+    selected = {"application_id": str(waiting)}
+    current_version = 1
+
+    def record(operation, value):
+        nonlocal current_version
+        with applications._open() as internal:
+            service = applications._workflow(internal)
+            row = update_lifecycle(
+                service, waiting, uuid4(), current_version, operation, value, operation
+            )
+        current_version = row["version"]
+
+    record("applicant_reported", True)
+    status = tools["get_application_status"].invoke(selected)["data"]
+    assert status["journey"]["stage"] == "waiting"
+    assert status["journey"]["submission"]["provenance"] == "applicant_report"
+    assert status["journey"]["submission"]["receipt"] is None
+    assert (
+        status["next_action"]["description"]
+        == "Check the institution application portal for an update."
+    )
+    assert status["next_action"]["blocker"] is None
+
+    record("institution_acknowledged", "Synthetic admissions receipt")
+    record("follow_up", date(2099, 1, 31))
+    read = tools["get_application"].invoke(selected)["data"]["status"]
+    assert read["journey"]["submission"]["provenance"] == "institution_receipt_entered_by_applicant"
+    assert read["journey"]["submission"]["receipt"] == "Synthetic admissions receipt"
+    assert read["journey"]["follow_up_at"] == "2099-01-31"
+    assert (
+        read["next_action"]["description"] == "Follow up with the institution on the recorded date."
+    )
+
+    record("result", "Synthetic offer")
+    status = tools["get_application_status"].invoke(selected)["data"]
+    assert status["journey"]["stage"] == "result"
+    assert status["journey"]["result"]["text"] == "Synthetic offer"
+    assert status["next_action"]["description"] == "Review the recorded application result."
+
+    other_status = tools["get_application_status"].invoke({"application_id": str(other)})["data"]
+    assert other_status["journey"]["submission"] is None
+    assert other_status["journey"]["result"] is None
+    summary = tools["list_applications"].invoke({})["data"]["applications"][0]
+    assert summary["stage"] == "result"
+    assert "Synthetic admissions receipt" not in json.dumps(summary)
+    assert "Synthetic offer" not in json.dumps(summary)

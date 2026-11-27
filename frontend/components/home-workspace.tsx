@@ -1,15 +1,19 @@
 'use client'
 
 import {localizedLabels, t} from '../lib/language'
-import {intakeLabel} from '../lib/catalogue-display'
-import {OriginalAcademicNames, useAcademicLabel, useWorkflowLabel} from '@/lib/academic-names'
+import {useWorkflowLabel} from '@/lib/academic-names'
 import {useEffect, useState} from 'react'
-import {ArrowRight, Compass, FileCheck2, Files, GraduationCap, UserRound} from 'lucide-react'
+import {ArrowRight} from 'lucide-react'
 import {avatarSource, type AssistantAvatar} from '@/lib/assistant-avatars'
 import {api} from '@/lib/workspace-api'
 import type {UniversityResources} from '@/lib/catalogue-resource-links'
+import {savedOpportunity, type SavedItem} from '@/lib/catalogue'
+import {isHomeWelcomeRetired, retireHomeWelcome} from '@/lib/home-welcome'
+import type {useHomeJourney} from '@/lib/home-journey'
+import HomeProgress from './home-progress'
+import styles from './home-progress.module.css'
 import type {Workspace} from '@/lib/use-workspace'
-import {applicationStatusText, preparationStateText} from '@/lib/application-status-text'
+import {preparationStateText} from '@/lib/application-status-text'
 
 type DestinationPage = '探索' | '收藏' | '我的资料' | '文档'
 const regions = [
@@ -34,20 +38,25 @@ const heroAvatars: Record<string,string> = {
   '/avatars/boy-01.png': '/avatars/boy-01-hero.webp',
 }
 
-export default function HomeWorkspace({workspace:w,avatar,destinationSelection,onDestinationSelectionChange,onNavigate,onCountry,onContinue,onOpenApplication,onOpenResearch}:{
+export default function HomeWorkspace({workspace:w,avatar,destinationSelection,onDestinationSelectionChange,onNavigate,onCountry,onContinue,onOpenResearch,journey,selectedApplicationId,onSelectApplication,onOpenOngoing,onOpenAction,onOpenAcknowledgement}:{
   workspace: Workspace
+  journey: ReturnType<typeof useHomeJourney>
+  selectedApplicationId: string | null
+  onSelectApplication: (applicationId: string) => void
+  onOpenOngoing: () => void
+  onOpenAction: (applicationId: string, requirementId?: string) => void
+  onOpenAcknowledgement: (applicationId: string) => void
   avatar: AssistantAvatar
   destinationSelection: HomeDestinationSelection
   onDestinationSelectionChange: (selection:HomeDestinationSelection) => void
   onNavigate: (page:DestinationPage) => void
   onCountry: (country:string) => void
   onContinue: (applicationId?:string) => void
-  onOpenApplication: (tab:'records'|'plan', applicationId?:string) => void
   onOpenResearch?: (jobId:string) => void
 }) {
-  const chineseName = useAcademicLabel()
   const workflowLabel = useWorkflowLabel()
   const [universities,setUniversities] = useState<UniversityResources[]|null>(null)
+  const [welcomeRetired,setWelcomeRetired] = useState(false)
   const [savedCount,setSavedCount] = useState<number|null>(null)
   const [error,setError] = useState(false)
   const [savedError,setSavedError] = useState(false)
@@ -56,6 +65,7 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
 
   useEffect(() => {
     let alive = true
+    setWelcomeRetired(isHomeWelcomeRetired())
     setError(false)
     setSavedError(false)
     void api<UniversityResources[]>('/catalogue/universities').then(items => {
@@ -63,21 +73,20 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
     }).catch(() => {
       if (alive) setError(true)
     })
-    void api<unknown[]>('/saved').then(items => {
-      if (alive) setSavedCount(items.length)
+    void api<SavedItem[]>('/saved').then(items => {
+      if (!alive) return
+      if (items.some(item => savedOpportunity(item)?.kind === 'programme')) {
+        retireHomeWelcome()
+        setWelcomeRetired(true)
+      }
+      setSavedCount(items.length)
     }).catch(() => {if (alive) setSavedError(true)})
     return () => {alive = false}
   }, [attempt])
 
-  const detail = w.detail?.application.application_id === w.applicationId ? w.detail : null
-  const application = detail?.application ?? w.applications.find(item=>item.application_id === w.applicationId) ?? w.applications[0]
-  const current = application?.draft.target
   const task = w.chat?.workflow_summary
-  const applicationId = application?.application_id ?? task?.result_application_id ?? undefined
-  const nextAction = detail?.status.next_action.description ?? application?.draft.next_action.description
   const researchJob = w.researchChatCurrent ? w.research.jobs.find(job=>job.workflow_id === task?.workflow_id && job.allowed_actions.includes('show')) : undefined
   const unfinishedResearch = task && !task.result_application_id
-  const recordsCaption = (count:number, empty:string, noun:string) => w.recordsReadError ? t("记录暂未读到") : !w.recordsLoaded ? t("正在读取记录…") : count ? `${count} ${noun}` : empty
   const region = regions.find(item=>item.id === destinationSelection.regionId) ?? regions[0]
 
   function openDestination(country: string) {
@@ -89,58 +98,40 @@ export default function HomeWorkspace({workspace:w,avatar,destinationSelection,o
   for (const university of universities ?? []) {
     countryCounts.set(university.country, (countryCounts.get(university.country) ?? 0) + 1)
   }
-  const steps = [
-    {title:t("找到方向"), detail:t("填写学位和入学季"), open:()=>onNavigate('我的资料'), icon:UserRound},
-    {title:t("探索与收藏"), detail:savedError ? t("收藏暂未读到") : savedCount === null ? t("正在读取收藏…") : savedCount ? t("{0} 个已收藏条目", savedCount) : t("收藏想申请的项目"), open:()=>openDestination(''), icon:Compass},
-    {title:t("建立申请"), detail:recordsCaption(w.applications.length,t("核对项目与入学季"),t("份已保存申请")), open:()=>onOpenApplication('records'), icon:GraduationCap},
-    {title:t("整理材料"), detail:recordsCaption(w.documents.length,t("上传成绩单等原件"),t("份本地原件")), open:()=>onNavigate('文档'), icon:Files},
-    {title:t("核对下一步"), detail:t("查看还缺哪些材料"), open:()=>onOpenApplication('plan',applicationId), icon:FileCheck2},
-  ]
-
   return <div className="home-dashboard">
     <div className="dashboard content-wrap">
-      {(application || unfinishedResearch) && <section className="home-resume" aria-label={t("继续当前准备")}>
-        {application && <div className="home-resume-item">
-          <div><span>{t("继续你的申请")}</span><h2>{[chineseName(current?.institution), chineseName(current?.programme)].filter(Boolean).join(' · ')}</h2><p>{intakeLabel(current?.intake)}</p>
-            {nextAction && <p>{chineseName(applicationStatusText(nextAction))}</p>}
-            <OriginalAcademicNames values={[current?.institution, current?.programme]}/></div>
-          <div className="action-row"><button className="primary-button" onClick={()=>onContinue(application.application_id)}>{t("继续准备这份申请")} <ArrowRight size={16}/></button>
-            <button className="outline-button" onClick={()=>onOpenApplication('plan',application.application_id)}>{t("查看申请计划")}</button></div>
-        </div>}
-        {unfinishedResearch && <div className="home-resume-item">
-          <div><span>{t("继续项目研究 ·")} {preparationStateText(task.phase)}</span><h2>{workflowLabel(task.label)}</h2><p>{t("查看已保存的进度，继续补充信息或核对研究结果。")}</p></div>
-          <button className="outline-button" onClick={()=>researchJob && onOpenResearch ? onOpenResearch(researchJob.job_id) : onContinue()}>{t("继续这项研究")} <ArrowRight size={16}/></button>
-        </div>}
-      </section>}
       {w.recordsReadError && <div className="connection-notice" role="alert"><p>{t("暂时无法读取最新申请和文档，已显示的记录可能不是最新版本。")}</p><button className="outline-button" onClick={()=>void w.refresh()}>{t("重新读取申请和文档")}</button></div>}
-      <section className="home-hero">
+      {!welcomeRetired && !savedError && savedCount !== null && w.recordsLoaded && !w.recordsReadError && w.applications.length === 0 &&
+        journey.status === "ready" && journey.applications.length === 0 && <section className="home-hero">
         <div className="home-hero-copy">
           <h1>{t("想去哪所大学？")}</h1>
-          <p>{t("逛逛校园，看看各校有哪些专业，再去官网核对入学要求。")}</p>
-          <button className="primary-button" onClick={()=>openDestination('')}>{t("探索大学")} <ArrowRight size={18}/></button>
+          <p>{t("找到适合你目标的项目。")}</p>
+          <div className={styles.welcomeActions}>
+            <button type="button" className="primary-button" onClick={()=>openDestination('')}>{t("探索大学")} <ArrowRight size={18}/></button>
+            <button type="button" className="text-action" onClick={()=>{
+              retireHomeWelcome()
+              document.getElementById('home-journey-heading')?.focus()
+              setWelcomeRetired(true)
+            }}>{t("关闭欢迎卡片")}</button>
+          </div>
         </div>
         <div className="home-hero-artwork" aria-hidden="true">
           <img src="/illustrations/campus-autumn-background.webp" width={1440} height={480} alt="" className="home-campus-art"/>
           <img src={heroAvatars[welcomeArt] ?? welcomeArt} width={540} height={720} alt="" className="home-hero-avatar"/>
         </div>
-      </section>
+      </section>}
 
       <div className="home-maps">
-        <section className="journey-section" aria-label={t("申请旅程地图")}>
-          <div className="home-section-heading">
-            <div><h2>{t("申请旅程")}</h2></div>
-            <button className="text-action" onClick={()=>onNavigate('收藏')}>{t("我的收藏")}</button>
+        <HomeProgress journey={journey} selectedApplicationId={selectedApplicationId} savedCount={savedCount} savedError={savedError}
+          onRetrySaved={()=>setAttempt(value=>value+1)} onExplore={()=>openDestination('')} onOpenSaved={()=>onNavigate('收藏')}
+          onOpenOngoing={onOpenOngoing} onOpenAction={onOpenAction} onOpenAcknowledgement={onOpenAcknowledgement} onSelectApplication={onSelectApplication}/>
+
+        {unfinishedResearch && <section className="home-resume" aria-label={t("继续当前准备")}>
+          <div className="home-resume-item">
+            <div><span>{t("继续项目研究 ·")} {preparationStateText(task.phase)}</span><h2>{workflowLabel(task.label)}</h2><p>{t("查看已保存的进度，继续补充信息或核对研究结果。")}</p></div>
+            <button className="outline-button" onClick={()=>researchJob && onOpenResearch ? onOpenResearch(researchJob.job_id) : onContinue()}>{t("继续这项研究")} <ArrowRight size={16}/></button>
           </div>
-          <div className="journey-landscape">
-            <ol className="journey-stops" role="list">{steps.map(({title,detail,open,icon:Icon})=><li key={title}>
-              <button onClick={open}>
-                <span className="journey-stop-icon"><Icon size={18} aria-hidden="true"/></span>
-                <strong>{title}</strong><span className="journey-caption">{detail}</span>
-              </button>
-            </li>)}</ol>
-          </div>
-          {savedError && <p role="alert">{t("暂时无法读取收藏数量。")}<button className="text-action" onClick={()=>setAttempt(value=>value+1)}>{t("重新读取收藏")}</button></p>}
-        </section>
+        </section>}
 
         <section className="destination-section" aria-label={t("留学目的地地图")}>
           <div className="home-section-heading">

@@ -2,64 +2,164 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const F = require('./navigation-catalogue-fixture.cjs')
+
 const origin = process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 60_000}
 const button = (page, name) => page.getByRole('button', {name, exact: true})
 
-async function visit(run, {returning = false, failRecords = false, failCatalogue = false} = {}) {
+async function visit(fixture, run, {returning = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
   try {
-    const application = structuredClone(F.firstApplication)
-    application.status.next_action.description = 'Choose the academic qualification route and review its remaining requirements before preparing a UCAS application.'
-    const fixture = F.workspaceFixture({applications: [application], activeJob: returning ? F.previewJob : null})
     const context = await browser.newContext({viewport: {width: 1440, height: 950}, serviceWorkers: 'block'})
-    if (returning) await context.addInitScript(({app, chat}) => {
-      sessionStorage.setItem('jingdong-application-id', app)
-      sessionStorage.setItem('jingdong-chat-id', chat)
-    }, {app: application.application.application_id, chat: F.chatId})
+    await context.addInitScript(chat => {
+      localStorage.setItem('lumio-language', 'en')
+      if (chat) sessionStorage.setItem('jingdong-chat-id', chat)
+    }, returning ? F.chatId : null)
     await context.route('**/*', route => {
       const url = new URL(route.request().url())
       if (url.origin !== origin) return route.abort()
-      if (!url.pathname.startsWith('/api/')) return route.continue()
-      const failure = () => route.fulfill({status: 503, json: {ok: false, error: {code: 'synthetic_unavailable', message: '合成读取失败'}}})
-      if (failRecords && url.pathname === '/api/applications') return failure()
-      if (failCatalogue && url.pathname === '/api/catalogue/universities') return failure()
-      return fixture.handle(route)
+      return url.pathname.startsWith('/api/') ? fixture.handle(route) : route.continue()
     })
     const page = await context.newPage()
-    page.setDefaultTimeout(10_000)
-    await page.goto(origin, {waitUntil: 'domcontentloaded', timeout: 30_000})
-    await page.getByText('离线样例', {exact: true}).waitFor()
-    await run(page, {recover: () => {failRecords = false; failCatalogue = false}})
+    page.setDefaultTimeout(9_000)
+    await page.goto(origin, {waitUntil: 'domcontentloaded'})
+    await run(page)
     assert.deepEqual(fixture.unexpected, [])
   } finally {await browser.close()}
 }
 
-test('Home elevates the selected application and exact retained research above exploration', options, async () => visit(async page => {
-  const resume = page.getByRole('region', {name: '继续当前准备', exact: true})
-  await resume.getByText('请先确认用于申请的学历，并核对该学历对应的其余要求，再准备 UCAS 申请。', {exact: true}).waitFor()
-  await resume.getByText('2027 年 9 月', {exact: true}).waitFor()
-  assert((await resume.boundingBox()).y < (await page.locator('.home-hero').boundingBox()).y)
-  await resume.getByText('研究结果待确认', {exact: false}).waitFor()
-  await button(resume, '继续准备这份申请').click()
-  await page.getByRole('heading', {name: '我的申请', exact: true}).waitFor()
-  assert.equal(await page.locator('.task-selector select').inputValue(), F.firstApplication.application.application_id)
-  await button(page.getByRole('navigation', {name: '主导航'}), '首页').click()
-  await button(resume, '继续这项研究').click()
-  await page.getByRole('main', {name: '探索', exact: true}).waitFor()
-  await page.locator(`[data-job-id="${F.previewJob.job_id}"]`).waitFor()
-}, {returning: true}))
+function linApplications() {
+  const [north, east] = structuredClone([F.firstApplication, F.secondApplication])
+  Object.assign(north.application.draft.target, {institution: 'Northbridge', programme: 'MSc Data Science'})
+  north.journey = {...F.journeyRecord(north), stage: 'waiting',
+    submission: {state: 'institution_acknowledged', receipt: 'Northbridge receipt NB-41', recorded_at: F.checkedAt}}
+  Object.assign(east.application.draft.target, {institution: 'Eastport', programme: 'MSc Computing'})
+  east.application.draft.requirements = ['Degree certificate', 'English test result', 'Transcript'].map((text, index) =>
+    ({requirement_id: '2a5be909-18bc-4773-8c62-00000000060' + index, text, evidence_ids: [], evidence_state: 'supported'}))
+  east.journey = F.journeyRecord(east)
+  east.journey.requirements.slice(0, 2).forEach(item => {item.complete = true})
+  east.journey.tasks = east.journey.tasks.slice(2)
+  return [north, east]
+}
 
-test('Home unavailable catalogue and workspace records have inline retry instead of zero counts', options, async () => visit(async (page, {recover}) => {
-  await button(page, '重新读取目的地').waitFor()
-  await button(page, '重新读取申请和文档').waitFor()
-  await page.getByRole('button', {name: '欧洲，大学数量暂不可用', exact: true}).waitFor()
-  assert.equal(await page.locator('.map-region').filter({hasText: '欧洲'}).locator('small').innerText(), '待读取')
-  assert.deepEqual(await page.locator('.journey-stops .journey-caption').allTextContents(), ['填写学位和入学季', '收藏想申请的项目', '记录暂未读到', '记录暂未读到', '查看还缺哪些材料'])
-  recover()
-  await button(page, '重新读取目的地').click()
-  await page.getByRole('button', {name: /欧洲，[1-9]\d* 所已收录大学/}).waitFor()
-  await button(page, '重新读取申请和文档').click()
-  await button(page, '继续准备这份申请').waitFor()
-}, {failRecords: true, failCatalogue: true}))
+test('Home follows each count to its work and keeps inspection separate from actual stage', options, async () => {
+  const [north, east] = linApplications()
+  const fixture = F.workspaceFixture({bookmarks: [F.degree, F.second, F.award], applications: [north, east]})
+  await visit(fixture, async page => {
+    const home = () => page.getByRole('navigation').getByRole('button', {name: 'Home', exact: true}).click()
+    const area = page.getByRole('region', {name:'Your journey'})
+    await button(area, /2\s*Ongoing applications/i).click()
+    await page.getByRole('main').getByRole('button', {name: /Eastport/}).waitFor()
+    await page.getByRole('main').getByRole('button', {name: /Northbridge/}).waitFor()
+    await home()
+    await button(area, /1\s*Needs your action/i).click()
+    const req = east.journey.requirements[2].requirement_id
+    await page.waitForFunction(id => document.activeElement?.getAttribute('data-requirement-id') === id, req)
+    assert(page.url().endsWith('/requirement/' + req))
+    await home()
+    await button(area, /3\s*Saved/i).click()
+    await page.getByRole('main').getByRole('heading', {name: /saved/i}).first().waitFor()
+    await home()
+    await area.getByRole('button', {name:/Eastport/}).click()
+    await area.getByText('2 of 3 complete').waitFor()
+    await area.getByRole('button', {name:/Open requirement.*Transcript/i}).waitFor()
+    await area.getByRole('button', {name:/Northbridge/}).click()
+    await area.getByText('Northbridge receipt NB-41').waitFor()
+    await area.getByRole('button', {name:'Prepare', exact:true}).click()
+    assert.equal(await area.getByRole('button', {name:'Waiting', exact:true}).getAttribute('aria-current'), 'step')
+    await area.getByRole('button', {name:'Waiting', exact:true}).click()
+    await button(area, 'View acknowledgement').click()
+    await page.waitForFunction(() => location.hash.endsWith('/acknowledgement') && document.activeElement?.textContent.includes('Northbridge receipt NB-41'))
+    await home()
+    assert.equal(await area.getByRole('button', {name:/Northbridge/}).getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.locator('.home-hero').count(), 0)
+  })
+})
+
+test('the action count counts programmes once and lets the applicant choose a specific task', options, async () => {
+  const [north, east] = linApplications()
+  east.journey.requirements[1].complete = false
+  east.journey.tasks.push({kind:'requirement', requirement_id:east.journey.requirements[1].requirement_id, text:'English test result'})
+  await visit(F.workspaceFixture({applications: [north, east]}), async page => {
+    const area = page.getByRole('region', {name:'Your journey'})
+    await button(area, /1\s*Needs your action/i).click()
+    await button(area, 'English test result').click()
+    assert(page.url().endsWith('/requirement/' + east.journey.requirements[1].requirement_id))
+  })
+})
+
+test('retained research still opens its exact result from Home', options, async () => {
+  await visit(F.workspaceFixture({applications:[F.firstApplication], activeJob:F.previewJob}), async page => {
+    await page.getByRole('button', {name:'Resume research'}).click()
+    await page.locator('[data-job-id="' + F.previewJob.job_id + '"]').waitFor()
+  }, {returning:true})
+})
+
+test('read failures show unavailable counts and recover on retry', options, async () => {
+  const fixture = F.workspaceFixture({applications: linApplications(), bookmarks:[F.award]})
+  for (const path of ['/home/journey', '/saved', '/catalogue/universities']) fixture.failing.add(path)
+  await visit(fixture, async page => {
+    const area = page.getByRole('region', {name:'Your journey'})
+    const unavailable = area.getByRole('button', {name:/unavailable.*ongoing applications/i})
+    await unavailable.waitFor()
+    assert(await unavailable.isDisabled())
+    assert(await area.getByRole('button', {name:/unavailable.*saved/i}).isDisabled())
+    assert.equal(await page.locator('.home-hero').count(), 0)
+    fixture.failing.clear()
+    await button(area, 'Reload journey').click()
+    await area.getByRole('button', {name:/reload.*saved/i}).click()
+    await button(area, /2\s*Ongoing applications/i).waitFor()
+    await button(area, /1\s*Saved/i).waitFor()
+    await page.getByRole('button', {name:/Europe.*[1-9]/i}).waitFor()
+  })
+})
+
+test('a scholarship-only save keeps the welcome until the applicant dismisses it', options, async () => {
+  await visit(F.workspaceFixture({bookmarks:[F.award]}), async page => {
+    const hero = page.locator('.home-hero')
+    await hero.getByText('Find a programme that fits your goals.').waitFor()
+    await button(hero, 'Dismiss').press('Enter')
+    const next = await page.context().newPage()
+    await next.goto(origin)
+    await next.getByRole('button', {name:/1\s*Saved/i}).waitFor()
+    assert.equal(await next.locator('.home-hero').count(), 0)
+    await next.getByRole('navigation').getByRole('button', {name:'Explore', exact:true}).click()
+    await next.getByRole('main', {name:'Explore', exact:true}).waitFor()
+  })
+})
+
+test('a saved programme retires onboarding across removal and a return visit', options, async () => {
+  const fixture = F.workspaceFixture({bookmarks:[F.degree]})
+  await visit(fixture, async page => {
+    await page.getByRole('button', {name:/1\s*Saved/i}).waitFor()
+    assert.equal(await page.locator('.home-hero').count(), 0)
+    fixture.saved.clear()
+    await page.reload()
+    await page.getByRole('button', {name:/0\s*Saved/i}).waitFor()
+    assert.equal(await page.locator('.home-hero').count(), 0)
+  })
+})
+
+test('an application started directly retires onboarding with no saved items', options, async () => {
+  await visit(F.workspaceFixture({applications:[F.firstApplication]}), async page => {
+    await page.getByRole('button', {name:/1\s*Ongoing applications/i}).waitFor()
+    await page.getByRole('button', {name:/0\s*Saved/i}).waitFor()
+    assert.equal(await page.locator('.home-hero').count(), 0)
+  })
+})
+
+test('a due follow-up appears on an open Home without an application revision change', options, async () => {
+  const [north] = linApplications()
+  await visit(F.workspaceFixture({applications:[north]}), async page => {
+    const journey = page.getByRole('region', {name:'Your journey'})
+    await button(journey, /0\s*Needs your action/i).waitFor()
+    await page.clock.install()
+    north.journey.tasks = [{kind:'follow_up', requirement_id:null, text:'Follow up with the institution'}]
+    await page.clock.fastForward(5 * 60 * 1000 + 1)
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await button(journey, /1\s*Needs your action/i).waitFor()
+    await button(journey, /1\s*Needs your action/i).click()
+    await page.getByRole('button', {name:'Record application progress', exact:true}).waitFor()
+  })
+})

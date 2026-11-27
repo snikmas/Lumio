@@ -1,6 +1,7 @@
 'use client'
 
 import {t} from './language'
+import {retireHomeWelcome} from './home-welcome'
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react'
 import type {Workspace} from './use-workspace'
 import {api, json} from './workspace-api'
@@ -62,7 +63,9 @@ async function readContext() {
 }
 
 async function readSaved() {
-  return (await api<SavedItem[]>('/saved')).map(normalizeSaved)
+  const items = (await api<SavedItem[]>('/saved')).map(normalizeSaved)
+  if (items.some(item => (item.current ?? item.snapshot).kind === 'programme')) retireHomeWelcome()
+  return items
 }
 
 export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, revisionKey}: {
@@ -166,6 +169,7 @@ export function useCatalogue(workspace: Workspace) {
         updateSaved(null, opportunity.opportunity_id)
       } else {
         const item = await api<SavedItem>(path, json({action_id: action, expected_revision: 0}, 'PUT'))
+        if (opportunity.kind === 'programme') retireHomeWelcome()
         updateSaved(item, opportunity.opportunity_id)
       }
       void loadSaved()

@@ -1,5 +1,6 @@
 'use client'
 
+import {retireHomeWelcome} from './home-welcome'
 import {useNotice} from "./use-notice"
 import {t, currentLanguage, type Language} from './language'
 import {useCallback, useEffect, useRef, useState} from 'react'
@@ -130,7 +131,10 @@ export function useWorkspace() {
         setAiSettings(settings.value)
         setConnection({...link, route:settings.value.route})
       }
-      if (apps.status === 'fulfilled') setApplications(apps.value)
+      if (apps.status === 'fulfilled') {
+        if (apps.value.length) retireHomeWelcome()
+        setApplications(apps.value)
+      }
       if (docs.status === 'fulfilled') setDocuments(docs.value)
       if (apps.status === 'fulfilled' && docs.status === 'fulfilled') setRecordsLoaded(true)
       if (conversations.status === 'fulfilled') setChats(conversations.value)
@@ -275,6 +279,31 @@ export function useWorkspace() {
       const result = await api<{session_id: string}>('/chats', json({action_id, title: t("申请准备")}))
       if (chat?.reservation) moveAssistantDraft(chat.session_id, result.session_id)
       selectChat(result.session_id)
+    })
+  }
+
+  function startApplicationChat(applicationId: string, title: string) {
+    const createId = crypto.randomUUID()
+    const bindId = crypto.randomUUID()
+    let chatId: string | undefined
+    let contextRevision: string | undefined
+    return execute(async () => {
+      if (!chatId) {
+        const created = await api<{session_id: string}>('/chats', json({action_id: createId, title: title.slice(0, 120)}))
+        chatId = created.session_id
+      }
+      const path = `/chats/${chatId}`
+      if (!contextRevision) contextRevision = (await api<Chat>(path)).context_revision
+      const result = await api<{result?: Preparation}>(`${path}/actions`, json({
+        action_id: bindId, expected_context: contextRevision, operation: 'select', application_id: applicationId,
+      }))
+      if (result.result && !result.result.ok) {
+        throw new ApiError(result.result.error?.code || 'operation_failed', result.result.error?.message || t("操作未完成。"))
+      }
+      const bound = await api<Chat>(path)
+      if (bound.selected_application_id !== applicationId) throw new ApiError('operation_failed', t("操作未完成。"))
+      setAssistantReference(null)
+      selectChat(chatId)
     })
   }
 
@@ -638,7 +667,7 @@ export function useWorkspace() {
   )?.[0]
   return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, busy,
     research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
-    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, action, stop, cancelWork, canStopAssistant, consent, upload,
+    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, startApplicationChat, action, stop, cancelWork, canStopAssistant, consent, upload,
     assistantDraft: assistantDrafts[chatId ?? ''] ?? '', assistantUnlistedDraftId, setAssistantDraft,
     assistantReference, setAssistantReference,
     assistantApprovalReference: assistantApproval?.intent.operation === 'message' ? assistantApproval.intent.reference : null,

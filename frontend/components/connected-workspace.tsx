@@ -10,6 +10,9 @@ import {useCallback, useEffect, useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
 import {applicationKindLabel, selectedAwardName} from '@/lib/application-label'
 import {applicationIssues, applicationStatusText, preparationStateText} from '@/lib/application-status-text'
+import type {ApplicationFocus} from '@/lib/use-workspace-navigation'
+import type {useHomeJourney} from '@/lib/home-journey'
+import ApplicationJourneyUpdate from './application-journey-update'
 import type {Workspace} from '@/lib/use-workspace'
 import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
 import {ProfileSnapshot} from './profile-workspace'
@@ -103,7 +106,7 @@ function DraftRequirementList({draft, needsReview}: {draft: Draft; needsReview: 
   return <section className="requirement-list" aria-label={needsReview ? t("适用范围或证据待核对") : t("有来源支持的要求")}>
     <h3 className="section-title">{needsReview ? t("适用范围或证据待核对") : t("有来源支持的要求")}</h3>
     {needsReview && <p className="section-description">{t("先核对适用对象与阶段。入学后的学习、考试或毕业规定可能不适用于当前申请。")}</p>}
-    {rows.map(item => <div className="requirement-row" key={item.requirement_id}><FileText size={18} aria-hidden="true"/>
+    {rows.map(item => <div className="requirement-row" key={item.requirement_id} data-requirement-id={item.requirement_id} tabIndex={-1}><FileText size={18} aria-hidden="true"/>
       <div><strong><ChineseText value={item.text}/></strong>
         <small>{requirementEvidence[item.evidence_state] || item.evidence_state}{needsReview ? '' : t(" · 材料满足情况尚待确认")}</small>
         {item.applicable_scope && <small>{t("适用范围：")}<ChineseText value={item.applicable_scope}/></small>}
@@ -184,13 +187,15 @@ export function Universities({workspace: w, openApplication}: {workspace: Worksp
   </div>
 }
 
-export function Applications({workspace: w, openAssistant, openPlan, openDocuments, onExplore, onSelectApplication}: {
+export function Applications({workspace: w, openAssistant, openPlan, openDocuments, onExplore, onSelectApplication, journey, focus}: {
   workspace: Workspace
   openAssistant: () => void
   openPlan: (applicationId: string) => void
   openDocuments: (applicationId: string, action: 'associate' | 'upload') => void
   onExplore: () => void
   onSelectApplication?: (applicationId: string | null) => void
+  journey: ReturnType<typeof useHomeJourney>
+  focus?: ApplicationFocus
 }) {
   const programmeTitle = useProgrammeTitle()
   const applicationLabel = useApplicationLabel()
@@ -203,10 +208,33 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const deadlineButton = useRef<HTMLButtonElement>(null)
   const [deadlineApplicationId, setDeadlineApplicationId] = useState<string | null>(null)
   useEffect(() => {setDeadlineApplicationId(null)}, [w.applicationId])
+  const destination = useRef<HTMLElement>(null)
+  const receipt = journey.applications.find(app => app.application_id === w.applicationId)?.submission
+  const acknowledgement = receipt?.state === 'institution_acknowledged' ? receipt : null
+  const requirementAvailable = focus?.kind === 'requirement' && application?.draft.requirements.some(item => item.requirement_id === focus.id)
+  useEffect(() => {
+    if (!focus) return
+    const target = focus.kind === 'requirement' && requirementAvailable
+      ? Array.from(requirements.current?.querySelectorAll<HTMLElement>('[data-requirement-id]') ?? [])
+        .find(row => row.dataset.requirementId === focus.id)
+      : destination.current
+    if (target) {
+      target.scrollIntoView({block: 'nearest'})
+      target.focus({preventScroll: true})
+    }
+  }, [focus, requirementAvailable, Boolean(acknowledgement)])
   function closeDeadline() {
     setDeadlineApplicationId(null)
     deadlineButton.current?.focus()
   }
+  if (focus?.kind === 'ongoing') return <section className="page-content" ref={destination} tabIndex={-1}>
+    <div className="page-heading"><h1>{t("进行中的申请")}</h1></div>
+    {journey.status === 'loading' ? <p role="status">{t("正在读取已保存的申请…")}</p>
+      : journey.status === 'error' ? <div role="alert"><p>{t("目前无法查看此事项。")}</p><button type="button" className="outline-button" onClick={journey.refresh}>{t("重新读取记录")}</button></div>
+        : journey.ongoing.length ? <ul>{journey.ongoing.map(app => <li key={app.application_id}>
+          <button type="button" className="outline-button" onClick={() => (onSelectApplication ?? w.selectApplication)(app.application_id)}>{applicationLabel(app.target)}</button>
+        </li>)}</ul> : <p>{t("没有进行中的申请。")}</p>}
+  </section>
   return <div className="page-content">
     <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
     {w.applications.length > 0 && <label className="task-selector">{t("选择申请")}
@@ -225,6 +253,13 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
             <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
           </div>
     )}
+    {focus?.kind === 'requirement' && application && !requirementAvailable && <p ref={node => {destination.current = node}} tabIndex={-1}>{t("目前无法查看此事项。")}</p>}
+    {focus?.kind === 'acknowledgement' && <section ref={destination} tabIndex={-1} aria-label={t("机构确认收件")}>
+      <h2 className="section-title">{t("机构确认收件")}</h2>
+      {journey.status === 'loading' ? <p role="status">{t("正在读取已保存的申请…")}</p>
+        : acknowledgement ? <><p>{acknowledgement.receipt}</p>{acknowledgement.recorded_at && <time dateTime={acknowledgement.recorded_at}>{new Date(acknowledgement.recorded_at).toLocaleString()}</time>}</>
+          : <p>{t("目前无法查看此事项。")}</p>}
+    </section>}
     {application && target && detail && <>
       <section className={styles.recordOverview} aria-label={t("已保存申请")}>
         <div>
@@ -292,11 +327,12 @@ export function Scholarships({workspace: w}: {workspace: Workspace}) {
   return <div className="page-content"><Heading title={t("奖学金")} description={t("展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。")}/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow"><AcademicName value={s.app.draft.target.institution}/></span><h2><AcademicName value={s.name}/></h2><p>{catalogueText(s.note)}</p><p>{requirementEvidence[s.evidence_state] || s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">{t("来源信息")} <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">{t("已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。")}</p>}</div>
 }
 
-export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed}: {
+export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved}: {
   workspace: Workspace
   openApplication: (applicationId: string) => void
   onExplore: () => void
   onDeadlineConfirmed?: () => void
+  onJourneySaved: () => void
 }) {
   const applicationLabel = useApplicationLabel()
   type PlanItem = {
@@ -370,6 +406,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
                 setEditing(item.application_id)
               }
             }}>{item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button></div>
+          {selected && <ApplicationJourneyUpdate key={item.application_id} applicationId={item.application_id} onSaved={onJourneySaved}/>}
           {editing === item.application_id && <ApplicationDeadlineForm applicationId={item.application_id} close={() => closeEditor(item.application_id)}
             confirmed={() => {
               closeEditor(item.application_id)

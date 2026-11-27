@@ -1,6 +1,8 @@
 """Loopback browser API. Fixed routes, bounded requests, and explicit session/CSRF checks."""
 
+import hashlib
 import secrets
+from datetime import date
 from functools import partial
 from typing import Annotated, Literal
 from urllib.parse import unquote, urlsplit
@@ -10,7 +12,7 @@ from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from study_abroad.agent.chat import ChatError
@@ -30,6 +32,7 @@ from study_abroad.application.errors import (
     ApplicationStorageError,
     RecordNotFound,
 )
+from study_abroad.application.home_journey import update_lifecycle
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
 from study_abroad.infrastructure import chinese_translation
@@ -38,6 +41,30 @@ from study_abroad.infrastructure.documents import MAX_BYTES
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+
+class LifecycleUpdate(Input):
+    action_id: UUID
+    expected_version: int = Field(ge=1, strict=True)
+    operation: Literal["applicant_reported", "institution_acknowledged", "follow_up", "result"]
+    value: Annotated[str, Field(max_length=1000)] | bool | None
+
+    @model_validator(mode="after")
+    def validate_value(self):
+        if self.operation == "applicant_reported":
+            if type(self.value) is not bool:
+                raise ValueError("Applicant report requires a boolean.")
+            return self
+        if self.value is None:
+            return self
+        if not isinstance(self.value, str) or not self.value.strip():
+            raise ValueError("Enter text or clear this field.")
+        self.value = self.value.strip()
+        if self.operation == "follow_up":
+            parsed = date.fromisoformat(self.value)
+            if parsed.isoformat() != self.value:
+                raise ValueError("Follow-up requires a YYYY-MM-DD date.")
+        return self
 
 
 class DisplayTranslation(Input):
@@ -318,6 +345,28 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     @app.post("/api/display/chinese")
     def display_chinese(body: DisplayTranslation):
         return {"ok": True, "data": chinese_translation.translate_display(body.texts)}
+
+    @app.get("/api/home/journey")
+    def home_journey():
+        return {"ok": True, "data": workspace.home_journey()}
+
+    @app.put("/api/applications/{identifier}/lifecycle")
+    def application_lifecycle(identifier: UUID, body: LifecycleUpdate):
+        value = body.value
+        if body.operation == "follow_up" and isinstance(value, str):
+            value = date.fromisoformat(value)
+        fingerprint = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
+        with workspace.workflow() as service:
+            row = update_lifecycle(
+                service,
+                identifier,
+                body.action_id,
+                body.expected_version,
+                body.operation,
+                value,
+                fingerprint,
+            )
+        return {"ok": True, "data": row}
 
     @app.get("/api/applications")
     def applications():

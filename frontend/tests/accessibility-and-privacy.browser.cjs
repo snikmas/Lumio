@@ -20,7 +20,7 @@ const main = page => page.getByRole('main')
 const nav = page => page.getByRole('navigation', {name: '主导航'})
 const launcher = page => button(page, '问小渡')
 const composer = scope => scope.getByRole('textbox', {name: /小渡.*消息/})
-const explore = page => button(main(page), '探索大学')
+const explore = page => page.getByRole('region', {name: '留学目的地地图'}).getByRole('button', {name: /浏览全部/})
 
 async function fixturePage(run, settings = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
@@ -285,7 +285,9 @@ for (const {width, height, scale, compact, description} of [
 ]) {
   test(`Home and assistant remain keyboard operable at ${description}`, options, async () => fixturePage(async page => {
     assert.deepEqual(await page.evaluate(() => [innerWidth, devicePixelRatio]), [width, scale])
-    await explore(page).waitFor()
+    const journey = page.getByRole('region', {name: '申请旅程', exact: true})
+    await journey.getByRole('button', {name: /^\d+\s*收藏$/}).waitFor()
+    await journey.getByRole('list', {name: '申请里程碑'}).getByRole('button').last().waitFor()
     await tabTo(page, explore(page))
     await visibleFocus(explore(page))
     await inReach(explore(page))
@@ -391,12 +393,12 @@ test('Home destination and stage choices work with artwork blocked and reduced m
   await page.getByRole('main', {name: '探索', exact: true}).waitFor()
   await openPage(page, '首页')
   const journey = page.getByRole('region', {name: /申请旅程/})
-  const nextStep = button(journey, /核对下一步/)
+  const nextStep = button(journey.getByRole('list', {name: '申请里程碑'}), '等待')
   await tabTo(page, nextStep)
+  await visibleFocus(nextStep)
   await page.keyboard.press('Enter')
-  const plan = button(main(page), '计划与下一步')
-  await plan.waitFor()
-  assert.equal(await plan.getAttribute('aria-pressed'), 'true')
+  assert.equal(await nextStep.getAttribute('aria-expanded'), 'true')
+  await journey.locator('#home-milestone-detail').getByRole('heading', {name: '等待', exact: true}).waitFor()
 
   const workspaceMenu = page.locator('summary[aria-label="打开工作台菜单"]')
   await tabTo(page, workspaceMenu)

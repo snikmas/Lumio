@@ -249,3 +249,16 @@
 
 .starters button:hover { background: var(--muted); }
 .starters button:disabled { opacity: .55; cursor: not-allowed; }
+
+.homeContext:global(.assistant-read-scope) {
+  display: grid;
+  justify-content: stretch;
+  gap: 2px;
+}
+
+.homeContext button {
+  justify-self: start;
+  max-width: 100%;
+  text-align: start;
+  white-space: normal;
+}

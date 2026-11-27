@@ -11,7 +11,7 @@ const {
 const origin = process.env.JINGDONG_APPLICATION_RECORDS_QA_URL
 const options = {skip: !origin, timeout: 45_000}
 const awardName = 'Synthetic Doctoral Stipend'
-const scholarshipLabel = `Tideline Institute · Synthetic PhD Mathematics · September 2027 · 奖学金申请：${awardName}`
+const scholarshipLabel = `Tideline Institute · Synthetic PhD Mathematics · 2027 年 9 月 · 奖学金申请：${awardName}`
 const scope = 'Mathematics PhD, September 2027'
 const feeURL = 'https://example.invalid/math-fees'
 const fundingURL = 'https://example.invalid/math-funding'
@@ -216,9 +216,9 @@ test('a named scholarship is the only attachment and assistant write target', op
   const assistant = page.locator('#agent-chat-panel')
   await button(assistant, '更换').click()
   await select(assistant, '选择工作目标').selectOption({label: scholarshipLabel})
-  const selectedTarget = assistant.locator('.assistant-session').getByText(`已选申请 · ${scholarshipLabel}`, {exact: true})
+  const selectedTarget = assistant.locator('.assistant-target').getByText(scholarshipLabel, {exact: true})
   await selectedTarget.waitFor()
-  await assistant.locator('.assistant-target').getByText('请明确选择准备任务', {exact: true}).waitFor()
+  await assistant.getByRole('status').filter({hasText: '明确选择准备任务'}).waitFor()
   await page.reload()
   await button(page, '问小渡').click()
   await selectedTarget.waitFor()

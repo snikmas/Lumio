@@ -1,3 +1,4 @@
+const {openRecord, backToResults} = require('./catalogue-navigation.cjs')
 const {chinese, names} = require('./academic-labels.cjs')
 const assert = require('node:assert/strict')
 const {after, before, test} = require('node:test')
@@ -211,18 +212,15 @@ test('Guide opens Plan with selection intact, then a different Plan row opens it
 test('Explore and Saved retain independent query and detail state with a docked assistant', {timeout: 45_000}, async () => fixturePage(async page => {
   const programme = await manchesterProgramme(page)
   await nav(page, '探索').click()
-  await button(page, '项目与资助').click()
   const search = page.getByLabel('搜索大学、项目、学科或资助', {exact: true})
   const exploreQuery = 'Manchester'
   const savedQuery = programme.name
-  await search.fill(exploreQuery)
-  const row = page.locator('.opportunity-row').filter({has: heading(page, chinese(programme.name))})
-  await row.waitFor()
-  if (await button(row, '收藏').count()) await button(row, '收藏').click()
-  await button(row, '取消收藏').waitFor()
-  await button(row, '加入对比').click()
-  await button(row, '查看详情').click()
-  const back = button(page, '返回列表')
+  await openRecord(page, programme, exploreQuery)
+  const detail = page.locator('.opportunity-detail')
+  if (await button(detail, '收藏这个条目').count()) await button(detail, '收藏这个条目').click()
+  await button(detail, '取消收藏').waitFor()
+  await button(detail, '加入对比').click()
+  const back = button(page, '返回大学')
   await back.waitFor()
   await heading(page, chinese(programme.name)).waitFor()
 
@@ -234,7 +232,7 @@ test('Explore and Saved retain independent query and detail state with a docked 
   await nav(page, '探索').click()
   await back.waitFor()
   await heading(page, chinese(programme.name)).waitFor()
-  await back.click()
+  await backToResults(page)
   assert.equal(await search.inputValue(), exploreQuery)
 
   await nav(page, '收藏').click()

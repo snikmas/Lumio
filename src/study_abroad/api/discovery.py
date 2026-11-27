@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
+from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.funding_preparation import FundingPreparationService
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
 from study_abroad.infrastructure.sources.programme_directory import (
@@ -328,6 +329,34 @@ def create_discovery_router(runtime):
                 ),
             )
         )
+
+    def university_saved_response(execute):
+        try:
+            return result_response({"ok": True, "data": execute()})
+        except ChatError as error:
+            return JSONResponse(safe_failure(error), status_code=404)
+        except ApplicationStorageError as error:
+            return JSONResponse(safe_failure(error), status_code=503)
+
+    @router.get("/api/saved/universities")
+    def saved_universities():
+        return university_saved_response(service.saved_universities)
+
+    @router.put("/api/saved/universities/{university_id}")
+    def save_university(university_id: UUID):
+        def execute():
+            bookmark = service.save_university(university_id)
+            return {**bookmark.model_dump(mode="json"), "saved": True}
+
+        return university_saved_response(execute)
+
+    @router.delete("/api/saved/universities/{university_id}")
+    def unsave_university(university_id: UUID):
+        def execute():
+            service.unsave_university(university_id)
+            return {"university_id": str(university_id), "saved": False}
+
+        return university_saved_response(execute)
 
     @router.get("/api/saved")
     def saved():

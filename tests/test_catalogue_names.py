@@ -445,6 +445,107 @@ def test_import_accepts_translated_uppercase_words_and_equivalent_facts(original
     assert rows[0]["en"] == en and rows[0]["zh"] == zh
 
 
+def test_mojibake_punctuation_accepts_clean_labels_without_modifying_original():
+    original = "Physics of the Earthâ€™s Interior, Ocean and Atmosphere"
+    original_bytes = original.encode("utf-8")
+    en = "Physics of the Earth’s Interior, Ocean and Atmosphere"
+    zh = "地球内部、海洋与大气物理学"
+    record = names.source_record("programme", "synthetic", "https://example.edu", original)
+    output = {"id": record["id"], "original": original, "en": en, "zh": zh}
+    rows = names.validate_outputs([record], [output])
+    assert rows == [{"reference": record["reference"], **output}]
+    assert rows[0]["en"] == en and rows[0]["zh"] == zh
+    assert record["original"].encode("utf-8") == original_bytes
+    assert output["original"].encode("utf-8") == original_bytes
+    assert rows[0]["original"].encode("utf-8") == original_bytes
+
+
+@pytest.mark.parametrize(
+    "punctuation",
+    [
+        "â€˜", "â€™", "â€œ", "â€\x9d", "â€“", "â€”",
+        "â\x80\x98", "â\x80\x99", "â\x80\x9c", "â\x80\x9d",
+        "â\x80\x93", "â\x80\x94",
+    ],
+)
+def test_encoded_smart_quotes_and_dashes_are_not_currency(punctuation):
+    assert names.currency_tokens(f"Synthetic{punctuation} Award") == {}
+    assert names.currency_tokens(f"Synthetic{punctuation} €100 EUR Award") == {"€": 1, "EUR": 1}
+
+
+@pytest.mark.parametrize(
+    ("original_title", "clean_title"),
+    [("Synthetic Award", "Synthetic Award"), ("Syntheticâ€™s Award", "Synthetic’s Award")],
+)
+def test_genuine_euro_amount_is_preserved_alongside_punctuation(original_title, clean_title):
+    original = f"{original_title} €100"
+    record = names.source_record("scholarship", "synthetic", "https://example.edu", original)
+    en, zh = f"{clean_title} €100", "合成奖学金 €100"
+    rows = names.validate_outputs(
+        [record], [{"id": record["id"], "original": original, "en": en, "zh": zh}]
+    )
+    assert rows[0]["en"] == en and rows[0]["zh"] == zh
+
+
+@pytest.mark.parametrize("title", ["Synthetic Award", "Syntheticâ€™s Award"])
+@pytest.mark.parametrize("locale", ["en", "zh"])
+@pytest.mark.parametrize("changed_amount", ["100", "$100", "EUR 100", "€101"])
+def test_missing_or_changed_euro_amount_is_rejected_with_or_without_mojibake(
+    title, locale, changed_amount
+):
+    original = f"{title} €100"
+    record = names.source_record("scholarship", "synthetic", "https://example.edu", original)
+    clean_title = title.replace("â€™", "’")
+    output = {
+        "id": record["id"], "original": original,
+        "en": f"{clean_title} €100", "zh": "合成奖学金 €100",
+    }
+    display_title = clean_title if locale == "en" else "合成奖学金"
+    output[locale] = f"{display_title} {changed_amount}"
+    with pytest.raises(ValueError, match=f"Changed number/currency in {locale}"):
+        names.validate_outputs([record], [output])
+
+
+def test_unrecognized_mojibake_like_text_does_not_hide_currency():
+    assert names.currency_tokens("Synthetic â€x €100 Award") == {"€": 2}
+
+
+@pytest.mark.parametrize("degree", ["Doctor of Philosophy (PhD)", "Master of Arts (MA)"])
+def test_english_title_preserves_source_indigenous_name(degree):
+    original = (
+        "Indigenous Knowledges iʔ sqilxʷ aʔ cmiy̓ t smypnwíłnsəlx (IGS Theme)"
+        f" — Okanagan ({degree})"
+    )
+    record = names.source_record("programme", "synthetic", "https://example.edu", original)
+    zh = f"原住民知识（IGS主题）— 奥肯那根 {degree}"
+    rows = names.validate_outputs(
+        [record], [{"id": record["id"], "original": original, "en": original, "zh": zh}]
+    )
+    assert rows == [{"reference": record["reference"], "id": record["id"],
+                     "original": original, "en": original, "zh": zh}]
+
+
+@pytest.mark.parametrize(
+    ("original", "en", "error"),
+    [
+        ("Synthetic Award", "Synthetic ʷ Award", "Non-English display label"),
+        ("Synthetic ᵝ Award", "Synthetic ᵝ Award", "Non-English display label"),
+        ("Synthetic Ω Award", "Synthetic Ω Award", "Non-English display label"),
+        ("Synthetic Я Award", "Synthetic Я Award", "Non-English display label"),
+        ("Synthetic 漢字 Award", "Synthetic 漢字 Award", "Non-English display label"),
+        ("Synthetic テスト Award", "Synthetic テスト Award", "Untranslated Japanese"),
+        ("Synthetic 々 Award", "Synthetic 々 Award", "Non-English display label"),
+        ("ʷ", "ʷ", "Missing English display text"),
+    ],
+)
+def test_english_modifier_exception_is_source_bound_and_latin_only(original, en, error):
+    record = names.source_record("scholarship", "synthetic", "https://example.edu", original)
+    with pytest.raises(ValueError, match=error):
+        names.validate_outputs(
+            [record], [{"id": record["id"], "original": original, "en": en, "zh": "合成奖学金"}]
+        )
+
+
 @pytest.mark.parametrize(
     ("original", "en", "zh"),
     [

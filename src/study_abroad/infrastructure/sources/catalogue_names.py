@@ -144,6 +144,17 @@ CURRENCY_CODE = re.compile(
     r"INR|SEK|NOK|DKK|PLN|CZK|HUF|AED|SAR|THB|TWD|MYR|IDR|ZAR|PHP|VND)(?![A-Za-z])"
 )
 
+# UTF-8 smart quotes/dashes misdecoded as Windows-1252 or Latin-1, not currency.
+# Comparison only: repair before NFKC expands e.g. the ™ in â€™.
+# Windows-1252 leaves the undefined byte 0x9d as a control character here.
+PUNCTUATION_MOJIBAKE = {
+    "â€˜": "‘", "â€™": "’", "â€œ": "“", "â€\x9d": "”",
+    "â€“": "–", "â€”": "—",
+    "â\x80\x98": "‘", "â\x80\x99": "’",
+    "â\x80\x9c": "“", "â\x80\x9d": "”",
+    "â\x80\x93": "–", "â\x80\x94": "—",
+}
+
 
 def numeric_tokens(text):
     text = unicodedata.normalize("NFKC", text)
@@ -155,6 +166,8 @@ def numeric_tokens(text):
 
 
 def currency_tokens(text):
+    for encoded, punctuation in PUNCTUATION_MOJIBAKE.items():
+        text = text.replace(encoded, punctuation)
     text = unicodedata.normalize("NFKC", text)
     return Counter([char for char in text if unicodedata.category(char) == "Sc"]
                    + CURRENCY_CODE.findall(text))
@@ -212,8 +225,18 @@ def validate_outputs(records, outputs):
                 char.isalpha() and "LATIN" in unicodedata.name(char, "") for char in text
             ):
                 raise ValueError(f"Missing English display text: {identifier}")
+            # Some Latin phonetic modifiers (e.g. ʷ -> w) lack LATIN in their names.
+            # Retain them only from the source, and only with an entirely Latin NFKC form.
             if locale == "en" and any(
-                char.isalpha() and "LATIN" not in unicodedata.name(char, "") for char in text
+                char.isalpha() and "LATIN" not in unicodedata.name(char, "")
+                and not (
+                    unicodedata.category(char) == "Lm" and char in row["original"]
+                    and all(
+                        "LATIN" in unicodedata.name(base, "")
+                        for base in unicodedata.normalize("NFKC", char)
+                    )
+                )
+                for char in text
             ):
                 raise ValueError(f"Non-English display label: {identifier}")
             if locale == "zh" and not re.search(r"[\u3400-\u9fff]", text):

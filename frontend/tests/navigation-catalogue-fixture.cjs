@@ -133,6 +133,8 @@ function assertResearchSave(payload, job, chat) {
 function workspaceFixture({bookmarks = [], applications = [], activeJob = null, watched = [], scholarshipDirectories = {}, programmeDirectories = {}} = {}) {
   const watchedIds = new Set(watched)
   const removals = new Map()
+  const savedUniversities = new Map()
+  const failUniversitySaves = new Set()
   const saved = new Map(bookmarks.map(item => [item.opportunity_id, snapshot(item)]))
   const records = new Map(applications.map(detail => [detail.application.application_id, detail]))
   const remaining = activeJob === previewJob ? blockedJob : previewJob
@@ -214,6 +216,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (scholarshipDirectory) return ok(scholarshipDirectories[scholarshipDirectory[1]] ?? {sources: [], awards: [], checked_on: null})
       const programmeDirectory = path.match(/^\/catalogue\/universities\/([\da-f-]+)\/programme-directory$/)
       if (programmeDirectory) return ok(programmeDirectories[programmeDirectory[1]] ?? {sources: [], programmes: []})
+      if (path === '/saved/universities') return ok([...savedUniversities.values()])
       if (path === '/saved') return ok([...saved.values()])
       if (path === '/funding-preparations') return ok([])
       if (path === '/documents') return ok([])
@@ -234,6 +237,19 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (activeJob && path === `/chats/${chatId}/research-jobs`) return ok(researchJobList(jobs))
       const job = jobs.find(item => path === `/chats/${chatId}/research-jobs/${item.job_id}`)
       if (job) return ok(job)
+    }
+
+    const university = universities.find(item => path === `/saved/universities/${item.university_id}`)
+    if (university && ['PUT', 'DELETE'].includes(method)) {
+      const university_id = university.university_id
+      if (failUniversitySaves.has(university_id)) return fail(503, 'fixture_write_error', 'Synthetic save failure')
+      if (method === 'PUT') {
+        const savedSchool = savedUniversities.get(university_id) ?? {university_id, saved_at: checkedAt}
+        savedUniversities.set(university_id, savedSchool)
+        return ok({...savedSchool, saved: true})
+      }
+      savedUniversities.delete(university_id)
+      return ok({university_id, saved: false})
     }
 
     const watchedItem = entries.find(item => path === `/deadline-notifications/watch/${item.opportunity_id}`)
@@ -298,7 +314,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
     return fail(404, 'fixture_route_unhandled', '合成路由没有匹配')
   }
 
-  return {handle, saved, failing, requests, unexpected}
+  return {handle, saved, savedUniversities, failUniversitySaves, failing, requests, unexpected}
 }
 
 module.exports = {

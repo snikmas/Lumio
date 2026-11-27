@@ -1,3 +1,4 @@
+const {scholarships} = require('./catalogue-navigation.cjs')
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
@@ -35,9 +36,10 @@ test('Chinese catalogue searches and the localized subject selector match stable
     await page.getByRole('combobox', {name: '学位', exact: true}).selectOption('bachelor')
     await page.getByRole('button', {name: '显示大学', exact: true}).click()
 
+    const catalogue = await page.request.get(new URL('/api/catalogue?limit=100', page.url()).href)
+    const entries = (await catalogue.json()).data.entries
+
     async function exactMatches(expectedIds) {
-      const catalogue = await page.request.get(new URL('/api/catalogue?limit=100', page.url()).href)
-      const entries = (await catalogue.json()).data.entries
       const universityIds = [...new Set(entries.filter(item => expectedIds.includes(item.opportunity_id)).map(item => item.university_id))]
       const matches = []
       for (const id of universityIds) {
@@ -79,8 +81,22 @@ test('Chinese catalogue searches and the localized subject selector match stable
       const university = page.getByRole('button', {name: '查看大学详情 · 曼彻斯特大学', exact: true})
       await university.waitFor()
       assert.equal(await university.getAttribute('id'), 'university-63aeb941-3434-54bd-9add-4cd60040b76b')
+      assert.equal(await page.locator('.university-card').count(), 1)
       await university.click()
-      for (const id of manchesterIds) await page.locator(`[id="title-${id}"]`).waitFor()
+      for (const id of manchesterIds) {
+        const item = entries.find(entry => entry.opportunity_id === id)
+        if (item.kind === 'scholarship') {
+          await scholarships(page)
+          await page.locator('#title-' + id).waitFor()
+          await page.getByRole('button', {name: '项目', exact: true}).click()
+        } else {
+          const match = page.locator('#explore-programme-' + id + ', #title-' + id)
+          const browse = page.getByRole('button', {name: '浏览所有项目', exact: true})
+          await match.or(browse).filter({visible:true}).first().waitFor()
+          if (!(await match.filter({visible:true}).count())) await browse.click()
+          await match.filter({visible:true}).first().waitFor()
+        }
+      }
       if (query === 'Manchester') {
         const section = page.getByRole('region', {name: '匹配项目'})
         const firstPage = await section.locator('li').allTextContents()

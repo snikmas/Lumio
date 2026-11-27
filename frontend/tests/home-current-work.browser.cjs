@@ -6,13 +6,21 @@ const origin = process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 60_000}
 const button = (page, name) => page.getByRole('button', {name, exact: true})
 
-async function visit(run, {returning = false, failRecords = false} = {}) {
+async function visit(run, {returning = false, failRecords = false, savedItems = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
   try {
     const application = structuredClone(F.firstApplication)
     application.status.next_action.description = 'Choose the academic qualification route and review its remaining requirements before preparing a UCAS application.'
-    const fixture = F.workspaceFixture({applications: [application], activeJob: returning ? F.previewJob : null})
+    const fixture = F.workspaceFixture({
+      applications: [application],
+      activeJob: returning ? F.previewJob : null,
+      bookmarks: savedItems ? [F.degree] : [],
+    })
+    if (savedItems) fixture.savedUniversities.set(F.institution.university_id, {
+      university_id: F.institution.university_id,
+      saved_at: F.checkedAt,
+    })
     const context = await browser.newContext({viewport: {width: 1440, height: 950}, serviceWorkers: 'block'})
     if (returning) await context.addInitScript(({app, chat}) => {
       sessionStorage.setItem('jingdong-application-id', app)
@@ -30,7 +38,7 @@ async function visit(run, {returning = false, failRecords = false} = {}) {
     page.setDefaultTimeout(10_000)
     await page.goto(origin, {waitUntil: 'domcontentloaded', timeout: 30_000})
     await page.getByText('离线样例', {exact: true}).waitFor()
-    await run(page, {recover: () => {failRecords = false}})
+    await run(page, {recover: () => {failRecords = false}, requests: fixture.requests})
     assert.deepEqual(fixture.unexpected, [])
   } finally {await browser.close()}
 }
@@ -58,3 +66,9 @@ test('Home keeps its journey and record recovery after destinations move to Expl
   await button(page, '重新读取申请和文档').click()
   await button(page, '继续准备这份申请').waitFor()
 }, {failRecords: true}))
+
+test('Home counts saved universities alongside saved programmes independently of Explore', options, async () => visit(async (page, {requests}) => {
+  const journey = page.getByRole('region', {name: '申请旅程地图'})
+  await journey.getByText('2 个已收藏条目', {exact: true}).waitFor()
+  assert.equal(requests.some(({path}) => path === '/catalogue/universities'), false)
+}, {savedItems: true}))

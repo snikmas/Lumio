@@ -1,3 +1,4 @@
+const {openRecord} = require('./catalogue-navigation.cjs')
 const assert = require('node:assert/strict')
 const {execFileSync} = require('node:child_process')
 const {createHash, generateKeyPairSync, randomUUID} = require('node:crypto')
@@ -6,7 +7,7 @@ const os = require('node:os')
 const path = require('node:path')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
-const {campusProgrammeRow, universitySearch} = require('./explore-navigation.cjs')
+const {universitySearch} = require('./explore-navigation.cjs')
 
 // Use tests/browser_profile_fixture.py with a fresh /tmp workspace and an
 // isolated Next frontend pointed at that API. The marker is checked before UI access.
@@ -605,16 +606,15 @@ test('catalogue labels distinguish unknown funding from the selected comparison 
   const search = universitySearch(page)
   await search.waitFor()
   await contrast(search, '::placeholder')
-  const catalogue = await page.request.get(origin + '/api/catalogue?limit=100')
-  assert.ok(catalogue.ok())
-  const item = (await catalogue.json()).data.entries.find(entry =>
-    entry.kind === 'programme' && entry.university_id && entry.catalogue?.funding_state === 'unknown')
-  assert.ok(item, 'Expected a sourced programme with unknown funding in this fixture')
-  const row = await campusProgrammeRow(page, item.name, {item})
-  const funding = row.getByText('资助情况待核实', {exact: true})
+  const {data} = await page.evaluate(async () => (await fetch('/api/catalogue?limit=100')).json())
+  const opportunity = data.entries.find(item => item.kind === 'programme' && item.university_id && (item.catalogue?.funding_state ?? 'unknown') === 'unknown')
+  assert.ok(opportunity)
+  await openRecord(page, opportunity)
+  const row = page.locator('.opportunity-detail')
+  const funding = row.getByText('资助情况待核实', {exact: true}).first()
   await funding.waitFor()
   await contrast(funding)
-  const bookmark = button(row, '收藏')
+  const bookmark = button(row, '收藏这个条目')
   const addedToShortlist = await bookmark.count() > 0
   if (addedToShortlist) await bookmark.press('Enter')
   await button(row, '取消收藏').waitFor()

@@ -34,8 +34,8 @@ export default function HomeWorkspace({workspace:w,avatar,onNavigate,onContinue,
   useEffect(() => {
     let alive = true
     setSavedError(false)
-    void api<unknown[]>('/saved').then(items => {
-      if (alive) setSavedCount(items.length)
+    void Promise.all([api<unknown[]>('/saved'), api<unknown[]>('/saved/universities')]).then(([opportunities, schools]) => {
+      if (alive) setSavedCount(opportunities.length + schools.length)
     }).catch(() => {if (alive) setSavedError(true)})
     return () => {alive = false}
   }, [attempt])

@@ -1,8 +1,9 @@
+const {openRecord, backToResults, scholarships} = require('./catalogue-navigation.cjs')
 const assert = require('node:assert/strict')
 const {randomUUID} = require('node:crypto')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
-const {campusProgrammeRow, returnFromCampus, catalogueTab, universitySearch, scholarshipSearch} = require('./explore-navigation.cjs')
+const {catalogueTab, universitySearch} = require('./explore-navigation.cjs')
 
 const origin = process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 65000}
@@ -69,23 +70,14 @@ async function programmes(page) {
 }
 
 async function openProgramme(page, title, query = title) {
-  const row = await campusProgrammeRow(page, title, {query})
-  await button(row, title).click()
+  await openRecord(page, title, query)
   await detail(page).getByRole('heading', {name: chinese(title), exact: true}).waitFor()
 }
 
-async function chooseComparison(page, title) {
-  if (title === 'Manchester Alumni Loyalty Discount') {
-    await catalogueTab(page, '奖学金').click()
-    await scholarshipSearch(page).fill(title)
-    await button(page, title).first().click()
-    await button(detail(page), '加入对比').click()
-    await button(page, '返回列表').click()
-    await catalogueTab(page).click()
-    return
-  }
-  await button(await campusProgrammeRow(page, title), '加入对比').click()
-  await returnFromCampus(page)
+async function chooseComparison(page, title, query = title) {
+  await openRecord(page, title, query)
+  await button(detail(page), '加入对比').click()
+  await backToResults(page)
 }
 
 async function exactFocus(locator) {
@@ -100,7 +92,8 @@ test('EXP-01 identifies course pages, genuine directories, shared URLs and index
   await nav(page, '探索')
   const deakin = universities.find(item => item.name === 'Deakin University')
   const card = await grouped(page, 'Deakin', deakin.name)
-  await card.getByRole('button', {name: /^查看大学详情/}).click()
+  assert.equal(await card.getByText('官方课程页面', {exact: true}).count(), 0)
+  await card.locator('button[id^="university-"]').click()
   const profile = page.locator('.university-profile')
   const shared = profile.locator(`a[href="${deakin.programme_directory_url}"]`)
   await shared.waitFor()
@@ -110,13 +103,15 @@ test('EXP-01 identifies course pages, genuine directories, shared URLs and index
   await button(page, '返回大学列表').click()
   const sheffield = universities.find(item => item.name === 'The University of Sheffield')
   const sheffieldCard = await grouped(page, 'Sheffield', sheffield.name)
+  assert.equal(await sheffieldCard.getByText('官方课程页面（资助来源）', {exact: true}).count(), 0)
   assert(sheffield.scholarship_directory_count > 0)
-  await sheffieldCard.getByText(`${sheffield.scholarship_directory_count} 条奖学金目录记录`, {exact: true}).waitFor()
-  await sheffieldCard.getByRole('button', {name: /^查看大学详情/}).click()
+  assert.equal(await sheffieldCard.getByText(`${sheffield.scholarship_directory_count} 条奖学金目录记录`, {exact: true}).count(), 0)
+  await sheffieldCard.locator('button[id^="university-"]').click()
   await profile.getByRole('link', {name: '官方课程目录', exact: true}).waitFor()
   assert.equal(await profile.getByRole('link', {name: '官方课程目录', exact: true}).getAttribute('href'), sheffield.programme_directory_url)
   assert.equal(await profile.getByRole('link', {name: '官方课程页面（资助来源）', exact: true}).getAttribute('href'), sheffield.funding_directory_url)
-  await page.getByText(/^暂无附申请准备资料的精选资助/).waitFor()
+  await scholarships(page)
+  await page.getByRole('region', {name: '奖学金目录'}).waitFor()
 }))
 
 test('EXP-02 compares sourced IELTS thresholds and an unknown with a separate pending profile fact', options, async () => run(async (page, context) => {
@@ -158,8 +153,7 @@ test('EXP-03 puts the assigned Southampton application and Princeton funding evi
   const guideEvidence = detail(page).locator('summary').filter({hasText: /^查看核对依据 · apply · 核对日期/})
   await guideEvidence.press('Enter')
   await detail(page).getByText(/may apply before completing qualifications or English evidence/).waitFor()
-  await button(page, '返回大学').click()
-  await returnFromCampus(page)
+  await backToResults(page)
 
   await openProgramme(page, 'PhD Mathematics')
   const princeton = entries.find(item => item.name === 'PhD Mathematics')
@@ -181,6 +175,7 @@ test('EXP-04 compares confirmed budget with supported tuition and retains the aw
   await chooseComparison(page, msc)
   await chooseComparison(page, award)
   await compare(page).locator('summary').filter({hasText: /^展开详细对比/}).click()
+  await catalogueTab(page).click()
   await search(page).fill(msc)
   const funding = comparisonRow(page, '资助')
   const tuition = comparisonRow(page, '学费与预算')
@@ -240,7 +235,7 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
   const country = page.getByRole('combobox', {name: '国家或地区', exact: true})
   await country.selectOption('United Kingdom')
   const card = await grouped(page, 'Manchester', 'The University of Manchester')
-  const universityOpener = card.getByRole('button', {name: /^查看大学详情/})
+  const universityOpener = card.locator('button[id^="university-"]')
   await universityOpener.press('Enter')
   const msc = 'MSc Advanced Computer Science'
   const award = 'Manchester Alumni Loyalty Discount'
@@ -264,7 +259,8 @@ test('EXP-06 keyboard return restores the programme funding link and then the un
   await exactFocus(programme)
   assert(Math.abs(await page.evaluate(() => scrollY) - universityScroll) <= 3)
 
-  const directAward = button(page, award)
+  await scholarships(page)
+  const directAward = button(programmeRow(page, award), award)
   await directAward.press('Enter')
   await detail(page).getByRole('heading', {name: chinese(award), exact: true}).waitFor()
   assert.equal(await button(page, '返回项目').count(), 0)
@@ -288,6 +284,7 @@ test('EXP-07 and CAT-01 fit the first photo card at 390×844 and retain keyboard
   }
   assert.equal(await card.locator('img').count(), 1)
   assert(await search(page).isVisible())
+  assert.equal(await page.locator('.coverage-note').count(), 0)
   const filters = page.getByRole('button', {name: /^筛选(?: · \d+)?$/})
   const degree = page.getByRole('combobox', {name: '学位', exact: true})
   const subject = page.getByRole('combobox', {name: '学科', exact: true})
@@ -305,6 +302,15 @@ test('EXP-07 and CAT-01 fit the first photo card at 390×844 and retain keyboard
   await button(page, '清除全部筛选').press('Enter')
   assert.equal(await filters.innerText(), '筛选')
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  const rows = page.locator('.university-card h2')
+  const matchingSchools = async query => {
+    await search(page).fill('no results expected')
+    await page.getByText('没有符合搜索条件的结果。', {exact: true}).waitFor()
+    await search(page).fill(query)
+    await rows.first().waitFor()
+    return rows.allTextContents()
+  }
+  assert.deepEqual(await matchingSchools('护理'), await matchingSchools('Nursing'))
 }, {width: 390, height: 844}))
 
 test('EXP-08 retains per-record note drafts, saves explicitly and shows a concurrent revision conflict', options, async () => run(async (page, context, put) => {

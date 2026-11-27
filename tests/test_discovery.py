@@ -417,3 +417,34 @@ def test_legacy_bookmark_writes_invalidate_old_undo_receipts(tmp_path):
     with pytest.raises(ChatError, match="no longer be undone"):
         service.undo_unsave(PROGRAMME_ID, undo_id=UUID(removal["undo_id"]))
     assert service.saved() == []
+
+
+def test_university_bookmarks_are_idempotent_and_survive_browser_restart(tmp_path):
+    workspace = tmp_path / "applicant"
+    workspace.mkdir()
+    url = f"/api/saved/universities/{UNIVERSITY_ID}"
+    with client(runtime(workspace)) as c:
+        assert c.get("/api/saved/universities").json() == {"ok": True, "data": []}
+        assert c.put(f"/api/saved/universities/{uuid4()}").status_code == 404
+        saved = c.put(url)
+        assert saved.status_code == 200
+        assert saved.json() == c.put(url).json()
+        university = saved.json()["data"]
+        assert university["saved"] is True
+        assert university["university_id"] == str(UNIVERSITY_ID)
+        assert write(c, note="Keep the programme note").status_code == 200
+
+    with client(runtime(tmp_path / "other-applicant")) as other:
+        assert other.get("/api/saved/universities").json() == {"ok": True, "data": []}
+
+    with client(runtime(workspace)) as restarted:
+        assert restarted.get("/api/saved/universities").json()["data"] == [
+            {"university_id": str(UNIVERSITY_ID), "saved_at": university["saved_at"]}
+        ]
+        assert restarted.get(f"/api/catalogue/universities/{UNIVERSITY_ID}").status_code == 200
+        removed = restarted.delete(url)
+        assert removed.status_code == 200
+        assert removed.json() == restarted.delete(url).json()
+        assert removed.json()["data"] == {"university_id": str(UNIVERSITY_ID), "saved": False}
+        assert restarted.get("/api/saved/universities").json()["data"] == []
+        assert restarted.get("/api/saved").json()["data"][0]["note"] == "Keep the programme note"

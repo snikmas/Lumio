@@ -1,3 +1,4 @@
+const {backToResults}=require('./catalogue-navigation.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
@@ -40,7 +41,7 @@ test('Explore map applies a country and preserves results through details and ta
  await page.locator('.university-card').first().waitFor()
  assert.equal(await page.locator('.university-card').count(),canadian.length)
  const title=await page.locator('.university-card h2').first().textContent()
- await page.locator('.university-card-footer').first().click()
+ await page.locator('.university-card button[id^="university-"]').first().click()
  await page.locator('.university-profile').getByRole('heading',{name:title,exact:true}).waitFor()
  await page.getByRole('button',{name:'返回大学列表',exact:true}).click()
  assert.equal(await country.inputValue(),'Canada')
@@ -81,10 +82,10 @@ test('the maintained Manchester record matches its Chinese name in Explore',{tim
  const cards=page.locator('.university-card')
  await cards.getByText(manchester.name_zh,{exact:true}).waitFor()
  assert.equal(await cards.count(),1)
- await cards.getByRole('button',{name:`查看大学详情 · ${manchester.name_zh}`,exact:true}).click()
+ await cards.locator('button[id^="university-"]').click()
  const profile=page.locator('.university-profile')
  await profile.getByRole('heading',{name:manchester.name_zh,exact:true}).waitFor()
- const original=profile.getByText(manchester.name,{exact:true})
+ const original=profile.locator('.academic-originals').getByText(manchester.name,{exact:true})
  assert.equal(await original.isVisible(),false)
  await profile.getByText('查看外文名称',{exact:true}).click()
  await original.waitFor()
@@ -106,10 +107,8 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
    const query=page.getByLabel(scholarship ? '搜索奖学金' : '搜索大学或项目',{exact:true})
    await query.fill(!scholarship && campus ? campus.name : item.name)
    if(campus && !scholarship){
-     const card=page.locator('.university-card').filter({has:page.getByRole('heading',{name:campus.name_zh || campus.name,exact:true})})
-     await card.locator('.university-card-footer').click()
-     const row=page.locator('.opportunity-row').filter({has:page.getByRole('button',{name:title,exact:true})})
-     await row.getByRole('button',{name:'查看详情',exact:true}).click()
+     await page.locator(`#university-${campus.university_id}`).click()
+     await page.locator(`.opportunity-row #title-${item.opportunity_id}`).click()
    }else{
      await page.getByRole('button',{name:title,exact:true}).click()
    }
@@ -124,18 +123,15 @@ test('eight sourced dossiers expose exact date gaps and survive save and reopen'
    }
    if(await detail.getByRole('button',{name:'收藏这个条目',exact:true}).count())await detail.getByRole('button',{name:'收藏这个条目',exact:true}).click()
    await detail.getByRole('button',{name:'取消收藏',exact:true}).waitFor()
-   if(campus && !scholarship){
-     await page.getByRole('button',{name:'返回大学',exact:true}).click()
-     await page.getByRole('button',{name:'返回大学列表',exact:true}).click()
-   }else{
-     await page.getByRole('button',{name:'返回列表',exact:true}).click()
-   }
+   await backToResults(page)
  }
  await page.reload();await nav(page,'收藏')
  const saved=await read(page,'/saved')
  assert(routes.every(route=>saved.some(item=>item.opportunity_id===route.opportunity_id)))
  await page.getByRole('textbox',{name:'搜索大学、项目、学科或资助',exact:true}).fill('')
- assert((await page.locator('.opportunity-row').count())>=8)
+ for(const item of routes) await page.locator(`#title-${item.opportunity_id}`).waitFor()
+ await page.locator(`#title-${routes[0].opportunity_id}`).click()
+ await page.locator('.opportunity-detail').getByRole('heading',{name:names[routes[0].name] || routes[0].name,exact:true}).waitFor()
 }))
 
 test('maps and cards fit narrow and docked layouts with keyboard navigation',{timeout:60000},async()=>run(async page=>{

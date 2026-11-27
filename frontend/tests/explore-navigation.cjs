@@ -15,6 +15,10 @@ async function campusProgrammeRow(page, name, {query = name, item} = {}) {
   await catalogueTab(page).click()
   await universitySearch(page).fill(query)
   await page.locator(`[id="university-${item.university_id}"]`).click()
+  const title = page.locator(`#title-${item.opportunity_id}`)
+  const browseAll = page.getByRole('button', {name: /^(浏览所有项目|Browse all programmes)$/})
+  await title.or(browseAll).filter({visible: true}).first().waitFor()
+  if (!(await title.isVisible())) await browseAll.click()
   const row = page.locator('.opportunity-row').filter({has: page.locator(`[id="title-${item.opportunity_id}"]`)})
   await row.waitFor()
   return row

@@ -1,7 +1,7 @@
+const {openRecord, backToResults} = require('./catalogue-navigation.cjs')
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
-const {campusProgrammeRow, returnFromCampus} = require('./explore-navigation.cjs')
 const origin = process.env.JINGDONG_CATALOGUE_FORMS_QA_URL
 
 // Run against browser_ai_settings_fixture.py with --source-host
@@ -17,16 +17,14 @@ test('catalogue preparation preserves academic years and asks for a choice for b
     await page.goto(origin)
     await page.getByRole('button', {name:'探索',exact:true}).click()
     async function prepare(name) {
-      const row = await campusProgrammeRow(page, name)
-      await row.getByRole('button', {name:'查看详情',exact:true}).click()
+      await openRecord(page, name)
       await page.getByRole('button', {name:'开始准备这个项目',exact:true}).click()
       await page.locator('.preparation-panel').getByRole('textbox', {name:'入学时间',exact:true}).waitFor()
     }
     await prepare('Nursing (Adult) BSc')
     await page.waitForFunction(() => document.querySelector('.preparation-panel input:not([type])')?.value === '2027/2028 entry')
     assert.equal(await page.locator('.preparation-panel').getByRole('textbox', {name:'入学时间',exact:true}).inputValue(), '2027/2028 entry')
-    await page.getByRole('button', {name:'返回大学',exact:true}).click()
-    await returnFromCampus(page)
+    await backToResults(page)
     await prepare('Doctor of Philosophy in Law')
     const panel = page.locator('.preparation-panel')
     assert.equal(await panel.getByRole('textbox', {name:'入学时间',exact:true}).inputValue(), '')

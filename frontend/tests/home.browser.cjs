@@ -67,7 +67,7 @@ test('Home keeps five usable journey stops and opens university browsing at wide
       await country.selectOption('Canada')
       const firstResult = page.locator('.university-grid .university-location').first()
       await firstResult.filter({hasText: '加拿大'}).waitFor()
-      await page.locator('.university-grid .university-card button').first().click()
+      await page.locator('.university-grid .university-card button[id^="university-"]').first().click()
       await page.getByRole('button', {name: '返回大学列表', exact: true}).waitFor()
       await goHome(page)
       await browse.click()

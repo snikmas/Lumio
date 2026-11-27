@@ -1,8 +1,9 @@
+const {openRecord} = require('./catalogue-navigation.cjs')
 const {chinese, names} = require('./academic-labels.cjs')
 const assert = require('node:assert/strict')
 const {after, before, test} = require('node:test')
 const {chromium} = require('playwright')
-const {campusProgrammeRow, returnFromCampus, universitySearch} = require('./explore-navigation.cjs')
+const {returnFromCampus, universitySearch} = require('./explore-navigation.cjs')
 
 // Run against a fresh loopback workspace started with --provider fixture.
 const origin = process.env.JINGDONG_QA_URL
@@ -211,16 +212,16 @@ test('Guide opens Plan with selection intact, then a different Plan row opens it
 
 test('Explore and Saved retain independent query and detail state with a docked assistant', {timeout: 45_000}, async () => fixturePage(async page => {
   const programme = await manchesterProgramme(page)
-  await nav(page, '探索').press('Enter')
+  await nav(page, '探索').click()
   const search = universitySearch(page)
+  const savedSearch = page.getByRole('textbox', {name: '搜索大学、项目、学科或资助', exact: true})
   const exploreQuery = 'Manchester'
   const savedQuery = programme.name
-  const savedSearch = page.getByRole('textbox', {name: '搜索大学、项目、学科或资助', exact: true})
-  const row = await campusProgrammeRow(page, programme.name, {query: exploreQuery, item: programme})
-  if (await button(row, '收藏').count()) await button(row, '收藏').click()
-  await button(row, '取消收藏').waitFor()
-  await button(row, '加入对比').click()
-  await button(row, '查看详情').click()
+  await openRecord(page, programme, exploreQuery)
+  const detail = page.locator('.opportunity-detail')
+  if (await button(detail, '收藏这个条目').count()) await button(detail, '收藏这个条目').click()
+  await button(detail, '取消收藏').waitFor()
+  await button(detail, '加入对比').click()
   const back = button(page, '返回大学')
   await back.waitFor()
   await heading(page, chinese(programme.name)).waitFor()

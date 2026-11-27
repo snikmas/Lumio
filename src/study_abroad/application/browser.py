@@ -276,6 +276,8 @@ class BrowserWorkspace:
                     active_proposal = None
                 if data["content"]:
                     item = {"role": entry["type"], "text": data["content"], "id": data.get("id")}
+                    if isinstance(meta.get("created_at"), str):
+                        item["created_at"] = meta["created_at"]
                     if entry["type"] == "ai" and not data.get("tool_calls"):
                         display = chinese_readback(
                             item["text"],

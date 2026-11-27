@@ -15,7 +15,7 @@ async function chooseChat(page,id){
  await page.getByRole('button',{name:'问小渡',exact:true}).click()
  const assistant=page.locator('#agent-chat-panel')
  await assistant.getByText('历史',{exact:true}).click()
- await assistant.getByRole('combobox',{name:'选择对话',exact:true}).selectOption(id)
+ await assistant.locator(`[data-chat-id="${id}"]`).click()
 }
 async function request(page,path,method='GET',body){return page.evaluate(async({path,method,body})=>{const b=await(await fetch('/api/bootstrap')).json();const r=await fetch('/api'+path,{method,headers:{'X-CSRF-Token':b.data.csrf,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,...await r.json()}},{path,method,body})}
 

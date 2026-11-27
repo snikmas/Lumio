@@ -20,3 +20,15 @@ export function assistantHistoryLabel(chat: HistoryItem, chats: HistoryItem[], p
   const excerpt = preview?.replace(/\s+/g, ' ').trim().slice(0, 48)
   return [title, activity, excerpt && excerpt !== chat.title ? excerpt : ''].filter(Boolean).join(' · ')
 }
+
+export function chatDate(timestamp?: string) {
+  const date = timestamp ? new Date(timestamp) : null
+  if (!date || Number.isNaN(date.getTime())) return ''
+  return new Intl.DateTimeFormat(currentLanguage(), {month: 'short', day: 'numeric', year: 'numeric'}).format(date)
+}
+
+export function messageTime(timestamp?: string) {
+  const date = timestamp ? new Date(timestamp) : null
+  if (!date || Number.isNaN(date.getTime())) return ''
+  return new Intl.DateTimeFormat(currentLanguage(), {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date)
+}

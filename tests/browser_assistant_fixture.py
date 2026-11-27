@@ -72,6 +72,7 @@ class AssistantBrowserModel(FixtureChatModel):
             if text.startswith(prefix):
                 raise SubscriptionError(code, "Synthetic selected model failure.")
         message = AIMessage(
+            additional_kwargs={"conversation_title": "Planning my university applications"},
             content=(
                 "The university offers academic support throughout the semester."
                 if "English translation example" in text

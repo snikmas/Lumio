@@ -3,18 +3,18 @@
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {useApplicationLabel, useWorkflowLabel, AcademicName} from '@/lib/academic-names'
 import {useEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
-import {ArrowRightToLine, ArrowUp, ChevronDown, CircleHelp, Plus, Square} from 'lucide-react'
+import {ArrowRightToLine, ArrowUp, Check, ChevronDown, CircleHelp, Copy, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
 import AssistantReply from './assistant-reply'
-import PreferenceReceipt, {preferenceProposal, preferenceToolDetails} from './preference-receipt'
+import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
-import {assistantHistoryLabel, assistantHistoryPreview} from '@/lib/assistant-history'
+import {chatDate, messageTime} from '@/lib/assistant-history'
 import {selectedAwardName} from '@/lib/application-label'
-import {api, modelChoice, reasoningLabel, type ApplicationJourney, type Detail} from '@/lib/workspace-api'
+import {modelChoice, reasoningLabel, type ChatSummary} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
-import type {HomeJourneyApplication, HomeJourneyStage} from '@/lib/home-journey'
+import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
 import type {useWorkspaceLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
@@ -32,23 +32,18 @@ type Props = {
   onOpenSettings?: () => boolean
 }
 
-const journeyStages: Record<HomeJourneyStage, string> = localizedLabels({
-  choose: '选择', prepare: '准备', submit: '提交', waiting: '等待', result: '结果',
-})
-
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({avatar, workspace: w, open, viewedApplicationId, journeyApplications, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
+export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, maxWidth, setWidth} = layout
   const [resizing, setResizing] = useState(false)
   const [changingTarget, setChangingTarget] = useState(false)
   const historyMenu = useRef<HTMLDetailsElement>(null)
-  const [historyApplicationId, setHistoryApplicationId] = useState<string | null>(null)
   const [defaultRoute, setDefaultRoute] = useState<string | null>(null)
   const [defaultSaved, setDefaultSaved] = useState(false)
-  const [readJourney, setReadJourney] = useState<{journey: ApplicationJourney; version: number} | null>(null)
+  const [copyStatus, setCopyStatus] = useState<{id: string; ok: boolean} | null>(null)
   const panel = useRef<HTMLElement>(null)
   const composer = useRef<HTMLTextAreaElement>(null)
   const declineButton = useRef<HTMLButtonElement>(null)
@@ -56,27 +51,14 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
   const transcript = useRef<HTMLDivElement>(null)
   const modelMenu = useRef<HTMLDetailsElement>(null)
   const followMessages = useRef(true)
-  const viewedId = useRef(viewedApplicationId)
-  viewedId.current = viewedApplicationId
   const selectedId = w.chat?.selected_application_id
   const selected = w.applications.find(app => app.application_id === selectedId)
   const labelFor = (application: Workspace['applications'][number]) =>
     applicationLabel(application.draft.target, application.draft.application_kind, selectedAwardName(application.draft))
   const selectedLabel = selected && labelFor(selected)
-  const selectedVersion = selected?.version
-  const currentDetail = w.detail?.application.application_id === selectedId ? w.detail : null
-  const selectedJourney = currentDetail?.journey ??
-    (readJourney?.version === selectedVersion ? readJourney?.journey : undefined)
-  const projectedStage = journeyApplications.find(app => app.application_id === selectedId && app.version === selectedVersion)?.stage
-  const stage = projectedStage ?? (selectedJourney?.application_id === selectedId ? selectedJourney?.stage : undefined)
-  const viewedStage = journeyApplications.find(app => app.application_id === viewedApplicationId)?.stage
-  const composerHint = stage === 'prepare' ? t("我还需要哪些材料？")
-    : stage === 'waiting' ? t("有需要跟进的事项吗？") : t("你想处理什么？")
-  const viewed = (!w.chatId || w.chat) &&
-    w.applications.find(app => app.application_id === viewedApplicationId && app.application_id !== selectedId)
-  const historyApplication = w.applications.find(app => app.application_id === historyApplicationId)
-  const historyRows = [...w.chats, ...w.assistantUnlistedDraftChats]
-  const history = historyRows.filter(chat => !historyApplicationId || chat.selected_application_id === historyApplicationId)
+  const historyRows = ([...w.chats, ...w.assistantUnlistedDraftChats] as Pick<ChatSummary, 'session_id' | 'title' | 'selected_application_id' | 'updated_at' | 'created_at'>[])
+    .filter((chat, i, rows) => rows.findIndex(item => item.session_id === chat.session_id) === i)
+    .sort((a, b) => (b.updated_at || b.created_at || '').localeCompare(a.updated_at || a.created_at || ''))
   const task = w.chat?.workflow_summary
   const matchingJob = task && !w.chat?.workflow_selection_required ? w.research.jobs.find(job =>
     job.chat_id === w.chat?.session_id && job.workflow_id === task.workflow_id &&
@@ -90,7 +72,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
   const choices = w.aiSettings?.choices ?? []
   const chatSwitchBlocked = w.busy || w.uncertain || w.chatControlBusy || w.assistantReadbackRequired
   const targetBlocked = chatSwitchBlocked || w.pendingTurn
-  const toolMessages = w.chat?.messages.filter(item => item.role === 'tool') ?? []
   const blocked = !w.connection || Boolean(w.chatId && !w.chat) || w.busy || w.uncertain || w.pendingTurn ||
     w.chatControlBusy || Boolean(w.assistantApproval) || w.assistantReadbackRequired
   const showStop = w.canStopAssistant
@@ -110,35 +91,31 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
   const lastHuman = w.chat?.messages.findLastIndex(item => item.role === 'human') ?? -1
   const activeProposal = w.chat?.messages.findLastIndex((item, i) => i > lastHuman && Boolean(preferenceProposal(item))) ?? -1
 
-  function conversationLabel(chat: (typeof historyRows)[number]) {
-    const preview = chat.session_id === w.chat?.session_id
-      ? assistantHistoryPreview(w.chat.messages) : undefined
-    const application = w.applications.find(app => app.application_id === chat.selected_application_id)
-    return [assistantHistoryLabel(chat, historyRows, preview), application && labelFor(application),
-      w.assistantDrafts[chat.session_id]?.trim() && t("草稿")].filter(Boolean).join(' · ')
+  async function copyMessage(id: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopyStatus({id, ok: true})
+    } catch {
+      setCopyStatus({id, ok: false})
+    }
   }
 
   useEffect(() => {
-    if (!open || !selectedId || selectedVersion === undefined || projectedStage) return
-    function rememberJourney(detail: Detail) {
-      const journey = detail.journey
-      if (!journey || journey.application_id !== selectedId || selectedVersion === undefined) return
-      setReadJourney(previous => previous?.version === selectedVersion &&
-        previous.journey.application_id === selectedId && previous.journey.stage === journey.stage
-        ? previous : {journey, version: selectedVersion})
+    if (!copyStatus) return
+    const timer = setTimeout(() => setCopyStatus(null), 2500)
+    return () => clearTimeout(timer)
+  }, [copyStatus])
+
+  useEffect(() => {
+    if (!open) return
+    function dismissMenus(event: PointerEvent) {
+      for (const menu of [historyMenu.current, modelMenu.current]) {
+        if (menu?.open && !menu.contains(event.target as Node)) menu.open = false
+      }
     }
-    if (currentDetail) {
-      rememberJourney(currentDetail)
-      return
-    }
-    const controller = new AbortController()
-    api<Detail>(`/applications/${encodeURIComponent(selectedId)}`, {signal: controller.signal}).then(detail => {
-      if (!controller.signal.aborted) rememberJourney(detail)
-    }).catch(() => {
-      // Stage-specific guidance is optional when the application detail is unavailable.
-    })
-    return () => controller.abort()
-  }, [open, selectedId, selectedVersion, currentDetail, projectedStage])
+    document.addEventListener('pointerdown', dismissMenus)
+    return () => document.removeEventListener('pointerdown', dismissMenus)
+  }, [open])
 
   useEffect(() => {
     setChangingTarget(false)
@@ -151,7 +128,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
       if (modelMenu.current) modelMenu.current.open = false
       if (historyMenu.current) historyMenu.current.open = false
       setChangingTarget(false)
-      setHistoryApplicationId(null)
       setDefaultRoute(null)
       setDefaultSaved(false)
     }
@@ -179,12 +155,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
   useEffect(() => {
     if (!open && approvalOpen) w.declineAssistant()
   }, [open, approvalOpen])
-  useEffect(() => {
-    if (historyApplicationId && !chatSwitchBlocked && historyMenu.current?.open) {
-      historyMenu.current.querySelector('select')?.focus()
-    }
-  }, [chatSwitchBlocked, historyApplicationId])
-
   function closePanel() {
     w.declineAssistant()
     onOpenChange(false)
@@ -232,21 +202,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
     if (historyMenu.current) historyMenu.current.open = false
     followMessages.current = true
     w.sendAssistantMessage(text, fromDraft)
-  }
-
-  async function continueViewedApplication() {
-    if (!viewed) return
-    const isStillViewing = () => viewedId.current === viewed.application_id
-    const outcome = await w.continueWithApplication(viewed.application_id, isStillViewing)
-    if (!isStillViewing()) return
-    if (outcome === 'history') {
-      setHistoryApplicationId(viewed.application_id)
-      if (modelMenu.current) modelMenu.current.open = false
-      if (historyMenu.current) historyMenu.current.open = true
-    } else if (outcome === 'selected') {
-      if (historyMenu.current) historyMenu.current.open = false
-      composer.current?.focus()
-    }
   }
 
   async function saveDefaultModel() {
@@ -309,7 +264,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
             {(targetLabel || w.chat) && <div className={`assistant-target ${styles.target}`}>
               {targetLabel && <span><strong className={selected ? 'assistant-selected-application' : undefined} title={targetLabel}>
                 {targetLabel}
-              </strong>{stage && <small className={styles.applicationStage}>{t("当前阶段：{0}", journeyStages[stage])}</small>}</span>}
+              </strong></span>}
               {w.chat && <button disabled={targetBlocked} onClick={() => setChangingTarget(!changingTarget)}
                 aria-expanded={changingTarget} aria-controls="assistant-target-choice">{targetLabel ? t("更换") : t("选择工作目标")}</button>}
             </div>}
@@ -325,41 +280,44 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
             onClick={() => {
               if (historyMenu.current) historyMenu.current.open = false
               if (modelMenu.current) modelMenu.current.open = false
-              setHistoryApplicationId(null)
-              void w.newChat()
+                      void w.newChat()
             }} aria-label={t("开始新对话")}><Plus aria-hidden size={16}/>{t("新对话")}</button>
           <details ref={historyMenu} onToggle={event => {
-            if (!event.currentTarget.open) setHistoryApplicationId(null)
-            else if (modelMenu.current) modelMenu.current.open = false
+            if (event.currentTarget.open && modelMenu.current) modelMenu.current.open = false
           }}>
-            <summary>{t("历史")}</summary>
-            <div className={styles.historyPopover}>
-              <label htmlFor="assistant-chat">{historyApplication ? labelFor(historyApplication) : t("选择对话")}</label>
-              <select id="assistant-chat" value={history.some(item => item.session_id === w.chatId) ? w.chatId ?? '' : ''}
-                disabled={chatSwitchBlocked} onChange={event => {
-                  if (!event.target.value) return
-                  w.selectChat(event.target.value)
-                  if (historyApplicationId) {
+            <summary>{t("历史")}<ChevronDown aria-hidden size={14}/></summary>
+            <div className={styles.historyPopover} aria-label={t("对话历史")}>
+              <div className={styles.historyHeading}>{t("最近对话")}</div>
+              {historyRows.length === 0 && <p className={styles.historyEmpty}>{t("你的对话将显示在这里。")}</p>}
+              <div className={styles.historyList}>
+                {historyRows.map(chat => <button type="button" key={chat.session_id}
+                  data-chat-id={chat.session_id} className={styles.historyRow} aria-current={chat.session_id === w.chatId ? 'true' : undefined}
+                  disabled={chatSwitchBlocked} onClick={() => {
+                    w.selectChat(chat.session_id)
                     if (historyMenu.current) historyMenu.current.open = false
                     composer.current?.focus()
-                  }
-                }}>
-                <option value="" disabled>{t("选择对话")}</option>
-                {history.map(chat => <option key={chat.session_id} value={chat.session_id}>{conversationLabel(chat)}</option>)}
-              </select>
-              {!historyApplicationId && w.chatId && w.assistantDrafts['']?.trim() && <button type="button" className="outline-button"
+                  }}>
+                  <span className={styles.historyTitle}>{chat.title || t("新对话")}</span>
+                  <span className={styles.historyMeta}>
+                    <span>{chatDate(chat.updated_at || chat.created_at)}</span>
+                    <span>{messageTime(chat.updated_at || chat.created_at)}</span>
+                    {w.assistantDrafts[chat.session_id]?.trim() && <span className={styles.draftBadge}>{t("草稿")}</span>}
+                  </span>
+                </button>)}
+              </div>
+              {w.chatId && w.assistantDrafts['']?.trim() && <button type="button" className={styles.historyRow}
                 disabled={chatSwitchBlocked} onClick={() => {
                   w.selectChat(null)
                   if (historyMenu.current) historyMenu.current.open = false
                   composer.current?.focus()
-                }}>{t("通用咨询")} · {t("草稿")}</button>}
+                }}>{t("未发送的草稿")}</button>}
             </div>
           </details>
           <details className={styles.models} ref={modelMenu} onToggle={event => {
             if (event.currentTarget.open && historyMenu.current) historyMenu.current.open = false
           }}>
             <summary title={w.chatId ? t("查看此对话的模型与授权") : t("查看新对话的默认模型")}>
-              <span>{offline ? t("离线体验") : (model && t(model.model_label)) ?? route ?? t("模型信息暂不可用")}</span><ChevronDown aria-hidden size={14}/>
+              <span className={`${styles.modelDot} ${!offline && model ? styles.modelConnected : ''}`} aria-hidden/><span>{offline ? t("连接模型") : (model && t(model.model_label)) ?? t("模型")}</span><ChevronDown aria-hidden size={14}/>
             </summary>
             <div className={styles.modelPopover}>
               {offline && <strong>{t("当前为离线体验")}</strong>}
@@ -393,13 +351,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
             </div>
           </details>
         </div>
-        {viewed && <div className={styles.viewedApplication}>
-          <button className={`outline-button ${styles.continue}`} disabled={targetBlocked || approvalOpen}
-            onClick={() => void continueViewedApplication()}>{t("继续处理 {0}", labelFor(viewed))}</button>
-          {viewedStage && <small className={styles.applicationStage}>{t("当前阶段：{0}", journeyStages[viewedStage])}</small>}
-        </div>}
-        {selectedLabel && workflowTarget && workflowTarget !== selectedLabel && !w.chat?.workflow_selection_required &&
-          <p className={styles.workflow}>{workflowTarget}</p>}
         {w.assistantReference && <div className="assistant-read-scope" aria-label={t("本次提问的目录参考")}>
           <span><small>{t("本次提问的目录参考 · 只读")}</small><strong><AcademicName value={w.assistantReference.label}/></strong></span>
           <button type="button" disabled={approvalOpen || w.busy || w.uncertain} onClick={() => w.setAssistantReference(null)}>{t("移除参考")}</button>
@@ -417,12 +368,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
         </div>}
       </div>
 
-      <section className="assistant-messages" ref={transcript} aria-live="polite" aria-label={t("聊天记录")} onScroll={event => {
+      <section className={`assistant-messages ${styles.messages}`} ref={transcript} aria-live="polite" aria-label={t("聊天记录")} onScroll={event => {
         const el = event.currentTarget
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
         {needsWorkflowChoice && <p className="connection-notice" role="status">{t("请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。")}</p>}
-        {offline && <p className={styles.offlineNotice}>{t("离线体验 · 使用示例与本机记录，不调用云端模型或查询最新招生信息。")}</p>}
         {w.chat?.messages.map((item, i, messages) => {
           const proposal = item.role === 'tool' ? preferenceProposal(item) : null
           if (proposal) {
@@ -440,6 +390,8 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
           const display = localizedReply || (currentLanguage() !== 'en' && item.display_text) || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
             ? t("确认保存偏好变更") : item.role === 'human' && item.text === 'cancel preference change' ? t("暂不保存偏好变更") : item.text
           )
+          const messageKey = `${w.chatId}:${item.id || i}`
+          const sentTime = messageTime(item.created_at)
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             {item.role !== 'human' && <><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{t(ASSISTANT_NAME)}：</span></>}
@@ -450,6 +402,14 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
                 <AnswerCitations citations={item.citations}/>
                 {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>{t("打开此回复中的研究")}</button>}
               </>}
+              <div className={styles.messageMeta}>
+                {sentTime && <time dateTime={item.created_at} title={chatDate(item.created_at)}>{sentTime}</time>}
+                <button type="button" className={styles.copyButton} aria-label={copyStatus?.id === messageKey && copyStatus.ok ? t("已复制") : t("复制消息")}
+                  title={t("复制消息")} onClick={() => void copyMessage(messageKey, display)}>
+                  {copyStatus?.id === messageKey && copyStatus.ok ? <Check aria-hidden size={14}/> : <Copy aria-hidden size={14}/>}
+                </button>
+                {copyStatus?.id === messageKey && <span role="status">{copyStatus.ok ? t("已复制") : t("无法复制，请选中文字后复制。")}</span>}
+              </div>
             </div>
           </article>
         })}
@@ -468,21 +428,6 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
           {(w.uncertain || w.assistantReadbackRequired) && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button>}
           {error && onOpenSettings && <button className="outline-button" onClick={openSettings}>{t("打开模型设置")}</button>}
         </div>}
-        {w.chatId && <>
-          {w.chat && (w.chat.actions.some(action => action.operation !== 'select') || toolMessages.length > 0 || error) && <details className={`assistant-details ${styles.diagnostics}`}>
-            <summary>{t("技术诊断（原始记录）")}</summary>
-            <p>{t("用于排查问题，包含内部标识和操作记录。")}</p>
-            <dl>
-              <dt>{t("模型路线")}</dt><dd>{route || t("尚未读取")}</dd>
-              <dt>{t("对话标识")}</dt><dd>{w.chatId}</dd>
-              {task && <><dt>{t("准备任务标识与阶段")}</dt><dd>{task.workflow_id} · {task.phase}</dd></>}
-              {selected && <><dt>{t("申请标识")}</dt><dd>{selected.application_id}</dd></>}
-            </dl>
-            {w.chat.actions.length ? <details><summary>{t("原始操作回执")}</summary><pre>{JSON.stringify(w.chat.actions, null, 2)}</pre></details> : null}
-            {toolMessages.map((item, i) => <details className="tool-receipt" key={item.id || i}><summary>{t("工具结果 ·")} {item.name}</summary><pre>{preferenceToolDetails(item)}</pre></details>)}
-          </details>}
-          {offline && <details className="assistant-details"><summary>{t("离线命令参考")}</summary><p>{t("也可输入：list（列出申请）、status（查看进度）、preview（查看准备预览）、save（明确保存预览）。已有英文命令仍可使用。")}</p></details>}
-        </>}
       </section>
 
       {approvalOpen && <section className={`consent-notice ${styles.consent}`} aria-labelledby="assistant-consent-title">
@@ -514,7 +459,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, viewedApplic
               event.preventDefault()
               form.current?.requestSubmit()
             }
-          }} placeholder={composerHint} rows={2} maxLength={20000}/>
+          }} placeholder={t("你想处理什么？")} rows={2} maxLength={20000}/>
         <div className={`assistant-composer-bottom ${styles.composerBottom}`}>
           <button type="submit" className="assistant-send" disabled={blocked || !w.assistantDraft.trim()} aria-label={t("发送消息")}><ArrowUp size={20}/></button>
         </div>

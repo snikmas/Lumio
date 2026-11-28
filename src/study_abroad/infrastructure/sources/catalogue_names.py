@@ -155,6 +155,9 @@ PUNCTUATION_MOJIBAKE = {
     "â\x80\x93": "–", "â\x80\x94": "—",
 }
 
+# Exact machine sentinels only, not words embedded in legitimate public names.
+MACHINE_PLACEHOLDERS = {"null", "none", "undefined", "n/a"}
+
 
 def numeric_tokens(text):
     text = unicodedata.normalize("NFKC", text)
@@ -211,6 +214,11 @@ def validate_outputs(records, outputs):
             text = row[locale]
             if not isinstance(text, str) or not text.strip():
                 raise ValueError(f"Empty {locale}: {identifier}")
+            # Preserve a verbatim source name; the existing locale guards still apply.
+            if text != row["original"] and (
+                unicodedata.normalize("NFKC", text).strip().casefold() in MACHINE_PLACEHOLDERS
+            ):
+                raise ValueError(f"Placeholder {locale}: {identifier}")
             if numeric_tokens(text) != numbers or currency_tokens(text) != currencies:
                 raise ValueError(f"Changed number/currency in {locale}: {identifier}")
             for code in codes:

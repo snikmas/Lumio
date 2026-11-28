@@ -416,6 +416,88 @@ def test_punctuation_placeholder_import_is_atomic(tmp_path, monkeypatch, placeho
     assert not names.REGISTRY_PATH.with_suffix(".json.tmp").exists()
 
 
+@pytest.mark.parametrize("locale", ["en", "zh"])
+@pytest.mark.parametrize(
+    "placeholder",
+    ["null", "none", "undefined", "n/a", "NULL", "None", "UNDEFINED", "N/A",
+     " \tnUlL\n", "\u00a0none\u00a0", "ｕｎｄｅｆｉｎｅｄ", "Ｎ／Ａ"],
+)
+def test_machine_placeholder_import_preserves_registry(tmp_path, monkeypatch, locale, placeholder):
+    monkeypatch.setattr(names, "REGISTRY_PATH", tmp_path / "names.json")
+    records = [
+        names.source_record("scholarship", "synthetic", "https://example.edu", original)
+        for original in ("Valid Award", "Synthetic Award")
+    ]
+    monkeypatch.setattr(names, "source_records", lambda: records)
+    names.export_names(tmp_path / "export", 100)
+    outputs = [
+        {"id": record["id"], "original": record["original"],
+         "en": record["original"], "zh": "合成奖学金"}
+        for record in records
+    ]
+    output = tmp_path / "output.json"
+    output.write_text(json.dumps(outputs))
+    manifest = tmp_path / "export/manifest.json"
+    names.import_names(manifest, [str(output)], names.REGISTRY_PATH)
+    original_registry = names.REGISTRY_PATH.read_bytes()
+    outputs[1][locale] = placeholder
+    output.write_text(json.dumps(outputs))
+
+    with pytest.raises(ValueError, match=f"Placeholder {locale}:"):
+        names.import_names(manifest, [str(output)], names.REGISTRY_PATH)
+
+    assert names.REGISTRY_PATH.read_bytes() == original_registry
+    assert not names.REGISTRY_PATH.with_suffix(".json.tmp").exists()
+
+
+@pytest.mark.parametrize("retain_source_name", [False, True])
+@pytest.mark.parametrize(
+    ("en", "zh"),
+    [
+        ("Null Family Scholarship", "Null 家族奖学金"),
+        ("None Such Scholarship", "None Such 奖学金"),
+        ("Undefined Behaviour Award", "Undefined Behaviour 奖项"),
+        ("N/A Foundation Scholarship", "N/A 基金会奖学金"),
+        ("Nullity Research Award", "空值研究奖"),
+    ],
+)
+def test_placeholder_words_within_legitimate_names_are_preserved(en, zh, retain_source_name):
+    original = en if retain_source_name else "Synthetic Award"
+    record = names.source_record("scholarship", "synthetic", "https://example.edu", original)
+    output = {"id": record["id"], "original": original, "en": en, "zh": zh}
+
+    assert names.validate_outputs([record], [output]) == [
+        {"reference": record["reference"], **output}
+    ]
+
+
+@pytest.mark.parametrize("original", ["null", "None", "UNDEFINED", "n/a", "Ｎｕｌｌ", " null "])
+def test_placeholder_like_source_name_is_preserved_verbatim(original):
+    record = names.source_record("scholarship", "synthetic", "https://example.edu", original)
+    output = {"id": record["id"], "original": original, "en": original, "zh": "合成奖学金"}
+
+    assert names.validate_outputs([record], [output]) == [
+        {"reference": record["reference"], **output}
+    ]
+
+
+@pytest.mark.parametrize("en", ["NULL", " null ", "none", "Ｎｕｌｌ"])
+def test_placeholder_source_exception_requires_verbatim_label(en):
+    record = names.source_record("scholarship", "synthetic", "https://example.edu", "null")
+    output = {"id": record["id"], "original": "null", "en": en, "zh": "合成奖学金"}
+
+    with pytest.raises(ValueError, match="Placeholder en:"):
+        names.validate_outputs([record], [output])
+
+
+def test_placeholder_like_source_name_does_not_bypass_chinese_guard():
+    record = names.source_record("scholarship", "synthetic", "https://example.edu", "null")
+    output = {"id": record["id"], "original": "null", "en": "null", "zh": "null"}
+
+    with pytest.raises(ValueError, match="Missing Chinese display label"):
+        names.validate_outputs([record], [output])
+
+
 @pytest.mark.parametrize(
     ("original", "en", "zh"),
     [

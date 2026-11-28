@@ -56,19 +56,40 @@ directory. Installed Python packages also expose ``lumio`` as a console entry.
 Existing ``scripts/lumio.py setup/run/backup/restore`` and ``study-abroad`` commands
 are unchanged.
 
-First run offers numbered provider and model choices: ChatGPT subscription with
-GPT-6.1 Sol or GPT-6 Luna, DeepSeek Flash, or explicit synthetic fixtures. Live
-models use high reasoning; authentication, account access and quota are checked
-by the existing adapters on invocation. No fallback, credential editing or
-manually maintained ``.env`` is required. Sign in using the provider's own tools.
-Choosing a menu item never submits a message. First cloud use and changing an
-existing chat's cloud route disclose the exact route and require ``yes``.
-Fresh chats do not inherit approval; resume restores the recorded route/policy.
+Every launch opens a compact Lumio menu: start/resume chat, provider & model,
+display, help and advanced settings. Use Up/Down and Enter; Esc/Back returns to
+the parent. Current provider/model choices are marked and preselected. A plain
+numbered fallback supports redirected input and dumb terminals: Enter accepts
+the highlighted default, ``0`` cancels. ``NO_COLOR`` disables menu color.
+ChatGPT subscription supports GPT-6.1 Sol and GPT-6 Luna; DeepSeek supports Flash.
+Live models use high reasoning. Access is checked only when sending, using the
+existing Codex/OMP sign-ins; choosing a model does not mean it is connected.
+No new flags, credentials or manually maintained ``.env`` are required.
 
-Type ``/help`` for grouped controls and examples. ``/provider`` and ``/model``
-change routes; ``/sources`` edits the exact research-host allowlist for new chats.
-The initial allowlist contains ``www.manchester.ac.uk`` and is shown on startup.
-``/workspace`` shows or changes storage, detaching the active chat and approval.
+Starting a cloud chat asks **Allow for this chat** before opening the composer.
+Back/Not now is the safe default. Consent covers messages and application-tool
+results, not private document contents, submission or payment. Fresh chats never
+inherit approval; resume restores the recorded route/policy and requires approval
+again if revoked. Pending work is never automatically replayed. Changing a live
+chat's route requires scoped approval; cancel keeps the old route.
+If an unapproved chat reaches send directly, the same approval menu retains the
+draft without sending it—even after Allow. Use ``/send-draft`` or explicitly type
+the message to send. Drafts stay in this terminal's memory, scoped to each chat.
+Input already accepted into a checkpoint is recovered with ``/continue`` or
+``/stop``; it is not offered again as an unsent draft. If checkpoint status cannot
+be read, sending waits until it can be checked.
+
+``/menu`` and ``/setup`` reopen the home menu; ``/settings`` opens readable settings.
+``/help`` is a short guide; ``/help all`` retains the full command reference.
+``/provider`` and ``/model`` open the same supported choices.
+Advanced settings contain workspace/source hosts, route details and research limits.
+Saved-chat choices include a short reference; resume shows the title and recent
+conversation so repeated titles can be distinguished. Menu errors and empty
+results remain visible until acknowledged. Existing saved preferences and workspace
+are kept on menu open/back/exit.
+``/sources`` edits the exact research-host allowlist for new chats (initially
+``www.manchester.ac.uk``). ``/workspace`` shows or changes storage, detaching the
+active chat and approval.
 Live and synthetic fixture workspaces are separate by default under
 ``$XDG_DATA_HOME/lumio`` (fallback ``~/.local/share/lumio``). A fixture selection
 asks for a synthetic programme JSON directory; the repository demo fixtures are
@@ -81,9 +102,10 @@ absolute directories for an isolated run. Malformed preferences are retained;
 ``/workspace`` can reconnect temporarily and ``/settings reset`` explicitly saves
 the displayed replacement preferences.
 
-``/history`` and ``/tools`` inspect bounded, credential-redacted tool arguments
-and results. ``/activity`` shows real model/tool start, finish and error events
-retained locally (latest 200 per chat); ``/activity off`` hides live display.
+``/history`` shows the transcript; ``/tools`` inspects bounded, credential-redacted
+tool arguments and results. Activity is shown as short human-readable real events,
+not JSON envelopes. ``/activity`` inspects retained events (latest 200 per chat);
+``/activity off`` hides live display. Display settings also offer thinking:
 ``/thinking on`` opts in for this terminal's future calls: Codex's recognized
 provider reasoning summaries, or DeepSeek's provider-returned reasoning (not
 necessarily a summary). ``/thinking`` inspects only that local history;
@@ -100,7 +122,7 @@ is enabled. Synthetic event tests verify plumbing, not live provider support.
 
 The terminal starts no worker or server. Its background research queue tool is
 disabled rather than enqueueing work with no worker. Use shared synchronous
-``/start-workflow`` and the answer/preview/save controls listed in ``/help`` for
+``/start-workflow`` and the answer/preview/save controls listed in ``/help all`` for
 initial admission-requirement inspection. Fees, funding and eligibility are not
 assessed by that inspection. Existing web jobs remain unchanged; manage them
 through the web and its separately launched worker.

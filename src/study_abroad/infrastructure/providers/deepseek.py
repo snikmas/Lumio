@@ -316,7 +316,8 @@ class DeepSeekClient:
             "high",
             "--cwd",
             str(directory),
-            "--no-tools",
+            "--tools",
+            "",  # Empty allowlist; --no-tools forbids the required trusted bridge.
             "--no-lsp",
             "--no-pty",
             "--no-skills",
@@ -367,6 +368,7 @@ class DeepSeekClient:
                                 "second_request",
                                 "unexpected_payload_model",
                                 "unexpected_context_model",
+                                "unexpected_active_tools",
                             }:
                                 raise ProviderError(
                                     "provider_route_guard", f"DeepSeek guard stopped {reason}."

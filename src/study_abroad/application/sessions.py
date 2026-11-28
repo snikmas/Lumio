@@ -386,7 +386,15 @@ class ChatSessions:
         expected_context=None,
         catalogue_reference=None,
         reply_language=None,
+        message_id: str | None = None,
     ):
+        if message_id is not None:
+            try:
+                if not isinstance(message_id, str):
+                    raise ValueError
+                message_id = str(UUID(message_id))
+            except (ValueError, TypeError, AttributeError):
+                raise ChatError("invalid_message_id", "A message ID must be a UUID.") from None
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
             raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
         with (
@@ -402,6 +410,7 @@ class ChatSessions:
                 expected_context=expected_context,
                 catalogue_reference=catalogue_reference,
                 reply_language=reply_language,
+                message_id=message_id,
             )
             self._trace_reply(trace, view)
             return view
@@ -433,6 +442,7 @@ class ChatSessions:
         expected_context=None,
         catalogue_reference=None,
         reply_language=None,
+        message_id=None,
     ):
         identifier = session_id(identifier)
         with self.store.claim(identifier):
@@ -461,6 +471,12 @@ class ChatSessions:
                 self._check_context(
                     identifier, snapshot, expected_context, consent_revision=revision
                 )
+                if message_id is not None and any(
+                    item.id == message_id for item in snapshot.values.get("messages", [])
+                ):
+                    raise ChatError(
+                        "duplicate_message_id", "This message ID is already checkpointed."
+                    )
                 if message is not None and snapshot.next:
                     raise ChatError(
                         "pending_turn", "Continue or stop pending work before a new message."
@@ -515,7 +531,11 @@ class ChatSessions:
                 try:
                     graph.invoke(
                         {
-                            "messages": [HumanMessage(content=message, additional_kwargs=metadata)],
+                            "messages": [
+                                HumanMessage(
+                                    content=message, additional_kwargs=metadata, id=message_id
+                                )
+                            ],
                             "model_steps": 0,
                         }
                         if message is not None

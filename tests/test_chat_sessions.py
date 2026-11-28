@@ -527,3 +527,25 @@ def test_reply_language_applies_to_one_turn_and_preserves_message_text(tmp_path)
     chinese = service.send(identifier, "hello")["messages"]
     assert "你好" in chinese[-1]["data"]["content"]
     assert chinese[: len(english)] == english
+
+
+def test_supplied_message_identity_is_checkpointed_and_cannot_overwrite(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    message_id = "a72f42bc-8735-4f74-862e-9cb1ca4ae9f4"
+    view = service.send(identifier, "list", message_id=message_id.replace("-", "").upper())
+    assert view["messages"][0]["data"]["id"] == message_id
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "Changed text", message_id=message_id)
+    assert error.value.code == "duplicate_message_id"
+    assert service.view(identifier)["messages"] == view["messages"]
+
+
+@pytest.mark.parametrize("message_id", ["", "not-a-uuid", {}, 1])
+def test_invalid_message_identity_is_rejected_before_admission(tmp_path, message_id):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "Not accepted", message_id=message_id)
+    assert error.value.code == "invalid_message_id"
+    assert service.view(identifier)["messages"] == []

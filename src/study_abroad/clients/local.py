@@ -203,7 +203,7 @@ def _stop(children, *, worker=None, grace=5):
         child.wait(timeout=None if child is worker else 2)
 
 
-def run(project, args):
+def run(project, args, *, langsmith_project=None):
     project = _project(project)
     pnpm = _frontend_tools(project)
     python = project / ".venv/bin/python"
@@ -251,6 +251,8 @@ def run(project, args):
         worker_fixtures = ["--fixtures", fixtures_dir]
     for host in args.source_host or []:
         backend += ["--source-host", host]
+    if langsmith_project is not None:
+        backend += ["--langsmith-project", langsmith_project]
     frontend = [pnpm, "dev" if args.dev else "start", "--port", str(args.web_port)]
     children = []
     worker = None
@@ -380,6 +382,7 @@ def main(argv=None, *, project=None):
     launch.add_argument("--fixtures-dir", type=Path)
     launch.add_argument("--api-port", type=int, default=8769)
     launch.add_argument("--web-port", type=int, default=3000)
+    launch.add_argument("--langsmith-project", help="Export browser chat timings and outcomes")
     launch.add_argument(
         "--dev",
         action="store_true",
@@ -408,7 +411,7 @@ def main(argv=None, *, project=None):
         elif args.command == "run":
             if not all(1024 <= port <= 65535 for port in (args.api_port, args.web_port)):
                 parser.error("Use local ports between 1024 and 65535.")
-            run(args.project, args)
+            run(args.project, args, langsmith_project=args.langsmith_project)
         elif args.command == "backup":
             print(json.dumps(backup(args.workspace, args.archive, stopped=args.stopped)))
         else:

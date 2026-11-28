@@ -187,3 +187,23 @@ it in a private location, preferably on encrypted storage.
 
 See the `local research worker guide <docs/research-jobs.md>`_ for offline
 queue controls and retaining a queued job across a move.
+
+Inspect assistant turns with LangSmith
+--------------------------------------
+
+Set ``LANGSMITH_API_KEY`` in the local launch environment, then add
+``--langsmith-project study-abroad`` to your usual Lumio ``run`` command.
+Send a message in Lumio and open the latest ``chat.turn`` run in that
+LangSmith project. The trace shows the graph steps, model and tool calls,
+timings and outcomes. Message text and tool arguments and results stay local.
+
+To step through the graph in Studio, run this from the repository root:
+
+.. code-block:: sh
+
+   uv run --with 'langgraph-cli[inmem]' langgraph dev --host 127.0.0.1 --no-browser
+
+Open the `local Studio session <https://smith.langchain.com/studio/?baseUrl=http%3A%2F%2F127.0.0.1%3A2024>`_,
+select the ``lumio`` graph, and send ``list`` to watch the model call
+``list_applications``. Studio stores its fixture records and threads under
+``.langgraph_api/``. Browser turns appear in the LangSmith tracing project.

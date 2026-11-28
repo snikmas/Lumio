@@ -68,6 +68,7 @@ def test_provider_failure_exports_completed_error_tree_and_retains_checkpoint(
     assert len(client.batches) == 1
     assert {run["name"] for run in client.created} == {
         "chat.turn",
+        "model",
         "agent.decision",
         "deepseek.complete",
     }

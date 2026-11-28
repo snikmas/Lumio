@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from unittest.mock import Mock
 from uuid import UUID, uuid4
 
 import httpx
@@ -22,6 +23,7 @@ from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.domain.workflow import Document, Submission
 from study_abroad.infrastructure.browser_actions import BrowserActions
+from study_abroad.infrastructure.tracing import LangSmithTracing
 
 FIXTURES = Path(__file__).parent / "fixtures/programmes"
 TARGET = json.loads((FIXTURES / "manchester.json").read_text())["target"]
@@ -83,6 +85,32 @@ def act(c, chat, operation, **fields):
     response = c.post(f"/api/chats/{chat}/actions", json=body)
     assert response.status_code == 200, response.text
     return response.json()["data"]
+
+
+def test_browser_message_exports_completed_graph_steps_without_chat_content(tmp_path):
+    sink = Mock()
+    rt = create_chat_runtime(
+        workspace=tmp_path,
+        provider="fixture",
+        fixtures=FIXTURES,
+        tracing=LangSmithTracing(sink, "synthetic-browser"),
+    )
+    with client(rt) as c:
+        identifier = create(c)
+        message = f"inspect {TARGET['candidate_url']} --provisional"
+        body = payload(c, identifier, "message", message=message)
+        for _ in range(2):
+            result = c.post(f"/api/chats/{identifier}/actions", json=body)
+            assert result.status_code == 200, result.text
+    sink.batch_ingest_runs.assert_called_once()
+    runs = sink.batch_ingest_runs.call_args.kwargs["create"]
+    assert runs[0]["name"] == "chat.turn"
+    assert {"model", "agent.decision", "tools", "inspect_programme"} <= {
+        run["name"] for run in runs
+    }
+    assert all(run["trace_id"] == runs[0]["id"] and run["end_time"] for run in runs)
+    assert all(run["inputs"] == {} for run in runs)
+    assert TARGET["candidate_url"] not in json.dumps(runs, default=str)
 
 
 def inspect(c, chat, intake=True):

@@ -34,6 +34,77 @@ and LibreOffice Writer. Debian-family package names include ``util-linux``,
 ``setpriv --help`` for ``--landlock-access``. Setup reports the result of a
 synthetic PDF preview and Chinese writing export before building the app.
 
+Use the terminal without starting a web server
+---------------------------------------------
+
+After Python dependencies are installed in this checkout's ``.venv``:
+
+.. code-block:: sh
+
+   .venv/bin/python scripts/lumio.py --term
+
+For a convenient user-bin command, explicitly install a launcher (existing files
+are never overwritten), then ensure the chosen bin directory is on ``PATH``:
+
+.. code-block:: sh
+
+   .venv/bin/python scripts/lumio.py install-terminal --bin-dir ~/.local/bin
+   lumio --term
+
+The launcher uses this checkout's existing interpreter and works from any current
+directory. Installed Python packages also expose ``lumio`` as a console entry.
+Existing ``scripts/lumio.py setup/run/backup/restore`` and ``study-abroad`` commands
+are unchanged.
+
+First run offers numbered provider and model choices: ChatGPT subscription with
+GPT-6.1 Sol or GPT-6 Luna, DeepSeek Flash, or explicit synthetic fixtures. Live
+models use high reasoning; authentication, account access and quota are checked
+by the existing adapters on invocation. No fallback, credential editing or
+manually maintained ``.env`` is required. Sign in using the provider's own tools.
+Choosing a menu item never submits a message. First cloud use and changing an
+existing chat's cloud route disclose the exact route and require ``yes``.
+Fresh chats do not inherit approval; resume restores the recorded route/policy.
+
+Type ``/help`` for grouped controls and examples. ``/provider`` and ``/model``
+change routes; ``/sources`` edits the exact research-host allowlist for new chats.
+The initial allowlist contains ``www.manchester.ac.uk`` and is shown on startup.
+``/workspace`` shows or changes storage, detaching the active chat and approval.
+Live and synthetic fixture workspaces are separate by default under
+``$XDG_DATA_HOME/lumio`` (fallback ``~/.local/share/lumio``). A fixture selection
+asks for a synthetic programme JSON directory; the repository demo fixtures are
+in ``tests/fixtures/programmes``.
+
+Only app-owned, non-secret terminal preferences are stored atomically in
+``$XDG_CONFIG_HOME/lumio/terminal.json`` (fallback ``~/.config/lumio``), with
+owner-only permissions. Set ``XDG_CONFIG_HOME`` and ``XDG_DATA_HOME`` to separate
+absolute directories for an isolated run. Malformed preferences are retained;
+``/workspace`` can reconnect temporarily and ``/settings reset`` explicitly saves
+the displayed replacement preferences.
+
+``/history`` and ``/tools`` inspect bounded, credential-redacted tool arguments
+and results. ``/activity`` shows real model/tool start, finish and error events
+retained locally (latest 200 per chat); ``/activity off`` hides live display.
+``/thinking on`` opts in for this terminal's future calls: Codex's recognized
+provider reasoning summaries, or DeepSeek's provider-returned reasoning (not
+necessarily a summary). ``/thinking`` inspects only that local history;
+``/thinking off`` stops capture. Nothing captured enters future model input.
+Absent provider text is reported explicitly; no private reasoning is requested
+or reconstructed. DeepSeek streams complete lines, then an authoritative final
+block; incomplete lines wait to avoid exposing credentials split across deltas.
+Capture is bounded to 16 blocks, 8,000 characters per block, 32 snapshots and
+32,000 displayed characters per call (half reserved for final blocks).
+Oversize/unknown native events and all
+diagnostics are ignored. Terminal controls are escaped and common credentials
+redacted before local storage/display. No LangSmith export or remote telemetry
+is enabled. Synthetic event tests verify plumbing, not live provider support.
+
+The terminal starts no worker or server. Its background research queue tool is
+disabled rather than enqueueing work with no worker. Use shared synchronous
+``/start-workflow`` and the answer/preview/save controls listed in ``/help`` for
+initial admission-requirement inspection. Fees, funding and eligibility are not
+assessed by that inspection. Existing web jobs remain unchanged; manage them
+through the web and its separately launched worker.
+
 Explore and save maintained Manchester records
 ----------------------------------------------
 

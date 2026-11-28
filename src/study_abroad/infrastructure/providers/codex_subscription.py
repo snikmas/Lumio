@@ -16,6 +16,11 @@ from pathlib import Path
 from typing import BinaryIO
 from urllib.parse import urlsplit
 
+from study_abroad.infrastructure.local_activity import (
+    JsonlSummaryReader,
+    SummaryObserver,
+    summary_observation,
+)
 from study_abroad.infrastructure.providers.errors import ProviderError
 from study_abroad.infrastructure.tracing import traced
 
@@ -282,6 +287,8 @@ class CodexSubscriptionClient:
     ) -> tuple[int, bytes]:
         with tempfile.TemporaryFile() as diagnostic, tempfile.TemporaryFile() as events:
             event_limit = MAX_EVENT_BYTES if output_path is not None else MAX_DIAGNOSTIC_BYTES
+            summary = SummaryObserver(self.route, "Provider reasoning summary")
+            reader = JsonlSummaryReader(summary) if output_path and summary.enabled else None
 
             def check_limits():
                 if os.fstat(diagnostic.fileno()).st_size > MAX_DIAGNOSTIC_BYTES:
@@ -332,6 +339,8 @@ class CodexSubscriptionClient:
             try:
                 while True:
                     check_limits()
+                    if reader:
+                        reader.drain(events)
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         failure = _provider_failure(captured_diagnostics())
@@ -347,10 +356,15 @@ class CodexSubscriptionClient:
                         continue
                 # Recheck fast-exiting children too, not only the next poll.
                 check_limits()
+                if reader:
+                    reader.drain(events)
                 return returncode, captured_diagnostics()
             except BaseException:
                 _terminate(process)
                 raise
+            finally:
+                if reader:
+                    summary.finish()
 
     @traced("codex.complete", "llm", provider="openai", model=lambda client: client.model)
     def complete(
@@ -473,6 +487,8 @@ class CodexSubscriptionClient:
                 'web_search="live"' if web_search else 'web_search="disabled"',
             ):
                 argv.extend(("-c", setting))
+            if summary_observation.get():
+                argv.extend(("-c", 'model_reasoning_summary="concise"'))
             for feature in _DISABLED_FEATURES:
                 argv.extend(("--disable", feature))
             argv.append("-")

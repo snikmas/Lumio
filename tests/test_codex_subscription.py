@@ -1,10 +1,13 @@
 import json
 import signal
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 
 import pytest
 
+from study_abroad.infrastructure.local_activity import observe_activity
 from study_abroad.infrastructure.providers import codex_subscription as provider
 from study_abroad.infrastructure.providers.codex_subscription import (
     CodexSubscriptionClient,
@@ -61,6 +64,8 @@ def fake_cli(monkeypatch):
                 output = Path(argv[argv.index("--output-last-message") + 1])
                 output.write_bytes(settings["content"])
             call["schema"] = json.loads(Path(argv[argv.index("--output-schema") + 1]).read_text())
+        kwargs["stdout"].flush()
+        kwargs["stderr"].flush()
 
         class Process:
             pid = 424242
@@ -76,6 +81,8 @@ def fake_cli(monkeypatch):
                             Path(argv[argv.index("--output-last-message") + 1]).write_bytes(content)
                         else:
                             kwargs["stdout" if stream == "events" else "stderr"].write(content)
+                    kwargs["stdout"].flush()
+                    kwargs["stderr"].flush()
                 return settings["login_status"] if is_login else settings["status"]
 
         return Process()
@@ -457,3 +464,95 @@ def test_oversize_and_non_json_input_do_not_dispatch(fake_cli):
             )
         assert error.value.code == "invalid_provider_request"
     assert calls == []
+
+
+def test_only_recognized_summaries_arrive_before_provider_exits(fake_cli, monkeypatch):
+    settings, calls, _ = fake_cli
+    events = [
+        {"type": "diagnostic", "text": "NATIVE-SECRET"},
+        {"type": "item.updated", "item": {"type": "reasoning", "text": "UNSUPPORTED"}},
+        {"type": "item.completed", "item": {"type": "command_execution", "text": "TOOL-SECRET"}},
+        {
+            "type": "item.completed",
+            "item": {
+                "id": "summary-1",
+                "type": "reasoning",
+                "text": "Provider summary\npassword=synthetic-secret\nsafe\x1b[2J",
+                "content": "RAW-REASONING",
+            },
+        },
+    ]
+    settings["events"] = b"\n".join(json.dumps(e).encode() for e in events) + b"\n"
+    arrived, release = Event(), Event()
+    observed = []
+    original = provider.subprocess.Popen
+
+    def spawn(argv, **kwargs):
+        process = original(argv, **kwargs)
+        if "login" not in argv:
+            wait = process.wait
+
+            def blocked_wait(timeout):
+                if not release.wait(timeout):
+                    raise subprocess.TimeoutExpired(argv, timeout)
+                return wait(timeout)
+
+            process.wait = blocked_wait
+        return process
+
+    def receive(event):
+        if event.get("kind") == "reasoning":
+            observed.append(event)
+            arrived.set()
+
+    def run():
+        with observe_activity(receive, summaries=True):
+            return complete()
+
+    monkeypatch.setattr(provider.subprocess, "Popen", spawn)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(run)
+        try:
+            assert arrived.wait(3)
+            assert not pending.done()
+            assert observed[0]["text"].startswith("Provider summary")
+            assert "\\u001b" in observed[0]["text"]
+            assert "[REDACTED]" in observed[0]["text"]
+            assert all(
+                secret not in json.dumps(observed)
+                for secret in (
+                    "NATIVE-SECRET",
+                    "UNSUPPORTED",
+                    "TOOL-SECRET",
+                    "RAW-REASONING",
+                    "synthetic-secret",
+                )
+            )
+        finally:
+            release.set()
+        assert pending.result(timeout=3) == {"institution": "Example University"}
+    assert 'model_reasoning_summary="concise"' in calls[-1]["argv"]
+
+
+def test_summary_observation_disabled_keeps_normal_request_and_return(fake_cli):
+    settings, calls, _ = fake_cli
+    settings["events"] = (
+        b'{"type":"item.completed","item":{"type":"reasoning","id":"r","text":"hidden"}}\n'
+    )
+    observed = []
+    with observe_activity(observed.append):
+        assert complete() == {"institution": "Example University"}
+    assert not any(event["kind"] == "reasoning" for event in observed)
+    assert not any("model_reasoning_summary" in arg for arg in calls[-1]["argv"])
+
+
+def test_absent_summary_is_explicit_and_never_reflects_native_errors(fake_cli):
+    settings, _, _ = fake_cli
+    settings["events"] = b'{"type":"error","message":"private diagnostic"}\n'
+    observed = []
+    with observe_activity(observed.append, summaries=True):
+        complete()
+    observed = [event for event in observed if event["kind"] == "reasoning"]
+    assert len(observed) == 1
+    assert observed[0]["phase"] == "unavailable"
+    assert "private diagnostic" not in json.dumps(observed)

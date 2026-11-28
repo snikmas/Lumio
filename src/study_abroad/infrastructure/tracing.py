@@ -15,6 +15,7 @@ from uuid import UUID, uuid4
 from langsmith import Client
 from urllib3.util.retry import Retry
 
+from study_abroad.infrastructure.local_activity import bounded, emit, observer
 from study_abroad.infrastructure.trace_content import redact
 from study_abroad.infrastructure.tracing_check import _failure, verify_trace
 
@@ -91,6 +92,8 @@ class Step:
     capture_content: bool = False
     inputs: dict = field(default_factory=dict)
 
+    local_result: dict | None = None
+
     def input(self, value):
         if self.capture_content:
             self.inputs.update(redact(value))
@@ -108,6 +111,8 @@ class Step:
         self.outcome(result.get("ok") is True)
         if self.failed:
             self.error((result.get("error") or {}).get("code"))
+        if observer.get() is not None:
+            self.local_result = bounded(result)
         data = result.get("data") or {}
         if type(data.get("saved")) is bool:
             self.outputs["saved"] = data["saved"]
@@ -250,7 +255,7 @@ class LangSmithTracing:
 
 
 @contextmanager
-def trace_step(name: str, run_type="chain", *, provider=None, model=None, inputs=None):
+def _recorded_step(name: str, run_type="chain", *, provider=None, model=None, inputs=None):
     step = Step()
     active = _active.get()
     if active is None:
@@ -299,6 +304,42 @@ def trace_step(name: str, run_type="chain", *, provider=None, model=None, inputs
                 "extra": {"metadata": {**metadata, **step.metadata}},
             }
         )
+
+
+@contextmanager
+def trace_step(name: str, run_type="chain", *, provider=None, model=None, inputs=None):
+    """Observe lifecycle locally without enabling content export or remote tracing."""
+    kind = "model" if run_type == "llm" else run_type
+    interested = observer.get() is not None and kind in {"model", "tool"}
+    event = {"kind": kind, "name": name, "provider": provider, "model": model}
+    if interested:
+        emit({**event, "phase": "start", **({"args": inputs or {}} if kind == "tool" else {})})
+    try:
+        with _recorded_step(name, run_type, provider=provider, model=model, inputs=inputs) as step:
+            yield step
+    except BaseException as error:
+        if interested:
+            emit(
+                {
+                    **event,
+                    "phase": "error",
+                    "code": (
+                        getattr(error, "code", None)
+                        if getattr(error, "code", None) in ERROR_CODES
+                        else "operation_failed"
+                    ),
+                }
+            )
+        raise
+    else:
+        if interested:
+            emit(
+                {
+                    **event,
+                    "phase": "error" if step.failed else "finish",
+                    **({"result": step.local_result} if kind == "tool" else {}),
+                }
+            )
 
 
 def traced(name: str, run_type="chain", *, provider=None, model=None):

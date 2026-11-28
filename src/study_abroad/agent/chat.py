@@ -3,6 +3,7 @@
 import hashlib
 import json
 from collections.abc import Callable, Sequence
+from contextlib import nullcontext
 from datetime import UTC, datetime
 from functools import wraps
 from typing import NotRequired
@@ -27,6 +28,7 @@ from study_abroad.application.saved_preparation import (
     render_result,
     safe_arguments,
 )
+from study_abroad.infrastructure.local_activity import observer as local_activity_observer
 from study_abroad.infrastructure.providers.errors import ProviderError
 from study_abroad.infrastructure.tracing import trace_step
 
@@ -296,29 +298,37 @@ def build_chat_graph(
             if english
             else CHINESE_REPLY_INSTRUCTIONS
         )
-        reply = bound_model.invoke(
-            [
-                SystemMessage(
-                    content=SYSTEM_PROMPT
-                    + language_instructions
-                    + ("\nCurrent reusable preference state: " + json.dumps(current_preferences)),
-                    additional_kwargs={
-                        "reply_language": "en" if english else "zh-CN",
-                        "selected_application_id": state.get("selected_application_id"),
-                        "workflow_selection_required": state.get(
-                            "workflow_selection_required", False
+        with (
+            trace_step("agent.model", "llm")
+            if local_activity_observer.get() is not None
+            else nullcontext()
+        ):
+            reply = bound_model.invoke(
+                [
+                    SystemMessage(
+                        content=SYSTEM_PROMPT
+                        + language_instructions
+                        + (
+                            "\nCurrent reusable preference state: "
+                            + json.dumps(current_preferences)
                         ),
-                        "catalogue_reference": (
-                            current_human.additional_kwargs.get("catalogue_reference")
-                            if current_human
-                            else None
-                        ),
-                        **context,
-                    },
-                ),
-                *model_messages,
-            ]
-        )
+                        additional_kwargs={
+                            "reply_language": "en" if english else "zh-CN",
+                            "selected_application_id": state.get("selected_application_id"),
+                            "workflow_selection_required": state.get(
+                                "workflow_selection_required", False
+                            ),
+                            "catalogue_reference": (
+                                current_human.additional_kwargs.get("catalogue_reference")
+                                if current_human
+                                else None
+                            ),
+                            **context,
+                        },
+                    ),
+                    *model_messages,
+                ]
+            )
         if stop_requested():
             return {"messages": [AIMessage(content="Stopped before publishing the reply.")]}
         if (

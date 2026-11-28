@@ -13,6 +13,11 @@ from pydantic import Field, HttpUrl, model_validator
 from study_abroad.domain.discovery import UniversityProfile
 from study_abroad.domain.models import DomainModel, NonEmptyText
 from study_abroad.infrastructure.sources.catalogue_data import identity
+from study_abroad.infrastructure.sources.catalogue_names import (
+    enrich,
+    programme_record,
+    registry_revision,
+)
 
 DATA_PATH = Path(__file__).with_name("data") / "programme_directory"
 ACADEMIC_UNIT_DATA_PATH = Path(__file__).with_name("data") / "academic_units"
@@ -47,6 +52,8 @@ DegreeLevel = Literal["bachelor", "master", "phd", "other"]
 class DirectoryProgramme(DomainModel):
     applicant_scope: Literal["domestic_only", "not_listed_for_international"] | None = None
     name: NonEmptyText
+    name_en: NonEmptyText | None = None
+    name_zh: NonEmptyText | None = None
     level: DegreeLevel | None
     additional_levels: list[DegreeLevel] = Field(default_factory=list)
     campus: NonEmptyText | None = None
@@ -130,7 +137,9 @@ def read_programme_directory(
     path = directory_files(directory).get(profile.university_id)
     if path is None:
         return ProgrammeDirectory(sources=[], programmes=[])
-    snapshot = _read_snapshot(path, tuple(profile.official_domains), path.stat().st_mtime_ns)
+    snapshot = _read_snapshot(
+        path, tuple(profile.official_domains), path.stat().st_mtime_ns, registry_revision()
+    )
     return snapshot.model_copy(deep=True) if copy else snapshot
 
 
@@ -169,7 +178,7 @@ def directory_files(directory: Path):
 
 
 @lru_cache(maxsize=100)
-def _read_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int):
+def _read_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int, _names=None):
     snapshot = DirectorySnapshot.model_validate_json(path.read_bytes())
     if path.stem != snapshot.key:
         raise ValueError("Programme directory filename must match its university key")
@@ -187,7 +196,13 @@ def _read_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int
         ],
         exact_hosts=PROGRAMME_SOURCE_HOSTS.get(snapshot.key, frozenset()),
     )
-    return ProgrammeDirectory(sources=snapshot.sources, programmes=snapshot.programmes)
+    sources = {source.key: source for source in snapshot.sources}
+    return ProgrammeDirectory(
+        sources=snapshot.sources,
+        programmes=[
+            enrich(row, programme_record(snapshot.key, row, sources)) for row in snapshot.programmes
+        ],
+    )
 
 
 @lru_cache(maxsize=100)

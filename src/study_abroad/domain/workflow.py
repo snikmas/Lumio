@@ -42,6 +42,10 @@ class Opportunity(DomainModel):
     university_id: UUID | None
     kind: Literal["programme", "scholarship"]
     name: NonEmptyText
+    name_en: NonEmptyText | None = None
+    name_zh: NonEmptyText | None = None
+    # Binds persisted labels to the exact original, source URL and opportunity ID.
+    name_translation_reference: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
     target: ProgrammeTarget
     fees: list[FeeEstimate]
     scholarship: ScholarshipOpportunity | None = None

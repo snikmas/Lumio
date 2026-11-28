@@ -10,6 +10,11 @@ from pydantic import Field, HttpUrl, model_validator
 
 from study_abroad.domain.discovery import UniversityProfile
 from study_abroad.domain.models import DomainModel, NonEmptyText
+from study_abroad.infrastructure.sources.catalogue_names import (
+    enrich,
+    registry_revision,
+    scholarship_record,
+)
 from study_abroad.infrastructure.sources.programme_directory import (
     check_official_urls,
     directory_files,
@@ -45,6 +50,8 @@ class ListedScholarship(DomainModel):
     )
     closes_on: date | None = None
     title: NonEmptyText
+    title_en: NonEmptyText | None = None
+    title_zh: NonEmptyText | None = None
     url: HttpUrl
     source_url: HttpUrl
 
@@ -69,7 +76,7 @@ class ScholarshipDirectory(DomainModel):
 
 
 @lru_cache(maxsize=100)
-def _snapshot(path: Path, domains: tuple[str, ...], _mtime_ns: int):
+def _snapshot(path: Path, domains: tuple[str, ...], _mtime_ns: int, _names=None):
     snapshot = ScholarshipDirectory.model_validate_json(path.read_bytes())
     if snapshot.university_id != path.stem:
         raise ValueError("Scholarship directory must match its university")
@@ -78,14 +85,23 @@ def _snapshot(path: Path, domains: tuple[str, ...], _mtime_ns: int):
         [source.url for source in snapshot.sources] + [award.url for award in snapshot.awards],
         exact_hosts=DIRECTORY_HOSTS.get(path.stem, frozenset()),
     )
-    return snapshot
+    return snapshot.model_copy(
+        update={
+            "awards": [
+                enrich(row, scholarship_record(snapshot.university_id, row), "title")
+                for row in snapshot.awards
+            ],
+        }
+    )
 
 
 def read_scholarship_directory(profile: UniversityProfile, directory: Path = DATA_PATH):
     path = directory_files(directory).get(profile.university_id)
     if path is None:
         return None
-    return _snapshot(path, tuple(profile.official_domains), path.stat().st_mtime_ns)
+    return _snapshot(
+        path, tuple(profile.official_domains), path.stat().st_mtime_ns, registry_revision()
+    )
 
 
 def scholarship_directory_counts(profiles: Iterable[UniversityProfile]):

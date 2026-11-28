@@ -2,7 +2,9 @@
 
 import {useCallback, useState} from 'react'
 import {useCatalogueRead} from '@/lib/use-catalogue'
-import {localizedLabels, t} from '@/lib/language'
+import {currentLanguage, localizedLabels, t} from '@/lib/language'
+import {PublicName, OriginalPublicName} from '@/lib/academic-names'
+import {publicName, publicNameSearch} from '@/lib/public-names'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import styles from './university-programme-directory.module.css'
@@ -12,6 +14,8 @@ type Directory = {
   sources: {url: string; coverage: 'partial' | 'complete' | 'blocked'; note: string}[]
   awards: {
     title: string
+    title_en?: string | null
+    title_zh?: string | null
     url: string
     source_url: string
     applicant_scope?: 'domestic_only' | 'uk_home_fee_status' | null
@@ -27,8 +31,13 @@ export function UniversityScholarshipDirectory({universityId, opportunities, onO
   const {data, loading, error, load} = useCatalogueRead(read)
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(pageSize)
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  const matches = data?.awards.filter(award => terms.every(term => award.title.toLowerCase().includes(term))) ?? []
+  const terms = query.trim().normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean)
+  const collator = new Intl.Collator(currentLanguage(), {sensitivity: 'base', numeric: true})
+  const matches = data?.awards.map(award => {
+    const opportunity = directoryOpportunity(opportunities, award.title, award.url)
+    return {...award, opportunity, title_en: award.title_en || opportunity?.name_en, title_zh: award.title_zh || opportunity?.name_zh}
+  }).filter(award => terms.every(term => publicNameSearch(award).includes(term)))
+    .sort((a, b) => collator.compare(publicName(a), publicName(b))) ?? []
 
   return <section aria-labelledby="scholarships-title" className={styles.directory}>
     <h2 id="scholarships-title" tabIndex={-1} className="section-title">{t('奖学金目录')}</h2>
@@ -49,9 +58,10 @@ export function UniversityScholarshipDirectory({universityId, opportunities, onO
         </div></div>
         <p className={styles.note} role="status">{t('显示 {0} 项，共 {1} 项匹配', Math.min(limit, matches.length), matches.length)}</p>
         <ul>{matches.slice(0, limit).map((award, index) => {
-          const opportunity = directoryOpportunity(opportunities, award.title, award.url)
+          const opportunity = award.opportunity
           return <li key={award.url + ' ' + award.title}>
-            {opportunity ? <button type="button" id={`award-directory-${index}-${opportunity.opportunity_id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}>{award.title}</button> : <a href={award.url} target="_blank" rel="noreferrer">{award.title}</a>}
+            {opportunity ? <button type="button" id={`award-directory-${index}-${opportunity.opportunity_id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}><PublicName record={award}/></button> : <a href={award.url} target="_blank" rel="noreferrer"><PublicName record={award}/></a>}
+            <OriginalPublicName record={award}/>
             {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
             {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
             {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}

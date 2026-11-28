@@ -26,6 +26,7 @@ from study_abroad.domain.models import (
 )
 from study_abroad.domain.workflow import Opportunity
 from study_abroad.infrastructure.sources.catalogue_data import load_catalogue, validate_catalogue
+from study_abroad.infrastructure.sources.catalogue_names import enrich_opportunity
 from study_abroad.infrastructure.sources.catalogue_routes import enrich_routes
 
 CHECKED_AT = datetime.fromisoformat("2026-11-17T01:38:00+00:00")
@@ -278,7 +279,7 @@ def entries() -> list[Opportunity]:
     profiles = universities()
     result = enrich_routes(result, profiles)
     validate_catalogue(profiles, result)
-    return result
+    return [enrich_opportunity(item) for item in result]
 
 
 def award_entries():

@@ -2,7 +2,9 @@
 
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {ExternalLink} from 'lucide-react'
-import {localizedLabels, t} from '@/lib/language'
+import {currentLanguage, localizedLabels, t} from '@/lib/language'
+import {PublicName, OriginalPublicName} from '@/lib/academic-names'
+import {publicName, publicNameSearch} from '@/lib/public-names'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
@@ -25,6 +27,8 @@ type DirectorySource = DirectoryReference & {
 type DirectoryProgramme = {
   applicant_scope?: 'domestic_only' | 'not_listed_for_international' | null
   name: string
+  name_en?: string | null
+  name_zh?: string | null
   campus?: string | null
   additional_levels?: ('bachelor' | 'master' | 'phd' | 'other')[]
   level: 'bachelor' | 'master' | 'phd' | 'other' | null
@@ -150,27 +154,30 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
   const [filters, setFilters] = useState(emptyFilters)
   const [limit, setLimit] = useState(pageSize)
   const queryInput = useRef<HTMLInputElement>(null)
+  const language = currentLanguage()
   const catalog = useMemo(() => {
-    const collator = new Intl.Collator(undefined, {sensitivity: 'base', numeric: true})
+    const collator = new Intl.Collator(language, {sensitivity: 'base', numeric: true})
     const academic = new Map(directory.academic_units?.units.map(unit => [unit.name, unit.parent ?? null]))
     const additional: DirectoryProgramme[] = opportunities.filter(opportunity =>
       !directory.programmes.some(row => directoryOpportunity([opportunity], row.name, row.url)),
     ).map(opportunity => ({
-      name: opportunity.name, url: opportunity.target.candidate_url, source_key: '',
+      name: opportunity.name, name_en: opportunity.name_en, name_zh: opportunity.name_zh,
+      url: opportunity.target.candidate_url, source_key: '',
       opportunity_id: opportunity.opportunity_id, unit: null, languages: [],
       level: ['bachelor', 'master', 'phd', 'other'].includes(opportunity.target.qualification ?? '')
         ? opportunity.target.qualification as DirectoryProgramme['level'] : null,
     }))
-    const rows = [...directory.programmes, ...additional].map(row => ({
-      ...row, opportunity: row.opportunity_id ? opportunities.find(item => item.opportunity_id === row.opportunity_id) : directoryOpportunity(opportunities, row.name, row.url),
-    })).sort((a, b) => {
+    const rows = [...directory.programmes, ...additional].map(row => {
+      const opportunity = row.opportunity_id ? opportunities.find(item => item.opportunity_id === row.opportunity_id) : directoryOpportunity(opportunities, row.name, row.url)
+      return {...row, opportunity, name_en: row.name_en || opportunity?.name_en, name_zh: row.name_zh || opportunity?.name_zh}
+    }).sort((a, b) => {
       // Keep usable in-app actions on the first page when the full directory arrives.
       if (Boolean(a.opportunity) !== Boolean(b.opportunity)) return a.opportunity ? -1 : 1
       if (a.unit !== b.unit) return a.unit && b.unit ? collator.compare(a.unit, b.unit) : a.unit ? -1 : 1
-      return collator.compare(a.name, b.name)
+      return collator.compare(publicName(a, language), publicName(b, language))
     }).map((row, id) => {
       const units = row.unit ? programmeUnits(row.unit, academic) : new Set([unspecified])
-      return {...row, id, units, degreeLevels: [row.level ?? unspecified, ...(row.additional_levels ?? [])], search: searchText([row.name, row.campus ?? '', ...units, ...row.languages].join(' '))}
+      return {...row, id, units, degreeLevels: [row.level ?? unspecified, ...(row.additional_levels ?? [])], search: searchText([publicNameSearch(row), row.campus ?? '', ...units, ...row.languages].join(' '))}
     })
     const counts = new Map<string, number>()
     let mapped = 0
@@ -189,7 +196,7 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
       languages: [...new Set(rows.flatMap(row => row.languages))].sort(collator.compare),
       hasUnspecifiedLanguage: rows.some(row => !row.languages.length),
     }
-  }, [directory, opportunities])
+  }, [directory, opportunities, language])
 
   const searchTerms = searchText(filters.query.trim()).split(/\s+/).filter(Boolean)
   const results = catalog.rows.filter(row => (
@@ -253,10 +260,11 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
         const opportunity = row.opportunity
         return <li key={row.id} data-programme-row>
           <h3 className={styles.programmeTitle}>
-          {opportunity ? <button type="button" id={`title-${opportunity.opportunity_id}`} className={styles.programmeLink} onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}>{row.name}</button> : <a href={row.url ?? source?.url} target="_blank" rel="noreferrer">
-            {row.name}{!row.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/>
+          {opportunity ? <button type="button" id={`title-${opportunity.opportunity_id}`} className={styles.programmeLink} onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}><PublicName record={row}/></button> : <a href={row.url ?? source?.url} target="_blank" rel="noreferrer">
+            <PublicName record={row}/>{!row.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/>
           </a>}
           </h3>
+          <OriginalPublicName record={row}/>
           {row.campus && <p>{t('校区 · {0}', row.campus)}</p>}
           {row.applicant_scope && <p><strong>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</strong></p>}
           <p>{row.degreeLevels.map(level => levels[level]).join(' / ')} · {row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</p>

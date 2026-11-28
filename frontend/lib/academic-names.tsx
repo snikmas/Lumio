@@ -4,6 +4,18 @@ import {t} from './language'
 import {useChineseText} from './chinese-display'
 import type {ApplicationKind, Target} from './workspace-api'
 import {applicationLabel} from './application-label'
+import {originalName, publicName, type PublicName as PublicNameRecord} from './public-names'
+
+export function PublicName({record}: {record: PublicNameRecord}) {
+  return publicName(record)
+}
+
+export function OriginalPublicName({record}: {record: PublicNameRecord}) {
+  if (publicName(record) === originalName(record)) return null
+  return <details className="academic-originals"><summary>{t("查看外文名称")}</summary>
+    <p>{originalName(record)}</p>
+  </details>
+}
 
 export const useAcademicLabel = useChineseText
 

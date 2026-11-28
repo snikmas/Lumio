@@ -26,6 +26,7 @@ dependencies = [
 
 [project.scripts]
 study-abroad = "study_abroad.clients.terminal.cli:main"
+lumio = "study_abroad.clients.lumio:main"
 
 [dependency-groups]
 dev = [

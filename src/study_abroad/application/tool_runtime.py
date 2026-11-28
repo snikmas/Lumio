@@ -1,5 +1,6 @@
 """Explicit tool composition; no settings, credentials, or source-mode fallback."""
 
+import os
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import UUID, uuid5
@@ -19,9 +20,25 @@ from study_abroad.infrastructure.persistence.database import (
 )
 from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 
+
 # One development allowance across chat sessions and temporary application
 # workspaces. Tests can inject their own ledger without contacting a provider.
-DEFAULT_DEVELOPMENT_LEDGER = Path(__file__).resolve().parents[3] / "data/development-costs.sqlite3"
+def default_development_ledger():
+    project = Path(__file__).resolve().parents[3]
+    if (project / "pyproject.toml").is_file() and (project / "src/study_abroad").is_dir():
+        # Preserve existing source installs' allowance, including web/terminal sharing.
+        return project / "data/development-costs.sqlite3"
+    configured = os.environ.get("XDG_DATA_HOME")
+    data = (
+        Path(configured)
+        if configured and Path(configured).is_absolute()
+        else Path.home() / ".local/share"
+    )
+    # One per-user allowance for packaged clients, never one per chat/workspace.
+    return data / "lumio/development-costs.sqlite3"
+
+
+DEFAULT_DEVELOPMENT_LEDGER = default_development_ledger()
 # Public multi-page extraction has a larger bounded wall-time allowance than
 # ordinary chat (90s) or source discovery (30s). This includes OMP startup and
 # stays below the browser proxy's 300s timeout. Wire/token/budget policy is unchanged.

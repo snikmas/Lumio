@@ -19,6 +19,8 @@ COMMANDS = {
 
 
 def control(runtime, session_id, operation, arguments=None, *, action_id=None):
+    if arguments is not None and not isinstance(arguments, dict):
+        raise ChatError("invalid_arguments", "Supply a JSON object for workflow arguments.")
     arguments = dict(arguments or {})
     if operation in {"answer", "retry", "save", "revise", "continue", "refresh"}:
         summary = runtime.view(session_id).get("workflow_summary") or {}
@@ -39,6 +41,8 @@ def run_task_control(command, argument, *, runtime, session_id):
             request = json.loads(argument)
         except ValueError:
             raise ChatError("invalid_arguments", "Supply a JSON inspection request.") from None
+        if not isinstance(request, dict):
+            raise ChatError("invalid_arguments", "Supply a JSON object for the inspection request.")
         arguments = request if operation == "start" else {"request": request}
     elif operation in {"show", "activate"}:
         arguments = {"selector": argument.strip()} if argument.strip() else {}

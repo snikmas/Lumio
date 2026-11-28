@@ -197,10 +197,11 @@ globalThis.fetch = async (_url, init) => {
       body.max_tokens !== expected.max_tokens || 'tools' in body) process.exit(9);
   return new Response('{}');
 };
-bridge({on: (name, handler) => {handlers[name] = handler;}});
+bridge({setActiveTools: async () => {}, getActiveTools: () => [],
+  on: (name, handler) => {handlers[name] = handler;}});
 const blocked = await fetch('https://unapproved.invalid/startup', {method:'POST',body:'{}'});
 if (blocked.status !== 403 || networkCalls !== 0) process.exit(10);
-handlers.session_start();
+await handlers.session_start();
 fs.writeFileSync(new URL('./armed', import.meta.url), '1');
 await fetch('https://api.deepseek.com/chat/completions', {
   method:'POST',body:JSON.stringify({model:'deepseek-flash',tools:[{name:'unsafe'}]})
@@ -248,8 +249,10 @@ def test_rpc_dispatch_reserves_before_prompt_and_discards_incremental_events(tmp
         assert kwargs["start_new_session"] is True
         assert argv[argv.index("--model") + 1] == "deepseek/deepseek-flash"
         assert argv[argv.index("--thinking") + 1] == "high"
-        for argument in ("--no-tools", "--no-session", "--no-context-files", "--trusted-extension"):
+        for argument in ("--tools", "--no-session", "--no-context-files", "--trusted-extension"):
             assert argument in argv
+        assert argv[argv.index("--tools") + 1] == ""
+        assert "--no-tools" not in argv
         assert not {"OPENAI_API_KEY", "DEEPSEEK_API_KEY"} & kwargs["env"].keys()
         assert not ledger.exists()  # Startup handshake has not reserved or dispatched.
 
@@ -340,8 +343,9 @@ globalThis.fetch = async (url, init) => {{
   return new Response(JSON.stringify({{results: [{{url:'https://example.edu/entry',
     title:'Admission', snippet:'UNTRUSTED SNIPPET', summary:'SECRET'}}]}}), {{status:{status}}});
 }};
-bridge({{on: (name, handler) => {{handlers[name] = handler;}}}});
-handlers.session_start();
+bridge({{setActiveTools: async () => {{}}, getActiveTools: () => [],
+  on: (name, handler) => {{handlers[name] = handler;}}}});
+await handlers.session_start();
 fs.writeFileSync(new URL('./armed', import.meta.url), '1');
 const context = {{model:{{provider:'deepseek',id:'deepseek-flash'}}}};
 const replaced = handlers.before_provider_request({{}}, context);
@@ -367,3 +371,22 @@ process.exit(13);
         assert response["search"] == [{"url": "https://example.edu/entry", "title": "Admission"}]
     else:
         assert response["search"] is None
+
+
+def test_bridge_rejects_active_tools_before_ready_or_dispatch(tmp_path):
+    result = run_bridge(
+        tmp_path,
+        """
+import bridge from './bridge.mjs';
+const handlers = {};
+globalThis.fetch = async () => process.exit(9);
+bridge({setActiveTools: async () => {}, getActiveTools: () => ['bash'],
+  on: (name, handler) => {handlers[name] = handler;}});
+await handlers.session_start();
+process.exit(10);
+""",
+    )
+    assert result.returncode == 76, result.stderr
+    assert json.loads((tmp_path / "guard.json").read_text())["reason"] == "unexpected_active_tools"
+    assert not (tmp_path / "ready").exists()
+    assert not (tmp_path / "dispatched").exists()

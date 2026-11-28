@@ -80,7 +80,9 @@ export default function bridge(pi) {
     }
     return searchMode ? undefined : request;
   });
-  pi.on("session_start", () => {
+  pi.on("session_start", async () => {
+    await pi.setActiveTools([]);
+    if (pi.getActiveTools().length !== 0) refuse("unexpected_active_tools");
     fs.writeFileSync(marker("ready"), "1", {mode: 0o600});
   });
   pi.on("message_end", event => {

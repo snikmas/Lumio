@@ -24,6 +24,8 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   onOpenApplication: OpenApplication
 }) {
   const label = useAcademicLabel()
+  const [article,setArticle]=useState(false)
+  const [query,setQuery]=useState('')
   const [chosenStage, setChosenStage] = useState<Stage | null>(null)
   useEffect(() => {
     try {
@@ -32,6 +34,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
     } catch { /* Help also works with browser storage disabled. */ }
   }, [])
   function selectStage(stage: Stage) {
+    setArticle(true)
     setChosenStage(stage)
     try { sessionStorage.setItem('lumio-guide-stage', stage) } catch {}
   }
@@ -89,7 +92,9 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   }
 
   return <div className={`page-content ${styles.guide}`}>
-    <header className="page-heading"><h1>{t("指南与帮助")}</h1></header>
+    <nav className={styles.guideNav}><button onClick={()=>setArticle(false)} aria-current={!article?'page':undefined}>All chapters</button><button onClick={()=>{setArticle(true)}} aria-current={article?'page':undefined}>Reading</button></nav><header className="page-heading"><div><h1>{article?'Your application guide':'A clearer path, one chapter at a time.'}</h1><p>Practical steps for your next chapter.</p></div></header>
+    {!article&&<><label className={styles.search}>Find a chapter<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search the guide"/></label><div className={styles.chapters}>{stages.filter(s=>(t(s.title)+' '+content[s.id].question).toLowerCase().includes(query.toLowerCase())).map(({id,title,icon:Icon},i)=><button key={id} onClick={()=>selectStage(id)}><span className={styles.chapterNumber}>{String(i+1).padStart(2,'0')}</span><div><small>CHAPTER {i+1}</small><h2>{t(title)}</h2><p>{content[id].question}</p></div><Icon size={26}/><ArrowRight size={20}/></button>)}</div></>}
+    <div className={styles.articleLayout} hidden={!article}>
     <div className={styles.stages} role="tablist" aria-label={t("申请阶段")}>
       {stages.map(({id, title, icon: Icon}, index) => <button
         key={id}
@@ -122,6 +127,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
         <button type="button" className="primary-button" onClick={item.open}>{item.label}<ArrowRight size={16} aria-hidden="true" /></button>
       </section>
     })}
+    </div>
     <section className={styles.help} aria-label={t("常见操作")}>
       <h2>{t("常见操作")}</h2>
       <details><summary>{t("如何判断自己是否符合要求？")}</summary><p>{t("打开项目的官方来源，逐项核对学历、成绩、语言和材料要求。申请条件可能因入学季和申请人类别而异。两个来源不一致时，先保留待核对状态，再向招生办公室确认。")}</p></details>

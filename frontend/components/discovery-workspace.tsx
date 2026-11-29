@@ -202,8 +202,8 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
     <MutationStatus model={model}/>
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
     <div ref={body} tabIndex={-1} className="catalogue-results" aria-label={t("探索内容")}>
-      <div hidden={!listVisible}>
-        <h1 data-catalogue-title tabIndex={-1}>{exploreText('Explore', '探索')}</h1>
+      <div hidden={!listVisible} className={styles.catalogueLayout}>
+        <h1 data-catalogue-title tabIndex={-1}>{universityTab?'Universities':'Scholarships'}</h1><p className={styles.catalogueIntro}>Find your next chapter. Explore courses, requirements and funding.</p>
         <ExploreControls view={view} update={update} countries={countries}
           facets={page?.facets ?? (universityTab && results.data?.params.startsWith('tab=universities&') ? results.data.result.facets : undefined)}/>
         <div role="tabpanel" tabIndex={-1} id="explore-tab-panel" aria-labelledby={`explore-tab-${view.tab}`}>
@@ -262,10 +262,10 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
       </div>}
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : currentUniversity ? t("返回大学") : t("返回列表")}</BackButton>
-        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} renderDeadlineWatch={renderDeadlineWatch} applicantScope={matchedProgramme?.applicant_scope}/>
+        <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} renderDeadlineWatch={renderDeadlineWatch} applicantScope={matchedProgramme?.applicant_scope}/></ScholarshipSheet>
       </> : directoryAward ? <>
         <BackButton onClick={back}>{t("返回列表")}</BackButton>
-        <DirectoryAwardDetail item={directoryAward}/>
+        <ScholarshipSheet active onClose={back}><DirectoryAwardDetail item={directoryAward}/></ScholarshipSheet>
       </> : campusPage ? null : !listVisible && (context.loading || (!page && !results.error && view.selected?.startsWith('directory-award-')))
         ? <p role="status">{exploreText('Loading details…', '正在读取详情…')}</p>
         : !listVisible && <><UnavailableSelection model={model}/>
@@ -274,6 +274,13 @@ export function Discovery({workspace, onPrepare, onAsk, onBookmarkChange, render
     </div>
     {(!listVisible || (page?.total ?? 0) > 0) && <PhotoCredits/>}
   </div>
+}
+
+function ScholarshipSheet({active,onClose,children}:{active:boolean;onClose:()=>void;children:ReactNode}) {
+  const dialog=useRef<HTMLDialogElement>(null)
+  useEffect(()=>{if(active&&!dialog.current?.open)dialog.current?.showModal()},[active])
+  if(!active)return <>{children}</>
+  return <dialog ref={dialog} className={styles.scholarshipSheet} aria-label="Scholarship details" onCancel={event=>{event.preventDefault();onClose()}}><button className="outline-button" autoFocus onClick={onClose}>Close scholarship details</button>{children}</dialog>
 }
 
 function AwardDestination({item}: {item: ExploreScholarship}) {
@@ -326,10 +333,11 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
   const label = useAcademicLabel()
   const {saved, schoolSaves, entries, universities, context, navigation} = model
   const {view, location, body, back, clearFilters, openUniversity} = navigation
+  const [savedKind,setSavedKind]=useState<'all'|'programme'|'scholarship'>('all')
   const savedEntries = saved.data?.map(savedOpportunity) ?? []
   const savedSchools = schoolSaves.resource.data ?? []
   const [deadlineSort, setDeadlineSort] = useState(false)
-  const matching = filterOpportunities(savedEntries, entries, universities, view, workspace.connection?.academic_names)
+  const matching = filterOpportunities(savedEntries.filter(item=>savedKind==='all'||item.kind===savedKind), entries, universities, view, workspace.connection?.academic_names)
   const shown = deadlineSort ? sortByCatalogueDeadline(matching) : matching
   const selected = view.selected && (savedEntries.find(item => item.opportunity_id === view.selected) ?? entries.find(item => item.opportunity_id === view.selected))
   const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId)
@@ -337,6 +345,7 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
   const total = savedEntries.length + savedSchools.length
 
   return <div className={`page-content discovery-content ${styles.savedPage}`}>
+    <nav className={styles.savedTabs} aria-label="Saved sections">{([['all','All saved'],['programme','Courses'],['scholarship','Scholarships']] as const).map(([value,label])=><button key={value} aria-current={savedKind===value?'page':undefined} onClick={()=>{setSavedKind(value);if(selected)back()}}>{label}</button>)}</nav>
     {!selected && !campusPage && <Heading title={t("我的收藏")} description={t("查看收藏的大学，为项目与资助添加备注并对比。")}/>}
     <ReadStatus resource={saved} label={t("收藏")}/>
     {!schoolSaves.resource.error && <ReadStatus resource={schoolSaves.resource} label={t("收藏的大学")}/>}
@@ -350,14 +359,14 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
       </div>}
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : view.selectedUniversityId ? t("返回大学") : t("返回列表")}</BackButton>
-        <OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk}
-          shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/>
+        <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk}
+          shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/></ScholarshipSheet>
       </> : campusPage ? null : location !== 'list' ? (context.data || context.error) && <UnavailableSelection model={model}/>
         : total === 0 && saved.data && schoolSaves.resource.data && !saved.error && !schoolSaves.resource.error
           ? <Empty title={t("还没有收藏")} action={t("去探索大学")} onAction={onExplore}>{t("在探索中收藏感兴趣的大学、项目或资助。")}</Empty>
           : <>
             {total > 0 && <p className={styles.savedCount} aria-live="polite">{t("已收藏")} {total} {t("项")}</p>}
-            {savedSchools.length > 0 && <section aria-label={t("收藏的大学")}>
+            {savedKind==='all' && savedSchools.length > 0 && <section aria-label={t("收藏的大学")}>
               <h2 className="section-title">{t("收藏的大学")}</h2>
               {context.loading && !context.data && <ReadStatus resource={context} label={t("大学目录")}/>}
               {(context.data || context.error) && <ul className={styles.itemList}>{savedSchools.map(({university_id: id}) => {
@@ -848,7 +857,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted,
   const showCampus = item.kind === 'programme' && university && universityMedia[university.university_id]?.image
 
   return <>
-    <article className="opportunity-detail">
+    <article className={`opportunity-detail ${styles.courseDetail}`}>
       <header className={styles.recordHeader}>
         <div className={styles.recordIntro}>
           <p className="opportunity-kind">{kindLabel(item)}{item.mode === 'fixture' && t(" · 离线样例")}</p>

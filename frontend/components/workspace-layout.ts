@@ -3,7 +3,7 @@
 import {useEffect, useState} from 'react'
 
 const STORAGE = 'jingdong-workspace-layout-v2'
-const DEFAULTS = {sidebar:224, assistant:380, collapsed:false, motion:false}
+const DEFAULTS = {sidebar:224, assistant:360, collapsed:true, motion:false}
 const clamp = (value:number, minimum:number, maximum:number) => Math.max(minimum, Math.min(maximum, value))
 
 /** Both separators share the same central-space budget. Stored values are preferences,
@@ -32,13 +32,13 @@ export function useWorkspaceLayout(assistantOpen:boolean) {
     try { localStorage.setItem(STORAGE, JSON.stringify(preferences)); setStorageUnavailable(false) }
     catch { setStorageUnavailable(true) }
   }, [preferences, viewport])
-  const mobile = viewport <= 855
+  const mobile = viewport <= 700
   const automaticallyCollapsed = !mobile && assistantOpen && viewport < preferences.sidebar + 560 + 320 + 72
   const collapsed = preferences.collapsed || automaticallyCollapsed
-  const sidebarWidth = mobile ? 0 : collapsed ? 72 : preferences.sidebar
-  const compact = viewport - sidebarWidth - 72 < 560 + 320
+  const sidebarWidth = mobile ? 0 : 72
+  const compact = viewport < 1280
   const maxAssistant = Math.max(320,Math.min(620,viewport-sidebarWidth-560-72))
-  const assistantWidth = clamp(preferences.assistant,320,maxAssistant)
+  const assistantWidth = 360
   const maxSidebar = Math.max(192,Math.min(300,viewport-560-72-(assistantOpen&&!compact?assistantWidth:0)))
   return {
     mobile, collapsed, automaticallyCollapsed, sidebarWidth, sidebarPreference:preferences.sidebar, maxSidebar, storageUnavailable,

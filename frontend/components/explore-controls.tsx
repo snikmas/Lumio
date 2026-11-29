@@ -72,19 +72,6 @@ export function ExploreControls({view, update, countries, facets}: Props) {
     values.map(value => <option key={value} value={value}>{display(value)}</option>)
 
   return <div className={styles.exploreControls}>
-    <div ref={tabs} role="tablist" aria-label={exploreText('Explore', '探索')} className={styles.exploreTabs}
-      onKeyDown={event => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-        event.preventDefault()
-        const next = event.key === 'Home' ? 'universities' : event.key === 'End' ? 'scholarships' :
-          tab === 'universities' ? 'scholarships' : 'universities'
-        changeTab(next)
-        tabs.current?.querySelector<HTMLElement>(`#explore-tab-${next}`)?.focus()
-      }}>
-      {(['universities', 'scholarships'] as const).map(value => <button key={value} type="button" role="tab"
-        id={`explore-tab-${value}`} aria-selected={tab === value} aria-controls="explore-tab-panel"
-        tabIndex={tab === value ? 0 : -1} onClick={() => changeTab(value)}>{labels[value]}</button>)}
-    </div>
     <div className="search-box"><Search aria-hidden size={18}/><input type="search" maxLength={200} ref={searchBox}
       aria-label={searchLabel} value={view[queryKey]} onChange={event => change({[queryKey]: event.target.value})} placeholder={searchLabel}/>
       {view[queryKey] && <button type="button" className={styles.resetFilters} onClick={() => {
@@ -101,6 +88,12 @@ export function ExploreControls({view, update, countries, facets}: Props) {
         onClick={() => setMapOpen(true)}>{exploreText('Map', '地图')}</button>
       {isUniversity && <button type="button" ref={filtersButton} className="outline-button" aria-haspopup="dialog"
         onClick={() => setDraft({degree, subject})}>{filterLabel}{count > 0 ? ` · ${count}` : ''}</button>}
+    </div>
+    <div className={styles.desktopFilters}>
+      <h2>Filters</h2>
+      <label>DESTINATION<select value={country} onChange={event=>change({country:event.target.value})}><option value="">All destinations</option>{selectOptions(countryOptions,countryLabel)}</select></label>
+      {isUniversity&&<><label>DEGREE LEVEL<select value={degree} onChange={event=>change({degree:event.target.value})}><option value="">All degrees</option>{selectOptions(options(facets?.degrees??[],degree),value=>degreeLabels[value]||value)}</select></label><label>SUBJECT<select value={subject} onChange={event=>change({subject:event.target.value})}><option value="">All subjects</option>{selectOptions(options(facets?.subjects??[],subject),subjectLabel)}</select></label></>}
+      <button type="button" className={styles.resetFilters} onClick={()=>change({country:'',degree:'',subject:''})}>Clear filters</button>
     </div>
     {(country || (isUniversity && count > 0)) && <div className={styles.exploreChips}>
       {isUniversity && (['degree', 'subject'] as const).map(key => view[key] &&

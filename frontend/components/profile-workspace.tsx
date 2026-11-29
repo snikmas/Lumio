@@ -65,8 +65,9 @@ function savedFields(fields: ProfileFields, chinese: (value?: string | null) => 
   ]
 }
 
-export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void}) {
+export function Profile({workspace: w, onDirtyChange, section='facts',onDocuments}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; section?:'facts'|'experience';onDocuments?:()=>void}) {
   const chinese = useAcademicLabel()
+  const [editingProfile,setEditingProfile]=useState(false)
   const [editor, setEditor] = useState<Editor | null>(null)
   const [readError, setReadError] = useNotice()
   const [notice, setNotice] = useNotice()
@@ -191,8 +192,8 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
   const selectedSchool = schoolId ? findSchool(schoolId) : undefined
   const selectedMajor = priorMajorId ? findPriorMajor(priorMajorId) : undefined
 
-  return <div className={`page-content profile-content ${styles.profile}`}>
-    <Heading title={t("我的资料")} description={t("记录你的背景与学习方向。所有字段均为选填。")}/>
+  return <div className={`page-content profile-content ${styles.profile}`} data-section={section}>
+
     {external && <section className="connection-notice" aria-label={t("资料更新冲突")}>
       <p role="status">{t("助手或其他窗口已更新已保存资料。你的未保存修改仍保留，请核对后再保存。")}</p>
       <details><summary>{t("查看最新保存的资料")}</summary><dl className={styles.changedFields}>
@@ -206,7 +207,17 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
     {readError && <div role="alert" className="connection-notice">{readError} <button className="outline-button" disabled={blocked} onClick={() => void load()}>{t("重新读取资料")}</button></div>}
     {!profile && !readError && <p role="status">{t("正在读取资料…")}</p>}
     {profile && fields && <>
-      <form className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
+      <div className={styles.profileOverview} hidden={editingProfile}>
+        <div className={styles.profileBanner}><div className={styles.profileInitial}>L</div><div><h1>{section==='experience'?'Experience':'Your profile'}</h1><p>Confirmed information, kept together for your next chapter.</p></div><button className="primary-button" onClick={()=>setEditingProfile(true)}>Edit {section==='experience'?'experience':'facts'}</button></div>
+        <div className={styles.overviewColumns}><div>
+          {section==='experience'?<section className={styles.factCard}><small>EXPERIENCE & EVIDENCE</small><h2>Your experience</h2><p className={styles.narrative}>{profile.fields.background||'No experience recorded yet. Add your role, contribution, outcome and evidence.'}</p><span className={styles.provenance}>{profile.fields.background?'You entered':'Not recorded'}</span><button className="outline-button" onClick={()=>setEditingProfile(true)}>Edit experience</button></section>:<>
+          <section className={styles.factCard}><h2>Education</h2><dl>{savedFields(profile.fields,chinese).filter(row=>[labels.school,labels.prior_major,labels.education].includes(row.label)).map(row=><div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd><span className={styles.provenance}>{row.value===formatValue(undefined)?'Not recorded':'You entered'}</span></div>)}</dl></section>
+          <section className={styles.factCard}><h2>Background & scores</h2><p className={styles.narrative}>{profile.fields.background||'No scores or background recorded yet.'}</p><span className={styles.provenance}>{profile.fields.background?'You entered':'Not recorded'}</span></section>
+          <section className={styles.factCard}><h2>Goals</h2><dl>{savedFields(profile.fields,chinese).filter(row=>![labels.school,labels.prior_major,labels.education,labels.background].includes(row.label)).map(row=><div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></section></>}
+        </div><aside><section className={styles.factCard}><h2>{section==='experience'?'Keep the evidence close':'Your profile, connected'}</h2><p>Confirm facts before using them in an application. A profile edit does not overwrite a saved application.</p><h3>Documents · {profile.documents.length}</h3>{profile.documents.length?<ul>{profile.documents.map(doc=><li key={doc.document_id}>{doc.filename}</li>)}</ul>:<p>No profile documents linked yet.</p>}<button className="outline-button" onClick={()=>onDocuments?.()}>Manage documents</button></section><section className={styles.factCard}><h2>Used with your approval</h2><p>Your profile can support application preparation. Private files are only shared with a model after the conversation’s consent step.</p></section></aside></div>
+      </div>
+      {editingProfile&&<div className={styles.editHeading}><h2>Edit {section==='experience'?'experience':'profile facts'}</h2><button className="outline-button" onClick={()=>setEditingProfile(false)}>View saved profile</button></div>}
+      <form hidden={!editingProfile} className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
         <div className={styles.saveBar}>
           <div className={`action-row ${styles.actions}`}>
             <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>{t("确认并保存资料")}</button>
@@ -215,7 +226,8 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
           </div>
           <p className={styles.help}>{t("保存即确认这份资料。在申请中预览并确认后，才会用于该申请。")}</p>
         </div>
-        <fieldset disabled={inputsBlocked}>
+        {section==='experience'&&<fieldset disabled={inputsBlocked}><legend>Experience & achievements</legend><p className={styles.help}>Record research, work, projects, volunteering and achievements. Include your role, dates, contribution and results.</p><label className={styles.experienceField}>Your experience<textarea rows={12} value={fields.background} maxLength={4000} onChange={event=>edit('background',event.target.value)}/></label><p className={styles.help}>You entered · These notes remain in your confirmed profile. They are not automatically sent to a model.</p></fieldset>}
+        <fieldset disabled={inputsBlocked} hidden={section==='experience'}>
           <legend>{t("我的教育经历")}</legend>
           <div className={styles.grid}>
             <ProfileLookup label={labels.school} value={fields.school} search={schoolOptions} suggestions={schoolSuggestions}
@@ -241,7 +253,7 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
             </div>
           </div>
         </fieldset>
-        <fieldset disabled={inputsBlocked}>
+        <fieldset disabled={inputsBlocked} hidden={section==='experience'}>
           <legend>{t("我的申请意向")}</legend>
           <div className={styles.grid}>
             <label>{labels.degree_goal}
@@ -289,7 +301,7 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
             </div>
           </div>
         </fieldset>
-        <fieldset disabled={inputsBlocked}>
+        <fieldset disabled={inputsBlocked} hidden={section==='experience'}>
           <legend>{t("预算（选填）")}</legend>
           <label className={styles.budgetToggle}>
             <input type="checkbox" checked={fields.budget !== null} onChange={event => edit('budget',
@@ -299,9 +311,9 @@ export function Profile({workspace: w, onDirtyChange}: {workspace: Workspace; on
           {fields.budget && <BudgetFields budget={fields.budget} onChange={value => edit('budget', value)}/>}
         </fieldset>
       </form>
-      <ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
+      <div hidden={section==='experience'}><ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
         reloadProfile={load}
-        onProfile={value => setEditor(previous => receiveProfile(previous, value))}/>
+        onProfile={value => setEditor(previous => receiveProfile(previous, value))}/></div>
     </>}
   </div>
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import {useNotice} from "../lib/use-notice"
-import {t} from '../lib/language'
+import {t,type Language} from '../lib/language'
 import {useEffect, useRef, useState} from 'react'
 import {ChevronDown, Cloud, Cpu, Laptop, LayoutPanelLeft, MessageSquare, RefreshCw, ShieldCheck} from 'lucide-react'
 import './workspace-settings.css'
@@ -12,7 +12,11 @@ import {ASSISTANT_AVATARS, DEFAULT_AVATAR} from '@/lib/assistant-avatars'
 import type {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import CompanionArt from './companion-art'
 
-export default function WorkspaceSettings({appearance, workspace: w, motion, onMotionChange, onResetLayout, layoutStorageUnavailable = false, onDirtyChange, onOpenAssistant}: {
+export default function WorkspaceSettings({appearance, workspace: w, motion, onMotionChange, onResetLayout, layoutStorageUnavailable = false, onDirtyChange, onOpenAssistant, section='general',language='en',onLanguageChange,timezone}: {
+  language?:Language
+  onLanguageChange?:(language:Language)=>void
+  timezone?:string
+  section?:'general'|'agent'
   appearance: ReturnType<typeof useAssistantAppearance>
   workspace: Workspace
   motion: boolean
@@ -73,12 +77,14 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   useEffect(() => {onDirtyChange?.(defaultChanged)}, [defaultChanged, onDirtyChange])
   useEffect(() => () => onDirtyChange?.(false), [onDirtyChange])
 
-  return <div className="page-content settings-content">
+  return <div className="page-content settings-content" data-section={section}>
     <header className="campus-heading settings-heading">
-      <h1>{t("工作台设置")}</h1>
-      <p>{t("设置默认模型、对话隐私和{0}的外观。", t(ASSISTANT_NAME))}</p>
+      <h1>{section==='agent'?'Agent preferences':'Settings'}</h1>
+      <p>{section==='agent'?'Shape how your assistant supports your applications.':'Manage your account and the way your workspace looks.'}</p>
     </header>
 
+    {section==='general'&&<div className="source-settings-form"><section><h2>Account</h2><p>Your application profile is managed separately in Profile.</p><div className="source-setting-row"><div><h3>Account details</h3><p>This installation uses a local workspace.</p></div><span>No hosted account connected</span></div></section><section><h2>Workspace</h2><p>Choose the defaults that feel right for you.</p><div className="source-setting-row"><div><h3>Appearance</h3><p>Choose how your workspace looks.</p></div><span>Light</span></div><div className="source-setting-row"><div><h3>Language</h3><p>Used for navigation and interface text.</p></div><select aria-label="Workspace language" value={language} onChange={e=>onLanguageChange?.(e.target.value as Language)}><option value="en">English</option><option value="zh-CN">简体中文</option></select></div><div className="source-setting-row"><div><h3>Time zone</h3><p>Deadlines and reminders use this time zone.</p></div><span>{timezone||'Not available'}</span></div></section><section><h2>Privacy & data</h2><div className="source-setting-row"><div><h3>Export your data</h3><p>Individual documents and drafts can be downloaded from their workspaces.</p></div><span>Full workspace export is not connected</span></div><div className="source-setting-row"><div><h3>Delete account</h3><p>This local workspace has no hosted account.</p></div><span>Not available</span></div></section></div>}
+    {section==='agent'&&<section className="source-settings-form source-conversation"><h2>Conversation</h2><p>Preferences apply to new conversations. Existing chats retain their model and consent.</p><div className="source-setting-row"><div><h3>Response style</h3><p>Ask for the level of detail you need in your message.</p></div><span>Follows your message</span></div><div className="source-setting-row"><div><h3>Preferred language</h3><p>The assistant can follow the language of your message.</p></div><span>{language==='en'?'English':'简体中文'}</span></div></section>}
     <div className="settings-grid">
       <section className="settings-section settings-models" aria-labelledby="settings-models">
         <div className="settings-title-row">
@@ -142,19 +148,19 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       <section className="settings-section settings-appearance" aria-labelledby="settings-appearance">
         <div className="avatar-studio">
           <div className="avatar-studio-copy">
-            <h2 id="settings-appearance">{t("助手外观")}</h2>
+            <h2 id="settings-appearance">Choose your agent</h2>
             <p>{t(ASSISTANT_NAME)}</p>
             <span>{t(avatar.label)}</span>
           </div>
-          <CompanionArt avatar={avatar.id} variant="welcome" className="studio-character"/>
+          <img src="/pen/T8LLRT.png" alt="" className="studio-character"/>
         </div>
         <fieldset className="avatar-picker" aria-describedby="avatar-description">
           <legend className="sr-only">{t("助手形象")}</legend>
           <p id="avatar-description">{t("选择{0}的形象。立即应用，仅保存在此浏览器。", t(ASSISTANT_NAME))}</p>
-          <div className="avatar-options">{ASSISTANT_AVATARS.map(option => <label className="avatar-option" key={option.id}>
+          <div className="avatar-options">{ASSISTANT_AVATARS.map((option,index) => <label className="avatar-option" key={option.id}>
             <input type="radio" name="assistant-avatar" value={option.id} checked={appearance.avatar === option.id} onChange={() => appearance.selectAvatar(option.id)}/>
-            <CompanionArt avatar={option.id} variant="welcome" className="avatar-choice-art"/>
-            <span className="avatar-option-label">{t(option.label)}</span>
+            <img src={`/pen/${['T8LLRT','qchzP','fTMJe','g3OgX'][index]}.png`} alt="" className="avatar-choice-art"/>
+            <span className="avatar-option-label">{['Ada','Scout','The reader','The explorer'][index]}</span>
             <span className="avatar-option-badges">{option.id === DEFAULT_AVATAR && <span className="avatar-default-badge">{t("默认")}</span>}{appearance.avatar === option.id && <span className="avatar-selected-badge">{t("已选择")}</span>}</span>
           </label>)}</div>
           <div className="avatar-preference-footer">

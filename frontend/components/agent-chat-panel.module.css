@@ -276,3 +276,4 @@
   .newChat, .toolbar details > summary { padding-inline: 7px; font-size: 12px; }
   .toolbar .models > summary { max-width: 128px; }
 }
+.header.header{min-height:44px;padding:8px 14px 0}.session.session{padding:4px 14px 10px;border-bottom:1px solid var(--border)}.identityCopy strong{font-size:13px}.toolbar .newChat,.toolbar details>summary{font-size:10px;min-height:28px;padding:4px 7px}.reply{font-size:12px;line-height:1.7}

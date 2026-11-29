@@ -41,6 +41,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [historyVersion, setHistoryVersion] = useState(0)
   const [historyError, setHistoryError] = useNotice()
   const [drawer, setDrawer] = useState<Drawer | null>(null)
+  const [library,setLibrary]=useState(!draftId)
+  const [search,setSearch]=useState('')
   const dialog = useRef<HTMLDialogElement>(null)
   const [readError, setReadError] = useNotice()
   const [notice, setNotice] = useNotice()
@@ -138,6 +140,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     try {
       const result = await api<Draft>(`/writing/${id}`)
       if (!mounted.current || request !== generation.current) return
+      setLibrary(false)
       setDraft(result)
       onDraftChange?.(result.draft_id)
       setTitle(result.title)
@@ -160,6 +163,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   }
 
   function fresh() {
+    setLoading(false)
+    setLibrary(false)
     generation.current++
     setDraft(null)
     onDraftChange?.(null)
@@ -286,8 +291,9 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     : draft ? t("保存后会新增一个修订版本，保留先前版本。") : t("可以保存原稿，随后继续修订或导出。")
 
   return <div className={`page-content ${styles.workspace}`}>
+    <nav className={styles.writingTabs} aria-label="Writing sections"><button disabled={blocked} aria-current={library?'page':undefined} onClick={()=>{if(canSwitch()){fresh();setLibrary(true)}}}>Drafts</button><button disabled={blocked} aria-current={!library?'page':undefined} onClick={()=>{if(canSwitch())fresh()}}>New draft</button></nav>
     <header className={`campus-heading ${styles.pageHeader}`}>
-      <h1>{t("写作")}</h1>
+      <h1>{library?'Your drafts':draft?'Statement editor':'Start a new draft'}</h1>
       <div className={styles.actions}>
         <button type="button" className="outline-button" disabled={loading} onClick={() => setDrawer('drafts')}><FileText size={16} aria-hidden="true" />{t("我的文稿")}</button>
         <button type="button" className="outline-button" disabled={blocked} onClick={() => {if (canSwitch()) fresh()}}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>
@@ -300,7 +306,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     </div>}
     {readError && <p className="connection-notice" role="alert">{readError}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
-    <section className={styles.document} aria-label={t("文稿编辑")} aria-busy={loading || mutating}>
+    {library&&<section className={styles.library}><label className={styles.field}>Search drafts<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title"/></label><div className={styles.libraryList}><h2>Draft library</h2>{listLoading&&<p role="status">Loading your drafts…</p>}{!listLoading&&!listing.entries.length&&<p>No drafts yet. Start with a question, an outline, or a first paragraph.</p>}{listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><button disabled={blocked} key={item.draft_id} onClick={()=>{if(canSwitch())void open(item.draft_id)}}><FileText size={21}/><span><strong>{item.title}</strong><small>Saved locally · Version {item.version}</small></span><span>Open draft →</span></button>)}{(offset>0||listing.next_offset!==null)&&<div className={styles.actions}><button className="outline-button" disabled={!offset||listLoading} onClick={()=>setOffset(Math.max(0,offset-pageSize))}>Previous</button><button className="outline-button" disabled={listing.next_offset===null||listLoading} onClick={()=>setOffset(listing.next_offset!)}>Next</button></div>}</div><div className={styles.prompt}><h2>Start from a prompt</h2><p>What experience made this course the right next step for you?</p><button className="primary-button" disabled={blocked} onClick={()=>{if(canSwitch())fresh()}}>Create a draft <Plus size={16}/></button></div></section>}
+    <section hidden={library} className={styles.document} aria-label={t("文稿编辑")} aria-busy={loading || mutating}>
       <div className={styles.documentHeader}>
         <div className={styles.documentIdentity}>
           {draft ? <h2>{draft.title} · v{draft.version}</h2> : <label className={styles.field}>{t("文稿标题")}<input

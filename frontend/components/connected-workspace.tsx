@@ -342,7 +342,8 @@ export function Scholarships({workspace: w}: {workspace: Workspace}) {
   return <div className="page-content"><Heading title={t("奖学金")} description={t("展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。")}/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow"><AcademicName value={s.app.draft.target.institution}/></span><h2><AcademicName value={s.name}/></h2><p>{catalogueText(s.note)}</p><p>{requirementEvidence[s.evidence_state] || s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">{t("来源信息")} <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">{t("已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。")}</p>}</div>
 }
 
-export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved}: {
+export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved, scholarships=false}: {
+  scholarships?:boolean
   workspace: Workspace
   openApplication: (applicationId: string) => void
   onExplore: () => void
@@ -371,7 +372,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
   const {data, error, loading, load} = useCatalogueRead(read, {
     refreshInterval: SOURCE_STATUS_REFRESH_MS, revisionKey: revisions,
   })
-  const items = data ?? []
+  const items = (data ?? []).filter(item=>!scholarships||item.application_kind==='scholarship')
   const [editing, setEditing] = useState<string | null>(null)
   const opener = useRef<{applicationId: string; button: HTMLButtonElement} | null>(null)
 
@@ -388,7 +389,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
     .sort((a, b) => (a.deadline ? Date.parse(a.deadline) : Infinity) - (b.deadline ? Date.parse(b.deadline) : Infinity))
   if (selectedItem) ordered.unshift(selectedItem)
   return <div className="page-content">
-    <Heading title={t("我的计划")} description={t("当前申请置顶，其余按截止时间排序。待确认日期排在最后。")} />
+    <Heading title={scholarships?'Scholarship tracker':'Application plan'} description={t("当前申请置顶，其余按截止时间排序。待确认日期排在最后。")} />
     {error && <div className="connection-notice" role="alert">
       <p>{t("暂时无法读取最新计划。")}{items.length > 0 && t(" 下方仍显示上次读取的计划。")}</p>
       <button type="button" className="outline-button" onClick={() => void load()}>{t("重新读取计划")}</button>

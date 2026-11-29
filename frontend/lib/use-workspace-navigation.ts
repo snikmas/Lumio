@@ -3,7 +3,7 @@
 import {localizedLabels} from './language'
 import {useCallback, useEffect, useRef, useState, type FocusEvent} from 'react'
 
-export type WorkspacePage = '首页' | '探索' | '收藏' | '申请' | '我的资料' | '文档' | '写作' | '指南' | '设置'
+export type WorkspacePage = '首页' | '探索' | '收藏' | '申请' | '我的资料' | '文档' | '写作' | '指南' | '设置' | '审阅'
 export type ApplicationTab = 'records' | 'plan'
 export type OpenApplication = (tab: ApplicationTab, applicationId?: string) => void
 
@@ -31,7 +31,7 @@ function textEditor(control: HTMLElement): control is HTMLInputElement | HTMLTex
 
 const pagePaths: Record<WorkspacePage, string> = {
   '首页': '', '探索': 'explore', '收藏': 'saved', '申请': 'applications', '我的资料': 'profile',
-  '文档': 'documents', '写作': 'writing', '指南': 'guide', '设置': 'settings',
+  '文档': 'documents', '写作': 'writing', '审阅':'review', '指南': 'guide', '设置': 'settings',
 }
 type Location = {page: WorkspacePage; tab: ApplicationTab; record: string | null; focus?: ApplicationFocus}
 const home: Location = {page: '首页', tab: 'records', record: null}

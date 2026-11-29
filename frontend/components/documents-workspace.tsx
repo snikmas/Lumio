@@ -134,7 +134,7 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
     entry.entry_type !== 'draft' && entry.document_id === selection.file.document_id,
   )
 
-  return <div className="page-content">
+  return <div className={`page-content ${styles.workspace}`}>
     <header className={`page-heading ${styles.heading}`}>
       <div><h1>{t("文档库")}</h1><p>{t("上传的原件、写作文稿和已保存的导出文件都在这里。")}</p></div>
       <button className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
@@ -146,10 +146,11 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
         <p>{t("选择已有文件，或上传新原件后确认关联。保存文件不会自动关联申请。")}</p></div>
       <button type="button" className="outline-button" onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>{t("取消关联目标")}</button>
     </section>}
-    {uploadOpen && <UploadForm workspace={w} onStored={file => {
+    <aside className={styles.sourceSidebar}><section><h2>Documents</h2><p>Upload once and choose which applications use each file.</p><button className="outline-button" disabled={uploadOpen && blocked} onClick={()=>setUploadOpen(open=>!open)} aria-expanded={uploadOpen} aria-controls="document-upload">Upload a document</button>    {uploadOpen && <UploadForm workspace={w} onStored={file => {
       refreshLibrary()
       if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
     }}/>}
+</section><section><h2>Your facts stay yours</h2><p>Files are stored locally. Linking a file does not verify its contents or silently change confirmed profile facts.</p><p>Automatic fact extraction and suggestions are not connected in this workspace.</p></section></aside>
     <div className="document-toolbar">
       <label className="search-box">
         <Search size={17} aria-hidden="true"/>

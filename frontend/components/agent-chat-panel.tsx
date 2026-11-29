@@ -269,9 +269,9 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
 
       <header className={`assistant-header ${styles.header}`}>
         <div className={`assistant-identity ${styles.identity}`}>
-          <CompanionArt avatar={avatar} className="assistant-avatar"/>
+          <img src={`/pen/${({'girl-02':'T8LLRT','girl-01':'qchzP','boy-01':'fTMJe','boy-02':'g3OgX'} as const)[avatar]}.png`} alt="" width="28" height="28" className="assistant-avatar"/>
           <div className={styles.identityCopy}>
-            <strong>{t(ASSISTANT_NAME)}</strong>
+            <strong>Scout</strong>
             {(targetLabel || w.chat) && <div className={`assistant-target ${styles.target}`}>
               {targetLabel && <span><strong className={selected ? 'assistant-selected-application' : undefined} title={targetLabel}>
                 {targetLabel}

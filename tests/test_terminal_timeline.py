@@ -181,7 +181,7 @@ def test_deepseek_usage_on_length_failure_and_reset_before_next_failure(tmp_path
     assert "private truncated response" not in json.dumps(events)
 
 
-def native_terminal(fake_cli, tmp_path, monkeypatch, *, tool_ok=True):
+def native_terminal(fake_cli, tmp_path, monkeypatch, *, tool_ok=True, tool_commentary=""):
     settings, _, _ = fake_cli
     fixture_prefs()
     term = terminal()
@@ -194,7 +194,7 @@ def native_terminal(fake_cli, tmp_path, monkeypatch, *, tool_ok=True):
         after_tool = kwargs["payload"]["messages"][-1]["role"] == "tool"
         native_calls.append(after_tool)
         decision = {
-            "message": "**Synthetic answer**" if after_tool else "",
+            "message": "**Synthetic answer**" if after_tool else tool_commentary,
             "tool_call": None if after_tool else {"name": "lookup", "arguments_json": "{}"},
             "conversation_title": None,
         }
@@ -552,3 +552,70 @@ def test_retained_groups_without_messages_follow_older_checkpoint_history(capsys
     output = capsys.readouterr().out
     assert output.index("Old conversation before recovery") < output.index("<request-status>")
     assert output.count("Old conversation before recovery") == 1
+
+
+@pytest.mark.parametrize("stream", ["content", "diagnostic", "events"])
+def test_completion_usage_after_wait_survives_other_output_bounds(fake_cli, stream):
+    from study_abroad.infrastructure.providers import codex_subscription as native
+
+    settings, _, _ = fake_cli
+    usage = {"input_tokens": 12, "cached_input_tokens": 8, "output_tokens": 0}
+    limit = {
+        "content": native.MAX_OUTPUT_BYTES,
+        "diagnostic": native.MAX_DIAGNOSTIC_BYTES,
+        "events": native.MAX_EVENT_BYTES,
+    }[stream]
+    settings["after_wait"] = {"events": native_frame(usage), stream: b"x" * (limit + 1)}
+    events = []
+    with observe_activity(events.append), pytest.raises(ProviderError) as failure:
+        complete()
+    assert failure.value.code == (
+        "invalid_provider_output" if stream == "content" else "provider_failure"
+    )
+    assert events[-1]["phase"] == "error"
+    assert events[-1]["usage"] == ({} if stream == "events" else usage)
+
+
+def test_rejected_send_follows_existing_shared_transcript(capsys):
+    PreferenceStore().save(Preferences())
+    term = terminal("0")
+    runtime = term.ensure_chat()
+    runtime.consent(term.identifier, granted=True)
+    runtime.send(term.identifier, "Earlier shared-client message")
+    before = runtime.view(term.identifier)["messages"]
+    runtime.consent(term.identifier, granted=False)
+    term.handle("Retained unsent draft")
+    assert term.draft == "Retained unsent draft"
+    assert runtime.view(term.identifier)["messages"] == before
+    assert summaries(term)[-1]["status"] == "rejected"
+    capsys.readouterr()
+    term.handle("/history")
+    history = capsys.readouterr().out
+    assert history.index("Earlier shared-client message") < history.index("<request-status>")
+    assert history.index("Synthetic reply") < history.index("<request-status>")
+
+
+def test_history_omits_unpublished_tool_decision_prose(fake_cli, tmp_path, monkeypatch, capsys):
+    commentary = "I will look up the programme now."
+    term, _ = native_terminal(fake_cli, tmp_path, monkeypatch, tool_commentary=commentary)
+    capsys.readouterr()
+    term.handle("Synthetic lookup")
+    live = capsys.readouterr().out
+    assert commentary not in live
+    assert any(
+        message["data"]["content"] == commentary
+        for message in term.runtime.view(term.identifier)["messages"]
+    )
+    term.handle("/history")
+    history = capsys.readouterr().out
+    assert commentary not in history
+    assert history.count("Synthetic answer") == 1
+    assert (
+        history.index("<tool-call>")
+        < history.index("<tool-message>")
+        < history.index("<ai-message>")
+    )
+
+    term.resume(term.identifier)
+    resumed = capsys.readouterr().out
+    assert commentary not in resumed and "Synthetic answer" in resumed

@@ -154,11 +154,24 @@ def show_timeline_event(event, *, content=None):
             show_event("tool-message", " · ".join(parts), elapsed=elapsed)
 
 
+def visible_messages(view):
+    """Match published chat replies; tool decisions remain available in /tools."""
+    return [
+        message
+        for message in view["messages"]
+        if message["type"] in {"human", "ai"}
+        and message["data"]["content"]
+        and not message["data"].get("tool_calls")
+    ]
+
+
+def last_visible_message_id(view):
+    return next((message["data"].get("id") for message in reversed(visible_messages(view))), None)
+
+
 def show_history(view, events, display):
     """Replay retained groups once; hydrate message references from checkpoints."""
-    messages = [
-        m for m in view["messages"] if m["type"] in {"human", "ai"} and m["data"]["content"]
-    ]
+    messages = visible_messages(view)
     positions = {m["data"].get("id"): i for i, m in enumerate(messages) if m["data"].get("id")}
     groups = {}
     legacy = []

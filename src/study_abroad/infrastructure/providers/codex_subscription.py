@@ -365,6 +365,16 @@ class CodexSubscriptionClient:
                 return returncode, captured_diagnostics()
             except BaseException:
                 _terminate(process)
+                if reader:
+                    # The child is reaped: preserve already-reported usage even
+                    # when another output stream failed its bound. Never parse
+                    # an oversized event stream or replace the original failure.
+                    try:
+                        if os.fstat(events.fileno()).st_size <= event_limit:
+                            reader.drain(events)
+                            reader.finish()
+                    except Exception:
+                        pass
                 raise
             finally:
                 if reader:

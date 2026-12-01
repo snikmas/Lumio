@@ -22,7 +22,13 @@ from study_abroad.clients.terminal.preferences import PreferenceStore, hosts
 from study_abroad.clients.terminal.preparation_controls import run_preparation_control
 from study_abroad.clients.terminal.preparation_tasks import run_task_control
 from study_abroad.clients.terminal.rendering import show_message
-from study_abroad.clients.terminal.timeline import TurnTimeline, show_history, show_timeline_event
+from study_abroad.clients.terminal.timeline import (
+    TurnTimeline,
+    last_visible_message_id,
+    show_history,
+    show_timeline_event,
+    visible_messages,
+)
 from study_abroad.infrastructure.local_activity import observe_activity, safe_text
 from study_abroad.infrastructure.persistence.sessions import SessionStore
 from study_abroad.infrastructure.private_files import private_directory
@@ -476,9 +482,7 @@ class Terminal:
             return False
         width = max(20, shutil.get_terminal_size((80, 24)).columns - 1)
         print(clipped(f"Resumed [{argument[:8]}]: {view['title']}", width))
-        conversation = [
-            m for m in view["messages"] if m["type"] in {"human", "ai"} and m["data"]["content"]
-        ]
+        conversation = visible_messages(view)
         for message in conversation[-2:]:
             show_message(message["type"], message["data"]["content"])
         self.chat_header()
@@ -527,14 +531,7 @@ class Terminal:
 
     def dispatch(self, action, before, *, message=None, message_id=None, scope="turn"):
         """Scope timing/usage to this invocation, not the saved session lifetime."""
-        after_message_id = next(
-            (
-                m["data"].get("id")
-                for m in reversed(before["messages"])
-                if m["type"] in {"human", "ai"} and m["data"]["content"]
-            ),
-            None,
-        )
+        after_message_id = last_visible_message_id(before)
         timeline = TurnTimeline(
             self.publish_event,
             route=self.model_label(),
@@ -807,7 +804,12 @@ class Terminal:
         if rt.route != "fixture" and not view["cloud_consent"]:
             self.approve()
             print("Not sent; draft retained. Use /send-draft or type your message to send.")
-            timeline = TurnTimeline(self.publish_event, route=self.model_label(), scope="send")
+            timeline = TurnTimeline(
+                self.publish_event,
+                route=self.model_label(),
+                scope="send",
+                after_message_id=last_visible_message_id(view),
+            )
             timeline.finish("rejected")
             return False
         return True

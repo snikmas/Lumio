@@ -102,10 +102,26 @@ absolute directories for an isolated run. Malformed preferences are retained;
 ``/workspace`` can reconnect temporarily and ``/settings reset`` explicitly saves
 the displayed replacement preferences.
 
-``/history`` shows the transcript; ``/tools`` inspects bounded, credential-redacted
-tool arguments and results. Activity is shown as short human-readable real events,
-not JSON envelopes. ``/activity`` inspects retained events (latest 200 per chat);
-``/activity off`` hides live display. Display settings also offer thinking:
+Each send has a chronological timeline: ``<human-message>``, real model/tool
+events, a Markdown-readable ``<ai-message>``, and ``<turn-status>`` with elapsed
+seconds and reported token counters. Times restart for each request. ``/continue``
+shows a separate recovery request, without inventing another human message.
+Rejected sends, failures, interruptions and pending checkpoints are distinguished.
+Synchronous preparation commands report request completion, not workflow success.
+
+Input includes cached input; cached tokens are a subset, never added twice.
+Missing counters say ``not reported``; explicit zero remains zero. Partial coverage
+shows how many model calls supplied that counter, including calls inside tools.
+Codex counters come only from recognized native completion usage events.
+DeepSeek reports normalized input/output/cache counters; a separate reasoning
+counter is not established for that route and is not inferred. No costs are shown.
+
+``/history`` shows messages and retained timeline groups; old messages keep their
+untimed format. ``/tools`` inspects bounded, credential-redacted tool arguments and
+results, which are not dumped into the timeline. ``/activity`` inspects retained
+events (latest 200 per chat); ``/activity off`` hides intermediate live events,
+not messages or the request summary. Menus and inspection never rerun work.
+Display settings also offer thinking:
 ``/thinking on`` opts in for this terminal's future calls: Codex's recognized
 provider reasoning summaries, or DeepSeek's provider-returned reasoning (not
 necessarily a summary). ``/thinking`` inspects only that local history;

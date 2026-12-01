@@ -271,6 +271,9 @@ class CodexSubscriptionClient:
         if model not in SUBSCRIPTION_MODELS.values():
             raise ValueError("Unsupported subscription model; select Luna or GPT-6.1 Sol.")
         self.model = model
+        self.last_usage = None
+
+    usage_format = "codex"
 
     @property
     def route(self):
@@ -288,7 +291,7 @@ class CodexSubscriptionClient:
         with tempfile.TemporaryFile() as diagnostic, tempfile.TemporaryFile() as events:
             event_limit = MAX_EVENT_BYTES if output_path is not None else MAX_DIAGNOSTIC_BYTES
             summary = SummaryObserver(self.route, "Provider reasoning summary")
-            reader = JsonlSummaryReader(summary) if output_path and summary.enabled else None
+            reader = JsonlSummaryReader(summary) if output_path is not None else None
 
             def check_limits():
                 if os.fstat(diagnostic.fileno()).st_size > MAX_DIAGNOSTIC_BYTES:
@@ -358,13 +361,16 @@ class CodexSubscriptionClient:
                 check_limits()
                 if reader:
                     reader.drain(events)
+                    reader.finish()
                 return returncode, captured_diagnostics()
             except BaseException:
                 _terminate(process)
                 raise
             finally:
                 if reader:
-                    summary.finish()
+                    self.last_usage = reader.usage
+                    if summary.enabled:
+                        summary.finish()
 
     @traced("codex.complete", "llm", provider="openai", model=lambda client: client.model)
     def complete(
@@ -384,6 +390,7 @@ class CodexSubscriptionClient:
         The CLI constrains generation with the schema. This adapter verifies a JSON
         object only; callers must validate its domain fields with their own models.
         """
+        self.last_usage = None
         try:
             return self._complete(
                 system_prompt=system_prompt, payload=payload, schema=schema, web_search=web_search

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "study-abroad-cn"
 version = "0.1.0"
-description = "A local study-abroad application agent for Chinese applicants."
+description = "A local study-abroad application agent for international applicants."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.14,<2",

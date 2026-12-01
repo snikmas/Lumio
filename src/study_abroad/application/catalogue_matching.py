@@ -10,6 +10,7 @@ from study_abroad.domain.profile import MONTH_NAMES
 # These cover the indexed destinations and legacy labels accepted by Profile.
 # Keep the browser's catalogue.ts terms and directional subject families aligned.
 COUNTRIES = {
+    "cn": ("China", "中国", "Mainland China", "中国大陆", "PRC"),
     "gb": ("United Kingdom", "英国", "UK", "Great Britain"),
     "ie": ("Ireland", "爱尔兰"),
     "nl": ("Netherlands", "荷兰"),

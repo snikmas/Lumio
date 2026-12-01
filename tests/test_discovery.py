@@ -58,7 +58,7 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
         assert len(data["entries"]) == 25
         assert data["total_count"] >= 56
         assert data["next_offset"] == 25
-        assert "50 universities" in data["coverage"]
+        assert "Chinese 985/211 institution identities" in data["coverage"]
         assert not data["preparation"]["available"]
         assert data["preparation"]["mode"] == "fixture"
         programme = c.get(f"/api/catalogue/{PROGRAMME_ID}").json()["data"]
@@ -92,7 +92,7 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
             >= 1
         )
         universities = c.get("/api/catalogue/universities").json()["data"]
-        assert len(universities) == len({row["university_id"] for row in universities}) == 50
+        assert len(universities) == len({row["university_id"] for row in universities}) == 165
         manchester = next(row for row in universities if row["university_id"] == str(UNIVERSITY_ID))
         assert manchester["name"] == "The University of Manchester"
         assert manchester["name_zh"] == "曼彻斯特大学"

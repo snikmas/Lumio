@@ -142,7 +142,12 @@ class DiscoveryService:
         return matches
 
     def universities(self):
-        results = {}
+        results = {
+            profile.university_id: {
+                **profile.model_dump(mode="json"), "programme_ids": [], "award_ids": [],
+            }
+            for profile in self.university_profiles.values()
+        }
         for item in self.catalogue.values():
             if item.kind != "programme" or item.university_id is None:
                 continue
@@ -171,7 +176,9 @@ class DiscoveryService:
             record["programme_count"] = len(record["programme_ids"])
             record["award_count"] = len(record["award_ids"])
             record["funding_coverage"] = (
-                "indexed_awards" if record["award_ids"] else "directory_only"
+                "indexed_awards" if record["award_ids"] else (
+                    "directory_only" if record.get("funding_directory_url") else "unassessed"
+                )
             )
         return list(results.values())
 

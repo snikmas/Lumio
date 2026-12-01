@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useState, type KeyboardEvent} from 'react'
+import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
 import {ArrowRight, FileText} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
@@ -73,6 +73,8 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
 }) {
   const [selected,setSelected]=useState<ChapterId|null>(null)
   const [remembered,setRemembered]=useState<ChapterId|null>(null)
+  const headingRef=useRef<HTMLHeadingElement>(null)
+  const focusHeadingOnChange=useRef(false)
   const [,updateExplore]=useCatalogueViewState('explore')
   useEffect(()=>{
     try {
@@ -82,7 +84,14 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       setSelected(id)
     } catch {}
   },[])
-  function select(id:ChapterId|null) {
+  useEffect(()=>{
+    if(!focusHeadingOnChange.current)return
+    focusHeadingOnChange.current=false
+    headingRef.current?.focus({preventScroll:true})
+    headingRef.current?.scrollIntoView({behavior:'auto',block:'start'})
+  },[selected])
+  function select(id:ChapterId|null,moveToHeading=false) {
+    focusHeadingOnChange.current=moveToHeading
     setSelected(id)
     if(id) {
       setRemembered(id)
@@ -118,21 +127,21 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       {chapters.map((item,index)=><button key={item.id} id={`guide-tab-${item.id}`} role="tab" aria-selected={selected===item.id} aria-controls="guide-content" tabIndex={selected===item.id?0:-1} onClick={()=>select(item.id)} onKeyDown={event=>tabKey(event,index+1)}><FileText size={13} aria-hidden="true"/>{item.title}</button>)}
     </nav>
     <div id="guide-content" role="tabpanel" aria-labelledby={`guide-tab-${selected??'all'}`}>
-      {!chapter?<><header className={styles.indexHeading}><h1>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
-        <div className={styles.chapters}>{chapters.map((item,index)=><button key={item.id} onClick={()=>select(item.id)}>
+      {!chapter?<><header className={styles.indexHeading}><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
+        <div className={styles.chapters}>{chapters.map((item,index)=><button key={item.id} onClick={()=>select(item.id,true)}>
           <img src={`/pen/guide-${item.art}.svg`} width="150" height="84" alt=""/>
           <div><div className={styles.metadata}><span>{String(index+1).padStart(2,'0')}</span><span>{item.category}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{remembered===item.id?'Open chapter again':'Start chapter'}</small></div>
         </button>)}</div>
       </>:<>
-        <p className={styles.breadcrumb}><button onClick={()=>select(null)}>Guide</button><span>›</span>Chapter {chapterIndex+1}<span>›</span>{chapter.title}</p>
+        <p className={styles.breadcrumb}><button onClick={()=>select(null,true)}>Guide</button><span>›</span>Chapter {chapterIndex+1}<span>›</span>{chapter.title}</p>
         <div className={styles.articleLayout}>
-          <article className={styles.article}><header><h1>{chapter.article}</h1><p>{chapter.description}</p></header>
+          <article className={styles.article}><header><h1 ref={headingRef} tabIndex={-1}>{chapter.article}</h1><p>{chapter.description}</p></header>
             {chapter.sections.map((section,index)=><section key={section.title} id={`guide-${chapter.id}-${index}`} tabIndex={-1}><h2>{section.title}</h2><p>{section.text}</p></section>)}
             <button className="outline-button" onClick={()=>openAction(chapter.id)}>{actionLabel}<ArrowRight size={14} aria-hidden="true"/></button>
           </article>
           <aside className={styles.contents} aria-label="On this page"><h2>On this page</h2>{chapter.sections.map((section,index)=><a key={section.title} href={`#guide-${chapter.id}-${index}`} onClick={event=>{event.preventDefault();const target=document.getElementById(`guide-${chapter.id}-${index}`);target?.scrollIntoView({behavior:'auto',block:'start'});target?.focus({preventScroll:true})}}>{section.title}</a>)}</aside>
         </div>
-        <nav className={styles.nextChapter} aria-label="Chapter navigation"><span>Chapter {chapterIndex+1} of {chapters.length}</span>{chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id)}>Previous: {chapters[chapterIndex-1].title}</button>}{chapterIndex<chapters.length-1?<button onClick={()=>select(chapters[chapterIndex+1].id)}>Next: {chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>:<button onClick={()=>select(null)}>All chapters</button>}</nav>
+        <nav className={styles.nextChapter} aria-label="Chapter navigation"><span>Chapter {chapterIndex+1} of {chapters.length}</span>{chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id,true)}>Previous: {chapters[chapterIndex-1].title}</button>}{chapterIndex<chapters.length-1?<button onClick={()=>select(chapters[chapterIndex+1].id,true)}>Next: {chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>:<button onClick={()=>select(null,true)}>All chapters</button>}</nav>
       </>}
     </div>
   </div>

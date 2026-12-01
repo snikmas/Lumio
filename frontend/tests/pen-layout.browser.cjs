@@ -219,9 +219,44 @@ test('Review and Guide retain source composition without invented assessments or
   assert.ok(c.x>=a.x+a.width+23)
   await contents.getByRole('link',{name:'Separate the deadlines',exact:true}).click()
   assert.equal(await page.locator('#guide-programme-2').evaluate(node=>node===document.activeElement),true)
-  await page.getByRole('tab',{name:'Choosing programmes',exact:true}).focus()
-  await page.keyboard.press('ArrowRight')
-  assert.equal(await page.getByRole('tab',{name:'Writing statements',exact:true}).getAttribute('aria-selected'),'true')
   await page.setViewportSize({width:390,height:844})
+  await page.getByRole('tab',{name:'All chapters',exact:true}).click()
+  const headingInView = async name => {
+    await page.getByRole('heading',{name,exact:true,level:1}).waitFor()
+    await page.waitForFunction(title => {
+      const heading=document.activeElement
+      if(!(heading instanceof HTMLHeadingElement)||heading.textContent!==title)return false
+      const box=heading.getBoundingClientRect()
+      return box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth
+    },name)
+  }
+  await page.getByRole('button',{name:/Before you start/}).click()
+  await headingInView('Build your application on confirmed facts')
+  const footer=page.getByRole('navigation',{name:'Chapter navigation',exact:true})
+  const next=footer.getByRole('button',{name:'Next: Choosing programmes',exact:true})
+  await next.scrollIntoViewIfNeeded()
+  assert.ok((await article.getByRole('heading',{level:1}).boundingBox()).y<0)
+  await next.focus()
+  await next.press('Enter')
+  await headingInView('Read requirements without filling the gaps yourself')
+  const previous=footer.getByRole('button',{name:'Previous: Before you start',exact:true})
+  await previous.scrollIntoViewIfNeeded()
+  assert.ok((await article.getByRole('heading',{level:1}).boundingBox()).y<0)
+  await previous.focus()
+  await previous.press('Enter')
+  await headingInView('Build your application on confirmed facts')
+  await page.getByRole('tab',{name:'Before you start',exact:true}).focus()
+  for(const [key,title] of [['ArrowRight','Choosing programmes'],['ArrowLeft','Before you start'],['End','After you apply'],['Home','All chapters'],['End','After you apply']]){
+    await page.keyboard.press(key)
+    await settle(page)
+    const tab=page.getByRole('tab',{name:title,exact:true})
+    assert.equal(await tab.getAttribute('aria-selected'),'true')
+    assert.equal(await tab.evaluate(node=>node===document.activeElement),true)
+  }
+  const allChapters=footer.getByRole('button',{name:'All chapters',exact:true})
+  await allChapters.scrollIntoViewIfNeeded()
+  await allChapters.focus()
+  await allChapters.press('Enter')
+  await headingInView('The application guide')
   await noOverflow(page)
 }))

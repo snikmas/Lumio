@@ -199,9 +199,8 @@ def test_fixture_tool_loop_activity_and_inspection_survive_restart(capsys):
     assert any(m["type"] == "tool" for m in view["messages"])
     assert view["workflow_summary"]["phase"] == "preview_ready"
     output = capsys.readouterr().out
-    assert "Thinking…" in output
-    assert "Inspecting programme requirements…" in output
-    assert "Finished: Inspecting programme requirements" in output
+    assert "<model-status>" in output and "<tool-call> inspect_programme" in output
+    assert "<tool-message> inspect_programme · completed" in output
     assert "Tool:" in output and "args:" in output and URL in output
     assert "Result:" in output and "source_mode" in output
     restored = terminal("2", "1", "/activity", "/tools", "/quit")
@@ -259,19 +258,19 @@ def test_live_activity_is_flushed_before_blocking_model_and_tool_finish():
         pending = pool.submit(send)
         try:
             assert model_entered.wait(3)
-            assert "Thinking…" in stream.getvalue()
+            assert "<model-status>" in stream.getvalue()
             assert not pending.done()
             model_finish.set()
             assert tool_entered.wait(3)
             output = stream.getvalue()
-            assert "Lookup…" in output and "synthetic public source" not in output
-            assert "Finished: Lookup" not in output
+            assert "<tool-call> lookup" in output and "synthetic public source" not in output
+            assert "<tool-message>" not in output
         finally:
             model_finish.set()
             tool_finish.set()
         view = pending.result(timeout=3)
     assert view["messages"][-1]["data"]["content"] == "Finished synthetic lookup"
-    assert "Finished: Lookup" in stream.getvalue()
+    assert "<tool-message> lookup · completed" in stream.getvalue()
     assert "synthetic result" not in stream.getvalue()  # Details belong in /tools.
 
 
@@ -472,7 +471,7 @@ def test_reasoning_history_is_local_opt_in_and_not_future_model_input(capsys):
     assert all("LOCAL-ONLY-SUMMARY" in e["text"] for e in summaries)
     assert "synthetic-secret" not in json.dumps(events)
     assert "LOCAL-ONLY-SUMMARY" not in json.dumps(term.runtime.view(term.identifier)["messages"])
-    assert "Synthetic public summary: LOCAL-ONLY-SUMMARY" in capsys.readouterr().out
+    assert "LOCAL-ONLY-SUMMARY" in capsys.readouterr().out
     restored = terminal()
     restored.handle(f"/resume {term.identifier}")
     assert not restored.thinking
@@ -525,7 +524,8 @@ def test_new_menu_collects_consent_before_composer_and_first_hi_needs_no_prompt(
     assert view["cloud_consent"] and term.draft is None
     output = capsys.readouterr().out
     assert output.count("Allow AI for this chat?") == 1
-    assert "You: hi" in output and "Assistant:\nSynthetic reply" in output
+    assert "<human-message>" in output and "<ai-message>" in output
+    assert "hi" in output and "Synthetic reply" in output
     assert "Type yes" not in output and SOL not in output
 
 
@@ -591,7 +591,7 @@ def test_short_help_all_commands_and_readable_sanitized_activity(capsys):
             }
         )
     output = stream.getvalue()
-    assert "Checking saved applications…" in output and "Public summary" in output
+    assert "list_applications" in output and "Public summary" in output
     assert "\x1b" not in output and "password=private" not in output
     assert '"kind"' not in output and SOL not in output
 

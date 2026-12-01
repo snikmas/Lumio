@@ -16,6 +16,7 @@ from langsmith import Client
 from urllib3.util.retry import Retry
 
 from study_abroad.infrastructure.local_activity import bounded, emit, observer
+from study_abroad.infrastructure.provider_usage import validated_usage
 from study_abroad.infrastructure.trace_content import redact
 from study_abroad.infrastructure.tracing_check import _failure, verify_trace
 
@@ -26,6 +27,7 @@ ENDPOINTS = {
 _active = ContextVar("study_abroad_trace", default=None)
 _parent = ContextVar("study_abroad_trace_parent", default=None)
 _export_error = ContextVar("study_abroad_trace_export_error", default=None)
+_local_parent = ContextVar("study_abroad_local_span", default=None)
 logger = logging.getLogger(__name__)
 ERROR_CODES = frozenset(
     {
@@ -93,6 +95,7 @@ class Step:
     inputs: dict = field(default_factory=dict)
 
     local_result: dict | None = None
+    local_usage: dict | None = None
 
     def input(self, value):
         if self.capture_content:
@@ -134,18 +137,22 @@ class Step:
             code if isinstance(code, str) and code in ERROR_CODES else "operation_failed"
         )
 
-    def usage(self, usage):
-        names = ("input", "output", "cacheRead", "cacheWrite")
-        if not isinstance(usage, dict) or any(
-            type(usage.get(key)) is not int or usage[key] < 0 for key in names
-        ):
+    def usage(self, usage, *, format="omp"):
+        counters = validated_usage(usage, format=format)
+        self.local_usage = counters
+        # Preserve the remote metadata contract without exporting raw payloads.
+        if "input_tokens" not in counters or "output_tokens" not in counters:
             return
-        incoming = usage["input"] + usage["cacheRead"] + usage["cacheWrite"]
+        incoming, output = counters["input_tokens"], counters["output_tokens"]
         self.metadata["usage_metadata"] = {
             "input_tokens": incoming,
-            "output_tokens": usage["output"],
-            "total_tokens": incoming + usage["output"],
-            "input_token_details": {"cache_read": usage["cacheRead"]},
+            "output_tokens": output,
+            "total_tokens": incoming + output,
+            **(
+                {"input_token_details": {"cache_read": counters["cached_input_tokens"]}}
+                if "cached_input_tokens" in counters
+                else {}
+            ),
         }
 
 
@@ -311,35 +318,58 @@ def trace_step(name: str, run_type="chain", *, provider=None, model=None, inputs
     """Observe lifecycle locally without enabling content export or remote tracing."""
     kind = "model" if run_type == "llm" else run_type
     interested = observer.get() is not None and kind in {"model", "tool"}
-    event = {"kind": kind, "name": name, "provider": provider, "model": model}
-    if interested:
-        emit({**event, "phase": "start", **({"args": inputs or {}} if kind == "tool" else {})})
+    parent = _local_parent.get()
+    span = {"id": str(uuid4()), "models": 0}
+    if interested and kind == "model" and parent is not None:
+        parent["models"] += 1
+    event = {
+        "kind": kind,
+        "name": name,
+        "provider": provider,
+        "model": model,
+        "span": span["id"],
+        "parent": parent["id"] if parent else None,
+    }
+    started = time.monotonic()
+    token = _local_parent.set(span) if interested else None
+    step = None
     try:
+        if interested:
+            emit({**event, "phase": "start"})
         with _recorded_step(name, run_type, provider=provider, model=model, inputs=inputs) as step:
             yield step
     except BaseException as error:
         if interested:
+            code = getattr(error, "code", None)
             emit(
                 {
                     **event,
                     "phase": "error",
-                    "code": (
-                        getattr(error, "code", None)
-                        if getattr(error, "code", None) in ERROR_CODES
-                        else "operation_failed"
-                    ),
+                    "code": code if code in ERROR_CODES else "operation_failed",
+                    "duration": max(0, time.monotonic() - started),
+                    "leaf": kind == "model" and span["models"] == 0,
+                    "usage": step.local_usage if step else None,
                 }
             )
         raise
     else:
         if interested:
+            data = (step.local_result or {}).get("data") or {}
+            count = data.get("returned_count")
             emit(
                 {
                     **event,
                     "phase": "error" if step.failed else "finish",
-                    **({"result": step.local_result} if kind == "tool" else {}),
+                    "code": step.metadata.get("error_code"),
+                    "duration": max(0, time.monotonic() - started),
+                    "leaf": kind == "model" and span["models"] == 0,
+                    "usage": step.local_usage,
+                    **({"count": count} if type(count) is int and count >= 0 else {}),
                 }
             )
+    finally:
+        if token is not None:
+            _local_parent.reset(token)
 
 
 def traced(name: str, run_type="chain", *, provider=None, model=None):
@@ -371,7 +401,10 @@ def traced(name: str, run_type="chain", *, provider=None, model=None):
                     return result
                 finally:
                     if run_type == "llm" and args:
-                        step.usage(getattr(args[0], "last_usage", None))
+                        step.usage(
+                            getattr(args[0], "last_usage", None),
+                            format=getattr(args[0], "usage_format", "omp"),
+                        )
 
         return wrapped
 

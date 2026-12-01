@@ -10,6 +10,7 @@ from contextvars import ContextVar
 from itertools import islice
 from typing import BinaryIO
 
+from study_abroad.infrastructure.provider_usage import validated_usage
 from study_abroad.infrastructure.trace_content import redact
 
 observer: ContextVar[Callable[..., None] | None] = ContextVar(
@@ -179,6 +180,8 @@ class JsonlSummaryReader:
         self.summary = summary
         self.offset = 0
         self.pending = b""
+        self.usage = None
+        self.completed = False
         self.skipping = False
 
     def drain(self, file: BinaryIO):
@@ -203,12 +206,27 @@ class JsonlSummaryReader:
                     else:
                         self.pending += part
 
+    def finish(self):
+        # The child has exited; a final bounded frame need not end in a newline.
+        if self.pending and not self.skipping:
+            self._line(self.pending)
+        self.pending = b""
+
     def _line(self, line: bytes):
         try:
             event = json.loads(line)
         except (ValueError, UnicodeError, RecursionError):
             return
-        if not isinstance(event, dict) or event.get("type") != "item.completed":
+        if not isinstance(event, dict):
+            return
+        if event.get("type") == "turn.completed":
+            # One bounded completion snapshot, independent of thinking opt-in.
+            # Repeated native completion frames must never add tokens twice.
+            if not self.completed:
+                self.completed = True
+                self.usage = validated_usage(event.get("usage"))
+            return
+        if event.get("type") != "item.completed" or not self.summary.enabled:
             return
         item = event.get("item")
         if isinstance(item, dict) and item.get("type") == "reasoning":

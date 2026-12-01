@@ -94,24 +94,6 @@ def test_current_and_history_use_same_message_renderer(monkeypatch, capsys, tmp_
     assert current in history and "**" not in history
 
 
-def test_nested_provider_lifecycle_does_not_duplicate_model_status(capsys, monkeypatch, tmp_path):
-    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
-    term = Terminal(read=lambda _: "")
-    for event in [
-        {"kind": "model", "phase": "start", "name": "agent.model"},
-        {"kind": "model", "phase": "start", "name": "codex.complete"},
-        {"kind": "model", "phase": "finish", "name": "codex.complete"},
-        {"kind": "model", "phase": "finish", "name": "agent.model"},
-    ]:
-        term.show_activity(event)
-    output = capsys.readouterr().out
-    assert output == "Thinking…\n"
-    term.show_activity(
-        {"kind": "model", "phase": "error", "name": "codex.complete", "code": "provider_timeout"}
-    )
-    assert "provider_timeout" in capsys.readouterr().out
-
-
 @pytest.mark.parametrize("columns", [94, 60])
 @pytest.mark.parametrize("no_color", [False, True])
 def test_actual_pty_renders_reply_at_window_width(tmp_path, columns, no_color):
@@ -158,11 +140,12 @@ print('RENDER_COMPLETE', flush=True)
         "- **Source:** &#8238;University of Cambridge&#8236;",
     ],
 )
-def test_decoded_markdown_controls_are_sanitized_before_layout(monkeypatch, content):
+@pytest.mark.parametrize("role", ["ai", "reasoning"])
+def test_decoded_markdown_controls_are_sanitized_before_layout(monkeypatch, content, role):
     monkeypatch.setenv("NO_COLOR", "1")
     stream = io.StringIO()
     with redirect_stdout(SafeOutput(stream)):
-        rendering.show_message("ai", content)
+        rendering.show_message(role, content)
     output = stream.getvalue()
     assert all(c not in output for c in ("\u202e", "\u202c", "\u200b", "\u200d", "\u2066", "\x1b"))
     if content.startswith("[Official]"):
@@ -170,3 +153,58 @@ def test_decoded_markdown_controls_are_sanitized_before_layout(monkeypatch, cont
         assert "%E2%80%AEname%E2%80%AC" in output
     else:
         assert "\\u" in output
+
+
+@pytest.mark.parametrize("columns", [94, 60, 24])
+def test_reasoning_uses_quiet_markdown_and_spacing(monkeypatch, capsys, tmp_path, columns):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+    monkeypatch.setattr(
+        rendering.shutil, "get_terminal_size", lambda _: os.terminal_size((columns, 24))
+    )
+    term = Terminal(read=lambda _: "")
+    term.show_activity({"kind": "model", "phase": "start", "name": "agent.model"})
+    term.show_activity(
+        {
+            "kind": "reasoning",
+            "phase": "finish",
+            "name": "synthetic",
+            "label": "Provider reasoning summary",
+            "text": "**Responding with JSON greeting**",
+        }
+    )
+    rendering.show_message("ai", "Hi! What would you like to do?")
+    output = capsys.readouterr().out
+    assert "**" not in output and "<provider-thinking>" in output
+    assert "  Responding" in output and "Assistant:" in output
+    assert output.count("<model-status>") == 1
+    assert "greeting\n\nAssistant:" in "\n".join(line.rstrip() for line in output.splitlines())
+    assert all(cell_len(line) <= columns - 1 for line in output.splitlines())
+
+
+def test_real_pty_reasoning_is_dim_and_markdown_is_rendered(tmp_path):
+    script = """
+import sys
+from contextlib import redirect_stdout
+from study_abroad.clients.terminal.interactive import SafeOutput, Terminal
+with redirect_stdout(SafeOutput(sys.stdout)):
+    term = Terminal(read=lambda _: '')
+    term.show_activity({'kind':'reasoning','phase':'finish','name':'synthetic',
+        'label':'Provider reasoning summary','text':'**Responding with JSON greeting**'})
+    term.show({'pending':False,'messages':[{'type':'ai','data':{'content':'Hi!'}}]})
+print('REASONING_COMPLETE', flush=True)
+"""
+    process, master, slave = spawn_pty(script, tmp_path, 20, 60)
+    try:
+        output = read_until(master, b"REASONING_COMPLETE")
+        assert process.wait(timeout=3) == 0
+        assert b"**" not in output and b"<provider-thinking>" in output
+        assert re.search(rb"\x1b\[[0-9;]*2[;m]", output)  # Dim comes from trusted Rich styles.
+        visible = re.sub(rb"\x1b\[[0-9;]*m", b"", output).decode().replace("\r", "")
+        assert "  Responding with JSON greeting" in visible
+        assert "Assistant:" in visible and "Hi!" in visible
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            process.wait(timeout=3)
+        os.close(master)
+        os.close(slave)

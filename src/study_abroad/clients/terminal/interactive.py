@@ -22,6 +22,13 @@ from study_abroad.clients.terminal.preferences import PreferenceStore, hosts
 from study_abroad.clients.terminal.preparation_controls import run_preparation_control
 from study_abroad.clients.terminal.preparation_tasks import run_task_control
 from study_abroad.clients.terminal.rendering import show_message
+from study_abroad.clients.terminal.timeline import (
+    TurnTimeline,
+    last_visible_message_id,
+    show_history,
+    show_timeline_event,
+    visible_messages,
+)
 from study_abroad.infrastructure.local_activity import observe_activity, safe_text
 from study_abroad.infrastructure.persistence.sessions import SessionStore
 from study_abroad.infrastructure.private_files import private_directory
@@ -65,7 +72,7 @@ Routes and settings
   /workspace [PATH]       Show/change workspace; detach chat and approval
   /sources [HOST ...]     Show/change exact source allowlist for NEW chats
   /local-only             Revoke this chat's cloud-context consent
-  /activity [on|off]       Retained real model/tool lifecycle; toggle live display
+  /activity [on|off]       Inspect events; toggle intermediate live events only
   /thinking [on|off]      Opt-in provider summaries/reasoning; inspect local history
 Preparation (shared local controls, not another agent)
   /select APPLICATION_ID  Select a saved application
@@ -132,6 +139,7 @@ class Terminal:
         self.thinking = False  # Explicit per-terminal opt-in; never inferred from cloud consent.
         self.drafts = {}
         self.dispatches = {}
+        self.timeline = None
 
     @property
     def draft(self):
@@ -224,7 +232,7 @@ class Terminal:
             action = self.menu(
                 "Display",
                 [
-                    (f"Activity: {'On' if self.prefs.activity else 'Off'}", "activity"),
+                    (f"Intermediate events: {'On' if self.prefs.activity else 'Off'}", "activity"),
                     (f"Thinking: {'On' if self.thinking else 'Off'} (this terminal)", "thinking"),
                     ("Back", None),
                 ],
@@ -474,9 +482,7 @@ class Terminal:
             return False
         width = max(20, shutil.get_terminal_size((80, 24)).columns - 1)
         print(clipped(f"Resumed [{argument[:8]}]: {view['title']}", width))
-        conversation = [
-            m for m in view["messages"] if m["type"] in {"human", "ai"} and m["data"]["content"]
-        ]
+        conversation = visible_messages(view)
         for message in conversation[-2:]:
             show_message(message["type"], message["data"]["content"])
         self.chat_header()
@@ -485,47 +491,111 @@ class Terminal:
         return True
 
     def show(self, view, *, history=False):
-        # Identifiers and raw routes belong in explicit Advanced details only.
         if view["pending"]:
             print("Checkpoint pending. Use /continue or /stop; no automatic replay.")
+        if history and self.runtime is not None:
+            show_history(
+                view, ActivityHistory(self.runtime).read(view["session_id"]), self.display_event
+            )
+            return
         for message in view["messages"] if history else view["messages"][-1:]:
             if message["type"] in {"human", "ai"} and message["data"]["content"]:
                 show_message(message["type"], message["data"]["content"])
-        if history:
-            if self.runtime is not None:
-                for event in ActivityHistory(self.runtime).read(view["session_id"]):
-                    if event["kind"] != "reasoning" or self.thinking:
-                        self.show_activity(event)
 
     def activity(self, event):
-        try:
-            ActivityHistory(self.runtime).append(self.identifier, event)
-        except (OSError, sqlite3.Error, ValueError):
-            print("Activity storage unavailable; chat checkpoints remain authoritative.")
-        display = self.thinking if event["kind"] == "reasoning" else self.prefs.activity
+        if self.timeline is not None:
+            self.timeline.observe(event)
+        else:
+            self.publish_event(event)
+
+    def publish_event(self, event, *, content=None):
+        if self.runtime is not None and self.identifier:
+            try:
+                ActivityHistory(self.runtime).append(self.identifier, event)
+            except (OSError, sqlite3.Error, ValueError):
+                print("Activity storage unavailable; chat checkpoints remain authoritative.")
+        display = (
+            self.thinking
+            if event["kind"] == "reasoning"
+            else event["kind"] in {"turn", "message"} or self.prefs.activity
+        )
         if display:
-            self.show_activity(event)
+            self.display_event(event, content=content)
+
+    def display_event(self, event, *, content=None):
+        if event["kind"] != "reasoning" or self.thinking:
+            show_timeline_event(event, content=content)
 
     def show_activity(self, event):
-        kind, phase = event["kind"], event["phase"]
-        if kind == "reasoning":
-            print(f"{event.get('label', 'Provider thinking')}: {event.get('text', '')}")
-        elif phase == "error":
-            print(f"Failed: {event.get('code', 'operation failed')}. Use /tools for details.")
-        elif kind == "model":
-            # The provider span nests inside agent.model. Its second lifecycle
-            # is still retained in /activity, but doesn't duplicate chat status.
-            # The final reply itself completes the model call; no generic Done.
-            if event.get("name") == "agent.model" and phase == "start":
-                print("Thinking…")
-        elif kind == "tool":
-            name = str(event["name"]).replace("_", " ")
-            labels = {
-                "list applications": "Checking saved applications",
-                "inspect programme": "Inspecting programme requirements",
-            }
-            label = labels.get(name, name.capitalize())
-            print(f"{label}…" if phase == "start" else f"Finished: {label}")
+        show_timeline_event(event)
+
+    def dispatch(self, action, before, *, message=None, message_id=None, scope="turn"):
+        """Scope timing/usage to this invocation, not the saved session lifetime."""
+        after_message_id = last_visible_message_id(before)
+        timeline = TurnTimeline(
+            self.publish_event,
+            route=self.model_label(),
+            scope=scope,
+            after_message_id=after_message_id,
+        )
+        self.timeline = timeline
+        if message is not None:
+            timeline.message("human", message_id, message)
+        try:
+            with observe_activity(self.activity, summaries=self.thinking):
+                view = action()
+        except BaseException as error:
+            try:
+                current = self.runtime.view(self.identifier)
+            except (ChatError, ApplicationStorageError, OSError, sqlite3.Error, ValueError):
+                current = None
+            accepted = (
+                any(m["data"].get("id") == message_id for m in current["messages"])
+                if current is not None and message_id
+                else None
+            )
+            code = getattr(error, "code", None)
+            status = (
+                "interrupted"
+                if isinstance(error, KeyboardInterrupt)
+                else "stopped"
+                if code in {"stopped", "session_stopped", "cancelled"}
+                else "rejected"
+                if accepted is False or code == "no_pending_turn"
+                else "failed"
+            )
+            timeline.finish(status, pending=bool(current and current["pending"]))
+            raise
+        else:
+            if view is not None:
+                previous = {m["data"].get("id") for m in before["messages"]}
+                for item in view.get("messages", []):
+                    data = item["data"]
+                    if (
+                        item["type"] == "ai"
+                        and data.get("id") not in previous
+                        and not data.get("tool_calls")
+                    ):
+                        timeline.message("ai", data.get("id"), data["content"])
+                status = (
+                    "stopping"
+                    if view.get("status") == "stopping"
+                    else "stopped"
+                    if scope == "/stop"
+                    or view.get("status") == "stopped"
+                    or view.get("error_code") in {"stopped", "session_stopped", "cancelled"}
+                    else "pending"
+                    if view["pending"]
+                    else "completed"
+                )
+                timeline.finish(status, pending=bool(view["pending"]))
+                if view["pending"]:
+                    print("Checkpoint pending. Use /continue or /stop; no automatic replay.")
+            else:
+                timeline.finish("request finished")
+            return view
+        finally:
+            self.timeline = None
 
     def handle(self, text):
         command, _, argument = text.partition(" ")
@@ -605,16 +675,19 @@ class Terminal:
             rt = self.ensure_chat()
             if command == "/continue" and not self.approve():
                 return True
-            view = (
-                rt.stop(self.identifier)
-                if command == "/stop"
-                else (
-                    rt.continue_pending(self.identifier)
-                    if command == "/continue"
-                    else rt.select(self.identifier, argument)
+            if command == "/select":
+                rt.select(self.identifier, argument)
+            else:
+                before = rt.view(self.identifier)
+                self.dispatch(
+                    lambda: (
+                        rt.stop(self.identifier)
+                        if command == "/stop"
+                        else rt.continue_pending(self.identifier)
+                    ),
+                    before,
+                    scope=command,
                 )
-            )
-            self.show(view)
         elif command.startswith("/") and command != "/send-draft":
             from study_abroad.clients.terminal.preparation_controls import CONTROLS
             from study_abroad.clients.terminal.preparation_tasks import COMMANDS
@@ -657,24 +730,34 @@ class Terminal:
                 source_host=config["source_hosts"],
                 search_provider=config["search_provider"],
             )
-            if not run_task_control(command, argument, runtime=rt, session_id=self.identifier):
-                run_preparation_control(
-                    command, argument, args=args, runtime=rt, session_id=self.identifier
-                )
+
+            def control():
+                if not run_task_control(command, argument, runtime=rt, session_id=self.identifier):
+                    run_preparation_control(
+                        command, argument, args=args, runtime=rt, session_id=self.identifier
+                    )
+
+            if command in local:
+                control()
+            else:
+                self.dispatch(control, rt.view(self.identifier), scope=command)
         elif self.approve_message(command, text):
             rt = self.ensure_chat()
             message = self.draft
             before = rt.view(self.identifier)
             message_id = str(uuid4())
             self.dispatches[self.identifier] = (message, message_id)
-            if not self.interactive or command == "/send-draft":
-                print(f"You: {message}")
             try:
-                view = rt.send(
-                    self.identifier,
-                    message,
-                    reply_language="en",
-                    expected_context=before["context_revision"],
+                self.dispatch(
+                    lambda: rt.send(
+                        self.identifier,
+                        message,
+                        reply_language="en",
+                        expected_context=before["context_revision"],
+                        message_id=message_id,
+                    ),
+                    before,
+                    message=message,
                     message_id=message_id,
                 )
             except BaseException:
@@ -682,7 +765,6 @@ class Terminal:
                 raise
             self.draft = None
             self.dispatches.pop(self.identifier, None)
-            self.show(view)
         return True
 
     def reconcile_draft(self):
@@ -722,6 +804,13 @@ class Terminal:
         if rt.route != "fixture" and not view["cloud_consent"]:
             self.approve()
             print("Not sent; draft retained. Use /send-draft or type your message to send.")
+            timeline = TurnTimeline(
+                self.publish_event,
+                route=self.model_label(),
+                scope="send",
+                after_message_id=last_visible_message_id(view),
+            )
+            timeline.finish("rejected")
             return False
         return True
 

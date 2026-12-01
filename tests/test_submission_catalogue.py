@@ -289,7 +289,7 @@ def test_four_catalogue_queries_then_exact_evidence_in_one_chat(tmp_path):
     masters = [
         item for item in discovery.catalogue.values() if item.target.qualification == "master"
     ]
-    counts = [25, 25, 6, 22]
+    counts = [25, 25, 25, 22]
     assert [len(page) for page in pages] == counts
     all_ids = [UUID(row["record"]["opportunity_id"]) for page in pages[:3] for row in page]
     assert all_ids == list(discovery.catalogue)

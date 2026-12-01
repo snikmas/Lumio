@@ -12,14 +12,15 @@ const editor = page => page.getByRole('textbox', {name: '文稿内容', exact: t
 const button = (page, name) => page.getByRole('button', {name, exact: true})
 const heading = (page, name) => page.getByRole('heading', {name, exact: true})
 const editorText = page => editor(page).evaluate(node => node.innerText)
-const closeDrawer = page => button(page, '关闭写作面板').click()
 const openWriting = async page => {
   await button(page.getByRole('navigation', {name: '主导航'}), '写作').click()
-  await heading(page, '写作').waitFor()
+  await page.getByRole('navigation',{name:'Writing sections'}).waitFor()
+  await button(page.getByRole('navigation',{name:'Writing sections'}),'New draft').click()
 }
 
 async function run(fn) {
   const context = await browser.newContext({viewport: {width: 1440, height: 1000}})
+  await context.addInitScript(()=>localStorage.setItem('lumio-language','zh-CN'))
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
   try {
@@ -57,7 +58,7 @@ async function create(page, title, text) {
 }
 
 async function openChecks(page) {
-  await button(page, '本地检查').click()
+  await page.getByRole('tab',{name:'Review',exact:true}).click()
   await button(page, '获取本地结构反馈与格式建议').click()
   return page.getByRole('region', {name: '本地反馈与建议预览'})
 }
@@ -80,7 +81,6 @@ test('Writing reopens retained versions and exports the chosen saved version', {
   assert.equal(await review.getByTestId('writing-comparison').locator('pre').last().textContent(), cleaned)
   await button(page, '接受格式建议并保存新版本').click()
   await page.getByText('这份格式建议已接受，版本记录已保留。', {exact: true}).waitFor()
-  await closeDrawer(page)
   await heading(page, `${title} · v2`).waitFor()
   const detail = await draftByTitle(page, title)
   assert.equal(detail.original.text, text)
@@ -140,7 +140,6 @@ test('Writing conflict preserves editor and prevents stale acceptance', {timeout
   await request(page, `/writing/${saved.draft_id}`, 'PUT', {action_id: crypto.randomUUID(), expected_version: 1, text: corrected})
   await button(page, '接受格式建议并保存新版本').click()
   await page.getByText('先回到文稿处理保存冲突。', {exact: true}).waitFor()
-  await closeDrawer(page)
   assert.equal(await editorText(page), text)
   assert.equal((await request(page, `/writing/${saved.draft_id}`)).text, corrected)
   await button(page, '读取最新保存稿，保留编辑文字').click()
@@ -270,7 +269,6 @@ test('Writing saves formatting-only edits, supports undo and paste, and retains 
   await (await openChecks(page)).waitFor()
   await button(page, '接受格式建议并保存新版本').click()
   await page.getByText('这份格式建议已接受，版本记录已保留。', {exact: true}).waitFor()
-  await closeDrawer(page)
   await heading(page, `${title} · v3`).waitFor()
   assert.equal(await editor(page).locator('h1 strong').textContent(), '我的研究 Research')
 
@@ -324,7 +322,7 @@ test('Writing keeps a browser-nested list and its surrounding heading runs', {ti
 
 test('Writing IME finishes Chinese input before save and stays editable with assistant docked', {timeout: 60000}, async () => run(async page => {
   const title = 'Synthetic IME ' + crypto.randomUUID()
-  await button(page, '问小渡').click()
+  await button(page, 'Open Scout').click()
   await page.locator('.workspace-shell.assistant-docked').waitFor()
   await page.getByRole('textbox', {name: '文稿标题', exact: true}).fill(title)
   await editor(page).focus()
@@ -358,7 +356,6 @@ test('Writing explains missing save fields and keeps the empty body cue out of s
   const save = button(page, '保存原稿')
   await page.getByText('填写文稿标题并输入正文后，即可保存原稿。', {exact: true}).waitFor()
   await page.getByText('点击这里开始写作，或粘贴已有正文…', {exact: true}).waitFor()
-  await page.getByText('文稿内容不会自动发送给小渡。需要讨论时，请在对话中主动提供相关文字，并核对对话中的申请目标。', {exact: true}).waitFor()
   const title = 'Synthetic save guidance ' + crypto.randomUUID()
   await titleInput.fill(title)
   await page.getByText('请在下方输入正文后保存。', {exact: true}).waitFor()

@@ -37,7 +37,7 @@ const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。'
 export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
-  const {width, compact, maxWidth, setWidth} = layout
+  const {width, compact, resizable, maxWidth, setWidth} = layout
   const [resizing, setResizing] = useState(false)
   const [changingTarget, setChangingTarget] = useState(false)
   const historyMenu = useRef<HTMLDetailsElement>(null)
@@ -180,7 +180,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
       } else closePanel()
     }
     if (!compact || event.key !== 'Tab') return
-    const items = [...(panel.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,a[href]') || [])]
+    const items = [...(panel.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,a[href],[role=separator]') || [])]
       .filter(item => item.getClientRects().length > 0)
     if (!items.length) return
     const first = items[0], last = items[items.length - 1]
@@ -252,10 +252,10 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
       onTransitionEnd={event => {
         if (open && compact && event.target === event.currentTarget && event.propertyName === 'transform' && !event.currentTarget.contains(document.activeElement)) event.currentTarget.focus()
       }}>
-      {open && !compact && <div className="assistant-resize-handle" role="separator"
+      {open && resizable && <div className="assistant-resize-handle" role="separator"
         aria-label={t("调整 {0} 对话宽度；方向键调整，Home 最窄，End 最宽", t(ASSISTANT_NAME))}
         aria-orientation="vertical" aria-controls="agent-chat-panel" aria-valuemin={320} aria-valuemax={maxWidth} aria-valuenow={width} tabIndex={0}
-        onDoubleClick={() => setWidth(380)} onKeyDown={resizeFromKeyboard} onPointerDown={event => {
+        onDoubleClick={() => setWidth(360)} onKeyDown={resizeFromKeyboard} onPointerDown={event => {
           if (event.button !== 0) return
           event.currentTarget.setPointerCapture(event.pointerId)
           event.preventDefault()

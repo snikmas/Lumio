@@ -15,7 +15,7 @@ export function useWorkspaceLayout(assistantOpen:boolean) {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE) || 'null')
-      if (saved) setPreferences({sidebar:Number.isFinite(saved.sidebar)?clamp(saved.sidebar,192,300):224, assistant:Number.isFinite(saved.assistant)?clamp(saved.assistant,320,620):380, collapsed:saved.collapsed===true, motion:saved.motion===true})
+      if (saved) setPreferences({sidebar:Number.isFinite(saved.sidebar)?clamp(saved.sidebar,192,300):224, assistant:Number.isFinite(saved.assistant)?clamp(saved.assistant,320,620):DEFAULTS.assistant, collapsed:saved.collapsed===true, motion:saved.motion===true})
     } catch { setStorageUnavailable(true) }
     const resize = () => setViewport(window.innerWidth)
     resize(); window.addEventListener('resize',resize)
@@ -37,14 +37,14 @@ export function useWorkspaceLayout(assistantOpen:boolean) {
   const collapsed = preferences.collapsed || automaticallyCollapsed
   const sidebarWidth = mobile ? 0 : 72
   const compact = viewport < 1280
-  const maxAssistant = Math.max(320,Math.min(620,viewport-sidebarWidth-560-72))
-  const assistantWidth = 360
+  const maxAssistant = Math.max(320, Math.min(620, compact ? viewport - 80 : viewport - sidebarWidth - 560))
+  const assistantWidth = mobile ? viewport : clamp(preferences.assistant, 320, maxAssistant)
   const maxSidebar = Math.max(192,Math.min(300,viewport-560-72-(assistantOpen&&!compact?assistantWidth:0)))
   return {
     mobile, collapsed, automaticallyCollapsed, sidebarWidth, sidebarPreference:preferences.sidebar, maxSidebar, storageUnavailable,
     setSidebarWidth:(width:number) => update({sidebar:clamp(width,192,maxSidebar)}),
     toggleSidebar:() => update({collapsed:!collapsed}),
-    assistant:{width:assistantWidth,compact,maxWidth:maxAssistant,setWidth:(width:number) => update({assistant:clamp(width,320,maxAssistant)})},
+    assistant:{width:assistantWidth,compact,resizable:!mobile,maxWidth:maxAssistant,setWidth:(width:number) => update({assistant:clamp(width,320,maxAssistant)})},
     motion:preferences.motion,setMotion:(motion:boolean)=>update({motion}),reset:()=>update({sidebar:DEFAULTS.sidebar,assistant:DEFAULTS.assistant,collapsed:DEFAULTS.collapsed}),
   }
 }

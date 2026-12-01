@@ -151,6 +151,7 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
       if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
     }}/>}
 </section><section><h2>Your facts stay yours</h2><p>Files are stored locally. Linking a file does not verify its contents or silently change confirmed profile facts.</p><p>Automatic fact extraction and suggestions are not connected in this workspace.</p></section></aside>
+    <div className={styles.libraryColumn}>
     <div className="document-toolbar">
       <label className="search-box">
         <Search size={17} aria-hidden="true"/>
@@ -182,6 +183,7 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
       <span>{t("第")} {currentPage + 1} {t("页 / 共")} {pageCount} {t("页")}</span>
       <button className="outline-button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>{t("下一页")}</button>
     </nav>}
+    </div>
     {selection && <FileDialog selection={selection} latestFile={selectedFile || selection.file}
       workspace={w} blocked={blocked} readError={readError} refresh={refreshLibrary}
       close={() => setSelection(current => current === selection ? null : current)} onUpdated={updateFile}/>}

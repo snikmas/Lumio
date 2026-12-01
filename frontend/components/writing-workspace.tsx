@@ -18,14 +18,14 @@ type Proposal = {
 }
 type Draft = SavedWritingContent & {draft_id: string; title: string; version: number; versions: Omit<Revision, keyof SavedWritingContent>[]; proposal: Proposal | null}
 type Listing = {entries: {draft_id: string; title: string; version: number}[]; total_count: number; next_offset: number | null}
-type Drawer = 'drafts' | 'history' | 'review'
+type Drawer = 'drafts' | 'history'
 const pageSize = 20
 const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
-const drawerTitles: Record<Drawer, string> = localizedLabels({drafts: '本地文稿', history: '历史版本', review: '本地检查'})
+const drawerTitles: Record<Drawer, string> = localizedLabels({drafts: '本地文稿', history: '历史版本'})
 const versionName = (kind: string) => kind === 'original' ? t("原稿") : kind === 'accepted' ? t("接受的格式建议") : t("手动修订")
 
-export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange}: {
-  workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null; onDraftChange?: (id: string | null, replace?: boolean) => void
+export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk}: {
+  workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null; onDraftChange?: (id: string | null, replace?: boolean) => void; onAsk: () => void
 }) {
   const [listing, setListing] = useState<Listing>({entries: [], total_count: 0, next_offset: null})
   const [offset, setOffset] = useState(0)
@@ -43,6 +43,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [drawer, setDrawer] = useState<Drawer | null>(null)
   const [library,setLibrary]=useState(!draftId)
   const [search,setSearch]=useState('')
+  const [mode,setMode]=useState<'Prompt'|'Outline'|'Review'|'Ask'>('Review')
   const dialog = useRef<HTMLDialogElement>(null)
   const [readError, setReadError] = useNotice()
   const [notice, setNotice] = useNotice()
@@ -290,31 +291,37 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     : !dirty ? t("当前版本已保存；修改正文后可保存新修订。")
     : draft ? t("保存后会新增一个修订版本，保留先前版本。") : t("可以保存原稿，随后继续修订或导出。")
 
-  return <div className={`page-content ${styles.workspace}`}>
-    <nav className={styles.writingTabs} aria-label="Writing sections"><button disabled={blocked} aria-current={library?'page':undefined} onClick={()=>{if(canSwitch()){fresh();setLibrary(true)}}}>Drafts</button><button disabled={blocked} aria-current={!library?'page':undefined} onClick={()=>{if(canSwitch())fresh()}}>New draft</button></nav>
-    <header className={`campus-heading ${styles.pageHeader}`}>
-      <h1>{library?'Your drafts':draft?'Statement editor':'Start a new draft'}</h1>
-      <div className={styles.actions}>
-        <button type="button" className="outline-button" disabled={loading} onClick={() => setDrawer('drafts')}><FileText size={16} aria-hidden="true" />{t("我的文稿")}</button>
-        <button type="button" className="outline-button" disabled={blocked} onClick={() => {if (canSwitch()) fresh()}}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>
-      </div>
-    </header>
-    <p className={styles.contextNote}>{t("文稿内容不会自动发送给小渡。需要讨论时，请在对话中主动提供相关文字，并核对对话中的申请目标。")}</p>
+  return <div className={`page-content ${styles.workspace}`} data-view={library?'library':draft?'editor':'new'}>
+    <nav className={styles.writingTabs} aria-label="Writing sections"><button disabled={blocked} aria-current={library?'page':undefined} onClick={()=>{if(canSwitch()){fresh();setLibrary(true)}}}>Drafts</button><button disabled={blocked} aria-current={!library&&!draft?'page':undefined} onClick={()=>{if(canSwitch())fresh()}}>New draft</button>{draft&&<button disabled={loading} aria-current={!library?'page':undefined} onClick={()=>setLibrary(false)}>Statement editor</button>}</nav>
+    {(library||!draft)&&<header className={styles.pageHeader}>
+      <div><h1>{library?'Your writing':'Start a new statement'}</h1><p>{library?`${listing.total_count} saved drafts · Your local writing library`:'Start with your own words. Your draft and saved revisions stay together.'}</p></div>
+      {library&&<button type="button" className="primary-button" disabled={blocked} onClick={() => {if (canSwitch()) fresh()}}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>}
+    </header>}
     {listError && <div className={styles.libraryError} role="alert">
       <p>{t("暂时无法读取我的文稿。当前编辑内容已保留，请检查本地服务后重试。")}</p>
       <button type="button" className="outline-button" disabled={listLoading} onClick={() => void loadList()}>{t("重新读取我的文稿")}</button>
     </div>}
     {readError && <p className="connection-notice" role="alert">{readError}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
-    {library&&<section className={styles.library}><label className={styles.field}>Search drafts<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title"/></label><div className={styles.libraryList}><h2>Draft library</h2>{listLoading&&<p role="status">Loading your drafts…</p>}{!listLoading&&!listing.entries.length&&<p>No drafts yet. Start with a question, an outline, or a first paragraph.</p>}{listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><button disabled={blocked} key={item.draft_id} onClick={()=>{if(canSwitch())void open(item.draft_id)}}><FileText size={21}/><span><strong>{item.title}</strong><small>Saved locally · Version {item.version}</small></span><span>Open draft →</span></button>)}{(offset>0||listing.next_offset!==null)&&<div className={styles.actions}><button className="outline-button" disabled={!offset||listLoading} onClick={()=>setOffset(Math.max(0,offset-pageSize))}>Previous</button><button className="outline-button" disabled={listing.next_offset===null||listLoading} onClick={()=>setOffset(listing.next_offset!)}>Next</button></div>}</div><div className={styles.prompt}><h2>Start from a prompt</h2><p>What experience made this course the right next step for you?</p><button className="primary-button" disabled={blocked} onClick={()=>{if(canSwitch())fresh()}}>Create a draft <Plus size={16}/></button></div></section>}
-    <section hidden={library} className={styles.document} aria-label={t("文稿编辑")} aria-busy={loading || mutating}>
+    {library&&<section className={styles.library}>
+      <label className={styles.librarySearch}>Search drafts<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title"/></label>
+      <div className={styles.libraryList} aria-label="Draft library">
+        {listLoading&&<p role="status">Loading your drafts…</p>}
+        {!listLoading&&!listError&&!listing.entries.length&&<div className={styles.libraryEmpty}><h2>No drafts yet</h2><p>Start with the official question and a first paragraph.</p><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch())fresh()}}>Create a draft</button></div>}
+        {!listLoading&&listing.entries.length>0&&!listing.entries.some(item=>item.title.toLowerCase().includes(search.toLowerCase()))&&<p>No matching drafts on this page.</p>}
+        {listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><div className={styles.libraryRow} key={item.draft_id}><div><h2>{item.title}</h2><p>Saved locally · Version {item.version}</p></div><span className={styles.savedBadge}>Saved</span><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch())void open(item.draft_id)}} aria-label={`Open draft: ${item.title}`}>Open draft</button></div>)}
+        {(offset>0||listing.next_offset!==null)&&<div className={styles.actions}><button className="outline-button" disabled={!offset||listLoading} onClick={()=>setOffset(Math.max(0,offset-pageSize))}>Previous</button><button className="outline-button" disabled={listing.next_offset===null||listLoading} onClick={()=>setOffset(listing.next_offset!)}>Next</button></div>}
+      </div>
+      <div className={styles.prompt}><h2>Start with the actual question</h2><p>Check the official prompt and word limit. Use confirmed evidence, then save and revise your own text.</p><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch())fresh()}}>Start a new statement</button></div>
+    </section>}
+    <section hidden={library} className={styles.document} data-new={!draft} aria-label={t("文稿编辑")} aria-busy={loading || mutating}>
       <div className={styles.documentHeader}>
         <div className={styles.documentIdentity}>
-          {draft ? <h2>{draft.title} · v{draft.version}</h2> : <label className={styles.field}>{t("文稿标题")}<input
-            value={title} maxLength={120} disabled={titleLocked} onChange={event => setTitle(event.target.value)} placeholder={t("例如：硕士申请个人陈述")} /></label>}
+          {draft?<h1>{draft.title} · v{draft.version}</h1>:<h2>Your statement</h2>}
           <p className={styles.state} role="status">{status}</p>
         </div>
         <div className={styles.actions}>
+          <button type="button" className="outline-button" disabled={loading} onClick={()=>setDrawer('drafts')}><FileText size={14} aria-hidden="true"/>{t("我的文稿")}</button>
           {draft && <details className={styles.exports} ref={exportMenu} onKeyDown={event => {
             if (event.key !== 'Escape' || !event.currentTarget.open) return
             event.stopPropagation()
@@ -340,9 +347,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               </div>
             </div>
           </details>}
-          <button type="button" className="primary-button" aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={() => void save()}>{draft ? t("保存新修订") : t("保存原稿")}</button>
+          {draft&&<button type="button" className="primary-button" aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={() => void save()}>{t("保存新修订")}</button>}
         </div>
-        <p id="writing-save-hint" className={styles.saveHint} role="status">{saveHint}</p>
       </div>
       {exportError && <p className="connection-notice" role="alert">{exportError}</p>}
       {conflict && draft && <div className={styles.conflict}>
@@ -355,16 +361,59 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           </div>
         </>}
       </div>}
-      <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
-      <div className={styles.documentFooter}>
-        <span className={characters > 20000 ? styles.limitExceeded : undefined}>{characters} {t("/ 20000 字符")}</span>
-        <div className={styles.actions}>
-          {dirty && !conflict && <button type="button" className={styles.textButton} disabled={blocked} onClick={() => draft ? resetEditor(draft) : fresh()}>{t("放弃未保存编辑")}</button>}
-          {draft && <>
-            <button type="button" className={styles.textButton} onClick={() => setDrawer('history')}><History size={16} aria-hidden="true" />{t("历史版本")}</button>
-            <button type="button" className={styles.textButton} onClick={() => setDrawer('review')}>{t("本地检查")}</button>
-          </>}
+      <div className={styles.editorLayout}>
+        <div className={styles.canvas}>
+          {!draft&&<div className={styles.newFields}>
+            <label className={styles.field}>{t("文稿标题")}<input value={title} maxLength={120} disabled={titleLocked} onChange={event=>setTitle(event.target.value)} placeholder={t("例如：硕士申请个人陈述")}/></label>
+            <dl className={styles.briefFields}><div><dt>Course or award</dt><dd>Course-linked writing briefs are not available yet.</dd></div><div><dt>Official prompt</dt><dd>Keep the exact question from the application portal beside your draft.</dd></div><div><dt>Word limit</dt><dd>No official limit is recorded. The editor’s character cap is not a course word limit.</dd></div></dl>
+            <p>Start with a blank document below. Automatic outline generation is not connected.</p>
+          </div>}
+          <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
+          <div className={styles.documentFooter}>
+            <span className={characters > 20000 ? styles.limitExceeded : undefined}>{characters} {t("/ 20000 字符")}</span>
+            <div className={styles.actions}>
+              {!draft&&<><button type="button" className="primary-button" aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}>{t("保存原稿")}</button><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch()){fresh();setLibrary(true)}}}>Cancel</button></>}
+              {dirty && !conflict && <button type="button" className={styles.textButton} disabled={blocked} onClick={() => draft ? resetEditor(draft) : fresh()}>{t("放弃未保存编辑")}</button>}
+              {draft&&<button type="button" className={styles.textButton} onClick={() => setDrawer('history')}><History size={16} aria-hidden="true" />{t("历史版本")}</button>}
+            </div>
+        <p id="writing-save-hint" className={styles.saveHint} role="status">{saveHint}</p>
+          </div>
         </div>
+        <aside className={styles.tools} aria-label="Writing tools">
+          {!draft?<div className={styles.newSupport}><h2>Keep your voice</h2><p>Use your own experience and confirmed facts. You can edit every sentence.</p><p>Creating a draft saves its title and document locally. Course links, official prompts and word limits are not stored by this version.</p><p>Your text is not automatically sent to Scout. Open a conversation and review its consent step before sharing anything.</p><button className="outline-button" onClick={onAsk}>Ask Scout</button></div>:<>
+            <div className={styles.modes} role="tablist" aria-label="Writing tools">{(['Prompt','Outline','Review','Ask'] as const).map((value,index)=><button key={value} id={`writing-mode-${value}`} role="tab" aria-selected={mode===value} aria-controls="writing-tools-panel" tabIndex={mode===value?0:-1} onClick={()=>setMode(value)} onKeyDown={event=>{
+              const values=['Prompt','Outline','Review','Ask'] as const
+              const next=event.key==='Home'?0:event.key==='End'?3:event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:-1
+              if(next<0)return
+              event.preventDefault();setMode(values[next]);event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
+            }}>{value}</button>)}</div>
+            <section id="writing-tools-panel" role="tabpanel" aria-labelledby={`writing-mode-${mode}`}>
+              <div className={styles.toolHeading}><h2>{mode==='Review'?'Reviewer':mode}</h2><span>{mode==='Review'?'Local checks':'Writing workspace'}</span></div>
+              {mode==='Prompt'&&<div className={styles.toolBody}><h3>Official prompt</h3><p>No course-specific prompt or word limit is saved with this draft. Refer to the official application portal.</p><dl className={styles.briefFields}><div><dt>Course or award</dt><dd>Not linked</dd></div><div><dt>Word limit</dt><dd>Not recorded</dd></div></dl></div>}
+              {mode==='Outline'&&<div className={styles.toolBody}><h3>Plan your own structure</h3><p>No generated outline is available. Use the actual prompt to decide what belongs in your draft.</p><ol><li>Why this subject, now?</li><li>What specific work supports your interest?</li><li>How does the programme connect to your goals?</li><li>What do you intend to do next?</li></ol><p>These are writing prompts, not an assessment of your text.</p></div>}
+              {mode==='Ask'&&<div className={styles.toolBody}><h3>Discuss your draft with Scout</h3><p>Your document is not shared automatically. Open the conversation, review consent, then choose the text you want to discuss.</p><button className="outline-button" onClick={onAsk}>Ask Scout</button></div>}
+              {mode==='Review'&&<div className={styles.toolBody}>
+                <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict)} onClick={() => void propose()}>{t("获取本地结构反馈与格式建议")}</button>
+                {!proposal&&!dirty&&<p className={styles.muted}>{t("检查段落结构、字数和可清理的空白。")}</p>}
+                {dirty&&<p className={styles.muted}>{t("先保存当前编辑，再获取这个版本的反馈。")}</p>}
+                {conflict&&<p className={styles.muted}>{t("先回到文稿处理保存冲突。")}</p>}
+                <p className={styles.localLimit}>Local structure and formatting only. Reader scores and automatic rewrites are unavailable.</p>
+                {proposal&&<section className={styles.review} aria-label={t("本地反馈与建议预览")}>
+                  <h3>{t("基于 v")}{proposal.base_version} {t("的检查")}</h3>
+                  <div className={styles.counts}><span><strong>{proposal.feedback.counts.paragraphs}</strong>{t("段落")}</span><span><strong>{proposal.feedback.counts.english_words}</strong>{t("英文词（近似）")}</span><span><strong>{proposal.feedback.counts.han_characters}</strong>{t("汉字")}</span></div>
+                  {proposal.feedback.checks.length>0&&<ul>{proposal.feedback.checks.map(item=><li key={item}>{t(item)}</li>)}</ul>}
+                  <h3>{t("结构自查问题")}</h3><ul>{proposal.feedback.review_prompts.map(item=><li key={item}>{t(item)}</li>)}</ul><p className={styles.muted}>{t(proposal.feedback.limitations)}</p>
+                  <h3>{t("格式整理预览")}</h3><p>{t("整理行尾空格、首尾空白和多余空行，保留正文与样式。")}</p>
+                  <div className={styles.comparison} data-testid="writing-comparison"><div><h4>{t("整理前")}</h4><pre>{proposal.before}</pre></div><div><h4>{t("建议版本")}</h4><pre>{proposal.text}</pre></div></div>
+                  {proposal.status==='proposed'?<>
+                    {proposal.stale?<p>{t("文稿已更新。请为最新保存版本重新获取反馈。")}</p>:!proposal.changed&&<p>{t("没有可自动整理的格式变化。可依据自查问题手动修订。")}</p>}
+                    <div className={styles.actions}><button type="button" className="outline-button" disabled={blocked||dirty||Boolean(conflict)||proposal.stale||!proposal.changed} onClick={()=>void decide('accept')}>{t("接受格式建议并保存新版本")}</button><button type="button" className="outline-button" disabled={blocked||dirty||Boolean(conflict)} onClick={()=>void decide('reject')}>{t("拒绝这份建议")}</button></div>
+                  </>:<p>{proposal.status==='accepted'?t("这份格式建议已接受，版本记录已保留。"):t("这份建议已拒绝，文稿保持原样。")}</p>}
+                </section>}
+              </div>}
+            </section>
+          </>}
+        </aside>
       </div>
     </section>
 
@@ -397,34 +446,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             <h3>{t("历史版本 v")}{history.version} {t("· 只读")}</h3><WritingPreview saved={history} />
           </div>}
         </section>}
-        {drawer === 'review' && draft && <>
-          <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict)} onClick={() => void propose()}>{t("获取本地结构反馈与格式建议")}</button>
-          {!proposal && !dirty && <p className={styles.muted}>{t("检查段落结构、字数和可清理的空白。")}</p>}
-          {dirty && <p className={styles.muted}>{t("先保存当前编辑，再获取这个版本的反馈。")}</p>}
-          {conflict && <p className={styles.muted}>{t("先回到文稿处理保存冲突。")}</p>}
-          {proposal && <section className={styles.review} aria-label={t("本地反馈与建议预览")}>
-            <h3>{t("基于 v")}{proposal.base_version} {t("的检查")}</h3>
-            <p>{t("段落")} {proposal.feedback.counts.paragraphs} {t("· 英文词（近似）")}{proposal.feedback.counts.english_words} {t("· 汉字")} {proposal.feedback.counts.han_characters}</p>
-            {proposal.feedback.checks.length > 0 && <ul>{proposal.feedback.checks.map(item => <li key={item}>{t(item)}</li>)}</ul>}
-            <details><summary>{t("结构自查问题")}</summary>
-              <ul>{proposal.feedback.review_prompts.map(item => <li key={item}>{t(item)}</li>)}</ul>
-              <p className={styles.muted}>{t(proposal.feedback.limitations)}</p>
-            </details>
-            <h3>{t("格式整理预览")}</h3><p>{t("整理行尾空格、首尾空白和多余空行，保留正文与样式。")}</p>
-            <div className={styles.comparison} data-testid="writing-comparison">
-              <div><h4>{t("整理前")}</h4><pre>{proposal.before}</pre></div>
-              <div><h4>{t("建议版本")}</h4><pre>{proposal.text}</pre></div>
-            </div>
-            {proposal.status === 'proposed' ? <>
-              {proposal.stale ? <p>{t("文稿已更新。请为最新保存版本重新获取反馈。")}</p> : !proposal.changed && <p>{t("没有可自动整理的格式变化。可依据自查问题手动修订。")}</p>}
-              <div className={styles.actions}>
-                <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict) || proposal.stale || !proposal.changed}
-                  onClick={() => void decide('accept')}>{t("接受格式建议并保存新版本")}</button>
-                <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict)} onClick={() => void decide('reject')}>{t("拒绝这份建议")}</button>
-              </div>
-            </> : <p>{proposal.status === 'accepted' ? t("这份格式建议已接受，版本记录已保留。") : t("这份建议已拒绝，文稿保持原样。")}</p>}
-          </section>}
-        </>}
       </>}
     </dialog>
   </div>

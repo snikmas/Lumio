@@ -68,6 +68,7 @@ async function seed(page, requestPath, method, fields) {
 
 async function fixtureContext(browser, viewport, blockedHosts) {
   const context = await browser.newContext({viewport, serviceWorkers: 'block', acceptDownloads: true})
+  await context.addInitScript(()=>localStorage.setItem('lumio-language','zh-CN'))
   await context.route('**/*', async route => {
     const url = new URL(route.request().url())
     if (url.origin === origin || !['http:', 'https:'].includes(url.protocol)) return route.continue()
@@ -87,7 +88,8 @@ async function openWriting(page) {
     await page.getByRole('button', {name: '切换侧栏', exact: true}).click()
   }
   await writing.click()
-  await page.getByRole('heading', {name: '写作', exact: true}).waitFor()
+  await page.getByRole('navigation',{name:'Writing sections'}).waitFor()
+  await page.getByRole('navigation',{name:'Writing sections'}).getByRole('button',{name:'New draft',exact:true}).click()
 }
 
 async function reopen(page, title) {

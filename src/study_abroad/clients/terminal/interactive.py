@@ -21,6 +21,7 @@ from study_abroad.clients.terminal.menu import choose, clipped
 from study_abroad.clients.terminal.preferences import PreferenceStore, hosts
 from study_abroad.clients.terminal.preparation_controls import run_preparation_control
 from study_abroad.clients.terminal.preparation_tasks import run_task_control
+from study_abroad.clients.terminal.rendering import show_message
 from study_abroad.infrastructure.local_activity import observe_activity, safe_text
 from study_abroad.infrastructure.persistence.sessions import SessionStore
 from study_abroad.infrastructure.private_files import private_directory
@@ -477,8 +478,7 @@ class Terminal:
             m for m in view["messages"] if m["type"] in {"human", "ai"} and m["data"]["content"]
         ]
         for message in conversation[-2:]:
-            label = "You" if message["type"] == "human" else "Assistant"
-            print(clipped(f"{label}: {message['data']['content']}", width))
+            show_message(message["type"], message["data"]["content"])
         self.chat_header()
         if view["pending"]:
             print("Checkpoint pending. Use /continue or /stop; no automatic replay.")
@@ -490,8 +490,7 @@ class Terminal:
             print("Checkpoint pending. Use /continue or /stop; no automatic replay.")
         for message in view["messages"] if history else view["messages"][-1:]:
             if message["type"] in {"human", "ai"} and message["data"]["content"]:
-                label = "You" if message["type"] == "human" else "Assistant"
-                print(f"{label}: {message['data']['content']}")
+                show_message(message["type"], message["data"]["content"])
         if history:
             if self.runtime is not None:
                 for event in ActivityHistory(self.runtime).read(view["session_id"]):
@@ -514,7 +513,11 @@ class Terminal:
         elif phase == "error":
             print(f"Failed: {event.get('code', 'operation failed')}. Use /tools for details.")
         elif kind == "model":
-            print("Thinking…" if phase == "start" else "Finished")
+            # The provider span nests inside agent.model. Its second lifecycle
+            # is still retained in /activity, but doesn't duplicate chat status.
+            # The final reply itself completes the model call; no generic Done.
+            if event.get("name") == "agent.model" and phase == "start":
+                print("Thinking…")
         elif kind == "tool":
             name = str(event["name"]).replace("_", " ")
             labels = {

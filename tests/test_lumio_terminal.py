@@ -525,7 +525,7 @@ def test_new_menu_collects_consent_before_composer_and_first_hi_needs_no_prompt(
     assert view["cloud_consent"] and term.draft is None
     output = capsys.readouterr().out
     assert output.count("Allow AI for this chat?") == 1
-    assert "You: hi" in output and "Assistant: Synthetic reply" in output
+    assert "You: hi" in output and "Assistant:\nSynthetic reply" in output
     assert "Type yes" not in output and SOL not in output
 
 

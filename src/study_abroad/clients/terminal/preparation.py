@@ -81,7 +81,8 @@ def _render_draft(draft: ApplicationDraft, heading: str) -> str:
                 amount = f"{value} {benefit.money.currency}"
             elif benefit.tuition_percent is not None:
                 amount = f"{benefit.tuition_percent}% tuition"
-            lines.append(f"    Benefit: {benefit.description}; {amount}; {benefit.period}")
+            period = benefit.period or "duration unverified"
+            lines.append(f"    Benefit: {benefit.description}; {amount}; {period}")
         lines.extend(f"    Condition: {condition}" for condition in item.conditions)
         lines.extend(
             [

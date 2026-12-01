@@ -2179,6 +2179,14 @@
       "zh": "Marvin博士与Mandy Werbitt牙科学奖"
     },
     {
+      "reference": "01c5584ae04f87ac658f2a2cc0da6723ccfad64b013e86a5ee8da23b42293abc",
+      "kind": "scholarship",
+      "id": "c210a86d144f51f85132f02daed3f166136ebb1aa5070accdf12f8f9ca6aa8b9",
+      "original": "Guangdong Provincial Government Outstanding International Student Scholarship — SCUT",
+      "en": "Guangdong Provincial Government Outstanding International Student Scholarship — SCUT",
+      "zh": "广东省政府来粤留学生奖学金—华南理工大学渠道"
+    },
+    {
       "reference": "01c798be8359577eb250cbac3b50cb3a3417408672c7fcdedc3c8ff5b7990be4",
       "id": "6b3d460aa7896c376bc6621b2faee0538af060f8e8984ca053c8595146ebe37c",
       "original": "Dinah Mancini (Skaistys) Bursary",
@@ -7758,6 +7766,14 @@
       "zh": "统计学 MSc"
     },
     {
+      "reference": "06876793cb2da960222bc5c572eb2c09e90a1f619668fe605af39cffd8c08cb3",
+      "kind": "scholarship",
+      "id": "1c528fec92945bd705286c12054a66f0dfe2d836c3f83ed1a4d3996a38334f8a",
+      "original": "Shandong University Scholarship for Outstanding International Students — Weihai 2027",
+      "en": "Shandong University Scholarship for Outstanding International Students — Weihai 2027",
+      "zh": "山东大学优秀国际学生奖学金—威海2027年"
+    },
+    {
       "reference": "068836728ee0f1c30d81cc8928d1833489bc4772cf965d09d5dbc0c9700ed2e7",
       "id": "6efd551a004f1dc73b952f7b8997db8bb8ae7a334dfdfd4eae3d6ecd8f3570b5",
       "original": "Cancer MSc",
@@ -10465,6 +10481,14 @@
       "original": "Bachelor of Actuarial Studies",
       "en": "Bachelor of Actuarial Studies",
       "zh": "精算研究学士"
+    },
+    {
+      "reference": "08b92ab38098b8448fd732add74c8d965e96b54e3ef3077dc22fc1b73f0b0d7f",
+      "kind": "scholarship",
+      "id": "ed0b52603cc976bcfdcc89e426e7318a23c0b01e1a5b185a52469855556bc080",
+      "original": "Xiamen University New International Students Scholarships (2027)",
+      "en": "Xiamen University New International Students Scholarships (2027)",
+      "zh": "厦门大学国际学生新生奖学金（2027年）"
     },
     {
       "reference": "08b946e5c0db66584f30889b8b6b13218b175acfd18eb98647ae3c0ca416b89a",
@@ -17339,6 +17363,14 @@
       "original": "Margaret and Clifford Zettle Award",
       "en": "Margaret and Clifford Zettle Award",
       "zh": "Margaret和Clifford Zettle奖"
+    },
+    {
+      "reference": "0e6dd7da41ea608a78f419700b44fea2bf3c621774a39d6bb61bdff44f90166b",
+      "kind": "scholarship",
+      "id": "85c2caf982e008af3956c1871e4638c9a5d526b350bfe4170e79bb1a3657d1e0",
+      "original": "Zhejiang Provincial Government Scholarship",
+      "en": "Zhejiang Provincial Government Scholarship",
+      "zh": "浙江省政府来华留学生奖学金"
     },
     {
       "reference": "0e6e4ab1a3bdd0da3f679f84415d46c2f584297b0ec88bf13d25f1670a6c1f71",
@@ -79333,6 +79365,14 @@
       "zh": "韩语语言与文化，BS"
     },
     {
+      "reference": "42d04ab4782d27d97053b12a556003764440cb7d886ad15e7345ec06e93bbf04",
+      "kind": "scholarship",
+      "id": "ab1b20d3c1674a22696680fd52ec39343bc871e1d23a5b4492c0281621208017",
+      "original": "Jiangsu Provincial Government / Jasmine Scholarship — SEU listing",
+      "en": "Jiangsu Provincial Government / Jasmine Scholarship — SEU listing",
+      "zh": "江苏省政府茉莉花奖学金—东南大学目录"
+    },
+    {
       "reference": "42d0df90396b944423457693e13854c94a5c5dd3eb6420df47bda39e1aec077d",
       "id": "267e7a4e4f7104d5ec0c47c414c80d6fedce5f1bf227f5ce227994be93f1037c",
       "original": "Science Communication, PhD",
@@ -88585,6 +88625,14 @@
       "original": "Elsie Farrar PhD Studentships – 2027 entry",
       "en": "Elsie Farrar PhD Studentships – 2027 entry",
       "zh": "Elsie Farrar博士研究生奖学金——2027年入学"
+    },
+    {
+      "reference": "4af69cd112d6eee5d2f20cf62fdd37f9e22418d06132549b30cc64bd82216040",
+      "kind": "scholarship",
+      "id": "3049fb4d7912ea0bc9d92afc2ee035177be10f860b4ede72a1d3fd1015ae23ff",
+      "original": "Peking University Scholarship for International Students",
+      "en": "Peking University Scholarship for International Students",
+      "zh": "北京大学外国留学生奖学金"
     },
     {
       "reference": "4af6a2f2c1b5616f3204976993ef566efea89443014d815b8513c92b799f0d5d",
@@ -112506,6 +112554,14 @@
       "zh": "WSP 土木工程奖学金"
     },
     {
+      "reference": "5fa5e3ea8e89c4bfb2d35644a59f131d7b18b879f3d31fcf7c22f0378ea73c0b",
+      "kind": "scholarship",
+      "id": "64cabaef66e4e87a8ff7f2af65a0f42032a7a5bbae0be74172ad03317914c883",
+      "original": "Chongqing University President Scholarship (2026 call)",
+      "en": "Chongqing University President Scholarship (2026 call)",
+      "zh": "重庆大学国际学生校长奖学金（2026年）"
+    },
+    {
       "reference": "5fa830a07d438d86d024afd38ead6ac97b0958142ea7051af742dbe91d99e2c2",
       "id": "6d34b1effe57216b6642d0c42d3c72e4b3db21191fb59b7cbaa06c110e78751e",
       "original": "Bachelor of Veterinary Science (Honours)",
@@ -122185,6 +122241,14 @@
       "original": "Hedberg, J A",
       "en": "Hedberg, J A",
       "zh": "赫德贝里，J A（Hedberg, J A）"
+    },
+    {
+      "reference": "67edbd17836b2c2584ce427434d3511f658601d91672a4913e154ea19aecff93",
+      "kind": "scholarship",
+      "id": "cbecc30be835ff1fd66e80c9b2f622cd3e2ecc64c2615e513648715d7d114877",
+      "original": "Nanjing Municipal Government Scholarship — SEU listing",
+      "en": "Nanjing Municipal Government Scholarship — SEU listing",
+      "zh": "南京市政府外国留学生奖学金—东南大学目录"
     },
     {
       "reference": "67ee5dc3c363f2b00f752810928e3a56ccfb027b5d38f390a48fc6346a5e71cb",
@@ -141157,6 +141221,14 @@
       "zh": "BEVERLY ANN SPANIER 教育学奖"
     },
     {
+      "reference": "78d6e20e596aa0dc4f7469413e87bfda50c86baf522e8e9590b8ecdfd9a0be04",
+      "kind": "scholarship",
+      "id": "ecead70d13603af96c88d9321567e9e19621c6b1b7f69b4e937fd4f92b991b2c",
+      "original": "International Chinese Language Teachers Scholarship (2026 guide)",
+      "en": "International Chinese Language Teachers Scholarship (2026 guide)",
+      "zh": "国际中文教师奖学金（2026年指南）"
+    },
+    {
       "reference": "78d7bb84f39059fa554f16cab93a7b8fc0b3f24b5a74998ccb9fc463f30ca287",
       "id": "f76a2465673591a0bdbc6414e5e2915be618073af6709dc6ea4647c69ea421ac",
       "original": "Alberta Blue Cross Scholarship in Pharmacy",
@@ -142541,6 +142613,14 @@
       "original": "Statistics (iPhD)",
       "en": "Statistics (iPhD)",
       "zh": "统计学（iPhD）"
+    },
+    {
+      "reference": "79eb7c8e8ad803fec5eee28f563058de95bbf97f3610f02319b8baa63042cb77",
+      "kind": "scholarship",
+      "id": "b7ffe8545758eda6cb85e5725fa5164016dff2614867746c9f8ece0c2a845bdb",
+      "original": "Tianjin Government Scholarship — Nankai new students 2027",
+      "en": "Tianjin Government Scholarship — Nankai new students 2027",
+      "zh": "天津市政府奖学金—南开大学2027年新生渠道"
     },
     {
       "reference": "79eb92b733ffda5190d3542500093245507caf8ae1139052fe222bf248452675",
@@ -154219,6 +154299,14 @@
       "zh": "社会学—人口学 PhD"
     },
     {
+      "reference": "83d6763eafb3d6c527c663324f42cc285a73328d1f1d39c8e02591fb72d7e2cd",
+      "kind": "scholarship",
+      "id": "68df4e4a3f3e759de2802e41bc83d4cde267a85e27d73c7d5127043441599eca",
+      "original": "Chinese Government Scholarship — Bilateral Program (Type A)",
+      "en": "Chinese Government Scholarship — Bilateral Program (Type A)",
+      "zh": "中国政府奖学金—国别双边项目（A类）"
+    },
+    {
       "reference": "83d6eea1d4c3b05a43e8f2d290ead60566714ad135ba902722ea8c4fdbe126d9",
       "id": "e67ceaaee671f76f164455cb22f27cb5fa9fb23837a36c1501a81e760c6a5810",
       "original": "Professor Kenneth MacLean Bursary",
@@ -156016,6 +156104,14 @@
       "original": "Master of Health Sciences Speech-Language Pathology",
       "en": "Master of Health Sciences Speech-Language Pathology",
       "zh": "健康科学硕士（言语语言病理学）"
+    },
+    {
+      "reference": "854b03c1ec4d854c50382feac605addefb472ea57411499c8bac28dfc135a51d",
+      "kind": "scholarship",
+      "id": "0b02d0bffc7fdb51b0b773a46d09fd6a4020373f7bfa6d36025a59e2d7f3bb08",
+      "original": "Chinese Government Scholarship — University Program (Type B)",
+      "en": "Chinese Government Scholarship — University Program (Type B)",
+      "zh": "中国政府奖学金—高校项目（B类）"
     },
     {
       "reference": "854c0988e2a731698389d1309267a7a97921fbd7fc1b39d1dee207d804d5fb88",
@@ -173971,6 +174067,14 @@
       "original": "MPhil-PhD in Marketing",
       "en": "MPhil-PhD in Marketing",
       "zh": "市场营销MPhil-PhD"
+    },
+    {
+      "reference": "958bc282425e8312a4232dab31baca609704578aa5a6cbc42345475cc60ec203",
+      "kind": "scholarship",
+      "id": "8dd08e4c510d077867a29a8cd7716f2142730fe1987ad535b0c01d21817ebd44",
+      "original": "Southeast University President Scholarship — official listing",
+      "en": "Southeast University President Scholarship — official listing",
+      "zh": "东南大学校长奖学金—官方目录"
     },
     {
       "reference": "958be150e7f4216c7fd40e79b6e384a644ebcdf33b7582d57ce40d492ae783a8",
@@ -200832,6 +200936,14 @@
       "zh": "市场营销理学士（BSc，含海外学习）"
     },
     {
+      "reference": "ac5b18975eae4eeabf1e6a814473a8128499bcf9bb1034e4c9678e4b6cac6c79",
+      "kind": "scholarship",
+      "id": "7523e5fab676f6fca36181285e6cf767152ecef5443941ad55b5819176d0ae9e",
+      "original": "Beijing Government Scholarship for International Students",
+      "en": "Beijing Government Scholarship for International Students",
+      "zh": "北京市外国留学生奖学金"
+    },
+    {
       "reference": "ac5b1fbb28a3a542ede87633a42f3882be2dd0a2f1696f7786f51667d3b6f34f",
       "id": "794f30c93689f0aca3cb7551d7f2427fd8ceabe9c91ba21573ab031e8c55d011",
       "original": "Master of Teaching (Secondary)",
@@ -216064,6 +216176,14 @@
       "zh": "公共关系（本科专业方向）"
     },
     {
+      "reference": "b92ab8797e23a53113f4595d20cdc3cc77cfce3da3ba29ce1ad466c67983fe3b",
+      "kind": "scholarship",
+      "id": "5e3714b16f82d402d475fda85af98330d50728c8671106ce87eed5e587fdfc61",
+      "original": "Shanghai Jiao Tong University Scholarship",
+      "en": "Shanghai Jiao Tong University Scholarship",
+      "zh": "上海交通大学奖学金"
+    },
+    {
       "reference": "b92aba54fbb16bcb01ebacf1322d7060a97e1067a2b4e3c0278b6cc092fcbc4b",
       "id": "1fada4543a183075aee086922482cf0ba33fb6e39c34fed7a7f0ff012a7ea0c9",
       "original": "The Godfrey Ridout Scholarship",
@@ -222943,6 +223063,14 @@
       "original": "Bruce Wilson Memorial Scholarship in Secondary Education",
       "en": "Bruce Wilson Memorial Scholarship in Secondary Education",
       "zh": "Bruce Wilson中等教育纪念奖学金"
+    },
+    {
+      "reference": "beb56d48358f9047e81ee7402462c60c8dcb9b6aa86cbbcbe3e8a0fab7aff80c",
+      "kind": "scholarship",
+      "id": "ce2e0b65eb1c073e7c49f5f4b7c8e28a888ce5e225747e6bd307532abca31784",
+      "original": "CAS-ANSO Scholarship (2027)",
+      "en": "CAS-ANSO Scholarship (2027)",
+      "zh": "CAS-ANSO奖学金（2027年）"
     },
     {
       "reference": "bebf26382e68997ac664c8a66eda95d4e1b69b051d72349833d04387f4d86a6e",
@@ -247576,6 +247704,14 @@
       "original": "Educational and Training Sciences for Work and Organizations",
       "en": "Educational and Training Sciences for Work and Organizations",
       "zh": "工作与组织教育及培训科学"
+    },
+    {
+      "reference": "d3f4b005d3fa6a5f128c7278470d24ae95a73398418cb1e9f4d92008bf58da64",
+      "kind": "scholarship",
+      "id": "5e79cebbd1ae4940c394dc09b9d01978a8d4c7d34afda273b355dae85af2d7fe",
+      "original": "HIT International Students Scholarship",
+      "en": "HIT International Students Scholarship",
+      "zh": "哈尔滨工业大学国际学生奖学金"
     },
     {
       "reference": "d3f7a703758cb05a85d71da1a5617319d3af2bb3cb6a099f12266d327471b80c",
@@ -278399,6 +278535,14 @@
       "zh": "昆士兰大学副校长奖学金"
     },
     {
+      "reference": "ee9fdffb48a4fd2934ef42ee934ece27c13edc71a57661be8543938391baa33b",
+      "kind": "scholarship",
+      "id": "1bda28396faf2d6643a9bffed79b38bfdb780fc2c160d7c61d845c27b09c4e5f",
+      "original": "Fujian Provincial Government Scholarship — XMU 2027 route",
+      "en": "Fujian Provincial Government Scholarship — XMU 2027 route",
+      "zh": "福建省政府外国留学生奖学金—厦门大学2027年渠道"
+    },
+    {
       "reference": "eea0b380a8f7eb387ddf7c65e03b627c70f3bd900d29bab8ee0bef25ecd3e319",
       "id": "30944a472a6d7ceebe2fd5d956f2d61368d0ab1c63accd4aa5d2e722071b3d40",
       "original": "PhD Scholarship in Chinese Temple Theatre Architecture",
@@ -297794,6 +297938,14 @@
       "original": "Quinquin Foundation Scholarship",
       "en": "Quinquin Foundation Scholarship",
       "zh": "Quinquin Foundation 奖学金"
+    },
+    {
+      "reference": "ffeb8525fa1560752479bdd2795c59a5358355ad9f3756b788f0864b47c8a672",
+      "kind": "scholarship",
+      "id": "d1cb269718c7756357215bd6e3589b641e06c3c98f220aa6d1eaaacc80e0d0c0",
+      "original": "Shanghai Government Scholarship for International Students",
+      "en": "Shanghai Government Scholarship for International Students",
+      "zh": "上海市外国留学生政府奖学金"
     },
     {
       "reference": "ffeca9421fc11290d8a96325e000a1065ff39b830f4ef9729bcaa5a0b78a7a5d",

@@ -38,6 +38,9 @@ def test_every_profile_has_real_indexed_programme_and_checked_funding():
     assert all(degrees[degree] >= 2 for degree in ("bachelor", "master", "phd"))
     assert len({row.country for row in profiles}) >= 10
     for profile in profiles:
+        if profile.coverage_status == "institution_directory":
+            assert not profile.degree_offerings and not profile.subject_areas
+            continue
         programmes = [
             row
             for row in records
@@ -135,12 +138,12 @@ def test_funding_provider_and_benefit_are_independent_and_never_inferred(tmp_pat
     assert not any("Discount" in row.name for row in full)
     tuition_only = service.search(funding="full_tuition")
     assert all(row.catalogue.benefit_type != "full" for row in tuition_only)
-    assert len(service.search(provider_category="university", kind="scholarship")) == 3
+    assert len(service.search(provider_category="university", kind="scholarship")) == 10
     independent = [row for row in awards if row.university_id is None]
     assert len(independent) >= 3
     assert any("Copernicus" in row.name for row in independent)
     assert all(row.catalogue.provider_name and row.catalogue.provider_url for row in independent)
-    assert len(service.universities()) == 50  # Provider cards never masquerade as universities.
+    assert len(service.universities()) == 165  # Providers never masquerade as universities.
     details = tuition_only[0].catalogue.model_dump()
     with pytest.raises(ValidationError, match="discount"):
         CatalogueDetails.model_validate({**details, "benefit_type": "tuition_discount"})
@@ -232,7 +235,7 @@ def test_http_paging_filters_and_exact_capability_map(tmp_path):
             offset = page["next_offset"]
         assert len(pages) == page["total_count"] == len(set(pages))
         filtered = c.get("/api/catalogue?kind=scholarship&provider_category=university")
-        assert filtered.json()["data"]["total_count"] == 3
+        assert filtered.json()["data"]["total_count"] == 10
         assert c.get("/api/catalogue?limit=101").status_code == 422
         assert c.get("/api/catalogue?offset=-1").status_code == 422
         assert c.get("/api/catalogue?benefit_type=fully_funded").status_code == 422

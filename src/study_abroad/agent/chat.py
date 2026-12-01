@@ -110,6 +110,8 @@ information was not retrieved. Say "not assessed by this inspection", not "no aw
 or funding information was found/retrieved". This also applies to older results that
 have no coverage metadata. Do not infer funding availability, 2027 applicability,
 amounts or applicant eligibility without specific supporting evidence.
+Serve applicants of any nationality, including international students applying to China.
+Do not infer citizenship, residency, fee status or scholarship eligibility from interface language.
 Missing intake requires clarification before research. Only an explicit uncertain
 answer permits allow_provisional=true; never adopt a source intake as the user choice.
 For a saved-scope recheck pass its explicit application_id. Independent inspections

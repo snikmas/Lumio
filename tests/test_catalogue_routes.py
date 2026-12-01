@@ -35,7 +35,7 @@ def test_eight_dossiers_span_degrees_and_preserve_ids_and_source_scope():
     assert levels["bachelor"] >= 2 and levels["master"] >= 2 and levels["phd"] >= 2
     countries = {records[row.opportunity_id].target.country for row in routes}
     assert {"United States", "United Kingdom", "Australia"} <= countries
-    assert len(universities()) == 50
+    assert len(universities()) == 165
     for route in routes:
         item = records[route.opportunity_id]
         assert item.target.target_id == item.opportunity_id

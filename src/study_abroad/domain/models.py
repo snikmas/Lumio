@@ -163,7 +163,7 @@ class ScholarshipBenefit(DomainModel):
     description: NonEmptyText
     money: Money | None = None
     tuition_percent: Decimal | None = Field(default=None, gt=0, le=100, allow_inf_nan=False)
-    period: Literal["academic_year", "once", "programme"]
+    period: Literal["academic_year", "once", "programme"] | None
 
     @model_validator(mode="after")
     def validate_benefit_amount(self) -> Self:
@@ -177,7 +177,8 @@ class ScholarshipOpportunity(SourcedDetail):
 
     scholarship_id: UUID = Field(default_factory=uuid4)
     name: NonEmptyText
-    qualification: Qualification
+    # Scheme summaries may cover several degree levels; do not invent a single one.
+    qualification: Qualification | None
     benefits: list[ScholarshipBenefit] = Field(min_length=1)
     conditions: list[NonEmptyText] = Field(min_length=1)
     application_method: NonEmptyText

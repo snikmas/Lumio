@@ -5,7 +5,7 @@ import type {Evidence, Target} from './workspace-api'
 type Money = {amount: string | null; currency: string}
 type SourcedDeadline = {label: string; source_text: string; date: string | null; time: string | null; timezone: string | null; applicable_scope: string; evidence_ids: string[]}
 type Fee = {evidence_state?: string; description: string; money: Money; period: string; note: string; academic_year?: string | null}
-type Benefit = {description: string; money?: Money | null; tuition_percent?: string | null; period?: string}
+type Benefit = {description: string; money?: Money | null; tuition_percent?: string | null; period?: string | null}
 export type CatalogueRequirement = {requirement_id: string; text: string; evidence_ids: string[]; document_kind: string | null; applicable_scope?: string}
 
 export type Opportunity = {
@@ -51,10 +51,15 @@ export type University = {
   aliases?: string[]
   country: string
   city?: string | null
-  programme_directory_url?: string
+  official_url?: string | null
+  designations?: ("985" | "211")[]
+  coverage_status?: "selected_programmes" | "institution_directory"
+  evidence?: Evidence[]
+  gaps?: string[]
+  programme_directory_url?: string | null
   scholarship_directory_count?: number | null
   programme_directory_count?: number | null
-  funding_directory_url?: string
+  funding_directory_url?: string | null
   checked_at?: string
   coverage_note: string
   funding_coverage: string
@@ -83,6 +88,7 @@ export const degreeLabels: Record<string, string> = localizedLabels({bachelor: '
 
 // The backend catalogue_matching.py uses these same indexed terms and subject families.
 const countryTerms: Record<string, readonly string[]> = {
+  cn: ["China", "中国", "Mainland China", "中国大陆", "PRC"],
   gb: ["United Kingdom", "英国", "UK", "Great Britain"],
   ie: ["Ireland", "爱尔兰"],
   nl: ["Netherlands", "荷兰"],

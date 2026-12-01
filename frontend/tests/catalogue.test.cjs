@@ -27,6 +27,19 @@ const full = {
 }
 const catalogue = [programme, discount, full]
 
+test('China destination aliases stay distinct from Hong Kong', () => {
+  const china = {...programme, target: {...programme.target, country: 'China'}}
+  const hongKong = {...programme, target: {...programme.target, country: 'Hong Kong'}}
+  for (const country of ['CN', 'China', '中国', 'Mainland China']) {
+    assert.deepEqual(filterOpportunities([china, hongKong], [china, hongKong], [], {...filters, country}), [china])
+  }
+})
+
+test('unknown award duration does not become whole-programme funding', () => {
+  assert.equal(benefitTerms({description: 'Unknown duration', period: null}), '金额或比例待核实 · 期限待核实')
+  assert.match(benefitTerms({description: 'One year', period: 'academic_year'}), /每学年/)
+})
+
 test('catalogue search matches the displayed Chinese name and sourced aliases', () => {
   for (const query of ['海汐大学', '旧港学院', ' ＴＩＤＥＬＩＮＥ ＣＯＬＬＥＧＥ ', '英国']) {
     assert.deepEqual(filterOpportunities(catalogue, catalogue, [university], {...filters, query}), catalogue)

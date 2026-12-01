@@ -13,7 +13,7 @@ export type DraftFee = SourcedDraftDetail & {
 }
 export type Scholarship = SourcedDraftDetail & {
   scholarship_id: string; name: string; note: string; application_url: string | null; application_method: string
-  benefits: { description: string; money: Money | null; tuition_percent: string | null; period: 'academic_year' | 'once' | 'programme' }[]
+  benefits: { description: string; money: Money | null; tuition_percent: string | null; period: 'academic_year' | 'once' | 'programme' | null }[]
   conditions: string[]; consideration_state: 'unassessed' | 'needs_review' | 'not_applicable' | 'applicable'
 }
 export type ApplicationKind = 'admission' | 'scholarship'

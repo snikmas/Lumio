@@ -90,7 +90,7 @@ function DraftCostsAndFunding({draft}: {draft: Draft}) {
         <small>{[considerationLabels[award.consideration_state], requirementEvidence[award.evidence_state], display(award.applicable_scope)].filter(Boolean).join(' · ')}</small>
         {!!award.benefits?.length && <ul>{award.benefits.map((benefit, i) => <li key={i}>
           <ChineseText value={benefit.description}/> · {benefit.money ? moneyLabel(benefit.money)
-            : benefit.tuition_percent != null ? t("学费减免 {0}%", benefit.tuition_percent) : t("金额待核实")} · {costPeriods[benefit.period]}
+            : benefit.tuition_percent != null ? t("学费减免 {0}%", benefit.tuition_percent) : t("金额待核实")} · {benefit.period ? costPeriods[benefit.period] : t("期限{0}", t("待核实"))}
         </li>)}</ul>}
         {!!award.conditions?.length && <><p>{t("适用条件")}</p><ul>{award.conditions.map((condition, i) => <li key={i}><ChineseText value={condition}/></li>)}</ul></>}
         {award.application_method && <p>{t("申请方式：")}<ChineseText value={award.application_method}/></p>}

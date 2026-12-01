@@ -127,11 +127,10 @@
 }
 
 .saveBar {
-  z-index: 4;
   background: var(--card);
-  border-block-end: 1px solid var(--border);
-  padding-block: 12px;
-  margin-block: -12px 24px;
+  border-block-start: 1px solid var(--border);
+  padding: 16px;
+  margin: 0;
 }
 
 .help {
@@ -150,16 +149,6 @@
   padding-block-start: 8px;
 }
 
-@media (min-width: 856px) {
-  .saveBar {
-    position: sticky;
-    top: 12px;
-  }
-
-  .form :is(input, select, textarea) {
-    scroll-margin-block-start: 180px;
-  }
-}
 
 .changedFields {
   display: grid;
@@ -256,7 +245,54 @@
   .documents form button { justify-self: start; }
 }
 
-.profile{max-width:1100px}.profile .form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:20px;padding:0;border:0;background:transparent}.form>.saveBar{grid-column:1/-1;background:var(--muted);border-radius:10px;padding:14px 18px}.form>fieldset{min-width:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px!important;margin:0;align-self:start}.form>fieldset[hidden]{display:none}.form>fieldset:first-of-type{grid-row:2/4}.form>fieldset legend{font:500 22px var(--display-font);padding:0 6px}.form .grid{grid-template-columns:1fr;gap:16px}.form .grid label{font-size:12px}.form :is(input,select,textarea){border-color:var(--border);font-size:12px}.form .help{font-size:11px}.experienceField{display:grid;gap:12px;font-weight:500}.experienceField textarea{width:100%;padding:14px;border:1px solid var(--border);border-radius:8px}.profile[data-section=experience] .form{grid-template-columns:1fr}.profile[data-section=experience] fieldset{grid-row:auto}.documents{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:20px}@media(max-width:850px){.profile .form{grid-template-columns:1fr}.form>fieldset:first-of-type{grid-row:auto}}
-.form[hidden],.profileOverview[hidden]{display:none}.profileBanner{display:flex;align-items:center;gap:18px;margin-bottom:24px}.profileBanner>div:nth-child(2){flex:1}.profileBanner h2{font:500 27px var(--display-font);margin:0}.profileBanner p{font-size:12px;color:var(--muted-foreground)}.profileInitial{width:64px;height:64px;background:var(--muted);border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;font:500 30px var(--display-font)}.overviewColumns{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:24px}.factCard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px}.factCard h2{font:500 23px var(--display-font);margin:0 0 18px}.factCard h3{font-size:13px}.factCard p,.factCard li{font-size:12px;line-height:1.7;color:var(--muted-foreground)}.factCard dl{margin:0}.factCard dl>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}.factCard dt{color:var(--muted-foreground)}.factCard dd{margin:0}.provenance{font-size:9px;padding:4px 7px;border-radius:5px;background:var(--muted);color:var(--muted-foreground);width:fit-content}.factCard dl .provenance{grid-column:2}.narrative{white-space:pre-wrap}.factCard>button{display:flex;margin-top:20px}.editHeading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}@media(max-width:850px){.overviewColumns{grid-template-columns:1fr}.profileBanner{flex-wrap:wrap}.factCard dl>div{grid-template-columns:110px minmax(0,1fr)}}
-.profile :global(.page-heading h1),.profileBanner h2{font-family:var(--display-font);font-size:30px;font-weight:600}.factCard h2{font-family:var(--display-font);font-size:15px;font-weight:600}.factCard>h2{padding-bottom:12px;border-bottom:1px solid var(--border)}.documents h2{font:400 18px Inter,sans-serif}
+.profile{max-width:1100px}
+.profile .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0;border:0;background:transparent;align-items:start}
+.form>.saveBar{grid-column:1/-1;background:var(--muted);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.form>fieldset{min-width:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px!important;margin:0}
+.form>fieldset[hidden]{display:none}
+.form>fieldset:last-of-type{grid-column:1/-1}
+.form>fieldset legend{float:left;width:100%;font:600 16px var(--display-font);padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+.form>fieldset legend+*{clear:both}
+.form .grid{grid-template-columns:1fr;gap:14px}
+.form>fieldset:last-of-type .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.form .grid label{font-size:12px}
+.form :is(input,select,textarea){border-color:var(--border);font-size:12px;scroll-margin-block:24px}
+.form .help{font-size:11px}
+.experienceField{display:grid;gap:12px;font-weight:500}
+.experienceField textarea{width:100%;padding:14px;border:1px solid var(--border);border-radius:8px}
+.profile[data-section=experience] .form{grid-template-columns:1fr}
+.documents{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
+.form[hidden],.profileOverview[hidden]{display:none}
+.profileBanner{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.profileBanner>div:nth-child(2){flex:1}
+.profileBanner h2{font:600 30px var(--display-font);margin:0}
+.profileBanner p{font-size:12px;color:var(--muted-foreground)}
+.profileInitial{width:48px;height:48px;background:var(--muted);border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;font:500 24px var(--display-font);flex:none}
+.overviewColumns{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+.overviewColumns>div,.overviewColumns>aside{min-width:0}
+.factCard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-bottom:12px;overflow-wrap:anywhere}
+.scoreCard,.languageCard{min-height:163px}
+.profile .overviewColumns .factCard h2{font:600 15px var(--display-font);margin:0 0 8px}
+.factCard>h2{padding:8px 10px;background:var(--muted)}
+.profile .overviewColumns>aside .factCard>h2{background:none;padding:0;font:400 18px Inter,sans-serif}
+.factCard h3{font-size:13px;font-weight:500;margin:0 0 5px}
+.factCard p,.factCard li{font-size:11.5px;line-height:1.6;color:var(--muted-foreground)}
+.factCard dl{margin:0}
+.factCard dl>div{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.factCard dl>div:last-child{border-bottom:0}
+.factCard dt{color:var(--muted-foreground);font-size:12px}
+.factCard dd{margin:0;white-space:pre-wrap}
+.provenance{font-size:9px;line-height:1.4;padding:2px 6px;border-radius:5px;background:var(--muted);color:var(--muted-foreground);width:fit-content;white-space:nowrap}
+.factCard dl .provenance{justify-self:end}
+.narrative{white-space:pre-wrap}
+.factCard>button{display:flex;margin-top:10px}
+.editHeading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.documents h2{font:400 18px Inter,sans-serif}
+.profile[data-section=experience] .factCard>h2{background:none;padding:0;font:500 20px Inter,sans-serif}
+.profile[data-section=experience] .overviewColumns>aside>.factCard:first-child{background:none;border:0;padding:0}
+@container workspace (max-width:760px){.overviewColumns{grid-template-columns:1fr}.profile .form{grid-template-columns:1fr}}
+@media(max-width:850px){.overviewColumns,.profile .form{grid-template-columns:1fr}.profileBanner{flex-wrap:wrap}}
+@media(max-width:540px){.factCard dl>div{grid-template-columns:90px minmax(0,1fr)}.factCard dl .provenance{grid-column:2;justify-self:start}.form>fieldset:last-of-type .grid{grid-template-columns:1fr}}
 .profile{width:100%;max-width:none;max-inline-size:none;margin-inline:0}.profileBanner h1{font:600 30px/1.25 var(--display-font);margin:0}.profileOverview{width:100%}.profileBanner{min-height:78px}
+
+.profile .overviewColumns>aside .factCard>h2{padding:0;background:none;font:400 18px/1.5 Inter,sans-serif}

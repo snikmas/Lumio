@@ -212,20 +212,14 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
         <div className={styles.overviewColumns}><div>
           {section==='experience'?<section className={styles.factCard}><small>EXPERIENCE & EVIDENCE</small><h2>Your experience</h2><p className={styles.narrative}>{profile.fields.background||'No experience recorded yet. Add your role, contribution, outcome and evidence.'}</p><span className={styles.provenance}>{profile.fields.background?'You entered':'Not recorded'}</span><button className="outline-button" onClick={()=>setEditingProfile(true)}>Edit experience</button></section>:<>
           <section className={styles.factCard}><h2>Education</h2><dl>{savedFields(profile.fields,chinese).filter(row=>[labels.school,labels.prior_major,labels.education].includes(row.label)).map(row=><div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd><span className={styles.provenance}>{row.value===formatValue(undefined)?'Not recorded':'You entered'}</span></div>)}</dl></section>
-          <section className={styles.factCard}><h2>Background & scores</h2><p className={styles.narrative}>{profile.fields.background||'No scores or background recorded yet.'}</p><span className={styles.provenance}>{profile.fields.background?'You entered':'Not recorded'}</span></section>
-          <section className={styles.factCard}><h2>Goals</h2><dl>{savedFields(profile.fields,chinese).filter(row=>![labels.school,labels.prior_major,labels.education,labels.background].includes(row.label)).map(row=><div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></section></>}
-        </div><aside><section className={styles.factCard}><h2>{section==='experience'?'Keep the evidence close':'Your profile, connected'}</h2><p>Confirm facts before using them in an application. A profile edit does not overwrite a saved application.</p><h3>Documents · {profile.documents.length}</h3>{profile.documents.length?<ul>{profile.documents.map(doc=><li key={doc.document_id}>{doc.filename}</li>)}</ul>:<p>No profile documents linked yet.</p>}<button className="outline-button" onClick={()=>onDocuments?.()}>Manage documents</button></section><section className={styles.factCard}><h2>Used with your approval</h2><p>Your profile can support application preparation. Private files are only shared with a model after the conversation’s consent step.</p></section></aside></div>
+          <section className={`${styles.factCard} ${styles.scoreCard}`}><h2>Background & scores</h2><p className={styles.narrative}>{profile.fields.background||'No scores or background recorded yet.'}</p><span className={styles.provenance}>{profile.fields.background?'You entered':'Not recorded'}</span></section>
+          <section className={`${styles.factCard} ${styles.languageCard}`}><h2>Languages</h2><p>Structured language levels are not recorded in this workspace. Keep confirmed test results in your background notes.</p></section>
+          <section className={styles.factCard}><h2>Goals</h2><dl>{savedFields(profile.fields,chinese).filter(row=>![labels.school,labels.prior_major,labels.education,labels.background].includes(row.label)).map(row=><div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd><span className={styles.provenance}>{row.value===formatValue(undefined)?'Not recorded':'You entered'}</span></div>)}</dl></section>
+          <section className={styles.factCard}><h2>Experience</h2><p className={styles.narrative}>{profile.fields.background||'No experience recorded yet.'}</p><button className="outline-button" onClick={()=>setEditingProfile(true)}>Edit experience and background</button></section></>}
+        </div><aside><section className={styles.factCard}><h2>{section==='experience'?'Make the contribution specific':`Documents · ${profile.documents.length}`}</h2><p>{section==='experience'?'What did you do? Who used it? What changed? Keep your role, contribution and evidence together.':'Upload once and choose where each file is used. Linking a file does not confirm its contents.'}</p><button className="outline-button" onClick={()=>onDocuments?.()}>Manage documents</button></section>{profile.documents.map(doc=><section className={styles.factCard} key={doc.document_id}><h3>{doc.filename}</h3><p>Linked to your profile</p></section>)}<section className={styles.factCard}><h2>Used with your approval</h2><p>A profile edit does not overwrite a saved application. Private files are shared with a model only after the conversation’s consent step.</p></section></aside></div>
       </div>
       {editingProfile&&<div className={styles.editHeading}><h2>Edit {section==='experience'?'experience':'profile facts'}</h2><button className="outline-button" onClick={()=>setEditingProfile(false)}>View saved profile</button></div>}
       <form hidden={!editingProfile} className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
-        <div className={styles.saveBar}>
-          <div className={`action-row ${styles.actions}`}>
-            <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>{t("确认并保存资料")}</button>
-            <button type="button" className="outline-button" disabled={blocked} onClick={() => void reset()}>{t("重新读取已保存版本")}</button>
-            <span role="status">{reloading ? t("正在读取已保存资料…") : external ? t("资料有更新，请先核对上方的最新资料") : notice || (dirty ? t("有未保存的修改") : t("所有修改已保存"))}</span>
-          </div>
-          <p className={styles.help}>{t("保存即确认这份资料。在申请中预览并确认后，才会用于该申请。")}</p>
-        </div>
         {section==='experience'&&<fieldset disabled={inputsBlocked}><legend>Experience & achievements</legend><p className={styles.help}>Record research, work, projects, volunteering and achievements. Include your role, dates, contribution and results.</p><label className={styles.experienceField}>Your experience<textarea rows={12} value={fields.background} maxLength={4000} onChange={event=>edit('background',event.target.value)}/></label><p className={styles.help}>You entered · These notes remain in your confirmed profile. They are not automatically sent to a model.</p></fieldset>}
         <fieldset disabled={inputsBlocked} hidden={section==='experience'}>
           <legend>{t("我的教育经历")}</legend>
@@ -310,8 +304,16 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
           </label>
           {fields.budget && <BudgetFields budget={fields.budget} onChange={value => edit('budget', value)}/>}
         </fieldset>
+        <div className={styles.saveBar}>
+          <div className={`action-row ${styles.actions}`}>
+            <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>{t("确认并保存资料")}</button>
+            <button type="button" className="outline-button" disabled={blocked} onClick={() => void reset()}>{t("重新读取已保存版本")}</button>
+            <span role="status">{reloading ? t("正在读取已保存资料…") : external ? t("资料有更新，请先核对上方的最新资料") : notice || (dirty ? t("有未保存的修改") : t("所有修改已保存"))}</span>
+          </div>
+          <p className={styles.help}>{t("保存即确认这份资料。在申请中预览并确认后，才会用于该申请。")}</p>
+        </div>
       </form>
-      <div hidden={section==='experience'}><ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
+      <div hidden={!editingProfile||section==='experience'}><ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
         reloadProfile={load}
         onProfile={value => setEditor(previous => receiveProfile(previous, value))}/></div>
     </>}

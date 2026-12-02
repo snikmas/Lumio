@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const F = require('./navigation-catalogue-fixture.cjs')
+const {assertPreviewReady} = require('./review-preview.cjs')
 const origin = process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 90_000}
 const output = process.env.LUMIO_SCREENSHOT_DIR
@@ -31,6 +32,7 @@ function applications() {
 }
 async function visit(run,{empty=false}={}) {
   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
+  assertPreviewReady(origin)
   const browser=await chromium.launch({headless:true})
   try {
     const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce',serviceWorkers:'block'})
@@ -44,7 +46,7 @@ async function visit(run,{empty=false}={}) {
     const page=await context.newPage();page.setDefaultTimeout(12000)
     const errors=[];page.on('pageerror',e=>errors.push(e.message))
     await page.goto(origin,{waitUntil:'domcontentloaded'})
-    await page.getByRole('region',{name:'Your journey'}).getByRole('list',{name:'Application milestones'}).waitFor()
+    await page.getByRole('heading',{name:'Your next chapter starts here',exact:true}).waitFor()
     await run(page,fixture)
     assert.deepEqual(fixture.unexpected,[]);assert.deepEqual(errors,[])
   } finally {await browser.close()}
@@ -53,45 +55,36 @@ const button=(p,name)=>p.getByRole('button',{name,exact:true})
 const snap=async(p,name)=>{if(output)await p.screenshot({path:`${output}/${name}.png`,fullPage:false})}
 const noOverflow=async p=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
 
-test('illustrated journey keeps the application and inspected stage across both sizes and the companion',options,async()=>visit(async page=>{
-  const journey=page.getByRole('region',{name:'Your journey'})
-  await button(journey,/Eastport/).click()
-  await journey.getByText('2 of 3 complete',{exact:true}).waitFor()
-  await snap(page,'home-expanded-desktop')
-  const expandedHeight=(await page.locator('#home-journey-map').boundingBox()).height
-  await button(journey,'Compact view').click()
-  assert((await page.locator('#home-journey-map').boundingBox()).height<expandedHeight)
-  await journey.getByRole('button',{name:'Open requirement: Transcript',exact:true}).waitFor()
-  assert.equal(await journey.getByText('Degree certificate',{exact:true}).count(),0)
-  await button(journey,'Waiting').click()
-  assert.equal(await button(journey,'Prepare').getAttribute('aria-current'),'step')
-  await button(journey,'Expand journey').click()
-  assert.equal(await button(journey,'Waiting').getAttribute('aria-expanded'),'true')
-  await button(journey,'Prepare').click()
-  await button(journey,'Compact view').click()
+test('Today keeps the selected application and outstanding task across both sizes and the companion',options,async()=>visit(async page=>{
+  const selected=page.getByRole('combobox',{name:'Active application',exact:true})
+  const east=applications()[1].application.application_id
+  await selected.selectOption(east)
+  await page.getByRole('heading',{name:'Transcript',exact:true}).waitFor()
+  await page.getByText('2 of 3 recorded requirements complete',{exact:true}).waitFor()
+  await snap(page,'home-current-task-desktop')
   await page.setViewportSize({width:1280,height:1000})
   await page.locator('.assistant-launcher').click()
   await page.locator('.assistant-docked').waitFor()
-  assert.equal(await button(journey,/Eastport/).getAttribute('aria-pressed'),'true')
-  await journey.getByRole('button',{name:'Open requirement: Transcript',exact:true}).waitFor()
-  await snap(page,'home-compact-companion')
-  await button(journey,/Northbridge/).click()
-  await journey.getByText('Synthetic acknowledgement NB-41',{exact:true}).waitFor()
-  await button(journey,'Expand journey').click()
-  await snap(page,'home-waiting-companion')
-  for(const width of [390,320]) {await page.setViewportSize({width,height:1000});await noOverflow(page)}
+  assert.equal(await selected.inputValue(),east)
+  await page.getByRole('heading',{name:'Transcript',exact:true}).waitFor()
+  for(const width of [390,320]){
+    await page.setViewportSize({width,height:1000})
+    const panel=page.locator('#agent-chat-panel')
+    if(await panel.getAttribute('aria-hidden')==='false')await panel.press('Escape')
+    assert.equal(await selected.inputValue(),east)
+    await noOverflow(page)
+  }
+  await page.reload({waitUntil:'networkidle'})
+  assert.equal(await selected.inputValue(),east)
+  await page.getByRole('heading',{name:'Transcript',exact:true}).waitFor()
 }))
 
-test('empty Home keeps a small dismissible welcome and the same two journey views',options,async()=>visit(async page=>{
-  const hero=page.locator('.home-hero')
-  assert((await hero.boundingBox()).height<180)
-  await snap(page,'home-empty-desktop')
-  await button(page,'Compact view').click()
-  await button(page,'Expand journey').click()
-  await button(hero,'Dismiss').click()
-  await page.reload()
-  await page.getByRole('region',{name:'Your journey'}).waitFor()
-  assert.equal(await hero.count(),0)
+test('fresh Today keeps exploration explicit without inventing application progress',options,async()=>visit(async(page,fixture)=>{
+  await page.getByRole('heading',{name:'Find a programme you want to make room for.',exact:true}).waitFor()
+  await button(page,'Explore universities').click()
+  await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
+  assert.deepEqual(fixture.requests.filter(request=>request.method!=='GET'),[])
+  await noOverflow(page)
 },{empty:true}))
 
 test('Explore filters, map, photo cards and programme Back preserve the exact search',options,async()=>visit(async(page,fixture)=>{
@@ -147,10 +140,14 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     await button(page,'Browse all programmes').click()
     const directory=page.locator('section[aria-labelledby="university-programme-directory"]')
     await directory.getByRole('heading',{name:'Programmes',exact:true}).waitFor()
+    await button(directory,'Admissions notes').waitFor()
     await directory.getByLabel('Degree',{exact:true}).selectOption('master')
     await directory.getByLabel('Search programmes',{exact:true}).fill('Tidal')
     await snap(page,docked?'directory-companion':'directory-desktop')
-    await directory.locator('[data-programme-row]').first().scrollIntoViewIfNeeded()
+    await directory.getByRole('status').filter({hasText:/^Showing 1 of 1 matching programmes$/}).waitFor()
+    assert.equal(await directory.locator('[data-programme-row]').count(),1)
+    const programmeRow=directory.locator('[data-programme-row]').filter({has:button(page,F.degree.name)})
+    await programmeRow.scrollIntoViewIfNeeded()
     await snap(page,docked?'directory-rows-companion':'directory-rows-desktop')
     await button(directory,F.degree.name).click()
     await button(page,'Back to university').click()
@@ -159,14 +156,14 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     await button(page,'Back to universities').click()
     assert.equal(await country.inputValue(),'United Kingdom');assert.equal(await search.inputValue(),'Tidal')
     await button(card,F.institution.name).and(page.locator(':focus')).waitFor()
-    await page.getByRole('tab',{name:'Scholarships',exact:true}).click()
+    await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Scholarships').click()
     assert.equal(await country.inputValue(),'United Kingdom')
     assert.equal(await page.getByRole('button',{name:/^Filters/}).count(),0)
     const awards=page.getByRole('searchbox',{name:'Search scholarships',exact:true})
     await awards.fill('Harbour');await button(page,F.award.name).waitFor()
     await snap(page,docked?'scholarships-companion':'scholarships-desktop')
     await button(page,'Clear all').click();assert.equal(await country.inputValue(),'')
-    await page.getByRole('tab',{name:'Universities',exact:true}).click()
+    await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Universities').click()
     assert.equal(await search.inputValue(),'Tidal')
     await button(page,'Filters · 2').click()
     await button(dialog,'Reset').click()
@@ -177,23 +174,23 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     await noOverflow(page)
   }
   assert(fixture.requests.some(r=>r.path==='/catalogue/explore'))
+  assert.deepEqual(fixture.requests.filter(request=>request.method!=='GET').map(({method,path})=>({method,path})),[
+    {method:'PUT',path:`/saved/universities/${knownId}`},
+  ])
 }))
 
-test('shell language and collapse controls remain keyboard accessible',options,async()=>visit(async page=>{
+test('shell language controls remain keyboard accessible with the fixed rail',options,async()=>visit(async page=>{
   const globe=button(page,'Display language')
   await globe.focus();await page.keyboard.press('Enter')
   await snap(page,'language-menu-desktop')
   await page.keyboard.press('Escape');assert(await globe.evaluate(el=>el===document.activeElement))
-  assert.equal(await globe.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px')
   await globe.press('Enter');await page.getByRole('menuitemradio',{name:'中文',exact:true}).click()
   await page.reload();await button(page,'显示语言').waitFor()
   await button(page,'显示语言').click();await page.getByRole('menuitemradio',{name:'English',exact:true}).click()
-  const collapse=button(page,'Collapse sidebar')
-  assert.equal((await collapse.innerText()).trim(),'');assert(await collapse.getAttribute('title'))
-  await collapse.click();await page.setViewportSize({width:1280,height:1000});await page.locator('.assistant-launcher').click()
-  await page.locator('.sidebar-collapsed').waitFor()
-  assert.equal(await page.locator('.sidebar').getByRole('button',{name:'Photo credits',exact:true}).count(),0,'Photo credits must not sit in the navigation')
-  await snap(page,'shell-collapsed-companion')
+  assert.equal(await button(page,'Collapse sidebar').count(),0)
+  assert.equal(Math.round((await page.locator('.sidebar').boundingBox()).width),92)
+  await page.setViewportSize({width:1280,height:1000});await page.locator('.assistant-launcher').click()
+  assert.equal(await page.locator('.sidebar').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
   await noOverflow(page)
 }))
 
@@ -209,7 +206,7 @@ test('photo credits sit with the university results and stay reachable from Save
   assert.equal(await modal.getByRole('listitem').count(),50)
   await snap(page,'credits-explore')
   await page.keyboard.press('Escape');assert(await credits.evaluate(el=>el===document.activeElement))
-  await page.getByRole('navigation').getByRole('button',{name:'Saved',exact:true}).click()
+  await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name:'Plan',exact:true}).click()
   await page.locator('.opportunity-row').first().waitFor()
   const savedCredits=button(page,'Photo credits')
   assert.equal(await savedCredits.count(),1)
@@ -221,15 +218,16 @@ test('photo credits sit with the university results and stay reachable from Save
 }))
 
 
-test('mobile navigation keeps its focus restore without a photo credits entry',options,async()=>visit(async page=>{
+test('mobile More keeps keyboard access without a photo credits navigation entry',options,async()=>visit(async page=>{
   await page.setViewportSize({width:390,height:844})
-  await button(page,'Toggle sidebar').click()
-  const nav=page.locator('.sidebar.mobile-open')
-  await nav.waitFor()
-  assert.equal(await nav.getByRole('button',{name:'Photo credits',exact:true}).count(),0)
-  await page.keyboard.press('Escape')
-  await nav.waitFor({state:'hidden'})
-  assert(await button(page,'Toggle sidebar').evaluate(el=>el===document.activeElement))
+  const nav=page.getByRole('navigation',{name:'Main navigation',exact:true})
+  const more=nav.locator('summary').filter({hasText:'More'})
+  await more.focus();await more.press('Enter')
+  const menu=nav.locator('details').filter({has:page.locator('summary').filter({hasText:'More'})})
+  assert.equal(await menu.getByRole('button',{name:'Photo credits',exact:true}).count(),0)
+  await menu.getByRole('button',{name:'Documents',exact:true}).press('Enter')
+  assert.equal(new URL(page.url()).hash,'#documents')
+  await noOverflow(page)
 }))
 
 

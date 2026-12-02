@@ -32,7 +32,16 @@ type ChatMessage = {
   preference_review_status?: 'pending' | 'confirmed' | 'dismissed' | 'expired'
   research_job_id?: string
 }
-export type Chat = { session_id: string; title: string; route: string; reservation: boolean; status: string; error_code: string | null; pending: string[]; selected_application_id: string | null; workflow_selection_required: boolean; context_revision: string; cloud_consent: boolean; consent_revision: number; workflow_summary: Workflow | null; messages: ChatMessage[]; workflows: Workflow[]; preparation: Preparation | null; actions: ActionReceipt[] }
+export type TurnProgress = {
+  current_human_message_id: string | null
+  pending_stage: 'model' | 'tool' | 'none' | 'unknown'
+  successful_tool_results: number
+  failed_tool_results: number
+  unknown_tool_results: number
+  last_tool: {name: string | null; outcome: 'success' | 'failed' | 'cancelled' | 'unknown'} | null
+  final_answer_retained: boolean
+}
+export type Chat = { session_id: string; title: string; route: string; reservation: boolean; status: string; error_code: string | null; pending: string[]; selected_application_id: string | null; workflow_selection_required: boolean; context_revision: string; cloud_consent: boolean; consent_revision: number; workflow_summary: Workflow | null; messages: ChatMessage[]; workflows: Workflow[]; preparation: Preparation | null; actions: ActionReceipt[]; turn_progress?: TurnProgress }
 export type ReservedChat = Pick<Chat, 'session_id' | 'route'>
 export type ConsentGrant = Pick<Chat, 'route' | 'context_revision' | 'consent_revision'> & {granted: boolean}
 export type ChatSummary = Pick<Chat, 'session_id' | 'title' | 'route' | 'status' | 'selected_application_id'> & {created_at?: string; updated_at?: string}

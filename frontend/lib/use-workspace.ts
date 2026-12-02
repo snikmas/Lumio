@@ -283,22 +283,58 @@ export function useWorkspace() {
     })
   }
 
-  async function newChat() {
+  async function newChat(targetApplicationId?: string, isStillViewing = () => true) {
+    if (!canCreateChat || running.current || pending.current || approval.current || chatControls.current ||
+        (targetApplicationId && !applications.some(app => app.application_id === targetApplicationId))) return false
     const origin = chatNavigation.current
-    const current = () => mounted.current && chatNavigation.current === origin
+    const viewed = applicationNavigation.current
+    const originChat = identity.current.chatId
+    const current = () => mounted.current && chatNavigation.current === origin &&
+      applicationNavigation.current === viewed && isStillViewing()
+    const checkCurrent = () => {
+      if (!current()) throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
+    }
     const id = crypto.randomUUID()
     const create = assistantMutation<ReservedChat>('/chats', `/chats/actions/${id}`, id, {
-      title: t("新对话"),
-    })
-    return execute(async () => {
+      title: t("新对话"), ...(targetApplicationId ? {reservation: true} : {}),
+    }, {recoverReservation: true})
+    let select: {perform: (checkCurrent: () => void) => Promise<{session_id: string}>} | undefined
+    let adopted=false
+    const ok=await execute(async () => {
       if (!current()) return
-      const result = await create.perform(() => {
-        if (!current()) throw new Error('Chat selection changed')
-      }).catch(failure => {
+      try {
+        const reserved = await create.perform(checkCurrent)
+        if (!current()) return
+        if (targetApplicationId) {
+          if (!select) {
+            const snapshot = await api<Chat>(`/chats/${reserved.session_id}`)
+            if (!current()) return
+            const action = crypto.randomUUID()
+            const path = `/chats/${reserved.session_id}/actions`
+            select = assistantMutation<{session_id: string}>(path, `${path}/${action}`, action, {
+              operation: 'select', application_id: targetApplicationId, expected_context: snapshot.context_revision,
+            })
+          }
+          await select.perform(checkCurrent)
+          if (!current()) return
+          const bound = await api<Chat>(`/chats/${reserved.session_id}`)
+          if (!current()) return
+          if (bound.selected_application_id !== targetApplicationId || bound.cloud_consent) {
+            throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
+          }
+          if (!originChat) moveAssistantDraft(null, reserved.session_id)
+          selectChat(reserved.session_id)
+          setChat(bound)
+          adopted=true
+        } else if (current()) {
+          selectChat(reserved.session_id)
+          adopted=true
+        }
+      } catch (failure) {
         if (current()) throw failure
-      })
-      if (result && current()) selectChat(result.session_id)
+      }
     })
+    return ok&&adopted
   }
 
   async function continueWithApplication(
@@ -738,6 +774,7 @@ export function useWorkspace() {
     })
   }
   const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
+  const canCreateChat=Boolean(connection&&!busy&&!uncertain&&!assistantApproval&&!chatControlCount&&!pendingTurn&&!assistantReadback&&(!chatId||chat?.session_id===chatId))
   const canStopAssistant = Boolean(
     (assistantRequest.current && running.current && !assistantRequest.current.cancelled) ||
     chat?.pending.length || chat?.actions.some(a => a.state === 'pending' && ['message', 'continue'].includes(a.operation)) ||
@@ -759,7 +796,7 @@ export function useWorkspace() {
   })
   return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, busy,
     research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
-    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent, upload,
+    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, canCreateChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent, upload,
     assistantDraft, assistantDrafts, assistantUnlistedDraftChats, setAssistantDraft,
     assistantReference, setAssistantReference,
     assistantApprovalReference: assistantApproval?.intent.operation === 'message' ? assistantApproval.intent.reference : null,

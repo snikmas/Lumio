@@ -4,9 +4,11 @@ import {useSyncExternalStore} from 'react'
 
 type CatalogueView = 'explore' | 'saved'
 export type ExploreTab = 'universities' | 'scholarships'
+export type SavedKind = 'all' | 'programme' | 'scholarship'
 
 export type CatalogueViewState = Readonly<{
   tab: ExploreTab
+  savedKind: SavedKind
   scholarshipQuery: string
   offset: number
   programmeOffset: number
@@ -27,6 +29,7 @@ export type CatalogueViewState = Readonly<{
 
 const exploreDefaults: CatalogueViewState = {
   tab: 'universities',
+  savedKind: 'all',
   scholarshipQuery: '',
   offset: 0,
   programmeOffset: 0,
@@ -66,6 +69,7 @@ function restoreView(defaults: CatalogueViewState, raw: string | null): Catalogu
     if (typeof value === 'string') view[key] = value
   }
   if (stored.tab === 'scholarships') view.tab = stored.tab
+  if (stored.savedKind === 'programme' || stored.savedKind === 'scholarship') view.savedKind = stored.savedKind
   if (typeof stored.offset === 'number' && Number.isSafeInteger(stored.offset) && stored.offset >= 0) view.offset = stored.offset
   if (typeof stored.programmeOffset === 'number' && Number.isSafeInteger(stored.programmeOffset) && stored.programmeOffset >= 0) view.programmeOffset = stored.programmeOffset
   if (typeof stored.group === 'boolean') view.group = stored.group
@@ -134,7 +138,11 @@ export function startUniversityBrowse() {
 }
 
 export function setSavedOpportunity(id: string) {
-  stores.saved.update({selected: id, selectedUniversityId: null, preparing: null})
+  stores.saved.update({savedKind: 'all', selected: id, selectedUniversityId: null, preparing: null})
+}
+
+export function openSavedSection(kind: SavedKind, id?: string) {
+  stores.saved.update({...savedDefaults, savedKind: kind, selected: id ?? null})
 }
 
 export function setExploreFundingPreparation(id: string) {

@@ -64,8 +64,10 @@ async function readContext() {
   return {catalogue, universities}
 }
 
+const readSavedOpportunities = async () => (await api<SavedItem[]>('/saved')).map(normalizeSaved)
+
 async function readSaved() {
-  const items = (await api<SavedItem[]>('/saved')).map(normalizeSaved)
+  const items = await readSavedOpportunities()
   if (items.some(item => (item.current ?? item.snapshot).kind === 'programme')) retireHomeWelcome()
   return items
 }
@@ -130,6 +132,25 @@ type SavedUniversity = {university_id: string; saved_at: string}
 type SchoolSaveAction = {id: string; save: boolean}
 const schoolSaveChanges = new Set<(id: string, item: SavedUniversity | null) => void>()
 const readSavedUniversities = () => api<SavedUniversity[]>('/saved/universities')
+
+/** Bookmark reads only; no catalogue enrichment, onboarding writes or application inference. */
+export function useSavedOpportunities(workspace: Workspace) {
+  const saved = useCatalogueRead(readSavedOpportunities)
+  const receipt = workspace.chat?.messages.filter(message => message.role === 'tool' && message.name === 'catalogue_bookmark').at(-1)?.id
+  const previousReceipt = useRef(receipt)
+  const {load} = saved
+  useEffect(() => {
+    if (receipt && receipt !== previousReceipt.current) void load()
+    previousReceipt.current = receipt
+  }, [receipt, load])
+  return saved
+}
+
+export function useSavedReads(workspace: Workspace) {
+  const saved=useSavedOpportunities(workspace)
+  const universities=useCatalogueRead(readSavedUniversities)
+  return {saved,universities}
+}
 
 function useSchoolSaves() {
   const resource = useCatalogueRead(readSavedUniversities)

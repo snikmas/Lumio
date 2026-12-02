@@ -33,6 +33,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   currentChatId.current = w.chatId
   const [privacyReceipt, setPrivacyReceipt] = useState<{chatId: string; success: boolean} | null>(null)
   const [browserNotice, setBrowserNotice] = useNotice()
+  const [chatCreationResult,setChatCreationResult]=useState<'created'|'rejected'|null>(null)
   useEffect(() => {
     // Polling may update the saved default while this form has an unsaved choice.
     if (!editing.current || selectedRoute === w.aiSettings?.route) {
@@ -63,6 +64,12 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
     }
   }
 
+  async function createDefaultChat() {
+    setChatCreationResult(null)
+    const created=await w.newChat()
+    setChatCreationResult(created?'created':'rejected')
+  }
+
   async function revokeConsent() {
     const chatId = w.chatId
     if (!chatId || w.chatControlBusy) return
@@ -88,7 +95,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
     <div className="settings-grid">
       <section className="settings-section settings-models" aria-labelledby="settings-models">
         <div className="settings-title-row">
-          <h2 id="settings-models">{t("模型与连接")}</h2>
+          <h2 id="settings-models" tabIndex={-1}>{t("模型与连接")}</h2>
           <button className="settings-text-button" onClick={() => void w.refresh()} aria-label={t("刷新连接与记录")}><RefreshCw aria-hidden="true"/>{t("刷新连接")}</button>
         </div>
         {!w.aiSettings ? <p role="status">{w.error ? t("暂时无法读取模型设置。") : t("正在读取模型设置…")}</p> : <>
@@ -140,7 +147,22 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
               <p>{currentChoice ? `${t(currentChoice.provider_label)} · ${t(currentChoice.model_label)}` : chatRoute}{currentChoice?.reasoning === 'high' && t(" · 推理强度高")}</p>
               {currentChoice && <details className="settings-details"><summary>{t("查看模型连接详情")}</summary><p>{chatRoute}</p></details>}
             </div>
-            <button className="outline-button" disabled={blocked} onClick={() => void w.newChat()}>{t("使用默认模型新建对话")}</button>
+            <button className="outline-button" disabled={!w.canCreateChat} onClick={() => void createDefaultChat()} aria-describedby={!w.canCreateChat?'settings-chat-recovery':undefined}>{t("使用默认模型新建对话")}</button>
+          </div>}
+          {chatRoute&&!w.canCreateChat&&<div id="settings-chat-recovery" className="connection-notice" role="status">
+            <p>{!w.connection||Boolean(w.chatId&&!w.chat)
+              ?language==='en'?'The current conversation must finish loading or be re-read before another conversation can be created.':'请等当前对话读取完成，或重新读取记录后，再新建对话。'
+              :w.pendingTurn
+              ?language==='en'?'This conversation has unfinished work. Open Wren to inspect retained records and explicitly stop the reply before starting a new conversation. Stopping does not undo completed changes.':'此对话还有未完成的工作。请打开助手检查已保留的记录，并明确停止回复后，再新建对话。停止不会撤销已完成的变更。'
+              :language==='en'?'The current request or approval still needs checking. Open Wren and check retained records before creating another conversation. Do not repeat a request whose outcome is unconfirmed.':'当前请求或授权仍需核对。新建对话前，请打开助手检查已保留的记录。结果未确认时，不要重复请求。'}</p>
+            <button className="outline-button" disabled={w.busy||w.chatControlBusy} onClick={()=>void w.checkAssistantRecords()}>{t("检查保留记录")}</button>
+            {onOpenAssistant&&<button className="outline-button" onClick={onOpenAssistant}>{language==='en'?'Open Wren to resolve this':'打开助手处理此事项'}</button>}
+          </div>}
+          {chatCreationResult&&<div role="status" className="connection-notice">
+            <p>{chatCreationResult==='created'
+              ?language==='en'?'A new conversation was created with the saved default model. Its cloud approval is separate.':'已使用保存的默认模型新建对话。新对话需要独立的云端授权。'
+              :language==='en'?'A new conversation was not opened. Check retained records in Wren before deciding whether to retry the same request.':'未打开新对话。请先在助手中检查已保留的记录，再决定是否重试同一请求。'}</p>
+            {onOpenAssistant&&<button className="outline-button" onClick={onOpenAssistant}>{language==='en'?'Open Wren':'打开助手'}</button>}
           </div>}
         </>}
       </section>

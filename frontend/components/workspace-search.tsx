@@ -30,11 +30,17 @@ export default function WorkspaceSearch({onNavigate,onSearch}:{onNavigate:(page:
   return <>
     <button className={styles.searchButton} onClick={open} aria-label={en?'Search workspace':'搜索工作台'}><Search size={15}/><span>{en?'Find something':'搜索'}</span><kbd>⌘ K</kbd></button>
     <dialog ref={dialog} className={styles.searchDialog} aria-label={en?'Search workspace':'搜索工作台'} onClick={event=>{if(event.target===event.currentTarget)close()}}>
-      <form onSubmit={event=>{event.preventDefault();if(query.trim()&&onSearch(query.trim()))close()}}>
+      <form onSubmit={event=>{
+        event.preventDefault()
+        const term=query.trim()
+        if(!term)return
+        const exact=places.find(place=>(en?place.en:place.zh).toLowerCase()===term.toLowerCase())
+        if(exact?onNavigate(exact.page):onSearch(term))close()
+      }}>
         <label><Search size={18}/><input ref={input} value={query} onChange={event=>setQuery(event.target.value)} placeholder={en?'A page, a university, a programme…':'页面、大学、项目…'} aria-label={en?'Search':'搜索'} maxLength={200}/></label>
         <button type="button" onClick={close} aria-label={en?'Close search':'关闭搜索'}><X size={18}/></button>
       </form>
-      <nav aria-label={en?'Workspace destinations':'工作台页面'}>{places.filter(place=>(en?place.en:place.zh).toLowerCase().includes(query.toLowerCase())).map(place=><button key={place.page} onClick={()=>{if(onNavigate(place.page))close()}}>{en?place.en:place.zh}<ArrowRight size={15}/></button>)}</nav>
+      <nav aria-label={en?'Workspace destinations':'工作台页面'}>{places.filter(place=>(en?place.en:place.zh).toLowerCase().includes(query.trim().toLowerCase())).map(place=><button type="button" key={place.page} onClick={()=>{if(onNavigate(place.page))close()}}>{en?place.en:place.zh}<ArrowRight size={15}/></button>)}</nav>
       {query.trim()&&<button className={styles.catalogueSearch} onClick={()=>{if(onSearch(query.trim()))close()}}><Search size={16}/>{en?'Search the catalogue for':'搜索目录：'} “{query.trim()}”</button>}
     </dialog>
   </>

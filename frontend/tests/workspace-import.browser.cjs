@@ -2,11 +2,13 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {workspaceFixture, firstApplication, secondApplication} = require('./navigation-catalogue-fixture.cjs')
+const {assertPreviewReady} = require('./review-preview.cjs')
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL
 const options = {skip:!origin, timeout:60000}
 
 async function surface(run, language, storage={}) {
   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
+  assertPreviewReady(origin)
   const browser = await chromium.launch({headless:true})
   try {
     const context = await browser.newContext({viewport:{width:1600,height:1100},serviceWorkers:'block',reducedMotion:'reduce'})
@@ -44,7 +46,7 @@ test('fresh English and retained Chinese hydrate without losing locale or select
     if(!language){
       await page.locator('.topbar').getByRole('button',{name:'Display language',exact:true}).click()
       await page.getByRole('menuitemradio',{name:'中文',exact:true}).click()
-      await page.getByRole('heading',{name:'下一章，从这里开始',exact:true}).waitFor()
+      await page.getByRole('heading',{name:'查看这份申请的当前进展。',exact:true}).waitFor()
       await page.reload({waitUntil:'networkidle'})
       assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN')
     }
@@ -52,7 +54,12 @@ test('fresh English and retained Chinese hydrate without losing locale or select
 })
 
 test('command search respects unsaved edits and route actions reach the real workspaces',options,async()=>surface(async page=>{
-  await nav(page).getByRole('button',{name:'Writing',exact:true}).click()
+  const writes=[]
+  page.on('request',request=>{
+    const url=new URL(request.url())
+    if(url.origin===origin&&url.pathname.startsWith('/api/')&&request.method()!=='GET')writes.push(`${request.method()} ${url.pathname}`)
+  })
+  await nav(page).getByRole('button',{name:'Write',exact:true}).click()
   await page.getByRole('navigation',{name:'Writing sections'}).getByRole('button',{name:'New draft',exact:true}).click()
   await page.getByRole('textbox',{name:'Draft title',exact:true}).fill('Synthetic unsaved command draft')
   await page.getByRole('textbox',{name:'Draft content',exact:true}).fill('Keep this synthetic unsaved text.')
@@ -74,13 +81,23 @@ test('command search respects unsaved edits and route actions reach the real wor
   await page.getByRole('heading',{name:'Scholarships',exact:true}).waitFor()
   await page.getByRole('button',{name:'Search workspace',exact:true}).click()
   await dialog.getByRole('textbox',{name:'Search',exact:true}).fill('Tideline')
+  const catalogueResult=page.waitForResponse(response=>{
+    const url=new URL(response.url())
+    return url.origin===origin&&url.pathname==='/api/catalogue/explore'&&url.searchParams.get('tab')==='universities'&&url.searchParams.get('query')==='Tideline'&&response.request().method()==='GET'
+  })
   await dialog.getByRole('button',{name:'Search the catalogue for “Tideline”',exact:true}).click()
-  await page.locator('.explore-controls input[type=search],.search-box input').first().waitFor()
+  assert.equal((await catalogueResult).ok(),true)
+  const search=page.getByRole('searchbox',{name:'Search universities or programmes',exact:true})
+  assert.equal(await search.inputValue(),'Tideline')
+  const results=page.locator('#explore-tab-panel')
+  await results.getByRole('button',{name:firstApplication.application.draft.target.institution,exact:true}).waitFor()
+  await results.getByRole('status').filter({hasText:'Searching the catalogue…'}).waitFor({state:'hidden'})
   assert.match(await page.locator('main').innerText(),/Tideline/)
   const selectedId=secondApplication.application.application_id
   await page.goto(`${origin}/#applications/plan/${selectedId}`,{waitUntil:'networkidle'})
   await route.getByRole('button',{name:'Open workspace',exact:true}).last().click()
   assert.equal(new URL(page.url()).hash,`#applications/records/${selectedId}`)
+  assert.deepEqual(writes,[])
 }))
 
 test('source navigation and companion remain usable across desktop, tablet and mobile widths',options,async()=>surface(async page=>{
@@ -93,7 +110,7 @@ test('source navigation and companion remain usable across desktop, tablet and m
       const menu=page.locator('details').filter({has:more})
       await menu.getByRole('button',{name:'About you',exact:true}).click()
       await page.getByRole('heading',{name:'About you',exact:true}).waitFor()
-    }else await nav(page).getByRole('button',{name:'My profile',exact:true}).click()
+    }else await nav(page).getByRole('button',{name:'About you',exact:true}).click()
     await page.getByRole('button',{name:'Edit facts',exact:true}).waitFor()
     await noOverflow(page)
     await page.getByRole('button',{name:'Ask Wren',exact:true}).click()
@@ -132,16 +149,17 @@ for(const width of [1600,390]){
   test(`primary Explore leaves Money and family views without losing filters or bypassing the guard at ${width}px`,options,async()=>surface(async page=>{
     await page.setViewportSize({width,height:900})
     async function primary(name){
-      if(width<=700&&['Funding','Writing'].includes(name)){
+      if(width<=700&&['Money','Write'].includes(name)){
         const more=nav(page).locator('summary').filter({hasText:'More'})
         await more.click()
-        await nav(page).locator('details').filter({has:page.locator('summary').filter({hasText:'More'})}).getByRole('button',{name,exact:true}).click()
+        const mobileName=name==='Money'?'Funding':'Writing'
+        await nav(page).locator('details').filter({has:page.locator('summary').filter({hasText:'More'})}).getByRole('button',{name:mobileName,exact:true}).click()
       }else await nav(page).getByRole('button',{name,exact:true}).click()
     }
     const view=()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('lumio-catalogue-view:explore')))
-    await primary('Funding')
+    await primary('Money')
     await page.getByRole('heading',{name:'Scholarships',exact:true}).waitFor()
-    await primary('Writing')
+    await primary('Write')
     await page.getByRole('navigation',{name:'Writing sections'}).getByRole('button',{name:'New draft',exact:true}).click()
     await page.getByRole('textbox',{name:'Draft title',exact:true}).fill('Synthetic guarded Explore')
     page.once('dialog',dialog=>dialog.dismiss())
@@ -174,7 +192,7 @@ test('plan B Submit retains Home A memory and makes no chat context mutation',op
   await page.goto(`${origin}/#applications/plan/${secondId}`,{waitUntil:'networkidle'})
   await page.getByRole('region',{name:'Your route',exact:true}).getByRole('button',{name:'Open workspace',exact:true}).last().click()
   assert.equal(new URL(page.url()).hash,`#applications/records/${secondId}`)
-  await nav(page).getByRole('button',{name:'Home',exact:true}).click()
+  await nav(page).getByRole('button',{name:'Today',exact:true}).click()
   assert.equal(await page.getByRole('combobox',{name:'Active application',exact:true}).inputValue(),firstId)
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('lumio-home-application')),firstId)
   assert.deepEqual(fixture.requests.filter(request=>request.method!=='GET'),[])
@@ -194,7 +212,7 @@ test('primary navigation has no gap at the mobile and legacy tablet boundaries',
       assert.equal(await nav(page).locator('summary').filter({hasText:'More'}).isVisible(),true)
     }else{
       assert.equal(Math.round(bounds.width),76)
-      assert.equal(await nav(page).getByRole('button',{name:'My profile',exact:true}).isVisible(),true)
+      assert.equal(await nav(page).getByRole('button',{name:'About you',exact:true}).isVisible(),true)
     }
     await nav(page).getByRole('button',{name:'Explore',exact:true}).click()
     await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()

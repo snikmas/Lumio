@@ -2,7 +2,7 @@
 
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {useApplicationLabel, useWorkflowLabel, AcademicName} from '@/lib/academic-names'
-import {useEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
 import {ArrowRightToLine, ArrowUp, Check, ChevronDown, CircleHelp, Copy, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
@@ -11,12 +11,13 @@ import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
 import {chatDate, messageTime} from '@/lib/assistant-history'
+import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel, type ChatSummary} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
-import type {useWorkspaceLayout} from './workspace-layout'
+import type {AssistantLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
 import presentation from './pen-workspace.module.css'
 
@@ -26,16 +27,18 @@ type Props = {
   journeyApplications: readonly HomeJourneyApplication[]
   open: boolean
   viewedApplicationId?: string | null
+  viewedApplicationKey?: string
   onOpenChange: (open: boolean) => void
-  layout: ReturnType<typeof useWorkspaceLayout>['assistant']
+  layout: AssistantLayout
   onOpenApplication: (applicationId: string) => void
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
+  onOpenCatalogue?: () => boolean
 }
 
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, onOpenApplication, onOpenResearch, onOpenSettings}: Props) {
+export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, resizable, maxWidth, setWidth} = layout
@@ -56,6 +59,14 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const labelFor = (application: Workspace['applications'][number]) =>
     applicationLabel(application.draft.target, application.draft.application_kind, selectedAwardName(application.draft))
   const selectedLabel = selected && labelFor(selected)
+  const viewed=w.applications.find(app=>app.application_id===viewedApplicationId)
+  const viewedLabel=viewed&&labelFor(viewed)
+  const viewKey=`${viewedApplicationKey??viewedApplicationId}:${open}`
+  const viewGeneration=useRef(0)
+  useLayoutEffect(()=>{
+    viewGeneration.current++
+    return()=>{viewGeneration.current++}
+  },[viewKey])
   const historyRows = ([...w.chats, ...w.assistantUnlistedDraftChats] as Pick<ChatSummary, 'session_id' | 'title' | 'selected_application_id' | 'updated_at' | 'created_at'>[])
     .filter((chat, i, rows) => rows.findIndex(item => item.session_id === chat.session_id) === i)
     .sort((a, b) => (b.updated_at || b.created_at || '').localeCompare(a.updated_at || a.created_at || ''))
@@ -70,7 +81,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
   const model = modelChoice(w.aiSettings, route)
   const offline = route === 'fixture'
   const choices = w.aiSettings?.choices ?? []
-  const chatSwitchBlocked = w.busy || w.uncertain || w.chatControlBusy || w.assistantReadbackRequired
+  const chatSwitchBlocked = w.busy || w.uncertain || w.chatControlBusy || w.assistantReadbackRequired || Boolean(w.assistantApproval)
   const targetBlocked = chatSwitchBlocked || w.pendingTurn
   const blocked = !w.connection || Boolean(w.chatId && !w.chat) || w.busy || w.uncertain || w.pendingTurn ||
     w.chatControlBusy || Boolean(w.assistantApproval) || w.assistantReadbackRequired
@@ -142,7 +153,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
     if (open && followMessages.current && transcript.current) {
       transcript.current.scrollTop = transcript.current.scrollHeight
     }
-  }, [open, w.chat?.messages.length, w.busy, w.assistantStatus, error])
+  }, [open, viewKey, w.chat?.messages.length, w.busy, w.assistantStatus, error])
   useEffect(() => {
     if (open && approvalOpen && !w.busy) {
       if (modelMenu.current) modelMenu.current.open = false
@@ -154,6 +165,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
     if (!open && approvalOpen) w.declineAssistant()
   }, [open, approvalOpen])
   function closePanel() {
+    viewGeneration.current++
     w.declineAssistant()
     onOpenChange(false)
   }
@@ -289,7 +301,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
 
       <div className={`assistant-session ${styles.session}`}>
         <div className={styles.toolbar}>
-          <button type="button" className={styles.newChat} disabled={chatSwitchBlocked}
+          <button type="button" className={styles.newChat} disabled={targetBlocked||!w.canCreateChat}
             onClick={() => {
               if (historyMenu.current) historyMenu.current.open = false
               if (modelMenu.current) modelMenu.current.open = false
@@ -363,7 +375,7 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
         </div>}
         {changingTarget && <div className={`assistant-target-choice ${styles.targetChoice}`} id="assistant-target-choice">
           <label htmlFor="assistant-target-select">{t("选择工作目标")}</label>
-          <select id="assistant-target-select" value="" onChange={event => void changeTarget(event.target.value)} disabled={w.busy || w.uncertain || w.pendingTurn || w.chatControlBusy || w.assistantReadbackRequired}>
+          <select id="assistant-target-select" value="" onChange={event => void changeTarget(event.target.value)} disabled={targetBlocked}>
             <option value="">{t("请选择项目或准备任务")}</option>
             {w.chat?.workflows.length ? <optgroup label={t("已保留的准备任务")}>{w.chat.workflows.map(item => <option key={item.workflow_id} value={`workflow:${item.workflow_id}`}>{workflowLabel(item.label)}</option>)}</optgroup> : null}
             {w.applications.length ? <optgroup label={t("已保存的申请")}>{w.applications.map(app => <option key={app.application_id} value={`application:${app.application_id}`}>
@@ -432,22 +444,34 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
         {task?.phase === 'preview_ready' && <p className="assistant-preview-status" role="status">{t("预览尚未保存。")}{matchingJob ? t("请检查要求，再确认保存申请。") : t("请在探索页面检查要求后，确认保存申请。")}</p>}
         {matchingJob && <div className="assistant-outcome"><button className="outline-button" onClick={() => onOpenResearch(matchingJob.job_id)}>{matchingJob.state === 'completed' ? t("查看这项研究预览") : t("查看这项研究")}</button></div>}
         {savedId && <div className="assistant-outcome"><strong>{t("已保存申请")}</strong><button className="outline-button" onClick={() => onOpenApplication(savedId)}>{t("查看已保存的申请")}</button></div>}
+        {viewed&&viewedLabel&&<section className="connection-notice" aria-label={currentLanguage()==='en'?'Viewed application — new conversation choice':'正在查看的申请 — 新对话选择'}>
+          <p>{currentLanguage()==='en'?'Starting a new conversation leaves the current chat, its draft and approval unchanged.':'新建对话不会更改当前对话、草稿或授权。'}</p>
+          <button type="button" className="outline-button" disabled={targetBlocked||!w.canCreateChat} onClick={()=>{
+            const id=viewed.application_id
+            const generation=viewGeneration.current
+            void w.newChat(id,()=>viewGeneration.current===generation)
+          }}>{currentLanguage()==='en'?`New chat about ${viewedLabel}`:`新建关于${viewedLabel}的对话`}</button>
+        </section>}
         {w.busy && <div className="assistant-typing" role="status"><span className="loading-dot"/><span>{t("正在处理请求…")}</span></div>}
         {w.assistantStatus && <p className="connection-notice" role="status">{w.assistantStatus}</p>}
         {error && <div className="assistant-error" role="alert"><CircleHelp size={18}/><span>{error}</span></div>}
         {w.uncertain && w.assistantDraft && <p className="section-description">{t("草稿保留在当前页面。刷新后需重新输入。")}</p>}
         {chatFailure && !error && <p className="connection-notice">{t("未完成的工作已保留。请检查对话记录。")}</p>}
+        {w.chat?.turn_progress&&(w.pendingTurn||chatFailure||error||w.uncertain)&&<AssistantTurnProgress progress={w.chat.turn_progress} english={currentLanguage()==='en'}/>}
+        {(w.uncertain||w.assistantReadbackRequired||w.chat?.actions.some(action=>action.state==='pending'))&&<p className="connection-notice">{currentLanguage()==='en'?'Outcome not confirmed; inspect retained records before deciding whether to continue. Missing results do not prove that nothing changed.':'结果尚未确认；请先检查已保留的记录，再决定是否继续。没有结果不代表没有发生变更。'}</p>}
         {(w.uncertain || w.pendingTurn || chatFailure || error || w.assistantReadbackRequired) && <div className="action-row assistant-recovery">
           <button className="outline-button" onClick={() => void w.checkAssistantRecords()}>{t("检查保留记录")}</button>
           {!!w.chat?.pending.length && <button className="outline-button" disabled={w.busy || w.uncertain || w.chatControlBusy || approvalOpen || w.assistantReadbackRequired} onClick={w.continueAssistant}>{t("明确继续")}</button>}
           {w.uncertain && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => void w.retry()}>{t("重试同一请求")}</button>}
           {(w.uncertain || w.assistantReadbackRequired) && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button>}
           {error && onOpenSettings && <button className="outline-button" onClick={openSettings}>{t("打开模型设置")}</button>}
+          {onOpenCatalogue&&<button type="button" className="outline-button" onClick={()=>onOpenCatalogue()}>{currentLanguage()==='en'?'Browse catalogue directly':'直接浏览目录'}</button>}
         </div>}
       </section>
 
       {approvalOpen && <section className={`consent-notice ${styles.consent}`} aria-labelledby="assistant-consent-title">
         <strong id="assistant-consent-title">{t("允许本次对话使用云端模型？")}</strong>
+        {targetLabel&&<p>{currentLanguage()==='en'?'Selected task for this approval: ':'本次授权的已选任务：'}{targetLabel}</p>}
         <p>{t("本对话的消息、工具结果、已保存的申请偏好及已选择的申请任务信息将发送给")} {(model && t(model.provider_label)) ?? route}{t("。文档原件保留在本机。")}</p>
         {w.assistantApprovalReference && <p>{t("本次还将发送项目「")}<AcademicName value={w.assistantApprovalReference.label}/>{t("」的目录参考与所选筛选条件。")}</p>}
         <p className={styles.consentRoute}>{(model && t(model.model_label)) ?? route}{model?.reasoning && t(" · 推理强度{0}", reasoningLabel(model.reasoning))}</p>

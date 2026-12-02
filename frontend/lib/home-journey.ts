@@ -83,7 +83,7 @@ export function useHomeJourney(revision = '', enabled = true) {
     }
   }, [enabled])
 
-  const status = enabled && read && read.revision === revision && read.attempt === attempt
+  const status: 'loading' | 'ready' | 'error' = enabled && read && read.revision === revision && read.attempt === attempt
     ? read.status : 'loading'
   const applications = status === 'ready' ? read!.applications : emptyApplications
   const ongoing = useMemo(() => applications.filter(item => !item.closed), [applications])

@@ -1,0 +1,117 @@
+.tracker {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.leads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.leads:empty {
+  display: none;
+}
+
+.lead {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.lead h2 {
+  margin: 0;
+  font: 500 24px/1.2 var(--display-font);
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+
+.lead p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+
+.lead .date {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--muted);
+  color: var(--ink);
+}
+
+.lead .retained {
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: #FFF6DF;
+}
+
+.lead .source {
+  font-size: 12px;
+}
+
+.watch {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.actions,
+.browse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actions {
+  padding-top: 4px;
+}
+
+.tracker button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.state {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: 24px;
+  background: #fffdf78c;
+  color: var(--ink2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.readStatus {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 20px;
+}
+
+.readStatus p {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+@container workspace (max-width: 650px) {
+  .leads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lead {
+    padding: 20px;
+  }
+}

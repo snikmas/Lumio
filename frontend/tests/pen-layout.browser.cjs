@@ -2,17 +2,24 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
+const {assertPreviewReady} = require('./review-preview.cjs')
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL
 
-async function surface(run, intercept = () => false) {
+async function surface(run, intercept = () => false, {storageUnavailable=false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
+  assertPreviewReady(origin)
   const browser = await chromium.launch({headless:true})
   try {
     const context = await browser.newContext({viewport:{width:1600,height:1100},serviceWorkers:'block',reducedMotion:'reduce'})
-    await context.addInitScript(() => {
+    await context.addInitScript(({storageUnavailable}) => {
       localStorage.setItem('lumio-language','en')
-      if (!localStorage.getItem('jingdong-workspace-layout-v2')) localStorage.setItem('jingdong-workspace-layout-v2',JSON.stringify({assistant:500,sidebar:224,collapsed:true,motion:false}))
-    })
+      const key='jingdong-workspace-layout-v2'
+      if(storageUnavailable){
+        const get=Storage.prototype.getItem,set=Storage.prototype.setItem
+        Storage.prototype.getItem=function(name){if(name===key)throw new DOMException('Synthetic unavailable layout storage','SecurityError');return get.call(this,name)}
+        Storage.prototype.setItem=function(name,value){if(name===key)throw new DOMException('Synthetic unavailable layout storage','SecurityError');return set.call(this,name,value)}
+      }else if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({assistant:500,sidebar:300,collapsed:false,motion:true}))
+    },{storageUnavailable})
     const fixture = workspaceFixture()
     const errors = []
     await context.route('**/*', async route => {
@@ -42,6 +49,9 @@ test('Wren starts collapsed, resizes content with the panel, persists width and 
   assert.equal(await panel.getAttribute('aria-hidden'),'true')
   const collapsed = await main.boundingBox()
   assert.equal(collapsed.x,92)
+  assert.equal((await page.locator('.sidebar').boundingBox()).width,92)
+  assert.equal(await page.getByRole('separator',{name:/sidebar/i}).count(),0)
+  assert.equal(await page.locator('.workspace-shell').evaluate(node=>node.classList.contains('companion-motion-enabled')),true)
   assert.equal(collapsed.width,1450)
   await page.getByRole('button',{name:'Open Wren',exact:true}).click()
   const separator = panel.getByRole('separator')
@@ -66,6 +76,7 @@ test('Wren starts collapsed, resizes content with the panel, persists width and 
   assert.equal(await panel.getAttribute('aria-hidden'),'true')
   await page.getByRole('button',{name:'Open Wren',exact:true}).click()
   await page.waitForFunction(expected=>Math.abs(document.querySelector('#agent-chat-panel').getBoundingClientRect().width-expected)<2,preferred)
+  assert.equal(await page.locator('.workspace-shell').evaluate(node=>node.classList.contains('companion-motion-enabled')),true)
   await page.setViewportSize({width:710,height:900})
   await separator.press('End')
   await settle(page)
@@ -88,7 +99,7 @@ test('Profile keeps provenance and bottom save controls; reload and budget save 
   let profile={version:1,confirmed_at:null,documents:[],extraction:{available:false},fields:{education:'Synthetic education',background:'Synthetic confirmed project.',budget:null,degree_goal:'master',destinations:[],education_note:'',intake_goal:'',study_preferences:'',subject_goal:''}}
   let saved
   await surface(async page=>{
-    await navigation(page).getByRole('button',{name:'My profile',exact:true}).click()
+    await navigation(page).getByRole('button',{name:'About you',exact:true}).click()
     await page.getByRole('button',{name:'Edit facts',exact:true}).waitFor()
     const overview = page.locator('.profile-content').locator('aside')
     assert.equal(Math.round((await overview.boundingBox()).width),268)
@@ -135,7 +146,7 @@ test('Writing keeps the document left, real local checks right, and guards IME a
   const revisions=new Map([[1,{...draft,kind:'original'}]])
   let proposed=false
   await surface(async page=>{
-    await navigation(page).getByRole('button',{name:'Writing',exact:true}).click()
+    await navigation(page).getByRole('button',{name:'Write',exact:true}).click()
     await page.getByRole('button',{name:`Open draft: ${draft.title}`,exact:true}).click()
     await page.getByRole('heading',{name:`${draft.title} · v1`,exact:true}).waitFor()
     const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
@@ -254,3 +265,32 @@ test('Review and Guide retain source composition without invented assessments or
   await headingInView('The application guide')
   await noOverflow(page)
 }))
+
+test('layout reset keeps retained motion while restoring Wren width rather than legacy sidebar preferences',{skip:!origin,timeout:45000},async()=>surface(async page=>{
+  await page.goto(`${origin}/#settings`,{waitUntil:'networkidle'})
+  const motion=page.locator('.settings-layout input[type=checkbox]')
+  assert.equal(await motion.isChecked(),true)
+  await page.getByRole('button',{name:'Restore default layout',exact:true}).click()
+  await page.getByText('Default layout restored.',{exact:true}).waitFor()
+  assert.equal(await motion.isChecked(),true)
+  assert.equal(Math.round((await page.locator('.sidebar').boundingBox()).width),92)
+  await page.getByRole('button',{name:'Open Wren',exact:true}).click()
+  await settle(page)
+  assert.equal(Math.round((await page.locator('#agent-chat-panel').boundingBox()).width),336)
+  await page.reload({waitUntil:'networkidle'})
+  assert.equal(await motion.isChecked(),true)
+}))
+
+test('unavailable layout storage keeps Wren usable and discloses page-only preferences',{skip:!origin,timeout:45000},async()=>surface(async page=>{
+  await page.goto(`${origin}/#settings`,{waitUntil:'networkidle'})
+  await page.getByText('Layout preferences cannot be stored in this browser. These settings last for this page.',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'Open Wren',exact:true}).click()
+  const panel=page.locator('#agent-chat-panel'),separator=panel.getByRole('separator')
+  await separator.focus();await separator.press('ArrowLeft');await settle(page)
+  assert.equal(Math.round((await panel.boundingBox()).width),360)
+  await panel.getByRole('button',{name:'Minimize Wren',exact:true}).click()
+  await page.getByRole('button',{name:'Restore default layout',exact:true}).click()
+  await page.getByRole('button',{name:'Open Wren',exact:true}).click()
+  await settle(page)
+  assert.equal(Math.round((await panel.boundingBox()).width),336)
+},()=>false,{storageUnavailable:true}))

@@ -1,12 +1,12 @@
 'use client'
 
-import {localizedLabels, t} from '../lib/language'
+import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {ChineseText} from '@/lib/chinese-display'
 import {catalogueText, intakeLabel} from '../lib/catalogue-display'
 import {useApplicationLabel, useWorkflowLabel, AcademicName, OriginalAcademicNames, useAcademicLabel} from '@/lib/academic-names'
 import {ManualReviewHistory} from './manual-source-review'
 
-import {useCallback, useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useId, useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
 import {applicationKindLabel, selectedAwardName} from '@/lib/application-label'
 import {applicationIssues, applicationStatusText, preparationStateText} from '@/lib/application-status-text'
@@ -133,36 +133,64 @@ export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedR
   </section>
 }
 
-export function PreparationPanel({workspace: w, openApplication, preset}: {workspace: Workspace; openApplication: (applicationId?: string) => void; preset?: {source_url: string; intake: string; intake_note?: string | null; opportunity_id?: string}}) {
+export function PreparationPanel({workspace: w, openApplication, preset, institutionContext, onOpenAssistant}: {workspace: Workspace; openApplication: (applicationId?: string) => void; preset?: {source_url: string; intake: string; intake_note?: string | null; opportunity_id?: string}; institutionContext?: {id:string;name:string}; onOpenAssistant?:()=>void}) {
   const chinese = useAcademicLabel()
+  const en=currentLanguage()==='en'
+  const urlInput=useRef<HTMLInputElement>(null)
+  useEffect(()=>{if(institutionContext)urlInput.current?.focus()},[institutionContext?.id])
   const [url, setUrl] = useState('')
   const [intake, setIntake] = useState('')
   const workflowLabel = useWorkflowLabel()
   const [provisional, setProvisional] = useState(false)
   const [answer, setAnswer] = useState('')
+  const [chatCreationResult,setChatCreationResult]=useState<'created'|'rejected'|null>(null)
+  const [readingChat,setReadingChat]=useState(false)
+  const chatRecoveryId=useId()
   useEffect(() => {if (preset) {setUrl(preset.source_url); setIntake(preset.intake); setProvisional(false)}}, [preset?.source_url, preset?.intake])
   const current = w.chat?.workflow_summary
   const preview = w.chat?.preparation?.data
   const savedApplicationId = current?.phase === 'completed' ? current.result_application_id : null
-  const blocked = w.busy || w.uncertain || w.pendingTurn || !w.chat || (w.connection?.mode === 'live' && !w.chat.cloud_consent)
+  const blocked = w.busy || w.uncertain || w.pendingTurn || w.chatControlBusy || Boolean(w.assistantApproval) || w.assistantReadbackRequired || !w.chat || (w.chat.route !== 'fixture' && !w.chat.cloud_consent)
   const taskBlocked = blocked || w.chat?.workflow_selection_required
   const jobOwnsCurrent = w.research.jobs.some(job => job.workflow_id === current?.workflow_id)
   function control(action: string, task: Workflow, extra: object = {}) {
     return w.action('preparation', {preparation_operation: action, arguments: {workflow_id: task.workflow_id, workflow_revision: task.workflow_revision, ...extra}})
   }
+  async function createPreparationChat() {
+    setChatCreationResult(null)
+    const created=await w.newChat()
+    setChatCreationResult(created?'created':'rejected')
+  }
+  async function readPreparationChat() {
+    setReadingChat(true)
+    try {await w.checkAssistantRecords()}
+    finally {setReadingChat(false)}
+  }
   return <section className="preparation-panel">
-    <div className="section-toolbar"><div><h2 className="section-title">{t("准备一个项目")}</h2><p className="section-description">{preset ? t("已带入所选项目的官方链接和入学时间，研究后由你确认保存。") : t("输入官方项目链接，研究要求后由你确认保存。")}</p></div>{!w.chat && <button className="outline-button" disabled={w.busy || w.uncertain} onClick={() => void w.newChat()}><Plus size={15}/>{t("创建准备对话")}</button>}</div>
-    <form className="preparation-form" onSubmit={event => {event.preventDefault(); void w.enqueueResearch({source_url:url, intake:intake || null, allow_provisional:provisional}, preset?.opportunity_id)}}>
-      <label>{t("官方项目链接")}<input type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
+    <div className="section-toolbar"><div><h2 className="section-title">{t("准备一个项目")}</h2><p className="section-description">{preset ? t("已带入所选项目的官方链接和入学时间，研究后由你确认保存。") : t("输入官方项目链接，研究要求后由你确认保存。")}</p></div>{!w.chat && <button className="outline-button" disabled={!w.canCreateChat} aria-describedby={!w.canCreateChat?chatRecoveryId:undefined} onClick={() => void createPreparationChat()}><Plus size={15}/>{t("创建准备对话")}</button>}</div>
+    {institutionContext&&<p className="connection-notice">{en?`Institution navigation context: ${institutionContext.name}. Supply the exact official programme and intake evidence; this institution hint does not verify admission or eligibility.`:`院校浏览上下文：${institutionContext.name}。请提供准确的官方项目与入学时间证据；院校线索不代表已核实招生或资格。`}</p>}
+    {w.chat&&<p className="section-description">{en?'Research belongs to conversation: ':'研究将保留在对话：'}{w.chat.title}{en?'. Existing application context is unchanged.': '。不会更改已选择的申请。'}</p>}
+    {!w.chat&&!w.canCreateChat&&<div id={chatRecoveryId} className="connection-notice" role="status" aria-label={en?'Preparation conversation recovery':'准备对话恢复'}>
+      <p>{w.chatId
+        ?en?'A conversation is selected, but its records are not available yet. Re-read them or open Wren to inspect the selected conversation. Your programme link and intake stay in this form.':'已选择对话，但暂时无法读取其记录。请重新读取，或打开助手检查所选对话。项目链接与入学时间会保留在表单中。'
+        :en?'Conversation creation is unavailable while the connection, a request or approval needs checking. Check retained records before creating another conversation; do not repeat a request with an unconfirmed outcome. Your programme link and intake stay here.':'连接、请求或授权尚需核对，暂时无法新建对话。请先检查已保留的记录；结果未确认时，不要重复请求。项目链接与入学时间会保留在这里。'}</p>
+      <button className="outline-button" disabled={readingChat||w.chatControlBusy} onClick={()=>void readPreparationChat()}>{readingChat?(en?'Reading retained conversation…':'正在读取已保留对话…'):(en?'Check retained conversation':'检查已保留对话')}</button>
+      {onOpenAssistant&&<button className="outline-button" onClick={onOpenAssistant}>{en?'Open Wren to inspect this':'打开助手检查此事项'}</button>}
+    </div>}
+    {chatCreationResult&&(chatCreationResult==='created'||!w.chat)&&<p className="connection-notice" role={chatCreationResult==='created'?'status':'alert'}>{chatCreationResult==='created'
+      ?en?'A preparation conversation was opened. Cloud approval stays separate; no research has started.':'已打开准备对话。云端授权仍需单独确认，尚未开始研究。'
+      :en?'A preparation conversation was not opened. Your source and intake are still here. Check retained records in Wren before deciding whether to retry the same request.':'未打开准备对话。来源链接与入学时间仍保留在这里。请先在助手中检查已保留的记录，再决定是否重试同一请求。'}</p>}
+    <form className="preparation-form" onSubmit={event => {event.preventDefault(); if(!blocked&&url.trim())void w.enqueueResearch({source_url:url.trim(), intake:intake.trim() || null, allow_provisional:provisional}, preset?.opportunity_id)}}>
+      <label>{t("官方项目链接")}<input ref={urlInput} type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
       <label>{t("入学时间")}<input value={intake} onChange={event => setIntake(event.target.value)} maxLength={100} aria-describedby="research-intake-hint" placeholder={t("2027年9月")}/></label>
       <p id="research-intake-hint" className="section-description">{t("填写一个入学时间，例如 2027年9月 或 2027年秋季。其他偏好可写入个人资料。")}</p>
       {preset?.intake_note && <p className="section-description">{t("目录时间范围：")}{preset.intake_note}{t("。请填写你的入学时间；留空会先询问，不会替你选择。")}</p>}
       <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>{t("入学时间未定，先做暂定探索")}</label>
       <button className="primary-button" disabled={blocked}>{t("研究项目要求")} <ArrowRight size={15}/></button>
     </form>
-    {!w.chat && <p className="section-description">{t("先创建或在助手中选择一个对话。")}</p>}
+    {!w.chat&&w.canCreateChat&&<p className="section-description">{t("先创建或在助手中选择一个对话。")}</p>}
     {w.connection?.mode === 'fixture' && <p className="section-description">{t("离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/")}</p>}
-    {w.chat && w.connection?.mode === 'live' && !w.chat.cloud_consent && <p className="connection-notice">{t("请在助手面板查看模型说明并允许此对话使用云端模型。")}</p>}
+    {w.chat && w.chat.route !== 'fixture' && !w.chat.cloud_consent && <p className="connection-notice">{t("请在助手面板查看模型说明并允许此对话使用云端模型。")}{onOpenAssistant&&<button className="outline-button" onClick={onOpenAssistant}>{en?'Open Wren for consent':'打开助手查看授权'}</button>}</p>}
     {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">{t("继续准备的项目")}<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>{t("请选择要继续准备的项目")}</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{workflowLabel(task.label)} · {preparationStateText(task.phase)}</option>)}</select></label>}
     {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">{t("准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。")}</p>}
     {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">{t("之前的准备进度 ·")} {preparationStateText(current.phase)}{current.progress?.current_stage && ` · ${preparationStateText(current.progress.current_stage)}`}</p>
@@ -239,7 +267,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
     {journey.status === 'loading' ? <p role="status">{t("正在读取已保存的申请…")}</p>
       : journey.status === 'error' ? <div role="alert"><p>{t("目前无法查看此事项。")}</p><button type="button" className="outline-button" onClick={journey.refresh}>{t("重新读取记录")}</button></div>
         : journey.ongoing.length ? <ul>{journey.ongoing.map(app => <li key={app.application_id}>
-          <button type="button" className="outline-button" onClick={() => (onSelectApplication ?? w.selectApplication)(app.application_id)}>{applicationLabel(app.target)}</button>
+          <button type="button" className="outline-button" onClick={() => (onSelectApplication ?? w.selectApplication)(app.application_id)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}</button>
         </li>)}</ul> : <p>{t("没有进行中的申请。")}</p>}
   </section>
   return <div className="page-content">
@@ -249,7 +277,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
       if (event.currentTarget.open) setStartedPreparation(true)
     }}>
       <summary>{t("已有官方项目链接？手动准备")}</summary>
-      {startedPreparation && <PreparationPanel workspace={w} openApplication={openPreparedApplication}/>}
+      {startedPreparation && <PreparationPanel workspace={w} openApplication={openPreparedApplication} onOpenAssistant={openAssistant}/>}
       {preparing && <ResearchJobsPanel workspace={w} openApplication={openPreparedApplication}/>}
     </details>
     {w.applications.length > 0 && <label className="task-selector">{t("选择申请")}
@@ -327,8 +355,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           </DocumentDownload>)}
           <p className="section-description">{t("关联文档后，仍需核对它是否满足项目要求。")}</p>
           {w.chat
-            ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>{t("用于当前助手对话")}</button>
-            : <button type="button" className="outline-button" onClick={openAssistant}>{t("打开助手并创建对话")}</button>}
+            ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn || Boolean(w.assistantApproval) || w.chatControlBusy || w.assistantReadbackRequired} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>{t("用于当前助手对话")}</button>
+            : <button type="button" className="outline-button" onClick={openAssistant}>{currentLanguage()==='en'?'Open Wren to choose a new conversation context':'打开助手，选择新对话的上下文'}</button>}
           <p className="section-description">{t("需要帮助时，可让助手使用这份申请。")}</p>
         </aside>
       </div>
@@ -342,8 +370,9 @@ export function Scholarships({workspace: w}: {workspace: Workspace}) {
   return <div className="page-content"><Heading title={t("奖学金")} description={t("展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。")}/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow"><AcademicName value={s.app.draft.target.institution}/></span><h2><AcademicName value={s.name}/></h2><p>{catalogueText(s.note)}</p><p>{requirementEvidence[s.evidence_state] || s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">{t("来源信息")} <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">{t("已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。")}</p>}</div>
 }
 
-export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved, scholarships=false}: {
+export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved, scholarships=false, emptyContent}: {
   scholarships?:boolean
+  emptyContent?:React.ReactNode
   workspace: Workspace
   openApplication: (applicationId: string) => void
   onExplore: () => void
@@ -389,7 +418,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
     .sort((a, b) => (a.deadline ? Date.parse(a.deadline) : Infinity) - (b.deadline ? Date.parse(b.deadline) : Infinity))
   if (selectedItem) ordered.unshift(selectedItem)
   return <div className="page-content">
-    <Heading title={scholarships?'Scholarship tracker':'Application plan'} description={t("当前申请置顶，其余按截止时间排序。待确认日期排在最后。")} />
+    <Heading title={scholarships?(currentLanguage()==='en'?'Scholarship applications':'奖学金申请'):(currentLanguage()==='en'?'Application plan':'申请计划')} description={t("当前申请置顶，其余按截止时间排序。待确认日期排在最后。")} />
     {error && <div className="connection-notice" role="alert">
       <p>{t("暂时无法读取最新计划。")}{items.length > 0 && t(" 下方仍显示上次读取的计划。")}</p>
       <button type="button" className="outline-button" onClick={() => void load()}>{t("重新读取计划")}</button>
@@ -435,8 +464,8 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
       </article>
     })}</div>
     {!loading && !error && !items.length && <div className="empty-state">
-      <p>{t("保存一个项目后，在这里继续准备。")}</p>
-      <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
+      {emptyContent??<><p>{t("保存一个项目后，在这里继续准备。")}</p>
+      <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button></>}
     </div>}
     <FundingPreparationList workspace={w}/>
   </div>

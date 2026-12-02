@@ -282,5 +282,5 @@
 .attachmentTarget{background:#FBEBC5;border:0;border-radius:20px}
 .menu,.dialog{background:var(--sheet)}
 .workspace:global(.page-content) .heading h1{font:500 clamp(32px,4cqi,46px)/1.06 var(--display-font)}
-@container workspace (max-width:760px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}.sourceSidebar{order:1}}
-@media(max-width:700px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}.sourceSidebar{order:1}}
+@container workspace (max-width:760px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}}
+@media(max-width:700px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}}

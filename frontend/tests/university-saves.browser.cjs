@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {award, degree, institution, workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
+const {assertPreviewReady} = require('./review-preview.cjs')
 
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
 const button = (scope, name) => scope.getByRole('button', {name, exact: true})
@@ -10,6 +11,7 @@ const nav = (page, name) => button(page.getByRole('navigation', {name: '主导�
 
 test('University saves retry in place and reopen separately from saved programmes and notes', {skip: !origin, timeout: 60_000}, async () => {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
+  assertPreviewReady(origin)
   const source = 'https://example.invalid/scholarships'
   const otherAwards = Array.from({length: 25}, (_, index) => ({
     title: `Harbour Award ${index + 1}`, url: `${source}/${index + 1}`, source_url: source,
@@ -23,6 +25,7 @@ test('University saves retry in place and reopen separately from saved programme
   const browser = await chromium.launch({headless: true})
   try {
     const context = await browser.newContext({serviceWorkers: 'block'})
+    await context.addInitScript(() => localStorage.setItem('lumio-language', 'zh-CN'))
     const page = await context.newPage()
     page.setDefaultTimeout(10_000)
     await context.route('**/*', route => {
@@ -68,10 +71,13 @@ test('University saves retry in place and reopen separately from saved programme
     await button(row, '保存备注').click()
     await row.getByText('备注已保存').waitFor()
 
-    await nav(page, '首页').click()
-    await page.getByRole('group', {name: '申请概览'}).getByRole('button', {name: /^2\s*收藏$/}).waitFor()
-    await nav(page, '收藏').click()
-    await page.reload()
+    assert.equal(fixture.savedUniversities.has(schoolId), true)
+    assert.equal(fixture.saved.get(degree.opportunity_id).snapshot.kind, 'programme')
+    assert.equal(fixture.saved.get(degree.opportunity_id).note, note)
+    await page.reload({waitUntil: 'networkidle'})
+    await opener.waitFor()
+    await row.waitFor()
+    assert.equal(await savedSchools.getByRole('button', {name: institution.name_zh, exact: true}).count(), 1)
     await opener.click()
     await heading(profile, institution.name_zh).waitFor()
     const scholarships = button(profile, '奖学金')
@@ -83,7 +89,7 @@ test('University saves retry in place and reopen separately from saved programme
     const awardOpener = button(directory, award.name)
     await awardOpener.click()
     await heading(detail, award.name).waitFor()
-    await button(page, '返回大学').click()
+    await button(page.getByRole('dialog',{name:'Scholarship details',exact:true}),'Close scholarship details').click()
     assert.equal(await scholarships.getAttribute('aria-pressed'), 'true')
     assert.equal(await search.inputValue(), 'Harbour')
     assert.equal(await awardOpener.evaluate(element => element === document.activeElement), true)
@@ -95,9 +101,10 @@ test('University saves retry in place and reopen separately from saved programme
     assert.equal(await detail.getByRole('textbox', {name: '个人备注'}).inputValue(), note)
     await button(page, '返回列表').click()
     await button(savedSchools, `取消收藏大学：${institution.name_zh}`).click()
-    await savedSchools.waitFor({state: 'hidden'})
+    await opener.waitFor({state: 'hidden'})
     await row.getByText(note, {exact: false}).first().waitFor()
     assert.equal(fixture.savedUniversities.size, 0)
+    assert.equal(fixture.saved.size, 1)
     assert.equal(fixture.saved.get(degree.opportunity_id).note, note)
     assert.deepEqual(fixture.unexpected, [])
   } finally {

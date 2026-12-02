@@ -3,9 +3,12 @@ import stat
 import subprocess
 import sys
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from pydantic import Field
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
@@ -15,6 +18,30 @@ from study_abroad.infrastructure.providers.codex_subscription import Subscriptio
 
 FIXTURES = Path(__file__).parent / "fixtures" / "programmes"
 URL = "https://www.comp.nus.edu.sg/programmes/ug/cs/"
+PRIVATE_PROGRESS_CANARY = "private-progress-canary /synthetic/private/file"
+
+
+class ProgressModel(FixtureChatModel):
+    """Deterministic provider boundary failures; never invokes a provider."""
+
+    timeout_at: str | None = None
+    tool_name: str = "search_catalogue"
+    tool_args: dict = Field(default_factory=lambda: {"q": PRIVATE_PROGRESS_CANARY})
+    calls: list = Field(default_factory=list, exclude=True)
+
+    def _generate(self, messages, **kwargs):
+        self.calls.append(1)
+        after_tool = isinstance(messages[-1], ToolMessage)
+        if self.timeout_at == "immediate" or (after_tool and self.timeout_at == "followup"):
+            raise SubscriptionError("subscription_timeout", PRIVATE_PROGRESS_CANARY)
+        reply = (
+            AIMessage(content="Retained reply.")
+            if after_tool
+            else AIMessage(content="", tool_calls=[{
+                "name": self.tool_name, "args": self.tool_args, "id": str(uuid4()),
+            }])
+        )
+        return ChatResult(generations=[ChatGeneration(message=reply)])
 
 
 def runtime(path):
@@ -549,3 +576,108 @@ def test_invalid_message_identity_is_rejected_before_admission(tmp_path, message
         service.send(identifier, "Not accepted", message_id=message_id)
     assert error.value.code == "invalid_message_id"
     assert service.view(identifier)["messages"] == []
+
+
+@pytest.mark.parametrize("phase,successful", [("immediate", 0), ("followup", 1)])
+def test_turn_progress_retains_timeout_stage_after_reopen_without_private_data(
+    tmp_path, phase, successful
+):
+    service = runtime(tmp_path)
+    service.model = ProgressModel(timeout_at=phase)
+    identifier = service.create()["session_id"]
+    assert "turn_progress" not in service.view(identifier)
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "Read synthetic catalogue facts")
+    assert error.value.code == "subscription_timeout"
+    retained = service.view(identifier)
+    progress = retained["turn_progress"]
+    assert progress == {
+        "current_human_message_id": retained["messages"][0]["data"]["id"],
+        "pending_stage": "model", "successful_tool_results": successful,
+        "failed_tool_results": 0, "unknown_tool_results": 0,
+        "last_tool": {"name": "search_catalogue", "outcome": "success"} if successful else None,
+        "final_answer_retained": False,
+    }
+    reopened = runtime(tmp_path)
+    reopened.model = ProgressModel(timeout_at="immediate")
+    assert reopened.view(identifier)["turn_progress"] == progress
+    assert PRIVATE_PROGRESS_CANARY not in json.dumps(progress)
+    assert reopened.model.calls == []
+    assert reopened.applications.list() == []
+    assert reopened.store.get(identifier)["cloud_consent"] == 0
+
+
+def test_turn_progress_resets_at_human_turn_and_counts_failed_and_cancelled_tools(tmp_path):
+    service = runtime(tmp_path)
+    service.model = ProgressModel()
+    identifier = service.create()["session_id"]
+    completed = service.send(identifier, "Read catalogue")
+    assert completed["turn_progress"]["successful_tool_results"] == 1
+    assert completed["turn_progress"]["final_answer_retained"]
+    service.model = ProgressModel(timeout_at="immediate")
+    with pytest.raises(ChatError):
+        service.send(identifier, "New turn")
+    fresh = runtime(tmp_path).view(identifier)["turn_progress"]
+    assert fresh["successful_tool_results"] == 0 and fresh["last_tool"] is None
+    assert not fresh["final_answer_retained"]
+    service.stop_turn(identifier)
+
+    service.model = ProgressModel(
+        timeout_at="followup", tool_name="get_catalogue_detail",
+        tool_args={"opportunity_id": str(uuid4())},
+    )
+    with pytest.raises(ChatError):
+        service.send(identifier, "Read missing curated record")
+    failed = runtime(tmp_path).view(identifier)["turn_progress"]
+    assert failed["successful_tool_results"] == 0 and failed["failed_tool_results"] == 1
+    assert failed["last_tool"] == {"name": "get_catalogue_detail", "outcome": "failed"}
+    assert failed["pending_stage"] == "model" and not failed["final_answer_retained"]
+    service.stop_turn(identifier)
+    service.model = ProgressModel()
+    service.interrupt_after = ["model"]
+    pending = service.send(identifier, "Read with explicit stop before tool")
+    assert pending["turn_progress"]["pending_stage"] == "tool"
+    stopped = service.stop_turn(identifier)["turn_progress"]
+    assert stopped["successful_tool_results"] == 0 and stopped["failed_tool_results"] == 1
+    assert stopped["last_tool"] == {"name": "search_catalogue", "outcome": "cancelled"}
+    assert stopped["pending_stage"] == "none" and stopped["final_answer_retained"]
+    assert runtime(tmp_path).view(identifier)["turn_progress"] == stopped
+    assert service.applications.list() == []
+
+
+@pytest.mark.parametrize("content", [
+    PRIVATE_PROGRESS_CANARY, "[]", '{"ok":"true"}', '{"data":{"value":"synthetic"}}',
+])
+def test_turn_progress_treats_unclassified_historical_results_as_unknown(tmp_path, content):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    with service._graph(identifier) as (graph, config):
+        graph.update_state(config, {"messages": [
+            HumanMessage(content="Synthetic historical read"),
+            ToolMessage(
+                content=content, name=PRIVATE_PROGRESS_CANARY, tool_call_id="historical",
+            ),
+        ]}, as_node="model")
+    progress = runtime(tmp_path).view(identifier)["turn_progress"]
+    assert progress["successful_tool_results"] == progress["failed_tool_results"] == 0
+    assert progress["unknown_tool_results"] == 1
+    assert progress["last_tool"] == {"name": None, "outcome": "unknown"}
+    assert PRIVATE_PROGRESS_CANARY not in json.dumps(progress)
+
+
+def test_turn_progress_does_not_guess_a_retained_local_report_stage(tmp_path):
+    service = runtime(tmp_path)
+    service.model = ProgressModel(tool_name="catalogue_bookmark", tool_args={
+        "opportunity_id": str(uuid4()), "action": "save", "expected_revision": 0,
+    })
+    service.interrupt_after = ["tools"]
+    identifier = service.create()["session_id"]
+    retained = service.send(identifier, "Do not save any record")
+    assert retained["pending"] == ["report_workspace_result"]
+    progress = retained["turn_progress"]
+    assert progress["pending_stage"] == "unknown"
+    assert progress["successful_tool_results"] == 0 and progress["failed_tool_results"] == 1
+    assert progress["last_tool"] == {"name": "catalogue_bookmark", "outcome": "failed"}
+    assert not progress["final_answer_retained"]
+    assert runtime(tmp_path).view(identifier)["turn_progress"] == progress
+    assert service.applications.list() == []

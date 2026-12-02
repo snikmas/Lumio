@@ -335,6 +335,8 @@ class BrowserWorkspace:
             "workflow_selection_required",
         )
         result = {key: view.get(key) for key in keys}
+        if "turn_progress" in view:
+            result["turn_progress"] = view["turn_progress"]
         result["messages"] = messages
         result["actions"] = self.actions.list(identifier)
         # Summaries and previews are domain projections, not checkpoint storage.

@@ -2,10 +2,12 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
+const {assertPreviewReady} = require('./review-preview.cjs')
 const origin=process.env.JINGDONG_NAVIGATION_QA_URL
 
 test('pen shell keeps the desktop columns, funding destination and mobile More navigation functional', {skip:!origin,timeout:60000}, async()=>{
   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
+  assertPreviewReady(origin)
   const browser=await chromium.launch({headless:true})
   try {
     const context=await browser.newContext({viewport:{width:1600,height:1100},serviceWorkers:'block'})
@@ -27,16 +29,16 @@ test('pen shell keeps the desktop columns, funding destination and mobile More n
     assert.equal(rail.width,92)
     assert.equal(main.x,92)
     assert.equal(main.width,1450)
-    await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Funding',exact:true}).click()
+    await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Money',exact:true}).click()
     await page.getByRole('heading',{name:'Scholarships',exact:true}).waitFor()
     assert.equal(await page.getByRole('navigation',{name:'Explore sections'}).getByRole('button',{name:'Scholarships',exact:true}).getAttribute('aria-current'),'page')
-    await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'My profile',exact:true}).click()
+    await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'About you',exact:true}).click()
     await page.getByRole('button',{name:'Experience',exact:true}).click()
     await page.getByRole('heading',{name:'Experience',exact:true}).waitFor()
     assert.equal(new URL(page.url()).hash,'#profile/experience')
     await page.reload({waitUntil:'networkidle'})
     await page.getByRole('heading',{name:'Experience',exact:true}).waitFor()
-    for(const width of [768,855]){await page.setViewportSize({width,height:1024});assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'My profile',exact:true}).isVisible(),true)}
+    for(const width of [768,855]){await page.setViewportSize({width,height:1024});assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'About you',exact:true}).isVisible(),true)}
     await page.setViewportSize({width:390,height:844})
     // The already-open dock becomes a modal at this breakpoint; close it first.
     const collapse=page.getByRole('button',{name:/Minimize /})
@@ -52,6 +54,7 @@ test('pen shell keeps the desktop columns, funding destination and mobile More n
 })
 
 test('writing family tabs cannot abandon a pending draft load or discard an unsaved draft silently',{skip:!origin,timeout:60000},async()=>{
+  assertPreviewReady(origin)
   const browser=await chromium.launch({headless:true})
   let release
   const gate=new Promise(resolve=>{release=resolve})

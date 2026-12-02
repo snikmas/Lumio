@@ -1,9 +1,9 @@
 'use client'
 
 import {useNotice} from "../lib/use-notice"
-import {localizedLabels, t} from '../lib/language'
+import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
-import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react'
+import {useCallback, useEffect, useRef, useState, type ReactNode, type RefObject} from 'react'
 import {FileText, Search, Upload} from 'lucide-react'
 import {selectedAwardName} from '@/lib/application-label'
 import {api, ApiError, json, type Application, type Document} from '@/lib/workspace-api'
@@ -69,6 +69,9 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
   const [uploadOpen, setUploadOpen] = useState(false)
+  const uploadInput = useRef<HTMLInputElement>(null)
+  const uploadHeadingTrigger = useRef<HTMLButtonElement>(null)
+  const uploadOpener = useRef<HTMLButtonElement | null>(null)
   const [selection, setSelection] = useState<Selection | null>(null)
   const [attachmentTargetId, setAttachmentTargetId] = useState<string | null>(null)
   const handledRequest = useRef<DocumentAttachmentRequest | null>(null)
@@ -76,6 +79,7 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
   useEffect(() => {
     if (!attachmentRequest || handledRequest.current === attachmentRequest) return
     handledRequest.current = attachmentRequest
+    uploadOpener.current = null
     setAttachmentTargetId(attachmentRequest.applicationId)
     setUploadOpen(attachmentRequest.action === 'upload')
     setSelection(null)
@@ -89,6 +93,26 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
   const appRevisions = w.applications.map(app => [app.application_id, app.version])
   const revision = JSON.stringify([docRevisions, appRevisions])
   const blocked = w.busy || w.uncertain
+
+  useEffect(() => {
+    if (!uploadOpen) return
+    // Run after the shell's page-entry focus without reclaiming later refreshes.
+    const frame = requestAnimationFrame(() => uploadInput.current?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [uploadOpen])
+
+  function openUpload(opener: HTMLButtonElement) {
+    if (uploadOpen) return
+    uploadOpener.current = opener
+    setUploadOpen(true)
+  }
+
+  function cancelUpload() {
+    if (blocked) return
+    setUploadOpen(false)
+    const opener = uploadOpener.current?.isConnected ? uploadOpener.current : uploadHeadingTrigger.current
+    opener?.focus()
+  }
 
   const refreshLibrary = useCallback(() => {
     setReload(value => value + 1)
@@ -137,20 +161,34 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
   return <div className={`page-content ${styles.workspace}`}>
     <header className={`page-heading ${styles.heading}`}>
       <div><h1>{t("文档库")}</h1><p>{t("上传的原件、写作文稿和已保存的导出文件都在这里。")}</p></div>
-      <button className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
-        onClick={() => setUploadOpen(open => !open)}><Upload size={16} aria-hidden="true"/>{t("上传文档")}</button>
+      <button ref={uploadHeadingTrigger} className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
+        onClick={event => openUpload(event.currentTarget)}><Upload size={16} aria-hidden="true"/>{t("上传文档")}</button>
     </header>
     {attachmentTargetId && <section className={styles.attachmentTarget} aria-label={t("材料关联目标")}>
       <div><strong>{attachmentTarget ? applicationLabel(attachmentTarget.draft.target, attachmentTarget.draft.application_kind,
         selectedAwardName(attachmentTarget.draft)) : t("原申请暂时无法读取")}</strong>
         <p>{t("选择已有文件，或上传新原件后确认关联。保存文件不会自动关联申请。")}</p></div>
-      <button type="button" className="outline-button" onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>{t("取消关联目标")}</button>
+      <button type="button" className="outline-button" disabled={blocked} onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>{t("取消关联目标")}</button>
     </section>}
-    <aside className={styles.sourceSidebar}><section><h2>Documents</h2><p>Upload once and choose which applications use each file.</p><button className="outline-button" disabled={uploadOpen && blocked} onClick={()=>setUploadOpen(open=>!open)} aria-expanded={uploadOpen} aria-controls="document-upload">Upload a document</button>    {uploadOpen && <UploadForm workspace={w} onStored={file => {
-      refreshLibrary()
-      if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
-    }}/>}
-</section><section><h2>Your facts stay yours</h2><p>Files are stored locally. Linking a file does not verify its contents or silently change confirmed profile facts.</p><p>Automatic fact extraction and suggestions are not connected in this workspace.</p></section></aside>
+    <aside className={styles.sourceSidebar}>
+      <section>
+        <h2>{t("文档")}</h2>
+        <p>{currentLanguage() === 'en' ? 'Upload once and choose which applications use each file.' : '上传一次，再选择每份文件要用于哪份申请。'}</p>
+        <button type="button" className="outline-button" disabled={uploadOpen && blocked}
+          onClick={event => openUpload(event.currentTarget)} aria-expanded={uploadOpen} aria-controls="document-upload">
+          {currentLanguage() === 'en' ? 'Upload a document' : '上传一份文档'}
+        </button>
+        {uploadOpen && <UploadForm workspace={w} input={uploadInput} onCancel={cancelUpload} onStored={file => {
+          refreshLibrary()
+          if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
+        }}/>}
+      </section>
+      <section>
+        <h2>{currentLanguage() === 'en' ? 'Your facts stay yours' : '你的资料由你掌控'}</h2>
+        <p>{currentLanguage() === 'en' ? 'Files are stored locally. Linking a file does not verify its contents or silently change confirmed profile facts.' : '文件保存在本机。关联文件不会验证内容，也不会自动修改已确认的个人资料。'}</p>
+        <p>{currentLanguage() === 'en' ? 'Automatic fact extraction and suggestions are not connected in this workspace.' : '此工作台尚未接入自动资料提取和建议功能。'}</p>
+      </section>
+    </aside>
     <div className={styles.libraryColumn}>
     <div className="document-toolbar">
       <label className="search-box">
@@ -194,16 +232,18 @@ function FileIcon() {
   return <span className="document-icon" aria-hidden="true"><FileText size={18}/></span>
 }
 
-function UploadForm({workspace: w, onStored}: {workspace: Workspace; onStored: (file: LibraryFile) => void}) {
+function UploadForm({workspace: w, input, onStored, onCancel}: {
+  workspace: Workspace; input: RefObject<HTMLInputElement | null>
+  onStored: (file: LibraryFile) => void; onCancel: () => void
+}) {
   const [file, setFile] = useState<File | null>(null)
   const [kind, setKind] = useState('other')
   const [stored, setStored] = useState(false)
   const [validationError, setValidationError] = useNotice()
-  const input = useRef<HTMLInputElement>(null)
   const blocked = w.busy || w.uncertain
 
   function submit() {
-    if (!file) return
+    if (!file || blocked) return
     if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name) || file.size === 0 || file.size > MAX_PREVIEW_BYTES) {
       setValidationError("请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。")
       return
@@ -235,6 +275,9 @@ function UploadForm({workspace: w, onStored}: {workspace: Workspace; onStored: (
       {Object.entries(CATEGORIES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
     </select></label>
     <button className="primary-button" disabled={!file || blocked}>{t("保存本地原件")}</button>
+    <button type="button" className="outline-button" disabled={blocked} onClick={onCancel}>
+      {currentLanguage() === 'en' ? 'Cancel upload' : '取消上传'}
+    </button>
     {validationError && <p className={styles.uploadNote} role="alert">{validationError}</p>}
     {stored && <p className={`section-description ${styles.uploadNote}`} role="status">{t("原件已保存。")}</p>}
     <p className={`section-description ${styles.uploadNote}`}>{t("原件保存在本机文档库，不会提交给学校。保存后可预览、下载，或手动关联到申请。上传和关联不验证材料是否满足申请要求。")}</p>
@@ -368,6 +411,8 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
         onChange={event => setName(event.target.value)}/></label>
       <button className="primary-button" disabled={!canRename}>{aliasChanged ? t("确认保存名称") : t("保存名称")}</button>
     </form>}
+    {action === 'attach' && selection.applicationId && <p>{t("请核对下方申请后确认。本次关联目标已固定；如需更换，请关闭并取消关联目标。")}</p>}
+    {action === 'attach' && selection.applicationId && !target && <p role="alert">{t("原申请暂时无法读取。请关闭后重新读取记录，不会改为关联其他申请。")}</p>}
     {action === 'attach' && (available.length ? <form ref={submitDialog} className={styles.form} onSubmit={event => {
       event.preventDefault()
       if (!target || !available.includes(target)) return
@@ -379,8 +424,6 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
         ...previous, application_ids: [...new Set([...(previous.application_ids || []), result.application_id])],
       }))
     }}>
-      {selection.applicationId && <p>{t("请核对下方申请后确认。本次关联目标已固定；如需更换，请关闭并取消关联目标。")}</p>}
-      {selection.applicationId && !target && <p role="alert">{t("原申请暂时无法读取。请关闭后重新读取记录，不会改为关联其他申请。")}</p>}
       <label>{t("文档关联目标")}<select value={applicationId} required disabled={blocked || Boolean(selection.applicationId)}
         onChange={event => setApplicationId(event.target.value)}>
         <option value="">{t("选择已保存的申请")}</option>

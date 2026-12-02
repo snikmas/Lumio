@@ -148,19 +148,19 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       <section className="settings-section settings-appearance" aria-labelledby="settings-appearance">
         <div className="avatar-studio">
           <div className="avatar-studio-copy">
-            <h2 id="settings-appearance">Choose your agent</h2>
+            <h2 id="settings-appearance">Your companion</h2>
             <p>{t(ASSISTANT_NAME)}</p>
             <span>{t(avatar.label)}</span>
           </div>
-          <img src="/pen/T8LLRT.png" alt="" className="studio-character"/>
+          <CompanionArt avatar={appearance.avatar} variant="welcome" className="studio-character"/>
         </div>
         <fieldset className="avatar-picker" aria-describedby="avatar-description">
           <legend className="sr-only">{t("助手形象")}</legend>
           <p id="avatar-description">{t("选择{0}的形象。立即应用，仅保存在此浏览器。", t(ASSISTANT_NAME))}</p>
-          <div className="avatar-options">{ASSISTANT_AVATARS.map((option,index) => <label className="avatar-option" key={option.id}>
+          <div className="avatar-options">{ASSISTANT_AVATARS.map(option => <label className="avatar-option" key={option.id}>
             <input type="radio" name="assistant-avatar" value={option.id} checked={appearance.avatar === option.id} onChange={() => appearance.selectAvatar(option.id)}/>
-            <img src={`/pen/${['T8LLRT','qchzP','fTMJe','g3OgX'][index]}.png`} alt="" className="avatar-choice-art"/>
-            <span className="avatar-option-label">{['Ada','Scout','The reader','The explorer'][index]}</span>
+            <CompanionArt avatar={option.id} className="avatar-choice-art"/>
+            <span className="avatar-option-label">{option.id===DEFAULT_AVATAR?'Wren':t(option.label)}</span>
             <span className="avatar-option-badges">{option.id === DEFAULT_AVATAR && <span className="avatar-default-badge">{t("默认")}</span>}{appearance.avatar === option.id && <span className="avatar-selected-badge">{t("已选择")}</span>}</span>
           </label>)}</div>
           <div className="avatar-preference-footer">

@@ -6,7 +6,7 @@ const dictionary: Readonly<Record<string, string>> = english
 // Only use this lookup for application-owned copy. Interpolated values are
 // inserted verbatim so names, quotations and applicant records keep their text.
 export function currentLanguage(): Language {
-  return typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'zh-CN'
+  return typeof document !== 'undefined' && document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en'
 }
 
 export function englishLabel(source: string) {

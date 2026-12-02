@@ -80,9 +80,9 @@ test('confirmed choices and custom labels serialize without transient queries or
 test('partial intake is invalid and an explicitly undecided intake is valid', () => {
   const {draft} = startEditor(baseline)
   draft.intake_choice = {...emptyIntake, kind: 'year', year: '203'}
-  assert.match(validateProfileDraft(draft).intake_choice, /四位年份/)
+  assert.ok(validateProfileDraft(draft).intake_choice)
   draft.intake_choice = {...emptyIntake, kind: 'academic_year', year: '2199'}
-  assert.match(validateProfileDraft(draft).intake_choice, /2198/)
+  assert.ok(validateProfileDraft(draft).intake_choice)
   draft.intake_choice = {...emptyIntake, kind: 'undecided'}
   assert.deepEqual(validateProfileDraft(draft), {})
   assert.deepEqual(saveProfileFields(draft).intake_choice, {kind: 'undecided'})

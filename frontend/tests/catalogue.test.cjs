@@ -5,6 +5,9 @@ const {
   savedOpportunity, subjectLabel, universityMatchesQuery,
 } = require('../lib/catalogue.ts')
 
+// These assertions exercise the retained Simplified Chinese copy explicitly.
+global.document = {documentElement: {lang: 'zh-CN'}}
+
 const university = {university_id: 'university', name: 'Tideline College', name_zh: '海汐大学', aliases: ['旧港学院']}
 const programme = {
   opportunity_id: 'programme',

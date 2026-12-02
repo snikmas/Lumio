@@ -14,10 +14,10 @@
 }
 
 .upload {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
+  background: var(--sheet);
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  padding: 20px;
 }
 
 .upload small {
@@ -121,11 +121,11 @@
   inset-inline-end: 0;
   top: calc(100% + 6px);
   min-width: 148px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 4px;
-  box-shadow: 0 8px 24px #22382024;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--shadow);
 }
 
 .menu button,
@@ -145,7 +145,7 @@
 
 .menu button:hover,
 .menu a:hover {
-  background: #eef4ec;
+  background: var(--muted);
 }
 
 .pagination {
@@ -161,14 +161,14 @@
   padding: 20px;
   overflow: auto;
   color: var(--foreground);
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 12px 48px #22382030;
+  background: var(--sheet);
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 40px 90px -40px #281C10cc;
 }
 
 .dialog::backdrop {
-  background: #1a291e70;
+  background: #2B211552;
 }
 
 .previewDialog {
@@ -257,28 +257,30 @@
     padding: 16px;
   }
 }
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px 24px;align-items:start}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:20px 24px;align-items:start}
 .workspace>.heading,.workspace>.attachmentTarget{grid-column:1/-1}
-.sourceSidebar{grid-column:2;grid-row:2;display:grid;gap:16px;min-width:0}
+.sourceSidebar{grid-column:2;grid-row:2;display:grid;gap:20px;min-width:0}
 .workspace:has(>.attachmentTarget)>.sourceSidebar{grid-row:3}
-.libraryColumn{grid-column:1;grid-row:2;min-width:0;display:grid;gap:12px;align-content:start}
+.libraryColumn{grid-column:1;grid-row:2;min-width:0;display:grid;gap:16px;align-content:start}
 .workspace:has(>.attachmentTarget)>.libraryColumn{grid-row:3}
-.libraryColumn :global(.document-toolbar){margin:0}
-.libraryColumn :global(.empty-state){padding:24px 18px;min-height:150px;text-align:left;margin:0;background:var(--card);border:1px solid var(--border);border-radius:12px}
-.sourceSidebar>section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
-.sourceSidebar>section+section{background:none;border:0;padding:0}
-.sourceSidebar h2{font:400 18px/1.5 Inter,sans-serif;margin:0 0 10px}
-.sourceSidebar p{font-size:11.5px;line-height:1.6;color:var(--muted-foreground)}
-.sourceSidebar .upload{display:grid;gap:12px;border:0;padding:16px 0 0;background:none}
-.sourceSidebar .upload label{min-width:0;display:grid;gap:6px}
+.libraryColumn :global(.document-toolbar){margin:0;flex-wrap:wrap}
+.libraryColumn :global(.empty-state){padding:28px;min-height:170px;text-align:left;margin:0;background:#fffdf799;border:1px dashed var(--line);border-radius:24px}
+.sourceSidebar>section{position:relative;background:linear-gradient(#FDF3DA,#FAE8C1);border:0;border-radius:6px 22px 22px 22px;padding:22px;box-shadow:var(--shadow)}
+.sourceSidebar>section:first-child::before{content:'';position:absolute;left:24px;top:-8px;width:58px;height:18px;background:#E2BA7499;transform:rotate(-3deg)}
+.sourceSidebar>section+section{background:var(--sheet)}
+.sourceSidebar h2{font:italic 21px var(--display-font);margin:0 0 14px}
+.sourceSidebar p{font-size:12px;line-height:1.7;color:var(--ink2)}
+.sourceSidebar .upload{display:grid;gap:14px;border:0;padding:16px 0 0;background:none}
+.sourceSidebar .upload label{min-width:0;display:grid;gap:8px}
 .sourceSidebar .upload select{width:100%}
-.list{display:grid;gap:12px}
+.list{display:grid;gap:16px}
 .list:empty{display:none}
-.list :global(.document-row){padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px;align-items:center;margin:0;min-height:110px}
-.list :global(.document-title)>button{font:400 18px Inter,sans-serif}
-.list :global(.document-title)>small{font-size:11px;line-height:1.6}
-.menu,.dialog{background:var(--card)}
+.list :global(.document-row){position:relative;padding:22px;background:var(--sheet);border:0;border-radius:20px;align-items:center;margin:0;min-height:116px;box-shadow:var(--shadow);flex-wrap:wrap}
+.list :global(.document-title){min-width:0;flex:1 1 180px}
+.list :global(.document-title)>button{font:500 20px var(--display-font);overflow-wrap:anywhere;min-height:44px}
+.list :global(.document-title)>small{font-size:12px;line-height:1.6}
+.attachmentTarget{background:#FBEBC5;border:0;border-radius:20px}
+.menu,.dialog{background:var(--sheet)}
+.workspace:global(.page-content) .heading h1{font:500 clamp(32px,4cqi,46px)/1.06 var(--display-font)}
 @container workspace (max-width:760px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}.sourceSidebar{order:1}}
-@media(max-width:850px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}.sourceSidebar{order:1}}
-
-.workspace:global(.page-content) .heading h1{font:400 26px/1.3 Inter,sans-serif}.workspace:global(.page-content) .sourceSidebar h2{font:400 18px/1.5 Inter,sans-serif}
+@media(max-width:700px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}.sourceSidebar{order:1}}

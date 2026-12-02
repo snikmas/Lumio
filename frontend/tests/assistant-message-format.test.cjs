@@ -2,6 +2,9 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {formatAssistantReply} = require('../lib/assistant-message-format.ts')
 const {assistantHistoryLabel, assistantHistoryPreview} = require('../lib/assistant-history.ts')
+
+// History and preference-preview copy is exercised in Simplified Chinese.
+global.document = {documentElement: {lang: 'zh-CN'}}
 const source = {url: 'https://source.example.invalid/retained', provenance: 'maintained'}
 
 test('assistant replies preserve paragraph, list and emphasis structure', () => {

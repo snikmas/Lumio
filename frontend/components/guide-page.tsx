@@ -129,8 +129,8 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
     <div id="guide-content" role="tabpanel" aria-labelledby={`guide-tab-${selected??'all'}`}>
       {!chapter?<><header className={styles.indexHeading}><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
         <div className={styles.chapters}>{chapters.map((item,index)=><button key={item.id} onClick={()=>select(item.id,true)}>
-          <img src={`/pen/guide-${item.art}.svg`} width="150" height="84" alt=""/>
-          <div><div className={styles.metadata}><span>{String(index+1).padStart(2,'0')}</span><span>{item.category}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{remembered===item.id?'Open chapter again':'Start chapter'}</small></div>
+          <span className={styles.chapterNumber}>{index+1}</span>
+          <div><div className={styles.metadata}><span>{item.category}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{remembered===item.id?'Open chapter again':'Start chapter'}</small></div>
         </button>)}</div>
       </>:<>
         <p className={styles.breadcrumb}><button onClick={()=>select(null,true)}>Guide</button><span>›</span>Chapter {chapterIndex+1}<span>›</span>{chapter.title}</p>

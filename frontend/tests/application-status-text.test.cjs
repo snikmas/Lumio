@@ -9,6 +9,9 @@ const localRequire = require('node:module').createRequire(require.resolve('../li
 new Function('module', 'exports', 'require', compiled)(target, target.exports, localRequire)
 const {applicationStatusText, applicationIssues, preparationStateText} = target.exports
 
+// Status-localization assertions use Chinese independently of the English MVP default.
+global.document = {documentElement: {lang: 'zh-CN'}}
+
 test('generated readiness messages are Chinese while requirement quotations and unknown text stay intact', () => {
   assert.equal(applicationStatusText('Review the listed source gaps and missing evidence with the applicant.'), '请逐项核对下方待处理事项，补充缺少的来源或材料。')
   assert.equal(applicationStatusText('Requirement evidence needs review: IELTS overall 7.0'), '以下要求的来源待核对：IELTS overall 7.0')

@@ -10,6 +10,7 @@ import {sameWriting, writingContent, type SavedWritingContent, type WritingSnaps
 import {downloadWriting, printWriting, type WritingFormat} from '@/lib/writing-export'
 import {WritingEditor, WritingPreview} from './writing-editor'
 import styles from './writing-workspace.module.css'
+import {ASSISTANT_NAME} from '@/lib/branding'
 
 type Revision = SavedWritingContent & {version: number; kind: string; created_at: string; proposal_id: string | null}
 type Proposal = {
@@ -380,7 +381,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           </div>
         </div>
         <aside className={styles.tools} aria-label="Writing tools">
-          {!draft?<div className={styles.newSupport}><h2>Keep your voice</h2><p>Use your own experience and confirmed facts. You can edit every sentence.</p><p>Creating a draft saves its title and document locally. Course links, official prompts and word limits are not stored by this version.</p><p>Your text is not automatically sent to Scout. Open a conversation and review its consent step before sharing anything.</p><button className="outline-button" onClick={onAsk}>Ask Scout</button></div>:<>
+          {!draft?<div className={styles.newSupport}><h2>Keep your voice</h2><p>Use your own experience and confirmed facts. You can edit every sentence.</p><p>Creating a draft saves its title and document locally. Course links, official prompts and word limits are not stored by this version.</p><p>Your text is not automatically shared. Open a conversation and review its consent step before sharing anything.</p><button className="outline-button" onClick={onAsk}>{t('问{0}',t(ASSISTANT_NAME))}</button></div>:<>
             <div className={styles.modes} role="tablist" aria-label="Writing tools">{(['Prompt','Outline','Review','Ask'] as const).map((value,index)=><button key={value} id={`writing-mode-${value}`} role="tab" aria-selected={mode===value} aria-controls="writing-tools-panel" tabIndex={mode===value?0:-1} onClick={()=>setMode(value)} onKeyDown={event=>{
               const values=['Prompt','Outline','Review','Ask'] as const
               const next=event.key==='Home'?0:event.key==='End'?3:event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:-1
@@ -391,7 +392,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               <div className={styles.toolHeading}><h2>{mode==='Review'?'Reviewer':mode}</h2><span>{mode==='Review'?'Local checks':'Writing workspace'}</span></div>
               {mode==='Prompt'&&<div className={styles.toolBody}><h3>Official prompt</h3><p>No course-specific prompt or word limit is saved with this draft. Refer to the official application portal.</p><dl className={styles.briefFields}><div><dt>Course or award</dt><dd>Not linked</dd></div><div><dt>Word limit</dt><dd>Not recorded</dd></div></dl></div>}
               {mode==='Outline'&&<div className={styles.toolBody}><h3>Plan your own structure</h3><p>No generated outline is available. Use the actual prompt to decide what belongs in your draft.</p><ol><li>Why this subject, now?</li><li>What specific work supports your interest?</li><li>How does the programme connect to your goals?</li><li>What do you intend to do next?</li></ol><p>These are writing prompts, not an assessment of your text.</p></div>}
-              {mode==='Ask'&&<div className={styles.toolBody}><h3>Discuss your draft with Scout</h3><p>Your document is not shared automatically. Open the conversation, review consent, then choose the text you want to discuss.</p><button className="outline-button" onClick={onAsk}>Ask Scout</button></div>}
+              {mode==='Ask'&&<div className={styles.toolBody}><h3>Discuss your draft with {t(ASSISTANT_NAME)}</h3><p>Your document is not shared automatically. Open the conversation, review consent, then choose the text you want to discuss.</p><button className="outline-button" onClick={onAsk}>{t('问{0}',t(ASSISTANT_NAME))}</button></div>}
               {mode==='Review'&&<div className={styles.toolBody}>
                 <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict)} onClick={() => void propose()}>{t("获取本地结构反馈与格式建议")}</button>
                 {!proposal&&!dirty&&<p className={styles.muted}>{t("检查段落结构、字数和可清理的空白。")}</p>}

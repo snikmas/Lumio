@@ -331,6 +331,7 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
 }) {
   const model = useDiscovery('saved', workspace, onBookmarkChange)
   const label = useAcademicLabel()
+  const en=currentLanguage()==='en'
   const {saved, schoolSaves, entries, universities, context, navigation} = model
   const {view, location, body, back, clearFilters, openUniversity} = navigation
   const [savedKind,setSavedKind]=useState<'all'|'programme'|'scholarship'>('all')
@@ -346,7 +347,7 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
 
   return <div className={`page-content discovery-content ${styles.savedPage}`}>
     <nav className={styles.savedTabs} aria-label="Saved sections">{([['all','All saved'],['programme','Courses'],['scholarship','Scholarships']] as const).map(([value,label])=><button key={value} aria-current={savedKind===value?'page':undefined} onClick={()=>{setSavedKind(value);if(selected)back()}}>{label}</button>)}</nav>
-    {!selected && !campusPage && <Heading title={t("我的收藏")} description={t("查看收藏的大学，为项目与资助添加备注并对比。")}/>}
+    {!selected && !campusPage && <Heading title={en?'Your plan':'收藏计划'} description={t("查看收藏的大学，为项目与资助添加备注并对比。")}/>}
     <ReadStatus resource={saved} label={t("收藏")}/>
     {!schoolSaves.resource.error && <ReadStatus resource={schoolSaves.resource} label={t("收藏的大学")}/>}
     {context.error && (total > 0 || location !== 'list') && <ReadStatus resource={context} label={t("补充目录信息")}/>}
@@ -366,8 +367,20 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
           ? <Empty title={t("还没有收藏")} action={t("去探索大学")} onAction={onExplore}>{t("在探索中收藏感兴趣的大学、项目或资助。")}</Empty>
           : <>
             {total > 0 && <p className={styles.savedCount} aria-live="polite">{t("已收藏")} {total} {t("项")}</p>}
-            {savedKind==='all' && savedSchools.length > 0 && <section aria-label={t("收藏的大学")}>
-              <h2 className="section-title">{t("收藏的大学")}</h2>
+            {savedEntries.length > 0 && <>
+              <CatalogueFiltersPanel model={model} entries={savedEntries} shortlist/>
+              <Comparison model={model}/>
+              <label className={styles.sortControl}>{t("排序")}<select aria-label={t("收藏排序")} value={deadlineSort ? 'deadline' : 'name'} onChange={event => setDeadlineSort(event.target.value === 'deadline')}><option value="name">{t("项目名称")}</option><option value="deadline">{t("记录的日期（最近在前）")}</option></select></label>
+              {shown.length !== savedEntries.length && <p className={styles.savedCount} aria-live="polite">{t("{0} 个匹配收藏", shown.length)}</p>}
+            </>}
+            <div className={styles.savedPiles}>
+              {(['programme','scholarship'] as const).filter(kind=>savedKind==='all'||savedKind===kind).map(kind=><section key={kind} aria-label={kind==='programme'?(en?'Saved courses':'收藏的项目'):(en?'Saved funding':'收藏的资助')}>
+                <h2>{kind==='programme'?(en?'Courses':'项目'):(en?'Funding':'资助')} <span>{shown.filter(item=>item.kind===kind).length}</span></h2>
+                {shown.some(item=>item.kind===kind)?<OpportunityList items={shown.filter(item=>item.kind===kind)} model={model} shortlist renderDeadlineWatch={renderDeadlineWatch}/>:<p>{en?'Nothing in this pile yet.':'这里还没有收藏。'}</p>}
+              </section>)}
+            {savedKind==='all' && <section aria-label={t("收藏的大学")}>
+              <h2>{t("收藏的大学")} <span>{savedSchools.length}</span></h2>
+              {!savedSchools.length&&<p>{en?'Save a university from Explore to keep it here.':'在探索中收藏大学后会显示在这里。'}</p>}
               {context.loading && !context.data && <ReadStatus resource={context} label={t("大学目录")}/>}
               {(context.data || context.error) && <ul className={styles.itemList}>{savedSchools.map(({university_id: id}) => {
                 const university = universities.find(item => item.university_id === id)
@@ -384,14 +397,8 @@ export function Saved({workspace, onPrepare, onAsk, onExplore, onBookmarkChange,
                 </li>
               })}</ul>}
             </section>}
-            {savedEntries.length > 0 && <>
-              <CatalogueFiltersPanel model={model} entries={savedEntries} shortlist/>
-              <Comparison model={model}/>
-              <label className={styles.sortControl}>{t("排序")}<select aria-label={t("收藏排序")} value={deadlineSort ? 'deadline' : 'name'} onChange={event => setDeadlineSort(event.target.value === 'deadline')}><option value="name">{t("项目名称")}</option><option value="deadline">{t("记录的日期（最近在前）")}</option></select></label>
-              {shown.length !== savedEntries.length && <p className={styles.savedCount} aria-live="polite">{t("{0} 个匹配收藏", shown.length)}</p>}
-              {shown.length ? <OpportunityList items={shown} model={model} shortlist renderDeadlineWatch={renderDeadlineWatch}/>
-                : <Empty title={t("没有符合筛选条件的收藏")} action={t("清除筛选")} onAction={clearFilters}/>}
-            </>}
+            </div>
+            {savedEntries.length>0&&!shown.length&&<Empty title={t("没有符合筛选条件的收藏")} action={t("清除筛选")} onAction={clearFilters}/>}
           </>}
     </div>
     {(location !== 'list' || total > 0) && <PhotoCredits/>}

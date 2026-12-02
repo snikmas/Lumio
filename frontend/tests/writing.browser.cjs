@@ -322,7 +322,7 @@ test('Writing keeps a browser-nested list and its surrounding heading runs', {ti
 
 test('Writing IME finishes Chinese input before save and stays editable with assistant docked', {timeout: 60000}, async () => run(async page => {
   const title = 'Synthetic IME ' + crypto.randomUUID()
-  await button(page, 'Open Scout').click()
+  await button(page, '打开小渡').click()
   await page.locator('.workspace-shell.assistant-docked').waitFor()
   await page.getByRole('textbox', {name: '文稿标题', exact: true}).fill(title)
   await editor(page).focus()

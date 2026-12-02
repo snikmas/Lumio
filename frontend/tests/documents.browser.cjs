@@ -6,7 +6,7 @@ const {workspaceFixture, firstApplication, secondApplication} = require('./navig
 const origin = process.env.JINGDONG_DOCUMENTS_QA_URL
 const options = {skip: !origin, timeout: 45_000}
 const button = (view, name) => view.getByRole('button', {name, exact: true})
-const nav = (page, name) => button(page.getByRole('navigation', {name: '主导航'}), name)
+const nav = (page, name) => name==='文档'?page.getByRole('navigation',{name:'Profile sections'}).getByRole('button',{name:'Documents',exact:true}):button(page.getByRole('navigation', {name: '主导航'}), name)
 const original = {entry_type: 'original', document_id: '2a5be909-18bc-4773-8c62-000000000801',
   filename: 'synthetic-original.pdf', display_name: '成绩单原件', version: 1, metadata_version: 1,
   kind: 'transcript', size: 32, application_ids: []}
@@ -18,6 +18,7 @@ async function fixture(run, {entries = [original, exported]} = {}) {
   const browser = await chromium.launch({headless: true})
   try {
     const context = await browser.newContext({viewport: {width: 1440, height: 1000}, serviceWorkers: 'block'})
+    await context.addInitScript(()=>localStorage.setItem('lumio-language','zh-CN'))
     const documents = structuredClone(entries)
     const records = structuredClone([firstApplication, secondApplication])
     const base = workspaceFixture({applications: records})
@@ -56,6 +57,7 @@ async function fixture(run, {entries = [original, exported]} = {}) {
     })
     const page = await context.newPage(); page.setDefaultTimeout(8000)
     await page.goto(origin, {waitUntil: 'domcontentloaded', timeout: 60000}); await page.getByText('离线样例', {exact: true}).waitFor()
+    await nav(page,'我的资料').click()
     await run(page, {documents, records, writes, downloads, failures})
     assert.deepEqual(base.unexpected, [])
   } finally {await browser.close()}
@@ -95,6 +97,7 @@ test('preview fallback download errors stay beside the download action', options
 
 test('application handoff retains its target through upload and requires explicit association', options, async () => fixture(async (page, state) => {
   await nav(page, '申请').click()
+  await button(page, '申请记录').click()
   await page.getByRole('combobox', {name: '选择申请', exact: true}).selectOption(firstApplication.application.application_id)
   await button(page, '上传文档并关联').click()
   const target = page.getByRole('region', {name: '材料关联目标', exact: true})
@@ -111,7 +114,7 @@ test('application handoff retains its target through upload and requires explici
   await button(dialog, '确认关联').click()
   await dialog.waitFor({state: 'hidden'})
   assert.equal(state.writes.at(-1).path, `/applications/${firstApplication.application.application_id}/documents`)
-  await nav(page, '首页').click(); await nav(page, '文档').click()
+  await nav(page, '首页').click(); await nav(page,'我的资料').click(); await nav(page, '文档').click()
   assert.equal(await target.count(), 0, 'ordinary navigation must not restore a consumed target')
 }))
 
@@ -123,5 +126,5 @@ test('empty upload controls use Chinese copy and reject an invalid file before p
   await page.getByRole('alert').filter({hasText: '请选择非空的 PDF'}).waitFor()
   assert.equal(state.writes.length, 0)
   await button(page, '开始写作').click()
-  await page.getByRole('heading', {name: '写作', exact: true}).waitFor()
+  await page.getByRole('heading', {name: 'Your writing', exact: true}).waitFor()
 }, {entries: []}))

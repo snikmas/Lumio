@@ -245,54 +245,51 @@
   .documents form button { justify-self: start; }
 }
 
-.profile{max-width:1100px}
-.profile .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0;border:0;background:transparent;align-items:start}
-.form>.saveBar{grid-column:1/-1;background:var(--muted);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
-.form>fieldset{min-width:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px!important;margin:0}
-.form>fieldset[hidden]{display:none}
+/* Supplied About you composition: pinned facts and a quiet margin note. */
+.profile{width:100%;max-width:1000px;margin-inline:auto}
+.profile .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:0;border:0;background:transparent;align-items:start}
+.form>.saveBar{grid-column:1/-1;background:#FBEBC5;border:0;border-radius:20px;padding:20px 24px}
+.form>fieldset{min-width:0;background:var(--sheet);border:0;border-radius:22px;padding:24px;margin:0;box-shadow:var(--shadow)}
+.form>fieldset[hidden],.form[hidden],.profileOverview[hidden]{display:none}
 .form>fieldset:last-of-type{grid-column:1/-1}
-.form>fieldset legend{float:left;width:100%;font:600 16px var(--display-font);padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+.form>fieldset legend{float:left;width:100%;font:500 23px var(--display-font);padding:0 0 16px;margin-bottom:16px;border-bottom:1px dashed var(--line)}
 .form>fieldset legend+*{clear:both}
-.form .grid{grid-template-columns:1fr;gap:14px}
+.form .grid{grid-template-columns:1fr;gap:16px}
 .form>fieldset:last-of-type .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
-.form .grid label{font-size:12px}
-.form :is(input,select,textarea){border-color:var(--border);font-size:12px;scroll-margin-block:24px}
-.form .help{font-size:11px}
+.form .grid label{font-size:13px}
+.form :is(input,select,textarea){border-color:var(--input);border-radius:12px;font-size:13px;scroll-margin-block:90px}
+.form .help{font-size:12px}
 .experienceField{display:grid;gap:12px;font-weight:500}
-.experienceField textarea{width:100%;padding:14px;border:1px solid var(--border);border-radius:8px}
+.experienceField textarea{width:100%;padding:14px;border:1px solid var(--input);border-radius:12px}
 .profile[data-section=experience] .form{grid-template-columns:1fr}
-.documents{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
-.form[hidden],.profileOverview[hidden]{display:none}
-.profileBanner{display:flex;align-items:center;gap:18px;margin-bottom:20px}
-.profileBanner>div:nth-child(2){flex:1}
-.profileBanner h2{font:600 30px var(--display-font);margin:0}
-.profileBanner p{font-size:12px;color:var(--muted-foreground)}
-.profileInitial{width:48px;height:48px;background:var(--muted);border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;font:500 24px var(--display-font);flex:none}
-.overviewColumns{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+.documents{background:var(--sheet);border:0;border-radius:22px;padding:24px;margin-top:20px;box-shadow:var(--shadow)}
+.profileBanner{display:flex;align-items:center;gap:18px;margin-bottom:30px;min-height:90px}
+.profileBanner>div:nth-child(2){flex:1;min-width:0}
+.profileBanner h1{font:500 clamp(32px,4cqi,46px)/1.06 var(--display-font);letter-spacing:-.026em;margin:0 0 14px}
+.profileBanner p{font-size:13px;color:var(--ink2);max-width:60ch}
+.profileInitial{display:none}
+.overviewColumns{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:24px;align-items:start}
+.overviewColumns>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;align-items:start}
 .overviewColumns>div,.overviewColumns>aside{min-width:0}
-.factCard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-bottom:12px;overflow-wrap:anywhere}
-.scoreCard,.languageCard{min-height:163px}
-.profile .overviewColumns .factCard h2{font:600 15px var(--display-font);margin:0 0 8px}
-.factCard>h2{padding:8px 10px;background:var(--muted)}
-.profile .overviewColumns>aside .factCard>h2{background:none;padding:0;font:400 18px Inter,sans-serif}
-.factCard h3{font-size:13px;font-weight:500;margin:0 0 5px}
-.factCard p,.factCard li{font-size:11.5px;line-height:1.6;color:var(--muted-foreground)}
+.factCard{position:relative;background:var(--sheet);border:0;border-radius:16px;padding:24px 20px 20px;overflow-wrap:anywhere;box-shadow:var(--shadow);transform:rotate(-.5deg);min-width:0}
+.factCard:nth-child(even){transform:rotate(.5deg)}
+.overviewColumns>div>.factCard::before{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#E9A97F,#B0532E);box-shadow:0 3px 6px -2px #60402099}
+.profile .factCard h2{font:italic 15px var(--display-font);color:var(--ink2);margin:0 0 14px}
+.factCard h3{font:500 18px var(--display-font);margin:0 0 8px}
+.factCard p,.factCard li{font-size:13px;line-height:1.7;color:var(--ink2)}
 .factCard dl{margin:0}
-.factCard dl>div{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.factCard dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font-size:13px}
 .factCard dl>div:last-child{border-bottom:0}
-.factCard dt{color:var(--muted-foreground);font-size:12px}
-.factCard dd{margin:0;white-space:pre-wrap}
-.provenance{font-size:9px;line-height:1.4;padding:2px 6px;border-radius:5px;background:var(--muted);color:var(--muted-foreground);width:fit-content;white-space:nowrap}
-.factCard dl .provenance{justify-self:end}
+.factCard dt{color:var(--ink2);font:italic 12px var(--display-font)}
+.factCard dd{margin:0;white-space:pre-wrap;font-weight:500}
+.provenance{display:inline-block;font-size:10px;line-height:1.5;padding:4px 9px;border-radius:999px;background:#F7EEDF;color:var(--ink2);width:fit-content}
 .narrative{white-space:pre-wrap}
-.factCard>button{display:flex;margin-top:10px}
-.editHeading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.documents h2{font:400 18px Inter,sans-serif}
-.profile[data-section=experience] .factCard>h2{background:none;padding:0;font:500 20px Inter,sans-serif}
-.profile[data-section=experience] .overviewColumns>aside>.factCard:first-child{background:none;border:0;padding:0}
-@container workspace (max-width:760px){.overviewColumns{grid-template-columns:1fr}.profile .form{grid-template-columns:1fr}}
-@media(max-width:850px){.overviewColumns,.profile .form{grid-template-columns:1fr}.profileBanner{flex-wrap:wrap}}
-@media(max-width:540px){.factCard dl>div{grid-template-columns:90px minmax(0,1fr)}.factCard dl .provenance{grid-column:2;justify-self:start}.form>fieldset:last-of-type .grid{grid-template-columns:1fr}}
-.profile{width:100%;max-width:none;max-inline-size:none;margin-inline:0}.profileBanner h1{font:600 30px/1.25 var(--display-font);margin:0}.profileOverview{width:100%}.profileBanner{min-height:78px}
-
-.profile .overviewColumns>aside .factCard>h2{padding:0;background:none;font:400 18px/1.5 Inter,sans-serif}
+.factCard>button{display:flex;margin-top:16px}
+.overviewColumns>aside{display:grid;gap:16px}
+.overviewColumns>aside>.factCard{transform:none}
+.overviewColumns>aside>.factCard:first-child{background:linear-gradient(#FDF3DA,#FAE8C1)}
+.editHeading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.editHeading h2,.documents h2{font:500 25px var(--display-font)}
+@container workspace (max-width:760px){.overviewColumns,.profile .form{grid-template-columns:1fr}.overviewColumns>aside{grid-template-columns:repeat(2,minmax(0,1fr))}.form>fieldset:last-of-type .grid{grid-template-columns:1fr}}
+@media(max-width:700px){.overviewColumns,.profile .form,.overviewColumns>aside{grid-template-columns:1fr}.profileBanner{flex-wrap:wrap}.form>fieldset:last-of-type .grid{grid-template-columns:1fr}.form>fieldset{padding:20px}.factCard{transform:none}}
+@media(max-width:420px){.overviewColumns>div{grid-template-columns:1fr}}

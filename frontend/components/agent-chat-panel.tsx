@@ -18,6 +18,7 @@ import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
 import type {useWorkspaceLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
+import presentation from './pen-workspace.module.css'
 
 type Props = {
   avatar: AssistantAvatar
@@ -269,9 +270,10 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
 
       <header className={`assistant-header ${styles.header}`}>
         <div className={`assistant-identity ${styles.identity}`}>
-          <img src={`/pen/${({'girl-02':'T8LLRT','girl-01':'qchzP','boy-01':'fTMJe','boy-02':'g3OgX'} as const)[avatar]}.png`} alt="" width="28" height="28" className="assistant-avatar"/>
+          <CompanionArt avatar={avatar} className="assistant-avatar"/>
           <div className={styles.identityCopy}>
-            <strong>Scout</strong>
+            <strong>{t(ASSISTANT_NAME)}</strong>
+            <small>{currentLanguage()==='en'?'here, beside you':'就在你身边'}</small>
             {(targetLabel || w.chat) && <div className={`assistant-target ${styles.target}`}>
               {targetLabel && <span><strong className={selected ? 'assistant-selected-application' : undefined} title={targetLabel}>
                 {targetLabel}
@@ -371,11 +373,21 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           {!w.chat?.workflows.length && !w.applications.length && <p>{t("还没有可选任务。请先到探索页面选择项目并开始准备。")}</p>}
         </div>}
       </div>
+      {targetLabel&&<aside className={presentation.wrenPin} aria-label={currentLanguage()==='en'?'Current conversation context':'当前对话上下文'}>
+        <b>{currentLanguage()==='en'?'on this conversation’s desk':'当前对话中的工作'}</b><p>{targetLabel}</p>
+        <small>{currentLanguage()==='en'?'Browsing another page does not change this chat’s selected application.':'浏览其他页面不会改变此对话选择的申请。'}</small>
+      </aside>}
 
       <section className={`assistant-messages ${styles.messages}`} ref={transcript} aria-live="polite" aria-label={t("聊天记录")} onScroll={event => {
         const el = event.currentTarget
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
+        {!w.chat?.messages.length&&!w.busy&&<div className={presentation.wrenWelcome}>
+          <img src="/workspace/art/scout.webp" alt=""/>
+          <h2>{currentLanguage()==='en'?'A little room to think.':'留一点思考的空间。'}</h2>
+          <p>{currentLanguage()==='en'?'Ask about a programme, a requirement or your next step. Choose the application in this chat before using its records.':'你可以问项目、要求或下一步。在对话中选择申请后，再使用其记录。'}</p>
+          <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
+        </div>}
         {needsWorkflowChoice && <p className="connection-notice" role="status">{t("请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。")}</p>}
         {w.chat?.messages.map((item, i, messages) => {
           const proposal = item.role === 'tool' ? preferenceProposal(item) : null

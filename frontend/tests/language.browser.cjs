@@ -90,9 +90,9 @@ test('English catalogue uses original names and an English companion message get
     await cards.first().click()
     await page.locator('[data-catalogue-title]:visible').waitFor()
     assert.doesNotMatch(await page.locator('[data-catalogue-title]:visible').innerText(), /\p{Script=Han}/u)
-    await page.getByRole('button', {name: 'Ask Lumio'}).click()
+    await page.getByRole('button', {name: 'Ask Wren'}).click()
     const reply = page.waitForRequest(request => request.method() === 'POST' && request.postDataJSON()?.operation === 'message', {timeout: 12_000})
-    await page.getByRole('textbox', {name: 'Message Lumio'}).fill('How do I start an application?')
+    await page.getByRole('textbox', {name: 'Message Wren'}).fill('How do I start an application?')
     await page.getByRole('button', {name: 'Send message'}).click()
     assert.equal((await reply).postDataJSON().reply_language, 'en')
     await page.getByText(/This offline demo uses local examples/).waitFor()
@@ -151,7 +151,7 @@ test('English punctuation uses Latin glyph widths across Home, companion and cat
         }
 
         await checkPunctuation(page.locator('.home-dashboard'), 'Home')
-        await page.getByRole('button', {name: language === 'en' ? 'Ask Lumio' : '问小渡', exact: true}).click()
+        await page.getByRole('button', {name: language === 'en' ? 'Ask Wren' : '问小渡', exact: true}).click()
         await checkPunctuation(page.locator('.assistant-composer'), 'companion')
         await page.goto(origin + '/?surface=results#explore')
         await globe(page, language === 'en' ? 'Display language' : '显示语言').waitFor()

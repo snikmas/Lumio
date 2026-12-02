@@ -49,13 +49,13 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
-  padding: 5px 9px;
+  min-height: 40px;
+  padding: 7px 10px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
+  border-radius: 999px;
+  background: #fffdf788;
   color: var(--foreground);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.35;
   white-space: nowrap;
 }
@@ -150,11 +150,11 @@
   max-height: 52dvh;
   overflow: auto;
   padding: 12px;
-  background: var(--background);
+  background: var(--card);
   color: var(--foreground);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px #25312d1c;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px #60402022;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -198,7 +198,7 @@
 }
 
 .modelRow:hover:not(:disabled) { background: var(--muted); }
-.modelRow[aria-pressed="true"] { background: #eaf0e7; }
+.modelRow[aria-pressed="true"] { background: var(--muted); }
 .modelRow:disabled { cursor: default; }
 .modelCopy { display: grid; gap: 2px; min-width: 0; }
 .modelProvider { font-size: 11px; color: var(--muted-foreground); }
@@ -255,7 +255,7 @@
   color: var(--foreground); cursor: pointer;
 }
 .historyRow:hover { background: var(--muted); }
-.historyRow[aria-current="true"] { background: #eaf0e7; }
+.historyRow[aria-current="true"] { background: var(--muted); }
 .historyTitle { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .historyMeta { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--muted-foreground); }
 .draftBadge { color: var(--primary); }
@@ -276,4 +276,3 @@
   .newChat, .toolbar details > summary { padding-inline: 7px; font-size: 12px; }
   .toolbar .models > summary { max-width: 128px; }
 }
-.header.header{min-height:44px;padding:8px 14px 0}.session.session{padding:4px 14px 10px;border-bottom:1px solid var(--border)}.identityCopy strong{font-size:13px}.toolbar .newChat,.toolbar details>summary{font-size:10px;min-height:28px;padding:4px 7px}.reply{font-size:12px;line-height:1.7}

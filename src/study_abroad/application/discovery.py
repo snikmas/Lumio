@@ -310,6 +310,37 @@ class DiscoveryService:
                 for item in sorted(tx.list("bookmark", Opportunity), key=lambda item: item.name)
             ]
 
+    def saved_catalogue(self):
+        """Read both bookmark kinds in one snapshot, without changing browser saved views."""
+        if not self.workspace.applications.path.exists():
+            return []
+        with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+            opportunities = tx.list("bookmark", Opportunity)
+            institutions = tx.list("university_bookmark", UniversityBookmark)
+        rows = [{"entity_type": "opportunity", **self.view(item)} for item in opportunities]
+        for bookmark in institutions:
+            profile = self.university_profiles.get(bookmark.university_id)
+            rows.append(
+                {
+                    "entity_type": "institution",
+                    "university_id": str(bookmark.university_id),
+                    "saved_at": bookmark.saved_at.isoformat(),
+                    "available": profile is not None,
+                    "current": profile.model_dump(mode="json") if profile else None,
+                }
+            )
+
+        def ordering(row):
+            if row["entity_type"] == "opportunity":
+                label, identifier = row["snapshot"]["name"], row["opportunity_id"]
+            else:
+                identifier = row["university_id"]
+                label = row["current"]["name"] if row["current"] else identifier
+            return label.casefold(), row["entity_type"], identifier
+
+        rows.sort(key=ordering)
+        return rows
+
     @staticmethod
     def check_revision(snapshot, expected_revision):
         actual = snapshot.bookmark_revision if snapshot else 0

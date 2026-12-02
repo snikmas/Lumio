@@ -227,6 +227,58 @@ class ChatSessions:
             return None
         return (context.get("workflow_summary") or {}).get("label") or "申请准备"
 
+    def _turn_progress(self, snapshot):
+        """Project retained current-turn facts, not dispatch or business-effect guarantees."""
+        messages = snapshot.values.get("messages", [])
+        start = next(
+            (index for index in range(len(messages) - 1, -1, -1)
+             if isinstance(messages[index], HumanMessage)),
+            None,
+        )
+        if start is None:
+            return None
+        pending = tuple(snapshot.next)
+        stage = {(): "none", ("model",): "model", ("tools",): "tool"}.get(pending, "unknown")
+        progress = {
+            "current_human_message_id": messages[start].id,
+            "pending_stage": stage,
+            "successful_tool_results": 0,
+            "failed_tool_results": 0,
+            "unknown_tool_results": 0,
+            "last_tool": None,
+            "final_answer_retained": False,
+        }
+        allowed_names = {tool.name for tool in self.tools}
+        for index in range(start + 1, len(messages)):
+            message = messages[index]
+            if isinstance(message, ToolMessage):
+                try:
+                    result = json.loads(message.content)
+                except (TypeError, ValueError):
+                    result = None
+                ok = result.get("ok") if isinstance(result, dict) else None
+                outcome = "unknown"
+                if ok is True:
+                    progress["successful_tool_results"] += 1
+                    outcome = "success"
+                elif ok is False:
+                    progress["failed_tool_results"] += 1
+                    error = result.get("error")
+                    outcome = (
+                        "cancelled"
+                        if isinstance(error, dict) and error.get("code") == "cancelled"
+                        else "failed"
+                    )
+                else:
+                    progress["unknown_tool_results"] += 1
+                progress["last_tool"] = {
+                    "name": message.name if message.name in allowed_names else None,
+                    "outcome": outcome,
+                }
+            elif isinstance(message, AIMessage) and not message.tool_calls and message.content:
+                progress["final_answer_retained"] = True
+        return progress
+
     def view(self, identifier: str):
         identifier = session_id(identifier)
         info = self._session(identifier)
@@ -270,6 +322,7 @@ class ChatSessions:
                 "workflow_selection_required", False
             ),
             "messages": messages_to_dict(messages),
+            **({"turn_progress": progress} if (progress := self._turn_progress(snapshot)) else {}),
         }
 
     def consent(self, identifier: str, *, granted: bool):

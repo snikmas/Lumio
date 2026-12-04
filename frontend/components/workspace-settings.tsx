@@ -11,6 +11,7 @@ import {ASSISTANT_NAME} from '@/lib/branding'
 import {ASSISTANT_AVATARS, DEFAULT_AVATAR} from '@/lib/assistant-avatars'
 import type {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import CompanionArt from './companion-art'
+import PhotoCredits from './photo-credits'
 
 export default function WorkspaceSettings({appearance, workspace: w, motion, onMotionChange, onResetLayout, layoutStorageUnavailable = false, onDirtyChange, onOpenAssistant, section='general',language='en',onLanguageChange,timezone}: {
   language?:Language
@@ -220,5 +221,6 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       </section>
     </div>
     {browserNotice && <p role="status" className="settings-browser-notice">{browserNotice}</p>}
+    <PhotoCredits/>
   </div>
 }

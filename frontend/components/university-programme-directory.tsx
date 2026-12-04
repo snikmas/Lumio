@@ -8,6 +8,7 @@ import {publicName, publicNameSearch} from '@/lib/public-names'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
+import {CatalogueSelect} from './catalogue-select'
 import styles from './university-programme-directory.module.css'
 
 type DirectoryReference = {
@@ -229,25 +230,13 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
       <div><label htmlFor="directory-query">{t('搜索项目')}</label>
         <input id="directory-query" ref={queryInput} type="search" value={filters.query} placeholder={t('项目或院系名称')} onChange={event => update('query', event.target.value)}/>
       </div>
-      <div><label htmlFor="directory-unit">{t('院系')}</label>
-        <select id="directory-unit" value={filters.unit} onChange={event => update('unit', event.target.value)}>
-          <option value="">{t('全部院系')}</option>
-          {catalog.units.map(unit => <option value={unit} key={unit}>{unit === unspecified ? t(unitUnspecified) : unit}</option>)}
-        </select>
-      </div>
-      <div><label htmlFor="directory-level">{t('学位')}</label>
-        <select id="directory-level" value={filters.level} onChange={event => update('level', event.target.value)}>
-          <option value="">{t('全部学位')}</option>
-          {catalog.degrees.map(level => <option value={level} key={level}>{levels[level]}</option>)}
-        </select>
-      </div>
-      <div><label htmlFor="directory-language">{t('授课语言')}</label>
-        <select id="directory-language" value={filters.language} onChange={event => update('language', event.target.value)}>
-          <option value="">{t('全部语言')}</option>
-          {catalog.languages.map(language => <option value={language} key={language}>{language}</option>)}
-          {catalog.hasUnspecifiedLanguage && <option value={unspecified}>{t('语言待核实')}</option>}
-        </select>
-      </div>
+      <CatalogueSelect id="directory-unit" label={t('院系')} value={filters.unit} onChange={value => update('unit', value)}
+        options={[{value: '', label: t('全部院系')}, ...catalog.units.map(unit => ({value: unit, label: unit === unspecified ? t(unitUnspecified) : unit}))]}/>
+      <CatalogueSelect id="directory-level" label={t('学位')} value={filters.level} onChange={value => update('level', value)}
+        options={[{value: '', label: t('全部学位')}, ...catalog.degrees.map(level => ({value: level, label: levels[level]}))]}/>
+      <CatalogueSelect id="directory-language" label={t('授课语言')} value={filters.language} onChange={value => update('language', value)}
+        options={[{value: '', label: t('全部语言')}, ...catalog.languages.map(language => ({value: language, label: language})),
+          ...(catalog.hasUnspecifiedLanguage ? [{value: unspecified, label: t('语言待核实')}] : [])]}/>
     </div>
     <div className={styles.resultSummary}>
       <p role="status">{results.length ? t('显示 {0} 个，共 {1} 个匹配项目', displayed.length, results.length) : t('没有符合当前筛选的项目。')}</p>

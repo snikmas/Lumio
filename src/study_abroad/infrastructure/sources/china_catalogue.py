@@ -52,6 +52,9 @@ class Institution(DomainModel):
     homepage_checked: bool
     designations: list[Literal["985", "211"]]
     military: bool
+    city: NonEmptyText
+    city_source_url: HttpUrl
+    city_checked_at: AwareDatetime
 
 
 class InstitutionSnapshot(DomainModel):
@@ -128,6 +131,8 @@ def china_universities(path=DATA / "china_universities.json"):
             "Programme listings, teaching languages, intakes and international admission "
             "requirements have not been indexed for this institution."
         ]
+        # City lookup provenance is retained in the maintained snapshot, separate
+        # from the official-only admissions evidence trust boundary.
         if row.military:
             gaps.append(
                 "Military institution: ordinary international admission and scholarship "
@@ -154,6 +159,7 @@ def china_universities(path=DATA / "china_universities.json"):
                     )
                 ),
                 country="China",
+                city=row.city,
                 official_url=row.official_url,
                 official_domains=[row.official_domain],
                 designations=row.designations,

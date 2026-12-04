@@ -54,6 +54,24 @@ def test_institution_only_records_have_no_invented_admission_or_programmes():
     validate_catalogue(universities(), entries())
 
 
+def test_china_locations_are_sourced_and_do_not_conflate_city_with_campus():
+    profiles = {row.university_id: row for row in china_universities()}
+    assert len(profiles) == 115
+    assert all(row.city and row.city != "China" for row in profiles.values())
+    assert profiles[identity("university:cn-hebei-technology")].city == "Tianjin"
+    assert profiles[identity("university:cn-china-mining-xuzhou")].city == "Xuzhou"
+    assert profiles[identity("university:cn-china-mining-beijing")].city == "Beijing"
+    assert profiles[identity("university:cn-northwest-af")].city == "Yangling"
+    snapshot = InstitutionSnapshot.model_validate_json((DATA / "china_universities.json").read_bytes())
+    for row in snapshot.profiles:
+        profile = profiles[identity(f"university:{row.key}")]
+        assert profile.city == row.city
+        assert row.city_source_url and row.city_checked_at
+        assert profile.degree_offerings == []
+        assert all("wikipedia.org" not in str(source.url) for source in profile.evidence)
+
+
+
 @pytest.mark.parametrize("country", ["China", "中国", "Mainland China", "CN"])
 def test_china_search_includes_institutions_without_implying_degree_fit(country):
     service = DiscoveryService(None)

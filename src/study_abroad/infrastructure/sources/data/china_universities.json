@@ -18,7 +18,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-renmin",
@@ -32,7 +35,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-tsinghua",
@@ -46,7 +52,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-jiaotong",
@@ -59,7 +68,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-technology",
@@ -72,7 +84,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beihang",
@@ -86,7 +101,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-institute-technology",
@@ -100,7 +118,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-science-technology",
@@ -113,7 +134,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-chemical-technology",
@@ -126,7 +150,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-posts-telecommunications",
@@ -139,7 +166,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-agricultural",
@@ -153,7 +183,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-forestry",
@@ -166,7 +199,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-chinese-medicine",
@@ -179,7 +215,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-normal",
@@ -193,7 +232,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-foreign-studies",
@@ -206,7 +248,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-communication-china",
@@ -219,7 +264,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-central-finance-economics",
@@ -232,7 +280,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-international-business-economics",
@@ -245,7 +296,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-beijing-sport",
@@ -258,7 +312,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://it.bsu.edu.cn/lxwm/index.htm",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-central-conservatory",
@@ -271,7 +328,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-minzu",
@@ -285,7 +345,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-political-science-law",
@@ -298,7 +361,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-north-china-electric-power",
@@ -311,7 +377,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://www.ncepu.edu.cn/xxgk/xxjj/index.htm",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-nankai",
@@ -325,7 +394,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-tianjin",
@@ -339,7 +411,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-tianjin-medical",
@@ -352,7 +427,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-hebei-technology",
@@ -365,7 +443,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-taiyuan-technology",
@@ -378,7 +459,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Taiyuan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-inner-mongolia",
@@ -391,7 +475,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Hohhot",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-liaoning",
@@ -404,7 +491,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Shenyang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-dalian-technology",
@@ -418,7 +508,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Dalian",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-northeastern-china",
@@ -432,7 +525,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Shenyang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-dalian-maritime",
@@ -445,7 +541,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Dalian",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-jilin",
@@ -459,7 +558,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Changchun",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-yanbian",
@@ -472,7 +574,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Yanji",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-northeast-normal",
@@ -485,7 +590,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Changchun",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-harbin-technology",
@@ -499,7 +607,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-harbin-engineering",
@@ -512,7 +623,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-northeast-agricultural",
@@ -525,7 +639,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-northeast-forestry",
@@ -538,7 +655,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-fudan",
@@ -552,7 +672,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-tongji",
@@ -566,7 +689,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-shanghai-jiao-tong",
@@ -580,7 +706,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-east-china-science-technology",
@@ -593,7 +722,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-donghua",
@@ -606,7 +738,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-east-china-normal",
@@ -620,7 +755,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-shanghai-international-studies",
@@ -633,7 +771,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-shanghai-finance-economics",
@@ -646,7 +787,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-shanghai",
@@ -659,7 +803,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-naval-medical",
@@ -672,7 +819,10 @@
       "designations": [
         "211"
       ],
-      "military": true
+      "military": true,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-nanjing",
@@ -686,7 +836,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-soochow",
@@ -699,7 +852,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Suzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-southeast",
@@ -713,7 +869,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-nanjing-aeronautics",
@@ -726,7 +885,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-nanjing-science-technology",
@@ -739,7 +901,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-mining-xuzhou",
@@ -752,7 +917,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Xuzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-mining-beijing",
@@ -765,7 +933,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-hohai",
@@ -778,7 +949,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-jiangnan",
@@ -791,7 +965,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuxi",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-nanjing-agricultural",
@@ -804,7 +981,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-pharmaceutical",
@@ -817,7 +997,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-nanjing-normal",
@@ -830,7 +1013,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-zhejiang",
@@ -844,7 +1030,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Hangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-anhui",
@@ -857,7 +1046,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Hefei",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-ustc",
@@ -871,7 +1063,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Hefei",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-hefei-technology",
@@ -884,7 +1079,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Hefei",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-xiamen",
@@ -898,7 +1096,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Xiamen",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-fuzhou",
@@ -911,7 +1112,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Fuzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-nanchang",
@@ -924,7 +1128,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanchang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-shandong",
@@ -938,7 +1145,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Jinan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-ocean-china",
@@ -952,7 +1162,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Qingdao",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-petroleum-east",
@@ -965,7 +1178,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Qingdao",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-petroleum-beijing",
@@ -978,7 +1194,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-zhengzhou",
@@ -991,7 +1210,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Zhengzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-wuhan",
@@ -1005,7 +1227,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-huazhong-science-technology",
@@ -1019,7 +1244,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-geosciences-wuhan",
@@ -1032,7 +1260,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-china-geosciences-beijing",
@@ -1045,7 +1276,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-wuhan-technology",
@@ -1058,7 +1292,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-huazhong-agricultural",
@@ -1071,7 +1308,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-central-china-normal",
@@ -1084,7 +1324,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-zhongnan-economics-law",
@@ -1097,7 +1340,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-hunan",
@@ -1111,7 +1357,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-central-south",
@@ -1125,7 +1374,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-hunan-normal",
@@ -1138,7 +1390,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-national-defense-technology",
@@ -1152,7 +1407,10 @@
         "211",
         "985"
       ],
-      "military": true
+      "military": true,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-sun-yat-sen",
@@ -1166,7 +1424,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-jinan",
@@ -1179,7 +1440,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-south-china-technology",
@@ -1193,7 +1457,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-south-china-normal",
@@ -1206,7 +1473,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-guangxi",
@@ -1219,7 +1489,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Nanning",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-hainan",
@@ -1232,7 +1505,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Haikou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-sichuan",
@@ -1246,7 +1522,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-southwest-jiaotong",
@@ -1259,7 +1538,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-electronic-science-technology",
@@ -1273,7 +1555,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-sichuan-agricultural",
@@ -1286,7 +1571,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Ya’an",
+      "city_source_url": "https://zs.sicau.edu.cn/xxgk/xyfg/1.htm",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-southwest-finance-economics",
@@ -1299,7 +1587,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-chongqing",
@@ -1313,7 +1604,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Chongqing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-southwest",
@@ -1326,7 +1620,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Chongqing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-guizhou",
@@ -1339,7 +1636,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Guiyang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-yunnan",
@@ -1352,7 +1652,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Kunming",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-tibet",
@@ -1365,7 +1668,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Lhasa",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-northwest",
@@ -1378,7 +1684,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-xian-jiaotong",
@@ -1392,7 +1701,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-northwestern-polytechnical",
@@ -1406,7 +1718,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-xidian",
@@ -1419,7 +1734,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-changan",
@@ -1432,7 +1750,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-northwest-af",
@@ -1446,7 +1767,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Yangling",
+      "city_source_url": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/202007/t20200715_472929.html",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-shaanxi-normal",
@@ -1459,7 +1783,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-air-force-medical",
@@ -1472,7 +1799,10 @@
       "designations": [
         "211"
       ],
-      "military": true
+      "military": true,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-lanzhou",
@@ -1486,7 +1816,10 @@
         "211",
         "985"
       ],
-      "military": false
+      "military": false,
+      "city": "Lanzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-qinghai",
@@ -1499,7 +1832,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Xining",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-ningxia",
@@ -1512,7 +1848,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Yinchuan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-xinjiang",
@@ -1525,7 +1864,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Urumqi",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     },
     {
       "key": "cn-shihezi",
@@ -1538,7 +1880,10 @@
       "designations": [
         "211"
       ],
-      "military": false
+      "military": false,
+      "city": "Shihezi",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
     }
   ]
 }

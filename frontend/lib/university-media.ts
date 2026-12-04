@@ -1,7 +1,7 @@
-/** Real university photographs with checked creator and licence provenance.
+/** University photographs with retained source provenance.
  * Local files are unchanged Commons originals/thumbnails; full asset records,
  * hashes and source links are retained in /universities/attributions.json.
- * Display the credit, source and licence link wherever these images are shown.
+ * Source and licence links remain accessible through Settings / Acknowledgements.
  */
 export type UniversityMedia = {
   image?: string;

@@ -716,10 +716,10 @@
   background: var(--card);
 }
 
-/* Postcards keep real campus identity and the existing credit links. */
+/* Campus cards use sourced identity and retained catalogue facts. */
 .photoCard:global(.university-card){position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;min-height:0;background:var(--sheet);color:var(--ink);border:0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
-.cardPhoto{position:static;inset:auto;z-index:auto;width:calc(100% - 20px);height:132px;margin:10px 10px 0;border-radius:19px;object-fit:cover;background:var(--muted)}
-.cardIdentity{width:100%;padding:15px 18px 20px}
+.cardPhoto{position:static;inset:auto;z-index:auto;width:calc(100% - 20px);height:154px;margin:10px 10px 0;border-radius:19px;object-fit:cover;background:var(--muted)}
+.cardIdentity{display:flex;flex:1;flex-direction:column;width:100%;padding:15px 18px 19px}
 .cardIdentity :global(.university-location){color:var(--ink2);font-size:11.5px}
 .schoolCardOpen:global(.university-card-open){padding:0;min-height:44px;height:auto;font:500 21px/1.22 var(--display-font);letter-spacing:-.012em;color:inherit;text-align:left}
 .schoolCardOpen::after{content:'';position:absolute;inset:0;border-radius:26px}
@@ -905,11 +905,6 @@
 .exploreListing h2{font:500 23px/1.25 var(--display-font)}
 .exploreListing .titleButton{position:relative;z-index:1}
 .exploreAwards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.exploreAwards .exploreListing{background:linear-gradient(165deg,#FDF2D4,#F9E5BC);overflow:hidden}
-.exploreAwards .exploreListing:nth-child(4n+2){background:linear-gradient(165deg,#EAF2F6,#DCEAF0)}
-.exploreAwards .exploreListing:nth-child(4n+3){background:linear-gradient(165deg,#F0F4E6,#E4EDD6)}
-.exploreAwards .exploreListing:nth-child(4n+4){background:linear-gradient(165deg,#F7ECF1,#EFE0E7)}
-.exploreAwards .exploreListing::before{content:'';position:absolute;inset:0 0 auto;height:86px;background:linear-gradient(#ffffffa8,transparent);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
 .resultsSummary{margin:0 0 18px}
 .resultCount{font:italic 12.5px var(--display-font);color:var(--ink2)}
 .campusSummary{padding:22px 24px;margin-bottom:24px;border-radius:20px;background:var(--sheet);box-shadow:var(--shadow)}
@@ -952,3 +947,46 @@
 @media(max-width:700px){.explorePage :global(.university-grid),.exploreAwards,.savedList{grid-template-columns:1fr}.campusHero{transform:none;padding:10px}.courseDetail:global(.opportunity-detail){grid-template-columns:1fr}.courseDetail>.detailActions{grid-column:1;grid-row:2}.courseDetail>header{grid-column:1}}
 @container workspace (max-width:850px){.savedPiles{grid-template-columns:1fr}.savedPiles .savedList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.savedPiles,.savedPiles .savedList{grid-template-columns:1fr}}
+
+/* The catalogue menus share the quiet paper treatment of the workspace menus. */
+.catalogueSelect{display:grid;gap:6px;min-width:0;width:100%}
+.selectLabel{font-size:11px;line-height:1.4;color:var(--ink2);font-weight:600}
+.selectTrigger{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-width:0;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:var(--sheet);color:var(--ink);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.selectTrigger>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selectTrigger>span:last-child{display:flex;flex:none;color:var(--ink2)}
+.selectTrigger:hover,.selectTrigger[data-popup-open]{border-color:var(--primary)}
+.selectTrigger:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.selectPositioner{z-index:90;max-width:calc(100vw - 24px);outline:none}
+.selectPopup{min-width:var(--anchor-width);max-width:min(360px,calc(100vw - 24px));border:1px solid var(--line);border-radius:15px;background:var(--sheet);color:var(--ink);box-shadow:0 12px 36px #322b1c20;padding:5px;outline:none}
+.selectList{max-height:min(300px,var(--available-height));overflow:auto;overscroll-behavior:contain;scroll-padding:5px}
+.selectOption{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;cursor:pointer;user-select:none;outline:none}
+.selectOption[data-highlighted]{background:var(--muted)}
+.selectOption[data-selected]{color:var(--primary);font-weight:600}
+.selectIndicator{display:flex;flex:none;margin-inline-start:auto}
+.countryControl{flex:1 1 200px;max-width:320px}
+.exploreControls>.exploreToolbarRow{align-items:end}
+.exploreFilterDialog{background:var(--sheet);border-color:var(--line);border-radius:22px;overflow:visible}
+.exploreFilterDialog form{gap:18px}
+.exploreFilterDialog>.selectPositioner{z-index:1}
+.schoolTags{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.schoolTags:empty{display:none}
+.schoolTags>span{font-size:10px;line-height:1.5;padding:4px 8px;color:#526048;background:#edf0e5;border-radius:6px;max-width:100%;overflow-wrap:anywhere}
+.schoolFacts{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--ink2);font-size:11px;line-height:1.6}
+.schoolFacts strong{font-weight:600;color:var(--ink)}
+.exploreAwards .awardCard{display:flex;flex-direction:column;min-height:285px;padding:22px;border:1px solid #dfe2d5;border-top:3px solid #718064;background:#fbfbf4;border-radius:18px;box-shadow:0 4px 12px #322b1c06}
+.exploreAwards .awardCard:nth-child(4n+2),.exploreAwards .awardCard:nth-child(4n+3){border-color:#e6ddca;border-top-color:#b59a58;background:#fdfaf2}
+.awardEyebrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;color:#68745a}
+.awardEyebrow>span{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.awardCard:nth-child(4n+2) .awardEyebrow,.awardCard:nth-child(4n+3) .awardEyebrow{color:#94763b}
+.awardCard>p:not(.awardBenefit){font-size:11px;line-height:1.6;color:var(--ink2);margin:0 0 8px}
+.awardCard h2{font-size:24px;line-height:1.25;margin:0 0 16px}
+.awardCard .titleButton{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font:inherit;line-height:inherit;text-wrap:pretty;text-align:left}
+.awardCard .titleButton:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:3px}
+.awardBenefit{font-size:12px;line-height:1.7;color:var(--ink);margin:0 0 18px}
+.awardFooter{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:14px;border-top:1px solid #dfe2d5;color:var(--ink2)}
+.awardFacts{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:10.5px;line-height:1.6}
+.awardFooter>svg{flex:none}
+.cataloguePagination{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:30px;padding:22px 0 8px}
+.cataloguePagination>span{color:var(--ink2);font-size:11px;text-align:center}
+.cataloguePagination>button{min-height:44px;padding-inline:18px}
+@container workspace (max-width:460px){.cataloguePagination{gap:8px}.cataloguePagination>button{padding-inline:12px}.exploreAwards .awardCard{min-height:255px}.countryControl{flex-basis:100%;max-width:none}.exploreControls :global(.search-box)>button{font-size:10px}.schoolCardOpen:global(.university-card-open){font-size:22px}}

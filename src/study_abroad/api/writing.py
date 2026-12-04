@@ -1,5 +1,6 @@
 """Local writing endpoints; no model or document upload processing."""
 
+from functools import cache
 from typing import Literal
 from uuid import UUID
 
@@ -7,7 +8,9 @@ from fastapi import APIRouter, Query
 from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from study_abroad.application.discovery import DiscoveryService
 from study_abroad.application.writing import Writing
+from study_abroad.domain.writing_brief import WritingBrief
 from study_abroad.domain.writing_rich_text import (
     MAX_WRITING_STRUCTURE_ENTRIES,
     MAX_WRITING_TEXT_CHARS,
@@ -16,7 +19,9 @@ from study_abroad.domain.writing_rich_text import (
 
 # A code point can take 12 ASCII bytes as a JSON surrogate pair in each text copy.
 # Allow 48 bytes of JSON syntax and marks per block or run, plus the title and metadata.
-MAX_WRITING_BODY_BYTES = MAX_WRITING_TEXT_CHARS * 2 * 12 + MAX_WRITING_STRUCTURE_ENTRIES * 48 + 4096
+MAX_WRITING_BODY_BYTES = (
+    MAX_WRITING_TEXT_CHARS * 2 * 12 + MAX_WRITING_STRUCTURE_ENTRIES * 48 + 4096 + 120000
+)
 
 EXPORT_MEDIA_TYPES = {
     "txt": "text/plain; charset=utf-8",
@@ -42,7 +47,20 @@ class DraftText(Input):
 
 
 class Create(DraftText):
+    text: str = Field(max_length=MAX_WRITING_TEXT_CHARS)
     title: str = Field(min_length=1, max_length=120)
+    brief: WritingBrief | None = None
+
+    @model_validator(mode="after")
+    def nonempty_draft(self):
+        if not self.text and self.brief is None:
+            raise ValueError("A blank draft needs a saved writing brief.")
+        return self
+
+
+class UpdateBrief(Input):
+    expected_brief_version: int = Field(ge=0, strict=True)
+    brief: WritingBrief
 
 
 class AtVersion(Input):
@@ -59,10 +77,19 @@ class Decision(AtVersion):
 
 def create_writing_router(workspace, respond):
     router = APIRouter()
-    service = Writing(workspace.workspace)
+
+    @cache
+    def discovery():
+        return DiscoveryService(workspace)
+
+    service = Writing(
+        workspace.workspace, resolve_opportunity=lambda identifier: discovery().get(identifier)
+    )
 
     def mutate(body, scope, operation, execute):
         payload = body.model_dump(mode="json", exclude={"action_id"})
+        if isinstance(body, Create) and body.brief is None:
+            payload.pop("brief")
         if isinstance(body, DraftText):
             if body.rich_text is None:
                 # Preserve the fingerprints of existing plain-text action receipts.
@@ -86,7 +113,10 @@ def create_writing_router(workspace, respond):
     @router.post("/api/writing")
     def create(body: Create):
         return mutate(
-            body, "writing", "create", lambda: service.create(body.title, body.text, body.rich_text)
+            body,
+            "writing",
+            "create",
+            lambda: service.create(body.title, body.text, body.rich_text, body.brief),
         )
 
     @router.get("/api/writing/{identifier}")
@@ -100,6 +130,15 @@ def create_writing_router(workspace, respond):
             f"writing:{identifier}",
             "revise",
             lambda: service.revise(identifier, body.text, body.expected_version, body.rich_text),
+        )
+
+    @router.put("/api/writing/{identifier}/brief")
+    def update_brief(identifier: UUID, body: UpdateBrief):
+        return mutate(
+            body,
+            f"writing:{identifier}",
+            "brief",
+            lambda: service.update_brief(identifier, body.brief, body.expected_brief_version),
         )
 
     @router.post("/api/writing/{identifier}/proposals")

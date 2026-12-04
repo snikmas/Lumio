@@ -68,7 +68,7 @@ test('simplified shell keeps Wren beside usable desktop content and exposes nest
     await account.getByRole('button',{name:'My profile',exact:true}).click()
     assert.equal(new URL(page.url()).hash,'#profile')
     assert.equal(await nav.getByRole('button',{name:'Guide',exact:true}).isVisible(),true)
-    await page.getByRole('button',{name:'Ask Wren',exact:true}).click()
+    await page.getByRole('button',{name:'Ask Wren',exact:true}).and(page.locator('[aria-controls="agent-chat-panel"]')).click()
     assert.equal(await panel.getAttribute('role'),'dialog')
     assert.equal(await panel.getAttribute('aria-modal'),'true')
     assert.equal(await page.locator('.assistant-backdrop').count(),1)
@@ -80,10 +80,11 @@ test('simplified shell keeps Wren beside usable desktop content and exposes nest
 
 test('legacy agent and notification links open general Settings with working model and consent access', {skip:!origin,timeout:60000}, async()=>{
   const {withReviewFixture}=require('./review-preview.cjs')
-  await withReviewFixture(async(page,{origin})=>{
-    for(const hash of ['settings/agent','settings/notifications']) {
-      await page.goto(`${origin}/#${hash}`,{waitUntil:'networkidle'})
+  for(const hash of ['settings/agent','settings/notifications']) {
+    // Start at the legacy URL rather than racing hydration with a second hash navigation.
+    await withReviewFixture(async(page)=>{
       await page.getByRole('heading',{name:'Settings',exact:true}).waitFor()
+      await page.waitForURL('**/#settings')
       assert.equal(new URL(page.url()).hash,'#settings')
       const tabs=page.getByRole('navigation',{name:'Settings sections',exact:true})
       assert.deepEqual(await tabs.getByRole('button').allTextContents(),['Settings','Help'])
@@ -92,8 +93,8 @@ test('legacy agent and notification links open general Settings with working mod
       assert.equal(await page.locator('#settings-models').isVisible(),true)
       assert.equal(await page.locator('#ai-model').isVisible(),true)
       assert.equal(await page.locator('#settings-privacy').isVisible(),true)
-    }
-  })
+    },{hash})
+  }
 })
 
 test('writing family tabs cannot abandon a pending draft load or discard an unsaved draft silently',{skip:!origin,timeout:60000},async()=>{

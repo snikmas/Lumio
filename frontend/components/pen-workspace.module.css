@@ -21,7 +21,7 @@
 .shell :global(.side-nav){padding:0 13px;scrollbar-width:thin}
 .shell :global(.nav-item){flex-direction:column;gap:6px;justify-content:center;min-height:62px;margin:0 0 7px;padding:9px 2px 7px;border-radius:17px;font-size:11px;font-weight:500;line-height:1.3;color:var(--ink2);text-align:center}
 .shell :global(.nav-item svg){width:23px;height:23px;stroke-width:1.6}
-.shell :global(.nav-item span){max-width:100%;overflow-wrap:anywhere}
+.shell :global(.nav-item span){max-width:100%;overflow-wrap:normal;white-space:nowrap}
 .shell :global(.nav-item:hover){background:#ffffff88;color:var(--ink)}
 .shell :global(.nav-item.active){background:#FBE6D5;color:var(--accent-text);box-shadow:inset 0 0 0 1px #C0603A2E}
 .shell :global(.nav-item.active)::after{content:'';position:absolute;left:5px;top:50%;height:20px;width:3px;border-radius:3px;background:var(--clay);transform:translateY(-50%)}
@@ -148,6 +148,20 @@
 .evidenceRisk p{margin:0}
 .reviewAction{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:#FBEBC5;border-radius:20px;margin:20px 0}
 .reviewAction p{margin:5px 0 0}
+.reviewEvidence{padding:24px 26px;margin:20px 0;background:var(--sheet);border-radius:22px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.reviewEvidence>h2{font:500 26px var(--display-font);margin:0}
+.reviewEvidence h3{font:500 20px var(--display-font);margin:16px 0 10px}
+.reviewEvidence h4{font-size:13px;margin:18px 0 8px}
+.reviewSelector{display:grid;gap:8px;margin:20px 0;font-size:12px;color:var(--ink2)}
+.reviewSelector select{width:100%;min-width:0;min-height:44px;padding:10px;border:1px solid var(--input);border-radius:12px;font:inherit}
+.reviewEvidence progress{width:100%;height:8px;accent-color:var(--clay)}
+.reviewEvidence .evidenceRisk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evidenceList{list-style:none;margin:10px 0 18px;padding:0}
+.evidenceList li{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px dashed var(--line)}
+.evidenceList li>span{min-width:0;flex:1 1 160px}
+.evidenceList small{display:block;margin-top:4px;color:var(--ink2);font-size:11px}
+@container workspace (max-width:650px){.reviewEvidence .evidenceRisk{grid-template-columns:1fr}}
+@media(max-width:700px){.reviewEvidence{padding:22px 18px}.reviewEvidence .evidenceRisk{grid-template-columns:1fr}}
 .reviewHistory>h2{font:500 30px var(--display-font)}
 .reviewHistory>div{padding:28px;background:var(--sheet);border-radius:24px;margin-top:20px;box-shadow:var(--shadow)}
 .reviewHistory h3{font:500 22px var(--display-font)}

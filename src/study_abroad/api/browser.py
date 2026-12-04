@@ -18,6 +18,7 @@ from starlette.concurrency import run_in_threadpool
 from study_abroad.agent.chat import ChatError
 from study_abroad.api.ai_settings import create_settings_router
 from study_abroad.api.application_documents import create_application_documents_router
+from study_abroad.api.assessments import create_assessments_router
 from study_abroad.api.deadline_notifications import create_deadline_notifications_router
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.api.document_library import create_document_library_router
@@ -187,6 +188,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     app.include_router(create_writing_router(workspace, response))
     settings = runtime_settings or RuntimeSettings(runtime)
     app.state.runtime_settings = settings
+    app.include_router(create_assessments_router(workspace, settings, response))
     app.include_router(create_settings_router(settings, workspace, response))
     app.include_router(create_research_jobs_router(settings, workspace, response))
     app.include_router(create_manual_source_review_router(settings, workspace, response))

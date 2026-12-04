@@ -478,6 +478,8 @@ class CodexSubscriptionClient:
             schema_path.write_text(schema_text, encoding="utf-8")
             argv = [
                 binary,
+                # A bounded provider request must not inherit or wait on the app's daemon.
+                "--no-daemon",
                 "exec",
                 "--json",
                 "--ignore-user-config",

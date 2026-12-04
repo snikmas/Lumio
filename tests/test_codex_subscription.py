@@ -130,6 +130,7 @@ def test_subscription_uses_exact_model_auth_and_disabled_tools_without_shell(
     assert 'web_search="disabled"' in argv
     assert "project_doc_max_bytes=0" in argv
     assert argv[argv.index("-s") + 1] == "read-only"
+    assert argv[1:3] == ["--no-daemon", "exec"]
     assert "--ignore-user-config" in argv
     assert "--ignore-rules" not in argv
     assert "--ephemeral" in argv

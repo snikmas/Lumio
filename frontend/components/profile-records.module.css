@@ -1,0 +1,20 @@
+.sections { display: grid; gap: 24px; margin-block: 24px; }
+.section { min-width: 0; border-top: 1px solid var(--border); padding-top: 22px; }
+.heading, .saved header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.heading h2, .saved h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.row, .saved { min-width: 0; padding: 18px; margin-block: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.row legend { padding-inline: 6px; font-weight: 600; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-bottom: 16px; }
+.grid label { display: grid; gap: 7px; font-size: 14px; min-width: 0; }
+.grid input, .grid select, .grid textarea { width: 100%; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.hint { font-size: 13px; line-height: 1.6; color: var(--muted-foreground); margin-block: 8px; }
+.details { display: grid; gap: 10px; margin: 0; font-size: 14px; }
+.details div { display: grid; grid-template-columns: minmax(100px, 30%) 1fr; gap: 16px; }
+.details dt { color: var(--muted-foreground); }
+.details dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.details dd[data-empty="true"] { color: var(--muted-foreground); }
+.component { display: flex; gap: 8px; margin-bottom: 8px; }
+@media(max-width:600px) { .grid { grid-template-columns: 1fr; } .details div { grid-template-columns: 1fr; gap: 3px; } .component { flex-wrap: wrap; } .row,.saved { padding: 12px; } }
+
+.error { color: var(--destructive, #b42318); font-size: 14px; }

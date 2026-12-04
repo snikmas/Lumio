@@ -1,8 +1,11 @@
 """Manual profile operations and explicit, version-checked application reuse."""
 
+import json
+
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.catalogue_matching import COUNTRY_KEYS, SUBJECT_KEYS, search_key
 from study_abroad.domain.profile import (
+    RECORD_FIELDS,
     STRUCTURED_FIELDS,
     ApplicationProfileSnapshot,
     ManualProfile,
@@ -91,6 +94,12 @@ def fact_values(fields):
             value = f"{value['amount']} {value['currency']} / {value['period']}"
         elif key in {"school", "prior_major"} and value is not None:
             value = value["label"]
+        elif key in RECORD_FIELDS:
+            value = (
+                json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                if value
+                else ""
+            )
         elif isinstance(value, list):
             value = "; ".join(value)
         if value is not None and value != "":
@@ -131,11 +140,32 @@ class BrowserProfile:
         ):
             profile = read_profile(tx)
             require_version(profile, expected_version)
-            profile.fields = merge_fields(profile.fields, fields)
+            merged = merge_fields(profile.fields, fields)
+            self._validate_record_sources(merged, profile, tx)
+            profile.fields = merged
             profile.version += 1
             profile.confirmed_at = service.clock()
             store_profile(tx, profile)
             return self._view(profile, tx)
+
+    @staticmethod
+    def _validate_record_sources(fields, profile, tx):
+        links = {link.document_id: link.document_version for link in profile.documents}
+        for key in RECORD_FIELDS:
+            for record in getattr(fields, key):
+                if record.source_document_id is None:
+                    continue
+                if links.get(record.source_document_id) != record.source_document_version:
+                    raise ChatError(
+                        "profile_source_conflict",
+                        "Choose a currently linked original and its exact version.",
+                    )
+                document = tx.get("document", record.source_document_id, Document)
+                if document.version != record.source_document_version:
+                    raise ChatError(
+                        "document_conflict",
+                        "A record source changed; relink the original and review the record.",
+                    )
 
     def _confirmed(self):
         if not self.workspace.applications.path.exists():
@@ -280,6 +310,7 @@ class BrowserProfile:
                 if document.version != link.document_version:
                     raise ChatError("document_conflict", "A linked original changed; reload it.")
                 service.documents.verify(document)
+            self._validate_record_sources(profile.fields, profile, tx)
             previous = state.model_dump(mode="json", exclude={"history"})
             values = fact_values(profile.fields)
             keys = set(values) | (state.facts.keys() & PROFILE_FACT_KEYS)

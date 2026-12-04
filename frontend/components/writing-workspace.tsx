@@ -9,16 +9,20 @@ import type {Workspace} from '@/lib/use-workspace'
 import {sameWriting, writingContent, type SavedWritingContent, type WritingSnapshot} from '@/lib/writing-content'
 import {downloadWriting, printWriting, type WritingFormat} from '@/lib/writing-export'
 import {WritingEditor, WritingPreview} from './writing-editor'
+import {WritingBriefEditor} from './writing-brief-editor'
+import {briefForm, briefError, sameBrief, savedBrief, englishWordCount, type WritingBrief} from '@/lib/writing-brief'
 import styles from './writing-workspace.module.css'
 import {ASSISTANT_NAME} from '@/lib/branding'
+import {AssessmentPanel} from './assessment-panel'
+import {applyAssessmentRevision, type AssessmentRecord} from '@/lib/assessments'
 
 type Revision = SavedWritingContent & {version: number; kind: string; created_at: string; proposal_id: string | null}
 type Proposal = {
   proposal_id: string; base_version: number; before: string; text: string; status: string; changed: boolean; stale: boolean
   feedback: {counts: {paragraphs: number; english_words: number; han_characters: number}; checks: string[]; review_prompts: string[]; limitations: string}
 }
-type Draft = SavedWritingContent & {draft_id: string; title: string; version: number; versions: Omit<Revision, keyof SavedWritingContent>[]; proposal: Proposal | null}
-type Listing = {entries: {draft_id: string; title: string; version: number}[]; total_count: number; next_offset: number | null}
+type Draft = SavedWritingContent & {brief?: WritingBrief | null; brief_version?: number; draft_id: string; title: string; version: number; versions: Omit<Revision, keyof SavedWritingContent>[]; proposal: Proposal | null}
+type Listing = {entries: {draft_id: string; title: string; version: number; brief?: WritingBrief | null; updated_at?: string}[]; total_count: number; next_offset: number | null}
 type Drawer = 'drafts' | 'history'
 const pageSize = 20
 const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
@@ -34,6 +38,10 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [listError, setListError] = useNotice()
   const [draft, setDraft] = useState<Draft | null>(null)
   const [title, setTitle] = useState('')
+  const [brief, setBrief] = useState(() => briefForm())
+  const [briefEditing, setBriefEditing] = useState(false)
+  const latestBrief = useRef(brief)
+  latestBrief.current = brief
   const [editorSeed, setEditorSeed] = useState({key: 0, content: empty.rich_text})
   const [editor, setEditor] = useState<WritingSnapshot>(empty)
   const latestEditor = useRef(editor)
@@ -66,7 +74,12 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const editorLocked = loading || mutating
   const titleLocked = editorLocked || (recoveringMutation && w.uncertain)
   const blocked = w.busy || w.uncertain || editorLocked || composing
-  const dirty = composing || (draft ? !sameWriting(editor, draft) : Boolean(editor.text || title))
+  const textDirty = draft ? !sameWriting(editor, draft) : Boolean(editor.text || title)
+  const briefDirty = !sameBrief(brief, draft?.brief)
+  const dirty = composing || textDirty || briefDirty
+  const promptError = briefError(brief)
+  const words = englishWordCount(editor.text)
+  const wordLimit = draft?.brief?.word_limit ?? (!promptError ? savedBrief(brief).word_limit : null)
   const characters = [...editor.text].length
   const dirtyCallback = useRef(onDirtyChange)
   dirtyCallback.current = onDirtyChange
@@ -150,6 +163,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       clearHistory()
       setConflict(keepEditor ? 'reviewed' : null)
       if (!keepEditor) {
+        setBrief(briefForm(result.brief))
+        setBriefEditing(false)
         resetEditor(result)
         setDrawer(null)
       }
@@ -171,6 +186,9 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setDraft(null)
     onDraftChange?.(null)
     setTitle('')
+    setBrief(briefForm())
+    setBriefEditing(false)
+    setMode('Prompt')
     resetEditor(empty)
     clearHistory()
     setExportVersion(0)
@@ -181,7 +199,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setDrawer(null)
   }
 
-  async function mutation(path: string, body: object, operation: 'save' | 'propose' | 'accept' | 'reject', method = 'POST') {
+  async function mutation(path: string, body: object, operation: 'save' | 'brief' | 'propose' | 'accept' | 'reject', method = 'POST') {
     const request = ++generation.current
     const options = json({action_id: crypto.randomUUID(), ...body}, method)
     const before = latestEditor.current
@@ -192,17 +210,33 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         const result = await api<Draft>(path, options)
         if (!current()) return
         setRecoveringMutation(false)
+        // Text and prompt have independent versions. Adopt an untouched channel;
+        // retain local edits behind comparison when another tab changed its baseline.
+        let crossChannelConflict = false
+        if (draft && operation !== 'save' && operation !== 'accept' && result.version !== draft.version) {
+          if (sameWriting(latestEditor.current, draft)) resetEditor(result)
+          else crossChannelConflict = true
+        }
+        if (draft && operation !== 'brief' && (result.brief_version ?? 0) !== (draft.brief_version ?? 0)) {
+          if (sameBrief(latestBrief.current, draft.brief)) setBrief(briefForm(result.brief))
+          else crossChannelConflict = true
+        }
         setDraft(result)
         onDraftChange?.(result.draft_id, true)
         setTitle(result.title)
-        if (operation === 'save' || operation === 'accept') {
+        if (operation === 'brief' || (operation === 'save' && !draft)) {
+          setBrief(briefForm(result.brief))
+          setBriefEditing(false)
+        }
+        if (operation === 'save' || operation === 'accept' || operation === 'brief') {
           setExportVersion(result.version)
           clearHistory()
           setNotice("已保存在本地。")
         }
         if (operation === 'accept' && sameWriting(latestEditor.current, before)) resetEditor(result)
-        setConflict(null)
-        if (operation === 'save' || operation === 'accept') void loadList()
+        setConflict(crossChannelConflict ? 'reviewed' : null)
+        if (crossChannelConflict) setNotice('Saved. Another tab changed the other part of this draft. Compare the latest saved version before continuing.')
+        if (operation === 'save' || operation === 'accept' || operation === 'brief') void loadList()
       } catch (error) {
         if (current()) {
           if (error instanceof ApiError && error.code === 'writing_conflict') setConflict('stale')
@@ -218,7 +252,17 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   async function save() {
     const body = {text: editor.text, rich_text: editor.rich_text}
     if (draft) await mutation(`/writing/${draft.draft_id}`, {...body, expected_version: draft.version}, 'save', 'PUT')
-    else await mutation('/writing', {...body, title}, 'save')
+    else await mutation('/writing', {...body, title, ...(briefDirty ? {brief: savedBrief(brief)} : {})}, 'save')
+  }
+
+  async function savePrompt() {
+    if (draft && !promptError) await mutation(`/writing/${draft.draft_id}/brief`,
+      {brief: savedBrief(brief), expected_brief_version: draft.brief_version ?? 0}, 'brief', 'PUT')
+  }
+
+  function discardEdits() {
+    if (draft) {resetEditor(draft); setBrief(briefForm(draft.brief)); setBriefEditing(false)}
+    else fresh()
   }
 
   async function propose() {
@@ -229,6 +273,29 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     if (!draft?.proposal) return
     await mutation(`/writing/${draft.draft_id}/proposals/${draft.proposal.proposal_id}/decision`,
       {expected_version: draft.version, decision}, decision)
+  }
+
+  function assessmentApplies(record: AssessmentRecord) {
+    if (blocked || dirty || conflict || !draft || record.stale || record.inputs.draft_id !== draft.draft_id || record.inputs.draft_version !== draft.version || record.inputs.brief_version !== draft.brief_version) {
+      setNotice('Save or resolve your edits, then review the current draft and prompt before applying a suggestion.')
+      return false
+    }
+    return true
+  }
+
+  function useOutline(text: string, record: AssessmentRecord) {
+    if (!assessmentApplies(record) || [...text].length > 20000) return
+    if (editor.text.trim() && !window.confirm('Replace the editor text with this outline? Your saved draft stays in version history. You will need to save the new text.')) return
+    resetEditor({text})
+    setNotice('Outline added to the editor. Edit it in your own words, then save a new revision.')
+  }
+
+  function useSuggestion(before: string, after: string, record: AssessmentRecord) {
+    if (!assessmentApplies(record)) return
+    const value = applyAssessmentRevision(latestEditor.current, before, after)
+    if (!value) {setNotice('This passage is missing or appears more than once. Edit it manually or request a new review.');return}
+    resetEditor(value)
+    setNotice('Suggested revision added to the editor. Review it, then save a new revision.')
   }
 
   async function loadVersion(version: number) {
@@ -277,7 +344,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   }
 
   const proposal = draft?.proposal
-  const saveDisabled = blocked || !dirty || !editor.text.trim() || characters > 20000 || !title.trim() || Boolean(conflict)
+  const saveDisabled = blocked || !textDirty && Boolean(draft) || !dirty || (!editor.text.trim() && (Boolean(draft) || !briefDirty || Boolean(promptError))) || (!draft && briefDirty && Boolean(promptError)) || characters > 20000 || !title.trim() || Boolean(conflict)
   const status = loading ? t("正在读取文稿…") : mutating ? t("正在保存…") : dirty ? t("有未保存的编辑") : draft ? t("已保存在本地") : t("尚未保存")
   const saveHint = loading ? t("文稿读取完成后可继续编辑。")
     : mutating ? t("正在保存当前版本，请稍候。")
@@ -286,6 +353,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     : w.busy ? t("当前请求处理完成后即可保存。")
     : conflict ? t("请先对照并处理下方保存冲突。")
     : characters > 20000 ? t("正文超出 20000 字符，请至少减少 {0} 个字符。", characters - 20000)
+    : !draft && briefDirty && promptError ? promptError
+    : !draft && !promptError && !editor.text.trim() ? 'Save the title and prompt now; start writing whenever you are ready.'
     : !title.trim() && !editor.text.trim() ? t("填写文稿标题并输入正文后，即可保存原稿。")
     : !title.trim() ? t("请填写文稿标题后保存。")
     : !editor.text.trim() ? t("请在下方输入正文后保存。")
@@ -305,12 +374,12 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     {readError && <p className="connection-notice" role="alert">{readError}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     {library&&<section className={styles.library}>
-      <label className={styles.librarySearch}>Search drafts<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title"/></label>
+      <label className={styles.librarySearch}>Search this page of drafts<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title"/></label>
       <div className={styles.libraryList} aria-label="Draft library">
         {listLoading&&<p role="status">Loading your drafts…</p>}
         {!listLoading&&!listError&&!listing.entries.length&&<div className={styles.libraryEmpty}><h2>No drafts yet</h2><p>Start with the official question and a first paragraph.</p><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch())fresh()}}>Create a draft</button></div>}
         {!listLoading&&listing.entries.length>0&&!listing.entries.some(item=>item.title.toLowerCase().includes(search.toLowerCase()))&&<p>No matching drafts on this page.</p>}
-        {listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><div className={styles.libraryRow} key={item.draft_id}><div><h2>{item.title}</h2><p>Saved locally · Version {item.version}</p></div><span className={styles.savedBadge}>Saved</span><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch())void open(item.draft_id)}} aria-label={`Open draft: ${item.title}`}>Open draft</button></div>)}
+        {listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><div className={styles.libraryRow} key={item.draft_id}><div><h2>{item.title}</h2><p>{item.brief?.target_label && <>{item.brief.target_label} · </>}Saved locally · Version {item.version}{item.updated_at && <> · Updated {new Date(item.updated_at).toLocaleDateString()}</>}</p></div><span className={styles.savedBadge}>Saved</span><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch())void open(item.draft_id)}} aria-label={`Open draft: ${item.title}`}>Open draft</button></div>)}
         {(offset>0||listing.next_offset!==null)&&<div className={styles.actions}><button className="outline-button" disabled={!offset||listLoading} onClick={()=>setOffset(Math.max(0,offset-pageSize))}>Previous</button><button className="outline-button" disabled={listing.next_offset===null||listLoading} onClick={()=>setOffset(listing.next_offset!)}>Next</button></div>}
       </div>
       <div className={styles.prompt}><h2>Start with the actual question</h2><p>Check the official prompt and word limit. Use confirmed evidence, then save and revise your own text.</p><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch())fresh()}}>Start a new statement</button></div>
@@ -355,9 +424,9 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       {conflict && draft && <div className={styles.conflict}>
         <p>{t("保存稿发生冲突，编辑文字已保留。")}</p>
         {conflict === 'stale' ? <button type="button" className="outline-button" disabled={blocked} onClick={() => void open(draft.draft_id, true)}>{t("读取最新保存稿，保留编辑文字")}</button> : <>
-          <details><summary>{t("当前已读取的保存稿 · v")}{draft.version}</summary><WritingPreview saved={draft} /></details>
+          <details><summary>{t("当前已读取的保存稿 · v")}{draft.version}</summary><WritingPreview saved={draft} /><h3>Latest saved prompt</h3><p className={styles.savedPrompt}>{draft.brief?.prompt ?? 'No saved prompt'}</p><p>{draft.brief?.target_label} · {draft.brief?.word_limit ? `${draft.brief.word_limit} words` : 'No word limit recorded'}</p></details>
           <div className={styles.actions}>
-            <button type="button" className="outline-button" disabled={blocked} onClick={() => {resetEditor(draft); setConflict(null)}}>{t("使用已读取的保存稿")}</button>
+            <button type="button" className="outline-button" disabled={blocked} onClick={() => {discardEdits(); setConflict(null)}}>{t("使用已读取的保存稿")}</button>
             <button type="button" className="outline-button" disabled={blocked} onClick={() => setConflict(null)}>{t("已对照，继续编辑我的文字")}</button>
           </div>
         </>}
@@ -366,22 +435,23 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         <div className={styles.canvas}>
           {!draft&&<div className={styles.newFields}>
             <label className={styles.field}>{t("文稿标题")}<input value={title} maxLength={120} disabled={titleLocked} onChange={event=>setTitle(event.target.value)} placeholder={t("例如：硕士申请个人陈述")}/></label>
-            <dl className={styles.briefFields}><div><dt>Course or award</dt><dd>Course-linked writing briefs are not available yet.</dd></div><div><dt>Official prompt</dt><dd>Keep the exact question from the application portal beside your draft.</dd></div><div><dt>Word limit</dt><dd>No official limit is recorded. The editor’s character cap is not a course word limit.</dd></div></dl>
-            <p>Start with a blank document below. Automatic outline generation is not connected.</p>
+            <WritingBriefEditor value={brief} onChange={setBrief} disabled={blocked || titleLocked}/>
+            <p>Save the prompt with an empty document, or start writing below. Nothing is automatically shared with a model.</p>
           </div>}
           <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
           <div className={styles.documentFooter}>
+            <span className={wordLimit && words > wordLimit ? styles.limitExceeded : undefined}>{words} English words{wordLimit ? ` / ${wordLimit} word limit` : ' · No word limit recorded'}</span>
             <span className={characters > 20000 ? styles.limitExceeded : undefined}>{characters} {t("/ 20000 字符")}</span>
             <div className={styles.actions}>
               {!draft&&<><button type="button" className="primary-button" aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}>{t("保存原稿")}</button><button className="outline-button" disabled={blocked} onClick={()=>{if(canSwitch()){fresh();setLibrary(true)}}}>Cancel</button></>}
-              {dirty && !conflict && <button type="button" className={styles.textButton} disabled={blocked} onClick={() => draft ? resetEditor(draft) : fresh()}>{t("放弃未保存编辑")}</button>}
+              {dirty && !conflict && <button type="button" className={styles.textButton} disabled={blocked} onClick={discardEdits}>{t("放弃未保存编辑")}</button>}
               {draft&&<button type="button" className={styles.textButton} onClick={() => setDrawer('history')}><History size={16} aria-hidden="true" />{t("历史版本")}</button>}
             </div>
         <p id="writing-save-hint" className={styles.saveHint} role="status">{saveHint}</p>
           </div>
         </div>
         <aside className={styles.tools} aria-label="Writing tools">
-          {!draft?<div className={styles.newSupport}><h2>Keep your voice</h2><p>Use your own experience and confirmed facts. You can edit every sentence.</p><p>Creating a draft saves its title and document locally. Course links, official prompts and word limits are not stored by this version.</p><p>Your text is not automatically shared. Open a conversation and review its consent step before sharing anything.</p><button className="outline-button" onClick={onAsk}>{t('问{0}',t(ASSISTANT_NAME))}</button></div>:<>
+          {!draft?<div className={styles.newSupport}><h2>Keep your voice</h2><p>Use your own experience and confirmed facts. You can edit every sentence.</p><p>Your title, document, target and official prompt are saved locally. Record a word limit only when the application specifies one.</p><p>Your text is not automatically shared. Open a conversation and review its consent step before sharing anything.</p><button className="outline-button" onClick={onAsk}>{t('问{0}',t(ASSISTANT_NAME))}</button></div>:<>
             <div className={styles.modes} role="tablist" aria-label="Writing tools">{(['Prompt','Outline','Review','Ask'] as const).map((value,index)=><button key={value} id={`writing-mode-${value}`} role="tab" aria-selected={mode===value} aria-controls="writing-tools-panel" tabIndex={mode===value?0:-1} onClick={()=>setMode(value)} onKeyDown={event=>{
               const values=['Prompt','Outline','Review','Ask'] as const
               const next=event.key==='Home'?0:event.key==='End'?3:event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:-1
@@ -389,16 +459,25 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               event.preventDefault();setMode(values[next]);event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
             }}>{value}</button>)}</div>
             <section id="writing-tools-panel" role="tabpanel" aria-labelledby={`writing-mode-${mode}`}>
-              <div className={styles.toolHeading}><h2>{mode==='Review'?'Reviewer':mode}</h2><span>{mode==='Review'?'Local checks':'Writing workspace'}</span></div>
-              {mode==='Prompt'&&<div className={styles.toolBody}><h3>Official prompt</h3><p>No course-specific prompt or word limit is saved with this draft. Refer to the official application portal.</p><dl className={styles.briefFields}><div><dt>Course or award</dt><dd>Not linked</dd></div><div><dt>Word limit</dt><dd>Not recorded</dd></div></dl></div>}
-              {mode==='Outline'&&<div className={styles.toolBody}><h3>Plan your own structure</h3><p>No generated outline is available. Use the actual prompt to decide what belongs in your draft.</p><ol><li>Why this subject, now?</li><li>What specific work supports your interest?</li><li>How does the programme connect to your goals?</li><li>What do you intend to do next?</li></ol><p>These are writing prompts, not an assessment of your text.</p></div>}
+              <div className={styles.toolHeading}><h2>{mode==='Review'?'Reviewer':mode}</h2><span>{mode==='Review'?'Writing checks':'Writing workspace'}</span></div>
+              {mode==='Prompt'&&<div className={styles.toolBody}>
+                {briefEditing ? <><WritingBriefEditor value={brief} onChange={setBrief} disabled={blocked}/>
+                  <p>Changing the prompt keeps your document and its revisions unchanged.</p>
+                  {promptError && <p role="status">{promptError}</p>}
+                  <div className={styles.actions}><button className="primary-button" disabled={blocked || !briefDirty || Boolean(promptError) || Boolean(conflict)} onClick={() => void savePrompt()}>Save prompt</button><button className="outline-button" disabled={blocked} onClick={() => {setBrief(briefForm(draft.brief)); setBriefEditing(false)}}>Cancel</button></div>
+                </> : <><h3>Official prompt</h3><p className={styles.savedPrompt}>{draft.brief?.prompt ?? 'No prompt is saved with this draft yet.'}</p>
+                  <dl className={styles.briefFields}><div><dt>Course or award</dt><dd>{draft.brief?.target_label ?? 'Not linked'}{draft.brief && <small> · {draft.brief.kind}</small>}</dd></div><div><dt>Word limit</dt><dd>{draft.brief?.word_limit ? `${draft.brief.word_limit} words` : 'Not recorded'}</dd></div>{draft.brief?.source_url && <div><dt>Prompt source</dt><dd><a href={draft.brief.source_url} target="_blank" rel="noreferrer">Official source</a></dd></div>}</dl>
+                  <button className="outline-button" disabled={blocked} onClick={() => setBriefEditing(true)}>{draft.brief ? 'Edit prompt' : 'Add prompt'}</button>
+                </>}
+              </div>}
+              {mode==='Outline'&&<div className={styles.toolBody}><h3>Build around your prompt</h3><p>Preview the saved prompt, draft and confirmed profile below. Choose whether to share them for an AI outline.</p><p>Using an outline changes the editor only. Your saved versions remain available.</p></div>}
               {mode==='Ask'&&<div className={styles.toolBody}><h3>Discuss your draft with {t(ASSISTANT_NAME)}</h3><p>Your document is not shared automatically. Open the conversation, review consent, then choose the text you want to discuss.</p><button className="outline-button" onClick={onAsk}>{t('问{0}',t(ASSISTANT_NAME))}</button></div>}
               {mode==='Review'&&<div className={styles.toolBody}>
                 <button type="button" className="outline-button" disabled={blocked || dirty || Boolean(conflict)} onClick={() => void propose()}>{t("获取本地结构反馈与格式建议")}</button>
                 {!proposal&&!dirty&&<p className={styles.muted}>{t("检查段落结构、字数和可清理的空白。")}</p>}
                 {dirty&&<p className={styles.muted}>{t("先保存当前编辑，再获取这个版本的反馈。")}</p>}
                 {conflict&&<p className={styles.muted}>{t("先回到文稿处理保存冲突。")}</p>}
-                <p className={styles.localLimit}>Local structure and formatting only. Reader scores and automatic rewrites are unavailable.</p>
+                <p className={styles.localLimit}>These local checks do not send your writing to a model. Optional AI review is below the editor.</p>
                 {proposal&&<section className={styles.review} aria-label={t("本地反馈与建议预览")}>
                   <h3>{t("基于 v")}{proposal.base_version} {t("的检查")}</h3>
                   <div className={styles.counts}><span><strong>{proposal.feedback.counts.paragraphs}</strong>{t("段落")}</span><span><strong>{proposal.feedback.counts.english_words}</strong>{t("英文词（近似）")}</span><span><strong>{proposal.feedback.counts.han_characters}</strong>{t("汉字")}</span></div>
@@ -416,6 +495,10 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           </>}
         </aside>
       </div>
+      {draft && !library && (mode==='Review'||mode==='Outline') && <section className={styles.aiReview} aria-label="Writing AI review">
+        {!draft.brief?.prompt && <p>Add and save the official prompt in the Prompt tab before requesting an AI review.</p>}
+        <AssessmentPanel key={`${draft.draft_id}:${mode}`} kind={mode==='Outline'?'writing_outline':'writing_review'} draftId={draft.draft_id} disabled={blocked||dirty||Boolean(conflict)||!draft.brief?.prompt} onApplyOutline={useOutline} onApplySuggestion={useSuggestion}/>
+      </section>}
     </section>
 
     <dialog ref={dialog} className={styles.drawer} aria-labelledby="writing-drawer-title" onClose={() => setDrawer(null)}>

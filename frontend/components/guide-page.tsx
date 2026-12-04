@@ -5,66 +5,9 @@ import {ArrowRight, FileText} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
 import {startUniversityBrowse, useCatalogueViewState} from '@/lib/catalogue-view-state'
+import {chapters, continueGuideChapter, emptyGuideReading, guideReadingMinutes, loadGuideReading, saveGuideReading, searchGuideChapters, toggleGuideChapter, type ChapterId, type GuideReading} from '@/lib/guide-reading'
 import styles from './guide-page.module.css'
 
-const chapters = [
-  {
-    id:'direction', title:'Before you start', category:'Foundations', art:'before',
-    description:'Gather the facts you know, separate your goals from your background, and keep evidence close.',
-    article:'Build your application on confirmed facts',
-    sections:[
-      {title:'Start with what you know', text:'In Profile, record your current or previous school, prior subject and education. Keep the subject you have studied separate from the subject you want to study next. You can leave undecided goals open rather than guess.'},
-      {title:'Make experience specific', text:'Write down your role, what you contributed, what changed and what evidence supports the result. Include dates and the grading scale for any scores. Lumio currently stores these as your own background notes, not independently verified claims.'},
-      {title:'Keep documents reusable', text:'Upload an original once in Documents, then confirm which applications it belongs to. Check each institution’s language, certification and file-format requirements. Upload separate versions when those requirements differ.'},
-      {title:'Confirm before using', text:'Saving your profile confirms that record. It does not rewrite an existing application. Review the sourced requirements and the information being used before confirming an application.'},
-    ],
-  },
-  {
-    id:'programme', title:'Choosing programmes', category:'Shortlisting', art:'programmes',
-    description:'Compare official entry requirements, course structure and deadlines before building your shortlist.',
-    article:'Read requirements without filling the gaps yourself',
-    sections:[
-      {title:'Compare like with like', text:'Use Explore to narrow the university directory by destination and degree. Compare the qualification, intake and subject—not just programme names. For a taught degree, inspect modules, project work and placement arrangements. For research, check supervision and funding conditions.'},
-      {title:'Read the exact requirements', text:'Open the official source and check academic, subject, language and document requirements individually. A grade requirement does not replace a prerequisite module. Requirements may differ by intake and applicant category; unresolved differences should remain marked for checking.'},
-      {title:'Separate the deadlines', text:'Confirm the programme and intake first, then check whether international applicants have a separate deadline. Admission, scholarships and document submission can close on different dates. Check the institution’s timezone as well as the date.'},
-      {title:'Turn a shortlist into preparation', text:'Saving a programme keeps it as a candidate. Open the saved programme, start preparation, inspect the sourced preview and confirm the application. That application then has its own checklist, documents and next action.'},
-    ],
-  },
-  {
-    id:'writing', title:'Writing statements', category:'Writing', art:'writing',
-    description:'Answer the official question with specific evidence, keep your voice, and revise a saved draft.',
-    article:'Write to the actual question',
-    sections:[
-      {title:'Keep the brief beside you', text:'Read the exact statement prompt and official word limit in the application portal. The current Writing workspace saves your title and document, but does not persist a course-specific prompt or word limit. Keep the official brief available while drafting.'},
-      {title:'Use evidence, not a template', text:'Choose experiences that explain why this subject is a sensible next step. Describe your own contribution and result, then connect them to what you want to learn. A possible outline is motivation, relevant evidence, programme connection and next steps; adapt it to the question rather than treating it as a rule.'},
-      {title:'Save before checking', text:'Writing saves drafts locally and retains revisions. Save the current text before running local structure and formatting checks. Those checks report counts and self-review questions; they do not provide an admissions score or an independent reader verdict. Preview a formatting proposal before accepting it.'},
-      {title:'Export the right version', text:'Choose a saved version when exporting. Download DOCX, PDF or TXT, use print, or store a supported export in Documents. Unsaved text is not part of that saved-version export. Check the final file against the application portal’s instructions.'},
-    ],
-  },
-  {
-    id:'funding', title:'Funding', category:'Funding', art:'funding',
-    description:'Check eligibility, coverage and separate award deadlines alongside your admission plan.',
-    article:'Plan funding as its own decision',
-    sections:[
-      {title:'Check what the award covers', text:'In Explore, open Scholarships and read the official award source. Separate tuition support from living costs, travel and other expenses. Check the award period, renewal conditions and currency; a headline amount does not establish total affordability.'},
-      {title:'Confirm eligibility', text:'Check degree level, subject, applicant category and any destination or residency restrictions. Some awards are automatic with admission; others require a separate form, nomination or supporting documents. Do not assume that admission makes you eligible.'},
-      {title:'Keep award dates separate', text:'An award may close before admission or require an offer first. Record and check the actual award deadline and its dependency on the programme. Keep several possible funding routes rather than treating an unconfirmed award as secured.'},
-      {title:'Use your own budget', text:'The optional Profile budget records an amount, currency and period. Use a consistent period when comparing it with official costs. Confirm exchange rates, living-cost assumptions and uncovered expenses separately; the profile does not guarantee a funding outcome.'},
-    ],
-  },
-  {
-    id:'after', title:'After you apply', category:'Late stage', art:'after',
-    description:'Keep acknowledgements, requests, decisions and your own next action with each application.',
-    article:'Keep every application’s next step visible',
-    sections:[
-      {title:'Record what actually happened', text:'Track each application separately. An applicant-reported submission is different from an institution-confirmed acknowledgement or decision. Keep the portal receipt, message or official record that supports the update.'},
-      {title:'Follow up on requests', text:'Check the official portal and institutional messages for missing documents, interview invitations or other requests. Record the next action and deadline for that application. Uploading a file into Lumio does not submit it to the institution.'},
-      {title:'Compare conditions before deciding', text:'Read offer conditions, deposit dates, funding terms and any deferral rules from the institution. Payments, declarations, signatures and offer acceptance remain your responsibility; the workspace does not take those actions for you.'},
-      {title:'Keep the record current', text:'Open Plan to review the recorded requirement that needs attention. Keep waiting, decisions and outcomes attached to the relevant application rather than treating your whole shortlist as one shared status.'},
-    ],
-  },
-] as const
-type ChapterId = typeof chapters[number]['id']
 
 export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   workspace: Workspace
@@ -72,15 +15,22 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   onOpenApplication: OpenApplication
 }) {
   const [selected,setSelected]=useState<ChapterId|null>(null)
-  const [remembered,setRemembered]=useState<ChapterId|null>(null)
+  const [reading,setReading]=useState(emptyGuideReading)
+  const [readingLoaded,setReadingLoaded]=useState(false)
+  const [storageUnavailable,setStorageUnavailable]=useState(false)
+  const [query,setQuery]=useState('')
+  const [filter,setFilter]=useState('all')
   const headingRef=useRef<HTMLHeadingElement>(null)
   const focusHeadingOnChange=useRef(false)
   const [,updateExplore]=useCatalogueViewState('explore')
   useEffect(()=>{
+    const restored=loadGuideReading()
+    setReading(restored.reading)
+    setStorageUnavailable(!restored.available)
+    setReadingLoaded(true)
     try {
       const saved=sessionStorage.getItem('lumio-guide-stage')
       const id=chapters.find(chapter=>chapter.id===saved)?.id??null
-      setRemembered(id)
       setSelected(id)
     } catch {}
   },[])
@@ -90,11 +40,15 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
     headingRef.current?.focus({preventScroll:true})
     headingRef.current?.scrollIntoView({behavior:'auto',block:'start'})
   },[selected])
+  function updateReading(next:GuideReading) {
+    setReading(next)
+    setStorageUnavailable(!saveGuideReading(next))
+  }
   function select(id:ChapterId|null,moveToHeading=false) {
     focusHeadingOnChange.current=moveToHeading
     setSelected(id)
     if(id) {
-      setRemembered(id)
+      if(readingLoaded)updateReading({...reading,lastChapter:id})
       try {sessionStorage.setItem('lumio-guide-stage',id)} catch {}
     } else {
       try {sessionStorage.removeItem('lumio-guide-stage')} catch {}
@@ -120,22 +74,40 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   }
   const chapter=chapters.find(item=>item.id===selected)
   const chapterIndex=chapters.findIndex(item=>item.id===selected)
+  const visibleChapters=searchGuideChapters(query).filter(item=>filter==='bookmarks'?reading.bookmarks.includes(item.id):filter==='unread'?!reading.read.includes(item.id):true)
+  const continueId=continueGuideChapter(reading)
+  const continuing=chapters.find(item=>item.id===continueId)
+  const totalMinutes=chapters.reduce((sum,item)=>sum+guideReadingMinutes(item.id),0)
+  function readingControls(id:ChapterId) {
+    return <div className={styles.readingControls}>
+      <button className="outline-button" disabled={!readingLoaded} aria-pressed={reading.read.includes(id)} aria-label={`${reading.read.includes(id)?'Mark unread':'Mark read'}: ${chapters.find(item=>item.id===id)!.title}`} onClick={()=>updateReading(toggleGuideChapter(reading,'read',id))}>{reading.read.includes(id)?'Mark unread':'Mark read'}</button>
+      <button className="outline-button" disabled={!readingLoaded} aria-pressed={reading.bookmarks.includes(id)} aria-label={`${reading.bookmarks.includes(id)?'Remove bookmark':'Bookmark'}: ${chapters.find(item=>item.id===id)!.title}`} onClick={()=>updateReading(toggleGuideChapter(reading,'bookmarks',id))}>{reading.bookmarks.includes(id)?'Remove bookmark':'Bookmark'}</button>
+    </div>
+  }
   const actionLabel=selected==='direction'?'Open profile':selected==='writing'?'Open writing workspace':selected==='after'?'Open application plan':selected==='funding'?'Explore scholarships':'Explore universities'
   return <div className={`page-content ${styles.guide}`}>
     <nav className={styles.guideNav} role="tablist" aria-label="Guide chapters">
       <button id="guide-tab-all" role="tab" aria-selected={!selected} aria-controls="guide-content" tabIndex={!selected?0:-1} onClick={()=>select(null)} onKeyDown={event=>tabKey(event,0)}>All chapters</button>
       {chapters.map((item,index)=><button key={item.id} id={`guide-tab-${item.id}`} role="tab" aria-selected={selected===item.id} aria-controls="guide-content" tabIndex={selected===item.id?0:-1} onClick={()=>select(item.id)} onKeyDown={event=>tabKey(event,index+1)}><FileText size={13} aria-hidden="true"/>{item.title}</button>)}
     </nav>
+    {storageUnavailable&&<p role="status">Browser storage is unavailable. Reading changes will last only while this guide is open.</p>}
     <div id="guide-content" role="tabpanel" aria-labelledby={`guide-tab-${selected??'all'}`}>
-      {!chapter?<><header className={styles.indexHeading}><span className={styles.indexKicker}>The Lumio handbook</span><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
-        <div className={styles.chapters}>{chapters.map((item,index)=><button key={item.id} onClick={()=>select(item.id,true)}>
-          <span className={styles.chapterNumber}>{index+1}</span>
-          <div><div className={styles.metadata}><span>{item.category}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{remembered===item.id?'Open chapter again':'Start chapter'}</small></div>
-        </button>)}</div>
+      {!chapter?<><header className={styles.indexHeading}><span className={styles.indexKicker}>The Lumio handbook</span><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>{chapters.length} chapters · About {totalMinutes} minutes total, estimated at 200 words/minute</p>
+          {readingLoaded&&<><p role="status">{reading.read.length} of {chapters.length} chapters read · {reading.bookmarks.length} bookmarked</p><progress aria-label="Chapters marked read" max={chapters.length} value={reading.read.length}/></>}
+        </header>
+        {readingLoaded&&continuing&&<div className={styles.continueReading}><div><strong>{reading.lastChapter?'Continue reading':'Start reading'}</strong><p>{continuing.title} · About {guideReadingMinutes(continuing.id)} min</p></div><button className="outline-button" onClick={()=>select(continuing.id,true)}>Open chapter <ArrowRight size={14} aria-hidden="true"/></button></div>}
+        <div className={styles.searchTools}><label>Search chapters<input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search titles and article text"/></label><label>Reading list<select value={filter} onChange={event=>setFilter(event.target.value)}><option value="all">All chapters</option><option value="unread">Unread</option><option value="bookmarks">Bookmarked</option></select></label></div>
+        <p role="status">{visibleChapters.length} of {chapters.length} chapters shown</p>
+        {!visibleChapters.length&&<p>No chapters match. <button className="outline-button" onClick={()=>{setQuery('');setFilter('all')}}>Show all chapters</button></p>}
+        <div className={styles.chapters}>{visibleChapters.map(item=><div className={styles.chapterCard} key={item.id}><button className={styles.chapterOpen} onClick={()=>select(item.id,true)}>
+          <span className={styles.chapterNumber}>{chapters.indexOf(item)+1}</span>
+          <div><div className={styles.metadata}><span>{item.category} · About {guideReadingMinutes(item.id)} min read{reading.read.includes(item.id)?' · Read':''}{reading.bookmarks.includes(item.id)?' · Bookmarked':''}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{reading.lastChapter===item.id?'Open chapter again':'Start chapter'}</small></div>
+        </button>{readingControls(item.id)}</div>)}</div>
+        <p>Read and bookmark controls are separate. Opening a chapter does not mark it read. Progress stays in this browser.</p>
       </>:<>
         <p className={styles.breadcrumb}><button onClick={()=>select(null,true)}>Guide</button><span>›</span>Chapter {chapterIndex+1}<span>›</span>{chapter.title}</p>
         <div className={styles.articleLayout}>
-          <article className={styles.article}><header><h1 ref={headingRef} tabIndex={-1}>{chapter.article}</h1><p>{chapter.description}</p></header>
+          <article className={styles.article}><header><h1 ref={headingRef} tabIndex={-1}>{chapter.article}</h1><p>{chapter.description}</p><p>About {guideReadingMinutes(chapter.id)} min read · {reading.read.includes(chapter.id)?'Marked read':'Not marked read'}</p>{readingControls(chapter.id)}</header>
             {chapter.sections.map((section,index)=><section key={section.title} id={`guide-${chapter.id}-${index}`} tabIndex={-1}><h2>{section.title}</h2><p>{section.text}</p></section>)}
             <button className="outline-button" onClick={()=>openAction(chapter.id)}>{actionLabel}<ArrowRight size={14} aria-hidden="true"/></button>
           </article>

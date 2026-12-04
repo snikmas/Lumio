@@ -30,3 +30,25 @@ test('unsupported stored Wren values use safe existing defaults',()=>{
 test('malformed storage remains an error for the owning hook to disclose, not a guessed preference',()=>{
   assert.throws(()=>restoreWorkspaceLayoutPreferences('{broken'),SyntaxError)
 })
+
+test('Wren docks without a modal across desktop widths and preserves usable main space',()=>{
+  const {workspaceLayoutForViewport}=require('../components/workspace-layout.ts')
+  for(const width of [701,768,1024,1140,1280,1600]) {
+    const layout=workspaceLayoutForViewport(width,620)
+    assert.equal(layout.mobile,false)
+    assert.equal(layout.compact,false)
+    assert.ok(width-layout.sidebarWidth-layout.width>=305)
+    assert.ok(layout.width<=620)
+  }
+})
+
+test('only the mobile Wren sheet is modal and takes the full viewport width',()=>{
+  const {workspaceLayoutForViewport}=require('../components/workspace-layout.ts')
+  for(const width of [320,390,700]) {
+    const layout=workspaceLayoutForViewport(width,500)
+    assert.equal(layout.mobile,true)
+    assert.equal(layout.compact,true)
+    assert.equal(layout.width,width)
+    assert.equal(layout.sidebarWidth,0)
+  }
+})

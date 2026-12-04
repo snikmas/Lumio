@@ -1,4 +1,4 @@
-import {localizedLabels, t} from './language.ts'
+import {currentLanguage, localizedLabels, t} from './language.ts'
 import type {Document} from './workspace-api'
 
 export type ProfileSelection = {
@@ -19,7 +19,15 @@ export type IntakeChoice = {
   end_year?: number
 }
 
-export type ProfileFields = {
+export const profileRecordKeys = ['education_records', 'test_scores', 'languages', 'experiences', 'referees'] as const
+export type ProfileRecordKey = typeof profileRecordKeys[number]
+export type ProfileRecord = {
+  id: string
+  source_document_id?: string | null
+  source_document_version?: number | null
+  [key: string]: string | number | null | undefined | Record<string, string>
+}
+export type ProfileFields = Partial<Record<ProfileRecordKey, ProfileRecord[]>> & {
   education: string
   school?: ProfileSelection | null
   prior_major?: ProfileSelection | null
@@ -72,6 +80,7 @@ const fieldGroups: (keyof ProfileDraft)[][] = [
   ['education'], ['school'], ['prior_major'], ['background'], ['degree_goal'],
   ['intended_subject', 'subject_goal'], ['destination_choices', 'destinations'],
   ['intake_choice', 'intake_goal'], ['study_preferences'], ['budget'],
+  ...profileRecordKeys.map(key => [key]),
 ]
 
 function changedFields(base: ProfileDraft, draft: ProfileDraft) {
@@ -114,7 +123,7 @@ export function confirmSavedProfile(editor: Editor | null, profile: ProfileData)
   return startEditor(latest && latest.version > profile.version ? latest : profile)
 }
 
-export type ProfileErrors = Partial<Record<ReferenceKey | 'intake_choice', string>>
+export type ProfileErrors = Partial<Record<ReferenceKey | 'intake_choice' | ProfileRecordKey, string>>
 
 export function validateProfileDraft(draft: ProfileDraft): ProfileErrors {
   const errors: ProfileErrors = {}
@@ -127,6 +136,50 @@ export function validateProfileDraft(draft: ProfileDraft): ProfileErrors {
   const maximum = kind === 'academic_year' ? 2198 : 2199
   if (kind && kind !== 'undecided' && (!/^\d{4}$/.test(year) || Number(year) < 1900 || Number(year) > maximum)) {
     errors.intake_choice = t("请输入 1900 至 {0} 之间的四位年份。", maximum)
+  }
+  return {...errors, ...validateProfileRecords(draft)}
+}
+
+export function validateProfileRecords(fields: Pick<ProfileFields, ProfileRecordKey>): Partial<Record<ProfileRecordKey, string>> {
+  const errors: Partial<Record<ProfileRecordKey, string>> = {}
+  const en = currentLanguage() === 'en'
+  const required: Record<ProfileRecordKey, string[]> = {
+    education_records: ['institution', 'degree'], test_scores: ['test_type'],
+    languages: ['language', 'assessment', 'level'], experiences: ['role', 'contribution'], referees: ['name', 'relationship'],
+  }
+  for (const key of profileRecordKeys) {
+    for (const [index, row] of (fields[key] ?? []).entries()) {
+      let error = ''
+      const has = (field: string) => typeof row[field] === 'string' && Boolean(String(row[field]).trim())
+      if (required[key].some(field => !has(field))) error = en ? 'Complete the required fields.' : '请填写必填项。'
+      if (!error && key === 'languages') {
+        if (row.level === 'other' && !has('level_note')) error = en ? 'Describe the other language level.' : '请说明其他语言等级。'
+        if (row.assessment === 'certified' && !has('certification')) error = en ? 'Name the certificate or awarding body.' : '请填写证书或认证机构。'
+      }
+      if (!error && key === 'test_scores') {
+        const components = (row.component_scores ?? {}) as Record<string, string>
+        const scores = Object.entries(components)
+        if (row.overall !== null && row.overall !== undefined && row.overall !== '') scores.push(['overall', String(row.overall)])
+        if (!scores.length) error = en ? 'Enter an overall or component score.' : '请填写总分或分项成绩。'
+        else if (row.test_type === 'custom' && (!has('test_name') || !has('scale'))) error = en ? 'Name the custom test and its original scale.' : '请填写考试名称及原评分标准。'
+        else if (scores.some(([name, score]) => {
+          const number = Number(score)
+          if (!name.trim() || !score.trim() || !Number.isFinite(number)) return true
+          if (row.test_type === 'custom') return number < 0 || number > 1000000
+          if (row.test_type === 'GRE') {
+            return name === 'analytical_writing' ? number < 0 || number > 6 || number % 0.5 !== 0
+              : !['quantitative','verbal'].includes(name) || number < 130 || number > 170 || number % 1 !== 0
+          }
+          if (!['overall','listening','reading','writing','speaking'].includes(name)) return true
+          return number < 0 || (row.test_type === 'IELTS' ? number > 9 || number % 0.5 !== 0
+            : number > (name === 'overall' ? 120 : 30) || number % 1 !== 0)
+        })) error = en ? 'Check the component names and scores against the selected test scale.' : '请核对分项名称与所选考试的成绩范围。'
+      }
+      if (error) {
+        errors[key] = `${en ? 'Record' : '记录'} ${index + 1}: ${error}`
+        break
+      }
+    }
   }
   return errors
 }

@@ -3,8 +3,9 @@
 import {useEffect, useRef, useState} from 'react'
 import {Search} from 'lucide-react'
 import {countryLabel, degreeLabels, subjectLabel} from '@/lib/catalogue'
-import type {CatalogueViewState, ExploreTab} from '@/lib/catalogue-view-state'
+import type {CatalogueViewState} from '@/lib/catalogue-view-state'
 import {currentLanguage} from '@/lib/language'
+import {CatalogueSelect} from './catalogue-select'
 import ExploreDestinationMap from './explore-destination-map'
 import styles from './discovery-workspace.module.css'
 
@@ -20,11 +21,6 @@ type Props = {
   facets?: ExploreFacets
 }
 
-const tabLabels = () => ({
-  universities: exploreText('Universities', '大学'),
-  scholarships: exploreText('Scholarships', '奖学金'),
-})
-
 export function ExploreControls({view, update, countries, facets}: Props) {
   const {tab, country, degree, subject} = view
   const isUniversity = tab === 'universities'
@@ -35,18 +31,12 @@ export function ExploreControls({view, update, countries, facets}: Props) {
   const filtersButton = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const searchBox = useRef<HTMLInputElement>(null)
-  const tabs = useRef<HTMLDivElement>(null)
-  const labels = tabLabels()
   const searchLabel = isUniversity ? exploreText('Search universities or programmes', '搜索大学或项目') : exploreText('Search scholarships', '搜索奖学金')
   const filterLabel = exploreText('Filters', '筛选')
   const closeLabel = exploreText('Close', '关闭')
 
   function change(patch: Partial<CatalogueViewState>) {
     update({...patch, offset: 0, scrollY: 0})
-  }
-
-  function changeTab(next: ExploreTab) {
-    if (tab !== next) change({tab: next})
   }
 
   function closeMap() {
@@ -69,7 +59,7 @@ export function ExploreControls({view, update, countries, facets}: Props) {
   const options = (values: string[], current: string) => [...new Set(current ? [...values, current] : values)]
   const countryOptions = options(countries, country).sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)))
   const selectOptions = (values: string[], display: (value: string) => string) =>
-    values.map(value => <option key={value} value={value}>{display(value)}</option>)
+    values.map(value => ({value, label: display(value)}))
 
   return <div className={styles.exploreControls}>
     <div className="search-box"><Search aria-hidden size={18}/><input type="search" maxLength={200} ref={searchBox}
@@ -80,20 +70,12 @@ export function ExploreControls({view, update, countries, facets}: Props) {
       }}>{exploreText('Clear search', '清除搜索')}</button>}
     </div>
     <div className={styles.exploreToolbarRow}>
-      <label className={styles.countryControl}>{exploreText('Country', '国家或地区')}<select value={country} onChange={event => change({country: event.target.value})}>
-        <option value="">{exploreText('All destinations', '所有目的地')}</option>
-        {selectOptions(countryOptions, countryLabel)}
-      </select></label>
+      <div className={styles.countryControl}><CatalogueSelect label={exploreText('Country', '国家或地区')} value={country}
+        onChange={country => change({country})} options={[{value: '', label: exploreText('All destinations', '所有目的地')}, ...selectOptions(countryOptions, countryLabel)]}/></div>
       <button type="button" ref={mapButton} className="outline-button" aria-haspopup="dialog"
         onClick={() => setMapOpen(true)}>{exploreText('Map', '地图')}</button>
       {isUniversity && <button type="button" ref={filtersButton} className="outline-button" aria-haspopup="dialog"
         onClick={() => setDraft({degree, subject})}>{filterLabel}{count > 0 ? ` · ${count}` : ''}</button>}
-    </div>
-    <div className={styles.desktopFilters}>
-      <h2>Filters</h2>
-      <label>DESTINATION<select value={country} onChange={event=>change({country:event.target.value})}><option value="">All destinations</option>{selectOptions(countryOptions,countryLabel)}</select></label>
-      {isUniversity&&<><label>DEGREE LEVEL<select value={degree} onChange={event=>change({degree:event.target.value})}><option value="">All degrees</option>{selectOptions(options(facets?.degrees??[],degree),value=>degreeLabels[value]||value)}</select></label><label>SUBJECT<select value={subject} onChange={event=>change({subject:event.target.value})}><option value="">All subjects</option>{selectOptions(options(facets?.subjects??[],subject),subjectLabel)}</select></label></>}
-      <button type="button" className={styles.resetFilters} onClick={()=>change({country:'',degree:'',subject:''})}>Clear filters</button>
     </div>
     {(country || (isUniversity && count > 0)) && <div className={styles.exploreChips}>
       {isUniversity && (['degree', 'subject'] as const).map(key => view[key] &&
@@ -121,15 +103,12 @@ export function ExploreControls({view, update, countries, facets}: Props) {
           <h2 id="explore-filter-title">{filterLabel}</h2>
           <button type="button" className="outline-button" onClick={closeFilters}>{closeLabel}</button>
         </div>
-        <label>{exploreText('Degree', '学位')}<select autoFocus value={draft.degree} onChange={event => setDraft({...draft, degree: event.target.value})}>
-          <option value="">{exploreText('All degrees', '所有学位')}</option>
-          {selectOptions(options(facets?.degrees ?? [], draft.degree), value => degreeLabels[value] || value)}
-        </select></label>
-        {(facets?.subjects.length || draft.subject) ? <label>{exploreText('Subject', '学科')}
-          <select value={draft.subject} onChange={event => setDraft({...draft, subject: event.target.value})}>
-            <option value="">{exploreText('All subjects', '所有学科')}</option>
-            {selectOptions(options(facets?.subjects ?? [], draft.subject), subjectLabel)}
-          </select></label> : null}
+        <CatalogueSelect label={exploreText('Degree', '学位')} autoFocus value={draft.degree}
+          onChange={degree => setDraft({...draft, degree})}
+          options={[{value: '', label: exploreText('All degrees', '所有学位')}, ...selectOptions(options(facets?.degrees ?? [], draft.degree), value => degreeLabels[value] || value)]}/>
+        {(facets?.subjects.length || draft.subject) ? <CatalogueSelect label={exploreText('Subject', '学科')} value={draft.subject}
+          onChange={subject => setDraft({...draft, subject})}
+          options={[{value: '', label: exploreText('All subjects', '所有学科')}, ...selectOptions(options(facets?.subjects ?? [], draft.subject), subjectLabel)]}/> : null}
         <div className={styles.exploreToolbarRow}>
           <button type="button" className="outline-button" onClick={() => setDraft({degree: '', subject: ''})}>{exploreText('Reset', '重置')}</button>
           <button type="submit" className="primary-button">{exploreText('Show universities', '显示大学')}</button>

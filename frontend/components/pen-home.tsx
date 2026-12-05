@@ -60,6 +60,9 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     :savedCount!==null?(en?`${savedCount} saved ${savedCount===1?'option':'options'}`:`已收藏 ${savedCount} 个选项`)
     :universityCount!==null?(en?`${universityCount} saved ${universityCount===1?'university':'universities'}`:`已收藏 ${universityCount} 所大学`):null
   const savedReadFailed=(saved.error&&!saved.loading)||(universities.error&&!universities.loading)
+  // A read still in flight outranks a sibling read's failure: the answer may still arrive.
+  const savedStillLoading=(saved.loading&&saved.data===null)||(universities.loading&&universities.data===null)
+  // A read still in flight outranks a sibling read's failure: the answer may still arrive.
   const retainedSaved=saved.data!==null&&(saved.error||saved.loading)
   const daysUntil=(date:string)=>Math.round((Date.parse(`${date}T00:00:00Z`)-Date.parse(`${day}T00:00:00Z`))/86400000)
   const shortDate=(date:string)=>new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
@@ -76,7 +79,7 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
       :[`${journey.ongoing.length} 份申请进行中`,savedLabel,deadlines[0]?`最近的截止 ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · '))
     :savedTotal===0?(en?'Nothing saved or in preparation yet.':'暂无收藏，也没有进行中的申请。')
     :savedLabel?(en?`Nothing in preparation yet · ${savedLabel}. Bookmarks are not applications.`:`暂无进行中的申请 · ${savedLabel}。收藏不等于申请。`)
-    :savedReadFailed?(en?'No applications yet. Saved options could not be read.':'暂无申请，收藏暂时无法读取。')
+    :savedReadFailed&&!savedStillLoading?(en?'No applications yet. Saved options could not be read.':'暂无申请，收藏暂时无法读取。')
     :(en?'No applications yet. Saved options are still loading.':'暂无申请，收藏仍在读取。')
 
   function explore(){if(onNavigate('探索'))startUniversityBrowse()}

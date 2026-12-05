@@ -62,7 +62,6 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
   const savedReadFailed=(saved.error&&!saved.loading)||(universities.error&&!universities.loading)
   // A read still in flight outranks a sibling read's failure: the answer may still arrive.
   const savedStillLoading=(saved.loading&&saved.data===null)||(universities.loading&&universities.data===null)
-  // A read still in flight outranks a sibling read's failure: the answer may still arrive.
   const retainedSaved=saved.data!==null&&(saved.error||saved.loading)
   const daysUntil=(date:string)=>Math.round((Date.parse(`${date}T00:00:00Z`)-Date.parse(`${day}T00:00:00Z`))/86400000)
   const shortDate=(date:string)=>new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))

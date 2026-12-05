@@ -107,11 +107,18 @@ async function assertFullBleed(frame, minimumHeight) {
   assert(Math.abs(bounds.left) <= 1 && Math.abs(bounds.top) <= 1, JSON.stringify(bounds))
 }
 
-async function assertNoCatalogueCredits(page) {
-  assert.equal(await page.getByRole('button', {name: /^(图片署名|Photo credits)$/}).count(), 0)
+async function assertCredit(scope, page) {
+  await page.getByRole('button', {name: '图片署名', exact: true}).click()
+  const credit = page.getByRole('dialog', {name: '图片署名'})
+  assert.equal(await credit.getByRole('listitem').count(), manifest.length)
+  const entry = credit.getByRole('listitem').filter({hasText: campus.name}).filter({hasText: media.credit})
+  assert.equal(await entry.getByRole('link', {name: media.credit, exact: true}).getAttribute('href'), media.creatorUrl || media.sourceUrl)
+  assert.equal(await entry.getByRole('link', {name: media.license, exact: true}).getAttribute('href'), media.licenseUrl)
+  assert((await entry.getByRole('link').evaluateAll(links => links.map(link => link.href))).includes(media.sourceUrl))
+  await credit.getByRole('button', {name: '关闭', exact: true}).click()
 }
 
-test('photo-led cards and school detail keep programme actions reachable without a credits control', options, async () => {
+test('photo-led cards and school detail keep photo credits and programme actions reachable', options, async () => {
   await withPhotos(async (page, university) => {
     const card = page.locator('.university-card')
     const image = card.locator('img')
@@ -120,18 +127,18 @@ test('photo-led cards and school detail keep programme actions reachable without
     assert.equal(await image.getAttribute('alt'), '')
     assert(Math.abs((await image.boundingBox()).width - (await card.boundingBox()).width) < 3)
     assert.equal(await card.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
-    await assertNoCatalogueCredits(page)
+    await assertCredit(page, page)
     const search = page.getByRole('searchbox', {name: '搜索大学或项目'})
     await search.fill('Tidal Engineering')
     await card.getByText(degree.name, {exact: true}).waitFor()
-    assert.equal(await page.locator('.university-profile').count(), 0, 'Searching must keep the university list open')
+    assert.equal(await page.locator('.university-profile').count(), 0, 'Credit disclosure must not open the university')
     const open = card.locator('.university-card-open')
     await open.focus()
     await open.press('Enter')
     const profile = page.locator('.university-profile')
     await profile.getByRole('heading', {name: university.name_zh, exact: true}).waitFor()
     await assertFullBleed(profile.locator('.university-visual').locator('..'), 340)
-    await assertNoCatalogueCredits(page)
+    await assertCredit(profile, page)
     await profile.getByRole('link', {name: '官方课程信息', exact: true}).waitFor()
     const title = page.getByRole('region', {name: '匹配项目', exact: true}).getByRole('button', {name: degree.name, exact: true})
     await title.click()
@@ -232,7 +239,7 @@ test('Explore tabs keep matching programmes and independent awards reachable wit
     assert.equal(await awardSearch.inputValue(), 'Independent')
     assert.equal(await jointTitle.count(), 0)
     assert.equal(await page.locator('.university-card').count(), 0)
-    await assertNoCatalogueCredits(page)
+    assert.equal(await page.getByRole('button', {name: '图片署名', exact: true}).count(), 1)
     await page.getByRole('tab', {name: '大学', exact: true}).click()
     assert.equal(await search.inputValue(), 'Tidal')
     await match.waitFor()
@@ -263,20 +270,4 @@ test('Explore tabs keep matching programmes and independent awards reachable wit
     assert.equal(await page.locator('.university-card').count(), 0)
     assert.equal(await jointTitle.count(), 0)
   }, {extraResults: true})
-})
-
-
-test('Settings acknowledgements retain campus creator, source and licence links', options, async () => {
-  await withPhotos(async page => {
-    await assertNoCatalogueCredits(page)
-    await page.locator('.workspace-menu>summary').click()
-    await page.locator('.workspace-menu').getByRole('button', {name: '设置', exact: true}).click()
-    const acknowledgements = page.locator('details').filter({has: page.locator('summary').filter({hasText: /^Acknowledgements$/})})
-    await acknowledgements.locator('summary').click()
-    assert.equal(await acknowledgements.getByRole('listitem').count(), manifest.length)
-    const entry = acknowledgements.getByRole('listitem').filter({hasText: campus.name}).filter({hasText: media.credit})
-    assert.equal(await entry.getByRole('link', {name: media.credit, exact: true}).getAttribute('href'), media.creatorUrl || media.sourceUrl)
-    assert.equal(await entry.getByRole('link', {name: media.license, exact: true}).getAttribute('href'), media.licenseUrl)
-    assert((await entry.getByRole('link').evaluateAll(links => links.map(link => link.href))).includes(media.sourceUrl))
-  })
 })

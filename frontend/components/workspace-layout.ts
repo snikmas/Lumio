@@ -26,14 +26,6 @@ export function restoreWorkspaceLayoutPreferences(raw:string|null) {
   }
 }
 
-/** Desktop Wren stays alongside content; only the mobile sheet is modal. */
-export function workspaceLayoutForViewport(viewport:number, preferredWidth:number) {
-  const mobile=viewport<=700
-  const sidebarWidth=mobile?0:viewport<=1140?76:92
-  const maxWidth=Math.max(320,Math.min(620,viewport-sidebarWidth-440))
-  return {mobile,sidebarWidth,compact:mobile,maxWidth,width:mobile?viewport:clamp(preferredWidth,320,maxWidth)}
-}
-
 /** Rail widths are fixed; only Wren width and motion are stored preferences. */
 export function useWorkspaceLayout() {
   const [viewport, setViewport] = useState(0)
@@ -59,7 +51,11 @@ export function useWorkspaceLayout() {
     try { localStorage.setItem(STORAGE, JSON.stringify(preferences)); setStorageUnavailable(false) }
     catch { setStorageUnavailable(true) }
   }, [preferences, viewport])
-  const {mobile,sidebarWidth,compact,maxWidth:maxAssistant,width:assistantWidth}=workspaceLayoutForViewport(viewport,preferences.assistant)
+  const mobile = viewport <= 700
+  const sidebarWidth = mobile ? 0 : viewport <= 1140 ? 76 : 92
+  const compact = viewport <= 1140
+  const maxAssistant = Math.max(320, Math.min(620, compact ? viewport - 80 : viewport - sidebarWidth - 560))
+  const assistantWidth = mobile ? viewport : clamp(preferences.assistant, 320, maxAssistant)
   const assistant:AssistantLayout={width:assistantWidth,compact,resizable:!mobile,maxWidth:maxAssistant,
     setWidth:(width:number)=>update({assistant:clamp(width,320,maxAssistant)})}
   return {

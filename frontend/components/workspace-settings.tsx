@@ -61,7 +61,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
     setSavedNotice('')
     if (await w.saveAiSettings(selected.route, w.aiSettings.version)) {
       editing.current = false
-      setSavedNotice(language==='en'?'Default model saved for new conversations and review previews.':'已保存用于新对话与新审阅预览的默认模型。')
+      setSavedNotice("默认模型已保存，仅用于新对话。")
     }
   }
 
@@ -101,7 +101,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         </div>
         {!w.aiSettings ? <p role="status">{w.error ? t("暂时无法读取模型设置。") : t("正在读取模型设置…")}</p> : <>
           <div className="settings-model-fields">
-            <label htmlFor="ai-model">{language==='en'?'Default model for new conversations and reviews':'新对话与审阅的默认模型'}</label>
+            <label htmlFor="ai-model">{t("新对话默认模型")}</label>
             <span className="settings-select"><select id="ai-model" aria-describedby="model-scope" value={selected?.route ?? ''} disabled={blocked || !choices.some(choice => choice.selectable)} onChange={event => chooseRoute(event.target.value)}>
               {!selected && <option value="" disabled>{t("请选择模型")}</option>}
               {providers.map(([provider, name]) => {
@@ -112,7 +112,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
                   </option>)}</optgroup>
               })}
             </select><ChevronDown aria-hidden="true"/></span>
-            <p id="model-scope" className="settings-help">{language==='en'?'Applies to new conversations and review previews. Existing conversations and previews keep their recorded model.':'用于之后创建的对话与审阅预览。已有对话和预览继续使用原模型。'}</p>
+            <p id="model-scope" className="settings-help">{t("用于之后创建的对话。已有对话继续使用原模型。")}</p>
             {selected?.reasoning === 'high' && <p className="settings-model-meta">{t("推理强度 ·")} {reasoningLabel(selected.reasoning)}{t("（固定）")}</p>}
           </div>
           <div className="settings-save">

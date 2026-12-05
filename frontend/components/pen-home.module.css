@@ -49,21 +49,4 @@
 .stepCard{padding:20px 22px;background:var(--sheet);border-radius:22px;box-shadow:var(--shadow)}
 .stepCard h3{font:500 22px var(--display-font);margin:0}
 .stepCard p{font-size:13px;color:var(--ink2);margin:10px 0 16px;max-width:60ch}
-.overview{margin-bottom:30px;padding:0 0 22px;border-bottom:1px dashed var(--line)}
-.overviewLinks{display:flex;flex-wrap:wrap;gap:8px}
-.selectedName{font:500 23px/1.25 var(--display-font);margin:18px 0 8px;overflow-wrap:anywhere}
-.progress{display:block;width:100%;height:7px;accent-color:var(--leaf);margin:12px 0 20px}
-.checklist{list-style:none;padding:0;margin:0 0 20px}
-.checklist li+li{border-top:1px dashed var(--line)}
-.checklist button{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:52px;text-align:left;padding:12px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.checklist button:hover{color:var(--primary)}
-.requirementState{font-size:11px;color:var(--primary)}
-.requirementState[data-complete=true]{color:var(--leaf)}
-.deadline{display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:16px 4px;text-align:left;background:none;border:0;border-bottom:1px dashed var(--line);color:var(--ink);border-radius:12px;overflow-wrap:anywhere}
-.deadline:hover{background:#ffffff99}
-.deadline b{display:block;font-size:13px;font-weight:600;line-height:1.6}
-.deadline time span,.deadline small{display:block;font-size:11.5px;line-height:1.6;color:var(--ink2);margin-top:4px}
-.home button:focus-visible,.home select:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-.receipt,.wait>span{min-width:0;overflow-wrap:anywhere}
-@media(max-width:700px){.deadline{grid-template-columns:minmax(0,1fr);gap:8px}.deadline>svg{display:none}.checklist button{grid-template-columns:60px minmax(0,1fr) auto;gap:8px}.overviewLinks{align-items:stretch;flex-direction:column}}
 @media(max-width:700px){.greeting{padding-bottom:24px}.spot{padding:24px 22px 22px;transform:none}.spotActions{gap:8px}.trail{padding:16px 14px 20px}.wait{grid-template-columns:50px 14px minmax(0,1fr);gap:10px}.wait>svg{display:none}.step{grid-template-columns:34px minmax(0,1fr);gap:12px}.stepCard{padding:18px}.receipt{padding:20px}}

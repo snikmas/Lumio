@@ -16,8 +16,6 @@ import {
   type SchoolReference,
 } from '@/lib/profile-reference'
 import {DestinationPicker, IntakePicker, ProfileLookup} from './profile-controls'
-import {ProfileRecords, recordTitle} from './profile-records'
-import {profileRecordKeys, type ProfileRecordKey} from '@/lib/profile-editor'
 import {DocumentDownload} from './document-download'
 import styles from './profile-workspace.module.css'
 
@@ -27,7 +25,6 @@ const labels: Record<keyof ProfileFields, string> = localizedLabels({
   intended_subject: '意向专业', destinations: '意向国家或地区', destination_choices: '意向国家或地区',
   intake_goal: '预计入学时间', intake_choice: '预计入学时间',
   study_preferences: '学习偏好与个人目标', budget: '预算',
-  education_records: '教育记录', test_scores: '考试成绩', languages: '语言能力', experiences: '经历记录', referees: '推荐人',
 })
 const degreeNames = localizedLabels({bachelor: '本科', master: '硕士', phd: '博士'})
 const budgetPeriods = localizedLabels({year: '每年', month: '每月', total: '整个课程'})
@@ -65,7 +62,6 @@ function savedFields(fields: ProfileFields, chinese: (value?: string | null) => 
     {label: labels.intake_choice, value: fields.intake_choice ? intakeLabel(fields.intake_choice) : formatValue(fields.intake_goal)},
     {label: labels.study_preferences, value: formatValue(fields.study_preferences)},
     {label: labels.budget, value: formatValue(fields.budget)},
-    ...profileRecordKeys.map(key => ({label: recordTitle(key), value: JSON.stringify(fields[key] ?? [])})),
   ]
 }
 
@@ -127,15 +123,6 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
 
   function edit<K extends keyof ProfileDraft>(key: K, value: ProfileDraft[K]) {
     updateDraft({[key]: value})
-  }
-
-  function editRecords(key: ProfileRecordKey, id?: string) {
-    setEditingProfile(true)
-    requestAnimationFrame(() => {
-      const target = document.getElementById(id ? `profile-record-${id}` : `profile-records-${key}`)
-      target?.scrollIntoView({block: 'center', behavior: 'smooth'})
-      target?.querySelector<HTMLInputElement>('input, select, textarea, button')?.focus()
-    })
   }
 
   function adopt(keepDraft: boolean) {
@@ -246,7 +233,7 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
               </section>
               <section className={styles.cvSection}>
                 <h2>{en?'Languages & test records':'语言与考试记录'}</h2>
-                {profile.documents.some(doc=>doc.kind==='language_test')?<ul className={styles.languageRecords}>{profile.documents.filter(doc=>doc.kind==='language_test').map(doc=><li key={doc.document_id}><DocumentDownload documentId={doc.document_id} filename={doc.filename}>{doc.display_name||doc.filename}</DocumentDownload><span>{en?'Linked original · Results not extracted':'已关联原件 · 尚未提取成绩'}</span></li>)}</ul>:<p className={styles.sectionHint}>{en?'Add your language levels and test scores below, and optionally link an original.':'在下方添加语言能力与考试成绩，也可关联原件。'}</p>}
+                {profile.documents.some(doc=>doc.kind==='language_test')?<ul className={styles.languageRecords}>{profile.documents.filter(doc=>doc.kind==='language_test').map(doc=><li key={doc.document_id}><DocumentDownload documentId={doc.document_id} filename={doc.filename}>{doc.display_name||doc.filename}</DocumentDownload><span>{en?'Linked original · Results not extracted':'已关联原件 · 尚未提取成绩'}</span></li>)}</ul>:<p className={styles.sectionHint}>{en?'Keep language qualifications and scores in your background notes, or link a language-test original in Documents.':'在背景笔记中记录语言能力与成绩，或在文档中关联语言考试原件。'}</p>}
               </section>
               <section className={styles.cvSection}>
                 <h2>{en?'Application goals':'申请目标'}</h2>
@@ -265,7 +252,6 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
                 ]}/>
               </section>
             </>}
-            <ProfileRecords fields={profile.fields} documents={profile.documents} section={section} onEdit={editRecords}/>
             <footer className={styles.sheetFooter}>{en?'These are your saved facts and notes. Review them before using them in an application.':'以上为已保存的资料与笔记，用于申请前请再次核对。'}</footer>
           </article>
           <aside className={styles.profileAside}>
@@ -365,7 +351,6 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
           </label>
           {fields.budget && <BudgetFields budget={fields.budget} onChange={value => edit('budget', value)}/>}
         </fieldset>
-        <ProfileRecords fields={fields} documents={profile.documents} section={section} editing disabled={inputsBlocked} errors={errors} onChange={updateDraft}/>
         <div className={styles.saveBar}>
           <div className={`action-row ${styles.actions}`}>
             <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>{t("确认并保存资料")}</button>

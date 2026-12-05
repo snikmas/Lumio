@@ -232,7 +232,6 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (path === '/documents') return ok([])
       if (path === '/library') return ok({entries: [], total_count: 0})
       if (path === '/profile') return ok(emptyProfile)
-      if (path === '/assessments') return ok({entries: [], total_count: 0, next_offset: null})
       if (path === '/home/journey') return ok([...records.values()].map(journeyRecord))
       if (path === '/applications') return ok([...records.values()].map(record => record.application))
       if (path === '/plan') return ok([...records.values()].map(({application}) => ({

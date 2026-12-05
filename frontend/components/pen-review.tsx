@@ -1,69 +1,39 @@
 'use client'
 
 import {useState} from 'react'
-import {Activity, History, UsersRound} from 'lucide-react'
+import {Activity, ArrowRight, Compass, History, UsersRound} from 'lucide-react'
 import {currentLanguage} from '@/lib/language'
-import {useAcademicLabel,useApplicationLabel} from '@/lib/academic-names'
-import type {Workspace} from '@/lib/use-workspace'
-import type {HomeJourney} from '@/lib/home-journey'
 import styles from './pen-workspace.module.css'
-import {AssessmentPanel} from './assessment-panel'
 
-type EvidenceProps = {
-  workspace: Workspace
-  journey: HomeJourney
-  onOpenAction: (id?: string, requirementId?: string) => void
-  onApplications: () => void
-  onExplore: () => void
-  onDocuments: () => void
-}
-type ReviewProps = {onWriting: () => void} & ({matches: true} | ({matches?: false} & EvidenceProps))
+const readers = [
+  {name:'Balanced',zh:'综合视角',art:'balanced',question:'What does the evidence establish?',questionZh:'现有证据能够说明什么？'},
+  {name:'Sceptical',zh:'审慎视角',art:'sceptical',question:'Which claims need stronger support?',questionZh:'哪些说法需要更充分的支持？'},
+  {name:'Opportunity',zh:'机会视角',art:'opportunity',question:'Where could your experience lead?',questionZh:'你的经历可以延伸到哪里？'},
+  {name:'Fit and story',zh:'契合与叙事',art:'fit',question:'How do your goals connect to the programme?',questionZh:'你的目标与项目如何关联？'},
+] as const
 
-function ApplicationEvidence({workspace:w,journey,onOpenAction,onApplications,onExplore,onDocuments}:EvidenceProps) {
+export default function PenReview({matches=false,onWriting}:{matches?:boolean;onWriting:()=>void}) {
+  const [tab,setTab]=useState('Analysis')
   const en=currentLanguage()==='en'
-  const label=useAcademicLabel()
-  const applicationLabel=useApplicationLabel()
-  const selected=w.applications.find(app=>app.application_id===w.applicationId)
-  const recorded=selected?journey.applications.find(app=>app.application_id===selected.application_id&&app.version===selected.version):undefined
-  const detail=selected&&w.detail?.application.application_id===selected.application_id&&w.detail.application.version===selected.version?w.detail:null
-  const requirements=recorded?.requirements??[]
-  const outstanding=requirements.filter(item=>!item.complete)
-  return <section className={styles.reviewEvidence} aria-labelledby="review-evidence-heading">
-    <h2 id="review-evidence-heading">{en?'Your application evidence':'申请证据记录'}</h2>
-    <p>{en?'Recorded requirements and linked files, not an admissions assessment. Completing this checklist does not establish eligibility or admissions readiness.':'这里显示已记录的要求与关联文件，不是录取评估。完成清单不代表符合资格或已准备好申请。'}</p>
-    {w.recordsReadError?<div role="alert"><p>{en?'Application records are unavailable, not empty.':'申请记录暂不可用，不代表没有记录。'}</p><button className="outline-button" onClick={()=>void w.refresh()}>{en?'Reload records':'重新读取记录'}</button></div>:!w.recordsLoaded?<p role="status">{en?'Loading application records…':'正在读取申请记录…'}</p>:<>
-      {w.applications.length>0&&<label className={styles.reviewSelector}>{en?'Selected application':'所选申请'}<select value={w.applicationId??''} onChange={event=>w.selectApplication(event.target.value||null)}><option value="">{en?'Choose an application':'选择申请'}</option>{w.applications.map(app=><option key={app.application_id} value={app.application_id}>{applicationLabel(app.draft.target,app.draft.application_kind,app.draft.scholarships.find(item=>item.scholarship_id===app.draft.scholarship_target_id)?.name)}</option>)}</select></label>}
-      {!selected?<div><h3>{w.applicationId?(en?'Selected application is unavailable':'所选申请暂不可用'):w.applications.length?(en?'Choose an application to review its records':'选择申请，查看对应记录'):(en?'No applications yet':'暂无申请')}</h3><p>{en?'Save a preparation preview to create an application. Saved universities and drafts alone are not applications.':'确认保存准备预览后才会创建申请。大学收藏与文稿本身不是申请。'}</p><div className="action-row"><button className="outline-button" onClick={onApplications}>{en?'Open application preparation':'打开申请准备'}</button><button className="outline-button" onClick={onExplore}>{en?'Explore universities':'探索大学'}</button></div></div>:<>
-        <h3>{applicationLabel(selected.draft.target,selected.draft.application_kind,recorded?.scholarship_name)}</h3>
-        <div className={styles.evidenceRisk}><section><h3>{en?'Recorded requirements':'已记录的要求'}</h3>
-          {journey.status==='loading'?<p role="status">{en?'Loading requirement progress…':'正在读取要求进度…'}</p>:journey.status==='error'||!recorded?<div role="alert"><p>{en?'Current requirement progress is unavailable.':'当前要求进度暂不可用。'}</p><button className="outline-button" onClick={journey.refresh}>{en?'Reload progress':'重新读取进度'}</button></div>:<>
-            <p>{requirements.length?en?`${requirements.length-outstanding.length} of ${requirements.length} recorded requirements complete`:`已完成 ${requirements.length-outstanding.length} / ${requirements.length} 项已记录要求`:en?'No requirements recorded yet.':'尚未记录要求。'}</p>
-            {requirements.length>0&&<progress aria-label={en?'Recorded requirements complete':'已完成的要求'} max={requirements.length} value={requirements.length-outstanding.length}/>}
-            <h4>{en?'Outstanding requirements':'未完成的要求'}</h4>
-            {outstanding.length?<ul className={styles.evidenceList}>{outstanding.map(item=><li key={item.requirement_id}><span>{label(item.text)}</span><button className="outline-button" onClick={()=>onOpenAction(selected.application_id,item.requirement_id)}>{en?'Open requirement':'打开要求'}</button></li>)}</ul>:<p>{requirements.length?(en?'No outstanding recorded requirements. Check the official instructions for anything not recorded here.':'已记录的要求中没有未完成项。仍需核对官方说明，确认是否有未记录的事项。'):(en?'Open preparation to inspect the official requirements.':'打开申请准备，查看官方要求。')}</p>}
-          </>}
-          <button className="outline-button" onClick={()=>onOpenAction(selected.application_id)}>{en?'Open application preparation':'打开申请准备'}</button>
-        </section><section><h3>{en?'Linked documents':'关联文档'}</h3>
-          {!detail?<><p role="status">{en?'Selected application document details are not available. No document count is inferred.':'所选申请的文档详情暂不可用，不会推测文档数量。'}</p><button className="outline-button" onClick={()=>void w.refresh()}>{en?'Reload document details':'重新读取文档详情'}</button></>:<><p>{en?`${detail.documents.length} documents linked to this application`:`此申请关联了 ${detail.documents.length} 份文档`}</p>{detail.documents.length?<ul className={styles.evidenceList}>{detail.documents.map(document=><li key={document.document_id}><span>{document.display_name||document.filename}<small>{document.kind}</small></span></li>)}</ul>:<p>{en?'No documents linked to this application. Files elsewhere in the workspace are not counted.':'此申请尚未关联文档。工作台中的其他文件不计入此处。'}</p>}</>}
-          <p>{en?'A linked file is not verified evidence or proof of submission to the institution.':'关联文件不代表证据已核实，也不代表已提交给学校。'}</p><button className="outline-button" onClick={onDocuments}>{en?'Manage documents':'管理文档'}</button>
-        </section></div>
-      </>}
-    </>}
-  </section>
-}
-
-export default function PenReview(props:ReviewProps) {
-  const [tab,setTab]=useState<'Analysis'|'Reader panel'|'History'>('Analysis')
-  const en=currentLanguage()==='en'
-  if(props.matches) return <section className={styles.review}>
-    <header><h1>{en?'Your matches':'项目匹配'}</h1><p>{en?'Compare sourced course and scholarship requirements with the facts you have confirmed.':'将有来源的项目与奖学金要求与已确认的个人资料进行比较。'}</p></header>
-    <AssessmentPanel kind="matches"/>
+  if(matches) return <section className={styles.review}>
+    <header><h1>{en?'Your matches':'项目匹配'}</h1><p>{en?'Compare course requirements with the facts you have confirmed.':'将项目要求与已确认的个人资料进行比较。'}</p></header>
+    <div className={styles.empty}><Compass size={36}/><h2>{en?'No fit assessments yet':'尚无契合度评估'}</h2><p>{en?'Open a course to inspect its sourced requirements. No admission probability is inferred.':'打开项目查看有来源的要求。这里不会推测录取概率。'}</p><button className="primary-button" onClick={onWriting}>{en?'Browse universities':'浏览大学'} <ArrowRight size={16}/></button></div>
   </section>
   return <section className={styles.review}>
-    <nav className={styles.tabs} aria-label={en?'Review sections':'审阅栏目'}>{(['Analysis','Reader panel','History'] as const).map(value=><button key={value} aria-current={value===tab?'page':undefined} onClick={()=>setTab(value)}>{value==='Analysis'?<Activity size={14}/>:value==='Reader panel'?<UsersRound size={14}/>:<History size={14}/>}<span>{en?value:value==='Analysis'?'分析':value==='Reader panel'?'多角度审阅':'历史'}</span></button>)}</nav>
-    <header><h1>{tab==='History'?(en?'Review history':'审阅历史'):tab==='Reader panel'?(en?'Four readers. Different perspectives.':'四种视角，各有侧重。'):(en?'Profile review':'资料审阅')}</h1><p>{en?'Look at your experience from four perspectives, find gaps in the evidence, and choose what to work on next.':'从四种视角审阅经历，找出证据中的空缺，选择下一步行动。'}</p></header>
-    {tab==='Analysis'&&<ApplicationEvidence {...props}/>}
-    <AssessmentPanel kind="profile_review" disabled={props.workspace.busy||props.workspace.uncertain} view={tab==='History'?'history':tab==='Reader panel'?'readers':'all'}/>
-    <div className={styles.reviewAction}><div><strong>{en?'Turn the review into your own writing':'将审阅意见转化为自己的表达'}</strong><p>{en?'Keep your prompt, draft and saved revisions together.':'将写作要求、文稿与历史版本保存在一起。'}</p></div><button className="outline-button" onClick={props.onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button></div>
+    <nav className={styles.tabs} aria-label={en?'Review sections':'审阅栏目'}>{[['Analysis','分析'],['Reader panel','多角度审阅'],['History','历史']].map(([value,zh])=><button key={value} aria-current={value===tab?'page':undefined} onClick={()=>setTab(value)}>{value==='Analysis'?<Activity size={14}/>:value==='Reader panel'?<UsersRound size={14}/>:<History size={14}/>}<span>{en?value:zh}</span></button>)}</nav>
+    <header><p className={styles.eyebrow}>{en?'one workspace, four ways of reading':'一个工作台，四种阅读视角'}</p><h1>{tab==='History'?(en?'Review history':'审阅历史'):tab==='Reader panel'?(en?'Four readers. Different perspectives.':'四种视角，各有侧重。'):(en?'Profile review':'资料审阅')}</h1><p>{en?'Reader analysis is not connected in this workspace. Your evidence stays yours; no score or verdict is inferred.':'此工作台尚未接入多角度分析。你的证据保持原样，不会推测分数或结论。'}</p></header>
+    {tab!=='History'&&<>
+      <div className={styles.reviewAction}><div><strong>{en?'Work with your own evidence':'从自己的证据出发'}</strong><p>{en?'Local writing checks and saved draft versions are available.':'可以使用本地写作检查并查看已保存版本。'}</p></div><button className="outline-button" onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button></div>
+      {tab==='Analysis'&&<section className={styles.synthesisCard} aria-label={en?'Profile review synthesis':'资料审阅综合'}>
+        <p className={styles.eyebrow}>{en?'where the readings stand':'各角度的审阅状态'}</p><h2>{en?'No profile assessment yet.':'尚无资料评估。'}</h2>
+        <span aria-hidden="true"/>
+        <p>{en?'No reader has assessed these records. Missing analysis does not establish readiness. Local writing checks remain available for your saved drafts.':'尚未对这些记录进行评估。没有分析不代表已准备就绪。已保存文稿仍可使用本地结构检查。'}</p>
+      </section>}
+      <div className={styles.readerGrid}>{readers.map(reader=><section className={styles.readerCard} key={reader.art} aria-label={`${en?reader.name:reader.zh}${en?' reader assessment':'审阅'}`}>
+        <div className={styles.readerHeading}><img src={`/workspace/art/reader-${reader.art}.webp`} alt=""/><h2>{en?`${reader.name} reader`:reader.zh}</h2><span>{en?'Not assessed':'尚未评估'}</span></div>
+        <p>{en?reader.question:reader.questionZh}</p><h3>{en?'Evidence and concerns':'证据与疑问'}</h3><p>{en?'No reader assessment has been generated. Saved facts and documents remain unchanged.':'尚未生成评估。已保存的资料与文档保持不变。'}</p>
+      </section>)}</div>
+    </>}
+    {tab==='History'&&<section className={styles.reviewHistory}><h2>{en?'Past analyses':'过往分析'}</h2><p>{en?'Reader-review history is not connected yet.':'尚未接入审阅历史。'}</p><div><h3>{en?'No reviews recorded':'尚无审阅记录'}</h3><p>{en?'Saved writing revisions remain available in your draft’s version history.':'已保存的写作修订仍可在文稿历史版本中查看。'}</p><button className="outline-button" onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button></div></section>}
   </section>
 }

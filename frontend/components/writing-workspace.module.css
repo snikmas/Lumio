@@ -508,13 +508,3 @@
 .drawer::backdrop{background:#2B211552;backdrop-filter:blur(3px)}
 @container workspace (max-width:760px){.editorLayout,.document[data-new=true] .editorLayout{grid-template-columns:1fr}.tools{position:static}.libraryRow{flex-wrap:wrap}.libraryRow>div{flex-basis:100%}}
 @media(max-width:700px){.editorLayout,.document[data-new=true] .editorLayout{grid-template-columns:1fr}.tools{position:static}.canvas .paperBody{min-height:360px;padding:24px 20px}.canvas .bodyPlaceholder{inset-inline-start:20px;inset-block-start:24px}.libraryRow{flex-wrap:wrap}.libraryRow>div{flex-basis:100%}.canvas .toolbar button{width:44px;min-height:44px}}
-
-.briefEditor{border:0;padding:0;margin:16px 0;display:grid;gap:12px;min-width:0}
-.briefEditor legend{font:italic 17px var(--display-font);margin-bottom:12px}
-.briefEditor .field{font-size:12px}
-.briefEditor .field :is(input,select,textarea){width:100%;min-width:0;max-width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--sheet)}
-.briefEditor textarea{resize:vertical;line-height:1.65}
-.briefEditor p{font-size:11px;line-height:1.6;margin:0;color:var(--ink2)}
-.savedPrompt{white-space:pre-wrap;overflow-wrap:anywhere}
-
-.aiReview{margin-top:28px;min-width:0}.aiReview>p{padding:16px;background:var(--muted);border-radius:12px}

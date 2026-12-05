@@ -20,7 +20,7 @@ function applications() {
   return [north,east]
 }
 
-for (const width of [320,1600]) test(`Home resumes the selected application's exact requirement across reload at ${width}px`,options,async () => {
+for (const width of [320,1600]) test(`Today resumes the selected application's exact requirement across reload at ${width}px`,options,async () => {
   const [north,east] = applications()
   await withReviewFixture(async (page,{requests}) => {
     const select = page.getByRole('combobox',{name:'Active application',exact:true})
@@ -36,13 +36,13 @@ for (const width of [320,1600]) test(`Home resumes the selected application's ex
     await button(page,'Continue my application').click()
     assert.equal(new URL(page.url()).hash,`#applications/records/${east.application.application_id}/requirement/${east.journey.tasks[0].requirement_id}`)
     await page.waitForFunction(id => document.activeElement?.getAttribute('data-requirement-id') === id,east.journey.tasks[0].requirement_id)
-    await button(nav(page),'Home').click()
+    await button(nav(page),'Today').click()
     assert.equal(await select.inputValue(),east.application.application_id)
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
   },{fixture:F.workspaceFixture({applications:[north,east]}),width})
 })
 
-test('Home application rows reopen independent records without claiming a different stage',options,async () => {
+test('Today application rows reopen independent records without claiming a different stage',options,async () => {
   const records = applications()
   await withReviewFixture(async (page,{requests}) => {
     for (const record of records) {
@@ -55,7 +55,7 @@ test('Home application rows reopen independent records without claiming a differ
         await acknowledgement.getByText('Northbridge receipt NB-41',{exact:true}).waitFor()
         assert.equal(new URL(page.url()).hash,`#applications/records/${record.application.application_id}/acknowledgement`)
       }
-      await button(nav(page),'Home').click()
+      await button(nav(page),'Today').click()
     }
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
   },{fixture:F.workspaceFixture({applications:records})})
@@ -79,7 +79,7 @@ test('failed progress read is unknown rather than empty and explicit retry resto
   },{fixture})
 })
 
-test('fresh Home discovery opens the destination map without creating an application',options,async () => withReviewFixture(async (page,{requests}) => {
+test('fresh Today discovery opens the destination map without creating an application',options,async () => withReviewFixture(async (page,{requests}) => {
   const browse = button(page,'Explore universities')
   await browse.waitFor()
   await browse.press('Enter')
@@ -88,15 +88,11 @@ test('fresh Home discovery opens the destination map without creating an applica
   const map = page.getByRole('dialog',{name:'Study destinations map',exact:true})
   await button(map,'Canada').press('Enter')
   await map.waitFor({state:'hidden'})
-  const country=page.getByRole('combobox',{name:'Country',exact:true})
-  assert.equal((await country.innerText()).trim(),'Canada')
-  await country.click()
-  assert.equal(await page.getByRole('option',{name:'Canada',exact:true}).getAttribute('aria-selected'),'true')
-  await country.press('Escape')
+  assert.equal(await page.getByRole('combobox',{name:'Country',exact:true}).inputValue(),'Canada')
   assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
 }))
 
-test('a newly due follow-up appears on open Home without an application revision change',options,async()=>{
+test('a newly due follow-up appears on open Today without an application revision change',options,async()=>{
   const [north]=applications(),fixture=F.workspaceFixture({applications:[north]})
   await withReviewFixture(async(page,{requests})=>{
     await page.getByRole('heading',{name:'Check where this application stands.',exact:true}).waitFor()

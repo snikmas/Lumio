@@ -34,7 +34,7 @@ async function surface(run, intercept = () => false, {storageUnavailable=false} 
     page.on('pageerror',error => errors.push(error.message))
     await page.goto(origin,{waitUntil:'networkidle'})
     await page.getByRole('heading',{name:'Your next chapter starts here',exact:true}).waitFor()
-    await run(page, fixture)
+    await run(page)
     assert.deepEqual(errors,[])
     assert.deepEqual(fixture.unexpected,[])
   } finally { await browser.close() }
@@ -81,13 +81,11 @@ test('Wren starts collapsed, resizes content with the panel, persists width and 
   await separator.press('End')
   await settle(page)
   assert.ok((await panel.boundingBox()).width<=630)
-  assert.equal(await panel.getAttribute('aria-modal'),null)
-  assert.equal(await main.getAttribute('inert'),null)
+  assert.equal(await panel.getAttribute('aria-modal'),'true')
   await noOverflow(page)
   await page.setViewportSize({width:390,height:844})
   await settle(page)
   assert.equal(Math.round((await panel.boundingBox()).width),390)
-  assert.equal(await panel.getAttribute('aria-modal'),'true')
   assert.equal(await panel.getByRole('separator').count(),0)
   assert.equal(await main.getAttribute('inert'),'')
   await panel.press('Escape')
@@ -101,15 +99,14 @@ test('Profile keeps provenance and bottom save controls; reload and budget save 
   let profile={version:1,confirmed_at:null,documents:[],extraction:{available:false},fields:{education:'Synthetic education',background:'Synthetic confirmed project.',budget:null,degree_goal:'master',destinations:[],education_note:'',intake_goal:'',study_preferences:'',subject_goal:''}}
   let saved
   await surface(async page=>{
-    await page.getByLabel('Open workspace menu',{exact:true}).click()
-    await page.getByRole('button',{name:'My profile',exact:true}).click()
+    await navigation(page).getByRole('button',{name:'About you',exact:true}).click()
     await page.getByRole('button',{name:'Edit facts',exact:true}).waitFor()
     const overview = page.locator('.profile-content').locator('aside')
-    assert.equal(Math.round((await overview.boundingBox()).width),252)
+    assert.equal(Math.round((await overview.boundingBox()).width),268)
     const education = page.getByRole('heading',{name:'Education',exact:true}).locator('..')
     const row=education.locator('dl>div').last()
     assert.equal(await row.locator('dd').innerText(),'Synthetic education')
-    await page.getByRole('article',{name:'Saved profile',exact:true}).getByText('Saved information · You entered',{exact:true}).waitFor()
+    assert.equal(await row.locator('span').innerText(),'You entered')
     await page.getByRole('button',{name:'Edit facts',exact:true}).click()
     const form=page.locator('form.profile-form')
     const budget=form.getByRole('group',{name:'Budget (optional)',exact:true})
@@ -145,7 +142,7 @@ test('Profile keeps provenance and bottom save controls; reload and budget save 
 
 test('Writing keeps the document left, real local checks right, and guards IME and dirty navigation',{skip:!origin,timeout:45000},async()=>{
   const id='00000000-0000-4000-8000-000000000097'
-  let draft={draft_id:id,title:'Synthetic layout statement',brief_version:1,brief:{opportunity_id:null,target_label:'Synthetic programme',kind:'custom',prompt:'Explain your confirmed project and next step.',word_limit:650,source_url:''},version:1,text:'Synthetic saved evidence.',versions:[{version:1,kind:'original',created_at:'2026-01-01T00:00:00Z',proposal_id:null}],proposal:null}
+  let draft={draft_id:id,title:'Synthetic layout statement',version:1,text:'Synthetic saved evidence.',versions:[{version:1,kind:'original',created_at:'2026-01-01T00:00:00Z',proposal_id:null}],proposal:null}
   const revisions=new Map([[1,{...draft,kind:'original'}]])
   let proposed=false
   await surface(async page=>{
@@ -160,8 +157,6 @@ test('Writing keeps the document left, real local checks right, and guards IME a
     const tabs=tools.getByRole('tablist',{name:'Writing tools',exact:true})
     await tabs.getByRole('tab',{name:'Prompt',exact:true}).click()
     await tools.getByRole('heading',{name:'Official prompt',exact:true}).waitFor()
-    await tools.getByText('Explain your confirmed project and next step.',{exact:true}).waitFor()
-    await tools.getByRole('button',{name:'Edit prompt',exact:true}).waitFor()
     await editor.dispatchEvent('compositionstart')
     await editor.fill('Synthetic revised evidence.')
     const save=page.getByRole('button',{name:'Save new revision',exact:true})
@@ -173,9 +168,6 @@ test('Writing keeps the document left, real local checks right, and guards IME a
     await save.click()
     await page.getByRole('heading',{name:`${draft.title} · v2`,exact:true}).waitFor()
     await tabs.getByRole('tab',{name:'Review',exact:true}).click()
-    const assessment=page.getByRole('region',{name:'Start an AI assessment',exact:true})
-    await assessment.getByRole('heading',{name:'Review this draft',exact:true}).waitFor()
-    assert.equal(await assessment.getByRole('button',{name:'Preview review inputs',exact:true}).isDisabled(),false)
     await tools.getByRole('button',{name:'Review structure and formatting locally',exact:true}).click()
     await tools.getByText('Synthetic local check: paragraph retained.',{exact:true}).waitFor()
     assert.equal(proposed,true)
@@ -210,24 +202,21 @@ test('Writing keeps the document left, real local checks right, and guards IME a
   })
 })
 
-test('Review requires preview before assessment results; Guide retains reading controls and article navigation',{skip:!origin,timeout:45000},async()=>surface(async page=>{
-  await navigation(page).getByRole('button',{name:'Applications',exact:true}).click()
-  await page.getByRole('navigation',{name:'Application sections',exact:true}).getByRole('button',{name:'Review',exact:true}).click()
-  const assessment=page.getByRole('region',{name:'Start an AI assessment',exact:true})
-  await assessment.getByRole('heading',{name:'Review my profile',exact:true}).waitFor()
-  await assessment.getByRole('button',{name:'Preview review inputs',exact:true}).waitFor()
-  assert.equal(await page.getByRole('region',{name:'Saved AI assessment',exact:true}).count(),0)
-  const reviewNavigation=page.getByRole('navigation',{name:'Review sections'})
-  await reviewNavigation.getByRole('button',{name:'Reader panel',exact:true}).click()
-  await page.getByRole('heading',{name:'Four readers. Different perspectives.',exact:true}).waitFor()
-  assert.equal(await page.getByRole('region',{name:'Saved AI assessment',exact:true}).count(),0)
-  await reviewNavigation.getByRole('button',{name:'History',exact:true}).click()
-  await page.getByRole('region',{name:'AI assessment history',exact:true}).getByText('No reviews saved yet. Open Analysis or start with a preview to create one.',{exact:true}).waitFor()
+test('Review and Guide retain source composition without invented assessments or reading counters',{skip:!origin,timeout:45000},async()=>surface(async page=>{
+  await navigation(page).getByRole('button',{name:'Review',exact:true}).click()
+  const synthesis=page.getByRole('region',{name:'Profile review synthesis',exact:true})
+  await synthesis.waitFor()
+  await synthesis.getByRole('heading',{name:'No profile assessment yet.',exact:true}).waitFor()
+  for(const name of ['Balanced','Sceptical','Opportunity','Fit and story']){
+    const reader=page.getByRole('region',{name:`${name} reader assessment`,exact:true})
+    await reader.getByText('Not assessed',{exact:true}).waitFor()
+    assert.match(await reader.innerText(),/No reader assessment has been generated/)
+  }
+  await page.getByRole('navigation',{name:'Review sections'}).getByRole('button',{name:'History',exact:true}).click()
+  await page.getByRole('heading',{name:'No reviews recorded',exact:true}).waitFor()
   await navigation(page).getByRole('button',{name:'Guide',exact:true}).click()
   await page.getByRole('heading',{name:'The application guide',exact:true}).waitFor()
-  await page.getByText('0 of 5 chapters read · 0 bookmarked',{exact:true}).waitFor()
-  await page.getByRole('button',{name:'Mark read: Before you start',exact:true}).waitFor()
-  await page.getByRole('heading',{name:'Before you start',exact:true}).waitFor()
+  await page.getByRole('button',{name:/Before you start/}).waitFor()
   await page.getByRole('tab',{name:'Choosing programmes',exact:true}).click()
   const article=page.getByRole('article'), contents=page.getByRole('complementary',{name:'On this page',exact:true})
   const a=await article.boundingBox(), c=await contents.boundingBox()
@@ -246,7 +235,7 @@ test('Review requires preview before assessment results; Guide retains reading c
       return box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth
     },name)
   }
-  await page.getByRole('heading',{name:'Before you start',exact:true}).click()
+  await page.getByRole('button',{name:/Before you start/}).click()
   await headingInView('Build your application on confirmed facts')
   const footer=page.getByRole('navigation',{name:'Chapter navigation',exact:true})
   const next=footer.getByRole('button',{name:'Next: Choosing programmes',exact:true})

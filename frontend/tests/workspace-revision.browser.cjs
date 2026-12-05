@@ -46,7 +46,7 @@ async function visit(run,{empty=false}={}) {
     const page=await context.newPage();page.setDefaultTimeout(12000)
     const errors=[];page.on('pageerror',e=>errors.push(e.message))
     await page.goto(origin,{waitUntil:'domcontentloaded'})
-    await page.getByRole('heading',{name:'Your next chapter starts here',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Where your applications stand',exact:true}).waitFor()
     await run(page,fixture)
     assert.deepEqual(fixture.unexpected,[]);assert.deepEqual(errors,[])
   } finally {await browser.close()}

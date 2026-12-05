@@ -17,6 +17,18 @@
 .marginNote img{width:32px;height:32px;border:2px solid #FFF6E2;border-radius:50%;flex:none}
 .home .marginNote p{font:italic 14px/1.65 var(--display-font);color:#6E5228;margin:0}
 .home .spotMeta{font-size:11.5px;color:#795B31;margin:20px 0 0}
+.home .context{font-size:13px;line-height:1.7;color:var(--ink2);max-width:62ch;margin:0}
+.deadlines{margin-top:26px;padding:18px 20px 16px;border-radius:22px;background:#FFFDF79e;box-shadow:inset 0 0 0 1px #46301a12}
+.deadlineList{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.deadlineList li{display:grid;grid-template-columns:84px 10px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed #46301a29}
+.deadlineList li:last-child{border-bottom:0;padding-bottom:2px}
+.deadlineDate{font:italic 12.5px var(--display-font);color:var(--primary);white-space:nowrap}
+.deadlineList i{width:7px;height:7px;border-radius:50%;background:var(--clay);justify-self:center;box-shadow:0 0 0 4px #C0603A18}
+.deadlineBody{min-width:0}
+.deadlineBody b{display:block;font-size:13px;font-weight:600}
+.deadlineBody span{display:block;font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:2px}
+.deadlineWhen{font:italic 11.5px var(--display-font);color:var(--ink2);white-space:nowrap}
+.home .deadlineNote{font-size:11.5px;line-height:1.6;color:#795B31;margin:10px 0 0;max-width:60ch}
 .waits{margin-top:34px}
 .sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .sectionTitle h2{font:italic 14px var(--display-font);color:var(--primary);margin:0}
@@ -49,4 +61,4 @@
 .stepCard{padding:20px 22px;background:var(--sheet);border-radius:22px;box-shadow:var(--shadow)}
 .stepCard h3{font:500 22px var(--display-font);margin:0}
 .stepCard p{font-size:13px;color:var(--ink2);margin:10px 0 16px;max-width:60ch}
-@media(max-width:700px){.greeting{padding-bottom:24px}.spot{padding:24px 22px 22px;transform:none}.spotActions{gap:8px}.trail{padding:16px 14px 20px}.wait{grid-template-columns:50px 14px minmax(0,1fr);gap:10px}.wait>svg{display:none}.step{grid-template-columns:34px minmax(0,1fr);gap:12px}.stepCard{padding:18px}.receipt{padding:20px}}
+@media(max-width:700px){.greeting{padding-bottom:24px}.spot{padding:24px 22px 22px;transform:none}.spotActions{gap:8px}.trail{padding:16px 14px 20px}.wait{grid-template-columns:50px 14px minmax(0,1fr);gap:10px}.wait>svg{display:none}.deadlines{padding:16px 16px 14px}.deadlineList li{grid-template-columns:72px 8px minmax(0,1fr);gap:9px}.deadlineWhen{grid-column:3;justify-self:start;margin-top:-6px}.step{grid-template-columns:34px minmax(0,1fr);gap:12px}.stepCard{padding:18px}.receipt{padding:20px}}

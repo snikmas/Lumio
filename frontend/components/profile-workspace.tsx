@@ -15,8 +15,8 @@ import {
   findPriorMajor, findSchool, searchIntendedSubjects, searchPriorMajors, searchSchools, suggestSchoolsFromEducation,
   type SchoolReference,
 } from '@/lib/profile-reference'
+import {Heading} from './connected-workspace'
 import {DestinationPicker, IntakePicker, ProfileLookup} from './profile-controls'
-import {DocumentDownload} from './document-download'
 import styles from './profile-workspace.module.css'
 
 const labels: Record<keyof ProfileFields, string> = localizedLabels({
@@ -209,61 +209,11 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
     {!profile && !readError && <p role="status">{t("正在读取资料…")}</p>}
     {profile && fields && <>
       <div className={styles.profileOverview} hidden={editingProfile}>
-        <header className={styles.profileBanner}>
-          <div><span className={styles.eyebrow}>{en?'Applicant profile':'申请人资料'}</span><h1>{section==='experience'?(en?'Your experience':'个人经历'):(en?'About you':'个人资料')}</h1><p>{[chinese(profile.fields.school?.label),chinese(profile.fields.prior_major?.label)].filter(Boolean).join(' · ')||(en?'Your education, experience and plans, in one place.':'将教育背景、个人经历与未来计划整理在一起。')}</p></div>
-          <button className="primary-button" onClick={()=>setEditingProfile(true)}>{section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit facts':'编辑资料')}</button>
-        </header>
-        <div className={styles.overviewColumns}>
-          <article className={styles.profileSheet} aria-label={en?'Saved profile':'已保存资料'}>
-            <div className={styles.sheetCaption}><span>{en?'Your personal record':'个人记录'}</span><span>{en?'Saved information · You entered':'已保存资料 · 由你填写'}</span></div>
-            {section==='experience'?<section className={styles.cvSection}>
-              <h2>{en?'Experience & achievements':'经历与成就'}</h2><p className={styles.narrative}>{profile.fields.background||(en?'Add your research, work, projects or volunteering. Describe your role, contribution, results and evidence.':'补充科研、工作、项目或志愿服务，写清角色、贡献、结果与证据。')}</p>
-            </section>:<>
-              <section className={styles.cvSection}>
-                <h2>{en?'Education':'教育背景'}</h2>
-                <ProfileRows rows={[
-                  {label:labels.school,value:chinese(profile.fields.school?.label)},
-                  {label:labels.prior_major,value:chinese(profile.fields.prior_major?.label)},
-                  {label:labels.education,value:profile.fields.education},
-                ]}/>
-              </section>
-              <section className={styles.cvSection}>
-                <h2>{en?'Experience & academic background':'经历与学术背景'}</h2>
-                <p className={styles.narrative}>{profile.fields.background||(en?'Add relevant courses, projects, work or achievements, with dates and evidence.':'补充相关课程、项目、工作或成就，并注明日期与证据。')}</p>
-              </section>
-              <section className={styles.cvSection}>
-                <h2>{en?'Languages & test records':'语言与考试记录'}</h2>
-                {profile.documents.some(doc=>doc.kind==='language_test')?<ul className={styles.languageRecords}>{profile.documents.filter(doc=>doc.kind==='language_test').map(doc=><li key={doc.document_id}><DocumentDownload documentId={doc.document_id} filename={doc.filename}>{doc.display_name||doc.filename}</DocumentDownload><span>{en?'Linked original · Results not extracted':'已关联原件 · 尚未提取成绩'}</span></li>)}</ul>:<p className={styles.sectionHint}>{en?'Keep language qualifications and scores in your background notes, or link a language-test original in Documents.':'在背景笔记中记录语言能力与成绩，或在文档中关联语言考试原件。'}</p>}
-              </section>
-              <section className={styles.cvSection}>
-                <h2>{en?'Application goals':'申请目标'}</h2>
-                <ProfileRows rows={[
-                  {label:labels.degree_goal,value:profile.fields.degree_goal},
-                  {label:labels.intended_subject,value:chinese(profile.fields.intended_subject?.label??profile.fields.subject_goal)},
-                  {label:labels.destination_choices,value:profile.fields.destination_choices?.map(choice=>choice.label)??profile.fields.destinations},
-                  {label:labels.intake_choice,value:profile.fields.intake_choice?intakeLabel(profile.fields.intake_choice):profile.fields.intake_goal},
-                ]}/>
-              </section>
-              <section className={styles.cvSection}>
-                <h2>{en?'Preferences & budget':'学习偏好与预算'}</h2>
-                <ProfileRows rows={[
-                  {label:labels.study_preferences,value:profile.fields.study_preferences},
-                  {label:labels.budget,value:profile.fields.budget},
-                ]}/>
-              </section>
-            </>}
-            <footer className={styles.sheetFooter}>{en?'These are your saved facts and notes. Review them before using them in an application.':'以上为已保存的资料与笔记，用于申请前请再次核对。'}</footer>
-          </article>
-          <aside className={styles.profileAside}>
-            <section className={styles.documentPanel}>
-              <header><h2>{en?'Documents':'文档'}</h2><span>{profile.documents.length}</span></header>
-              <p>{en?'Originals linked to your profile.':'已关联至个人资料的原件。'}</p>
-              {profile.documents.length?<ul className={styles.linkedDocuments}>{profile.documents.map(doc=><li key={doc.document_id}><DocumentDownload documentId={doc.document_id} filename={doc.filename}>{doc.display_name||doc.filename}</DocumentDownload><span>{documentKinds[doc.kind as keyof typeof documentKinds]??documentKinds.other} · {en?'Local original':'本地原件'}</span></li>)}</ul>:<div className={styles.emptyDocuments}>{en?'No originals linked yet. Add a transcript, CV or language result when you are ready.':'尚未关联原件。准备好后可添加成绩单、简历或语言成绩。'}</div>}
-              <button className="outline-button" onClick={()=>onDocuments?.()}>{en?'Manage documents':'管理文档'}</button>
-            </section>
-            <section className={styles.marginNote}><h2>{en?'Yours to confirm':'由你确认'}</h2><p>{en?'Editing this profile does not overwrite saved applications. Linked documents do not automatically fill your facts.':'修改个人资料不会覆盖已保存的申请。关联文档不会自动填写个人资料。'}</p></section>
-          </aside>
-        </div>
+        <div className={styles.profileBanner}><div className={styles.profileInitial}>L</div><div><h1>{section==='experience'?(en?'Experience':'个人经历'):(en?'About you':'个人资料')}</h1><p>{en?'Confirmed information, kept together for your next chapter.':'将已确认的信息整理在一起，为下一步做准备。'}</p></div><button className="primary-button" onClick={()=>setEditingProfile(true)}>{section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit facts':'编辑资料')}</button></div>
+        <div className={styles.overviewColumns}><div>
+          {section==='experience'?<section className={styles.factCard}><h2>{en?'Your experience':'个人经历'}</h2><p className={styles.narrative}>{profile.fields.background||(en?'No experience recorded yet. Add your role, contribution, outcome and evidence.':'尚未记录经历。请补充角色、贡献、结果与证据。')}</p><span className={styles.provenance}>{profile.fields.background?(en?'You entered':'由你填写'):(en?'Not recorded':'尚未记录')}</span><button className="outline-button" onClick={()=>setEditingProfile(true)}>{en?'Edit experience':'编辑经历'}</button></section>:<>
+          {savedFields(profile.fields,chinese).map(row=><section className={styles.factCard} key={row.label}><h2>{row.label}</h2><dl><div><dt className="sr-only">{row.label}</dt><dd>{row.value}</dd><span className={styles.provenance}>{row.value===formatValue(undefined)?(en?'Not recorded':'尚未记录'):(en?'You entered':'由你填写')}</span></div></dl></section>)}</>}
+        </div><aside><section className={styles.factCard}><h2>{section==='experience'?(en?'Make the contribution specific':'写清具体贡献'):`${en?'Documents':'文档'} · ${profile.documents.length}`}</h2><p>{section==='experience'?(en?'What did you do? Who used it? What changed? Keep your role, contribution and evidence together.':'你做了什么？谁使用了成果？带来了什么变化？请将角色、贡献与证据放在一起。'):(en?'Upload once and choose where each file is used. Linking a file does not confirm its contents.':'上传文件后选择使用范围。关联文件不代表确认其内容。')}</p><button className="outline-button" onClick={()=>onDocuments?.()}>{en?'Manage documents':'管理文档'}</button></section>{profile.documents.map(doc=><section className={styles.factCard} key={doc.document_id}><h3>{doc.filename}</h3><p>{en?'Linked to your profile':'已关联至个人资料'}</p></section>)}<section className={styles.factCard}><h2>{en?'Used with your approval':'经你授权后使用'}</h2><p>{en?'A profile edit does not overwrite a saved application. Messages and selected records need conversation consent before cloud processing. Document originals stay local.':'修改个人资料不会覆盖已保存的申请。消息与选定记录在云端处理前需要对话授权。文档原件保留在本机。'}</p></section></aside></div>
       </div>
       {editingProfile&&<div className={styles.editHeading}><h2>{section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit profile facts':'编辑个人资料')}</h2><button className="outline-button" onClick={()=>setEditingProfile(false)}>{en?'View saved profile':'查看已保存资料'}</button></div>}
       <form hidden={!editingProfile} className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
@@ -365,10 +315,6 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
         onProfile={value => setEditor(previous => receiveProfile(previous, value))}/></div>
     </>}
   </div>
-}
-
-function ProfileRows({rows}:{rows:{label:string;value:unknown}[]}) {
-  return <dl className={styles.profileRows}>{rows.map(({label,value})=><div key={label}><dt>{label}</dt><dd data-empty={value==null||value===''||(Array.isArray(value)&&!value.length)}>{formatValue(value)}</dd></div>)}</dl>
 }
 
 function BudgetFields({budget, onChange}: {

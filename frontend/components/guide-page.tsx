@@ -127,7 +127,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       {chapters.map((item,index)=><button key={item.id} id={`guide-tab-${item.id}`} role="tab" aria-selected={selected===item.id} aria-controls="guide-content" tabIndex={selected===item.id?0:-1} onClick={()=>select(item.id)} onKeyDown={event=>tabKey(event,index+1)}><FileText size={13} aria-hidden="true"/>{item.title}</button>)}
     </nav>
     <div id="guide-content" role="tabpanel" aria-labelledby={`guide-tab-${selected??'all'}`}>
-      {!chapter?<><header className={styles.indexHeading}><span className={styles.indexKicker}>The Lumio handbook</span><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
+      {!chapter?<><header className={styles.indexHeading}><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
         <div className={styles.chapters}>{chapters.map((item,index)=><button key={item.id} onClick={()=>select(item.id,true)}>
           <span className={styles.chapterNumber}>{index+1}</span>
           <div><div className={styles.metadata}><span>{item.category}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{remembered===item.id?'Open chapter again':'Start chapter'}</small></div>

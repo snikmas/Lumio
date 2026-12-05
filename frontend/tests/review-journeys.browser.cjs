@@ -5,7 +5,6 @@ const {withReviewFixture,button,nav} = require('./review-preview.cjs')
 
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
 const options = {skip:!origin,timeout:45000}
-const wrenLauncher = (page,en=true)=>button(page,page.viewportSize().width<=700?(en?'Ask Wren':'问小渡'):(en?'Open Wren':'打开小渡'))
 const mutations = requests => requests.filter(request=>request.method!=='GET')
 const frame = page => page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
 const json = (route,data) => route.fulfill({json:{ok:true,data}})
@@ -47,7 +46,7 @@ function sameCourseApplications() {
   return [a,b,c]
 }
 
-for(const language of ['en','zh-CN']) test(`Home full labels distinguish the same programme by intake and admission versus funding identity (${language})`,options,async()=>{
+for(const language of ['en','zh-CN']) test(`Today full labels distinguish the same programme by intake and admission versus funding identity (${language})`,options,async()=>{
   const records=sameCourseApplications()
   const en=language==='en'
   await withReviewFixture(async(page,{requests})=>{
@@ -65,14 +64,14 @@ for(const language of ['en','zh-CN']) test(`Home full labels distinguish the sam
       assert.equal(await select.inputValue(),id)
       await button(page,en?'Continue my application':'继续申请').click()
       assert.equal(new URL(page.url()).hash,`#applications/records/${id}`)
-      await button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Home':'首页').click()
+      await button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Today':'首页').click()
       assert.equal(await select.inputValue(),id)
     }
     assert.deepEqual(mutations(requests),[])
   },{language,fixture:F.workspaceFixture({applications:records})})
 })
 
-test('Home B documents handoff keeps the selected full identity when another application is viewed',options,async()=>{
+test('Today B documents handoff keeps the selected full identity when another application is viewed',options,async()=>{
   const records=sameCourseApplications(), target=records[1].application.application_id
   await withReviewFixture(async(page,{requests})=>{
     await page.getByRole('combobox',{name:'Active application',exact:true}).selectOption(target)
@@ -82,7 +81,7 @@ test('Home B documents handoff keeps the selected full identity when another app
     await destination.getByText(/MSc Tidal Engineering.*September 2028.*Admission application/).waitFor()
     await page.locator('input[type=file]').waitFor()
     assert.deepEqual(mutations(requests),[])
-    await button(nav(page),'Home').click()
+    await button(nav(page),'Today').click()
     assert.equal(await page.getByRole('combobox',{name:'Active application',exact:true}).inputValue(),target)
   },{fixture:F.workspaceFixture({applications:records}),storage:{'jingdong-application-id':records[0].application.application_id}})
 })
@@ -92,7 +91,7 @@ for(const [name,bookmarks,school,section,region] of [
   ['programme-only',[F.degree],false,'Courses','Saved courses'],
   ['award-only',[F.award],false,'Scholarships','Saved funding'],
   ['mixed',[F.degree,F.award],true,'All saved','Saved universities'],
-]) test(`saved-only Home resumes ${name} leads without creating an application`,options,async()=>{
+]) test(`saved-only Today resumes ${name} leads without creating an application`,options,async()=>{
   const fixture=F.workspaceFixture({bookmarks})
   if(school)fixture.savedUniversities.set(F.institution.university_id,{university_id:F.institution.university_id,saved_at:F.checkedAt})
   await withReviewFixture(async(page,{requests})=>{
@@ -109,7 +108,7 @@ for(const [name,bookmarks,school,section,region] of [
   },{fixture})
 })
 
-for(const path of ['/saved','/saved/universities']) test(`Home does not infer empty from unavailable ${path} and retry restores saved work`,options,async()=>{
+for(const path of ['/saved','/saved/universities']) test(`Today does not infer empty from unavailable ${path} and retry restores saved work`,options,async()=>{
   const fixture=F.workspaceFixture({bookmarks:path==='/saved'?[F.degree]:[]})
   if(path.endsWith('universities'))fixture.savedUniversities.set(F.institution.university_id,{university_id:F.institution.university_id,saved_at:F.checkedAt})
   fixture.failing.add(path)
@@ -175,17 +174,15 @@ for(const state of ['existing','unknown','fresh']) test(`Route puts ${state==='f
   },{fixture,hash:'applications/plan'})
 })
 
-test('Scholarship tracker distinguishes a saved award, its watch and actual scholarship preparations',options,async()=>{
+test('Money tracker distinguishes a saved award, its watch and actual scholarship preparations',options,async()=>{
   const fixture=F.workspaceFixture({applications:structuredClone([F.firstApplication])})
   await withReviewFixture(async(page,{requests})=>{
-    await button(nav(page),'Explore').click()
-    await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Scholarships').click()
+    await button(nav(page),'Money').click()
     await button(page,F.award.name).click()
     await button(page.locator('.opportunity-detail'),'Save this item').click()
     await button(page.locator('.opportunity-detail'),'Remove from Saved').waitFor()
     await button(page,'Close scholarship details').click()
-    await button(nav(page),'Explore').click()
-    await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Scholarships').click()
+    await button(nav(page),'Money').click()
     await button(page.getByRole('navigation',{name:'Scholarships sections',exact:true}),'My tracker').click()
     const leads=page.getByRole('region',{name:'Saved funding leads',exact:true})
     await leads.getByRole('heading',{name:F.award.name,exact:true}).waitFor()
@@ -206,30 +203,43 @@ test('Scholarship tracker distinguishes a saved award, its watch and actual scho
   },{fixture})
 })
 
-for(const language of ['en','zh-CN']) test(`nested Documents navigation respects dirty Writing and local catalogue search remains available (${language})`,options,async()=>{
+for(const language of ['en','zh-CN']) test(`exact localized Documents Enter uses guarded navigation and arbitrary text searches catalogue (${language})`,options,async()=>{
   await withReviewFixture(async(page,{requests})=>{
     const en=language==='en', navigation=page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true})
     await button(navigation,en?'Write':'写作').click()
     await button(page.getByRole('navigation',{name:'Writing sections',exact:true}),'New draft').click()
     const title=page.getByRole('textbox',{name:en?'Draft title':'文稿标题',exact:true})
     await title.fill('Keep this guarded synthetic draft')
-    page.once('dialog',notice=>notice.dismiss())
-    await button(navigation,en?'Applications':'申请').click()
+    await page.keyboard.press('Control+k')
+    const dialog=page.getByRole('dialog',{name:en?'Search workspace':'搜索工作台',exact:true})
+    const search=dialog.getByRole('textbox',{name:en?'Search':'搜索',exact:true})
+    await search.fill('   ')
+    await search.press('Enter');await frame(page)
+    assert.equal(await dialog.isVisible(),true)
     assert.equal(new URL(page.url()).hash,'#writing')
-    assert.equal(await title.inputValue(),'Keep this guarded synthetic draft')
     assert.deepEqual(mutations(requests),[])
+    await search.fill(en?'  dOcUmEnTs  ':'  文档  ')
+    page.once('dialog',notice=>notice.dismiss())
+    await search.press('Enter')
+    assert.equal(await dialog.isVisible(),true)
+    assert.equal(await search.inputValue(),en?'  dOcUmEnTs  ':'  文档  ')
+    assert.equal(await title.inputValue(),'Keep this guarded synthetic draft')
     page.once('dialog',notice=>notice.accept())
-    await button(navigation,en?'Applications':'申请').click()
-    await button(page.getByRole('navigation',{name:'Application sections',exact:true}),'Documents').click()
+    await search.press('Enter')
+    await dialog.waitFor({state:'hidden'})
     assert.equal(new URL(page.url()).hash,'#documents')
-    await button(navigation,en?'Explore':'探索').click()
-    await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Universities').click()
-    const search=page.getByRole('searchbox',{name:en?'Search universities or programmes':'搜索大学或项目',exact:true})
+    await page.keyboard.press('Control+k')
     await search.fill(en?'Documents':'文档')
-    assert.equal(await search.inputValue(),en?'Documents':'文档')
-    await search.fill('Tideline')
-    assert.equal(await search.inputValue(),'Tideline')
+    await button(dialog,en?/^Search the catalogue for.*Documents/:/^搜索目录：.*文档/).click()
+    await dialog.waitFor({state:'hidden'})
     assert.equal(new URL(page.url()).hash,'#explore')
+    assert.equal(await page.getByRole('searchbox',{name:en?'Search universities or programmes':'搜索大学或项目',exact:true}).inputValue(),en?'Documents':'文档')
+    await page.keyboard.press('Control+k')
+    await search.fill('Tideline')
+    await search.press('Enter')
+    await dialog.waitFor({state:'hidden'})
+    assert.equal(new URL(page.url()).hash,'#explore')
+    assert.equal(await page.getByRole('searchbox',{name:en?'Search universities or programmes':'搜索大学或项目',exact:true}).inputValue(),'Tideline')
     assert.deepEqual(mutations(requests),[])
   },{language,intercept:async(route,url)=>{
     if(url.pathname!=='/api/writing')return false
@@ -286,15 +296,15 @@ for(const entry of ['explore','saved']) test(`directory-only ${entry} requires a
   }})
 })
 
-test('Wren Model settings opens Settings and focuses the model section without changing its conversation',options,async()=>{
+test('Wren Model settings opens Agent preferences and focuses the model section without changing its conversation',options,async()=>{
   const cloud=cloudFixture()
   await withReviewFixture(async(page,{requests})=>{
-    await wrenLauncher(page).click()
+    await page.locator('.assistant-launcher').click()
     const panel=page.locator('#agent-chat-panel')
     await panel.locator('summary').filter({hasText:'Synthetic model'}).click()
     await button(panel,'Model settings').click()
-    assert.equal(new URL(page.url()).hash,'#settings')
-    await page.getByRole('heading',{name:'Settings',exact:true}).waitFor()
+    assert.equal(new URL(page.url()).hash,'#settings/agent')
+    await page.getByRole('heading',{name:'Agent preferences',exact:true}).waitFor()
     await page.waitForFunction(()=>document.activeElement?.id==='settings-models')
     assert.equal(await page.getByRole('combobox',{name:'Default model for new conversations',exact:true}).inputValue(),cloud.chat.route)
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('jingdong-chat-id')),F.chatId)
@@ -314,7 +324,7 @@ for(const language of ['en','zh-CN'])for(const [name,progress] of [
   fixture.saved.get(F.degree.opportunity_id).note='Retain this committed course note'
   const en=language==='en'
   await withReviewFixture(async(page,{requests})=>{
-    await wrenLauncher(page,en).click()
+    await button(page,en?'Ask Wren':'问小渡').click()
     const panel=page.locator('#agent-chat-panel'),input=panel.locator('#assistant-input')
     const retained=panel.getByRole('region',{name:en?'Retained turn progress':'本轮已保留进度',exact:true})
     await retained.waitFor()
@@ -352,10 +362,10 @@ for(const language of ['en','zh-CN'])for(const [name,progress] of [
     for(const key of ['selected','selectedUniversityId','preparing'])assert.equal(view[key],null)
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('jingdong-chat-id')),F.chatId)
     assert.equal(cloud.chat.cloud_consent,true)
-    await wrenLauncher(page,en).click()
+    await button(page,en?'Ask Wren':'问小渡').click()
     assert.equal(await input.inputValue(),'Preserve the unsent follow-up draft')
     await button(panel,en?'Minimize Wren':'收起 小渡 助手').click()
-    await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Saved').click()
+    await button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Plan':'收藏').click()
     await page.getByRole('region',{name:en?'Saved courses':'收藏的项目',exact:true}).getByRole('heading',{name:F.degree.name,exact:true}).waitFor()
     assert.equal(fixture.saved.get(F.degree.opportunity_id).note,'Retain this committed course note')
     await page.reload({waitUntil:'networkidle'})
@@ -369,23 +379,21 @@ for(const language of ['en','zh-CN'])for(const width of [700,701,768,855,856])te
   const en=language==='en'
   await withReviewFixture(async(page,{requests})=>{
     const navigation=page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true})
-    for(const [rail,hash] of en?[
-      ['Home',''],['Explore','explore'],['Applications','applications/records'],['Write','writing'],['Guide','guide'],
+    for(const [rail,mobile,hash] of en?[
+      ['Today','Today',''],['Route','Route','applications/plan'],['Plan','Plan','saved'],['Write','Writing','writing'],['Money','Funding','explore'],['About you','About you','profile'],
     ]:[
-      ['首页',''],['探索','explore'],['申请','applications/records'],['写作','writing'],['指南','guide'],
+      ['首页','首页',''],['申请','申请','applications/plan'],['收藏','收藏','saved'],['写作','写作','writing'],['资助','资助','explore'],['我的资料','个人资料','profile'],
     ]) {
-      const target=button(navigation,rail)
-      assert.equal((await target.innerText()).trim(),rail)
+      const inMore=width===700&&(['writing','profile'].includes(hash)||rail===(en?'Money':'资助'))
+      if(inMore){const more=navigation.locator('summary').filter({hasText:en?'More':'更多'});await more.focus();await more.press('Enter')}
+      const target=button(navigation,inMore?mobile:rail)
+      assert.equal((await target.innerText()).trim(),inMore?mobile:rail)
       await target.focus();await target.press('Enter')
       assert.equal(new URL(page.url()).hash,hash?'#'+hash:'')
       if(hash==='writing')await page.getByRole('navigation',{name:'Writing sections',exact:true}).waitFor()
+      if(rail===(en?'Money':'资助'))assert.equal(await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Scholarships').getAttribute('aria-current'),'page')
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
     }
-    const account=page.locator('.workspace-menu'),summary=account.locator(':scope > summary')
-    await summary.focus();await summary.press('Enter')
-    await button(account,en?'My profile':'我的资料').focus()
-    await button(account,en?'My profile':'我的资料').press('Enter')
-    assert.equal(new URL(page.url()).hash,'#profile')
     assert.deepEqual(mutations(requests),[])
   },{language,width,intercept:async(route,url)=>{
     if(url.pathname!=='/api/writing')return false
@@ -415,7 +423,7 @@ for(const width of [390,1600]) test(`direct catalogue recovery respects dirty Wr
     await button(page.getByRole('navigation',{name:'Writing sections',exact:true}),'New draft').click()
     const title=page.getByRole('textbox',{name:'Draft title',exact:true})
     await title.fill('Retain this unsaved synthetic title')
-    await wrenLauncher(page).click()
+    await button(page,'Ask Wren').and(page.locator('[aria-controls="agent-chat-panel"]')).click()
     const panel=page.locator('#agent-chat-panel'),input=panel.locator('#assistant-input')
     await input.fill('Retain this conversation draft too')
     page.once('dialog',dialog=>dialog.dismiss())
@@ -429,7 +437,7 @@ for(const width of [390,1600]) test(`direct catalogue recovery respects dirty Wr
     await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
     assert.equal(await panel.getAttribute('aria-hidden'),'true')
     await page.waitForFunction(()=>document.activeElement?.getAttribute('type')==='search')
-    await wrenLauncher(page).click()
+    await button(page,'Ask Wren').and(page.locator('[aria-controls="agent-chat-panel"]')).click()
     assert.equal(await input.inputValue(),'Retain this conversation draft too')
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('jingdong-chat-id')),F.chatId)
     assert.equal(cloud.chat.cloud_consent,true)

@@ -38,15 +38,21 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
   const returnState=homeReturnState(journey.status,Boolean(selected),saved,universities)
   const ready=returnState.kind==='application'||returnState.kind==='saved'||returnState.kind==='fresh'
 
+  // Deadlines are plain calendar dates, so the whole comparison uses the browser's local
+  // calendar, the same one the greeting prints. Comparing UTC days mislabels or hides a
+  // deadline near the local midnight boundary.
+  const localDay=(date:Date)=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`
+  const day=localDay(today??new Date())
   // Only dates that still carry retained evidence reach this list; the helper drops the rest.
-  const day=today?today.toISOString().slice(0,10):new Date().toISOString().slice(0,10)
-  const deadlines=(saved.data??[]).flatMap(item=>{
+  const datedRows=(saved.data??[]).flatMap(item=>{
     const opportunity=savedOpportunity(item)
     const deadline=nextCatalogueDeadline(opportunity,day)
     if(!deadline?.date) return []
     return [{id:item.opportunity_id,date:deadline.date,name:opportunity.name,where:[opportunity.target.institution,opportunity.target.country].filter(Boolean).join(' · ')}]
-  }).filter(row=>row.date>=day).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3)
+  }).sort((a,b)=>a.date.localeCompare(b.date))
+  const deadlines=datedRows.filter(row=>row.date>=day).slice(0,3)
   const savedCount=saved.data?.length??null
+  const retainedSaved=saved.data!==null&&(saved.error||saved.loading)
   const daysUntil=(date:string)=>Math.round((Date.parse(`${date}T00:00:00Z`)-Date.parse(`${day}T00:00:00Z`))/86400000)
   const shortDate=(date:string)=>new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
   const relative=(date:string)=>{const days=daysUntil(date)
@@ -55,12 +61,14 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     if(days>1) return en?`in ${days} days`:`${days} 天后`
     return en?'passed':'已过期'}
 
-  const contextLine=journey.status!=='ready'?en?'Application progress is still loading.':'申请进度仍在读取。'
+  const contextLine=journey.status==='error'?(en?'Application progress could not be read.':'暂时无法读取申请进度。')
+    :journey.status==='loading'?(en?'Application progress is still loading.':'申请进度仍在读取。')
     :journey.applications.length?(en
-      ?[`${journey.ongoing.length} in preparation`,savedCount!==null?`${savedCount} saved`:null,deadlines[0]?`next deadline ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · ')
+      ?[`${journey.ongoing.length} in progress`,savedCount!==null?`${savedCount} saved`:null,deadlines[0]?`next deadline ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · ')
       :[`${journey.ongoing.length} 份申请进行中`,savedCount!==null?`已收藏 ${savedCount}`:null,deadlines[0]?`最近的截止 ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · '))
-    :savedCount?(en?`Nothing in preparation yet · ${savedCount} saved. Bookmarks are not applications.`:`暂无进行中的申请 · 已收藏 ${savedCount}。收藏不等于申请。`)
-    :(en?'Nothing saved or in preparation yet.':'暂无收藏，也没有进行中的申请。')
+    :savedCount===null?(en?'No applications yet. Saved options are still loading.':'暂无申请，收藏仍在读取。')
+    :savedCount===0?(en?'Nothing saved or in preparation yet.':'暂无收藏，也没有进行中的申请。')
+    :(en?`Nothing in preparation yet · ${savedCount} saved. Bookmarks are not applications.`:`暂无进行中的申请 · 已收藏 ${savedCount}。收藏不等于申请。`)
 
   function explore(){if(onNavigate('探索'))startUniversityBrowse()}
 
@@ -68,9 +76,11 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     :selected?(en?`next best step · ${stageName}`:`下一步 · ${stageNameZh}`)
     :(en?'start here':'从这里开始')
   const openItems=en?`${pending} recorded ${pending===1?'requirement is':'requirements are'} still open.`:`已记录的 ${pending} 项要求仍未完成。`
-  const focusTitle=!ready?(en?'Your next step is still being checked.':'正在核对你的下一步。')
+  const noRequirements=en?'This application has no recorded requirements yet.':'这份申请尚未记录具体要求。'
+  const focusTitle=journey.status==='error'?(en?'Your next step is unknown until progress can be read.':'读取到进度之前，下一步仍未知。')
+    :!ready?(en?'Your next step is still being checked.':'正在核对你的下一步。')
     :task?label(task.text)
-    :selected?(pending>0?openItems:(en?'Every recorded requirement for this application is complete.':'这份申请已记录的要求都已完成。'))
+    :selected?(requirements.length===0?noRequirements:pending>0?openItems:(en?'Every recorded requirement for this application is complete.':'这份申请已记录的要求都已完成。'))
     :returnState.kind==='saved'?(en?'Pick up where your shortlist left off.':'从候选清单继续。')
     :(en?'Find a programme you want to make room for.':'找到你愿意为之努力的项目。')
   const requirementSummary=requirements.length
@@ -109,13 +119,14 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
       </button>)}
     </section>
     {(deadlines.length>0||(savedCount??0)>0)&&<section className={styles.deadlines} aria-labelledby="home-deadlines-heading">
-      <div className={styles.sectionTitle}><h2 id="home-deadlines-heading">{en?'Next deadlines':'最近的截止时间'}</h2><span>{deadlines.length?en?`${deadlines.length} dated from retained sources`:`${deadlines.length} 项有来源记录`:en?'none dated yet':'暂无已核对的日期'}</span></div>
+      <div className={styles.sectionTitle}><h2 id="home-deadlines-heading">{en?'Next deadlines':'最近的截止时间'}</h2><span>{deadlines.length?(en?`${deadlines.length} dated from retained sources`:`${deadlines.length} 项有来源记录`):datedRows.length?(en?`${datedRows.length} dated, all passed`:`${datedRows.length} 项均已过期`):(en?'none dated yet':'暂无已核对的日期')}</span></div>
+      {retainedSaved&&<p role="status">{en?'Some saved options are refreshing; dates below reflect the last successful read.':'部分收藏正在更新，以下日期来自上次成功读取。'}</p>}
       {deadlines.length>0?<ol className={styles.deadlineList} role="list">{deadlines.map(row=><li key={row.id}>
         <span className={styles.deadlineDate}>{shortDate(row.date)}</span><i/>
         <span className={styles.deadlineBody}><b>{label(row.name)}</b><span>{label(row.where)}</span></span>
         <span className={styles.deadlineWhen}>{relative(row.date)}</span>
       </li>)}</ol>
-      :<p>{en?'Saved options do not have a dated deadline with retained evidence yet. Check the official page before you plan around a date.':'已收藏的选项还没有带来源证据的截止日期。安排时间前，请先核对官网。'}</p>}
+      :<p>{datedRows.length?(en?'Every recorded deadline for your saved options has passed. Check the official page for the next round.':'已收藏选项记录的截止日期都已过期，请到官网查看下一轮。'):(en?'Saved options do not have a dated deadline with retained evidence yet. Check the official page before you plan around a date.':'已收藏的选项还没有带来源证据的截止日期。安排时间前，请先核对官网。')}</p>}
       <p className={styles.deadlineNote}>{en?'Dates come only from retained official sources. Confirm the time zone on the official page before you rely on one.':'日期仅来自已保留的官方来源。依赖某一天前，请到官网核对时区。'}</p>
     </section>}
     <WorkspaceRoute compact application={selected} onNavigate={onNavigate} onOpenApplication={onOpenApplication}/>

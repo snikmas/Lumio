@@ -17,7 +17,7 @@
 .marginNote img{width:32px;height:32px;border:2px solid #FFF6E2;border-radius:50%;flex:none}
 .home .marginNote p{font:italic 14px/1.65 var(--display-font);color:#6E5228;margin:0}
 .home .spotMeta{font-size:11.5px;color:#795B31;margin:20px 0 0}
-.home .context{font-size:13px;line-height:1.7;color:var(--ink2);max-width:62ch;margin:0}
+.home .greeting>.context{font-size:13px;line-height:1.7;color:var(--ink2);max-width:62ch;margin:0}
 .deadlines{margin-top:26px;padding:18px 20px 16px;border-radius:22px;background:#FFFDF79e;box-shadow:inset 0 0 0 1px #46301a12}
 .deadlineList{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
 .deadlineList li{display:grid;grid-template-columns:84px 10px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed #46301a29}

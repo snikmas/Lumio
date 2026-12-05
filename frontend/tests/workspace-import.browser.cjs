@@ -40,13 +40,13 @@ const noOverflow = async page=>assert.equal(await page.evaluate(()=>document.doc
 test('fresh English and retained Chinese hydrate without losing locale or selected application context',options,async()=>{
   for(const language of [undefined,'zh-CN'])await surface(async page=>{
     assert.equal(await page.locator('html').getAttribute('lang'),language??'en')
-    await page.getByRole('heading',{name:language?'查看这份申请的当前进展。':'Check where this application stands.',exact:true}).waitFor()
+    await page.getByRole('heading',{name:language?'这份申请尚未记录具体要求。':'This application has no recorded requirements yet.',exact:true}).waitFor()
     await page.reload({waitUntil:'networkidle'})
     assert.equal(await page.locator('html').getAttribute('lang'),language??'en')
     if(!language){
       await page.locator('.topbar').getByRole('button',{name:'Display language',exact:true}).click()
       await page.getByRole('menuitemradio',{name:'中文',exact:true}).click()
-      await page.getByRole('heading',{name:'查看这份申请的当前进展。',exact:true}).waitFor()
+      await page.getByRole('heading',{name:'这份申请尚未记录具体要求。',exact:true}).waitFor()
       await page.reload({waitUntil:'networkidle'})
       assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN')
     }

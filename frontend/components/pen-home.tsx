@@ -52,6 +52,9 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
   }).sort((a,b)=>a.date.localeCompare(b.date))
   const deadlines=datedRows.filter(row=>row.date>=day).slice(0,3)
   const savedCount=saved.data?.length??null
+  const universityCount=universities.data?.length??null
+  // Saved universities are bookmarks too; the header must not call a university save "nothing".
+  const savedTotal=savedCount===null||universityCount===null?null:savedCount+universityCount
   const retainedSaved=saved.data!==null&&(saved.error||saved.loading)
   const daysUntil=(date:string)=>Math.round((Date.parse(`${date}T00:00:00Z`)-Date.parse(`${day}T00:00:00Z`))/86400000)
   const shortDate=(date:string)=>new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
@@ -64,11 +67,11 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
   const contextLine=journey.status==='error'?(en?'Application progress could not be read.':'暂时无法读取申请进度。')
     :journey.status==='loading'?(en?'Application progress is still loading.':'申请进度仍在读取。')
     :journey.applications.length?(en
-      ?[`${journey.ongoing.length} in progress`,savedCount!==null?`${savedCount} saved`:null,deadlines[0]?`next deadline ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · ')
-      :[`${journey.ongoing.length} 份申请进行中`,savedCount!==null?`已收藏 ${savedCount}`:null,deadlines[0]?`最近的截止 ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · '))
-    :savedCount===null?(en?'No applications yet. Saved options are still loading.':'暂无申请，收藏仍在读取。')
-    :savedCount===0?(en?'Nothing saved or in preparation yet.':'暂无收藏，也没有进行中的申请。')
-    :(en?`Nothing in preparation yet · ${savedCount} saved. Bookmarks are not applications.`:`暂无进行中的申请 · 已收藏 ${savedCount}。收藏不等于申请。`)
+      ?[`${journey.ongoing.length} in progress`,savedTotal!==null?`${savedTotal} saved`:null,deadlines[0]?`next deadline ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · ')
+      :[`${journey.ongoing.length} 份申请进行中`,savedTotal!==null?`已收藏 ${savedTotal}`:null,deadlines[0]?`最近的截止 ${shortDate(deadlines[0].date)}`:null].filter(Boolean).join(' · '))
+    :savedTotal===null?(saved.error&&!saved.loading?(en?'No applications yet. Saved options could not be read.':'暂无申请，收藏暂时无法读取。'):(en?'No applications yet. Saved options are still loading.':'暂无申请，收藏仍在读取。'))
+    :savedTotal===0?(en?'Nothing saved or in preparation yet.':'暂无收藏，也没有进行中的申请。')
+    :(en?`Nothing in preparation yet · ${savedTotal} saved. Bookmarks are not applications.`:`暂无进行中的申请 · 已收藏 ${savedTotal}。收藏不等于申请。`)
 
   function explore(){if(onNavigate('探索'))startUniversityBrowse()}
 
@@ -118,9 +121,9 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
         <span><b>{label(a.target.institution)}</b><span>{applicationLabel({...a.target,institution:null},a.application_kind,a.scholarship_name)}</span>{a.tasks[0]&&<small>{label(a.tasks[0].text)}</small>}</span><ArrowRight size={15}/>
       </button>)}
     </section>
-    {(deadlines.length>0||(savedCount??0)>0)&&<section className={styles.deadlines} aria-labelledby="home-deadlines-heading">
+    {(deadlines.length>0||(savedTotal??0)>0)&&<section className={styles.deadlines} aria-labelledby="home-deadlines-heading">
       <div className={styles.sectionTitle}><h2 id="home-deadlines-heading">{en?'Next deadlines':'最近的截止时间'}</h2><span>{deadlines.length?(en?`${deadlines.length} dated from retained sources`:`${deadlines.length} 项有来源记录`):datedRows.length?(en?`${datedRows.length} dated, all passed`:`${datedRows.length} 项均已过期`):(en?'none dated yet':'暂无已核对的日期')}</span></div>
-      {retainedSaved&&<p role="status">{en?'Some saved options are refreshing; dates below reflect the last successful read.':'部分收藏正在更新，以下日期来自上次成功读取。'}</p>}
+      {retainedSaved&&deadlines.length>0&&<p className={styles.deadlineNote}>{en?'These dates come from the last successful read; some saved options may be out of date.':'这些日期来自上次成功读取，部分收藏可能已更新。'}</p>}
       {deadlines.length>0?<ol className={styles.deadlineList} role="list">{deadlines.map(row=><li key={row.id}>
         <span className={styles.deadlineDate}>{shortDate(row.date)}</span><i/>
         <span className={styles.deadlineBody}><b>{label(row.name)}</b><span>{label(row.where)}</span></span>

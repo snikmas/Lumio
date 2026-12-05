@@ -67,7 +67,7 @@ test('failed progress read is unknown rather than empty and explicit retry resto
   await withReviewFixture(async (page,{requests}) => {
     const alert = page.getByRole('alert').filter({hasText:'Could not load your application progress.'})
     await alert.waitFor()
-    await page.getByRole('heading',{name:'Your next step is still being checked.',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Your next step is unknown until progress can be read.',exact:true}).waitFor()
     assert.equal(await button(page,'Explore universities').count(),0)
     assert.equal(await page.getByText('No applications yet.',{exact:true}).count(),0)
     fixture.failing.delete('/home/journey')
@@ -95,7 +95,7 @@ test('fresh Today discovery opens the destination map without creating an applic
 test('a newly due follow-up appears on open Today without an application revision change',options,async()=>{
   const [north]=applications(),fixture=F.workspaceFixture({applications:[north]})
   await withReviewFixture(async(page,{requests})=>{
-    await page.getByRole('heading',{name:'Check where this application stands.',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'This application has no recorded requirements yet.',exact:true}).waitFor()
     await page.clock.install()
     north.journey.tasks=[{kind:'follow_up',requirement_id:null,text:'Follow up with the institution'}]
     north.journey.follow_up_at='2026-12-02'

@@ -33,7 +33,7 @@ async function surface(run, intercept = () => false, {storageUnavailable=false} 
     page.setDefaultTimeout(10000)
     page.on('pageerror',error => errors.push(error.message))
     await page.goto(origin,{waitUntil:'networkidle'})
-    await page.getByRole('heading',{name:'Your next chapter starts here',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Where your applications stand',exact:true}).waitFor()
     await run(page)
     assert.deepEqual(errors,[])
     assert.deepEqual(fixture.unexpected,[])

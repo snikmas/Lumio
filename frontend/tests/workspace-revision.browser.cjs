@@ -46,7 +46,7 @@ async function visit(run,{empty=false}={}) {
     const page=await context.newPage();page.setDefaultTimeout(12000)
     const errors=[];page.on('pageerror',e=>errors.push(e.message))
     await page.goto(origin,{waitUntil:'domcontentloaded'})
-    await page.getByRole('heading',{name:'Your next chapter starts here',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Where your applications stand',exact:true}).waitFor()
     await run(page,fixture)
     assert.deepEqual(fixture.unexpected,[]);assert.deepEqual(errors,[])
   } finally {await browser.close()}
@@ -60,7 +60,7 @@ test('Today keeps the selected application and outstanding task across both size
   const east=applications()[1].application.application_id
   await selected.selectOption(east)
   await page.getByRole('heading',{name:'Transcript',exact:true}).waitFor()
-  await page.getByText('2 of 3 recorded requirements complete',{exact:true}).waitFor()
+  await page.getByText('Stage 2 of 5 · 2 of 3 requirements complete',{exact:true}).waitFor()
   await snap(page,'home-current-task-desktop')
   await page.setViewportSize({width:1280,height:1000})
   await page.locator('.assistant-launcher').click()

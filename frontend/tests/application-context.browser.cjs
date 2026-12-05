@@ -169,7 +169,7 @@ test(`delayed ${hold} cannot revive after ${transition} with ${existing?'chat A'
     await choice.waitFor()
   }else{
     await page.locator('.side-nav').getByRole('button',{name:'Today',exact:true}).click()
-    await page.getByRole('heading',{name:'Your next chapter starts here',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Where your applications stand',exact:true}).waitFor()
     if(transition==='leave-return'){
       await page.locator('main').getByRole('button',{name:/MSc Materials Design/}).click()
       await page.waitForURL(`**/#applications/records/${B}`)

@@ -23,7 +23,7 @@ test('pen shell keeps the desktop columns, funding destination and mobile More n
     const page=await context.newPage()
     page.on('pageerror',error=>errors.push(error.message))
     await page.goto(origin,{waitUntil:'networkidle'})
-    await page.getByRole('heading',{name:'Your next chapter starts here'}).waitFor({timeout:10000}).catch(async error=>{throw new Error(error.message+'\n'+(await page.locator('body').innerText()).slice(0,4000))})
+    await page.getByRole('heading',{name:'Where your applications stand'}).waitFor({timeout:10000}).catch(async error=>{throw new Error(error.message+'\n'+(await page.locator('body').innerText()).slice(0,4000))})
     const rail=await page.locator('.sidebar').boundingBox()
     const main=await page.locator('.main-area').boundingBox()
     assert.equal(rail.width,92)

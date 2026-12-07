@@ -1,0 +1,946 @@
+{
+  "schema_version": 1,
+  "key": "cn-wuhan-technology",
+  "sources": [
+    {
+      "key": "gap-c3d720a70679df3d61f261aa",
+      "label": "武汉理工大学2026年香港中学文凭招生专业目录",
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Actual attachment linked by https://zs.whut.edu.cn/zc/tslx/gatzs/202512/t20251203_1360003.shtml (2026HKDSE admissions guide, section六 explicitly undergraduate/bachelor). Route is Hong Kong Diploma of Secondary Education, not a general foreign/international applicant list. The guide states50total places and normally no more than5per major/group, subject to adjustment. Concrete included majors are separated from admission-group labels. Group-level mixed teaching languages are not assigned individually. Colour-vision restrictions remain dated notes; other applicant routes and degree levels are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "gap-126877eedd49ae276f9492c7",
+      "label": "武汉理工大学2026年招收香港中学文凭考试学生招生简章",
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/t20251203_1360003.shtml",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "audience": "general",
+      "scope": "Context page for gap-c3d720a70679df3d61f261aa: establishes the attachment/linking, programme-title or admissions-route context; names remain attributed to the primary listing source. No additional programme rows asserted from this supporting page."
+    }
+  ],
+  "programmes": [
+    {
+      "name": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "材料成型及控制工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 材料类."
+    },
+    {
+      "name": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "材料科学与工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 材料类."
+    },
+    {
+      "name": "无机非金属材料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "无机非金属材料工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 材料类."
+    },
+    {
+      "name": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "高分子材料与工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 材料类."
+    },
+    {
+      "name": "复合材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "复合材料与工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 材料类."
+    },
+    {
+      "name": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "新能源材料与器件",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 材料类."
+    },
+    {
+      "name": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "微电子科学与工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 微电子科学与工程."
+    },
+    {
+      "name": "交通运输",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "交通运输",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 交通运输类."
+    },
+    {
+      "name": "交通工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "交通工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 交通运输类."
+    },
+    {
+      "name": "交通设备与控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "交通设备与控制工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 交通运输类."
+    },
+    {
+      "name": "道路桥梁与渡河工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "道路桥梁与渡河工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 道路桥梁与渡河工程."
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "机械设计制造及其自动化",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械设计制造及其自动化."
+    },
+    {
+      "name": "物流工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "物流工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 物流工程."
+    },
+    {
+      "name": "船舶与海洋工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "船舶与海洋工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 船舶与海洋工程."
+    },
+    {
+      "name": "能源与动力工程（新能源动力）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "能源与动力工程（新能源动力）",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 能源与动力工程（新能源动力）."
+    },
+    {
+      "name": "车辆工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "车辆工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（车辆）."
+    },
+    {
+      "name": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "能源与动力工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（车辆）."
+    },
+    {
+      "name": "汽车服务工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "汽车服务工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（车辆）."
+    },
+    {
+      "name": "储能科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "储能科学与工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（车辆）."
+    },
+    {
+      "name": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "智能制造工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（智能制造）."
+    },
+    {
+      "name": "工业工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "工业工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（智能制造）."
+    },
+    {
+      "name": "机械工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "机械工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（智能制造）."
+    },
+    {
+      "name": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "测控技术与仪器",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 机械类（智能制造）."
+    },
+    {
+      "name": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "土木工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 土木类."
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "建筑环境与能源应用工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 土木类."
+    },
+    {
+      "name": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "给排水科学与工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 土木类."
+    },
+    {
+      "name": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "工程管理",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 土木类."
+    },
+    {
+      "name": "建筑学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "建筑学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 建筑学. Dated source condition: 学制5年."
+    },
+    {
+      "name": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "环境工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 环境科学与工程类."
+    },
+    {
+      "name": "矿物加工工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "矿物加工工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 环境科学与工程类."
+    },
+    {
+      "name": "采矿工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "采矿工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 环境科学与工程类."
+    },
+    {
+      "name": "地理信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "地理信息科学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 地理信息科学."
+    },
+    {
+      "name": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "电子信息工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类."
+    },
+    {
+      "name": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "电子科学与技术",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类."
+    },
+    {
+      "name": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "通信工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类."
+    },
+    {
+      "name": "智能科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "智能科学与技术",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类."
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "集成电路设计与集成系统",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类."
+    },
+    {
+      "name": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "人工智能",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 人工智能."
+    },
+    {
+      "name": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "计算机科学与技术",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 计算机类."
+    },
+    {
+      "name": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "软件工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 计算机类."
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "数据科学与大数据技术",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 计算机类."
+    },
+    {
+      "name": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "电气工程及其自动化",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 自动化类."
+    },
+    {
+      "name": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "自动化",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 自动化类."
+    },
+    {
+      "name": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "机器人工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 自动化类."
+    },
+    {
+      "name": "海事管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "海事管理",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 海事管理."
+    },
+    {
+      "name": "导航工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "导航工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 导航工程."
+    },
+    {
+      "name": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "信息与计算科学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 数学类."
+    },
+    {
+      "name": "统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "统计学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 数学类."
+    },
+    {
+      "name": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "光电信息科学与工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类（含交叉力学）."
+    },
+    {
+      "name": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "电子信息科学与技术",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类（含交叉力学）."
+    },
+    {
+      "name": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "工程力学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 电子信息类（含交叉力学）."
+    },
+    {
+      "name": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "生物技术",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 化工与制药类（含生物方向）. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "应用化学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 化工与制药类（含生物方向）. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "化学工程与工艺",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 化工与制药类（含生物方向）. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "制药工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 化工与制药类（含生物方向）. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "人力资源管理",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 工商管理类. Dated source condition: 单色识别异常学生限报."
+    },
+    {
+      "name": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "工商管理",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 工商管理类. Dated source condition: 单色识别异常学生限报."
+    },
+    {
+      "name": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "会计学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 工商管理类. Dated source condition: 单色识别异常学生限报."
+    },
+    {
+      "name": "创业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "创业管理",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 工商管理类. Dated source condition: 单色识别异常学生限报."
+    },
+    {
+      "name": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "信息管理与信息系统",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 信息管理与信息系统."
+    },
+    {
+      "name": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "经济学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 经济学类."
+    },
+    {
+      "name": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "金融学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 经济学类."
+    },
+    {
+      "name": "数字经济",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "数字经济",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 数字经济."
+    },
+    {
+      "name": "产品设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "产品设计",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 设计学类. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "环境设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "环境设计",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 设计学类. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "视觉传达设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "视觉传达设计",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 设计学类. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "动画",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "动画",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 动画. Dated source condition: 色盲色弱和单色识别异常学生限报."
+    },
+    {
+      "name": "工业设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "工业设计",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 工业设计."
+    },
+    {
+      "name": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "英语",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 外国语言文学类. Source gives 汉/英/法 for the whole foreign-language group; individual instruction language not inferred."
+    },
+    {
+      "name": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "法语",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 外国语言文学类. Source gives 汉/英/法 for the whole foreign-language group; individual instruction language not inferred."
+    },
+    {
+      "name": "思想政治教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "思想政治教育",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 思想政治教育."
+    },
+    {
+      "name": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "法学",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 法学类."
+    },
+    {
+      "name": "社会工作",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "社会工作",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 法学类."
+    },
+    {
+      "name": "网络与新媒体",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "网络与新媒体",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 网络与新媒体."
+    },
+    {
+      "name": "安全工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "安全工程",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 管理科学与工程类（大数据与智慧安全应急）. Dated source condition: 单色识别异常学生限报."
+    },
+    {
+      "name": "应急管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "应急管理",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 管理科学与工程类（大数据与智慧安全应急）. Dated source condition: 单色识别异常学生限报."
+    },
+    {
+      "name": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://zs.whut.edu.cn/zc/tslx/gatzs/202512/P020251203647256518219.pdf",
+      "source_key": "gap-c3d720a70679df3d61f261aa",
+      "name_zh": "大数据管理与应用",
+      "admissions_note": "2026 HKDSE applicant route only; listing does not establish general international eligibility or a currently open intake. Admission group: 管理科学与工程类（大数据与智慧安全应急）. Dated source condition: 单色识别异常学生限报."
+    }
+  ]
+}

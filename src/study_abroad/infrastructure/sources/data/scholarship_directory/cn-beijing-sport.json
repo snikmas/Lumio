@@ -1,0 +1,53 @@
+{
+  "university_id": "cn-beijing-sport",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "source_url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual four-row funding table in2027internationaladmissionbrochure,notasportsachievementexample.",
+      "call_status": "2027_brochure_funding_table",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国际中文教师奖学金",
+      "url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "source_url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual four-row funding table in2027internationaladmissionbrochure,notasportsachievementexample.",
+      "call_status": "2027_brochure_funding_table",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "北京来华留学生政府奖学金",
+      "url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "source_url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual four-row funding table in2027internationaladmissionbrochure,notasportsachievementexample.",
+      "call_status": "2027_brochure_funding_table",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "北京体育大学“一带一路”体育人才奖学金",
+      "url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "source_url": "https://zs.bsu.edu.cn/lxszsw/lxstzgg/b90b75d35038477d9e95d4f0581f4b11.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual four-row funding table in2027internationaladmissionbrochure,notasportsachievementexample.",
+      "call_status": "2027_brochure_funding_table",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

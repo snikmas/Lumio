@@ -10,6 +10,41 @@
       "url": "https://www.cambridgetrust.org/find-a-scholarship/",
       "coverage": "complete",
       "note": "All 61 Cambridge Trust scholarship listings across seven pages for 2027/28. The University of Cambridge Undergraduate Study website links this Trust for undergraduate, master’s and doctoral funding. Identical names already listed in the postgraduate finder appear once."
+    },
+    {
+      "url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about-wolfson/music/music-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.cambridgestudents.cam.ac.uk/fees-and-funding/cambridge-bursary-scheme/how-to-apply",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/current-students/financial/sports-awards",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-scholarships-and-prizes",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -1967,6 +2002,156 @@
       "title": "Yang Won Sun Foundation Postgraduate Studentship",
       "url": "https://www.student-funding.cam.ac.uk/fund/yang-won-sun-foundation-postgraduate-studentship-2026",
       "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "John Butterfield Harvard Award",
+      "url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "source_url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND award for current Downing undergraduate/postgraduate members taking an in-person academic course at Harvard, not incoming Cambridge funding.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": true,
+      "destination_country": "United States"
+    },
+    {
+      "title": "John Eliot Harvard-Cambridge Scholarship (for a Masters course )",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "INCOMING Cambridge master award restricted to graduating Harvard College seniors; NOT outbound Cambridge-to-Harvard.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Brian Moore Accompanist Scholarship",
+      "url": "https://www.wolfson.cam.ac.uk/college-life/music-scholarships",
+      "source_url": "https://www.wolfson.cam.ac.uk/about-wolfson/music/music-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Ian Cross Graduate Instrumental Scholarship",
+      "url": "https://www.wolfson.cam.ac.uk/college-life/music-scholarships",
+      "source_url": "https://www.wolfson.cam.ac.uk/about-wolfson/music/music-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Cambridge Bursary Scheme",
+      "url": "https://www.cambridgestudents.cam.ac.uk/fees-and-funding/cambridge-bursary-scheme",
+      "source_url": "https://www.cambridgestudents.cam.ac.uk/fees-and-funding/cambridge-bursary-scheme/how-to-apply",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Wolfson College Sports Awards",
+      "url": "https://www.wolfson.cam.ac.uk/current-students/sports-awards",
+      "source_url": "https://www.wolfson.cam.ac.uk/current-students/financial/sports-awards",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Angharad Dodds John Bursary in Mental Health and Neuropsychiatry",
+      "url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "source_url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Downing Enterprise Grants",
+      "url": "https://www.dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-scholarships-and-prizes",
+      "source_url": "https://www.dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-scholarships-and-prizes",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Nick Mills Scholarship in Conservation Leadership (for a Masters course)",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "John Killen Scholarship (for a Masters course )",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Brian and Janis Buckley Scholarship (for a Masters course )",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Hadfield Postgraduate Choral Scholarships",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Yu-Ting Kuo Undergraduate Bursaries",
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "source_url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Jack Merritt Scholarship",
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "source_url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Hughes Hall CJBS Scholarship for MSt in Social Innovation",
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "source_url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

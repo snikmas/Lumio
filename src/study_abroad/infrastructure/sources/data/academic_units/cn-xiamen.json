@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "key": "cn-xiamen",
+  "sources": [
+    {
+      "key": "directory-c1008fd9a85e",
+      "label": "English-Medium Master's-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 15 accepted listings. Original source title: English-Medium Master's-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-74f5c9a7aa22",
+      "label": "English-Medium Bachelor's-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 4 accepted listings. Original source title: English-Medium Bachelor's-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-ca66cb5c0041",
+      "label": "Chinese-Medium Doctoral-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 166 accepted listings. Original source title: Chinese-Medium Doctoral-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/ Chinese _Medium_Doctoral.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Medicine",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74f5c9a7aa22"
+    },
+    {
+      "name": "Institute of Creativity and Innovation",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74f5c9a7aa22"
+    },
+    {
+      "name": "School of Law",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Management",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "College of Chemistry and Chemical Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Informatics",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Institute of Education",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "College of Foreign Languages and Cultures",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Department of Chinese Language and Literature",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "College of Materials",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Film",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Electronic Science and Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Public Affairs",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Public Health",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Public Policy",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "College of Ocean and Earth Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Aerospace Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "College of the Environment and Ecology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Integrated Circuits",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Architecture and Civil Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of History and Cultural Heritage",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Marxism",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Research School for Southeast Asian Studies",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "College of Energy",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Institute of Artificial Intelligence",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Institute of Flexible Electronics (IFE, Future Technologies)",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Sociology and Anthropology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Life Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Mathematical Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "College of Physical Science and Technology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Journalism and Communication",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Pharmaceutical Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Department of Philosophy",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Intellectual Property Research Institute",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology)",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "The Wang Yanan Institute for Studies in Economics",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "School of Economics",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Institute for Financial and Accounting Studies",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Coastal and Ocean Management Institute",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-c1008fd9a85e"
+    }
+  ]
+}

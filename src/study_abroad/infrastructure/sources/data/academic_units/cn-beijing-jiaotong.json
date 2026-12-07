@@ -1,0 +1,100 @@
+{
+  "sources": [
+    {
+      "key": "gap-reader-bjtu",
+      "label": "Beijing Jiaotong University—Undergraduate Programs (official English table)",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Actual institution-specific undergraduate programme table retrieved through the read tool's headless-browser reader after certificate-verified direct HTTP failed. Direct TLS verification was never disabled. This is an undated English directory referencing the2012national catalogue for classification; it is not the national catalogue itself. All51named BJTU programme/school associations are transcribed. English page language is not teaching-language evidence. No current intake, international eligibility or current accreditation is inferred. HTTP detail/school links are not promoted to unverified HTTPS targets; rows use the successfully read HTTPS directory URL. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Electronic and Information Engineering",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Mechanical, Electronic and Control Engineering",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Civil Engineering",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Traffic and Transportation",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Science",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Computer and Information Technology",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Electrical Engineering",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Software Engineering",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Architecture and Design",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Economics and Management",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "School of Languages &Communication Studies",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    },
+    {
+      "name": "Law School",
+      "kind": "school",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-beijing-jiaotong"
+}

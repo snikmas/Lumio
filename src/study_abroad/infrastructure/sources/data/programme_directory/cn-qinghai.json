@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "key": "cn-qinghai",
+  "sources": [
+    {
+      "key": "gap-8e28c7f2edcf532e5766ed4a",
+      "label": "青海大学本科招生网—医学院专业介绍链接",
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Twelve actual medical-programme link labels on the official admissions faculty page. The accompanying institutional text calls these 本专科 programmes collectively; individual degree levels therefore remain null. The page is undated, includes historical institutional statistics, and is not treated as a current intake list or international eligibility evidence. Other faculties and blocked university-wide major tables remain gaps.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "临床医学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "临床医学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "预防医学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "预防医学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "麻醉学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "麻醉学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "医学影像学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "医学影像学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "口腔医学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "口腔医学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "医学检验技术",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "医学检验技术",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "中医学（中医学类）",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "中医学（中医学类）",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "针灸推拿学（中医学类）",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "针灸推拿学（中医学类）",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "药学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "药学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "中药学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "中药学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "康复治疗学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "康复治疗学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    },
+    {
+      "name": "护理学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "name_zh": "护理学",
+      "admissions_note": "Undated faculty programme listing; source groups 本专科 together, so individual degree level and current intake are not inferred."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "university_id": "cn-air-force-medical",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.fmmu.edu.cn/tongzhi/info/1056/43177.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.fmmu.edu.cn/tongzhi/info/1056/44329.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.fmmu.edu.cn/yjsy/info/1040/1106.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家奖学金",
+      "url": "https://www.fmmu.edu.cn/tongzhi/info/1056/43177.htm",
+      "source_url": "https://www.fmmu.edu.cn/tongzhi/info/1056/43177.htm",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 master admissions brochure: registered Ministry-of-Education-plan postgraduate students; PRC citizenship is an explicit admission requirement. Not international-student funding; military-plan benefits are distinct.",
+      "call_status": "2027_admission_brochure_not_individual_award_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "学业奖学金",
+      "url": "https://www.fmmu.edu.cn/tongzhi/info/1056/43177.htm",
+      "source_url": "https://www.fmmu.edu.cn/tongzhi/info/1056/43177.htm",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 master admissions brochure: registered Ministry-of-Education-plan postgraduate students; PRC citizenship is an explicit admission requirement. Not international-student funding; military-plan benefits are distinct.",
+      "call_status": "2027_admission_brochure_not_individual_award_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "新生奖学金",
+      "url": "https://www.fmmu.edu.cn/tongzhi/info/1056/43177.htm",
+      "source_url": "https://www.fmmu.edu.cn/tongzhi/info/1056/43177.htm",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 master admissions brochure: registered Ministry-of-Education-plan postgraduate students; PRC citizenship is an explicit admission requirement. Not international-student funding; military-plan benefits are distinct.",
+      "call_status": "2027_admission_brochure_not_individual_award_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

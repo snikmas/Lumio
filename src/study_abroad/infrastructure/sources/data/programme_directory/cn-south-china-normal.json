@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "key": "cn-south-china-normal",
+  "sources": [
+    {
+      "key": "directory-11f397798a40",
+      "label": "华南师范大学2025本科专业设置、新增专业、停招专业一览表",
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 30 accepted listings. Original source title: 华南师范大学2025本科专业设置、新增专业、停招专业一览表. Table/section headings: 2025年招生情况：停招、未招行. Source link labels: 2025年官方本科专业状态表（原始状态单独保留）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Only the 30 explicitly 停招/未招 rows from this dated status table are represented here. Other active rows and the separate 2026 campus/teacher-training/double-degree catalogue are not represented by this status-only extraction. College-specific status is preserved without a current-admission inference.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "小学教育",
+      "name_zh": "小学教育",
+      "level": "bachelor",
+      "unit": "教育科学学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "特殊教育",
+      "name_zh": "特殊教育",
+      "level": "bachelor",
+      "unit": "教育科学学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "bachelor",
+      "unit": "外国语言文化学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "金融数学",
+      "name_zh": "金融数学",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "会展经济与管理",
+      "name_zh": "会展经济与管理",
+      "level": "bachelor",
+      "unit": "旅游管理学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "酒店管理",
+      "name_zh": "酒店管理",
+      "level": "bachelor",
+      "unit": "旅游管理学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "管理科学",
+      "name_zh": "管理科学",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "编辑出版学",
+      "name_zh": "编辑出版学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "信息工程",
+      "name_zh": "信息工程",
+      "level": "bachelor",
+      "unit": "光电科学与工程学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": "国际商学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "文化产业管理",
+      "name_zh": "文化产业管理",
+      "level": "bachelor",
+      "unit": "国际商学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": "国际商学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": "国际商学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "电子科学与工程学院（微电子学院）",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": "电子科学与工程学院（微电子学院）",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "数据科学与工程学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "密码科学与技术",
+      "name_zh": "密码科学与技术",
+      "level": "bachelor",
+      "unit": "数据科学与工程学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": "材料与新能源学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "功能材料",
+      "name_zh": "功能材料",
+      "level": "bachelor",
+      "unit": "材料与新能源学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "科学教育",
+      "name_zh": "科学教育",
+      "level": "bachelor",
+      "unit": "材料与新能源学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“停招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "创意设计学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "工艺美术",
+      "name_zh": "工艺美术",
+      "level": "bachelor",
+      "unit": "创意设计学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    },
+    {
+      "name": "跨境电子商务",
+      "name_zh": "跨境电子商务",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://statics.scnu.edu.cn/pics/xxgk/2025/1027/1761552190573638.pdf",
+      "admissions_note": "2025年度本科专业表：本院系该专业标为“未招”。不推断2026或以后年度状态，也不将该状态推广至同名专业的其他院系。",
+      "source_key": "directory-11f397798a40"
+    }
+  ]
+}

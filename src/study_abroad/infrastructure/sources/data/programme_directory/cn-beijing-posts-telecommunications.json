@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-posts-telecommunications",
+  "sources": [
+    {
+      "key": "directory-ba33d24348dc",
+      "label": "北京邮电大学本科专业设置一览表 — 北京邮电大学本科专业设置一览表 序号 专业名称 专业代码 授予学位 1 通信工程 080703 工学学士 — 北京邮电大学本科专业设置一览表",
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 54 accepted listings. Original source title: 北京邮电大学本科专业设置一览表 — 北京邮电大学本科专业设置一览表 序号 专业名称 专业代码 授予学位 1 通信工程 080703 工学学士 — 北京邮电大学本科专业设置一览表. Table/section headings: 北京邮电大学本科专业设置一览表 — 北京邮电大学本科专业设置一览表 序号 专业名称 专业代码 授予学位 1 通信工程 080703 工学学士 — 北京邮电大学本科专业设置一览表. Source link labels: 北京邮电大学本科专业设置一览表. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "空间信息与数字技术",
+      "name_zh": "空间信息与数字技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "电磁场与无线技术",
+      "name_zh": "电磁场与无线技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "信息工程",
+      "name_zh": "信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "数字媒体技术",
+      "name_zh": "数字媒体技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "智能交互设计",
+      "name_zh": "智能交互设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "邮政工程",
+      "name_zh": "邮政工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "邮政管理",
+      "name_zh": "邮政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "物流工程",
+      "name_zh": "物流工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "密码科学与技术",
+      "name_zh": "密码科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "大数据应用与管理",
+      "name_zh": "大数据应用与管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "金融科技",
+      "name_zh": "金融科技",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "电信工程及管理",
+      "name_zh": "电信工程及管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "电子商务及法律",
+      "name_zh": "电子商务及法律",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    },
+    {
+      "name": "低空技术与工程",
+      "name_zh": "低空技术与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.bupt.edu.cn/__local/9/BE/41/4DA1DF69DB82235519443455A01_DDFE13D0_67B91.pdf",
+      "source_key": "directory-ba33d24348dc"
+    }
+  ]
+}

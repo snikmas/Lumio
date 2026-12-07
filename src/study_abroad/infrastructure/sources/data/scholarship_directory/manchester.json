@@ -65,6 +65,16 @@
       "url": "https://www.manchester.ac.uk/study/postgraduate-research/funding/opportunities/results/",
       "coverage": "partial",
       "note": "Full 15-result central PGR table reviewed. Generic faculty categories, organisations and historical project ads omitted; current CSC/PDS alternatives collected from 2027 faculty indexes. Indonesia BUDI remains explicitly listed; no current-entry availability inferred. The table also retains historical 2022/23 EPSRC AMBS advertisement not counted as a fresh current scheme."
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/undergraduate/humanities-campaigns/scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.humanities.manchester.ac.uk/education/study/pgce/bursaries-and-scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -551,6 +561,26 @@
       "url": "https://www.manchester.ac.uk/study/funding/?award=work-experience-bursary",
       "source_url": "https://www.manchester.ac.uk/study/funding/?page=4",
       "closes_on": "2027-06-30"
+    },
+    {
+      "title": "Humanities International Undergraduate Scholarships",
+      "url": "https://www.manchester.ac.uk/study/undergraduate/humanities-campaigns/scholarships/",
+      "source_url": "https://www.manchester.ac.uk/study/undergraduate/humanities-campaigns/scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical September2025 undergraduate family; country-labelled sections are benefit variants, not four independent scholarship families.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Faculty of Humanities Alumni Award",
+      "url": "https://www.humanities.manchester.ac.uk/education/study/pgce/bursaries-and-scholarships/",
+      "source_url": "https://www.humanities.manchester.ac.uk/education/study/pgce/bursaries-and-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

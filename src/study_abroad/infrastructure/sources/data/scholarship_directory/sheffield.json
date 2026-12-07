@@ -30,6 +30,21 @@
       "url": "https://sheffield.ac.uk/postgraduate/phd/scholarships/ukri",
       "coverage": "partial",
       "note": "Named awards on this official category page collected; faculty and individual research-project competitions are not exhaustively enumerated."
+    },
+    {
+      "url": "https://sheffield.ac.uk/las/undergraduate/scholarships/east-asian-studies",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sheffield.ac.uk/las/postgraduate/music-courses/scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sheffield.ac.uk/las/undergraduate/scholarships/music",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -177,6 +192,56 @@
       "title": "The Siddall Sheffield Scholarship (Masters in Engineering) - USA",
       "url": "https://sheffield.ac.uk/international/fees-and-funding/us/siddall-scholarship",
       "source_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate"
+    },
+    {
+      "title": "The Korean War Veterans' Association - British Association for Korean Studies Study Abroad Bursary",
+      "url": "https://sheffield.ac.uk/las/undergraduate/scholarships/east-asian-studies",
+      "source_url": "https://sheffield.ac.uk/las/undergraduate/scholarships/east-asian-studies",
+      "checked_on": "2026-12-05",
+      "scope_note": "Sheffield-listed bursary for a year abroad in South Korea, not Sheffield-degree admission funding.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "South Korea"
+    },
+    {
+      "title": "Sheffield Cathedral Organ Scholarship",
+      "url": "https://sheffield.ac.uk/las/postgraduate/music-courses/scholarships",
+      "source_url": "https://sheffield.ac.uk/las/postgraduate/music-courses/scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "St John's Ranmoor Organ Scholarship",
+      "url": "https://sheffield.ac.uk/las/undergraduate/scholarships/music",
+      "source_url": "https://sheffield.ac.uk/las/undergraduate/scholarships/music",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Shipman Conducting Scholarship",
+      "url": "https://sheffield.ac.uk/las/undergraduate/scholarships/music",
+      "source_url": "https://sheffield.ac.uk/las/undergraduate/scholarships/music",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Philip John Lord Composition Prize",
+      "url": "https://sheffield.ac.uk/las/undergraduate/scholarships/music",
+      "source_url": "https://sheffield.ac.uk/las/undergraduate/scholarships/music",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

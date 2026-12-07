@@ -1,0 +1,1286 @@
+{
+  "schema_version": 1,
+  "key": "cn-jilin",
+  "sources": [
+    {
+      "key": "directory-e7cfeb5aafe1",
+      "label": "本科专业141个-吉林大学",
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 141 accepted listings. Original source title: 本科专业141个-吉林大学. Table/section headings: as published. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "广播电视编导",
+      "name_zh": "广播电视编导",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "文物与博物馆学",
+      "name_zh": "文物与博物馆学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "古文字学",
+      "name_zh": "古文字学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "作曲与作曲技术理论",
+      "name_zh": "作曲与作曲技术理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "社会体育指导与管理",
+      "name_zh": "社会体育指导与管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "信用管理",
+      "name_zh": "信用管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "金融科技",
+      "name_zh": "金融科技",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "药物制剂",
+      "name_zh": "药物制剂",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "生物制药",
+      "name_zh": "生物制药",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "金融数学",
+      "name_zh": "金融数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "核物理",
+      "name_zh": "核物理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "物流工程",
+      "name_zh": "物流工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "汽车服务工程",
+      "name_zh": "汽车服务工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "道路桥梁与渡河工程",
+      "name_zh": "道路桥梁与渡河工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "仿生科学与工程",
+      "name_zh": "仿生科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "农业机械化及其自动化",
+      "name_zh": "农业机械化及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "无机非金属材料工程",
+      "name_zh": "无机非金属材料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "信息工程",
+      "name_zh": "信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "空间信息与数字技术",
+      "name_zh": "空间信息与数字技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "勘查技术与工程",
+      "name_zh": "勘查技术与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "地下水科学与工程",
+      "name_zh": "地下水科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "智能感知工程",
+      "name_zh": "智能感知工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "放射医学",
+      "name_zh": "放射医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "生物医学科学",
+      "name_zh": "生物医学科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "康复治疗学",
+      "name_zh": "康复治疗学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "农学",
+      "name_zh": "农学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "园艺",
+      "name_zh": "园艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    },
+    {
+      "name": "生物育种科学",
+      "name_zh": "生物育种科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.jlu.edu.cn/info/1078/1772.htm",
+      "source_key": "directory-e7cfeb5aafe1"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "university_id": "cn-china-geosciences-wuhan",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://iec.cug.edu.cn/info/1014/4361.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://iec.cug.edu.cn/info/1014/4361.htm",
+      "source_url": "https://iec.cug.edu.cn/info/1014/4361.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2022internationalMASTERadmissionbrochureexplicitlyattestshostandroutes;notallcurrentprogrammes.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "中国地质大学（武汉）校长奖学金",
+      "url": "https://iec.cug.edu.cn/info/1014/4361.htm",
+      "source_url": "https://iec.cug.edu.cn/info/1014/4361.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actualelite-graduateinstitutionalawardforoutstandingself-financedinternationalmasters,notanawardnamedfromthebrochuretitle.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

@@ -1,0 +1,1455 @@
+{
+  "schema_version": 1,
+  "key": "cn-liaoning",
+  "sources": [
+    {
+      "key": "directory-535a6ea99e01",
+      "label": "Liaoning University 2026-2027 Chinese Government Scholarship China-Link Program Admission Guidelines-辽宁大学国际教育学院",
+      "url": "https://ie.lnu.edu.cn/info/13199/2247.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "scope": "Official published directory/table entries: 0 accepted listings. Original source title: Liaoning University 2026-2027 Chinese Government Scholarship China-Link Program Admission Guidelines-辽宁大学国际教育学院. Table/section headings: Liaoning University 2026-2027 Chinese Government Scholarship China-Link Program Admission Guidelines-辽宁大学国际教育学院. Source link labels: Liaoning University 2026-2027 Chinese Government Scholarship China-Link Program Admission Guidelines-辽宁大学国际教育学院. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Linked official context only; no named programme enumeration accepted from this URL. Notice & Announcement and FAQ are menu0_* anchors inside mouse-over menu cells, not programme cells. Actual named offerings/degree coverage remain unverified for this page.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-1e0479841480",
+      "label": "辽宁大学2023年第二学士学位招生简章-辽宁大学招生与就业处",
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 6 accepted listings. Original source title: 辽宁大学2023年第二学士学位招生简章-辽宁大学招生与就业处. Table/section headings: as published. Source link labels: 辽宁大学2023年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-37f0f665600c",
+      "label": "辽宁大学2023年本科招生章程-辽宁大学招生与就业处",
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 142 accepted listings. Original source title: 辽宁大学2023年本科招生章程-辽宁大学招生与就业处. Table/section headings: as published. Source link labels: 辽宁大学2023年本科招生章程. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-8ba20ed88604",
+      "label": "留学生教学-辽宁大学国际教育学院",
+      "url": "https://ie.lnu.edu.cn/jyjx/lxsjx.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "scope": "Official published directory/table entries: 0 accepted listings. Original source title: 留学生教学-辽宁大学国际教育学院. Table/section headings: 留学生教学-辽宁大学国际教育学院. Source link labels: 留学生教学-辽宁大学国际教育学院. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Linked official context only; no named programme enumeration accepted from this URL. Notice & Announcement and FAQ are menu0_* anchors inside mouse-over menu cells, not programme cells. Actual named offerings/degree coverage remain unverified for this page.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "campus": "沈阳蒲河校区",
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "campus": "沈阳蒲河校区",
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "bachelor",
+      "unit": "外国语学院（辽阳校区）",
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "campus": "辽阳武圣校区",
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "admissions_note": "2023 published table: 具体报考要求: 经济学门类或管理学门类（不包含公共管理类专业）相关专业",
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "admissions_note": "2023 published table: 具体报考要求: 在第一学位学习期间学习过“微积分”课程，以及“会计学”或“会计学原理”或“基础会计”课程",
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "admissions_note": "2023 published table: 具体报考要求: 无",
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国民经济管理",
+      "name_zh": "国民经济管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "经济学类（经济学、经济统计学、国民经济管理）",
+      "name_zh": "经济学类（经济学、经济统计学、国民经济管理）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "金融学类（金融学、保险学）",
+      "name_zh": "金融学类（金融学、保险学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "商务英语",
+      "name_zh": "商务英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "编辑出版学",
+      "name_zh": "编辑出版学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "化学类（化学、应用化学）",
+      "name_zh": "化学类（化学、应用化学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "无机非金属材料工程",
+      "name_zh": "无机非金属材料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "电子信息类（电子信息科学与技术、通信工程）",
+      "name_zh": "电子信息类（电子信息科学与技术、通信工程）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "计算机类（计算机科学与技术、数据科学与大数据技术）",
+      "name_zh": "计算机类（计算机科学与技术、数据科学与大数据技术）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "环境生态工程",
+      "name_zh": "环境生态工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工商管理类（工商管理、市场营销、人力资源管理）",
+      "name_zh": "工商管理类（工商管理、市场营销、人力资源管理）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "表演",
+      "name_zh": "表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "广播电视编导",
+      "name_zh": "广播电视编导",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "纪检监察",
+      "name_zh": "纪检监察",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "无机非金属材料工程",
+      "name_zh": "无机非金属材料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "电子信息类（通信工程、电子信息科学与技术）",
+      "name_zh": "电子信息类（通信工程、电子信息科学与技术）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "计算机类（计算机科学与技术、数据科学与大数据技术）",
+      "name_zh": "计算机类（计算机科学与技术、数据科学与大数据技术）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "化学类（化学、应用化学）",
+      "name_zh": "化学类（化学、应用化学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学（ 1 门科目考生必须选考方可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学（ 1 门科目考生必须选考方可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学（ 1 门科目考生必须选考方可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学 , 生物（ 2 门科目考生选考其中一门即可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学 , 生物（ 2 门科目考生选考其中一门即可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学 , 生物（ 2 门科目考生选考其中一门即可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "环境生态工程",
+      "name_zh": "环境生态工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学 , 生物（ 2 门科目考生选考其中一门即可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "经济学类（经济学、经济统计学、国民经济管理）",
+      "name_zh": "经济学类（经济学、经济统计学、国民经济管理）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国民经济管理",
+      "name_zh": "国民经济管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "金融学类（金融学、保险学）",
+      "name_zh": "金融学类（金融学、保险学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "金融学（中外合作办学）",
+      "name_zh": "金融学（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "商务英语",
+      "name_zh": "商务英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "编辑出版学",
+      "name_zh": "编辑出版学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工商管理类（工商管理、人力资源管理、市场营销）",
+      "name_zh": "工商管理类（工商管理、人力资源管理、市场营销）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工商管理（中外合作办学）",
+      "name_zh": "工商管理（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "市场营销（中外合作办学）",
+      "name_zh": "市场营销（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "会计学（中外合作办学）",
+      "name_zh": "会计学（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国际商务（中外合作办学）",
+      "name_zh": "国际商务（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "表演",
+      "name_zh": "表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "广播电视编导",
+      "name_zh": "广播电视编导",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 化学（ 1 门科目考生必须选考方可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 思想政治（ 1 门科目考生必须选考方可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅历史; 再选科目要求: 思想政治（ 1 门科目考生必须选考方可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学 , 生物（ 2 门科目考生选考其中一门即可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 仅物理; 再选科目要求: 化学（ 1 门科目考生必须选考方可报考）",
+      "source_key": "directory-37f0f665600c"
+    },
+    {
+      "name": "纪检监察",
+      "name_zh": "纪检监察",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.lnu.edu.cn/info/14351/71215.htm",
+      "admissions_note": "2023 published table: 首选科目要求: 物理或历史均可; 再选科目要求: 不提科目要求",
+      "source_key": "directory-37f0f665600c"
+    }
+  ]
+}

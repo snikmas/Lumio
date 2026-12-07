@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "key": "cn-central-south",
+  "sources": [
+    {
+      "key": "directory-30dfc749349b",
+      "label": "中南大学2027年中国普通高等学校联合招收澳门保送生招生简章-中南大学招生在线",
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 45 accepted listings. Original source title: 中南大学2027年中国普通高等学校联合招收澳门保送生招生简章-中南大学招生在线. Table/section headings: 港澳台侨招生. Source link labels: 中南大学2027年中国普通高等学校联合招收澳门保送生招生简章 2026-11-09. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-5d5eb51272b7",
+      "label": "中南大学2026年邓迪国际学院招生简章-中南大学招生在线",
+      "url": "https://zhaosheng.csu.edu.cn/info/1299/2632.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 中南大学2026年邓迪国际学院招生简章-中南大学招生在线. Table/section headings: 中外合作办学. Source link labels: 中南大学2026年邓迪国际学院招生简章 2026-06-23. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招; 备注: ▲",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招; 备注: ▲",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招; 备注: ▲",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招; 备注: ▲",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 文理兼招",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ▲",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "铁道工程",
+      "name_zh": "铁道工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "城市地下空间工程",
+      "name_zh": "城市地下空间工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "交通设备与控制工程",
+      "name_zh": "交通设备与控制工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "冶金工程",
+      "name_zh": "冶金工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ■",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ▲",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "遥感科学与技术",
+      "name_zh": "遥感科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "医学检验技术",
+      "name_zh": "医学检验技术",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "法医学",
+      "name_zh": "法医学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "精神医学",
+      "name_zh": "精神医学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://zhaosheng.csu.edu.cn/info/1356/2741.htm",
+      "admissions_note": "2027 published table: 科类要求: 理工科; 备注: ●",
+      "source_key": "directory-30dfc749349b"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.csu.edu.cn/info/1299/2632.htm",
+      "admissions_note": "2026 published table: 高考综合改革省份选考科目要求: 物理，化学 （ 2 门科目考生均须选考方可报考）",
+      "source_key": "directory-5d5eb51272b7"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.csu.edu.cn/info/1299/2632.htm",
+      "admissions_note": "2026 published table: 高考综合改革省份选考科目要求: 物理，化学 （ 2 门科目考生均须选考方可报考）",
+      "source_key": "directory-5d5eb51272b7"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.csu.edu.cn/info/1299/2632.htm",
+      "admissions_note": "2026 published table: 高考综合改革省份选考科目要求: 物理，化学 （ 2 门科目考生均须选考方可报考）",
+      "source_key": "directory-5d5eb51272b7"
+    },
+    {
+      "name": "交通设备与控制工程",
+      "name_zh": "交通设备与控制工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.csu.edu.cn/info/1299/2632.htm",
+      "admissions_note": "2026 published table: 高考综合改革省份选考科目要求: 物理，化学 （ 2 门科目考生均须选考方可报考）",
+      "source_key": "directory-5d5eb51272b7"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.csu.edu.cn/info/1299/2632.htm",
+      "admissions_note": "2026 published table: 高考综合改革省份选考科目要求: 物理，化学 （ 2 门科目考生均须选考方可报考）",
+      "source_key": "directory-5d5eb51272b7"
+    }
+  ]
+}

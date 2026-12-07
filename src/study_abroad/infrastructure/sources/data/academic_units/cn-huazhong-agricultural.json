@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "key": "cn-huazhong-agricultural",
+  "sources": [
+    {
+      "key": "directory-216467d848ff",
+      "label": "华中农业大学2026年第一志愿硕士研究生招生复试资格线-华中农业大学研究生院",
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 126 accepted listings. Original source title: 华中农业大学2026年第一志愿硕士研究生招生复试资格线-华中农业大学研究生院. Table/section headings: 就业指导. Source link labels: 华中农业大学2026年第一志愿硕士研究生招生复试资格线. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "植物科学技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "动物科学技术学院、动物医 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "资源与环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生命科学技术 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "园艺林学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "水产学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "食品科学技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "化学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "文法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "公共管理 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-216467d848ff"
+    }
+  ]
+}

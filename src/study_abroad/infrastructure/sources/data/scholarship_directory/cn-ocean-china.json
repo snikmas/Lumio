@@ -1,0 +1,53 @@
+{
+  "university_id": "cn-ocean-china",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://chem.ouc.edu.cn/2026/0910/c5491a536906/page.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://clajc.ouc.edu.cn/_upload/article/files/8b/12/b6ed4e624015b9298fbdeda00035/dcf6a5b1-5b0e-4eb7-8b10-5003cdf7fb38.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sie.ouc.edu.cn/english/_t3176/2025/1030/c18044a509827/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "港澳及华侨学生奖学金",
+      "url": "https://chem.ouc.edu.cn/2026/0910/c5491a536906/page.htm",
+      "source_url": "https://chem.ouc.edu.cn/2026/0910/c5491a536906/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025–2026Chemistry/ChemicalEngineering selection for2023/2024/2025cohort current full-time HongKong/Macao/overseas-Chinese undergraduates; not all international students.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "台湾学生奖学金",
+      "url": "https://chem.ouc.edu.cn/2026/0910/c5491a536906/page.htm",
+      "source_url": "https://chem.ouc.edu.cn/2026/0910/c5491a536906/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Same2025–2026department call; current full-time Taiwan undergraduates in2023/2024/2025cohorts.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "中国海洋大学优秀本科学生奖学金",
+      "url": "https://clajc.ouc.edu.cn/_upload/article/files/8b/12/b6ed4e624015b9298fbdeda00035/dcf6a5b1-5b0e-4eb7-8b10-5003cdf7fb38.pdf",
+      "source_url": "https://clajc.ouc.edu.cn/_upload/article/files/8b/12/b6ed4e624015b9298fbdeda00035/dcf6a5b1-5b0e-4eb7-8b10-5003cdf7fb38.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2022policy establishes a current-undergraduate monetary family with comprehensive/targeted variants; not the policy title or separate grades counted.",
+      "call_status": "2022_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

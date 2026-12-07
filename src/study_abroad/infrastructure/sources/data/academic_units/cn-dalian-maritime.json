@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "key": "cn-dalian-maritime",
+  "sources": [
+    {
+      "key": "directory-505338e59ba8",
+      "label": "大连海事大学2026年招收高校思想政治工作骨干在职攻读博士学位研究生招生简章-大连海事大学研究生院",
+      "url": "https://grs.dlmu.edu.cn/info/1103/34311.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 1 accepted listings. Original source title: 大连海事大学2026年招收高校思想政治工作骨干在职攻读博士学位研究生招生简章-大连海事大学研究生院. Table/section headings: 大连海事大学2026年招收高校思想政治工作骨干在职攻读博士学位研究生招生简章. Source link labels: 大连海事大学2026年招收高校思想政治工作骨干在职攻读博士学位研究生招生简章 2026-05-22. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-421e3bac5bf4",
+      "label": "大连海事大学2026年东北振兴博士专项计划招生简章-大连海事大学研究生院",
+      "url": "https://grs.dlmu.edu.cn/info/1103/34371.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 1 accepted listings. Original source title: 大连海事大学2026年东北振兴博士专项计划招生简章-大连海事大学研究生院. Table/section headings: 大连海事大学2026年东北振兴博士专项计划招生简章. Source link labels: 大连海事大学2026年东北振兴博士专项计划招生简章 2026-06-03. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    },
+    {
+      "key": "directory-4d70e0eba041",
+      "label": "大连海事大学2026年少数民族高层次骨干人才专项博士研究生计划招生简章-大连海事大学研究生院",
+      "url": "https://grs.dlmu.edu.cn/info/1103/34231.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 2 accepted listings. Original source title: 大连海事大学2026年少数民族高层次骨干人才专项博士研究生计划招生简章-大连海事大学研究生院. Table/section headings: 大连海事大学2026年少数民族高层次骨干人才专项博士研究生计划招生简章. Source link labels: 大连海事大学2026年少数民族高层次骨干人才专项博士研究生计划招生简章 2026-05-06. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    }
+  ],
+  "units": [
+    {
+      "name": "国家海洋治理与发展研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-421e3bac5bf4"
+    },
+    {
+      "name": "马克思主义学院 （代码 013）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-505338e59ba8"
+    },
+    {
+      "name": "法学院（代码010）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-4d70e0eba041"
+    },
+    {
+      "name": "马克思主义学院（代码013）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-4d70e0eba041"
+    }
+  ]
+}

@@ -1,0 +1,2371 @@
+{
+  "schema_version": 1,
+  "key": "cn-nanjing",
+  "sources": [
+    {
+      "key": "directory-7760c021c3c2",
+      "label": "南京大学2027年国际学生硕士及博士专业目录（原文分节）",
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 214 accepted listings. Original source title: 南京大学2027年国际学生硕士及博士专业目录（原文分节）. Table/section headings: 南京大学2027年国际学生硕士及博士专业目录（原文分节）. Source link labels: 南京大学2027年国际学生硕士及博士专业目录（原文分节）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "哲学（国学研究）",
+      "name_zh": "哲学（国学研究）",
+      "level": "master",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "马克思主义哲学",
+      "name_zh": "马克思主义哲学",
+      "level": "master",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "中国哲学",
+      "name_zh": "中国哲学",
+      "level": "master",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "外国哲学",
+      "name_zh": "外国哲学",
+      "level": "master",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "逻辑学",
+      "name_zh": "逻辑学",
+      "level": "master",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "宗教学",
+      "name_zh": "宗教学",
+      "level": "master",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "科学技术哲学",
+      "name_zh": "科学技术哲学",
+      "level": "master",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "政治经济学",
+      "name_zh": "政治经济学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "西方经济学",
+      "name_zh": "西方经济学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "世界经济",
+      "name_zh": "世界经济",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "人口、资源与环境经济学",
+      "name_zh": "人口、资源与环境经济学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国民经济学",
+      "name_zh": "国民经济学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "产业经济学",
+      "name_zh": "产业经济学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际贸易学",
+      "name_zh": "国际贸易学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "数量经济学",
+      "name_zh": "数量经济学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "法学理论",
+      "name_zh": "法学理论",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "法律史",
+      "name_zh": "法律史",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "宪法学与行政法学",
+      "name_zh": "宪法学与行政法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "刑法学",
+      "name_zh": "刑法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "民商法学",
+      "name_zh": "民商法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "诉讼法学",
+      "name_zh": "诉讼法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "经济法学",
+      "name_zh": "经济法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "环境与资源保护法学",
+      "name_zh": "环境与资源保护法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际法学",
+      "name_zh": "国际法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "法律（非法学）",
+      "name_zh": "法律（非法学）",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "法律（法学）",
+      "name_zh": "法律（法学）",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "公共管理学",
+      "name_zh": "公共管理学",
+      "level": "master",
+      "unit": "政府管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "政治学",
+      "name_zh": "政治学",
+      "level": "master",
+      "unit": "政府管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "master",
+      "unit": "国际关系学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际关系",
+      "name_zh": "国际关系",
+      "level": "master",
+      "unit": "国际关系学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际关系（中国与全球事务）",
+      "name_zh": "国际关系（中国与全球事务）",
+      "level": "master",
+      "unit": "国际关系学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际关系",
+      "name_zh": "国际关系",
+      "level": "master",
+      "unit": "国际关系研究院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "level": "master",
+      "unit": "国际关系研究院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "master",
+      "unit": "社会学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "社会学（当代中国研究）",
+      "name_zh": "社会学（当代中国研究）",
+      "level": "master",
+      "unit": "社会学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "人类学",
+      "name_zh": "人类学",
+      "level": "master",
+      "unit": "社会学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "社会心理学",
+      "name_zh": "社会心理学",
+      "level": "master",
+      "unit": "社会学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": "master",
+      "unit": "教育研究院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际中文教育",
+      "name_zh": "国际中文教育",
+      "level": "master",
+      "unit": "海外教育学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "中国语言文学",
+      "name_zh": "中国语言文学",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "英语笔译",
+      "name_zh": "英语笔译",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "日语笔译",
+      "name_zh": "日语笔译",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "法语笔译",
+      "name_zh": "法语笔译",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "master",
+      "unit": "新闻传播学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "传播学",
+      "name_zh": "传播学",
+      "level": "master",
+      "unit": "新闻传播学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "新闻与传播（中外学生同班）",
+      "name_zh": "新闻与传播（中外学生同班）",
+      "level": "master",
+      "unit": "新闻传播学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "新闻与传播（国际学生班）",
+      "name_zh": "新闻与传播（国际学生班）",
+      "level": "master",
+      "unit": "新闻传播学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "出版",
+      "name_zh": "出版",
+      "level": "master",
+      "unit": "信息管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "信息资源管理",
+      "name_zh": "信息资源管理",
+      "level": "master",
+      "unit": "信息管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "信息资源管理（信息管理与电子人文）",
+      "name_zh": "信息资源管理（信息管理与电子人文）",
+      "level": "master",
+      "unit": "信息管理学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "信息资源管理（信息管理与数据分析）",
+      "name_zh": "信息资源管理（信息管理与数据分析）",
+      "level": "master",
+      "unit": "信息管理学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "图书情报",
+      "name_zh": "图书情报",
+      "level": "master",
+      "unit": "信息管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "master",
+      "unit": "历史学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "中国史",
+      "name_zh": "中国史",
+      "level": "master",
+      "unit": "历史学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "中国史",
+      "name_zh": "中国史",
+      "level": "master",
+      "unit": "历史学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "master",
+      "unit": "历史学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "应用统计",
+      "name_zh": "应用统计",
+      "level": "master",
+      "unit": "数学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "master",
+      "unit": "物理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "声学",
+      "name_zh": "声学",
+      "level": "master",
+      "unit": "物理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生物与医药",
+      "name_zh": "生物与医药",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": "master",
+      "unit": "化工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "master",
+      "unit": "天文与空间科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "自然地理学",
+      "name_zh": "自然地理学",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "区域经济学",
+      "name_zh": "区域经济学",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "人文地理学",
+      "name_zh": "人文地理学",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地图学与地理信息系统",
+      "name_zh": "地图学与地理信息系统",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "海洋地球科学",
+      "name_zh": "海洋地球科学",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "资源环境遥感",
+      "name_zh": "资源环境遥感",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "第四纪地质学",
+      "name_zh": "第四纪地质学",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "master",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "矿物学、岩石学、矿床学",
+      "name_zh": "矿物学、岩石学、矿床学",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地球化学",
+      "name_zh": "地球化学",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "古生物学与地层学",
+      "name_zh": "古生物学与地层学",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "构造地质学",
+      "name_zh": "构造地质学",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地震学",
+      "name_zh": "地震学",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "行星物质与演化",
+      "name_zh": "行星物质与演化",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "矿产普查与勘探",
+      "name_zh": "矿产普查与勘探",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地球探测与信息技术",
+      "name_zh": "地球探测与信息技术",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "水文学与水资源",
+      "name_zh": "水文学与水资源",
+      "level": "master",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "master",
+      "unit": "生命科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "master",
+      "unit": "生命科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生物与医药",
+      "name_zh": "生物与医药",
+      "level": "master",
+      "unit": "生命科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": "生命科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": "master",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": "master",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "无线电物理",
+      "name_zh": "无线电物理",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "物理电子学",
+      "name_zh": "物理电子学",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "电路与系统",
+      "name_zh": "电路与系统",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "微电子学与固体电子学",
+      "name_zh": "微电子学与固体电子学",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "电磁场与微波技术",
+      "name_zh": "电磁场与微波技术",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "通信与信息系统",
+      "name_zh": "通信与信息系统",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "信号与信息处理",
+      "name_zh": "信号与信息处理",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "集成电路工程",
+      "name_zh": "集成电路工程",
+      "level": "master",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "金融",
+      "name_zh": "金融",
+      "level": "master",
+      "unit": "工程管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": "master",
+      "unit": "工程管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "工业工程与管理",
+      "name_zh": "工业工程与管理",
+      "level": "master",
+      "unit": "工程管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "物流工程与管理",
+      "name_zh": "物流工程与管理",
+      "level": "master",
+      "unit": "工程管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "计算机学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "master",
+      "unit": "计算机学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "计算机技术",
+      "name_zh": "计算机技术",
+      "level": "master",
+      "unit": "计算机学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "人工智能学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "master",
+      "unit": "人工智能学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "master",
+      "unit": "人工智能学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "master",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "城乡规划学",
+      "name_zh": "城乡规划学",
+      "level": "master",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "建筑",
+      "name_zh": "建筑",
+      "level": "master",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "建筑",
+      "name_zh": "建筑",
+      "level": "master",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "master",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "master",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "master",
+      "unit": "环境学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "master",
+      "unit": "环境学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "资源与环境",
+      "name_zh": "资源与环境",
+      "level": "master",
+      "unit": "环境学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "资源与环境（智慧环境）",
+      "name_zh": "资源与环境（智慧环境）",
+      "level": "master",
+      "unit": "环境学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "艺术学",
+      "name_zh": "艺术学",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "美术与书法",
+      "name_zh": "美术与书法",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "phd",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "文化哲学",
+      "name_zh": "文化哲学",
+      "level": "phd",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "phd",
+      "unit": "哲学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "理论经济学",
+      "name_zh": "理论经济学",
+      "level": "phd",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "phd",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "phd",
+      "unit": "商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": "phd",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": "phd",
+      "unit": "商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "phd",
+      "unit": "商学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "政治学",
+      "name_zh": "政治学",
+      "level": "phd",
+      "unit": "政府管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "公共管理学",
+      "name_zh": "公共管理学",
+      "level": "phd",
+      "unit": "政府管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "政治学",
+      "name_zh": "政治学",
+      "level": "phd",
+      "unit": "国际关系学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "国际关系",
+      "name_zh": "国际关系",
+      "level": "phd",
+      "unit": "国际关系研究院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "phd",
+      "unit": "社会学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "整合心理科学",
+      "name_zh": "整合心理科学",
+      "level": "phd",
+      "unit": "社会学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "整合心理科学",
+      "name_zh": "整合心理科学",
+      "level": "phd",
+      "unit": "社会学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "中国语言文学",
+      "name_zh": "中国语言文学",
+      "level": "phd",
+      "unit": "文学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "俄语语言文学",
+      "name_zh": "俄语语言文学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "法语语言文学",
+      "name_zh": "法语语言文学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "德语语言文学",
+      "name_zh": "德语语言文学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "东亚语言文学",
+      "name_zh": "东亚语言文学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "新闻传播学",
+      "name_zh": "新闻传播学",
+      "level": "phd",
+      "unit": "新闻传播学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "phd",
+      "unit": "历史学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "中国史",
+      "name_zh": "中国史",
+      "level": "phd",
+      "unit": "历史学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "phd",
+      "unit": "历史学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "phd",
+      "unit": "数学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "phd",
+      "unit": "数学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "phd",
+      "unit": "物理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "声学",
+      "name_zh": "声学",
+      "level": "phd",
+      "unit": "物理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "无线电物理",
+      "name_zh": "无线电物理",
+      "level": "phd",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "phd",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "phd",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "集成电路科学与工程",
+      "name_zh": "集成电路科学与工程",
+      "level": "phd",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "电子科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "phd",
+      "unit": "化学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "phd",
+      "unit": "化学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "phd",
+      "unit": "化学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "phd",
+      "unit": "化学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "phd",
+      "unit": "化工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "phd",
+      "unit": "天文与空间科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "phd",
+      "unit": "天文与空间科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地理学",
+      "name_zh": "地理学",
+      "level": "phd",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地理学",
+      "name_zh": "地理学",
+      "level": "phd",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "第四纪地质学",
+      "name_zh": "第四纪地质学",
+      "level": "phd",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "第四纪地质学",
+      "name_zh": "第四纪地质学",
+      "level": "phd",
+      "unit": "地理与海洋科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": "phd",
+      "unit": "大气科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": "phd",
+      "unit": "大气科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "水文学与水资源",
+      "name_zh": "水文学与水资源",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "水文学与水资源",
+      "name_zh": "水文学与水资源",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地质资源与地质工程",
+      "name_zh": "地质资源与地质工程",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "地质资源与地质工程",
+      "name_zh": "地质资源与地质工程",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "矿业工程",
+      "name_zh": "矿业工程",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "矿业工程",
+      "name_zh": "矿业工程",
+      "level": "phd",
+      "unit": "地球科学与工程学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "phd",
+      "unit": "生命科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "phd",
+      "unit": "生命科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "phd",
+      "unit": "生命科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "phd",
+      "unit": "生命科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "phd",
+      "unit": "生命科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "phd",
+      "unit": "生命科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": "phd",
+      "unit": "医学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": "phd",
+      "unit": "医学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "phd",
+      "unit": "医学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "phd",
+      "unit": "医学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "口腔科学",
+      "name_zh": "口腔科学",
+      "level": "phd",
+      "unit": "医学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "口腔科学",
+      "name_zh": "口腔科学",
+      "level": "phd",
+      "unit": "医学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": "phd",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": "phd",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": "现代工程与应用科学学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": "计算机学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": "计算机学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "phd",
+      "unit": "计算机学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "phd",
+      "unit": "计算机学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": "人工智能学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "phd",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "城乡规划学",
+      "name_zh": "城乡规划学",
+      "level": "phd",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "phd",
+      "unit": "环境学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "phd",
+      "unit": "环境学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": "phd",
+      "unit": "工程管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": "phd",
+      "unit": "工程管理学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "信息资源管理",
+      "name_zh": "信息资源管理",
+      "level": "phd",
+      "unit": "信息管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "信息资源管理",
+      "name_zh": "信息资源管理",
+      "level": "phd",
+      "unit": "信息管理学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    },
+    {
+      "name": "艺术文化学",
+      "name_zh": "艺术文化学",
+      "level": "phd",
+      "unit": "艺术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://hwxy.nju.edu.cn/DFS/file/2026/11/17/202611171703599003yp71t.pdf",
+      "source_key": "directory-7760c021c3c2"
+    }
+  ]
+}

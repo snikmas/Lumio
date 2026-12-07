@@ -1,0 +1,2480 @@
+{
+  "schema_version": 1,
+  "key": "cn-xian-jiaotong",
+  "sources": [
+    {
+      "key": "directory-66dae81138e9",
+      "label": "2026西安交通大学硕博研究生国际学生招生简章-国际教育学院",
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 201 accepted listings. Original source title: 2026西安交通大学硕博研究生国际学生招生简章-国际教育学院. Table/section headings: 2026西安交通大学硕博研究生国际学生招生简章-国际教育学院. Source link labels: 2026西安交通大学硕博研究生国际学生招生简章-国际教育学院. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. 201 actual 2026 graduate school/major/language rows; the directly linked masterphd2026C.pdf is the same catalogue, not 103 extra unitless offerings. Each retained row records the printed duration, qualification type and supervisor-acceptance-letter requirement. The 2026 guide requires non-Chinese nationality and a prior bachelor/master qualification with master/PhD age limits of 35/40 respectively; Chinese-taught study requires HSK4 at least 180, with HSK5 at least 180 for 国际中文教育. English-taught clinical/dental professional masters additionally require the stated Chinese-language proof. These are dated 2026 conditions, not current-open-admission or universal eligibility claims.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-0c30b33a56fb",
+      "label": "2026西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院",
+      "url": "https://sie.xjtu.edu.cn/info/1267/5111.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 2026西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院. Table/section headings: 2026西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院. Source link labels: 2026西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Two Chinese-taught bachelor offerings in the 2026 Chinese+ scholarship route; 2026 CSCA subjects, qualification/duration and dated age/language conditions retained. The 2025 edition lists the same offerings and is linked provenance, not an additional route count.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-0794349e6e04",
+      "label": "2025西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院",
+      "url": "https://sie.xjtu.edu.cn/info/1267/4462.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "scope": "Official published directory/table entries: 0 accepted listings. Original source title: 2025西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院. Table/section headings: 2025西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院. Source link labels: 2025西安交通大学国际中文教师奖学金“中文+”本科国际学生招生简章-国际教育学院. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Linked 2025 Chinese+ edition: same two Chinese-taught bachelor offerings retained under the richer 2026 table. Historical 2025 conditions include age 16-25 assessed at 2025-09-01, high-school graduation and HSK4 at least 180 (HSKK preferred). No extra programmes or currently open 2025 intake are asserted; 2026 CSCA conditions are not backdated to 2025.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-5e5f2df2f969",
+      "label": "2026西安交通大学硕博研究生国际学生招生简章（HTML所链接PDF镜像）",
+      "url": "https://sie.xjtu.edu.cn/masterphd2026C.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "scope": "Official published directory/table entries: 0 accepted listings. Original source title: 2026西安交通大学硕博研究生国际学生招生简章（HTML所链接PDF镜像）. Table/section headings: 2026西安交通大学硕博研究生国际学生招生简章（HTML所链接PDF镜像）. Source link labels: 2026西安交通大学硕博研究生国际学生招生简章（HTML所链接PDF镜像）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Linked primary PDF mirror of the retained 2026 HTML graduate catalogue. Its former 103 unitless extracted rows duplicate richer school/major/language rows and are not counted again. The actual PDF retains school distinctions, supervisor-letter conditions and the 2026 guide; historical application deadlines do not imply a current open call.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": "材料科学与工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": "材料科学与工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": "phd",
+      "unit": "电气工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": "电子与信息学部-计算机科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "phd",
+      "unit": "电子与信息学部-电子科学与工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "phd",
+      "unit": "电子与信息学部-微电子学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "phd",
+      "unit": "电子与信息学部-信息与通信工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "phd",
+      "unit": "电子与信息学部-自动化科学与工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "phd",
+      "unit": "电子与信息学部-网络空间安全学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": "电子与信息学部-软件学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 法学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 法学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "公共管理学",
+      "name_zh": "公共管理学",
+      "level": "phd",
+      "unit": "公共政策与管理学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 管理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "phd",
+      "unit": "管理学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 管理学博士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": "phd",
+      "unit": "航天航空学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "phd",
+      "unit": "航天航空学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "phd",
+      "unit": "化学工程与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "phd",
+      "unit": "化学工程与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "phd",
+      "unit": "化学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "phd",
+      "unit": "化学学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "phd",
+      "unit": "机械工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "phd",
+      "unit": "经济与金融学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 经济学博士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "phd",
+      "unit": "能源与动力工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "核科学与技术",
+      "name_zh": "核科学与技术",
+      "level": "phd",
+      "unit": "能源与动力工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "phd",
+      "unit": "能源与动力工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "phd",
+      "unit": "前沿科学技术研究院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": "前沿科学技术研究院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "phd",
+      "unit": "前沿科学技术研究院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "phd",
+      "unit": "人居环境与建筑工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "地球与人居环境科学及工程",
+      "name_zh": "地球与人居环境科学及工程",
+      "level": "phd",
+      "unit": "人居环境与建筑工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "phd",
+      "unit": "人居环境与建筑工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "phd",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 法学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "phd",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 法学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "phd",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "phd",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "phd",
+      "unit": "数学与统计学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "phd",
+      "unit": "数学与统计学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "phd",
+      "unit": "数学与统计学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "phd",
+      "unit": "数学与统计学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 文学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "phd",
+      "unit": "马克思主义学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 法学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "phd",
+      "unit": "物理学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": "物理学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "新闻传播学",
+      "name_zh": "新闻传播学",
+      "level": "phd",
+      "unit": "新闻与新媒体学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 法学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "phd",
+      "unit": "仪器科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 工学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "神经生物学",
+      "name_zh": "神经生物学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物物理学",
+      "name_zh": "生物物理学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 理学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "病原生物学",
+      "name_zh": "病原生物学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "phd",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "phd",
+      "unit": "医学部-公共卫生学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "儿少卫生与妇幼保健学",
+      "name_zh": "儿少卫生与妇幼保健学",
+      "level": "phd",
+      "unit": "医学部-公共卫生学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": "phd",
+      "unit": "医学部-公共卫生学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": "phd",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药剂学",
+      "name_zh": "药剂学",
+      "level": "phd",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "phd",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药物分析学",
+      "name_zh": "药物分析学",
+      "level": "phd",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "phd",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "法医学",
+      "name_zh": "法医学",
+      "level": "phd",
+      "unit": "医学部-法医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "phd",
+      "unit": "医学部-护理学系",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 4 年; 授予学位类型: 医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "内科学（专业学位）",
+      "name_zh": "内科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "儿科学（专业学位）",
+      "name_zh": "儿科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "老年医学（专业学位）",
+      "name_zh": "老年医学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "神经病学（专业学位）",
+      "name_zh": "神经病学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "皮肤病与性病学（专业学位）",
+      "name_zh": "皮肤病与性病学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "全科医学（专业学位）",
+      "name_zh": "全科医学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "康复医学与理疗学（专业学位）",
+      "name_zh": "康复医学与理疗学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "外科学（专业学位）",
+      "name_zh": "外科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "骨科学（专业学位）",
+      "name_zh": "骨科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "妇产科学（专业学位）",
+      "name_zh": "妇产科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "眼科学（专业学位）",
+      "name_zh": "眼科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "耳鼻咽喉科学（专业学位）",
+      "name_zh": "耳鼻咽喉科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "麻醉学（专业学位）",
+      "name_zh": "麻醉学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "临床检验诊断学（专业学位）",
+      "name_zh": "临床检验诊断学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "肿瘤学（专业学位）",
+      "name_zh": "肿瘤学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "放射肿瘤学（专业学位）",
+      "name_zh": "放射肿瘤学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "放射影像学（专业学位）",
+      "name_zh": "放射影像学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "超声医学（专业学位）",
+      "name_zh": "超声医学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "核医学（专业学位）",
+      "name_zh": "核医学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "口腔医学（专业学位）",
+      "name_zh": "口腔医学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 口腔医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "内科学（专业学位）",
+      "name_zh": "内科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "康复医学与理疗学（专业学位）",
+      "name_zh": "康复医学与理疗学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "外科学（专业学位）",
+      "name_zh": "外科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "骨科学（专业学位）",
+      "name_zh": "骨科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "肿瘤学（专业学位）",
+      "name_zh": "肿瘤学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "耳鼻咽喉科学（专业学位）",
+      "name_zh": "耳鼻咽喉科学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "超声医学（专业学位）",
+      "name_zh": "超声医学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "口腔医学（专业学位）",
+      "name_zh": "口腔医学（专业学位）",
+      "level": "phd",
+      "unit": "医学部-口腔医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 口腔医学博士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": "材料科学与工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": "材料科学与工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": "master",
+      "unit": "电气工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "电子与信息学部-计算机科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "master",
+      "unit": "电子与信息学部-电子科学与工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "master",
+      "unit": "电子与信息学部-微电子学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "master",
+      "unit": "电子与信息学部-信息与通信工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "master",
+      "unit": "电子与信息学部-自动化科学与工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "master",
+      "unit": "电子与信息学部-网络空间安全学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "电子与信息学部-软件学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 法学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "法学（中国法与国际商法）",
+      "name_zh": "法学（中国法与国际商法）",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 法学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "公共管理学",
+      "name_zh": "公共管理学",
+      "level": "master",
+      "unit": "公共政策与管理学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 管理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "master",
+      "unit": "管理学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 管理学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": "master",
+      "unit": "航天航空学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "master",
+      "unit": "航天航空学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "master",
+      "unit": "化学工程与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "master",
+      "unit": "化学工程与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": "机械工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "master",
+      "unit": "经济与金融学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 经济学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "master",
+      "unit": "能源与动力工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "核科学与技术",
+      "name_zh": "核科学与技术",
+      "level": "master",
+      "unit": "能源与动力工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "master",
+      "unit": "能源与动力工程学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": "前沿科学技术研究院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": "前沿科学技术研究院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": "前沿科学技术研究院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "master",
+      "unit": "人居环境与建筑工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "master",
+      "unit": "人居环境与建筑工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "master",
+      "unit": "人居环境与建筑工程学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "新闻传播学（中国文化研究）",
+      "name_zh": "新闻传播学（中国文化研究）",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 文学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "新闻传播学（中国文化研究）",
+      "name_zh": "新闻传播学（中国文化研究）",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 文学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 哲学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 法学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "新闻传播学",
+      "name_zh": "新闻传播学",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 文学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 艺术学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "master",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 文学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "国际中文教育",
+      "name_zh": "国际中文教育",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "中文（HSK5）"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 教育学硕士; 是否需要导师拟接收函: 否. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 法学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 2 年; 授予学位类型: 法学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "master",
+      "unit": "物理学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": "物理学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "新闻传播学",
+      "name_zh": "新闻传播学",
+      "level": "master",
+      "unit": "新闻与新媒体学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 文学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "master",
+      "unit": "仪器科学与技术学院",
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "master",
+      "unit": "仪器科学与技术学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 工学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "神经生物学",
+      "name_zh": "神经生物学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生物物理学",
+      "name_zh": "生物物理学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 理学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "病原生物学",
+      "name_zh": "病原生物学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "master",
+      "unit": "医学部-基础医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "master",
+      "unit": "医学部-公共卫生学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "儿少卫生与妇幼保健学",
+      "name_zh": "儿少卫生与妇幼保健学",
+      "level": "master",
+      "unit": "医学部-公共卫生学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": "master",
+      "unit": "医学部-公共卫生学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": "master",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药剂学",
+      "name_zh": "药剂学",
+      "level": "master",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "master",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药物分析学",
+      "name_zh": "药物分析学",
+      "level": "master",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "master",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "天然药物化学",
+      "name_zh": "天然药物化学",
+      "level": "master",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "药事管理学",
+      "name_zh": "药事管理学",
+      "level": "master",
+      "unit": "医学部-药学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "法医学",
+      "name_zh": "法医学",
+      "level": "master",
+      "unit": "医学部-法医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": "医学部-护理学系",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "内科学（专业学位）",
+      "name_zh": "内科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "儿科学（专业学位）",
+      "name_zh": "儿科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "老年医学（专业学位）",
+      "name_zh": "老年医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "神经病学（专业学位）",
+      "name_zh": "神经病学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "精神病与精神卫生学（专业学位）",
+      "name_zh": "精神病与精神卫生学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "皮肤病与性病学（专业学位）",
+      "name_zh": "皮肤病与性病学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "急诊医学（专业学位）",
+      "name_zh": "急诊医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "重症医学（专业学位）",
+      "name_zh": "重症医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "全科医学（专业学位）",
+      "name_zh": "全科医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "康复医学与理疗学（专业学位）",
+      "name_zh": "康复医学与理疗学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "外科学（专业学位）",
+      "name_zh": "外科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "骨科学（专业学位）",
+      "name_zh": "骨科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "妇产科学（专业学位）",
+      "name_zh": "妇产科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "眼科学（专业学位）",
+      "name_zh": "眼科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "耳鼻咽喉科学（专业学位）",
+      "name_zh": "耳鼻咽喉科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "麻醉学（专业学位）",
+      "name_zh": "麻醉学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "临床病理（专业学位）",
+      "name_zh": "临床病理（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "临床检验诊断学（专业学位）",
+      "name_zh": "临床检验诊断学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "肿瘤学（专业学位）",
+      "name_zh": "肿瘤学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "放射肿瘤学（专业学位）",
+      "name_zh": "放射肿瘤学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "放射影像学（专业学位）",
+      "name_zh": "放射影像学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "超声医学（专业学位）",
+      "name_zh": "超声医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "核医学（专业学位）",
+      "name_zh": "核医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "口腔医学（专业学位）",
+      "name_zh": "口腔医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第一临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 口腔医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "内科学（专业学位）",
+      "name_zh": "内科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "儿科学（专业学位）",
+      "name_zh": "儿科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "康复医学与理疗学（专业学位）",
+      "name_zh": "康复医学与理疗学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "外科学（专业学位）",
+      "name_zh": "外科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "骨科学（专业学位）",
+      "name_zh": "骨科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "眼科学（专业学位）",
+      "name_zh": "眼科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "耳鼻咽喉科学（专业学位）",
+      "name_zh": "耳鼻咽喉科学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "肿瘤学（专业学位）",
+      "name_zh": "肿瘤学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "超声医学（专业学位）",
+      "name_zh": "超声医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-第二临床医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 临床医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "口腔医学（专业学位）",
+      "name_zh": "口腔医学（专业学位）",
+      "level": "master",
+      "unit": "医学部-口腔医学院",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1225/4970.htm",
+      "admissions_note": "2026 graduate catalogue: 学制 3 年; 授予学位类型: 口腔医学硕士; 是否需要导师拟接收函: 是. Dated catalogue condition, not proof of a current open intake.",
+      "source_key": "directory-66dae81138e9"
+    },
+    {
+      "name": "机械工程（智能制造方向）",
+      "name_zh": "机械工程（智能制造方向）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1267/5111.htm",
+      "admissions_note": "2026 Chinese+ international Chinese-language-teacher scholarship route: CSCA subjects (Chinese test language): 理工中文、数学、物理; qualification 工学学士, duration 4年. The 2026 guide requires non-Chinese nationality, age 16-25 as at 2026-09-01, high-school graduation and HSK4 at least 180; HSKK preferred. Same two offerings in the 2025 edition are linked historical provenance, not two additional degrees; 2025 age/date and intake conditions are not current eligibility.",
+      "source_key": "directory-0c30b33a56fb"
+    },
+    {
+      "name": "工商管理（大数据管理与应用方向）",
+      "name_zh": "工商管理（大数据管理与应用方向）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.xjtu.edu.cn/info/1267/5111.htm",
+      "admissions_note": "2026 Chinese+ international Chinese-language-teacher scholarship route: CSCA subjects (Chinese test language): 理工中文、数学; qualification 管理学学士, duration 4年. The 2026 guide requires non-Chinese nationality, age 16-25 as at 2026-09-01, high-school graduation and HSK4 at least 180; HSKK preferred. Same two offerings in the 2025 edition are linked historical provenance, not two additional degrees; 2025 age/date and intake conditions are not current eligibility.",
+      "source_key": "directory-0c30b33a56fb"
+    }
+  ]
+}

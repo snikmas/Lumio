@@ -1,0 +1,143 @@
+{
+  "university_id": "cn-tianjin-medical",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/f0/a1/5f85f40e47099ca58483dce455f5/634c1a63-16fe-471c-a355-11ca2e283158.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9b/80/f05fe7344d8da8e49174c1d93e9c/eff2fa9b-a208-44d0-b182-d511700cd4a6.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家奖学金",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2024retrospective institutional postgraduate funding framework in public annual report, not winner names/results counted.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "学业奖学金",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current postgraduates, not general admission eligibility; current rates not independently established.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "朱宪彝奖学金",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual named postgraduate funding table3-8, not recipients table3-9.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "优秀研究生标兵",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "优秀研究生干部标兵",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生学术之星",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "体育之星",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "美育之星",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "劳动之星",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "道德风尚奖",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "突出贡献奖",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生励志之星",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "source_url": "https://gs.tmu.edu.cn/_upload/article/files/55/dc/c36e177d4c1ca7dee4517ac1d5dd/609917a2-d241-4325-82a1-3ecb2f19babf.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual monetary student-award rows in postgraduate funding-system table3-8; not bare honorary headings or recipient lists. Cadre title wraps across table columns.",
+      "call_status": "historical_2024_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

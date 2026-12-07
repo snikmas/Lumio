@@ -1,0 +1,701 @@
+{
+  "schema_version": 1,
+  "key": "cn-hebei-technology",
+  "sources": [
+    {
+      "key": "directory-7c6b8cbe860c",
+      "label": "2023-2024学年本科教学质量报告 — 附表5 各专业实践教学学分及实践场地情况 实践学分 实践场地 集中 实习实训基地 —",
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 76 accepted listings. Original source title: 2023-2024学年本科教学质量报告 — 附表5 各专业实践教学学分及实践场地情况 实践学分 实践场地 集中 实习实训基地 —. Table/section headings: 2023-2024学年本科教学质量报告 — 附表5 各专业实践教学学分及实践场地情况 实践学分 实践场地 集中 实习实训基地 —. Source link labels: 2023-2024学年本科教学质量报告. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "应用物理学（合作办学）",
+      "name_zh": "应用物理学（合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "海洋技术",
+      "name_zh": "海洋技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "应用统计学",
+      "name_zh": "应用统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "机械设计制造及其自动化（合作办学）",
+      "name_zh": "机械设计制造及其自动化（合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "金属材料工程",
+      "name_zh": "金属材料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "无机非金属材料工程",
+      "name_zh": "无机非金属材料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "功能材料",
+      "name_zh": "功能材料",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "储能科学与工程",
+      "name_zh": "储能科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "电气工程及其自动化（合作办学）",
+      "name_zh": "电气工程及其自动化（合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "计算机科学与技术（合作办学）",
+      "name_zh": "计算机科学与技术（合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "物联网工程（合作办学）",
+      "name_zh": "物联网工程（合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "数据科学与大",
+      "name_zh": "数据科学与大",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "道路桥梁与渡河工程",
+      "name_zh": "道路桥梁与渡河工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "环境工程（合作办学）",
+      "name_zh": "环境工程（合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "环保设备工程",
+      "name_zh": "环保设备工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    },
+    {
+      "name": "艺术与科技",
+      "name_zh": "艺术与科技",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hebut.edu.cn/docs/2024-12/3d7eff2ed0e64ec7af55b51eb08b84bf.pdf",
+      "source_key": "directory-7c6b8cbe860c"
+    }
+  ]
+}

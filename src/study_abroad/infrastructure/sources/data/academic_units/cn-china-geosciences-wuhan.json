@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-geosciences-wuhan",
+  "sources": [
+    {
+      "key": "directory-9b4ed45e760b",
+      "label": "专业目录-本科生院",
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 41 accepted listings. Original source title: 专业目录-本科生院. Table/section headings: as published. Source link labels: 专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-e8229bd1a295",
+      "label": "本科专业设置-欢迎访问中国地质大学！",
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 76 accepted listings. Original source title: 本科专业设置-欢迎访问中国地质大学！. Table/section headings: 本科专业设置. Source link labels: 本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "地球与行星科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "资源学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "材化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地空学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "海洋学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "机电学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "人工智能与自动化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "外语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地理与信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "数理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "珠宝学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "公管学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "计算机学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "艺媒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "新能源学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "材料与化学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "地球物理与空间信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "机械与电子信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "数学与物理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "艺术与传媒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-9b4ed45e760b"
+    }
+  ]
+}

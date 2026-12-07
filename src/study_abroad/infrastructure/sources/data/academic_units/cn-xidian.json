@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "key": "cn-xidian",
+  "sources": [
+    {
+      "key": "directory-6e3e1c20bf38",
+      "label": "西安电子科技大学2027年招收香港中学文凭考试（DSE）学生招生简章-西安电子科技大学本科招生信息网",
+      "url": "https://zsb.xidian.edu.cn/info/1009/6943.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 23 accepted listings. Original source title: 西安电子科技大学2027年招收香港中学文凭考试（DSE）学生招生简章-西安电子科技大学本科招生信息网. Table/section headings: 西安电子科技大学2027年招收香港中学文凭考试（DSE）学生招生简章. Source link labels: 11-30 西安电子科技大学2027年招收香港中学文凭考试（DSE）学生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    },
+    {
+      "key": "directory-caa13b60f11d",
+      "label": "本科专业设置（71个）-西安电子科技大学",
+      "url": "https://www.xidian.edu.cn/bxzy1/xkzy/bkzysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 51 accepted listings. Original source title: 本科专业设置（71个）-西安电子科技大学. Table/section headings: as published. Source link labels: 本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-e256f48b349e",
+      "label": "本科专业设置-西安电子科技大学",
+      "url": "https://www.xidian.edu.cn/xkjs/bkzysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 13 accepted listings. Original source title: 本科专业设置-西安电子科技大学. Table/section headings: as published. Source link labels: 本科专业设置（71个）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "通信工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "电子工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "计算机科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "机电工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "光电工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "物理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "经济与管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "数学与统计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "语言智能学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "集成电路学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "生命科学技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "先进材料与纳米科技学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "网络安全与密码学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6e3e1c20bf38"
+    },
+    {
+      "name": "计算机科学与技术学院 （示范性软件学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-caa13b60f11d"
+    },
+    {
+      "name": "空间科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-caa13b60f11d"
+    },
+    {
+      "name": "网络 安全与密码学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-caa13b60f11d"
+    },
+    {
+      "name": "信息力学与感知工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-caa13b60f11d"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e256f48b349e"
+    },
+    {
+      "name": "微电子学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e256f48b349e"
+    },
+    {
+      "name": "网络与信息安全学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e256f48b349e"
+    }
+  ]
+}

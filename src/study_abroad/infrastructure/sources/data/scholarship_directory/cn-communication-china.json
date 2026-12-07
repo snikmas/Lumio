@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-communication-china",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://icuc.cuc.edu.cn/2026/0504/c7291a269824/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://icuc.cuc.edu.cn/7291/list.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://icuc.cuc.edu.cn/2026/0504/c6287a269824/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://icuc.cuc.edu.cn/2026/1125/c7291a276752/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "source_url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual two-page bilingual award table, published2026-11-25, includes2027programmes. Both image-only pages visually reviewed; no promotion of empty HTML guide bodies.",
+      "call_status": "2027_table_with_annual_windows",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "ASEAN-China Young Leaders Scholarship",
+      "url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "source_url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Separate named TypeA programme in actual CUC table; not all CUC majors or general international applicants.",
+      "call_status": "annual_table_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Chinese Language Teachers Scholarship",
+      "url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "source_url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual bilingual funding table: Chinese-language-education master/bachelor andone-year/semesterstudies; not allinternationaldegrees.",
+      "call_status": "annual_table_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beijing Government Scholarship",
+      "url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "source_url": "https://icuc.cuc.edu.cn/_upload/article/files/5f/44/358456584554b5971abfc2b5138b/691ab91f-bdb7-4482-8045-9afd7c5b94b9.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual funding-table entry: self-funded degree applicants/currentstudents only; undergraduate/master/doctor, allmajors aslisted.",
+      "call_status": "annual_table_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

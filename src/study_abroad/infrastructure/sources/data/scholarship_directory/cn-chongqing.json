@@ -1,0 +1,43 @@
+{
+  "university_id": "cn-chongqing",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://yz.cqu.edu.cn/sszyml/2027/index.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家助学金",
+      "url": "https://yz.cqu.edu.cn/sszyml/2027/index.html",
+      "source_url": "https://yz.cqu.edu.cn/sszyml/2027/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2027master-admissioncharterArticle43fundingtypes. Full-timenon-directedmasters.",
+      "call_status": "2027_brochure_award_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家学业奖学金",
+      "url": "https://yz.cqu.edu.cn/sszyml/2027/index.html",
+      "source_url": "https://yz.cqu.edu.cn/sszyml/2027/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2027master-admissioncharterArticle43fundingtypes. Eligiblefull-timemasters,basicstudyduration;annualdynamicselection,entryrecommendedstudentsfirst-yearA-gradeconsiderationpriority.",
+      "call_status": "2027_brochure_award_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家奖学金",
+      "url": "https://yz.cqu.edu.cn/sszyml/2027/index.html",
+      "source_url": "https://yz.cqu.edu.cn/sszyml/2027/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2027master-admissioncharterArticle43fundingtypes. Eligiblefull-timemasterswithinbasicstudyduration,selectionnotautomatic.",
+      "call_status": "2027_brochure_award_framework",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

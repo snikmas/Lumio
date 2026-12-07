@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-geosciences-beijing",
+  "sources": [
+    {
+      "key": "directory-fff35641703e",
+      "label": "中国地质大学（北京）2026年第二学士学位专业招生简章",
+      "url": "https://zhsh.cugb.edu.cn/f/newsCenter/article/66c20b5ee2354940ba5ea6b38e6a824f",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 11 accepted listings. Original source title: 中国地质大学（北京）2026年第二学士学位专业招生简章. Table/section headings: as published. Source link labels: 中国地质大学（北京）2026年第二学士学位专业招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    }
+  ],
+  "units": [
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fff35641703e"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fff35641703e"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fff35641703e"
+    },
+    {
+      "name": "珠宝学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fff35641703e"
+    },
+    {
+      "name": "土地科学技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fff35641703e"
+    },
+    {
+      "name": "数理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fff35641703e"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "sources": [
+    {
+      "key": "gap-6887623ee92eaaa244280258",
+      "label": "International undergraduate programme image embedded on 延边大学本科生 admissions page",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Agent visually transcribed the complete embedded campus/school/major table. Degree level derives from the linking undergraduate page https://liuxue.ybu.edu.cn/zsxx/xls/bks.htm . The image is undated; that page mixes a 2026-06-20 application deadline with passport validity after 2027-09-01, so no single intake year is inferred. Teaching language is not independently stated by the image; CSCA test language is not treated as instruction language. Other degree levels are outside this bounded list. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "外国语学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "人文社会科学学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "法学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "师范学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "文学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "体育学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "艺术学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "美术学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "理学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "工学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "农学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "医学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "药学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "护理学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    },
+    {
+      "name": "地理与海洋科学学院",
+      "kind": "school",
+      "url": "https://liuxue.ybu.edu.cn/__local/9/A9/83/B9256563E95D8F0D07494069595_52B1C10A_AB59E.png",
+      "source_key": "gap-6887623ee92eaaa244280258",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-yanbian"
+}

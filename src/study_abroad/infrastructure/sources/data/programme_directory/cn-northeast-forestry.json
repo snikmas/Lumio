@@ -1,0 +1,1241 @@
+{
+  "schema_version": 1,
+  "key": "cn-northeast-forestry",
+  "sources": [
+    {
+      "key": "directory-42a51c97eb5a",
+      "label": "东北林业大学2026年招生专业（类）及学费-东北林业大学本科招生信息网",
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 68 accepted listings. Original source title: 东北林业大学2026年招生专业（类）及学费-东北林业大学本科招生信息网. Table/section headings: as published. Source link labels: 东北林业大学2026年招生专业（类）及学费 2026-07-07. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-b6170afff1fd",
+      "label": "专业介绍-东林研究生招生信息网",
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 67 accepted listings. Original source title: 专业介绍-东林研究生招生信息网. Table/section headings: as published. Source link labels: 专业介绍. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "林学类",
+      "name_zh": "林学类",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "智慧林业",
+      "name_zh": "智慧林业",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "生物育种科学（拔尖人才成栋班）",
+      "name_zh": "生物育种科学（拔尖人才成栋班）",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "林业工程类",
+      "name_zh": "林业工程类",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "轻化工程",
+      "name_zh": "轻化工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "材料类",
+      "name_zh": "材料类",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "野生动物与自然保护区管理",
+      "name_zh": "野生动物与自然保护区管理",
+      "level": "bachelor",
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": "bachelor",
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": "bachelor",
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "国家公园建设与管理",
+      "name_zh": "国家公园建设与管理",
+      "level": "bachelor",
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "农林智能装备工程",
+      "name_zh": "农林智能装备工程",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "计算机类",
+      "name_zh": "计算机类",
+      "level": "bachelor",
+      "unit": "计算机与人工智能学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "计算机与人工智能学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "计算机与人工智能学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "电子信息类",
+      "name_zh": "电子信息类",
+      "level": "bachelor",
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "生物科学类",
+      "name_zh": "生物科学类",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "合成生物学",
+      "name_zh": "合成生物学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "智慧景观营造",
+      "name_zh": "智慧景观营造",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "交通运输类",
+      "name_zh": "交通运输类",
+      "level": "bachelor",
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "智能建造与智慧交通",
+      "name_zh": "智能建造与智慧交通",
+      "level": "bachelor",
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "化学类",
+      "name_zh": "化学类",
+      "level": "bachelor",
+      "unit": "化学化工与资源利用学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学化工与资源利用学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "化学（拔尖人才成栋班）",
+      "name_zh": "化学（拔尖人才成栋班）",
+      "level": "bachelor",
+      "unit": "化学化工与资源利用学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "工商管理类",
+      "name_zh": "工商管理类",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "经济学类",
+      "name_zh": "经济学类",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "家具设计与工程",
+      "name_zh": "家具设计与工程",
+      "level": "bachelor",
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "林学类（未来尖班）",
+      "name_zh": "林学类（未来尖班）",
+      "level": "bachelor",
+      "unit": "未来技术学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "林业工程类（未来尖班）",
+      "name_zh": "林业工程类（未来尖班）",
+      "level": "bachelor",
+      "unit": "未来技术学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "生物科学（未来尖班）",
+      "name_zh": "生物科学（未来尖班）",
+      "level": "bachelor",
+      "unit": "未来技术学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "智慧林业（未来尖班）",
+      "name_zh": "智慧林业（未来尖班）",
+      "level": "bachelor",
+      "unit": "未来技术学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "生态学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "生态学（拔尖人才成栋班）",
+      "name_zh": "生态学（拔尖人才成栋班）",
+      "level": "bachelor",
+      "unit": "生态学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": "食品与健康学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "食品营养与健康",
+      "name_zh": "食品营养与健康",
+      "level": "bachelor",
+      "unit": "食品与健康学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "计算机科学与技术（中外合作办学）",
+      "name_zh": "计算机科学与技术（中外合作办学）",
+      "level": "bachelor",
+      "unit": "奥林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "生物技术（中外合作办学）",
+      "name_zh": "生物技术（中外合作办学）",
+      "level": "bachelor",
+      "unit": "奥林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "化学（中外合作办学）",
+      "name_zh": "化学（中外合作办学）",
+      "level": "bachelor",
+      "unit": "奥林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "工程管理（中外合作办学）",
+      "name_zh": "工程管理（中外合作办学）",
+      "level": "bachelor",
+      "unit": "奥林学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "计算机科学与技术（中外合作办学）",
+      "name_zh": "计算机科学与技术（中外合作办学）",
+      "level": "bachelor",
+      "unit": "海南国际学院",
+      "languages": [],
+      "url": "https://zhaosheng.nefu.edu.cn/info/1008/12359.htm",
+      "source_key": "directory-42a51c97eb5a"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "资源与环境",
+      "name_zh": "资源与环境",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林业",
+      "name_zh": "林业",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "城乡规划学",
+      "name_zh": "城乡规划学",
+      "level": null,
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": null,
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "草学",
+      "name_zh": "草学",
+      "level": null,
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": null,
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "畜牧学",
+      "name_zh": "畜牧学",
+      "level": null,
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/images/003xvmuxue.mp4",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": null,
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "畜牧",
+      "name_zh": "畜牧",
+      "level": null,
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林业",
+      "name_zh": "林业",
+      "level": null,
+      "unit": "野生动物与自然保护地学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": null,
+      "unit": "化学化工与资源利用学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": null,
+      "unit": "化学化工与资源利用学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "金融",
+      "name_zh": "金融",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "农村发展",
+      "name_zh": "农村发展",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "会计",
+      "name_zh": "会计",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林业工程",
+      "name_zh": "林业工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林业工程",
+      "name_zh": "林业工程",
+      "level": null,
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "level": null,
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": null,
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "工业设计工程",
+      "name_zh": "工业设计工程",
+      "level": null,
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "设计",
+      "name_zh": "设计",
+      "level": null,
+      "unit": "家居与艺术设计学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": null,
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林业工程",
+      "name_zh": "林业工程",
+      "level": null,
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": null,
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "智能制造技术",
+      "name_zh": "智能制造技术",
+      "level": null,
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "工业工程与管理",
+      "name_zh": "工业工程与管理",
+      "level": null,
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/images/tumugongcheng.mp4",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "交通运输工程",
+      "name_zh": "交通运输工程",
+      "level": null,
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": null,
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "土木水利",
+      "name_zh": "土木水利",
+      "level": null,
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/images/tumugongcheng.mp4",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": null,
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/images/jiaotongyunshu.mp4",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": null,
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "法律（非法学）",
+      "name_zh": "法律（非法学）",
+      "level": null,
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "法律（法学）",
+      "name_zh": "法律（法学）",
+      "level": null,
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": null,
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": "计算机与人工智能学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/shipin/jisuanjikexueyujishu.mp4",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "计算机技术",
+      "name_zh": "计算机技术",
+      "level": null,
+      "unit": "计算机与人工智能学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": null,
+      "unit": "计算机与人工智能学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": null,
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "生物与医药",
+      "name_zh": "生物与医药",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": null,
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/images/shuxue.mp4",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": null,
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "应用统计",
+      "name_zh": "应用统计",
+      "level": null,
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": "生态学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "林业",
+      "name_zh": "林业",
+      "level": null,
+      "unit": "生态学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": null,
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": null,
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "低空技术与工程",
+      "name_zh": "低空技术与工程",
+      "level": null,
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "新一代电子信息技术（含量子技术等）",
+      "name_zh": "新一代电子信息技术（含量子技术等）",
+      "level": null,
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "控制工程",
+      "name_zh": "控制工程",
+      "level": null,
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": null,
+      "unit": "控制与信息工程学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": null,
+      "unit": "食品与健康学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": null,
+      "unit": "食品与健康学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": "食品与健康学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    },
+    {
+      "name": "食品与营养",
+      "name_zh": "食品与营养",
+      "level": null,
+      "unit": "食品与健康学院",
+      "languages": [],
+      "url": "https://yz.nefu.edu.cn/zyjs.htm",
+      "source_key": "directory-b6170afff1fd"
+    }
+  ]
+}

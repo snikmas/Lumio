@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "key": "cn-soochow",
+  "sources": [
+    {
+      "key": "directory-fb632489de1b",
+      "label": "苏州大学国际合作交流处：本科专业（未注明目录年度）",
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 41 accepted listings. Original source title: 苏州大学国际合作交流处：本科专业（未注明目录年度）. Table/section headings: 苏州大学国际合作交流处：本科专业（未注明目录年度）. Source link labels: 苏州大学国际合作交流处：本科专业（未注明目录年度）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Undated legacy international-office undergraduate list, grouped by published school names. Historical major/unit terminology is retained; this is not a claim of current recruitment. Instruction language is not inferred from the page language.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-b896bb3cfb21",
+      "label": "专业设置",
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 17 accepted listings. Original source title: 专业设置. Table/section headings: 专业设置. Source link labels: Medical school undergraduate major table, narrow school scope, not universitywide.. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Medical-school-only undergraduate table; not a complete university directory.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "凤凰传媒学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "广播电视新闻学",
+      "name_zh": "广播电视新闻学",
+      "level": "bachelor",
+      "unit": "凤凰传媒学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "凤凰传媒学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "历史学（师范）",
+      "name_zh": "历史学（师范）",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "法语（法英双语）",
+      "name_zh": "法语（法英双语）",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "俄语（俄英双语）",
+      "name_zh": "俄语（俄英双语）",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "美术学（美术教育）",
+      "name_zh": "美术学（美术教育）",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "艺术设计",
+      "name_zh": "艺术设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "音乐学（音乐教育）",
+      "name_zh": "音乐学（音乐教育）",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "运动人体科学",
+      "name_zh": "运动人体科学",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "数学与应用数学（师范）",
+      "name_zh": "数学与应用数学（师范）",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "光信息科学与技术",
+      "name_zh": "光信息科学与技术",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "热能与动力工程",
+      "name_zh": "热能与动力工程",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "材料与化学化工学部",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": "材料与化学化工学部",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": "材料与化学化工学部",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "电子信息学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "微电子学",
+      "name_zh": "微电子学",
+      "level": "bachelor",
+      "unit": "电子信息学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": "电子信息学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "电子信息学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "园林（城市园林）",
+      "name_zh": "园林（城市园林）",
+      "level": "bachelor",
+      "unit": "金螳螂建筑与城市环境学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "园艺（城市园艺）",
+      "name_zh": "园艺（城市园艺）",
+      "level": "bachelor",
+      "unit": "金螳螂建筑与城市环境学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "电气工程与自动化",
+      "name_zh": "电气工程与自动化",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业 江苏省品牌专业 江苏省重点专业——临床医学类核心专业 江苏省高校品牌专业建设工程一期项目 2016 年通过教育部临床医学专业认证",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "临床医学（5+3一体化）",
+      "name_zh": "临床医学（5+3一体化）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业 江苏省品牌专业 江苏省重点专业——临床医学类核心专业 江苏省高校品牌专业建设工程一期项目 2016 年通过教育部临床医学专业认证",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "临床医学（儿科医学）",
+      "name_zh": "临床医学（儿科医学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业 江苏省品牌专业 江苏省重点专业——临床医学类核心专业 江苏省高校品牌专业建设工程一期项目 2016 年通过教育部临床医学专业认证",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "医学影像学",
+      "name_zh": "医学影像学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 特设专业 江苏省重点专业——临床医学类涵盖专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "放射医学",
+      "name_zh": "放射医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 特设专业 国家级特色专业建设点 江苏省特色专业 江苏省重点专业——临床医学类涵盖专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "法医学",
+      "name_zh": "法医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业 江苏省特色专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "医学检验技术",
+      "name_zh": "医学检验技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "生物制药",
+      "name_zh": "生物制药",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 特设专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业 江苏省特色专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://medical.suda.edu.cn/yxbbkpg/27019/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 基本专业",
+      "source_key": "directory-b896bb3cfb21"
+    }
+  ]
+}

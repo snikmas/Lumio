@@ -15,6 +15,31 @@
       "url": "https://uottawa.syntosolution.com/general-directory",
       "coverage": "complete",
       "note": "All 1,679 published entries in this public scholarship and bursary table were read in page order. Repeated award names are shown once. Some schemes have closed or are awarded after enrolment. Check the official entry for terms."
+    },
+    {
+      "url": "https://telfer.uottawa.ca/en/mscmgt/fees-and-financing/scholarships-grants-and-funding/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.uottawa.ca/faculty-medicine/graduate-postdoctoral/awards-financial-support/entrance-scholarship",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.uottawa.ca/study/fees-financial-support/scholarships-awards-overview/undergraduate-scholarships-prior-years",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://telfer.uottawa.ca/en/mba/fees-and-financing/scholarships-for-enrolled-students/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://telfer.uottawa.ca/en/mba/fees-and-financing/mba-admission-scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -8537,6 +8562,16 @@
       "title": "​​Women’s Business Network of Ottawa Scholarship Fund​ (712240300328)",
       "url": "https://uottawa.syntosolution.com/general-directory",
       "source_url": "https://uottawa.syntosolution.com/general-directory"
+    },
+    {
+      "title": "Master of Public Health Merit Scholarship",
+      "url": "https://www.uottawa.ca/faculty-medicine/graduate-postdoctoral/awards-financial-support/entrance-scholarship",
+      "source_url": "https://www.uottawa.ca/faculty-medicine/graduate-postdoctoral/awards-financial-support/entrance-scholarship",
+      "checked_on": "2026-12-05",
+      "scope_note": "MPH-specific academic merit scheme; source table permits Canadian citizens/permanent residents, not international students. Not the general Special Merit or Indigenous MPH bursary.",
+      "call_status": "undated_guidance_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

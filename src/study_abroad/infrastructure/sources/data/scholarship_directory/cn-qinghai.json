@@ -1,0 +1,266 @@
+{
+  "university_id": "cn-qinghai",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://international.qhu.edu.cn/Scholarships.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://international.qhu.edu.cn/Admissions.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://international.qhu.edu.cn/info/1051/1097.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://international.qhu.edu.cn/info/1051/1650.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-03-21undergraduate financial-aid FAQ, explicit PRC requirement. Not an international scholarship.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家励志奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-03-21undergraduate financial-aid FAQ, explicit PRC requirement. Not an international scholarship.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家助学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-03-21undergraduate financial-aid FAQ, explicit PRC requirement. Not an international scholarship.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "大学生入伍奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named university award for full-time students who enlisted while studying and returned after discharge.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "优秀学生奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university-award list in undergraduate FAQ; specific programme/selection restrictions and amounts not established by this overview.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "农牧地质类专业奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university-award list in undergraduate FAQ; specific programme/selection restrictions and amounts not established by this overview.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "科研创新奖",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named targeted undergraduate scholarship types expressly listed in FAQ; not the generic单项奖学金category counted additionally.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "优秀文体奖",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named targeted undergraduate scholarship types expressly listed in FAQ; not the generic单项奖学金category counted additionally.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "学习进步奖",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named targeted undergraduate scholarship types expressly listed in FAQ; not the generic单项奖学金category counted additionally.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "小岛奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "宝钢奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "曾宪梓优秀大学生奖励计划",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "感恩中国近现代科学家奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "感恩中国近现代科学家助学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "顶新康师傅明日朝阳奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "宁夏燕宝奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "校友基金英才奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "校友基金圆梦助学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "火箭军砺剑助学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "好读书奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "筑梦奖学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "未来助学金",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "木兰成长计划",
+      "url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "source_url": "https://zsw.qhu.edu.cn/xxgk/jzxj/56f8c2f8afa847a48fa827ec7cac74e3.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "FAQ explicitly lists these as2024–2025social award/aid programmes at QHU. Not generic fundraising categories; no current call or unrestricted international eligibility established.",
+      "call_status": "historical_2024_2025_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

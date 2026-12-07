@@ -1,0 +1,2225 @@
+{
+  "schema_version": 1,
+  "key": "cn-southwest-finance-economics",
+  "sources": [
+    {
+      "key": "gap-ab0cf2d16d1f522e42837fa5",
+      "label": "西南财经大学2026年招生专业目录 / SWUFE2026Academic Program List",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "All seven pages of the international-school programme list, with bachelor/master/PhD sections and explicit language cells. Source programme qualifiers are retained as printed within the major cell, not created from a separate research-direction column. One two-year International Business master row incorrectly repeats duration in the language column; its language remains unknown. Source English line-overflow errors are omitted rather than published as incorrect translations. Dated2026 snapshot, not a current eligibility guarantee.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+        "scope": "All seven pages of the international-school programme list, with bachelor/master/PhD sections and explicit language cells. Source programme qualifiers are retained as printed within the major cell, not created from a separate research-direction column. One two-year International Business master row incorrectly repeats duration in the language column; its language remains unknown. Source English line-overflow errors are omitted rather than published as incorrect translations. Dated2026 snapshot, not a current eligibility guarantee."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "会计学（经管国际化创新实验班）",
+      "level": "bachelor",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "会计学（经管国际化创新实验班）",
+      "name_en": "Accounting",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "工商管理（经管国际化创新实验班）",
+      "level": "bachelor",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "工商管理（经管国际化创新实验班）",
+      "name_en": "Business Administration",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "经济学（经管国际化创新实验班）",
+      "level": "bachelor",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "经济学（经管国际化创新实验班）",
+      "name_en": "Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融学（经管国际化创新实验班）",
+      "level": "bachelor",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融学（经管国际化创新实验班）",
+      "name_en": "Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国际经济与贸易（双语实验班）",
+      "level": "bachelor",
+      "unit": "国际商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际经济与贸易（双语实验班）",
+      "name_en": "International Economy and Trade (Bilingual Experimental Classes)",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国际商务（双语实验班）",
+      "level": "bachelor",
+      "unit": "国际商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际商务（双语实验班）",
+      "name_en": "International Business (Bilingual Experimental Classes)",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "工商管理",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "工商管理",
+      "name_en": "Business Administration",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "市场营销",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "市场营销",
+      "name_en": "Marketing",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "供应链管理",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "供应链管理",
+      "name_en": "Supply Chain Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人力资源管理",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人力资源管理",
+      "name_en": "Human Resource Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "工商管理（双语实验班）",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "工商管理（双语实验班）",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融学",
+      "level": "bachelor",
+      "unit": "金融学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融学",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融工程",
+      "level": "bachelor",
+      "unit": "金融学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融工程",
+      "name_en": "Financial Engineering",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "经济学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "经济学",
+      "name_en": "Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "会计学（大数据会计）",
+      "level": "bachelor",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "会计学（大数据会计）",
+      "name_en": "Accounting （Big data accounting）",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "财务管理",
+      "level": "bachelor",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "财务管理",
+      "name_en": "Financial Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "审计学",
+      "level": "bachelor",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "审计学",
+      "name_en": "Auditing",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "会计学（双语实验班）",
+      "level": "bachelor",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "会计学（双语实验班）",
+      "name_en": "Accounting (Bilingual Experimental Classes)",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "财政学",
+      "level": "bachelor",
+      "unit": "财政税务学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "财政学",
+      "name_en": "Public Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "税收学",
+      "level": "bachelor",
+      "unit": "财政税务学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "税收学",
+      "name_en": "Taxation",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "投资学",
+      "level": "bachelor",
+      "unit": "财政税务学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "投资学",
+      "name_en": "Investment",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "统计学",
+      "level": "bachelor",
+      "unit": "统计与数据科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "统计学",
+      "name_en": "Statistics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数据科学",
+      "level": "bachelor",
+      "unit": "统计与数据科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数据科学",
+      "name_en": "Data Science",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "经济统计学",
+      "level": "bachelor",
+      "unit": "统计与数据科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "经济统计学",
+      "name_en": "Economic Statistics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人工智能",
+      "level": "bachelor",
+      "unit": "计算机与人工智能学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人工智能",
+      "name_en": "Artificial Intelligence",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机与人工智能学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "计算机科学与技术",
+      "name_en": "Computer Science and Technology",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "计算机与人工智能学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数据科学与大数据技术",
+      "name_en": "Data Science and Big Data Technology",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "网络空间安全",
+      "level": "bachelor",
+      "unit": "计算机与人工智能学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "网络空间安全",
+      "name_en": "Cyberspace Security",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "法学",
+      "name_en": "Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "英语",
+      "name_en": "English",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "商务英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "商务英语",
+      "name_en": "Business English",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "行政管理",
+      "name_en": "Administrative Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "劳动与社会保障",
+      "name_en": "Labor and Social Security",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融数学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融数学",
+      "name_en": "Financial Mathematics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "汉语言文学",
+      "level": "bachelor",
+      "unit": "人文与艺术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "汉语言文学",
+      "name_en": "Chinese Language and Literature",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "新闻学",
+      "level": "bachelor",
+      "unit": "人文与艺术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "新闻学",
+      "name_en": "Journalism",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "网络与新媒体",
+      "level": "bachelor",
+      "unit": "人文与艺术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "网络与新媒体",
+      "name_en": "Internet and New Media",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "管理科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "信息管理与信息系统",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "管理科学",
+      "level": "bachelor",
+      "unit": "管理科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "管理科学",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "计算金融",
+      "level": "bachelor",
+      "unit": "管理科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "计算金融",
+      "name_en": "Computational Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "企业管理",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "企业管理",
+      "name_en": "Enterprise Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融学",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融学",
+      "name_en": "Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "西方经济学",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "西方经济学",
+      "name_en": "Western Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "政策科学与公共管理创新（公共治理与可持续发展方向）",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "政策科学与公共管理创新（公共治理与可持续发展方向）",
+      "name_en": "Policy Science and Public Management Innovation (Public Governance and Sustainable Development)",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "公共经济制度与政策（中国经济与可持续发展方向）",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "公共经济制度与政策（中国经济与可持续发展方向）",
+      "name_en": "Public Economic Institutions and Policies (Chinese Economy and Sustainable Development)",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会经济学（社会经济政策与可持续发展方向）",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会经济学（社会经济政策与可持续发展方向）",
+      "name_en": "Social Economics (Social Economic Policy and Sustainable Development)",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "世界经济",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "世界经济",
+      "name_en": "World Economy",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "发展经济学",
+      "level": "master",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "发展经济学",
+      "name_en": "Development Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国际商务",
+      "level": "master",
+      "unit": "国际商学院",
+      "languages": [],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际商务",
+      "name_en": "International Business",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion. Language cell repeats duration; instruction language not inferred."
+    },
+    {
+      "name": "国际商务",
+      "level": "master",
+      "unit": "国际商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际商务",
+      "name_en": "International Business",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国际贸易学",
+      "level": "master",
+      "unit": "国际商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际贸易学",
+      "name_en": "International Trade",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "区域国别学",
+      "level": "master",
+      "unit": "国际商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "区域国别学",
+      "name_en": "Regional Studies",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "商务英语研究",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "商务英语研究",
+      "name_en": "Business English",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "外国语言学及应用语言学",
+      "name_en": "Foreign Linguistics and Applied Linguistics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "英语语言文学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "英语语言文学",
+      "name_en": "English Language and Literature",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "翻译学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "翻译学",
+      "name_en": "Translatology",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国别与区域研究",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国别与区域研究",
+      "name_en": "Country and Regional studies",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人力资源管理",
+      "level": "master",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人力资源管理",
+      "name_en": "Human Resource Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "企业管理",
+      "level": "master",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "企业管理",
+      "name_en": "Enterprise Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "市场营销管理",
+      "level": "master",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "市场营销管理",
+      "name_en": "Marketing Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "旅游管理",
+      "level": "master",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "旅游管理",
+      "name_en": "Tourism Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "物流与供应链管理",
+      "level": "master",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "物流与供应链管理",
+      "name_en": "Logistics and Supply Chain Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "大数据管理",
+      "level": "master",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "大数据管理",
+      "name_en": "Big Data Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融学",
+      "level": "master",
+      "unit": "金融学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融学",
+      "name_en": "Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融工程",
+      "level": "master",
+      "unit": "金融学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融工程",
+      "name_en": "Financial Engineering",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "会计学",
+      "level": "master",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "会计学",
+      "name_en": "Accounting",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "财务管理",
+      "level": "master",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "财务管理",
+      "name_en": "Financial Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "审计学",
+      "level": "master",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "审计学",
+      "name_en": "Auditing",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "level": "master",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会医学与卫生事业管理",
+      "name_en": "Social Medicine and Health Service Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "行政管理",
+      "level": "master",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "行政管理",
+      "name_en": "Administrative Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "公共经济制度与政策",
+      "level": "master",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "公共经济制度与政策",
+      "name_en": "Public Economic Institutions and Policies",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "教育经济与管理",
+      "level": "master",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "教育经济与管理",
+      "name_en": "Educational Economy and Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "劳动经济学",
+      "level": "master",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "劳动经济学",
+      "name_en": "Labor Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会保障",
+      "level": "master",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会保障",
+      "name_en": "Social Security",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "计算机科学与技术",
+      "level": "master",
+      "unit": "计算机与人工智能学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "计算机科学与技术",
+      "name_en": "Computer Science and Technology",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "发展经济学",
+      "level": "master",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "发展经济学",
+      "name_en": "Development Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人口、资源与环境经济学",
+      "level": "master",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人口、资源与环境经济学",
+      "name_en": "Population, Resources and Environmental Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "世界经济",
+      "level": "master",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "世界经济",
+      "name_en": "World Economy",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "政治经济学",
+      "level": "master",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "政治经济学",
+      "name_en": "Political Economy",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "西方经济学",
+      "level": "master",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "西方经济学",
+      "name_en": "Western Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数理金融学",
+      "level": "master",
+      "unit": "数学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数理金融学",
+      "name_en": "Mathematical Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数学",
+      "level": "master",
+      "unit": "数学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数学",
+      "name_en": "Mathematics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数量经济学",
+      "level": "master",
+      "unit": "统计与数据科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数量经济学",
+      "name_en": "Quantitative Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "统计学",
+      "level": "master",
+      "unit": "统计与数据科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "统计学",
+      "name_en": "Statistics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "税收学",
+      "level": "master",
+      "unit": "财政税务学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "税收学",
+      "name_en": "Taxation",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "财政学",
+      "level": "master",
+      "unit": "财政税务学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "财政学",
+      "name_en": "Public Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "刑法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "刑法学",
+      "name_en": "Criminal Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国际法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际法学",
+      "name_en": "International Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "宪法学与行政法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "宪法学与行政法学",
+      "name_en": "Constitutional Law and Administrative Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "民商法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "民商法学",
+      "name_en": "Civil and Commercial Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "法学理论",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "法学理论",
+      "name_en": "Jurisprudence",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "法律经济学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "法律经济学",
+      "name_en": "Law and Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "环境与资源保护法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "环境与资源保护法学",
+      "name_en": "Environment and Resources Protection Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "知识产权法",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "知识产权法",
+      "name_en": "Study on Intellectual Property Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "经济法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "经济法学",
+      "name_en": "Economic Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "诉讼法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "诉讼法学",
+      "name_en": "Litigation Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融法学",
+      "name_en": "Finance Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会工作",
+      "level": "master",
+      "unit": "社会发展研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会工作",
+      "name_en": "Social Work",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会经济学",
+      "level": "master",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会经济学",
+      "name_en": "Social Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会学",
+      "level": "master",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会学",
+      "name_en": "Sociology",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人口学",
+      "level": "master",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人口学",
+      "name_en": "Demography",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "民俗学",
+      "level": "master",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "民俗学",
+      "name_en": "Folklore",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会心理学",
+      "level": "master",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会心理学",
+      "name_en": "Social Psychology",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "乡村经济管理",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "乡村经济管理",
+      "name_en": "Rural economic management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "农业经济管理",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "农业经济管理",
+      "name_en": "Agricultural Economics and Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "产业经济学",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "产业经济学",
+      "name_en": "Industrial Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "农业经济学",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "农业经济学",
+      "name_en": "Agricultural Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "区域经济学",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "区域经济学",
+      "name_en": "Regional Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国民经济学",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国民经济学",
+      "name_en": "National Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "流通经济学",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "流通经济学",
+      "name_en": "Circulation Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "消费经济学",
+      "level": "master",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "消费经济学",
+      "name_en": "Consumer Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "管理科学与工程",
+      "level": "master",
+      "unit": "管理科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "管理科学与工程",
+      "name_en": "Management Science and Engineering",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "经济哲学",
+      "level": "master",
+      "unit": "人文与艺术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "经济哲学",
+      "name_en": "Economic Philosophy",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "企业管理",
+      "level": "phd",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "企业管理",
+      "name_en": "Enterprise Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "产业经济学",
+      "level": "phd",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "产业经济学",
+      "name_en": "Industrial Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "区域经济学",
+      "level": "phd",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "区域经济学",
+      "name_en": "Regional Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融学",
+      "level": "phd",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融学",
+      "name_en": "Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "西方经济学",
+      "level": "phd",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "西方经济学",
+      "name_en": "Western Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "世界经济",
+      "level": "phd",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "世界经济",
+      "name_en": "World Economy",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "发展经济学",
+      "level": "phd",
+      "unit": "经济与管理研究院",
+      "languages": [
+        "English"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "发展经济学",
+      "name_en": "Development Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国际商务",
+      "level": "phd",
+      "unit": "国际商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际商务",
+      "name_en": "International Business",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国际贸易学",
+      "level": "phd",
+      "unit": "国际商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国际贸易学",
+      "name_en": "International Trade",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人力资源管理",
+      "level": "phd",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人力资源管理",
+      "name_en": "Human Resource Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "企业管理",
+      "level": "phd",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "企业管理",
+      "name_en": "Enterprise Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "大数据管理",
+      "level": "phd",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "大数据管理",
+      "name_en": "Big Data Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "市场营销管理",
+      "level": "phd",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "市场营销管理",
+      "name_en": "Marketing Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "旅游管理",
+      "level": "phd",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "旅游管理",
+      "name_en": "Tourism Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "物流与供应链管理",
+      "level": "phd",
+      "unit": "工商管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "物流与供应链管理",
+      "name_en": "Logistics and Supply Chain Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融学",
+      "level": "phd",
+      "unit": "金融学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融学",
+      "name_en": "Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融工程",
+      "level": "phd",
+      "unit": "金融学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融工程",
+      "name_en": "Financial Engineering",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "会计学",
+      "level": "phd",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "会计学",
+      "name_en": "Accounting",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "财务管理",
+      "level": "phd",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "财务管理",
+      "name_en": "Financial Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "审计学",
+      "level": "phd",
+      "unit": "会计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "审计学",
+      "name_en": "Auditing",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "农业经济学",
+      "level": "phd",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "农业经济学",
+      "name_en": "Agricultural Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "国民经济学",
+      "level": "phd",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "国民经济学",
+      "name_en": "National Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "区域经济学",
+      "level": "phd",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "区域经济学",
+      "name_en": "Regional Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "产业经济学",
+      "level": "phd",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "产业经济学",
+      "name_en": "Industrial Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "流通经济学",
+      "level": "phd",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "流通经济学",
+      "name_en": "Circulation Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "消费经济学",
+      "level": "phd",
+      "unit": "中国西部经济研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "消费经济学",
+      "name_en": "Consumer Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "公共经济制度与政策",
+      "level": "phd",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "公共经济制度与政策",
+      "name_en": "Public Economic Institutions and Policies",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "劳动经济学",
+      "level": "phd",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "劳动经济学",
+      "name_en": "Labor Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "行政管理",
+      "level": "phd",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "行政管理",
+      "name_en": "Administrative Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "level": "phd",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会医学与卫生事业管理",
+      "name_en": "Social Medicine and Health Service Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "教育经济与管理",
+      "level": "phd",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "教育经济与管理",
+      "name_en": "Educational Economy and Management",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会保障",
+      "level": "phd",
+      "unit": "公共管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会保障",
+      "name_en": "Social Security",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "语言社会学",
+      "level": "phd",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "语言社会学",
+      "name_en": "Sociolinguistics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "刑法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "刑法学",
+      "name_en": "Criminal Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "民商法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "民商法学",
+      "name_en": "Civil and Commercial Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "法学理论",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "法学理论",
+      "name_en": "Jurisprudence",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "经济法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "经济法学",
+      "name_en": "Economic Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "诉讼法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "诉讼法学",
+      "name_en": "Litigation Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "金融法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "金融法学",
+      "name_en": "Finance Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "法律经济学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "法律经济学",
+      "name_en": "Economics of Law",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "社会学",
+      "level": "phd",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "社会学",
+      "name_en": "Sociology",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人口学",
+      "level": "phd",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人口学",
+      "name_en": "Demography",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "民俗学",
+      "level": "phd",
+      "unit": "社会发展研究院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "民俗学",
+      "name_en": "Folklore",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人工智能理论与应用",
+      "level": "phd",
+      "unit": "计算机与人工智能学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人工智能理论与应用",
+      "name_en": "Theory and Application of Artificial Intelligence",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "发展经济学",
+      "level": "phd",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "发展经济学",
+      "name_en": "Development Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "人口、资源与环境经济学",
+      "level": "phd",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "人口、资源与环境经济学",
+      "name_en": "Population, Resources and Environmental Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "世界经济",
+      "level": "phd",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "世界经济",
+      "name_en": "World Economy",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "政治经济学",
+      "level": "phd",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "政治经济学",
+      "name_en": "Political Economy",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "西方经济学",
+      "level": "phd",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "西方经济学",
+      "name_en": "Western Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "行为经济学",
+      "level": "phd",
+      "unit": "经济学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "行为经济学",
+      "name_en": "Behavioral Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数理金融学",
+      "level": "phd",
+      "unit": "数学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数理金融学",
+      "name_en": "Mathematical Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数学",
+      "level": "phd",
+      "unit": "数学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数学",
+      "name_en": "Mathematics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "数量经济学",
+      "level": "phd",
+      "unit": "统计与数据科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "数量经济学",
+      "name_en": "Quantitative Economics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "统计学",
+      "level": "phd",
+      "unit": "统计与数据科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "统计学",
+      "name_en": "Statistics",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "税收学",
+      "level": "phd",
+      "unit": "财政税务学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "税收学",
+      "name_en": "Taxation",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "财政学",
+      "level": "phd",
+      "unit": "财政税务学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "财政学",
+      "name_en": "Public Finance",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    },
+    {
+      "name": "管理科学与工程",
+      "level": "phd",
+      "unit": "管理科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "name_zh": "管理科学与工程",
+      "name_en": "Management Science and Engineering",
+      "admissions_note": "2026 programme catalogue; not a currently open intake assertion."
+    }
+  ]
+}

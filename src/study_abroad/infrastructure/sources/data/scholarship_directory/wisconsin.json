@@ -115,6 +115,11 @@
       "url": "https://scholarships.wisc.edu/",
       "coverage": "complete",
       "note": "University-owned scholarship directory URL redirects publicly to wisc.academicworks.com. All 21 populated public pages were fetched and page 22 was empty. Award links go to official university-hosted vendor records; hidden sign-in awards are outside scope."
+    },
+    {
+      "url": "https://grad.wisc.edu/funding/fellowships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -5237,6 +5242,16 @@
       "title": "Zgarrick Family Scholarship",
       "url": "https://wisc.academicworks.com/opportunities/99700",
       "source_url": "https://scholarships.wisc.edu/"
+    },
+    {
+      "title": "National Academy of Education/Spencer Foundation Dissertation Fellowship",
+      "url": "https://grad.wisc.edu/funding/fellowships/",
+      "source_url": "https://grad.wisc.edu/funding/fellowships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

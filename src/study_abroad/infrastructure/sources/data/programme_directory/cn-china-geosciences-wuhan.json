@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-geosciences-wuhan",
+  "sources": [
+    {
+      "key": "directory-e8229bd1a295",
+      "label": "本科专业设置-欢迎访问中国地质大学！",
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 76 accepted listings. Original source title: 本科专业设置-欢迎访问中国地质大学！. Table/section headings: 本科专业设置. Source link labels: 本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9b4ed45e760b",
+      "label": "专业目录-本科生院",
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 41 accepted listings. Original source title: 专业目录-本科生院. Table/section headings: as published. Source link labels: 专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "bachelor",
+      "unit": "地球与行星科学学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 兼有第二学士学位",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地球化学",
+      "name_zh": "地球化学",
+      "level": "bachelor",
+      "unit": "地球与行星科学学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "行星科学",
+      "name_zh": "行星科学",
+      "level": "bachelor",
+      "unit": "地球与行星科学学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 兼有第二学士学位",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "石油工程",
+      "name_zh": "石油工程",
+      "level": "bachelor",
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "资源环境大数据工程",
+      "name_zh": "资源环境大数据工程",
+      "level": "bachelor",
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 兼有第二学士学位",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "材化学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材化学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": "材化学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地下水科学与工程",
+      "name_zh": "地下水科学与工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2016备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "城市地下空间工程",
+      "name_zh": "城市地下空间工程",
+      "level": "bachelor",
+      "unit": "工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2018备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": "bachelor",
+      "unit": "工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": "工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "应急技术与管理",
+      "name_zh": "应急技术与管理",
+      "level": "bachelor",
+      "unit": "工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2021备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "勘查技术与工程",
+      "name_zh": "勘查技术与工程",
+      "level": "bachelor",
+      "unit": "地空学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "level": "bachelor",
+      "unit": "地空学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地球信息科学与技术",
+      "name_zh": "地球信息科学与技术",
+      "level": "bachelor",
+      "unit": "地空学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "空间科学与技术",
+      "name_zh": "空间科学与技术",
+      "level": "bachelor",
+      "unit": "地空学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "bachelor",
+      "unit": "海洋学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "海洋工程与技术",
+      "name_zh": "海洋工程与技术",
+      "level": "bachelor",
+      "unit": "海洋学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2018备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "人工智能与自动化学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "人工智能与自动化学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "人工智能与自动化学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 兼有第二学士学位",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 兼有第二学士学位",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外语学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地理科学",
+      "name_zh": "地理科学",
+      "level": "bachelor",
+      "unit": "地理与信息工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": "地理与信息工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "遥感科学与技术",
+      "name_zh": "遥感科学与技术",
+      "level": "bachelor",
+      "unit": "地理与信息工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "地理与信息工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地理空间信息工程",
+      "name_zh": "地理空间信息工程",
+      "level": "bachelor",
+      "unit": "地理与信息工程学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2017备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2017备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "数理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "宝石及材料工艺学",
+      "name_zh": "宝石及材料工艺学",
+      "level": "bachelor",
+      "unit": "珠宝学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "产品设计（珠宝首饰设计）",
+      "name_zh": "产品设计（珠宝首饰设计）",
+      "level": "bachelor",
+      "unit": "珠宝学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "公管学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": "公管学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "公管学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公管学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 兼有第二学士学位",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "土地整治工程",
+      "name_zh": "土地整治工程",
+      "level": "bachelor",
+      "unit": "公管学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2020备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "应急管理",
+      "name_zh": "应急管理",
+      "level": "bachelor",
+      "unit": "公管学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2021备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "智慧城市与空间规划",
+      "name_zh": "智慧城市与空间规划",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "空间信息与数字技术",
+      "name_zh": "空间信息与数字技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2014备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2018备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2019备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "社会体育指导与管理",
+      "name_zh": "社会体育指导与管理",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": "艺媒学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": "艺媒学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "艺媒学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "艺媒学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": "艺媒学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2016备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": "bachelor",
+      "unit": "新能源学院",
+      "languages": [],
+      "url": "https://www.cug.edu.cn/xkjs1/bkzysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 2024备案通过",
+      "source_key": "directory-e8229bd1a295"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "bachelor",
+      "unit": "地球与行星科学学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "资源环境大数据工程",
+      "name_zh": "资源环境大数据工程",
+      "level": "bachelor",
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "材料与化学学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材料与化学学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": "材料与化学学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "城市地下空间工程",
+      "name_zh": "城市地下空间工程",
+      "level": "bachelor",
+      "unit": "工程学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "应急技术与管理",
+      "name_zh": "应急技术与管理",
+      "level": "bachelor",
+      "unit": "工程学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "勘查技术与工程",
+      "name_zh": "勘查技术与工程",
+      "level": "bachelor",
+      "unit": "地球物理与空间信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "level": "bachelor",
+      "unit": "地球物理与空间信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "地球信息科学与技术",
+      "name_zh": "地球信息科学与技术",
+      "level": "bachelor",
+      "unit": "地球物理与空间信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "空间科学与技术",
+      "name_zh": "空间科学与技术",
+      "level": "bachelor",
+      "unit": "地球物理与空间信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "海洋工程与技术",
+      "name_zh": "海洋工程与技术",
+      "level": "bachelor",
+      "unit": "海洋学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机械与电子信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "机械与电子信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "机械与电子信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "机械与电子信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "机械与电子信息学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "地理空间信息工程",
+      "name_zh": "地理空间信息工程",
+      "level": "bachelor",
+      "unit": "地理与信息工程学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学与物理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学与物理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "数学与物理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "土地整治工程",
+      "name_zh": "土地整治工程",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "应急管理",
+      "name_zh": "应急管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "空间信息与数字技术",
+      "name_zh": "空间信息与数字技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": "bachelor",
+      "unit": "新能源学院",
+      "languages": [],
+      "url": "https://bksy.cug.edu.cn/gk/zyml.htm",
+      "source_key": "directory-9b4ed45e760b"
+    }
+  ]
+}

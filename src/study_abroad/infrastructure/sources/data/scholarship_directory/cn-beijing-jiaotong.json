@@ -1,0 +1,113 @@
+{
+  "university_id": "cn-beijing-jiaotong",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://cie.bjtu.edu.cn/en/admission/scholarship-288.shtml?name=Scholarship",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectTimeout: timed out"
+    },
+    {
+      "url": "https://cie.bjtu.edu.cn/en/admission/scholarship-323.shtml",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectTimeout: timed out"
+    },
+    {
+      "url": "https://cie.bjtu.edu.cn/en/admission/scholarship-232.shtml?name=Scholarship",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectTimeout: timed out"
+    },
+    {
+      "url": "https://www.bjtu.edu.cn/",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+    },
+    {
+      "url": "https://bjtu.edu.cn/",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.bjtu.edu.cn/docs/2024-05/3aa28ff57e374540b43be35b3b29acc1.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/e5600ae2e92e4b30b181d652c30d7a9d.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.bjtu.edu.cn/docs/2024-05/37c25c5fe30840559f6ae4c03d861a28.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://wh.bjtu.edu.cn/en/zsjy/jztx/index.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://bjtu.edu.cn/docs/2024-05/739ac572de8349c08a97ac20c3b53f29.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "coverage": "partial",
+      "note": "Named funding text agent-reviewed from primary-page reader evidence checked2026-12-07. Historical/undated routes retained; not exhaustive institutional coverage. Reader-text fingerprint is not a raw response-body hash."
+    }
+  ],
+  "awards": [
+    {
+      "title": "本专科生国家奖学金",
+      "url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "source_url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "Undated BJTU student-aid policy; enrolled-student funding, not an international entrance offer.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "本专科生国家励志奖学金",
+      "url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "source_url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "Undated BJTU student-aid policy; enrolled-student funding, not an international entrance offer.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生国家奖学金",
+      "url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "source_url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "Undated BJTU student-aid policy; enrolled-student funding, not an international entrance offer.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生学业奖学金",
+      "url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "source_url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "Undated BJTU student-aid policy; enrolled-student funding, not an international entrance offer.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生国家助学金",
+      "url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "source_url": "https://bjtu.edu.cn/xxgkw/xxgk_xxgkml/xsfwgl/xsglfw_xsjlyzz/825018a3af53484a8a7b839e4b777487.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "Undated BJTU student-aid policy; enrolled-student funding, not an international entrance offer.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

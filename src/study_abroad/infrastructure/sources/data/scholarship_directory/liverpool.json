@@ -5,6 +5,26 @@
       "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder",
       "coverage": "complete",
       "note": "Every award card in the unfiltered official Scholarships Finder HTML was retrieved, including undergraduate, master’s and postgraduate-research entries, external awards and closed/conditional schemes. No HTML pagination was present; course-specific funded research projects outside the finder are not claimed."
+    },
+    {
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/nelson-yu-law-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/maternal-fetal-medicine-fee-award/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/amba-bga-diamond-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder/?level=postgraduate-research",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -442,6 +462,46 @@
       "title": "Young Adult Carer’s (YAC) Bursary",
       "url": "https://www.liverpool.ac.uk/study/paying-for-your-studies/scholarships-and-bursaries/undergraduate/yac-bursary/",
       "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder"
+    },
+    {
+      "title": "Nelson Yu Law Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/nelson-yu-law-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-researchers/other-scholarships-and-awards/nelson-yu-law-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Maternal and Fetal Medicine Fee Award",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/maternal-fetal-medicine-fee-award/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/maternal-fetal-medicine-fee-award/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Management School AMBA & BGA Diamond Scholarship",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/amba-bga-diamond-scholarship/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/amba-bga-diamond-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The Commonwealth Shared Scholarship Scheme",
+      "url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/commonwealth-shared-scholarship-scheme/",
+      "source_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/finder/?level=postgraduate-research",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

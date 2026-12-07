@@ -1,0 +1,2150 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-chemical-technology",
+  "sources": [
+    {
+      "key": "directory-cfa357721f7c",
+      "label": "BUCT 2026– CSC Scholarship (High Level Postgraduate Program)",
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 79 accepted listings. Original source title: BUCT 2026– CSC Scholarship (High Level Postgraduate Program). Table/section headings: Undergraduate Programs; Master ’ s Programs; Ph.D. Programs. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-c11843963039",
+      "label": "Programs",
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 78 accepted listings. Original source title: Programs. Table/section headings: Admission. Source link labels: Degree Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-b31e3c8e737f",
+      "label": "Single Degree",
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 58 accepted listings. Original source title: Single Degree. Table/section headings: Welcome!. Source link labels: Undergraduate Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-e30349364299",
+      "label": "Master’s Programs",
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 8 accepted listings. Original source title: Master’s Programs. Table/section headings: Welcome!. Source link labels: Master’s Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "※ Chemical Engineering and Technology",
+      "name_en": "※ Chemical Engineering and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Environmental Engineering",
+      "name_en": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Energy Chemical Engineering",
+      "name_en": "Energy Chemical Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "※ Polymer Materials and Engineering",
+      "name_en": "※ Polymer Materials and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Functional Materials",
+      "name_en": "Functional Materials",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Mechanical Design Manufacturing and Automation",
+      "name_en": "Mechanical Design Manufacturing and Automation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Safety Engineering",
+      "name_en": "Safety Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Robotics Engineering",
+      "name_en": "Robotics Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Process Equipment and Control Engineering",
+      "name_en": "Process Equipment and Control Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Automation",
+      "name_en": "Automation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Testing Techniques and Instruments",
+      "name_en": "Testing Techniques and Instruments",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "※ Computer Science and Technology",
+      "name_en": "※ Computer Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "name_en": "Artificial Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Data Science and Cloud Data Technology",
+      "name_en": "Data Science and Cloud Data Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Electronic Information Engineering",
+      "name_en": "Electronic Information Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "International Economy and Trade",
+      "name_en": "International Economy and Trade",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Information Management and Information Systems",
+      "name_en": "Information Management and Information Systems",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Financial Management",
+      "name_en": "Financial Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Big Data Management and Application",
+      "name_en": "Big Data Management and Application",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Applied Chemistry",
+      "name_en": "Applied Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "※ Chemistry",
+      "name_en": "※ Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Energy Chemistry",
+      "name_en": "Energy Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Resource Chemistry",
+      "name_en": "Resource Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Chemistry)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Digital Science and Technology",
+      "name_en": "Digital Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "name_en": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Financial Mathematics",
+      "name_en": "Financial Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Electronic Science and Technology",
+      "name_en": "Electronic Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Applied Physics",
+      "name_en": "Applied Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Public Utilities Management",
+      "name_en": "Public Utilities Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "English",
+      "name_en": "English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Administrative Management",
+      "name_en": "Administrative Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Social Sports Guidance and Management",
+      "name_en": "Social Sports Guidance and Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "※ Bioengineering",
+      "name_en": "※ Bioengineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Pharmaceutical Engineering",
+      "name_en": "Pharmaceutical Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Biomedical engineering",
+      "name_en": "Biomedical engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemical and Pharmaceutical Engineering",
+      "name_en": "Chemical and Pharmaceutical Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "(Sino-French Elite Engineering Education Program)",
+      "name_en": "(Sino-French Elite Engineering Education Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "admissions_note": "2026 published table: CSCA Exam Designated Elective Subjects: Math, (Physics)",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemical Engineering and Technology※",
+      "name_en": "Chemical Engineering and Technology※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Environmental Science and Engineering",
+      "name_en": "Environmental Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Materials Science and Engineering※",
+      "name_en": "Materials Science and Engineering※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemistry※",
+      "name_en": "Chemistry※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Engineering Mechanics",
+      "name_en": "Engineering Mechanics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Power Engineering and Engineering",
+      "name_en": "Power Engineering and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Thermophysics",
+      "name_en": "Thermophysics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Safety Science and Engineering",
+      "name_en": "Safety Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Controlling Science and Engineering",
+      "name_en": "Controlling Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Information and Communication Engineering",
+      "name_en": "Information and Communication Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Computer Science and Technology※",
+      "name_en": "Computer Science and Technology※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Management Science and Engineering",
+      "name_en": "Management Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Business Management※",
+      "name_en": "Business Management※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Technical Economy and Management.",
+      "name_en": "Technical Economy and Management.",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Physics",
+      "name_en": "Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Mathematics",
+      "name_en": "Mathematics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Electronic science and technology",
+      "name_en": "Electronic science and technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Pharmacy",
+      "name_en": "Pharmacy",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Bioengineering※",
+      "name_en": "Bioengineering※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "name_en": "Biomedical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Public Administration",
+      "name_en": "Public Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Materials Science and Engineering ※",
+      "name_en": "Materials Science and Engineering ※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemical Engineering and Technology ※",
+      "name_en": "Chemical Engineering and Technology ※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Materials Science and Chemical Engineering",
+      "name_en": "Materials Science and Chemical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemical Engineering and Technology※",
+      "name_en": "Chemical Engineering and Technology※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Environmental Science and Engineering※",
+      "name_en": "Environmental Science and Engineering※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Materials Science and",
+      "name_en": "Materials Science and",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Engineering※",
+      "name_en": "Engineering※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemistry※",
+      "name_en": "Chemistry※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Power Engineering and Engineering Thermophysics※",
+      "name_en": "Power Engineering and Engineering Thermophysics※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Controlling Science and Engineering※",
+      "name_en": "Controlling Science and Engineering※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Management Science and Engineering※",
+      "name_en": "Management Science and Engineering※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemical Engineering",
+      "name_en": "Chemical Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "and Technology※",
+      "name_en": "and Technology※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Bioengineering※",
+      "name_en": "Bioengineering※",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://en-sie.buct.edu.cn/2025/1215/c4216a215812/page.htm",
+      "source_key": "directory-cfa357721f7c"
+    },
+    {
+      "name": "Chemical Engineering and Technology",
+      "name_en": "Chemical Engineering and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Environmental Engineering",
+      "name_en": "Environmental Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Energy Chemical Engineering",
+      "name_en": "Energy Chemical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Polymer Materials and Engineering",
+      "name_en": "Polymer Materials and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Functional Materials",
+      "name_en": "Functional Materials",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Process Equipment and Control Engineering",
+      "name_en": "Process Equipment and Control Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Mechanical Design Manufacturing and Automation",
+      "name_en": "Mechanical Design Manufacturing and Automation",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Safety Engineering",
+      "name_en": "Safety Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Automation",
+      "name_en": "Automation",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Inorganic and Nonmetallic Material Engineering",
+      "name_en": "Inorganic and Nonmetallic Material Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Packaging Engineering",
+      "name_en": "Packaging Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Electronic Information Engineering",
+      "name_en": "Electronic Information Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Communication Engineering",
+      "name_en": "Communication Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Robotics Engineering",
+      "name_en": "Robotics Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "name_en": "Artificial Intelligence",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Data Science and Cloud Data Technology",
+      "name_en": "Data Science and Cloud Data Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Testing Techniques and Instruments",
+      "name_en": "Testing Techniques and Instruments",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Software Engineering",
+      "name_en": "Software Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Big Data Management and Application",
+      "name_en": "Big Data Management and Application",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "International Economy and Trade",
+      "name_en": "International Economy and Trade",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Information Management and Information System",
+      "name_en": "Information Management and Information System",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Logistics Management",
+      "name_en": "Logistics Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Financial Management",
+      "name_en": "Financial Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Economics",
+      "name_en": "Economics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Marketing Management",
+      "name_en": "Marketing Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Electronic Commerce",
+      "name_en": "Electronic Commerce",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Tourism Management",
+      "name_en": "Tourism Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Applied Chemistry",
+      "name_en": "Applied Chemistry",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Energy Chemistry",
+      "name_en": "Energy Chemistry",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Materials Chemistry",
+      "name_en": "Materials Chemistry",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Mathematics and Applied Mathenatics",
+      "name_en": "Mathematics and Applied Mathenatics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Electronic Science and Technology",
+      "name_en": "Electronic Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Information and Computational Science",
+      "name_en": "Information and Computational Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Financial Mathematics",
+      "name_en": "Financial Mathematics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Applied Physics",
+      "name_en": "Applied Physics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "English",
+      "name_en": "English",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Social Physical Education and Administration",
+      "name_en": "Social Physical Education and Administration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Administrative Management",
+      "name_en": "Administrative Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Public Utilities Management",
+      "name_en": "Public Utilities Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Biological Engineering",
+      "name_en": "Biological Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Biotechnology",
+      "name_en": "Biotechnology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "name_en": "Biomedical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Pharmaceutical Engineering",
+      "name_en": "Pharmaceutical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Chinese Language International Education",
+      "name_en": "Chinese Language International Education",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Digital Media Art",
+      "name_en": "Digital Media Art",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Product Design",
+      "name_en": "Product Design",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Industrial Design",
+      "name_en": "Industrial Design",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Chemical Engineering and Technology※",
+      "name_en": "Chemical Engineering and Technology※",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Environmental Science and Engineering",
+      "name_en": "Environmental Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Material Science and Engineering※",
+      "name_en": "Material Science and Engineering※",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Engineering Mechanics",
+      "name_en": "Engineering Mechanics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Power Engineering and Engineering Thermophysics",
+      "name_en": "Power Engineering and Engineering Thermophysics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Safety Science and Engineering",
+      "name_en": "Safety Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Controlling Science and Engineering",
+      "name_en": "Controlling Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Information and Communication Engineering",
+      "name_en": "Information and Communication Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "New Generation Electronic Information Technology",
+      "name_en": "New Generation Electronic Information Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Computer Technology",
+      "name_en": "Computer Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Control Engineering",
+      "name_en": "Control Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Computer Science and Technology※",
+      "name_en": "Computer Science and Technology※",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Management Science and Engineering",
+      "name_en": "Management Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Business Administration ※",
+      "name_en": "Business Administration ※",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Technical Economy and Management",
+      "name_en": "Technical Economy and Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Chemistry※",
+      "name_en": "Chemistry※",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Physics",
+      "name_en": "Physics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Mathematics",
+      "name_en": "Mathematics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Light Industry Technology and Engineering",
+      "name_en": "Light Industry Technology and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Public Management",
+      "name_en": "Public Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Pharmacy",
+      "name_en": "Pharmacy",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Biological Engineering ※",
+      "name_en": "Biological Engineering ※",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Marxism Theory",
+      "name_en": "Marxism Theory",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "Biochemical Engineering",
+      "name_en": "Biochemical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://english.buct.edu.cn/9643/list.htm",
+      "source_key": "directory-c11843963039"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学工程学院 https://en-chem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "能源化学工程",
+      "name_zh": "能源化学工程",
+      "level": "bachelor",
+      "unit": "化学工程学院 https://en-chem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "氢能科学与工程",
+      "name_zh": "氢能科学与工程",
+      "level": "bachelor",
+      "unit": "化学工程学院 https://en-chem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "化学工程与工艺+大数据管理与应用",
+      "name_zh": "化学工程与工艺+大数据管理与应用",
+      "level": "bachelor",
+      "unit": "化学工程学院 https://en-chem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "化学工程与工艺+法语",
+      "name_zh": "化学工程与工艺+法语",
+      "level": "bachelor",
+      "unit": "化学工程学院 https://en-chem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "环境工程+大数据管理与应用",
+      "name_zh": "环境工程+大数据管理与应用",
+      "level": "bachelor",
+      "unit": "化学工程学院 https://en-chem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院 https://en-cmse.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院 https://en-cmse.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "功能材料",
+      "name_zh": "功能材料",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院 https://en-cmse.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院 https://en-cmse.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "材料科学与工程+大数据管理与应用",
+      "name_zh": "材料科学与工程+大数据管理与应用",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院 https://en-cmse.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机电工程学院 https://mech.buct.edu.cn/enmech/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": "机电工程学院 https://mech.buct.edu.cn/enmech/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "机电工程学院 https://mech.buct.edu.cn/enmech/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": "bachelor",
+      "unit": "机电工程学院 https://mech.buct.edu.cn/enmech/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院 https://en-cist.buct.edu.cn/",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院 https://en-cist.buct.edu.cn/",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院 https://en-cist.buct.edu.cn/",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院 https://en-cist.buct.edu.cn/",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院 https://en-cist.buct.edu.cn/",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "经济管理学院 https://sem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": "经济管理学院 https://sem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": "经济管理学院 https://sem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院 https://sem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院 https://sem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济管理学院 https://sem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": "经济管理学院 https://sem.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "化学学院 https：/web.buct.edu.cn/yw/main.psp",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "能源化学",
+      "name_zh": "能源化学",
+      "level": "bachelor",
+      "unit": "化学学院 https：/web.buct.edu.cn/yw/main.psp",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "资源化学",
+      "name_zh": "资源化学",
+      "level": "bachelor",
+      "unit": "化学学院 https：/web.buct.edu.cn/yw/main.psp",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "化学+生物工程",
+      "name_zh": "化学+生物工程",
+      "level": "bachelor",
+      "unit": "化学学院 https：/web.buct.edu.cn/yw/main.psp",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "应用统计学",
+      "name_zh": "应用统计学",
+      "level": "bachelor",
+      "unit": "数理学院 https://en-cmp.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数理学院 https://en-cmp.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数理学院 https://en-cmp.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "数理学院 https://en-cmp.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "数理学院 https://en-cmp.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：物理",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "文法学院 https://en-wfxy.buct.edu.cnmain.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "文法学院 https://en-wfxy.buct.edu.cnmain.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "文法学院 https://en-wfxy.buct.edu.cnmain.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "社会体育指导与管理",
+      "name_zh": "社会体育指导与管理",
+      "level": "bachelor",
+      "unit": "文法学院 https://en-wfxy.buct.edu.cnmain.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院 https://en-life.buct.edu.cn",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院 https://en-life.buct.edu.cn",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院 https://en-life.buct.edu.cn",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "生物工程+大数据管理与应用",
+      "name_zh": "生物工程+大数据管理与应用",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院 https://en-life.buct.edu.cn",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "化学工程与工艺（中外合作办学）",
+      "name_zh": "化学工程与工艺（中外合作办学）",
+      "level": "bachelor",
+      "unit": "巴黎居里工程师学院 https://engineer-fr.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "高分子材料与工程（中外合作办学）",
+      "name_zh": "高分子材料与工程（中外合作办学）",
+      "level": "bachelor",
+      "unit": "巴黎居里工程师学院 https://engineer-fr.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "生物工程（中外合作办学）",
+      "name_zh": "生物工程（中外合作办学）",
+      "level": "bachelor",
+      "unit": "巴黎居里工程师学院 https://engineer-fr.buct.edu.cn/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：理科中文、数学 选考：化学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "艺术与设计系 https://art.buct.edu.cn/en/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": "艺术与设计系 https://art.buct.edu.cn/en/main.htm",
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA考试科目: 必考：文科中文、数学",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Chemical Engineering and Technology",
+      "name_en": "Chemical Engineering and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math (Chemistry)",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Polymer Materials and Engineering",
+      "name_en": "Polymer Materials and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math (Chemistry)",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Computer Science and",
+      "name_en": "Computer Science and",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Technology",
+      "name_en": "Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Education",
+      "name_en": "Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math (Chemistry)",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "International",
+      "name_en": "International",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math (Chemistry)",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Economic Development",
+      "name_en": "Economic Development",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math (Chemistry)",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Cooperation +",
+      "name_en": "Cooperation +",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math (Chemistry)",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Polymer Materials and Engineering（UIBE+BUCTJointDual-Degree Program）",
+      "name_en": "Polymer Materials and Engineering（UIBE+BUCTJointDual-Degree Program）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/15426/list.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: CSCA Exam Designated Elective Subjects: Math (Chemistry)",
+      "source_key": "directory-b31e3c8e737f"
+    },
+    {
+      "name": "Chemistry ※",
+      "name_en": "Chemistry ※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    },
+    {
+      "name": "Power Engineering and Engineering Thermophysics",
+      "name_en": "Power Engineering and Engineering Thermophysics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    },
+    {
+      "name": "Control Science and Engineering",
+      "name_en": "Control Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    },
+    {
+      "name": "Computer Science and Technology ※",
+      "name_en": "Computer Science and Technology ※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    },
+    {
+      "name": "Business Management ※",
+      "name_en": "Business Management ※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    },
+    {
+      "name": "Technical Economy and Management",
+      "name_en": "Technical Economy and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    },
+    {
+      "name": "Electronic Science and Technology",
+      "name_en": "Electronic Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    },
+    {
+      "name": "Bioengineering ※",
+      "name_en": "Bioengineering ※",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://apply.buct.edu.cn/14867/list.htm",
+      "source_key": "directory-e30349364299"
+    }
+  ]
+}

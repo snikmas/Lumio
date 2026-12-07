@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "key": "cn-soochow",
+  "sources": [
+    {
+      "key": "directory-fb632489de1b",
+      "label": "苏州大学国际合作交流处：本科专业（未注明目录年度）",
+      "url": "https://oversea.suda.edu.cn/11293/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 41 accepted listings. Original source title: 苏州大学国际合作交流处：本科专业（未注明目录年度）. Table/section headings: 苏州大学国际合作交流处：本科专业（未注明目录年度）. Source link labels: 苏州大学国际合作交流处：本科专业（未注明目录年度）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Undated legacy international-office undergraduate list, grouped by published school names. Historical major/unit terminology is retained; this is not a claim of current recruitment. Instruction language is not inferred from the page language."
+    }
+  ],
+  "units": [
+    {
+      "name": "凤凰传媒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "社会学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "政治与公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "艺术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "音乐学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "数学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "物理科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "材料与化学化工学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "计算机科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "电子信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "金螳螂建筑与城市环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    },
+    {
+      "name": "机电工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-fb632489de1b"
+    }
+  ]
+}

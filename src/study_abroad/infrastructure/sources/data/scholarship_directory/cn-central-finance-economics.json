@@ -1,0 +1,33 @@
+{
+  "university_id": "cn-central-finance-economics",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://sice.cufe.edu.cn/admissions/index.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://sice.cufe.edu.cn/admissions/index.htm",
+      "source_url": "https://sice.cufe.edu.cn/admissions/index.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual main-content CUFE funding-call cards,notnavbar:2027SilkRoadandHigh-LevelGraduatecallsdated2026-11-04.",
+      "call_status": "2027_named_call_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国际中文教师奖学金",
+      "url": "https://sice.cufe.edu.cn/admissions/index.htm",
+      "source_url": "https://sice.cufe.edu.cn/admissions/index.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2026callcard:Chinese+Finance/+InternationalBusiness/+EngineeringandProjectManagement/+Law MASTERprogrammes;notgeneralundergraduatefunding.",
+      "call_status": "2026_named_call_index",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

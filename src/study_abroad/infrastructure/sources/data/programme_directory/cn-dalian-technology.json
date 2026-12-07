@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "key": "cn-dalian-technology",
+  "sources": [
+    {
+      "key": "directory-4d1ec5d0afbc",
+      "label": "2027 Bachelor Programs (English-taught)-大连理工大学国际教育学院",
+      "url": "https://sie.dlut.edu.cn/info/1179/2480.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 2027 Bachelor Programs (English-taught)-大连理工大学国际教育学院. Table/section headings: 2027 Bachelor Programs (English-taught). Source link labels: 2027 Bachelor Programs (English-taught). Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-378fc182a3cb",
+      "label": "2027 Bachelor Programs (Chinese-taught)-大连理工大学国际教育学院",
+      "url": "https://sie.dlut.edu.cn/info/1179/2479.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: 2027 Bachelor Programs (Chinese-taught)-大连理工大学国际教育学院. Table/section headings: 2027 Bachelor Programs (Chinese-taught). Source link labels: 2027 Bachelor Programs (Chinese-taught). Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Undergraduates",
+      "name_en": "Undergraduates",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.dlut.edu.cn/info/1179/2480.htm",
+      "source_key": "directory-4d1ec5d0afbc"
+    },
+    {
+      "name": "(English-taught Programs)",
+      "name_en": "(English-taught Programs)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.dlut.edu.cn/info/1179/2480.htm",
+      "source_key": "directory-4d1ec5d0afbc"
+    },
+    {
+      "name": "(Chinese, Foreign Languages, Humanities & Social Sciences)",
+      "name_en": "(Chinese, Foreign Languages, Humanities & Social Sciences)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.dlut.edu.cn/info/1179/2479.htm",
+      "source_key": "directory-378fc182a3cb"
+    },
+    {
+      "name": "(Sciences & Technology, Economics & Management)",
+      "name_en": "(Sciences & Technology, Economics & Management)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.dlut.edu.cn/info/1179/2479.htm",
+      "source_key": "directory-378fc182a3cb"
+    },
+    {
+      "name": "(Architecture)",
+      "name_en": "(Architecture)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.dlut.edu.cn/info/1179/2479.htm",
+      "source_key": "directory-378fc182a3cb"
+    },
+    {
+      "name": "(Art Design)",
+      "name_en": "(Art Design)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.dlut.edu.cn/info/1179/2479.htm",
+      "source_key": "directory-378fc182a3cb"
+    }
+  ]
+}

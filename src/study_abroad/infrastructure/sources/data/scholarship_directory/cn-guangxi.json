@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-guangxi",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gxu.edu.cn/en/info/1214/3620.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://dqgc.gxu.edu.cn/zsjz_sczlxm.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "GXU Top Discipline Scholarship （for ASEAN nations）",
+      "url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "source_url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026named entry, ASEAN nations only as stated by title; exact degree/benefit/call dates not established from this official list.",
+      "call_status": "dated_named_list_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "China Southern Power Grid Company Scholarship",
+      "url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "source_url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2025 Electrical Engineering and Automation international-student award; not all majors or a verified current call.",
+      "call_status": "dated_named_list_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "GUANGXI GOVT. SCHOLARSHIP FOR ASEAN STUDENTS",
+      "url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "source_url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2025 ASEAN-student provincial award explicitly listed by GXU; not presumed participation.",
+      "call_status": "dated_named_list_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "GXU Civil Engineering Scholarship",
+      "url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "source_url": "https://www.gxu.edu.cn/en/SCHOLARSHIPS.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2024 civil-engineering scholarship, not all majors or a current round.",
+      "call_status": "dated_named_list_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://www.gxu.edu.cn/en/info/1214/3620.htm",
+      "source_url": "https://www.gxu.edu.cn/en/info/1214/3620.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2026 postgraduate university route; GXU explicitly accepts applications.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

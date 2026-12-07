@@ -32,6 +32,15 @@
       "coverage": "complete",
       "scope": "All degree-bearing entries and named degree specialisations in the public qualification search API (570 total catalogue hits across all credential types, all hits retrieved; certificates and diplomas excluded). This source group contains entries whose public is_international_available flag equals 0. That flag describes advertising/availability in this index, and does not establish visa eligibility. Academic unit, teaching language and current intake require individual verification.",
       "audience": "general"
+    },
+    {
+      "key": "bachelor-applied-economics-20261205",
+      "label": "Bachelor of Applied Economics – BApplEcon",
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-applied-economics-UBAPE",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official qualification page explicitly identifies a bachelor's degree, undergraduate study, NZQF level 7, three years full-time and 360 credits. It lists Auckland campus and distance/online study overall, and separately states that the qualification is open to international students on campus in New Zealand; international availability of the distance/online route is not inferred. The page publishes 2027 tuition estimates, not a university-wide current-intake guarantee. This single qualification supplements the previously collected directory/API entries; other qualifications are not exhausted by this source.",
+      "audience": "international"
     }
   ],
   "programmes": [
@@ -2671,6 +2680,16 @@
       "languages": [],
       "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/english-PMART1SENGL2/",
       "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Bachelor of Applied Economics – BApplEcon",
+      "level": "bachelor",
+      "campus": "Auckland campus",
+      "unit": null,
+      "languages": [],
+      "admissions_note": "Qualification page checked 2026-12-05: open to international students on campus in New Zealand. International availability of the separately listed distance/online route is not established; programme-specific entry requirements still apply.",
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-applied-economics-UBAPE",
+      "source_key": "bachelor-applied-economics-20261205"
     }
   ]
 }

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "key": "cn-sichuan-agricultural",
+  "sources": [
+    {
+      "key": "directory-f27690bcf4a2",
+      "label": "专业设置-四川农业大学",
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 84 accepted listings. Original source title: 专业设置-四川农业大学. Table/section headings: as published. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-41f2310c1873",
+      "label": "川农大教务处",
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 7 accepted listings. Original source title: 川农大教务处. Table/section headings: as published. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-99b7670f6452",
+      "label": "辅修学位招生简章",
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 15 accepted listings. Original source title: 辅修学位招生简章. Table/section headings: as published. Source link labels: 【2021年招生简章】. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "风景园林学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "生命科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "食品学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "动物医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "农学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "动物科技学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "草业科技学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "林学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "园艺学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "资源学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "机电学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "水利水电学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "艺术与传媒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "建筑与城乡规划学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "土木工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "商旅学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "水产学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "农业工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-41f2310c1873"
+    }
+  ]
+}

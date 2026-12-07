@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "key": "cn-xinjiang",
+  "sources": [
+    {
+      "key": "directory-cb4f0462d0d9",
+      "label": "新疆大学迎新网",
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?w1_V5THB3TJlfCNztg6YvhxXrgJBkwT_ncJnX9Iw6ys=.shtml",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 4 accepted listings. Original source title: 新疆大学迎新网. Table/section headings: 来源/作者： 浏览次数： 82099 发布时间：2024-05-31. Source link labels: ·新疆大学2024年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    },
+    {
+      "key": "directory-74cda13c3a96",
+      "label": "本科生教育-新疆大学",
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 51 accepted listings. Original source title: 本科生教育-新疆大学. Table/section headings: 一流本科专业建设点. Source link labels: 本科生教育. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.  Selected construction/designation list, not every undergraduate offering."
+    }
+  ],
+  "units": [
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-cb4f0462d0d9"
+    },
+    {
+      "name": "经济与管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-cb4f0462d0d9"
+    },
+    {
+      "name": "中国语言文学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-cb4f0462d0d9"
+    },
+    {
+      "name": "新闻与传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "数学与系统科学学院（数学物理研究所）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "化学学院（应用化学研究所）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "生命科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "信息科学与工程学院（网络空间安全学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "智能制造现代产业学院（机械工程学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "电气工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "建筑工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "软件学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "马克思主义学院（铸牢中华民族共同体意识研究基地、哲学研究所）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "政治与公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "旅游学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "物理科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "地理与遥感科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "纺织与服装学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "经济与管理学院（经济研究所）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "历史学院（中亚研究院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "地质与矿业工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "生态与环境学院（干旱生态环境研究所）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "交通运输工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "国际文化交流学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-74cda13c3a96"
+    }
+  ]
+}

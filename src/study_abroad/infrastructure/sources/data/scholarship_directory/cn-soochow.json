@@ -1,0 +1,63 @@
+{
+  "university_id": "cn-soochow",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://isso.medical.suda.edu.cn/c7/20261105/i14099.shtml",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://oversea.suda.edu.cn/oversea_en/05/9f/c11345a525727/page.psp",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://isso.medical.suda.edu.cn/c7/20261111/i14106.shtml",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Freshman Scholarships",
+      "url": "https://isso.medical.suda.edu.cn/c7/20261105/i14099.shtml",
+      "source_url": "https://isso.medical.suda.edu.cn/c7/20261105/i14099.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025–2026Suzhou Medical College international undergraduate selection; currently registered students only. Newly admitted eligible students automatically considered; clinical-medicine/Pharmacy grade quotas differ.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Academic Excellence Scholarships",
+      "url": "https://isso.medical.suda.edu.cn/c7/20261105/i14099.shtml",
+      "source_url": "https://isso.medical.suda.edu.cn/c7/20261105/i14099.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025–2026Suzhou Medical College international undergraduate selection; currently registered students only. Specified2021/2023/2024/2025clinical cohorts and2025Pharmacy cohort, each with grade-specific quotas.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Outstanding Student Cadre Scholarships",
+      "url": "https://isso.medical.suda.edu.cn/c7/20261105/i14099.shtml",
+      "source_url": "https://isso.medical.suda.edu.cn/c7/20261105/i14099.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025–2026Suzhou Medical College international undergraduate selection; currently registered students only. No more than1per eligible class.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Chinese Language Teachers Scholarship",
+      "url": "https://oversea.suda.edu.cn/oversea_en/05/9f/c11345a525727/page.psp",
+      "source_url": "https://oversea.suda.edu.cn/oversea_en/05/9f/c11345a525727/page.psp",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2026guideforone-year/semesterstudies,includingMarch2027semester;notallSoochowdegrees.",
+      "call_status": "historical_closed_intake_applications",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

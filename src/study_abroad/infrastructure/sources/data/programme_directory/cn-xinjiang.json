@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "key": "cn-xinjiang",
+  "sources": [
+    {
+      "key": "directory-cb4f0462d0d9",
+      "label": "新疆大学迎新网",
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?w1_V5THB3TJlfCNztg6YvhxXrgJBkwT_ncJnX9Iw6ys=.shtml",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: 新疆大学迎新网. Table/section headings: 来源/作者： 浏览次数： 82099 发布时间：2024-05-31. Source link labels: ·新疆大学2024年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9a9c49b286f9",
+      "label": "新疆大学迎新网",
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTC6KY2hK3Nz631Bc479u81U=.shtml",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: 新疆大学迎新网. Table/section headings: 新疆大学迎新网. Source link labels: 新疆大学迎新网. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. 2022 historical high-level-sports route only. Whole major cells and each printed candidate-category row are retained; total/explanation footer rows are not offerings. No degree level is inferred from the sports-table title alone; provincial, exam-subject and tuition-route conditions retain their printed row/year scope.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-60c3f1a394c7",
+      "label": "新疆大学迎新网",
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTNuOzwld5JHPuOQR2pxiQdY=.shtml",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 新疆大学迎新网. Table/section headings: 新疆大学迎新网. Source link labels: 新疆大学迎新网. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. 2021 historical high-level-sports route only. Whole major cells and each printed candidate-category row are retained; total/explanation footer rows are not offerings. No degree level is inferred from the sports-table title alone; provincial, exam-subject and tuition-route conditions retain their printed row/year scope.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-74cda13c3a96",
+      "label": "本科生教育-新疆大学",
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 51 accepted listings. Original source title: 本科生教育-新疆大学. Table/section headings: 一流本科专业建设点. Source link labels: 本科生教育. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.  Selected construction/designation list, not every undergraduate offering.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "法学（涉外法治人才）",
+      "name_zh": "法学（涉外法治人才）",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?w1_V5THB3TJlfCNztg6YvhxXrgJBkwT_ncJnX9Iw6ys=.shtml",
+      "admissions_note": "2024 published table: 备注: 外语语种为英语： CET6 480 分以上或专业四级 60 分以上或托福 60 分以上或雅思 6 分以上。",
+      "source_key": "directory-cb4f0462d0d9"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?w1_V5THB3TJlfCNztg6YvhxXrgJBkwT_ncJnX9Iw6ys=.shtml",
+      "source_key": "directory-cb4f0462d0d9"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "中国语言文学学院",
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?w1_V5THB3TJlfCNztg6YvhxXrgJBkwT_ncJnX9Iw6ys=.shtml",
+      "source_key": "directory-cb4f0462d0d9"
+    },
+    {
+      "name": "中国少数民族语言文学（维吾尔语言）",
+      "name_zh": "中国少数民族语言文学（维吾尔语言）",
+      "level": "bachelor",
+      "unit": "中国语言文学学院",
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?w1_V5THB3TJlfCNztg6YvhxXrgJBkwT_ncJnX9Iw6ys=.shtml",
+      "source_key": "directory-cb4f0462d0d9"
+    },
+    {
+      "name": "中国少数民族语言文学（维吾尔语言）",
+      "name_zh": "中国少数民族语言文学（维吾尔语言）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTC6KY2hK3Nz631Bc479u81U=.shtml",
+      "admissions_note": "2022 historical high-level-sports admission table; 考生性质: 普通类. 备注: 全国招生 2022 source explanation: this sports route is not the autonomous-region bilingual-translation talent plan; normal tuition applies.",
+      "source_key": "directory-9a9c49b286f9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTC6KY2hK3Nz631Bc479u81U=.shtml",
+      "admissions_note": "2022 historical high-level-sports admission table; 考生性质: 普通类. 备注: 全国招生（ 河北省、辽宁省、江苏省、 福建省、广东省、重庆市、 湖北省和湖南 省八 个省（市）只招收选考历史科目考生 ）",
+      "source_key": "directory-9a9c49b286f9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTC6KY2hK3Nz631Bc479u81U=.shtml",
+      "admissions_note": "2022 historical high-level-sports admission table; 考生性质: 单列类（选考外语）. No separate remark is printed for this candidate-category row; another category's provincial/subject restriction is not extrapolated.",
+      "source_key": "directory-9a9c49b286f9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTC6KY2hK3Nz631Bc479u81U=.shtml",
+      "admissions_note": "2022 historical high-level-sports admission table; 考生性质: 单列类（选考民族语文）. No separate remark is printed for this candidate-category row; another category's provincial/subject restriction is not extrapolated.",
+      "source_key": "directory-9a9c49b286f9"
+    },
+    {
+      "name": "中国少数民族语言文学（维吾尔语言）",
+      "name_zh": "中国少数民族语言文学（维吾尔语言）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTNuOzwld5JHPuOQR2pxiQdY=.shtml",
+      "admissions_note": "2021 historical high-level-sports admission table; 考生性质: 普通类. 备注: 面向全国招生（河北、辽宁、江苏、福建、湖北、湖南、重庆、广东无招生计划） 2021 source explanation: this sports route is not the autonomous-region bilingual-translation talent plan; normal tuition applies.",
+      "source_key": "directory-60c3f1a394c7"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTNuOzwld5JHPuOQR2pxiQdY=.shtml",
+      "admissions_note": "2021 historical high-level-sports admission table; 考生性质: 普通类. 备注: 全国招生（重庆、广东无招生计划） ， 必须参加高考且英语单科成绩不低于110分（ 含110分）",
+      "source_key": "directory-60c3f1a394c7"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTNuOzwld5JHPuOQR2pxiQdY=.shtml",
+      "admissions_note": "2021 historical high-level-sports admission table; 考生性质: 普通类. 备注: 全国招生（河北省、辽宁省、江苏省、湖北省和湖南五个省只招收选考历史科目考生，福建、重庆、广东无招生计划）",
+      "source_key": "directory-60c3f1a394c7"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTNuOzwld5JHPuOQR2pxiQdY=.shtml",
+      "admissions_note": "2021 historical high-level-sports admission table; 考生性质: 单列类（选考外语）. No separate remark is printed for this candidate-category row; another category's provincial/subject restriction is not extrapolated.",
+      "source_key": "directory-60c3f1a394c7"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://welcome.xju.edu.cn/Web/Home/Detail?7fzBWMuh521YJck5DrocTNuOzwld5JHPuOQR2pxiQdY=.shtml",
+      "admissions_note": "2021 historical high-level-sports admission table; 考生性质: 单列类（选考民族语文）. No separate remark is printed for this candidate-category row; another category's provincial/subject restriction is not extrapolated.",
+      "source_key": "directory-60c3f1a394c7"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学与系统科学学院（数学物理研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "化学学院（应用化学研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院（网络空间安全学院）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院（网络空间安全学院）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": "智能制造现代产业学院（机械工程学院）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "建筑工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": "马克思主义学院（铸牢中华民族共同体意识研究基地、哲学研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学与系统科学学院（数学物理研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "旅游学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "地理与遥感科学学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院（网络空间安全学院）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院（网络空间安全学院）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "纺织工程",
+      "name_zh": "纺织工程",
+      "level": "bachelor",
+      "unit": "纺织与服装学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济与管理学院（经济研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "历史学院（中亚研究院）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "建筑工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "服装与服饰设计",
+      "name_zh": "服装与服饰设计",
+      "level": "bachelor",
+      "unit": "纺织与服装学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": "地质与矿业工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济与管理学院（经济研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "生态与环境学院（干旱生态环境研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": "交通运输工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "政治与公共管理学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济与管理学院（经济研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": "bachelor",
+      "unit": "经济与管理学院（经济研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": "国际文化交流学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学与系统科学学院（数学物理研究所）",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": "地理与遥感科学学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "建筑工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    },
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "level": "bachelor",
+      "unit": "地质与矿业工程学院",
+      "languages": [],
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "source_key": "directory-74cda13c3a96"
+    }
+  ]
+}

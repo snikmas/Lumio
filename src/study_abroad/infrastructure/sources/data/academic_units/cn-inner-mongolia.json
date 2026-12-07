@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "key": "gap-3ee9377bd6ea7f915ac73ee5",
+      "label": "软件工程本科专业介绍（2026-06-27）",
+      "url": "https://zhaosheng.imu.edu.cn/zyjs1/jsjxy/rjgc.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official undergraduate admissions-site description of Software Engineering. Only the named undergraduate programme is captured; the separate postgraduate authorisation discussion is not represented as an open graduate intake. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    },
+    {
+      "key": "gap-6a15275f5e2b8f3fc7ece6c4",
+      "label": "公共管理学院本科生教育",
+      "url": "https://spm.imu.edu.cn/rcpy/bksjy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Undated live faculty page explicitly lists four undergraduate majors. Curriculum/module names elsewhere on the page are excluded. University-wide and postgraduate coverage remains partial; international admissions eligibility is not established. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "计算机学院（软件学院）",
+      "kind": "school",
+      "url": "https://zhaosheng.imu.edu.cn/zyjs1/jsjxy/rjgc.htm",
+      "source_key": "gap-3ee9377bd6ea7f915ac73ee5",
+      "parent": null
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "school",
+      "url": "https://spm.imu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "gap-6a15275f5e2b8f3fc7ece6c4",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-inner-mongolia"
+}

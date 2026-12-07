@@ -1,0 +1,37 @@
+{
+  "university_id": "cn-china-political-science-law",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://en.cupl.edu.cn/Admissions.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.cupl.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://cupl.edu.cn/",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [Errno -5] No address associated with hostname"
+    },
+    {
+      "url": "https://yx.cupl.edu.cn/attach/file/xueshengshiwugonglue/xueshengshouce/2024-09-10/381a5cc93eea1854f9d5c9e47190aa94.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200 returned an HTML stub, not the requested PDF; no award text/cycle verified. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://yjsy.cupl.edu.cn/__local/9/7E/E8/00161B1DBCFF4C3294C1264EABA_DA297571_2C7F1F.pdf?e=.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200 returned an HTML stub, not the requested PDF; no award text/cycle verified. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://yjsy.cupl.edu.cn/__local/B/A1/84/424B0FC83FED469CD13184EFE8F_8E72C813_384D95.pdf?e=.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200 returned an HTML stub, not the requested PDF; no award text/cycle verified. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": []
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "key": "cn-nanchang",
+  "sources": [
+    {
+      "key": "directory-54af73565894",
+      "label": "本科专业-南昌大学",
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 85 accepted listings. Original source title: 本科专业-南昌大学. Table/section headings: 人才培养. Source link labels: 本科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-9a9e219cdea6",
+      "label": "南昌大学2026年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 11 accepted listings. Original source title: 南昌大学2026年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2026年硕士研究生招生简章. Source link labels: 硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-8f4701013efc",
+      "label": "南昌大学2027年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 16 accepted listings. Original source title: 南昌大学2027年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2027年硕士研究生招生简章. Source link labels: 南昌大学2027年硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-3c1596a0f4c3",
+      "label": "南昌大学2025年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22146.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 5 accepted listings. Original source title: 南昌大学2025年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2025年硕士研究生招生简章. Source link labels: 南昌大学2025年硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-1a8ad1993759",
+      "label": "南昌大学2024年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 7 accepted listings. Original source title: 南昌大学2024年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2024年硕士研究生招生简章. Source link labels: 南昌大学2024年硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-95cac83f11af",
+      "label": "专业列表-南昌大学",
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 132 accepted listings. Original source title: 专业列表-南昌大学. Table/section headings: 学院与学科. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "工程建设 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "公共政策与管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "旅游学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "教育发展研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-3c1596a0f4c3"
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-3c1596a0f4c3"
+    },
+    {
+      "name": "先进制造 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "资源与环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "新闻与传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "艺术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "化学化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "数学与计算机学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "生命科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "食品学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "物理与材料学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "先进制造学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "工程建设学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "建筑与设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "软件学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "医学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "公共卫生学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "护理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "口腔医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-54af73565894"
+    }
+  ]
+}

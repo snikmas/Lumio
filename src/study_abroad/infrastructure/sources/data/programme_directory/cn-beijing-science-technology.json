@@ -1,0 +1,2300 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-science-technology",
+  "sources": [
+    {
+      "key": "directory-04a5895b8155",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 39 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027 Undergraduate Admission Brochure for International Students. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-94fe0941714b",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 40 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027 Undergraduate Programs. Source link labels: 2027 Undergraduate Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-41fa14db5da8",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 47 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027 Master's Programs. Source link labels: 2027 Master's Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-70ba42ee1ab3",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 26 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027 Doctoral Programs. Source link labels: 2027 Doctoral Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-41811b129475",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 13 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027 Introduction to English-Taught Programs. Source link labels: 2027 Introduction to English-Taught Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-59b04cbeaf20",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/62fe903fec0a43ada87087a866647baf.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027Non-Degree Programs. Source link labels: 2027Non-Degree Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-539146f501fd",
+      "label": "北京科技大学本科招生网",
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 23 accepted listings. Original source title: 北京科技大学本科招生网. Table/section headings: 北京科技大学2026年第二学士学位招生简章. Source link labels: 2026.06.12 北京科技大学2026年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-d33be28def17",
+      "label": "北京科技大学教务处",
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 53 accepted listings. Original source title: 北京科技大学教务处. Table/section headings: 培养方案和课程设置. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Mining Engineering",
+      "name_en": "Mining Engineering",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Mineral Processing Engineering",
+      "name_en": "Mineral Processing Engineering",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Engineering Mechanics",
+      "name_en": "Engineering Mechanics",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Intelligent Mining Engineering",
+      "name_en": "Intelligent Mining Engineering",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Intelligent Construction",
+      "name_en": "Intelligent Construction",
+      "level": "bachelor",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Civil Engineering",
+      "name_en": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Building Environment and Energy Application Engineering",
+      "name_en": "Building Environment and Energy Application Engineering",
+      "level": "bachelor",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Metallurgical Engineering",
+      "name_en": "Metallurgical Engineering",
+      "level": "bachelor",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Energy Storage Science and Engineering",
+      "name_en": "Energy Storage Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Materials Science and Engineering ( Chinese-medium and English-medium programs )",
+      "name_en": "Materials Science and Engineering ( Chinese-medium and English-medium programs )",
+      "level": "bachelor",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Robotics Engineering",
+      "name_en": "Robotics Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Logistics Engineering",
+      "name_en": "Logistics Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Industrial Design",
+      "name_en": "Industrial Design",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Visual Communication Design",
+      "name_en": "Visual Communication Design",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Energy and Power Engineering",
+      "name_en": "Energy and Power Engineering",
+      "level": "bachelor",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "New Energy Science and Engineering",
+      "name_en": "New Energy Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Environmental Engineering ( Chinese-medium and English-medium programs )",
+      "name_en": "Environmental Engineering ( Chinese-medium and English-medium programs )",
+      "level": "bachelor",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Automation",
+      "name_en": "Automation",
+      "level": "bachelor",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Measurement and Control Technology and Instruments",
+      "name_en": "Measurement and Control Technology and Instruments",
+      "level": "bachelor",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Intelligent Sensing Engineering",
+      "name_en": "Intelligent Sensing Engineering",
+      "level": "bachelor",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "name_en": "Artificial Intelligence",
+      "level": "bachelor",
+      "unit": "School of Intelligent Science and Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Information Security",
+      "name_en": "Information Security",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Internet of Things Engineering",
+      "name_en": "Internet of Things Engineering",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Communication Engineering",
+      "name_en": "Communication Engineering",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "name_en": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Information and Computing Science",
+      "name_en": "Information and Computing Science",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Applied Physics",
+      "name_en": "Applied Physics",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Statistics",
+      "name_en": "Statistics",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Applied Chemistry",
+      "name_en": "Applied Chemistry",
+      "level": "bachelor",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Biotechnology",
+      "name_en": "Biotechnology",
+      "level": "bachelor",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "International Economics and Trade",
+      "name_en": "International Economics and Trade",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Public Administration",
+      "name_en": "Public Administration",
+      "level": "bachelor",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Social Work",
+      "name_en": "Social Work",
+      "level": "bachelor",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": "bachelor",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "English",
+      "name_en": "English",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Japanese",
+      "name_en": "Japanese",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "German",
+      "name_en": "German",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "Mining Engineering",
+      "name_en": "Mining Engineering",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Mineral Processing Engineering",
+      "name_en": "Mineral Processing Engineering",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Engineering Mechanics",
+      "name_en": "Engineering Mechanics",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Intelligent Mining Engineering",
+      "name_en": "Intelligent Mining Engineering",
+      "level": "bachelor",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Intelligent Construction",
+      "name_en": "Intelligent Construction",
+      "level": "bachelor",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Civil Engineering",
+      "name_en": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Building Environment and Energy Application Engineering",
+      "name_en": "Building Environment and Energy Application Engineering",
+      "level": "bachelor",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Metallurgical Engineering",
+      "name_en": "Metallurgical Engineering",
+      "level": "bachelor",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Energy Storage Science and Engineering",
+      "name_en": "Energy Storage Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Materials Science and Engineering( available in Chinese and English )",
+      "name_en": "Materials Science and Engineering( available in Chinese and English )",
+      "level": "bachelor",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Robotics Engineering",
+      "name_en": "Robotics Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Vehicle Engineering",
+      "name_en": "Vehicle Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Logistics Engineering",
+      "name_en": "Logistics Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Industrial Design",
+      "name_en": "Industrial Design",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Visual Communication Design",
+      "name_en": "Visual Communication Design",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Energy and Power Engineering",
+      "name_en": "Energy and Power Engineering",
+      "level": "bachelor",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "New Energy Science and Engineering",
+      "name_en": "New Energy Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Environmental Engineering ( available in Chinese and English )",
+      "name_en": "Environmental Engineering ( available in Chinese and English )",
+      "level": "bachelor",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Automation",
+      "name_en": "Automation",
+      "level": "bachelor",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Measurement and Control Technology and Instruments",
+      "name_en": "Measurement and Control Technology and Instruments",
+      "level": "bachelor",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Intelligent Sensing Engineering",
+      "name_en": "Intelligent Sensing Engineering",
+      "level": "bachelor",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "name_en": "Artificial Intelligence",
+      "level": "bachelor",
+      "unit": "School of Intelligent Science and Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Information Security",
+      "name_en": "Information Security",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Internet of Things Engineering",
+      "name_en": "Internet of Things Engineering",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Communication Engineering",
+      "name_en": "Communication Engineering",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "name_en": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Information and Computing Science",
+      "name_en": "Information and Computing Science",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Applied Physics",
+      "name_en": "Applied Physics",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Statistics",
+      "name_en": "Statistics",
+      "level": "bachelor",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Applied Chemistry",
+      "name_en": "Applied Chemistry",
+      "level": "bachelor",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Biotechnology",
+      "name_en": "Biotechnology",
+      "level": "bachelor",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "International Economics and Trade",
+      "name_en": "International Economics and Trade",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Public Administration",
+      "name_en": "Public Administration",
+      "level": "bachelor",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Social Work",
+      "name_en": "Social Work",
+      "level": "bachelor",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": "bachelor",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "English",
+      "name_en": "English",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Japanese",
+      "name_en": "Japanese",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "German",
+      "name_en": "German",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/6af7b4dc01f248db8976d07d4fb4e592.htm",
+      "source_key": "directory-94fe0941714b"
+    },
+    {
+      "name": "Mining Engineering",
+      "name_en": "Mining Engineering",
+      "level": "master",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Geology",
+      "name_en": "Geology",
+      "level": "master",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Safety Science and Engineering( available in Chinese and English )",
+      "name_en": "Safety Science and Engineering( available in Chinese and English )",
+      "level": "master",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Mineral Processing Engineering",
+      "name_en": "Mineral Processing Engineering",
+      "level": "master",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Mechanics (Engineering)",
+      "name_en": "Mechanics (Engineering)",
+      "level": "master",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Civil Engineering",
+      "name_en": "Civil Engineering",
+      "level": "master",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Heating, Gas Supply, Ventilation and Air Conditioning Engineering",
+      "name_en": "Heating, Gas Supply, Ventilation and Air Conditioning Engineering",
+      "level": "master",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Metallurgical Engineering( available in Chinese and English )",
+      "name_en": "Metallurgical Engineering( available in Chinese and English )",
+      "level": "master",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Energy Storage Chemistry and Physics",
+      "name_en": "Energy Storage Chemistry and Physics",
+      "level": "master",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "master",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": "master",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Design Science",
+      "name_en": "Design Science",
+      "level": "master",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Logistics Engineering",
+      "name_en": "Logistics Engineering",
+      "level": "master",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Environmental Science and Engineering( available in Chinese and English )",
+      "name_en": "Environmental Science and Engineering( available in Chinese and English )",
+      "level": "master",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Power Engineering and Engineering Thermophysics",
+      "name_en": "Power Engineering and Engineering Thermophysics",
+      "level": "master",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Control Science and Engineering",
+      "name_en": "Control Science and Engineering",
+      "level": "master",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Instrument Science and Technology",
+      "name_en": "Instrument Science and Technology",
+      "level": "master",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Artificial Intelligence Science and Engineering",
+      "name_en": "Artificial Intelligence Science and Engineering",
+      "level": "master",
+      "unit": "School of Intelligent Science and Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Information and Communication Engineering ( available in Chinese and English )",
+      "name_en": "Information and Communication Engineering ( available in Chinese and English )",
+      "level": "master",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "master",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Mathematics",
+      "name_en": "Mathematics",
+      "level": "master",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Physics",
+      "name_en": "Physics",
+      "level": "master",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Statistics",
+      "name_en": "Statistics",
+      "level": "master",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Mechanics (Science)",
+      "name_en": "Mechanics (Science)",
+      "level": "master",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Biology",
+      "name_en": "Biology",
+      "level": "master",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": "master",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Chemical Engineering and Technology",
+      "name_en": "Chemical Engineering and Technology",
+      "level": "master",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Biotechnology and Engineering",
+      "name_en": "Biotechnology and Engineering",
+      "level": "master",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Enterprise Management( available in Chinese and English )",
+      "name_en": "Enterprise Management( available in Chinese and English )",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Applied Economics",
+      "name_en": "Applied Economics",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "International Trade( available in English )",
+      "name_en": "International Trade( available in English )",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Technology Economics and Management",
+      "name_en": "Technology Economics and Management",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Management Science and Engineering( available in Chinese and English )",
+      "name_en": "Management Science and Engineering( available in Chinese and English )",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Public Administration (Specialization in Public Administration)",
+      "name_en": "Public Administration (Specialization in Public Administration)",
+      "level": "master",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Public Administration (Specialization in Educational Policy and Management ， available in English )",
+      "name_en": "Public Administration (Specialization in Educational Policy and Management ， available in English )",
+      "level": "master",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Sociology( available in Chinese and English )",
+      "name_en": "Sociology( available in Chinese and English )",
+      "level": "master",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": "master",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Education",
+      "name_en": "Education",
+      "level": "master",
+      "unit": "School of Humanities and Social Science",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Foreign Language and Literature (Specialization in English Language and Literature)",
+      "name_en": "Foreign Language and Literature (Specialization in English Language and Literature)",
+      "level": "master",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Foreign Language and Literature (Specialization in Foreign Linguistics and Applied Linguistics)",
+      "name_en": "Foreign Language and Literature (Specialization in Foreign Linguistics and Applied Linguistics)",
+      "level": "master",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Marxist Theory",
+      "name_en": "Marxist Theory",
+      "level": "master",
+      "unit": "School of Marxism",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Philosophy of Science and Technology",
+      "name_en": "Philosophy of Science and Technology",
+      "level": "master",
+      "unit": "School of Marxism",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "History of Science and Technology",
+      "name_en": "History of Science and Technology",
+      "level": "master",
+      "unit": "Institute for Cultural Heritage and History of Science & Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Agriculture",
+      "name_en": "Agriculture",
+      "level": "master",
+      "unit": "School of Advanced Agricultural Sciences",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": "master",
+      "unit": "Collaborative Innovation Center of Steel Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Metallurgical Engineering",
+      "name_en": "Metallurgical Engineering",
+      "level": "master",
+      "unit": "Collaborative Innovation Center of Steel Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Safety Science and Engineering",
+      "name_en": "Safety Science and Engineering",
+      "level": "phd",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Mining Engineering",
+      "name_en": "Mining Engineering",
+      "level": "phd",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Mechanics (Engineering)",
+      "name_en": "Mechanics (Engineering)",
+      "level": "phd",
+      "unit": "School of Resources and Safety Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Civil Engineering",
+      "name_en": "Civil Engineering",
+      "level": "phd",
+      "unit": "School of Future Urban Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Metallurgical Engineering",
+      "name_en": "Metallurgical Engineering",
+      "level": "phd",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Energy Storage Chemistry and Physics",
+      "name_en": "Energy Storage Chemistry and Physics",
+      "level": "phd",
+      "unit": "School of Metallurgical and Ecological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "phd",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Nano Science and Engineering",
+      "name_en": "Nano Science and Engineering",
+      "level": "phd",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Logistics Engineering",
+      "name_en": "Logistics Engineering",
+      "level": "phd",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Environmental Science and Engineering",
+      "name_en": "Environmental Science and Engineering",
+      "level": "phd",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Power Engineering and Engineering Thermophysics",
+      "name_en": "Power Engineering and Engineering Thermophysics",
+      "level": "phd",
+      "unit": "School of Energy and Environmental Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Control Science and Engineering",
+      "name_en": "Control Science and Engineering",
+      "level": "phd",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Instrument Science and Technology",
+      "name_en": "Instrument Science and Technology",
+      "level": "phd",
+      "unit": "School of Automation and Electrical Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Artificial Intelligence Science and Engineering",
+      "name_en": "Artificial Intelligence Science and Engineering",
+      "level": "phd",
+      "unit": "School of Intelligent Science and Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "phd",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Information and Communication Engineering",
+      "name_en": "Information and Communication Engineering",
+      "level": "phd",
+      "unit": "School of Computer and Communication Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Physics",
+      "name_en": "Physics",
+      "level": "phd",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Applied Mathematics and Engineering Science",
+      "name_en": "Applied Mathematics and Engineering Science",
+      "level": "phd",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Mechanics (Science)",
+      "name_en": "Mechanics (Science)",
+      "level": "phd",
+      "unit": "School of Mathematics and Physics",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": "phd",
+      "unit": "School of Chemical and Biological Engineering",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": "phd",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Management Science and Engineering",
+      "name_en": "Management Science and Engineering",
+      "level": "phd",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Foreign Language and Literature",
+      "name_en": "Foreign Language and Literature",
+      "level": "phd",
+      "unit": "School of Foreign Studies",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Marxist Theory",
+      "name_en": "Marxist Theory",
+      "level": "phd",
+      "unit": "School of Marxism",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "History of Science and Technology",
+      "name_en": "History of Science and Technology",
+      "level": "phd",
+      "unit": "Institute for Cultural Heritage and History of Science & Technology",
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/3b155e66e27f4704b35bd2ea10035ad1.htm",
+      "source_key": "directory-70ba42ee1ab3"
+    },
+    {
+      "name": "Environmental Engineering",
+      "name_en": "Environmental Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Metallurgical Engineering",
+      "name_en": "Metallurgical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Safety Science and Engineering",
+      "name_en": "Safety Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Environmental Science and Engineering",
+      "name_en": "Environmental Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Information and Communication Engineering",
+      "name_en": "Information and Communication Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Enterprise Management",
+      "name_en": "Enterprise Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Management Science and Engineering",
+      "name_en": "Management Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "International Trade",
+      "name_en": "International Trade",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Public Administration",
+      "name_en": "Public Administration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "Sociology",
+      "name_en": "Sociology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "MBA",
+      "name_en": "MBA",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "MBA",
+      "name_en": "MBA",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+      "source_key": "directory-41811b129475"
+    },
+    {
+      "name": "One semester-Chinese Language Program",
+      "name_en": "One semester-Chinese Language Program",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/62fe903fec0a43ada87087a866647baf.htm",
+      "source_key": "directory-59b04cbeaf20"
+    },
+    {
+      "name": "One year-Chinese Language Program",
+      "name_en": "One year-Chinese Language Program",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/62fe903fec0a43ada87087a866647baf.htm",
+      "source_key": "directory-59b04cbeaf20"
+    },
+    {
+      "name": "Pre-degree Program",
+      "name_en": "Pre-degree Program",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://iscen.ustb.edu.cn/Admissions/62fe903fec0a43ada87087a866647baf.htm",
+      "source_key": "directory-59b04cbeaf20"
+    },
+    {
+      "name": "Pre- d egree Program",
+      "name_en": "Pre- d egree Program",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iscen.ustb.edu.cn/Admissions/62fe903fec0a43ada87087a866647baf.htm",
+      "source_key": "directory-59b04cbeaf20"
+    },
+    {
+      "name": "Chinese Language Program",
+      "name_en": "Chinese Language Program",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iscen.ustb.edu.cn/Admissions/62fe903fec0a43ada87087a866647baf.htm",
+      "source_key": "directory-59b04cbeaf20"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "冶金工程",
+      "name_zh": "冶金工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "储能科学与工程",
+      "name_zh": "储能科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "智能感知工程",
+      "name_zh": "智能感知工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.ustb.edu.cn/xwgg/tzgg/c94391eb7d4b40adbe4ef94ec13c6740.htm",
+      "source_key": "directory-539146f501fd"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "冶金工程",
+      "name_zh": "冶金工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "无机非金属材料工程",
+      "name_zh": "无机非金属材料工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "纳米材料与技术",
+      "name_zh": "纳米材料与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "矿物资源工程",
+      "name_zh": "矿物资源工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "矿物加工工程",
+      "name_zh": "矿物加工工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "物流工程",
+      "name_zh": "物流工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/zysz_/index.htm",
+      "source_key": "directory-d33be28def17"
+    }
+  ]
+}

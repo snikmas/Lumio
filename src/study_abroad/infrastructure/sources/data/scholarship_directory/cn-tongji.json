@@ -1,0 +1,133 @@
+{
+  "university_id": "cn-tongji",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://study.tongji.edu.cn/en/Admission_Information/Scholarship/School_Scholarship.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://study.tongji.edu.cn/__local/A/47/D7/D98D91C973F84276A349FB806A7_E033BF03_29DEF.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Programme-specific MGM funding table, not universal full Tongji tuition coverage.",
+      "call_status": "undated_programme_detail",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Shanghai Municipal Government Scholarship",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Programme-specific MGM funding table, not universal full Tongji tuition coverage.",
+      "call_status": "undated_programme_detail",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "MGM Excellence Scholarship",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Self-supporting current MGM students, top50% byfirst-semester academic performance.",
+      "call_status": "undated_current_student_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "VLINKER City Partnership Scholarship",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current MGM students engaged in city/culture/community affairs.",
+      "call_status": "undated_current_student_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Tongji University President Scholarship",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current full-time international-student merit; first≤1%,second≤3%,third≤7%; special fromfirst-grade candidates, may be vacant.",
+      "call_status": "undated_current_student_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Tongji University Bull International Exchange Scholarship",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current international master students, international-exchange activity achievement; not a universal admissions award.",
+      "call_status": "undated_current_student_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Tongji University Bull New Energy Scholarship",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current international master students in new-energy-related disciplines.",
+      "call_status": "undated_current_student_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Tongji University Outstanding International Student Volunteer Award",
+      "url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "source_url": "https://mgm.tongji.edu.cn/Admissions/Tuition_Fee___Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Outstanding current international-student volunteers, not all incoming applicants.",
+      "call_status": "undated_current_student_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Marine Scholarship of China",
+      "url": "https://study.tongji.edu.cn/en/Admission_Information/Scholarship/School_Scholarship.htm",
+      "source_url": "https://study.tongji.edu.cn/en/Admission_Information/Scholarship/School_Scholarship.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2027award call in Tongji ISO main-content list dated2026-10-25; not proof all nationalities/majors eligible.",
+      "call_status": "2027_named_call_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Tongji University International Student Excellence Scholarship",
+      "url": "https://study.tongji.edu.cn/en/Admission_Information/Scholarship/School_Scholarship.htm",
+      "source_url": "https://study.tongji.edu.cn/en/Admission_Information/Scholarship/School_Scholarship.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university award-programme listing dated2026-10-23; detailed eligibility/benefit not established by index.",
+      "call_status": "dated_named_list_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Chinese Language Teachers Scholarship",
+      "url": "https://study.tongji.edu.cn/__local/A/47/D7/D98D91C973F84276A349FB806A7_E033BF03_29DEF.pdf",
+      "source_url": "https://study.tongji.edu.cn/__local/A/47/D7/D98D91C973F84276A349FB806A7_E033BF03_29DEF.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026guide, with one-semesterSeptember2026/March2027routes; recommending institution required; not all international degrees.",
+      "call_status": "2026_2027_dated_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

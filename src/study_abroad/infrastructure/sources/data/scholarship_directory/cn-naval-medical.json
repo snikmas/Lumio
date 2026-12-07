@@ -1,0 +1,94 @@
+{
+  "university_id": "cn-naval-medical",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.smmu.edu.cn/2025/0930/c463a4929/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://ao.smmu.edu.cn/2026/0930/c464a5040/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://ao.smmu.edu.cn/2025/0930/c428a4929/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家奖学金",
+      "url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "source_url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual image-only2026civilian-master-admissions guide,page9explicitly lists these awards for local-plan NON-DIRECTED postgraduates. Not military-plan or international-student entitlement.",
+      "call_status": "historical_2026_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家助学金",
+      "url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "source_url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual image-only2026civilian-master-admissions guide,page9explicitly lists these awards for local-plan NON-DIRECTED postgraduates. Not military-plan or international-student entitlement.",
+      "call_status": "historical_2026_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "学业奖学金",
+      "url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "source_url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual image-only2026civilian-master-admissions guide,page9explicitly lists these awards for local-plan NON-DIRECTED postgraduates. Not military-plan or international-student entitlement.",
+      "call_status": "historical_2026_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "新生奖学金",
+      "url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "source_url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual image-only2026civilian-master-admissions guide,page9explicitly lists these awards for local-plan NON-DIRECTED postgraduates. Not military-plan or international-student entitlement.",
+      "call_status": "historical_2026_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "公共卫生奖学金",
+      "url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "source_url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual image-only2026civilian-master-admissions guide,page9explicitly lists these awards for local-plan NON-DIRECTED postgraduates. Not military-plan or international-student entitlement.",
+      "call_status": "historical_2026_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "长海医院奖学金",
+      "url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "source_url": "https://ao.smmu.edu.cn/_upload/article/files/00/a8/7bbc75e44d439471fcca9fbdf9ae/371adca4-7a0f-4c35-8940-c8167db6f8a1.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual image-only2026civilian-master-admissions guide,page9explicitly lists these awards for local-plan NON-DIRECTED postgraduates. Not military-plan or international-student entitlement.",
+      "call_status": "historical_2026_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

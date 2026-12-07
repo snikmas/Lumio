@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "key": "cn-shanghai",
+  "sources": [
+    {
+      "key": "directory-0a862204f4ff",
+      "label": "上海大学2026年招收台湾高中毕业生招生简章-上海大学本科招生网",
+      "url": "https://bkzsw.shu.edu.cn/info/7813/38090.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 5 accepted listings. Original source title: 上海大学2026年招收台湾高中毕业生招生简章-上海大学本科招生网. Table/section headings: 六 、 院校招生管理机构. Source link labels: 上海大学2026年招收台湾高中毕业生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    }
+  ],
+  "units": [
+    {
+      "name": "管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-0a862204f4ff"
+    },
+    {
+      "name": "理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-0a862204f4ff"
+    },
+    {
+      "name": "机电工程与自动化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-0a862204f4ff"
+    },
+    {
+      "name": "计算机工程与科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-0a862204f4ff"
+    }
+  ]
+}

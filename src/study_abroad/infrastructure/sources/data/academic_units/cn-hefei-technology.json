@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "label": "2026 HFUT Undergraduate Majors for International Students",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "All18 numbered rows of Appendix1 linked from the2026 official undergraduate international admission guide https://iec.hfut.edu.cn/2025/1128/c11677a316558/page.htm . Instruction language and school follow the workbook cells, including genuinely merged school cells. Other levels/routes are not asserted exhausted. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Instrment Science and Opto-electronics Engineering",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    },
+    {
+      "name": "School of Electrical Engineering and Automation",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    },
+    {
+      "name": "School of Computer Science and Information Engineering",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    },
+    {
+      "name": "School of Civil Engineering",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    },
+    {
+      "name": "School of Architecture and Art",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    },
+    {
+      "name": "School of Management",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    },
+    {
+      "name": "School of Foreign Studies",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    },
+    {
+      "name": "School of Economics",
+      "kind": "school",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-hefei-technology"
+}

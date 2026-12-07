@@ -1,0 +1,53 @@
+{
+  "university_id": "cn-beijing-normal",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://iso.bnu.edu.cn/en/pages?cid=482&pid=206",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "BNU New International Student Scholarship",
+      "url": "https://iso.bnu.edu.cn/en/article?cid=478&pid=205",
+      "source_url": "https://iso.bnu.edu.cn/en/pages?cid=482&pid=206",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit named scholarship in the International Students Office prospective-student list. Specific nationality, programme, benefit and current-cycle application conditions are not established by this index alone.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "BNU “Forbidden City Scholarship”",
+      "url": "https://iso.bnu.edu.cn/en/pages?cid=537&pid=205",
+      "source_url": "https://iso.bnu.edu.cn/en/pages?cid=482&pid=206",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit named prospective-student scholarship in BNU ISO list; not a general scholarship category. Current-cycle eligibility and benefits require its detailed call.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "BNU \"Silk Road Muduo Scholarship\"",
+      "url": "https://iso.bnu.edu.cn/en/pages?cid=540&pid=205",
+      "source_url": "https://iso.bnu.edu.cn/en/pages?cid=482&pid=206",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named prospective-student programme in BNU ISO list. The separately retrieved Chinese standing management policy applies to Silk Road Muduo and specified Belt-and-Road teacher-plan recipients; it does not establish a current application deadline.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "BNU Yearly Scholarship",
+      "url": "https://iso.bnu.edu.cn/en/pages?cid=482&pid=206",
+      "source_url": "https://iso.bnu.edu.cn/en/pages?cid=482&pid=206",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current-student award, not an incoming-admissions offer. The displayed application is historical2018–2019; no current open round established.",
+      "call_status": "historical_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

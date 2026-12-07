@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "key": "cn-shanghai",
+  "sources": [
+    {
+      "key": "directory-64d3a4db97d8",
+      "label": "上海大学2026年上海市综合评价录取改革试点招生简章-上海大学本科招生网",
+      "url": "https://bkzsw.shu.edu.cn/info/7763/38650.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 6 accepted listings. Original source title: 上海大学2026年上海市综合评价录取改革试点招生简章-上海大学本科招生网. Table/section headings: 上海大学2026年上海市综合评价录取改革试点招生简章. Source link labels: 上海大学2026年上海市综合评价录取改革试点招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-0a862204f4ff",
+      "label": "上海大学2026年招收台湾高中毕业生招生简章-上海大学本科招生网",
+      "url": "https://bkzsw.shu.edu.cn/info/7813/38090.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 上海大学2026年招收台湾高中毕业生招生简章-上海大学本科招生网. Table/section headings: 六 、 院校招生管理机构. Source link labels: 上海大学2026年招收台湾高中毕业生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "理科试验班",
+      "name_zh": "理科试验班",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7763/38650.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 物理 + 化学; 备注: 钱伟长学院 （国家试点学院） 。 原则 上在 第一学年内根据我校相关规定进行专业分流。",
+      "source_key": "directory-64d3a4db97d8"
+    },
+    {
+      "name": "电子信息类",
+      "name_zh": "电子信息类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7763/38650.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 物理 + 化学; 备注: 未来技术学院。 原则 上在 第一学年内根据我校相关规定进行专业分流。",
+      "source_key": "directory-64d3a4db97d8"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7763/38650.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 物理 + 化学; 备注: 微电子学院",
+      "source_key": "directory-64d3a4db97d8"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7763/38650.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 物理 + 化学; 备注: 计算机工程与科学学院",
+      "source_key": "directory-64d3a4db97d8"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7763/38650.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 物理 + 化学; 备注: 计算机工程与科学学院",
+      "source_key": "directory-64d3a4db97d8"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7763/38650.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 物理 + 化学; 备注: 理学院",
+      "source_key": "directory-64d3a4db97d8"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7813/38090.htm",
+      "source_key": "directory-0a862204f4ff"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7813/38090.htm",
+      "source_key": "directory-0a862204f4ff"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7813/38090.htm",
+      "admissions_note": "2026 published table: 备注: 不招色盲",
+      "source_key": "directory-0a862204f4ff"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": "机电工程与自动化学院",
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7813/38090.htm",
+      "source_key": "directory-0a862204f4ff"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": "计算机工程与科学学院",
+      "languages": [],
+      "url": "https://bkzsw.shu.edu.cn/info/7813/38090.htm",
+      "admissions_note": "2026 published table: 备注: 不招色盲",
+      "source_key": "directory-0a862204f4ff"
+    }
+  ]
+}

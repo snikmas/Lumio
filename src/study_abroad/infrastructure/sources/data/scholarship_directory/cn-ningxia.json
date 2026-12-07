@@ -1,0 +1,123 @@
+{
+  "university_id": "cn-ningxia",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://graduate.nxu.edu.cn/info/1020/8613.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.nxu.edu.cn/info/1569/36426.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家助学金",
+      "url": "https://graduate.nxu.edu.cn/info/1020/8613.htm",
+      "source_url": "https://graduate.nxu.edu.cn/info/1020/8613.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027national master-admissions brochure; not evidence of international-student scholarship eligibility.",
+      "call_status": "2027_admission_brochure_not_award_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家奖学金",
+      "url": "https://graduate.nxu.edu.cn/info/1020/8613.htm",
+      "source_url": "https://graduate.nxu.edu.cn/info/1020/8613.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027national master-admissions brochure; not evidence of international-student scholarship eligibility.",
+      "call_status": "2027_admission_brochure_not_award_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "学业奖学金",
+      "url": "https://graduate.nxu.edu.cn/info/1020/8613.htm",
+      "source_url": "https://graduate.nxu.edu.cn/info/1020/8613.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027national master-admissions brochure; not evidence of international-student scholarship eligibility.",
+      "call_status": "2027_admission_brochure_not_award_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "专业奖学金",
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "source_url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2023policy expressly establishes this monetary current-full-time-undergraduate award; policy title is not counted. Specified current undergraduate majors; suspension/probation restrictions.",
+      "call_status": "2023_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "综合奖学金",
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "source_url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2023policy expressly establishes this monetary current-full-time-undergraduate award; policy title is not counted. Annual comprehensive assessment; failing-course/discipline/activity restrictions.",
+      "call_status": "2023_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "学习进步奖",
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "source_url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2023policy expressly establishes this monetary current-full-time-undergraduate award; policy title is not counted. Class academic rank improves by at least class-size×40% places.",
+      "call_status": "2023_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "科研奖",
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "source_url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2023policy expressly establishes this monetary current-full-time-undergraduate award; policy title is not counted. Specified publications/patents/published works/academic presentations.",
+      "call_status": "2023_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "创新创业奖",
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "source_url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2023policy expressly establishes this monetary current-full-time-undergraduate award; policy title is not counted. Specified national/provincial entrepreneurship-competition achievements.",
+      "call_status": "2023_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "文体活动优秀奖",
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "source_url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2023policy expressly establishes this monetary current-full-time-undergraduate award; policy title is not counted. Specified national arts/sports competition achievements.",
+      "call_status": "2023_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "特殊贡献奖",
+      "url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "source_url": "https://rzsy.nxu.edu.cn/__local/6/99/35/18782EAACA6C2F5FC05B394D73C_227E73C6_3D1AD.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2023policy expressly establishes this monetary current-full-time-undergraduate award; policy title is not counted. Exceptional contribution and university honour; assessed through school procedure.",
+      "call_status": "2023_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

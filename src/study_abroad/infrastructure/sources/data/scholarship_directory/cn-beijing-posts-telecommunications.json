@@ -1,0 +1,29 @@
+{
+  "university_id": "cn-beijing-posts-telecommunications",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://xsc.bupt.edu.cn/info/1065/1566.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://xsc.bupt.edu.cn/jgjs/gzzd/xsgl.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "北京邮电大学研究生学业奖学金",
+      "url": "https://xsc.bupt.edu.cn/info/1065/1566.htm",
+      "source_url": "https://xsc.bupt.edu.cn/info/1065/1566.htm",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual Graduate Academic Scholarship governed by the policy, not the policy document title counted as an award.",
+      "call_status": "standing_policy_not_specific_open_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

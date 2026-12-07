@@ -1,0 +1,33 @@
+{
+  "university_id": "cn-china-pharmaceutical",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://international.cpu.edu.cn/362/list1.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "2027 Nanjing Government Scholarship",
+      "url": "https://international.cpu.edu.cn/cb/d0/c362a248784/page.htm",
+      "source_url": "https://international.cpu.edu.cn/362/list1.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "One of all three records on official scholarship listing:14per page,3total,1/1pages.",
+      "call_status": "details_not_verified",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "2027 CPU-CSC High Level Postgraduate Program",
+      "url": "https://international.cpu.edu.cn/f6/79/c362a194169/page.htm",
+      "source_url": "https://international.cpu.edu.cn/362/list1.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "One of all three records on official scholarship listing:14per page,3total,1/1pages.",
+      "call_status": "details_not_verified",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

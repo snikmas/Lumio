@@ -35,6 +35,16 @@
       "url": "https://www.leeds.ac.uk/scholarships?page=2&query=",
       "coverage": "complete",
       "note": "All ten named awards on the second results page."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/undergraduate-funding-university/doc/international-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sport.leeds.ac.uk/sport/performance-sport-scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -227,6 +237,36 @@
       "title": "Undergraduate International Regional Scholarships",
       "url": "https://www.leeds.ac.uk/scholarships",
       "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "International Regional Scholarships",
+      "url": "https://www.leeds.ac.uk/undergraduate-funding-university/doc/international-scholarships",
+      "source_url": "https://www.leeds.ac.uk/undergraduate-funding-university/doc/international-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Sports Scholarships",
+      "url": "https://sport.leeds.ac.uk/leeds-gryphons/performance-sport-scholarships/",
+      "source_url": "https://sport.leeds.ac.uk/sport/performance-sport-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Sports Bursary",
+      "url": "https://sport.leeds.ac.uk/leeds-gryphons/performance-sport-scholarships/",
+      "source_url": "https://sport.leeds.ac.uk/sport/performance-sport-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

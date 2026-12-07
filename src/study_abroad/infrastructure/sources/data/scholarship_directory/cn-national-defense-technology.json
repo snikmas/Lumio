@@ -1,0 +1,78 @@
+{
+  "university_id": "cn-national-defense-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://english.nudt.edu.cn/nav/International/index.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://english.nudt.edu.cn/nav/Academics/index.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.nudt.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.nudt.edu.cn/zsjy/index.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.nudt.edu.cn/zsjy/bkszsw/index.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://yjszs.nudt.edu.cn/attached/file/20190428/20190428152451_90.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://yjszs.nudt.edu.cn/attached/file/20221128/20221128171809_333.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://yjszs.nudt.edu.cn/attached/file/20260427/20260427091123_719.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "学业奖学金",
+      "url": "https://yjszs.nudt.edu.cn/attached/file/20221128/20221128171809_333.pdf",
+      "source_url": "https://yjszs.nudt.edu.cn/attached/file/20221128/20221128171809_333.pdf",
+      "checked_on": "2026-12-07",
+      "scope_note": "2023 NUDT civilian doctoral funding section; historical, not evidence of international admission eligibility.",
+      "call_status": "historical_2023_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家奖学金",
+      "url": "https://yjszs.nudt.edu.cn/attached/file/20221128/20221128171809_333.pdf",
+      "source_url": "https://yjszs.nudt.edu.cn/attached/file/20221128/20221128171809_333.pdf",
+      "checked_on": "2026-12-07",
+      "scope_note": "2023 NUDT civilian doctoral funding section; historical, not evidence of international admission eligibility.",
+      "call_status": "historical_2023_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "新生奖学金",
+      "url": "https://yjszs.nudt.edu.cn/attached/file/20221128/20221128171809_333.pdf",
+      "source_url": "https://yjszs.nudt.edu.cn/attached/file/20221128/20221128171809_333.pdf",
+      "checked_on": "2026-12-07",
+      "scope_note": "2023 NUDT civilian doctoral funding section; historical, not evidence of international admission eligibility.",
+      "call_status": "historical_2023_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

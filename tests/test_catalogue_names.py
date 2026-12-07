@@ -184,6 +184,101 @@ def test_source_bound_load_search_and_saved_facts(source_data):
     assert Opportunity.model_validate(original).name_en is None
 
 
+@pytest.mark.parametrize("locales", [("en",), ("zh",), ("en", "zh")])
+@pytest.mark.parametrize(
+    "registry_state",
+    ["missing", "other_university", "wrong_id", "wrong_original", "changed_source", "valid"],
+)
+def test_directory_source_labels_preserved_without_matching_registry(
+    source_data, locales, registry_state
+):
+    data = source_data
+    programme_path = data.programmes / "synthetic.json"
+    award_path = data.scholarships / "synthetic.json"
+    programme_data = json.loads(programme_path.read_text())
+    award_data = json.loads(award_path.read_text())
+    source_labels = {"en": "Source-supplied English label", "zh": "来源中文名称"}
+    for locale in locales:
+        programme_data["programmes"][0][f"name_{locale}"] = source_labels[locale]
+        award_data["awards"][0][f"title_{locale}"] = source_labels[locale]
+
+    if registry_state == "missing":
+        names.REGISTRY_PATH.unlink()
+    elif registry_state == "changed_source":
+        programme_data["sources"][0]["url"] = "https://example.edu/replacement-courses"
+        award_data["sources"][0]["url"] = "https://example.edu/replacement-funding"
+        award_data["awards"][0]["source_url"] = "https://example.edu/replacement-funding"
+    elif registry_state != "valid":
+        registry = json.loads(names.REGISTRY_PATH.read_text())
+        programme = DirectoryProgramme.model_validate(programme_data["programmes"][0])
+        award = ListedScholarship.model_validate(award_data["awards"][0])
+        sources = {
+            row["key"]: DirectorySource.model_validate(row) for row in programme_data["sources"]
+        }
+        other_records = [
+            names.programme_record("other-university", programme, sources),
+            names.scholarship_record("other-university", award),
+        ]
+        other_references = {
+            original["reference"]: other["reference"]
+            for original, other in zip(data.records[:2], other_records, strict=True)
+        }
+        for row in registry["records"]:
+            if row["reference"] not in other_references:
+                continue
+            if registry_state == "other_university":
+                row["reference"] = other_references[row["reference"]]
+            elif registry_state == "wrong_id":
+                row["id"] = "stale-" + row["id"]
+            else:
+                row["original"] = "Changed registry original"
+        names.REGISTRY_PATH.write_text(json.dumps(registry))
+
+    programme_path.write_text(json.dumps(programme_data))
+    award_path.write_text(json.dumps(award_data))
+    original_files = (programme_path.read_bytes(), award_path.read_bytes())
+    programme = read_programme_directory(data.profile, data.programmes).programmes[0]
+    award = read_scholarship_directory(data.profile, data.scholarships).awards[0]
+    for index, (loaded, raw, field) in enumerate(
+        [
+            (programme, programme_data["programmes"][0], "name"),
+            (award, award_data["awards"][0], "title"),
+        ]
+    ):
+        assert getattr(loaded, field) == raw[field]
+        assert str(loaded.url) == raw["url"]
+        for locale in ("en", "zh"):
+            expected = (
+                data.outputs[index][locale]
+                if registry_state == "valid"
+                else raw[f"{field}_{locale}"]
+            )
+            assert getattr(loaded, f"{field}_{locale}") == expected
+    assert str(award.source_url) == award_data["awards"][0]["source_url"]
+
+    # Generic title enrichment must copy even when no registry label matches.
+    original_award = ListedScholarship.model_validate(award_data["awards"][0])
+    before = original_award.model_dump(mode="json")
+    enriched = names.enrich(
+        original_award, names.scholarship_record("synthetic", original_award), field="title"
+    )
+    assert (enriched.title_en, enriched.title_zh) == (award.title_en, award.title_zh)
+    enriched.title_en = "Edited returned label"
+    assert original_award.model_dump(mode="json") == before
+
+    # The programme loader's default deep copy must not mutate cached source rows.
+    programme.name_en = "Edited returned label"
+    programme.languages.append("English")
+    reread = read_programme_directory(data.profile, data.programmes).programmes[0]
+    expected_en = (
+        data.outputs[0]["en"]
+        if registry_state == "valid"
+        else programme_data["programmes"][0]["name_en"]
+    )
+    assert reread.name_en == expected_en and reread.languages == []
+    assert (programme_path.read_bytes(), award_path.read_bytes()) == original_files
+
+
 def test_original_or_source_change_cannot_reuse_translation(source_data):
     item = source_data.item
     changed = item.model_copy(update={"name": "別の奨学金 ABC 2027"})

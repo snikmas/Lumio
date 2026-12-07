@@ -1,0 +1,88 @@
+{
+  "university_id": "cn-dalian-maritime",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/Chinese_Government_Scholarship_.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/Liaoning_Government_Scholarship_.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://iec.dlmu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1531445353&wbfileid=C9E8A641BD9822247D092DD0B901CFAA",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Excellent New Students Award",
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "source_url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named category in DMU Scholarships for Excellent International Students, with an explicit value. New language/preparatory/undergraduate/master students; not universal incoming-degree eligibility.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Excellent Language Students Award",
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "source_url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named category in DMU Scholarships for Excellent International Students, with an explicit value. Language students; not universal incoming-degree eligibility.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Excellent Undergraduates Award",
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "source_url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named category in DMU Scholarships for Excellent International Students, with an explicit value. Current undergraduates; not universal incoming-degree eligibility.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Excellent Master’s Degree Students Award",
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "source_url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named category in DMU Scholarships for Excellent International Students, with an explicit value. Current master students; not universal incoming-degree eligibility.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Good Progress Award",
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "source_url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named category in DMU Scholarships for Excellent International Students, with an explicit value. Progress award for eligible current international students; not universal incoming-degree eligibility.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Excellent Graduates Award",
+      "url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "source_url": "https://iec.dlmu.edu.cn/English/Scholarship/DMU_Scholarships_.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named category in DMU Scholarships for Excellent International Students, with an explicit value. Graduating international students; not universal incoming-degree eligibility.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

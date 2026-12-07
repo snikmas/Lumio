@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "key": "cn-northwest",
+  "sources": [
+    {
+      "key": "directory-77f87ed5d4c0",
+      "label": "University undergraduate training-planPDF contains本科专业一览表 aroundpage7. Extract actualmajorlist, notindividualteachingcourses. — 西北大学本科专业一览表 西北大学本科专业一览表 学位授予 — 西北大学本科专业一览表",
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 85 accepted listings. Original source title: University undergraduate training-planPDF contains本科专业一览表 aroundpage7. Extract actualmajorlist, notindividualteachingcourses. — 西北大学本科专业一览表 西北大学本科专业一览表 学位授予 — 西北大学本科专业一览表. Table/section headings: University undergraduate training-planPDF contains本科专业一览表 aroundpage7. Extract actualmajorlist, notindividualteachingcourses. — 西北大学本科专业一览表 西北大学本科专业一览表 学位授予 — 西北大学本科专业一览表. Source link labels: University undergraduate training-planPDF contains本科专业一览表 aroundpage7. Extract actualmajorlist, notindividualteachingcourses.. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "广播电视编导",
+      "name_zh": "广播电视编导",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "历史学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "bachelor",
+      "unit": "历史学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "历史学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": "文化遗产学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "文物与博物馆学",
+      "name_zh": "文物与博物馆学",
+      "level": "bachelor",
+      "unit": "文化遗产学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "文物保护技术",
+      "name_zh": "文物保护技术",
+      "level": "bachelor",
+      "unit": "文化遗产学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "管理科学",
+      "name_zh": "管理科学",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "图书馆学",
+      "name_zh": "图书馆学",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "编辑出版学",
+      "name_zh": "编辑出版学",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "美术学",
+      "name_zh": "美术学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "公共艺术",
+      "name_zh": "公共艺术",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "bachelor",
+      "unit": "地质学系",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "地球化学",
+      "name_zh": "地球化学",
+      "level": "bachelor",
+      "unit": "地质学系",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "勘查技术与工程",
+      "name_zh": "勘查技术与工程",
+      "level": "bachelor",
+      "unit": "地质学系",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": "地质学系",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "化学生物学",
+      "name_zh": "化学生物学",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "金融数学",
+      "name_zh": "金融数学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "应用统计学",
+      "name_zh": "应用统计学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "人文地理与城乡规划",
+      "name_zh": "人文地理与城乡规划",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "能源化学工程",
+      "name_zh": "能源化学工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院(软件学院)",
+      "languages": [],
+      "url": "https://jwc.nwu.edu.cn/__local/D/38/14/E26445104F01918A036E7AED70F_E587C2AF_159E043.pdf",
+      "source_key": "directory-77f87ed5d4c0"
+    }
+  ]
+}

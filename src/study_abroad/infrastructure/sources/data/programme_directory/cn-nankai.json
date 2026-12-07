@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "key": "cn-nankai",
+  "sources": [
+    {
+      "key": "directory-10342ef98c28",
+      "label": "2026年国际本科生招生专业目录 — 南开大学2026年国际本科生招生专业目录 学费（人民 招生专业学院 所属校区 专业名称 学制 授课语言 专业要求及学院介绍 — 南开大学2026年国际本科生招生专业目录",
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 11 accepted listings. Original source title: 2026年国际本科生招生专业目录 — 南开大学2026年国际本科生招生专业目录 学费（人民 招生专业学院 所属校区 专业名称 学制 授课语言 专业要求及学院介绍 — 南开大学2026年国际本科生招生专业目录. Table/section headings: 2026年国际本科生招生专业目录 — 南开大学2026年国际本科生招生专业目录 学费（人民 招生专业学院 所属校区 专业名称 学制 授课语言 专业要求及学院介绍 — 南开大学2026年国际本科生招生专业目录. Source link labels: 2026年国际本科生招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-ef3851d8c1a2",
+      "label": "南开大学2026年本科招生公告（十）— 南开大学2026年第二学士学位招生简章|南开大学本科招生网",
+      "url": "https://zsb.nankai.edu.cn/2026-07-06/1816",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 南开大学2026年本科招生公告（十）— 南开大学2026年第二学士学位招生简章|南开大学本科招生网. Table/section headings: 南开大学2026年本科招生公告（十）— 南开大学2026年第二学士学位招生简章. Source link labels: 南开大学2026年本科招生公告（十）— 南开大学2026年第二学士学位招生简章 [2026-07-06]. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-940d784b2455",
+      "label": "南开大学2026年本科招生公告（四）— 南开大学2026年强基计划招生简章|南开大学本科招生网",
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 18 accepted listings. Original source title: 南开大学2026年本科招生公告（四）— 南开大学2026年强基计划招生简章|南开大学本科招生网. Table/section headings: 南开大学2026年本科招生公告（四）— 南开大学2026年强基计划招生简章. Source link labels: 南开大学2026年本科招生公告（四）— 南开大学2026年强基计划招生简章 [2026-04-07]. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-f8222d0747af",
+      "label": "南开大学2026年本科招生公告（二）— 南开大学2026年依据台湾地区大学入学考试学科能力测试成绩招收台湾高中毕业生简章|南开大学本科招生网",
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 17 accepted listings. Original source title: 南开大学2026年本科招生公告（二）— 南开大学2026年依据台湾地区大学入学考试学科能力测试成绩招收台湾高中毕业生简章|南开大学本科招生网. Table/section headings: 南开大学2026年本科招生公告（二）— 南开大学2026年依据台湾地区大学入学考试学科能力测试成绩招收台湾高中毕业生简章. Source link labels: 南开大学2026年本科招生公告（二）— 南开大学2026年依据台湾地区大学入学考试学科能力测试成绩招收台湾高中... [2025-12-12]. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "八里台",
+      "admissions_note": "2026 published table: 专业要求及学院介绍: HSK5级及以上； https://wxy.nankai.edu.cn/jxjg/list.htm; CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "津南",
+      "admissions_note": "2026 published table: 专业要求及学院介绍: 具有流畅的汉语听说读写能力，能适应全中文授课 。 https://history.nankai.edu.cn/; CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "文物与博物馆学",
+      "name_zh": "文物与博物馆学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "津南",
+      "admissions_note": "2026 published table: CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "津南",
+      "admissions_note": "2026 published table: CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中英双语"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "八里台",
+      "admissions_note": "2026 published table: 专业要求及学院介绍: 翻译专业语言要求：中文：HSK 4级（含）以上； 英文满足一下条件之一即可：雅思6分（含）以 上，单科不低于5.5分；或托福88分（含）以上； 多邻国110分（含）以上；或BEC中级或高级173分 （含）以上；或FCE173分（含）以上；CPE180分 （含）以上；CAE73分（含以上） https://fcollege.nankai.edu.cn/17460/list.ht m; CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中日双语"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "八里台",
+      "admissions_note": "2026 published table: CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "翻译（英语）",
+      "name_zh": "翻译（英语）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中英双语"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "八里台",
+      "admissions_note": "2026 published table: CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中法双语"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "八里台",
+      "admissions_note": "2026 published table: CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "津南",
+      "admissions_note": "2026 published table: 专业要求及学院介绍: HSK4级及以上； https://zsg.nankai.edu.cn/Educational_Progra ms/Undergraduate_Programs.htm; CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "津南",
+      "admissions_note": "2026 published table: CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "中文"
+      ],
+      "url": "https://sie.nankai.edu.cn/__local/F/15/6C/207D21838AF4E97F0784C4C6524_23752999_15CAC.pdf",
+      "campus": "津南",
+      "admissions_note": "2026 published table: CSCA测试科目: 文科中文、数学",
+      "source_key": "directory-10342ef98c28"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-07-06/1816",
+      "source_key": "directory-ef3851d8c1a2"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 物理 + 化学; 非综合改革省份 选考科目要求: 理工类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 物理 + 化学; 非综合改革省份 选考科目要求: 理工类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 物理 + 化学; 非综合改革省份 选考科目要求: 理工类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 物理 + 化学; 非综合改革省份 选考科目要求: 理工类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 物理 + 化学; 非综合改革省份 选考科目要求: 理工类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 不限; 非综合改革省份 选考科目要求: 文史类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 不限; 非综合改革省份 选考科目要求: 文史类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 不限; 非综合改革省份 选考科目要求: 文史类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "（古文字学方向）",
+      "name_zh": "（古文字学方向）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "admissions_note": "2026 published table: 综合改革省份 选考科目要求: 不限; 非综合改革省份 选考科目要求: 文史类",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "（古文字学方向）",
+      "name_zh": "（古文字学方向）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2026-04-07/1792",
+      "source_key": "directory-940d784b2455"
+    },
+    {
+      "name": "经济学类",
+      "name_zh": "经济学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 或 B 须达到顶标，其余至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "金融学类",
+      "name_zh": "金融学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 或 B 须达到顶标，其余至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "理科试验班",
+      "name_zh": "理科试验班",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 、自然; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 须达到顶标，其余三科至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "（数学与大数据）",
+      "name_zh": "（数学与大数据）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 、自然; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 须达到顶标，其余三科至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "（物理与光电信息技术工程）",
+      "name_zh": "（物理与光电信息技术工程）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 、自然; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 须达到顶标，其余三科至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "（物质科学与可持续发展）",
+      "name_zh": "（物质科学与可持续发展）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 、自然; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 须达到顶标，其余三科至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "工科试验班",
+      "name_zh": "工科试验班",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 、自然; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 须达到顶标，其余三科至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "（信息科学与技术）",
+      "name_zh": "（信息科学与技术）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 、自然; 选科成绩要求: 在要求的 4 科选考科目中，数学 A 须达到顶标，其余三科至少达到 1 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "哲学类",
+      "name_zh": "哲学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "中国语言文学类",
+      "name_zh": "中国语言文学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "外国语言文学类",
+      "name_zh": "外国语言文学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "历史学类",
+      "name_zh": "历史学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "工商管理类",
+      "name_zh": "工商管理类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "（未来商业领导者计划）",
+      "name_zh": "（未来商业领导者计划）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "公共管理类",
+      "name_zh": "公共管理类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    },
+    {
+      "name": "（国家治理与社会发展卓越人才计划）",
+      "name_zh": "（国家治理与社会发展卓越人才计划）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsb.nankai.edu.cn/2025-12-12/1789",
+      "admissions_note": "2026 published table: 选科要求: 语文、英文、数学 A 或 B 、自然或社会; 选科成绩要求: 在要求的 4 科选考科目中，至少达到 2 科顶标， 2 科前标及以上。",
+      "source_key": "directory-f8222d0747af"
+    }
+  ]
+}

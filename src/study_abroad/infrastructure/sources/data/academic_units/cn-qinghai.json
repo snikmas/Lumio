@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "key": "gap-8e28c7f2edcf532e5766ed4a",
+      "label": "青海大学本科招生网—医学院专业介绍链接",
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Twelve actual medical-programme link labels on the official admissions faculty page. The accompanying institutional text calls these 本专科 programmes collectively; individual degree levels therefore remain null. The page is undated, includes historical institutional statistics, and is not treated as a current intake list or international eligibility evidence. Other faculties and blocked university-wide major tables remain gaps. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "医学院",
+      "kind": "school",
+      "url": "https://zsw.qhu.edu.cn/xyzy/yxy/index.htm",
+      "source_key": "gap-8e28c7f2edcf532e5766ed4a",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-qinghai"
+}

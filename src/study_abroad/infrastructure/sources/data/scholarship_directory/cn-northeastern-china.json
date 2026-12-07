@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-northeastern-china",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://studyinneu.neu.edu.cn/html/article_content/202512/59A868CA7D79475CACA0DFE73D0E4188.shtml",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'studyinneu.neu.edu.cn'. (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.sie.neu.edu.cn/ieenglish/2023/1207/c7192a239438/page.htm",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.sie.neu.edu.cn'. (_ssl.c:1010)"
+    },
+    {
+      "url": "https://sce.neu.edu.cn/2026/0407/c10868a452074/page.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://sce.neu.edu.cn/2026/0407/c11884a452410/page.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.sie.neu.edu.cn/",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.sie.neu.edu.cn'. (_ssl.c:1010)"
+    },
+    {
+      "url": "https://studyinneu.neu.edu.cn/html/article_content/202611/71C6675B7C3749DA85379684D8299E44.shtml",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'studyinneu.neu.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://studyinneu.neu.edu.cn/html/article_content/202611/B8A3EE4845CE45B5A0C85D1E07503108.shtml",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'studyinneu.neu.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.me.neu.edu.cn/english/361/listm.psp",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.me.neu.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://info.neu.edu.cn/_upload/article/files/14/08/ccc196f04471a79ba70117899689/7ffb77a2-25fa-4989-a809-75a558e45f03.pdf",
+      "coverage": "partial",
+      "note": "Named funding text agent-reviewed from primary-page reader evidence checked2026-12-07. Historical/undated routes retained; not exhaustive institutional coverage. Reader-text fingerprint is not a raw response-body hash."
+    }
+  ],
+  "awards": [
+    {
+      "title": "优秀学生奖学金",
+      "url": "https://info.neu.edu.cn/_upload/article/files/14/08/ccc196f04471a79ba70117899689/7ffb77a2-25fa-4989-a809-75a558e45f03.pdf",
+      "source_url": "https://info.neu.edu.cn/_upload/article/files/14/08/ccc196f04471a79ba70117899689/7ffb77a2-25fa-4989-a809-75a558e45f03.pdf",
+      "checked_on": "2026-12-07",
+      "scope_note": "NEU current full-time registered undergraduates after at least one academic year; not an entrance award.",
+      "call_status": "undated_trial_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "专项奖学金",
+      "url": "https://info.neu.edu.cn/_upload/article/files/14/08/ccc196f04471a79ba70117899689/7ffb77a2-25fa-4989-a809-75a558e45f03.pdf",
+      "source_url": "https://info.neu.edu.cn/_upload/article/files/14/08/ccc196f04471a79ba70117899689/7ffb77a2-25fa-4989-a809-75a558e45f03.pdf",
+      "checked_on": "2026-12-07",
+      "scope_note": "NEU student-policy bravery award to individuals or collectives; not general admission funding.",
+      "call_status": "undated_trial_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "key": "cn-fudan",
+  "sources": [
+    {
+      "key": "directory-f5bbb2e94a5f",
+      "label": "Official programme catalogue recovery lead; published cycle retained from original — Fudan University 2027 Chinese-taught Undergraduate Programs No. School/Department Program Remark Duration of Study CSCA Test Subjects Tuition 1 Chinese Literature — Fudan University 2027 Chinese-taught Undergraduate Programs",
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 70 accepted listings. Original source title: Official programme catalogue recovery lead; published cycle retained from original — Fudan University 2027 Chinese-taught Undergraduate Programs No. School/Department Program Remark Duration of Study CSCA Test Subjects Tuition 1 Chinese Literature — Fudan University 2027 Chinese-taught Undergraduate Programs. Table/section headings: Official programme catalogue recovery lead; published cycle retained from original — Fudan University 2027 Chinese-taught Undergraduate Programs No. School/Department Program Remark Duration of Study CSCA Test Subjects Tuition 1 Chinese Literature — Fudan University 2027 Chinese-taught Undergraduate Programs. Source link labels: Official programme catalogue recovery lead; published cycle retained from original. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "Department of Chinese Language and Literature",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "College of Foreign Languages and Literature",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of History",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of Tourism",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of Cultural Heritage and Museology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Philosophy",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Law School",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of International Relations and Public Affairs",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Social Development and Public Policy",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Journalism",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Economics",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Management",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "International Cultural Exchange School",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Mathematical Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of Physics",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of Chemistry",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of Macromolecular Science",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of Environmental Science and Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Department of Atmospheric and Oceanic Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Life Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "College of Computer Science and Artificial Intelligence",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "College of Biomedical Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "College of Intelligent Robotics and Advanced Manufacturing",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "College of Smart Materials and Future Energy",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "College of Future Information Innovation",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Basic Medical Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Zhongshan Medical College Huashan Medical College",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Public Health",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Pharmacy",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Nursing",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "School of Stomatology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-f5bbb2e94a5f"
+    }
+  ]
+}

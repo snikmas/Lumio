@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "key": "cn-hefei-technology",
+  "sources": [
+    {
+      "key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "label": "2026 HFUT Undergraduate Majors for International Students",
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "All18 numbered rows of Appendix1 linked from the2026 official undergraduate international admission guide https://iec.hfut.edu.cn/2025/1128/c11677a316558/page.htm . Instruction language and school follow the workbook cells, including genuinely merged school cells. Other levels/routes are not asserted exhausted.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://iec.hfut.edu.cn/2025/1128/c11677a316558/page.htm",
+        "scope": "All18 numbered rows of Appendix1 linked from the2026 official undergraduate international admission guide https://iec.hfut.edu.cn/2025/1128/c11677a316558/page.htm . Instruction language and school follow the workbook cells, including genuinely merged school cells. Other levels/routes are not asserted exhausted."
+      }
+    },
+    {
+      "key": "gap-f1b1ff369b61c8c89e826a5b",
+      "label": "2026 HFUT Undergraduate Program Admission Guide for International Students",
+      "url": "https://iec.hfut.edu.cn/2025/1128/c11677a316558/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "audience": "international",
+      "scope": "Context page for gap-0d0cd5fd30eb5262d576bf1b: establishes the attachment/linking, programme-title or admissions-route context; names remain attributed to the primary listing source. No additional programme rows asserted from this supporting page."
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Biomedical Engineering",
+      "level": "bachelor",
+      "unit": "School of Instrment Science and Opto-electronics Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Biomedical Engineering",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Electrical Engineering and Automation",
+      "level": "bachelor",
+      "unit": "School of Electrical Engineering and Automation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Electrical Engineering and Automation",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Automation",
+      "level": "bachelor",
+      "unit": "School of Electrical Engineering and Automation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Automation",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Robotics Engineering",
+      "level": "bachelor",
+      "unit": "School of Electrical Engineering and Automation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Robotics Engineering",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": "School of Computer Science and Information Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Computer Science and Technology",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": "School of Computer Science and Information Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Computer Science and Technology",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "School of Civil Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Civil Engineering",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "School of Civil Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Civil Engineering",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Architecture",
+      "level": "bachelor",
+      "unit": "School of Architecture and Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Architecture",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Urban and Rural Planning",
+      "level": "bachelor",
+      "unit": "School of Architecture and Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Urban and Rural Planning",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Industrial Design",
+      "level": "bachelor",
+      "unit": "School of Architecture and Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Industrial Design",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Environmental Design",
+      "level": "bachelor",
+      "unit": "School of Architecture and Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Environmental Design",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Business Administration",
+      "level": "bachelor",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Business Administration",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "English",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Indonesian",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Indonesian",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "International Economics and Trade",
+      "level": "bachelor",
+      "unit": "School of Economics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "International Economics and Trade",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Digital Economy",
+      "level": "bachelor",
+      "unit": "School of Economics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Digital Economy",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    },
+    {
+      "name": "Financial Engineering",
+      "level": "bachelor",
+      "unit": "School of Economics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iec.hfut.edu.cn/_upload/article/files/9e/9f/67156a3c45c59a9de855ea78e4b4/9f36bb18-2f2c-4f99-ad5d-dc7fa9fbc369.xlsx",
+      "source_key": "gap-0d0cd5fd30eb5262d576bf1b",
+      "name_en": "Financial Engineering",
+      "admissions_note": "2026 international undergraduate list; not an eligibility determination."
+    }
+  ]
+}

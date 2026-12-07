@@ -1,0 +1,23 @@
+{
+  "university_id": "cn-dalian-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://sie.dlut.edu.cn/info/1349/27452.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Dalian University of Technology President’s Scholarship for International Students",
+      "url": "https://sie.dlut.edu.cn/info/1349/27452.htm",
+      "source_url": "https://sie.dlut.edu.cn/info/1349/27452.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual named student award established by2025managementpolicy;the ManagementMeasuresdocument title is not anaward.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

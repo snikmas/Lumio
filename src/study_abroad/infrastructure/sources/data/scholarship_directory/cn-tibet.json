@@ -1,0 +1,47 @@
+{
+  "university_id": "cn-tibet",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.xzu.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.utibet.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://yjszs.xzu.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://yjszs.xzu.edu.cn/info/1004/1628.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://yjszs.xzu.edu.cn/info/1004/1566.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://xgc.utibet.edu.cn/info/1018/1531.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [Errno -2] Name or service not known An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://xgc.utibet.edu.cn/info/1026/1288.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [Errno -2] Name or service not known An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://gxy.utibet.edu.cn/info/1062/1364.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [Errno -2] Name or service not known An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": []
+}

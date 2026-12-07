@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "key": "cn-nanjing-normal",
+  "sources": [
+    {
+      "key": "directory-642469b87ccc",
+      "label": "南京师范大学2027年国际学生申请指南-国际交流处",
+      "url": "https://gjc.njnu.edu.cn/info/1035/7544.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 南京师范大学2027年国际学生申请指南-国际交流处. Table/section headings: 南京师范大学2027年国际学生申请指南. Source link labels: 南京师范大学2027年国际学生申请指南. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "硕士专业",
+      "name_zh": "硕士专业",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gjc.njnu.edu.cn/info/1035/7544.htm",
+      "source_key": "directory-642469b87ccc"
+    },
+    {
+      "name": "博士专业",
+      "name_zh": "博士专业",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gjc.njnu.edu.cn/info/1035/7544.htm",
+      "source_key": "directory-642469b87ccc"
+    }
+  ]
+}

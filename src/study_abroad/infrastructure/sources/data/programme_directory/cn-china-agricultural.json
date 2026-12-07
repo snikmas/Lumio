@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-agricultural",
+  "sources": [
+    {
+      "key": "directory-eabe23394c82",
+      "label": "Appendix 2：Admission Major（Undergraduate）.xlsx — 丝绸之路",
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 31 accepted listings. Original source title: Appendix 2：Admission Major（Undergraduate）.xlsx — 丝绸之路. Table/section headings: Appendix 2：Admission Major（Undergraduate）.xlsx — 丝绸之路. Source link labels: Appendix 2：Admission Major（Undergraduate）.xlsx. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "农学 Agronomy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一学年和第二学年为农学类，第二学年的春季学期专业分流，第三学年进入专业学习 The first and second academic years are dedicated to agricultural studies. Specialization selection occurs during the spring semester of the second year, with students entering their major studies in the third year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "种子科学与工程 Seed Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一学年和第二学年为农学类，第二学年的春季学期专业分流，第三学年进入专业学习 The first and second academic years are dedicated to agricultural studies. Specialization selection occurs during the spring semester of the second year, with students entering their major studies in the third year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "园艺 Horticultural Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 无 None",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "name_en": "Landscape Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 无 None",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "生物科学 Biological Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为生物科学类，第二年进入专业学习 The first year is dedicated to foundational studies in biological sciences, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "生物技术 Biotechnology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为生物科学类，第二年进入专业学习 The first year is dedicated to foundational studies in biological sciences, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "资源环境科学 Resource and Environmental Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为环境科学与工程类，第二年进入专业学习 The first year is dedicated to environmental science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "应用气象学 Applied Meteorology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为环境科学与工程类，第二年进入专业学习 The first year is dedicated to environmental science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "生态学 Ecology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为环境科学与工程类，第二年进入专业学习 The first year is dedicated to environmental science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "环境工程 Environmental Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为环境科学与工程类，第二年进入专业学习 The first year is dedicated to environmental science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "动物科学Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、化学 Chinese, Math, Chemistry; 备注 Notes: 无 None",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "name_en": "Veterinary Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、化学 Chinese, Math, Chemistry; 备注 Notes: 第一~二年为动物医学类，第三年进入专业学习The first two years are dedicated to veterinary medicine, with specialized studies beginning in the third year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "食品科学与工程 Food Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为食品科学与工程类，第二年进入专业学习 The first year is dedicated to food science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "食品质量与安全 Food Quality and Safety",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为食品科学与工程类，第二年进入专业学习 The first year is dedicated to food science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "葡萄与葡萄酒工程 Viticulture and Oenology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为食品科学与工程类，第二年进入专业学习 The first year is dedicated to food science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "食品与营养健康 Food Nutrition and Health",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 第一年为食品科学与工程类，第二年进入专业学习 The first year is dedicated to food science and engineering studies, with specialized studies beginning in the second year.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "name_en": "Electronic Information Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 无 None",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "name_en": "Artificial Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 无 None",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "name_en": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 无 None",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "水产养殖学 Aquaculture Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "设施农业科学与工程 Facility Agriculture Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "葡萄与葡萄酒工程 Viticulture and Enology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "生物工程（营养与健康方向）Bioengineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "生物质科学与工程 Biomass Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "动物科学（伴侣动物方向）Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "酿酒工程 Winemaking Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "城乡规划 Urban and Rural Planning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理 Chinese, Math, Physics; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "草坪科学与工程 Turfgrass Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学、物理、化学 Chinese, Math, Physics, Chemistry; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "市场营销 Marketing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学 Chinese, Math; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "公共事业管理 Public Affairs Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学 Chinese, Math; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    },
+    {
+      "name": "电子商务 Electronic Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admissions.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=e580f5b775264f2a92ca4e9c3a5a6f88.xlsx",
+      "admissions_note": "Undated source table, checked 2026-12-05: 要求考试科目 Required Examination Subjects （CSCA）: 中文、数学 Chinese, Math; 备注 Notes: 培养地点： 第一年在北京学习； 第二年及以后在山东省烟台市学习。 Learning Location: Study in Beijing in the first year; Study in Yantai City, Shandong Province in the second year and beyond.",
+      "source_key": "directory-eabe23394c82"
+    }
+  ]
+}

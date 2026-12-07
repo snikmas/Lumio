@@ -1,0 +1,63 @@
+{
+  "university_id": "cn-southwest",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://gjxy.swu.edu.cn/jxj/zgzfjxj_gspyjs.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://gjxy.swu.edu.cn/xysh/lxsh.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admissions.swu.edu.cn/Programs/Engineering/College_of_Engineering_and_Technology.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://gjxy.swu.edu.cn/jxj/zgzfjxj_gspyjs.htm",
+      "source_url": "https://gjxy.swu.edu.cn/jxj/zgzfjxj_gspyjs.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国际中文教师奖学金",
+      "url": "https://gjxy.swu.edu.cn/jxj/gjzwjsjxj.htm",
+      "source_url": "https://gjxy.swu.edu.cn/xysh/lxsh.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "SWU President Scholarship",
+      "url": "https://admissions.swu.edu.cn/Scholarships/SWU_President_Scholarship.htm",
+      "source_url": "https://admissions.swu.edu.cn/Programs/Engineering/College_of_Engineering_and_Technology.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "New Silk Road Scholarship",
+      "url": "https://admissions.swu.edu.cn/Scholarships/New_Silk_Road_Scholarship.htm",
+      "source_url": "https://admissions.swu.edu.cn/Programs/Engineering/College_of_Engineering_and_Technology.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

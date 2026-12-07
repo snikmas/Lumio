@@ -5,6 +5,31 @@
       "url": "https://www.gla.ac.uk/scholarships/scholarcrawl/",
       "coverage": "complete",
       "note": "All 157 crawl-index entries read, yielding 153 unique award names. Includes external schemes listed by Glasgow. Complete for official scholarcrawl index, not a guarantee of every department-only award or research studentship. QA excluded 30 loan-only, provider-only, navigation or other non-award entries."
+    },
+    {
+      "url": "https://www.gla.ac.uk/scholarships/thechinascholarshipcouncil/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/schools/computing/postgraduateresearch/prospectivestudents/scholarshipsandfundingopportunities/minervascholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/chinascholarshipcouncilcscphdscholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/colleges/arts/graduateschool/fundingopportunities/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -622,6 +647,76 @@
       "title": "Wuhan University Scholarship (Physics and Astronomy II)",
       "url": "https://www.gla.ac.uk/scholarships/wuhan-physics-astronomy-2/",
       "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "China Scholarship Council",
+      "url": "https://www.gla.ac.uk/scholarships/thechinascholarshipcouncil/",
+      "source_url": "https://www.gla.ac.uk/scholarships/thechinascholarshipcouncil/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual Glasgow/CSC joint PhD funding scheme on official detail page headed “The China Scholarship Council”, not generic provider participation.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Minerva Scholarships",
+      "url": "https://www.gla.ac.uk/schools/computing/postgraduateresearch/prospectivestudents/scholarshipsandfundingopportunities/minervascholarships/",
+      "source_url": "https://www.gla.ac.uk/schools/computing/postgraduateresearch/prospectivestudents/scholarshipsandfundingopportunities/minervascholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CoSS/UWI Collaborative PhD Scholarship",
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/cossuwicollaborativephdscholarship/",
+      "source_url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/chinascholarshipcouncilcscphdscholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CoSS/SU Collaborative PhD Scholarship",
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/cosssucollaborativephdscholarship/",
+      "source_url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/chinascholarshipcouncilcscphdscholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Francesca Ball PhD Scholarship in Czech Studies 2026-2029",
+      "url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "source_url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Peter Davies PhD Scholarships in French and Francophone Studies (2026-2029)",
+      "url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "source_url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Arts & Humanities Doctoral Landscape Awards",
+      "url": "https://www.gla.ac.uk/colleges/arts/graduateschool/fundingopportunities/doctoralscholarships/",
+      "source_url": "https://www.gla.ac.uk/colleges/arts/graduateschool/fundingopportunities/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

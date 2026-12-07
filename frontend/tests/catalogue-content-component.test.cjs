@@ -14,9 +14,9 @@ const bundle = browserBundle(`
   const {DirectoryAwardDetail} = require('../components/directory-award-detail.tsx')
   const PhotoCredits = require('../components/photo-credits.tsx').default
   const root = createRoot(document.getElementById('root'))
-  window.showUniversity = id => root.render(React.createElement(React.Fragment, null,
-    React.createElement(UniversityContent, {universityId: id, fallbackHero: React.createElement('p', null, 'Original campus fallback')},
-      ({hero, overview}) => React.createElement('section', null, hero, React.createElement('h1', null, id), overview)),
+  window.showUniversity = (id, directoryGaps = []) => root.render(React.createElement(React.Fragment, null,
+    React.createElement(UniversityContent, {universityId: id, directoryGaps, fallbackHero: React.createElement('p', null, 'Original campus fallback')},
+      ({hero, overview, directoryGaps}) => React.createElement('section', null, hero, React.createElement('h1', null, id), directoryGaps, overview)),
     React.createElement(UniversityProgrammeDirectory, {universityId: id, opportunities: [], onOpen() {}}),
     React.createElement(UniversityScholarshipDirectory, {universityId: id, opportunities: [], onOpen() {}})))
   window.showUniversity('first')
@@ -26,7 +26,7 @@ const bundle = browserBundle(`
 
 async function inBrowser(run) {
   const browser = await chromium.launch({headless: true})
-  const state = {status: 'available', fail: false, gate: null, broken: false, detailsUnavailable: false, enrichment}
+  const state = {status: 'available', fail: false, gate: null, requested: null, broken: false, detailsUnavailable: false, enrichment}
   const requests = [], errors = []
   try {
     const page = await browser.newPage({viewport: {width: 390, height: 844}})
@@ -42,8 +42,9 @@ async function inBrowser(run) {
       if (url.pathname.endsWith('/programme-directory')) return ok({sources: [{key: 'source', label: 'Official programme list', url: 'https://example.edu/courses', checked_on: '2026-12-05', coverage: 'partial', scope: '2026 list only', audience: 'general'}],
         programmes: [{name: 'Restricted course', level: 'master', unit: null, languages: [], url: 'https://example.edu/course', source_key: 'source', applicant_scope: 'not_listed_for_international', admissions_note: 'Intake suspended in 2027.'}]})
       if (url.pathname.startsWith('/api/catalogue/universities/')) {
-        const status = state.status, fail = state.fail
-        if (state.gate) await state.gate
+        const status = state.status, fail = state.fail, gate = state.gate
+        state.requested?.()
+        if (gate) await gate
         if (fail) return route.fulfill({status: 503, json: {ok: false, error: {code: 'unavailable', message: 'Synthetic failure'}}})
         return ok({university_id: url.pathname.split('/').at(-1), enrichment: status === 'available' ? state.enrichment : null, enrichment_status: status})
       }
@@ -66,6 +67,10 @@ test('real components render gallery, attribution, scholarship disclosures and r
     state.enrichment = {...enrichment, photos: enrichment.photos.map((photo, index) => index === 1 ? {...photo, author: photo.author + ' / contributing photographer'.repeat(20), local_edits: longEdits} : photo)}
     await mount()
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
+    assert.deepEqual(await page.getByRole('region', {name: 'University overview', exact: true}).locator('dl > div > dt').allTextContents(), [
+      'Overview', 'Institution type', 'Founding year', 'Address', 'Campus', 'Student life',
+      'University website', 'Admissions', 'About the university', 'Campus information', 'Contact', 'Student life information',
+    ])
     await page.getByRole('img', {name: 'Synthetic campus courtyard 1'}).evaluate(image => image.decode())
     const credits = page.locator('summary').filter({hasText: 'Photo credit and licence'})
     assert.equal(await credits.count(), 2)
@@ -153,11 +158,11 @@ test('real optional reads keep core UI through loading, failure, retry, unavaila
     await page.locator('[aria-labelledby="scholarships-title"]').getByRole('button', {name: 'Retry', exact: true}).click()
     await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
     state.gate = new Promise(resolve => {release = resolve})
-    const delayedRequest = page.waitForRequest(request => request.url().endsWith('/delayed'))
+    const delayedRequest = new Promise(resolve => {state.requested = resolve})
     await page.evaluate(() => window.showUniversity('delayed'))
     await page.getByText('Loading university background and photos…', {exact: true}).waitFor()
     await delayedRequest
-    state.gate = null; state.status = 'not_indexed'
+    state.requested = null; state.gate = null; state.status = 'not_indexed'
     await page.evaluate(() => window.showUniversity('next'))
     await page.getByText(/University background and photos have not yet been added/).waitFor()
     const delayedResponse = page.waitForResponse(response => response.url().endsWith('/delayed'))
@@ -167,6 +172,44 @@ test('real optional reads keep core UI through loading, failure, retry, unavaila
     await page.getByRole('heading', {name: 'next', exact: true}).waitFor()
     assert.equal(await page.getByText('原文の学校紹介。', {exact: true}).count(), 0)
     assert.equal(await page.getByRole('img', {name: 'Synthetic campus courtyard 1'}).count(), 0)
+  })
+})
+
+test('only a displayed website supported by a retrieved institution source resolves its exact baseline gap; admission warnings remain', {timeout: 30000}, async () => {
+  await inBrowser(async ({page, state, mount}) => {
+    await mount()
+    await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
+    const websiteGap = 'Homepage verification was unavailable; identity is sourced from the Ministry list. No verified official website link is supplied.'
+    const militaryWarning = 'Military institution: ordinary international admission and scholarship access are unverified. Do not assume an open civilian application route.'
+    const routeWarning = 'International admission routes and scholarship access have not been checked.'
+    const otherWebsiteGap = 'No verified admissions website link is supplied.'
+    const website = enrichment.facts.find(fact => fact.field === 'official_website')
+    const cases = [
+      {name: 'official', fact: website, resolved: true},
+      {name: 'additional-official', fact: {...website, source_key: 'reference', additional_source_keys: ['official']}, resolved: true},
+      {name: 'reference-only', fact: {...website, source_key: 'reference'}},
+      {name: 'blocked-official', fact: website, sources: enrichment.sources.map(source => source.key === 'official' ? {...source, status: 'blocked'} : source)},
+      {name: 'unrelated-official', fact: {...website, source_key: 'unrelated'}},
+      {name: 'invalid-website', fact: {...website, value: 'http://navigation-fixture.example.invalid/'}},
+      {name: 'missing-website'},
+      {name: 'not-indexed', status: 'not_indexed'},
+      {name: 'unavailable', status: 'unavailable'},
+    ]
+    for (const item of cases) {
+      state.status = item.status || 'available'
+      state.enrichment = {...enrichment, sources: item.sources || enrichment.sources,
+        facts: [...enrichment.facts.filter(fact => fact.field !== 'official_website'), ...(item.fact ? [item.fact] : [])]}
+      const id = `website-${item.name}`
+      await page.evaluate(({id, gaps}) => window.showUniversity(id, gaps), {id, gaps: [websiteGap, militaryWarning, routeWarning, otherWebsiteGap]})
+      await page.getByRole('heading', {name: id, exact: true}).waitFor()
+      if (item.status === 'not_indexed') await page.getByText(/University background and photos have not yet been added/).waitFor()
+      else if (item.status === 'unavailable') await page.getByRole('button', {name: 'Retry university information', exact: true}).waitFor()
+      else await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
+      for (const warning of [militaryWarning, routeWarning, otherWebsiteGap]) assert.equal(await page.getByText(warning, {exact: true}).isVisible(), true, item.name)
+      assert.equal(await page.getByText(websiteGap, {exact: true}).count(), item.resolved ? 0 : 1, item.name)
+      assert.equal(await page.getByText('Identity is sourced from the Ministry list.', {exact: true}).count(), item.resolved ? 1 : 0, item.name)
+      if (item.resolved) assert.equal(await page.getByRole('link', {name: 'University website', exact: true}).getAttribute('href'), website.value)
+    }
   })
 })
 

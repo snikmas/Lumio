@@ -9,8 +9,12 @@ const {universityPhotoCredits} = require('../lib/university-media.ts')
 const {licensedPhotos, scholarshipDetail, scholarshipCallState} = require('../lib/catalogue-content.ts')
 const {enrichment, award, detail, photo, listingAward, exploreAward} = require('./catalogue-content-fixture.cjs')
 
-test('university overview renders original prose, founding scope and distinct dated sources', () => {
+test('university overview puts prose before institution facts, campus life and links while retaining original scoped and dated sources', () => {
   const html = render(UniversityOverview, {enrichment, heroPhotoId: 'photo-1'})
+  assert.deepEqual([...html.matchAll(/<dt>(.*?)<\/dt>/g)].map(match => match[1]), [
+    'Overview', 'Institution type', 'Founding year', 'Address', 'Campus', 'Student life',
+    'University website', 'Admissions', 'About the university', 'Campus information', 'Contact', 'Student life information',
+  ])
   for (const text of ['原文の学校紹介。', 'Predecessor school founded in 1901', 'merger in 2001', 'Institution source', 'Wikipedia / Wikidata reference', '2026-12-05', '1 Synthetic Campus Road']) assert(html.includes(text), text)
   assert(html.includes('href="https://navigation-fixture.example.invalid/admissions"'))
   assert(!html.includes('INTERNAL AUDIT GAP'))

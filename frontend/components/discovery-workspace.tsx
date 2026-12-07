@@ -602,7 +602,7 @@ function UniversityDetail({university, model, matching, active = true, workspace
   const label = useAcademicLabel()
   const links = universityResourceLinks(university)
   return <>
-    <UniversityContent universityId={university.university_id} fallbackHero={<UniversityVisual key={university.university_id} university={university} eager/>}>{({hero, overview}) =>
+    <UniversityContent universityId={university.university_id} fallbackHero={<UniversityVisual key={university.university_id} university={university} eager/>} directoryGaps={university.gaps}>{({hero, overview, directoryGaps}) =>
     <section className={`university-profile ${styles.universityProfile}`}>
       <div className={styles.campusHero}>
         {hero}
@@ -617,7 +617,7 @@ function UniversityDetail({university, model, matching, active = true, workspace
         {university.coverage_status === 'institution_directory' && <div>
           <p>{university.designations?.map(value => `Project ${value}`).join(' · ')} · {copy('Historical designation', '历史建设项目')}</p>
           <p>{university.coverage_note}</p>
-          {university.gaps?.map(gap => <p key={gap}>{gap}</p>)}
+          {directoryGaps}
           {university.official_url && <p><a href={university.official_url} target="_blank" rel="noreferrer">{copy('University website', '大学官网')} <ExternalLink aria-hidden size={14}/></a></p>}
           <details><summary>{copy('Institution sources', '院校来源')}</summary>
             {university.evidence?.map(source => <p key={source.evidence_id}><a href={source.url} target="_blank" rel="noreferrer">{source.excerpt}</a></p>)}

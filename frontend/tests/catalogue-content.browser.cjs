@@ -52,7 +52,9 @@ async function withContent(run, {width = 1440, brokenPhoto = false} = {}) {
     const page = await context.newPage()
     page.setDefaultTimeout(10_000)
     page.on('pageerror', error => errors.push(error.message))
-    await page.goto(origin, {waitUntil: 'domcontentloaded'})
+    const bootstrapped = page.waitForResponse(response => new URL(response.url()).pathname === '/api/bootstrap')
+    await page.goto(origin)
+    await bootstrapped
     await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('button', {name: 'Explore', exact: true}).click()
     await page.getByRole('button', {name: institution.name, exact: true}).waitFor()
     await run({page, state, details})

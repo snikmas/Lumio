@@ -1,12 +1,13 @@
 """Consent-bound, immutable assessment snapshots and durable single-dispatch runs."""
 
 import copy
+import fcntl
 import hashlib
 import json
 import re
 import sqlite3
 import threading
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, nullcontext
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -36,7 +37,7 @@ Do not include other assessment-kind sections. Never imply source references pro
 """
 KINDS = {"matches", "profile_review", "writing_review", "writing_outline"}
 MAX_PAYLOAD_BYTES = 180_000
-# A request beyond this window has an uncertain outcome and is never dispatched again.
+# Only unowned work expires; a live dispatch holds its file lock through persistence.
 RUN_WINDOW = timedelta(minutes=15)
 _PROVIDER_LOCK = threading.RLock()
 EMAIL = re.compile(r"[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+", re.I)
@@ -321,9 +322,32 @@ class Assessments:
         except (ChatError, ApplicationStorageError, RecordNotFound, ValueError, KeyError):
             return True
 
-    def _interrupt_expired(self, record):
-        if record["status"] == "running" and (
-            self.clock() - datetime.fromisoformat(record["started_at"]) > RUN_WINDOW
+    def _owner_path(self, identifier):
+        directory = private_directory(self.path.parent / ".assessment-locks")
+        return private_file(directory / f"{UUID(str(identifier))}.lock")
+
+    @contextmanager
+    def _run_owner(self, identifier):
+        with self._owner_path(identifier).open("r+b") as handle:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                yield False
+                return
+            try:
+                yield True
+            finally:
+                fcntl.flock(handle, fcntl.LOCK_UN)
+
+    def _owned(self, identifier):
+        with self._run_owner(identifier) as acquired:
+            return not acquired
+
+    def _interrupt_expired(self, record, *, queued=False):
+        if (
+            record["status"] == "running"
+            and self.clock() - datetime.fromisoformat(record["started_at"]) > RUN_WINDOW
+            and (queued or not self._owned(record["assessment_id"]))
         ):
             record.update(
                 status="interrupted",
@@ -399,30 +423,44 @@ class Assessments:
             record.update(status="running", started_at=self.clock().isoformat())
             self.save(db, record)
         # Durable claim is committed before any provider dispatch. No database lock spans I/O.
+        # Queued claims have not dispatched and retain their recovery window.
+        # The file lock begins only after the provider queue, and survives until
+        # the final record is committed. Other processes can observe ownership.
+        with (
+            nullcontext() if record["fixture"] else _PROVIDER_LOCK,
+            self._run_owner(identifier) as acquired,
+        ):
+            if not acquired:
+                return self.detail(identifier)
+            with self.database() as db:
+                db.execute("BEGIN IMMEDIATE")
+                current = self.row(db, identifier)
+                self._interrupt_expired(current, queued=True)
+                self.save(db, current)
+            if current["status"] != "running":
+                return self.detail(identifier)
+            return self._complete_run(record)
+
+    def _complete_run(self, record):
+        identifier = record["assessment_id"]
         try:
             if record["fixture"]:
                 raw = self.fixture_result(record)
             else:
-                with _PROVIDER_LOCK:
-                    # A queued claim can expire while another provider call holds the lock.
-                    # Recheck immediately before dispatch, never spend on an interrupted run.
-                    current = self.detail(identifier)
-                    if current["status"] != "running":
-                        return current
-                    if current["stale"]:
-                        raise ChatError(
-                            "assessment_stale",
-                            "Saved inputs changed while waiting. Create a new preview.",
-                        )
-                    provider = self.provider_factory(record["route"])
-                    try:
-                        raw = provider.complete(
-                            system_prompt=SYSTEM_PROMPT,
-                            payload=copy.deepcopy(record["inputs"]["data"]),
-                            schema=AssessmentResult.provider_schema(),
-                        )
-                    finally:
-                        record["usage"] = usage_counters(getattr(provider, "last_usage", None))
+                if self.is_stale(record):
+                    raise ChatError(
+                        "assessment_stale",
+                        "Saved inputs changed while waiting. Create a new preview.",
+                    )
+                provider = self.provider_factory(record["route"])
+                try:
+                    raw = provider.complete(
+                        system_prompt=SYSTEM_PROMPT,
+                        payload=copy.deepcopy(record["inputs"]["data"]),
+                        schema=AssessmentResult.provider_schema(),
+                    )
+                finally:
+                    record["usage"] = usage_counters(getattr(provider, "last_usage", None))
             try:
                 result = AssessmentResult.model_validate(raw).validate_scope(
                     record["kind"], record["inputs"]["data"]
@@ -465,11 +503,8 @@ class Assessments:
         with self.database() as db:
             db.execute("BEGIN IMMEDIATE")
             current = self.row(db, identifier)
-            # A response beyond the recovery window cannot turn an uncertain run into success.
+            # The dispatch still owns its file lock; elapsed reply time is not recovery.
             if current["status"] == "running":
-                self._interrupt_expired(current)
-                if current["status"] == "interrupted":
-                    record = current
                 self.save(db, record)
         return self.detail(identifier)
 

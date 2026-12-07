@@ -236,7 +236,8 @@ class SessionStore:
         with self.connection() as connection:
             connection.execute(
                 "UPDATE chat_sessions SET status=CASE WHEN ? THEN 'pending' "
-                "WHEN stop_requested OR turn_stop_requested THEN 'stopped' ELSE 'idle' END,"
+                "WHEN stop_requested OR turn_stop_requested OR status='stopped' "
+                "THEN 'stopped' ELSE 'idle' END,"
                 "error_code=NULL,stop_requested=CASE WHEN ? THEN stop_requested ELSE 0 END,"
                 "turn_stop_requested=CASE WHEN ? THEN turn_stop_requested ELSE 0 END,updated_at=? "
                 "WHERE session_id=?",

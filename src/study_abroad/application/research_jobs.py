@@ -53,6 +53,7 @@ from study_abroad.infrastructure.persistence.preparation_workflows import (
     WorkspacePreparationRepository,
 )
 from study_abroad.infrastructure.private_files import private_directory, private_file
+from study_abroad.infrastructure.providers.execution import provider_execution
 
 ACTIVE = {"queued", "running"}
 SHIPPED_FIXTURES = ("tests", "fixtures", "programmes")
@@ -188,26 +189,48 @@ def compose_tasks(workspace, configuration):
 def policy_identity(tasks, configuration):
     if tasks.staged():
         client = tasks.inspection_service.backend.client
-        from study_abroad.infrastructure.providers import codex_subscription, deepseek
-
-        return "live:" + fingerprint(
-            [
-                tasks.inspection_service.cache_namespace,
-                tasks.inspection_service.backend.policy_identity(),
-                [
-                    getattr(client, key, None)
-                    for key in ("timeout_seconds", "login_timeout_seconds", "context_scope")
-                ],
-                [
-                    getattr(client, "model", codex_subscription.MODEL),
-                    codex_subscription.REASONING_EFFORT,
-                    codex_subscription.MAX_INPUT_BYTES,
-                    codex_subscription.MAX_OUTPUT_BYTES,
-                ],
-                [deepseek.MODEL, deepseek.MAX_TOKENS, deepseek.DAILY_LIMIT_MICROCNY],
-            ]
-        )
+        return _live_policy_identity(tasks, getattr(client, "timeout_seconds", None))
     return _fixture_policy(Path(configuration.fixtures))
+
+
+def _live_policy_identity(tasks, timeout_seconds):
+    """Fingerprint every current policy field, with one explicit model deadline."""
+    client = tasks.inspection_service.backend.client
+    from study_abroad.infrastructure.providers import codex_subscription, deepseek
+
+    return "live:" + fingerprint(
+        [
+            tasks.inspection_service.cache_namespace,
+            tasks.inspection_service.backend.policy_identity(),
+            [
+                timeout_seconds,
+                getattr(client, "login_timeout_seconds", None),
+                getattr(client, "context_scope", None),
+            ],
+            [
+                getattr(client, "model", codex_subscription.MODEL),
+                codex_subscription.REASONING_EFFORT,
+                codex_subscription.MAX_INPUT_BYTES,
+                codex_subscription.MAX_OUTPUT_BYTES,
+            ],
+            [deepseek.MODEL, deepseek.MAX_TOKENS, deepseek.DAILY_LIMIT_MICROCNY],
+        ]
+    )
+
+
+def _legacy_codex_policy_matches(tasks, policy):
+    from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
+
+    if not tasks.staged():
+        return False
+    client = tasks.inspection_service.backend.client
+    # Only the intentional 120 -> None default change is compatible. Model,
+    # source/search/privacy policy, login timeout and limits still match exactly.
+    return (
+        isinstance(client, CodexSubscriptionClient)
+        and client.timeout_seconds is None
+        and _live_policy_identity(tasks, 120) == policy
+    )
 
 
 def _fixture_policy(directory):
@@ -244,7 +267,9 @@ class ResearchJobs:
 
     def _check_task_policy(self, tasks, job):
         configuration = self._effective_configuration(job)
-        if policy_identity(tasks, configuration) != configuration.policy:
+        if policy_identity(tasks, configuration) != configuration.policy and not (
+            _legacy_codex_policy_matches(tasks, configuration.policy)
+        ):
             if configuration.provider == "fixture":
                 code = "fixture_snapshot_unavailable"
                 raise PreparationWorkflowError(code, safe_error(code).message)
@@ -1106,7 +1131,11 @@ class ResearchJobs:
                     )
                 self._validate(tx, current, tasks)
 
-            with background_owner(job.workflow_id, check):
+            def poll_permission():
+                with self.repository.transaction(write=False) as tx:
+                    check(tx)
+
+            with background_owner(job.workflow_id, check), provider_execution(poll_permission):
                 if tasks.staged():
                     from study_abroad.application.preparation_graph import PreparationGraph
 

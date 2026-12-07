@@ -1,7 +1,9 @@
-/** Real university photographs with checked creator and licence provenance.
- * Local files are unchanged Commons originals/thumbnails; full asset records,
- * hashes and source links are retained in /universities/attributions.json.
- * Display the credit, source and licence link wherever these images are shown.
+import covers from '../public/universities/gallery/covers.json' with {type: 'json'};
+import campusAttributions from '../public/universities/attributions.json' with {type: 'json'};
+
+/** Licensed local covers, keyed only by stable catalogue university_id.
+ * Keep legacy paths and creator metadata where a licensed photo already exists.
+ * Display universityPhotoCredits wherever these images are shown.
  */
 export type UniversityMedia = {
   image?: string;
@@ -16,7 +18,7 @@ export type UniversityMedia = {
 };
 
 /** Keys match the maintained catalogue's stable university_id values. */
-export const universityMedia: Readonly<Record<string, UniversityMedia | undefined>> = {
+const legacyMedia: Readonly<Record<string, UniversityMedia | undefined>> = {
   "63aeb941-3434-54bd-9add-4cd60040b76b": {
     "image": "/universities/manchester.jpg",
     "imageAlt": "University of Manchester historic buildings on Oxford Road",
@@ -453,3 +455,11 @@ export const universityMedia: Readonly<Record<string, UniversityMedia | undefine
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 };
+
+export const universityMedia: Readonly<Record<string, UniversityMedia | undefined>> = {...covers, ...legacyMedia};
+
+/** One credit per selected cover; do not also credit the superseded gallery copy. */
+export const universityPhotoCredits = [
+  ...campusAttributions,
+  ...Object.entries(covers).filter(([id]) => !legacyMedia[id]?.image).map(([key, cover]) => ({...cover, key, creatorUrl: undefined})),
+];

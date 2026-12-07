@@ -134,6 +134,8 @@ def _programme_rows(snapshot):
                     "source_url": str(source.url),
                     "applicant_scope": row.applicant_scope,
                     "admissions_note": row.admissions_note,
+                    "checked_on": source.checked_on.isoformat(),
+                    "source_scope": source.scope,
                     "opportunity_id": None,
                 },
                 _directory_subject(row.name),

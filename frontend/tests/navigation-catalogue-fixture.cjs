@@ -167,7 +167,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
     const matches = (...parts) => parts.filter(Boolean).join(' ').toLowerCase().includes((params.get('query') || '').toLowerCase())
     const universityId = params.get('university_id')
     const programmeOffset = Number(params.get('programme_offset') || 0)
-    const schools = universities.filter(u => (!country || u.country === country) && (!universityId || u.university_id === universityId))
+    const schools = universities.filter(u => (!universityId || u.university_id === universityId) && (params.get('tab') === 'scholarships' || !country || u.country === country))
     const items = []
     if (params.get('tab') === 'scholarships') {
       for (const school of schools) {
@@ -176,15 +176,22 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
         const curated = entries.filter(e => e.kind === 'scholarship' && e.university_id === school.university_id)
           .map(e => ({title: e.name, url: e.target.candidate_url, source_url: e.target.candidate_url, opportunity_id: e.opportunity_id}))
         for (const item of [...sourced, ...curated].filter(row => matches(row.title))) {
+          const destination = item.destination_is_external ? item.destination_country ?? null : school.country
+          if (country && country !== destination) continue
+          const details = directory?.details?.filter(detail => detail.title === item.title && detail.url === item.url && detail.source_url === item.source_url) ?? []
           items.push({...item, id: item.opportunity_id || createHash('sha256').update(school.university_id + item.title).digest('hex'),
-            university_name: school.name, university_id: school.university_id, country: school.country, checked_on: directory?.checked_on})
+            university_name: school.name, university_id: school.university_id, country: destination, listing_country: school.country,
+            checked_on: item.checked_on ?? directory?.checked_on, details: details.length === 1 ? details[0] : null,
+            details_status: directory?.details_status === 'unavailable' ? 'unavailable' : details.length === 1 ? 'available' : 'not_indexed'})
         }
       }
     } else {
       for (const school of schools) {
         const directory = programmeDirectories[school.university_id]
         const sourced = (directory?.programmes || []).map(row => ({...row, levels: [row.level, ...(row.additional_levels || [])],
-          source_url: directory.sources.find(s => s.key === row.source_key)?.url}))
+          source_url: directory.sources.find(s => s.key === row.source_key)?.url,
+          checked_on: directory.sources.find(s => s.key === row.source_key)?.checked_on,
+          source_scope: directory.sources.find(s => s.key === row.source_key)?.scope}))
         const curated = entries.filter(e => e.kind === 'programme' && e.university_id === school.university_id)
           .map(e => ({name: e.name, levels: [e.target.qualification], url: e.target.candidate_url, subject: e.catalogue.subject, opportunity_id: e.opportunity_id}))
         const programmes = [...curated, ...sourced].filter(row => matches(school.name, school.name_zh, school.country, row.name) &&
@@ -226,6 +233,9 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (scholarshipDirectory) return ok(scholarshipDirectories[scholarshipDirectory[1]] ?? {sources: [], awards: [], checked_on: null})
       const programmeDirectory = path.match(/^\/catalogue\/universities\/([\da-f-]+)\/programme-directory$/)
       if (programmeDirectory) return ok(programmeDirectories[programmeDirectory[1]] ?? {sources: [], programmes: []})
+      const universityDetail = path.match(/^\/catalogue\/universities\/([\da-f-]+)$/)
+      if (universityDetail) return ok({...universities.find(item => item.university_id === universityDetail[1]),
+        enrichment: null, enrichment_status: 'not_indexed'})
       if (path === '/saved/universities') return ok([...savedUniversities.values()])
       if (path === '/saved') return ok([...saved.values()])
       if (path === '/funding-preparations') return ok([])

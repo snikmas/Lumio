@@ -1,4 +1,5 @@
 import type {University} from './catalogue'
+import type {ContentStatus, ScholarshipDetail} from './catalogue-content'
 
 export type ExploreProgramme = {
   name: string
@@ -9,6 +10,9 @@ export type ExploreProgramme = {
   source_key: string | null
   source_url: string | null
   applicant_scope: string | null
+  admissions_note?: string | null
+  checked_on?: string | null
+  source_scope?: string | null
   opportunity_id: string | null
 }
 
@@ -29,6 +33,12 @@ export type ExploreScholarship = {
   university_id: string | null
   university_name: string | null
   country: string | null
+  listing_country?: string | null
+  scope_note?: string | null
+  call_status?: string | null
+  destination_is_external?: boolean
+  details?: ScholarshipDetail | null
+  details_status?: ContentStatus
   applicant_scope: string | null
   not_expected_for_new_entrants_in: string | number | null
   closes_on: string | null

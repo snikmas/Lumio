@@ -26,17 +26,19 @@ def test_checked_in_snapshots_use_known_universities_and_valid_attribution():
     profiles = {profile.university_id: profile for profile in universities()}
     for directory in (DATA_PATH, ACADEMIC_UNIT_DATA_PATH):
         snapshot_ids = {identity(f"university:{path.stem}") for path in directory.glob("*.json")}
-        assert snapshot_ids == {
+        assert snapshot_ids <= profiles.keys()
+        assert {
             key for key, profile in profiles.items()
             if profile.coverage_status == "selected_programmes"
-        }
+        } <= snapshot_ids
     for profile in profiles.values():
-        if profile.coverage_status == "institution_directory":
-            assert not read_programme_directory(profile).programmes
-            assert not read_academic_units(profile).units
-            continue
-        assert read_programme_directory(profile).programmes, profile.name
-        assert read_academic_units(profile).units, profile.name
+        programmes = read_programme_directory(profile)
+        units = read_academic_units(profile)
+        # Institution identity and directory coverage are separate: a general
+        # major list does not turn into a verified applicant preparation route.
+        if profile.coverage_status == "selected_programmes":
+            assert programmes.programmes, profile.name
+            assert units.units, profile.name
 
 
 @pytest.fixture

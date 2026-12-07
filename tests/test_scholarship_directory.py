@@ -19,10 +19,10 @@ def test_all_scholarship_snapshots_match_university_profiles_and_counts():
     assert {identity(f"university:{p.stem}") for p in DATA_PATH.glob("*.json")} == counts.keys()
     for profile in profiles:
         directory = read_scholarship_directory(profile)
-        if profile.coverage_status == "institution_directory":
-            assert directory is None
+        if directory is None:
+            assert profile.coverage_status == "institution_directory"
+            assert profile.university_id not in counts
             continue
-        assert directory is not None, profile.name
         assert counts[profile.university_id] == len(directory.awards)
 
 

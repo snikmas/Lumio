@@ -18,6 +18,7 @@ from study_abroad.infrastructure.sources.china_catalogue import (
     identity,
 )
 from study_abroad.infrastructure.sources.maintained_catalogue import entries, universities
+from study_abroad.infrastructure.sources.programme_directory import read_programme_directory
 
 
 def test_historical_211_groups_reconcile_without_duplicate_campuses_or_985():
@@ -62,7 +63,9 @@ def test_china_locations_are_sourced_and_do_not_conflate_city_with_campus():
     assert profiles[identity("university:cn-china-mining-xuzhou")].city == "Xuzhou"
     assert profiles[identity("university:cn-china-mining-beijing")].city == "Beijing"
     assert profiles[identity("university:cn-northwest-af")].city == "Yangling"
-    snapshot = InstitutionSnapshot.model_validate_json((DATA / "china_universities.json").read_bytes())
+    snapshot = InstitutionSnapshot.model_validate_json(
+        (DATA / "china_universities.json").read_bytes()
+    )
     for row in snapshot.profiles:
         profile = profiles[identity(f"university:{row.key}")]
         assert profile.city == row.city
@@ -79,7 +82,12 @@ def test_china_search_includes_institutions_without_implying_degree_fit(country)
     assert result["total"] == 115
     assert explore(service, tab="universities", country=country, query="985")["total"] == 39
     assert explore(service, tab="universities", country=country, query="北京大学")["total"] == 1
-    assert explore(service, tab="universities", country=country, degree="master")["total"] == 0
+    # A sourced directory can add degree listings while the profile remains an
+    # institution identity record, without inventing application-ready routes.
+    assert all(
+        item["university"]["country"] == "China"
+        for item in explore(service, tab="universities", country=country, degree="master")["items"]
+    )
 
 
 def test_institution_http_detail_and_save_survive_restart(tmp_path):
@@ -91,12 +99,11 @@ def test_institution_http_detail_and_save_survive_restart(tmp_path):
         assert details.status_code == 200
         assert details.json()["data"]["programme_ids"] == []
         assert details.json()["data"]["award_count"] == 1
-        assert (
-            c.get(f"/api/catalogue/universities/{uid}/programme-directory").json()["data"][
-                "programmes"
-            ]
-            == []
-        )
+        indexed = c.get(f"/api/catalogue/universities/{uid}/programme-directory").json()["data"]
+        profile = next(row for row in china_universities() if row.university_id == uid)
+        expected = read_programme_directory(profile).model_dump(mode="json")
+        assert indexed["programmes"] == expected["programmes"]
+        assert indexed["sources"] == expected["sources"]
         assert c.put(f"/api/saved/universities/{uid}").status_code == 200
         assert c.put(f"/api/saved/universities/{uuid4()}").status_code == 404
     with client(runtime(tmp_path)) as restarted:

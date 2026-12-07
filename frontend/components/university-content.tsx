@@ -13,9 +13,14 @@ const labels: Record<ProfileField, [string, string]> = {
 }
 
 function PhotoCredit({photo}: {photo: CampusPhoto}) {
-  return <details className={styles.credit}><summary>{contentText('Photo credit and licence', '照片署名与许可')}</summary>
-    <p>{photo.author} · <a href={photo.source_page} target="_blank" rel="noreferrer">{contentText('Photo source', '照片来源')}</a> · <a href={photo.license_url} target="_blank" rel="noreferrer">{photo.license}</a></p>
-    <p>{photo.local_edits}</p><small>{contentText('Checked', '核对日期')} {photo.checked_at.slice(0, 10)}</small>
+  return <details className={styles.credit}><summary>
+    <span className={styles.creditLabel}>{contentText('Photo credit and licence', '照片署名与许可')}</span>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>
+  </summary>
+    <div className={styles.creditBody}>
+      <p>{photo.author} · <a href={photo.source_page} target="_blank" rel="noreferrer">{contentText('Photo source', '照片来源')}</a> · <a href={photo.license_url} target="_blank" rel="noreferrer">{photo.license}</a></p>
+      <p>{photo.local_edits}</p><small>{contentText('Checked', '核对日期')} {photo.checked_at.slice(0, 10)}</small>
+    </div>
   </details>
 }
 
@@ -23,7 +28,7 @@ function Photo({photo, hero = false, fallback}: {photo: CampusPhoto; hero?: bool
   const [failed, setFailed] = useState(false)
   if (failed && fallback) return <>{fallback}</>
   return <figure className={hero ? styles.hero : styles.photo}>
-    {failed ? <p role="status">{contentText('Photo unavailable. The source and licence are below.', '照片暂不可用，请查看下方来源与许可。')}</p>
+    {failed ? <p role="status">{contentText('Photo unavailable. Open photo credit and licence for source details.', '照片暂不可用，请打开照片署名与许可查看来源。')}</p>
       : <img src={photo.local_path} alt={photo.alt} loading={hero ? 'eager' : 'lazy'} onError={() => setFailed(true)}/>}
     <figcaption><PhotoCredit photo={photo}/></figcaption>
   </figure>

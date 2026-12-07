@@ -10,12 +10,21 @@
 .content p, .scholarship, .credit { overflow-wrap: anywhere; line-height: 1.6; }
 .content summary, .scholarship summary, .credit summary { cursor: pointer; min-block-size: 44px; align-content: center; }
 .content summary:focus-visible, .scholarship summary:focus-visible, .credit summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.hero, .photo { margin: 0; min-inline-size: 0; }
-.hero > img { display: block; inline-size: 100%; block-size: clamp(220px, 30cqi, 320px); object-fit: cover; border-radius: 9px; }
+.hero, .photo { position: relative; margin: 0; min-inline-size: 0; --photo-height: 180px; }
+.hero { --photo-height: clamp(220px, 30cqi, 320px); }
+.hero > img { display: block; inline-size: 100%; block-size: var(--photo-height); object-fit: cover; border-radius: 9px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-.photo > img { display: block; inline-size: 100%; block-size: 180px; object-fit: cover; border-radius: 9px; }
-.photo > p { min-block-size: 140px; padding: 16px; background: var(--muted); border-radius: 9px; }
-.credit { padding-inline: 4px; }
+.photo > img { display: block; inline-size: 100%; block-size: var(--photo-height); object-fit: cover; border-radius: 9px; }
+.photo > p { box-sizing: border-box; block-size: var(--photo-height); margin: 0; padding: 16px; background: var(--muted); border-radius: 9px; }
+.hero > figcaption, .photo > figcaption { position: absolute; inset: 8px; pointer-events: none; }
+.credit { position: absolute; inset-block-end: 0; inset-inline-end: 0; max-inline-size: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); pointer-events: auto; }
+.credit[open] { inline-size: 360px; }
+.credit summary { display: flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; margin-inline-start: auto; border-radius: 8px; list-style: none; }
+.credit summary::-webkit-details-marker { display: none; }
+.credit summary:focus-visible, .credit a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.creditLabel { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.creditBody { box-sizing: border-box; max-block-size: calc(var(--photo-height) - 76px); overflow: auto; padding: 4px 12px 12px; }
+.creditBody p { margin-block: 0 8px; }
 .reviewed ul { padding-inline-start: 20px; }
 .reviewed li { margin-block: 6px; }
 .reviewed dl > div { margin-block: 8px; }

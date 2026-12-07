@@ -54,7 +54,7 @@ async function withContent(run, {width = 1440, brokenPhoto = false} = {}) {
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(origin, {waitUntil: 'domcontentloaded'})
     await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('button', {name: 'Explore', exact: true}).click()
-    await page.locator(`#university-${institution.university_id}`).waitFor()
+    await page.getByRole('button', {name: institution.name, exact: true}).waitFor()
     await run({page, state, details})
     assert.deepEqual(errors, [])
     assert.deepEqual(external, [], 'Remote photo references must never request remote image bytes')
@@ -64,16 +64,26 @@ async function withContent(run, {width = 1440, brokenPhoto = false} = {}) {
 
 for (const width of [1440, 390]) test(`sourced campus gallery, award details and programme caveats at ${width}px`, options, async () => {
   await withContent(async ({page, details}) => {
-    await page.locator(`#university-${institution.university_id}`).click()
+    await page.getByRole('button', {name: institution.name, exact: true}).click()
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
     assert(details.includes(institution.university_id))
     const profile = page.locator('.university-profile')
     await profile.getByText(militaryWarning, {exact: true}).waitFor()
     await profile.getByRole('img', {name: 'Synthetic campus courtyard 1'}).evaluate(image => image.decode())
-    const credit = profile.locator('summary').filter({hasText: 'Photo credit and licence'}).first()
+    const credits = profile.locator('summary').filter({hasText: 'Photo credit and licence'})
+    for (const trigger of await credits.all()) assert.equal(await trigger.evaluate(summary => summary.parentElement.open), false)
+    const credit = credits.first()
     await credit.focus(); await credit.press('Enter')
     await profile.getByText('Fixture photographer 1', {exact: false}).waitFor()
+    assert.equal(await profile.getByRole('link', {name: 'Photo source', exact: true}).getAttribute('href'), enrichment.photos[0].source_page)
     assert.equal(await profile.getByRole('link', {name: 'CC BY-SA 4.0', exact: true}).first().getAttribute('href'), enrichment.photos[0].license_url)
+    assert.equal(await credit.evaluate(summary => {
+      const target = summary.getBoundingClientRect(), overlay = summary.parentElement.getBoundingClientRect()
+      const photo = summary.closest('figure').querySelector('img').getBoundingClientRect()
+      return target.width >= 44 && target.height >= 44 && overlay.left >= photo.left && overlay.right <= photo.right && overlay.top >= photo.top && overlay.bottom <= photo.bottom
+    }), true)
+    await credit.press('Space')
+    assert.equal(await credit.evaluate(summary => summary.parentElement.open), false)
     assert.equal(await profile.getByRole('img', {name: 'Official campus view'}).count(), 0)
     assert.equal(await profile.getByRole('link', {name: /Official photo source/}).getAttribute('href'), enrichment.photos[2].source_page)
     const founding = profile.locator('dl > div').filter({hasText: 'Predecessor school founded'})
@@ -93,8 +103,8 @@ for (const width of [1440, 390]) test(`sourced campus gallery, award details and
     await awards.getByText('Current application round not verified', {exact: true}).waitFor()
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
-    await page.getByRole('searchbox', {name: /Search universit/}).fill(programme.name)
-    await page.locator(`#university-${institution.university_id}`).click()
+    await page.getByLabel(/Search universit/).fill(programme.name)
+    await page.getByRole('button', {name: institution.name, exact: true}).click()
     await page.locator('#explore-matching-programmes').waitFor()
     await page.locator('[aria-labelledby="explore-matching-programmes"]').getByText(programme.admissions_note, {exact: true}).waitFor()
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
@@ -117,7 +127,7 @@ test('optional background loading, unavailable response, retry, not-indexed and 
     state.gate = new Promise(resolve => {release = resolve})
     state.unavailable = true
     state.fail = true
-    await page.locator(`#university-${institution.university_id}`).click()
+    await page.getByRole('button', {name: institution.name, exact: true}).click()
     await page.getByText('Loading university background and photos…', {exact: true}).waitFor()
     await page.getByRole('heading', {name: 'Programmes', exact: true}).waitFor()
     release(); state.gate = null
@@ -128,10 +138,10 @@ test('optional background loading, unavailable response, retry, not-indexed and 
     state.unavailable = false
     await page.getByRole('button', {name: 'Retry university information', exact: true}).click()
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
-    await page.getByText('Photo unavailable. The source and licence are below.', {exact: true}).waitFor()
+    await page.getByText('Photo unavailable. Open photo credit and licence for source details.', {exact: true}).waitFor()
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     state.notIndexed = true
-    await page.locator(`#university-${other}`).click()
+    await page.getByRole('button', {name: 'Evergreen College', exact: true}).click()
     await page.getByText(/University background and photos have not yet been added/).waitFor()
     assert.equal(await page.getByText('原文の学校紹介。', {exact: true}).count(), 0)
     await page.getByRole('heading', {name: 'Programmes', exact: true}).waitFor()
@@ -144,11 +154,11 @@ test('a delayed previous university response cannot populate the next university
     const started = new Promise(resolve => {requested = resolve})
     state.requested = requested
     state.gate = new Promise(resolve => {release = resolve})
-    await page.locator(`#university-${institution.university_id}`).click()
+    await page.getByRole('button', {name: institution.name, exact: true}).click()
     await started
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     state.requested = null; state.gate = null; state.notIndexed = true
-    await page.locator(`#university-${other}`).click()
+    await page.getByRole('button', {name: 'Evergreen College', exact: true}).click()
     await page.getByText(/University background and photos have not yet been added/).waitFor()
     const oldResponse = page.waitForResponse(response => response.url().endsWith(`/universities/${institution.university_id}`))
     release()

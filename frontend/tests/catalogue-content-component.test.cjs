@@ -26,7 +26,7 @@ const bundle = browserBundle(`
 
 async function inBrowser(run) {
   const browser = await chromium.launch({headless: true})
-  const state = {status: 'available', fail: false, gate: null, broken: false, detailsUnavailable: false}
+  const state = {status: 'available', fail: false, gate: null, broken: false, detailsUnavailable: false, enrichment}
   const requests = [], errors = []
   try {
     const page = await browser.newPage({viewport: {width: 390, height: 844}})
@@ -45,7 +45,7 @@ async function inBrowser(run) {
         const status = state.status, fail = state.fail
         if (state.gate) await state.gate
         if (fail) return route.fulfill({status: 503, json: {ok: false, error: {code: 'unavailable', message: 'Synthetic failure'}}})
-        return ok({university_id: url.pathname.split('/').at(-1), enrichment: status === 'available' ? enrichment : null, enrichment_status: status})
+        return ok({university_id: url.pathname.split('/').at(-1), enrichment: status === 'available' ? state.enrichment : null, enrichment_status: status})
       }
       if (url.pathname.startsWith('/universities/gallery/')) {
         if (state.broken) return route.abort('failed')
@@ -54,21 +54,58 @@ async function inBrowser(run) {
       throw new Error('Unexpected fixture request: ' + url.href)
     })
     await page.goto('https://catalogue-content.example.invalid/')
-    await page.addStyleTag({content: ':root {--border:#ddd;--muted-foreground:#555;--muted:#eee} body {max-width:800px;margin:16px;font:16px sans-serif} ' + bundle.css})
+    await page.addStyleTag({content: ':root {--border:#ddd;--foreground:#22372f;--card:#fffefa;--ring:#356653;--muted-foreground:#555;--muted:#eee} body {max-width:800px;margin:16px;font:16px sans-serif} ' + bundle.css})
     await run({page, state, requests, mount: () => page.addScriptTag({content: bundle.script})})
     assert.deepEqual(errors, [])
   } finally {await browser.close()}
 }
 
 test('real components render gallery, attribution, scholarship disclosures and restricted programme notes responsively', {timeout: 30000}, async () => {
-  await inBrowser(async ({page, requests, mount}) => {
+  await inBrowser(async ({page, state, requests, mount}) => {
+    const longEdits = 'Long unbroken local edit note: ' + 'credit'.repeat(500)
+    state.enrichment = {...enrichment, photos: enrichment.photos.map((photo, index) => index === 1 ? {...photo, author: photo.author + ' / contributing photographer'.repeat(20), local_edits: longEdits} : photo)}
     await mount()
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
     await page.getByRole('img', {name: 'Synthetic campus courtyard 1'}).evaluate(image => image.decode())
     const credits = page.locator('summary').filter({hasText: 'Photo credit and licence'})
-    await credits.first().focus(); await credits.first().press('Enter')
+    assert.equal(await credits.count(), 2)
+    assert.equal(await page.getByText('Fixture photographer 1', {exact: false}).isVisible(), false)
+    for (const trigger of await credits.all()) assert.equal(await trigger.evaluate(summary => summary.parentElement.open), false)
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({width, height: 900})
+      if (process.env.JINGDONG_CONTENT_SCREENSHOTS) await credits.first().locator('xpath=ancestor::figure').screenshot({path: path.join(process.env.JINGDONG_CONTENT_SCREENSHOTS, `credit-closed-${width}.png`)})
+      for (const [index, trigger] of (await credits.all()).entries()) {
+        const disclosure = trigger.locator('..')
+        await trigger.focus()
+        await trigger.press('Enter')
+        assert.equal(await disclosure.evaluate(details => details.open), true)
+        assert.equal(await trigger.evaluate(summary => getComputedStyle(summary).outlineStyle), 'solid')
+        const source = disclosure.getByRole('link', {name: 'Photo source', exact: true})
+        assert.equal(await source.getAttribute('href'), enrichment.photos[index].source_page)
+        assert.equal(await disclosure.getByRole('link', {name: 'CC BY-SA 4.0', exact: true}).getAttribute('href'), enrichment.photos[index].license_url)
+        await disclosure.getByText('Checked 2026-12-05', {exact: true}).waitFor()
+        await disclosure.getByText(index ? longEdits : enrichment.photos[index].local_edits, {exact: true}).waitFor()
+        await trigger.press('Tab')
+        assert.equal(await source.evaluate(link => link === document.activeElement), true)
+        assert.equal(await trigger.evaluate(summary => {
+          const target = summary.getBoundingClientRect(), overlay = summary.parentElement.getBoundingClientRect()
+          const photo = summary.closest('figure').getBoundingClientRect(), image = summary.closest('figure').querySelector('img').getBoundingClientRect()
+          const inside = box => box.left >= image.left && box.right <= image.right && box.top >= image.top && box.bottom <= image.bottom
+          return target.width >= 44 && target.height >= 44 && inside(target) && inside(overlay) && photo.height === image.height
+        }), true, 'credit target and open panel stay inside the photo without a caption row')
+        if (index) {
+          assert.equal(await disclosure.locator('div').evaluate(body => body.scrollHeight > body.clientHeight && body.scrollWidth <= body.clientWidth), true)
+          await disclosure.locator('small').scrollIntoViewIfNeeded()
+          if (process.env.JINGDONG_CONTENT_SCREENSHOTS) await trigger.locator('xpath=ancestor::figure').screenshot({path: path.join(process.env.JINGDONG_CONTENT_SCREENSHOTS, `credit-open-${width}.png`)})
+        }
+        await trigger.focus()
+        await trigger.press('Space')
+        assert.equal(await disclosure.evaluate(details => details.open), false)
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
+    }
+    await credits.first().press('Enter')
     await page.getByText('Fixture photographer 1', {exact: false}).waitFor()
-    assert.equal(await page.getByRole('link', {name: 'CC BY-SA 4.0', exact: true}).first().getAttribute('href'), enrichment.photos[0].license_url)
     await page.getByText('Intake suspended in 2027.', {exact: true}).waitFor()
     await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
     await page.locator('summary').filter({hasText: 'Benefits, eligibility and application details'}).press('Enter')
@@ -103,7 +140,10 @@ test('real optional reads keep core UI through loading, failure, retry, unavaila
     await retry.click()
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
     await page.getByText('Original campus fallback', {exact: true}).waitFor()
-    await page.getByText('Photo unavailable. The source and licence are below.', {exact: true}).waitFor()
+    await page.getByText('Photo unavailable. Open photo credit and licence for source details.', {exact: true}).waitFor()
+    const credit = page.locator('summary').filter({hasText: 'Photo credit and licence'})
+    await credit.press('Enter')
+    await page.getByRole('link', {name: 'Photo source', exact: true}).waitFor()
     await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
     await page.getByText(listingAward.scope_note, {exact: true}).waitFor()
     await page.getByText('Listing checked: 2026-12-06', {exact: true}).waitFor()

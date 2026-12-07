@@ -2,6 +2,9 @@
 
 import copy
 import json
+import select
+import subprocess
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
@@ -501,3 +504,120 @@ def test_provider_schema_requires_every_nested_property():
                 check(value)
 
     check(AssessmentResult.provider_schema())
+
+
+@pytest.mark.parametrize("inputs_change", [False, True])
+def test_live_owned_reply_survives_window_and_other_process_reads(setup, inputs_change):
+    service, profile, _, provider, _ = setup
+    now = [datetime.now(UTC)]
+    service.clock = lambda: now[0]
+    preview = service.preview("profile_review")
+    provider.entered, provider.release = threading.Event(), threading.Event()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(run, service, preview)
+        try:
+            assert provider.entered.wait(5)
+            now[0] += timedelta(hours=2)
+            if inputs_change:
+                profile["version"] += 1
+            # A second service process must not expire or redispatch this owned run.
+            script = """
+import json, sys
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+from study_abroad.application.assessments import Assessments
+service = Assessments(SimpleNamespace(workspace=Path(sys.argv[1])), SimpleNamespace(),
+                      discovery=object(), writing=object(),
+                      clock=lambda: datetime.fromisoformat(sys.argv[4]))
+service.is_stale = lambda record: False
+def forbidden(route):
+    raise AssertionError("Duplicate dispatch")
+service.provider_factory = forbidden
+print(json.dumps(service.run(sys.argv[2], sys.argv[3], True)))
+"""
+            other = subprocess.run(
+                [sys.executable, "-c", script, str(service.path.parent),
+                 preview["assessment_id"], preview["fingerprint"], now[0].isoformat()],
+                capture_output=True, text=True, timeout=5, check=True,
+            )
+            assert json.loads(other.stdout)["status"] == "running"
+            assert service.detail(preview["assessment_id"])["status"] == "running"
+        finally:
+            provider.release.set()
+        result = pending.result(timeout=5)
+    assert result["status"] == "succeeded"
+    assert result["result"]["summary"] == "Synthetic provider opinion."
+    assert result["stale"] is inputs_change
+    assert len(provider.calls) == 1
+    assert run(service, preview)["status"] == "succeeded"
+    assert len(provider.calls) == 1
+    with service._run_owner(preview["assessment_id"]) as acquired:
+        assert acquired
+
+
+def test_crashed_owner_recovery_never_dispatches_again(setup):
+    service, _, _, provider, _ = setup
+    preview = service.preview("profile_review")
+    script = """
+import os, sys
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from types import SimpleNamespace
+from study_abroad.application.assessments import Assessments
+service = Assessments(SimpleNamespace(workspace=Path(sys.argv[1])), SimpleNamespace(),
+                      discovery=object(), writing=object())
+with service._run_owner(sys.argv[2]) as acquired:
+    assert acquired
+    with service.database() as db:
+        record = service.row(db, sys.argv[2])
+        record.update(status="running",
+                      started_at=(datetime.now(UTC)-timedelta(hours=2)).isoformat())
+        service.save(db, record)
+    print("owned", flush=True)
+    sys.stdin.readline()
+    os._exit(73)
+"""
+    child = subprocess.Popen(
+        [sys.executable, "-c", script, str(service.path.parent), preview["assessment_id"]],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    try:
+        ready, _, _ = select.select([child.stdout], [], [], 5)
+        assert ready and child.stdout.readline().strip() == "owned"
+        assert service.detail(preview["assessment_id"])["status"] == "running"
+        _, error = child.communicate("crash\n", timeout=5)
+        assert child.returncode == 73, error
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.wait(timeout=5)
+    assert service.detail(preview["assessment_id"])["status"] == "interrupted"
+    assert run(service, preview)["status"] == "interrupted"
+    assert provider.calls == []
+
+
+def test_delayed_queue_claim_without_reader_expires_before_dispatch(setup):
+    from study_abroad.application.assessments import _PROVIDER_LOCK
+
+    service, _, _, provider, _ = setup
+    now = [datetime.now(UTC)]
+    service.clock = lambda: now[0]
+    preview = service.preview("profile_review")
+    claimed = threading.Event()
+    save = service.save
+
+    def observed_save(db, record):
+        save(db, record)
+        if record["status"] == "running":
+            claimed.set()
+
+    service.save = observed_save
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with _PROVIDER_LOCK:
+            pending = pool.submit(run, service, preview)
+            assert claimed.wait(5)
+            now[0] += timedelta(hours=2)
+        result = pending.result(timeout=5)
+    assert result["status"] == "interrupted"
+    assert provider.calls == []

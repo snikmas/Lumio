@@ -19,6 +19,7 @@ from study_abroad.application.errors import ApplicationNotFound, ApplicationStor
 from study_abroad.infrastructure.persistence.sessions import SessionStore, session_id
 from study_abroad.infrastructure.private_files import private_file, private_sidecars
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.providers.execution import provider_execution
 
 
 class ChatSessions:
@@ -153,6 +154,7 @@ class ChatSessions:
             with (
                 tracing_context(enabled=False),
                 preparation_execution(saver, stop_requested),
+                provider_execution(permission),
             ):
                 yield (
                     graph,
@@ -597,6 +599,13 @@ class ChatSessions:
                         durability="sync",
                     )
                 except (ChatError, ProviderError) as error:
+                    if error.code in {
+                        "session_stopped", "cloud_consent_required", "consent_conflict",
+                    }:
+                        self._settle_stopped(graph, config)
+                        self.store.finish_turn(identifier, pending=False)
+                        if error.code == "session_stopped":
+                            return self.view(identifier)
                     self.store.update(
                         identifier, status="error", error_code=error.code, stop_requested=None
                     )
@@ -898,6 +907,39 @@ class ChatSessions:
         """Cancel the foreground turn while leaving durable research and consent intact."""
         return self._stop(identifier, foreground=True)
 
+    @staticmethod
+    def _settle_stopped(graph, config, *, foreground=True, reservation=True):
+        snapshot = graph.get_state(config)
+        messages = snapshot.values.get("messages", [])
+        completed = {m.tool_call_id for m in messages if isinstance(m, ToolMessage)}
+        cancelled = [
+            ToolMessage(
+                content='{"ok":false,"error":{"code":"cancelled"}}',
+                tool_call_id=call["id"],
+                name=call["name"],
+                status="error",
+            )
+            for message in messages
+            if isinstance(message, AIMessage)
+            for call in message.tool_calls
+            if call["id"] not in completed
+        ]
+        if snapshot.next or (not foreground and (messages or not reservation)):
+            graph.update_state(
+                config,
+                {
+                    "messages": [
+                        *cancelled,
+                        AIMessage(
+                            content="Pending work stopped.",
+                            additional_kwargs={"created_at": datetime.now(UTC).isoformat()},
+                        ),
+                    ],
+                    "model_steps": 0,
+                },
+                as_node="model",
+            )
+
     def _stop(self, identifier: str, *, foreground: bool):
         identifier = session_id(identifier)
         info = self._session(identifier)
@@ -908,40 +950,13 @@ class ChatSessions:
             self._cancel_research_jobs(identifier)
         try:
             with self.store.claim(identifier), self._graph(identifier) as (graph, config):
-                snapshot = graph.get_state(config)
-                messages = snapshot.values.get("messages", [])
-                completed = {m.tool_call_id for m in messages if isinstance(m, ToolMessage)}
-                cancelled = [
-                    ToolMessage(
-                        content='{"ok":false,"error":{"code":"cancelled"}}',
-                        tool_call_id=call["id"],
-                        name=call["name"],
-                        status="error",
-                    )
-                    for message in messages
-                    if isinstance(message, AIMessage)
-                    for call in message.tool_calls
-                    if call["id"] not in completed
-                ]
-                if snapshot.next or (not foreground and (messages or not info["reservation"])):
-                    graph.update_state(
-                        config,
-                        {
-                            "messages": [
-                                *cancelled,
-                                AIMessage(
-                                    content="Pending work stopped.",
-                                    additional_kwargs={"created_at": datetime.now(UTC).isoformat()},
-                                ),
-                            ],
-                            "model_steps": 0,
-                        },
-                        as_node="model",
-                    )
+                self._settle_stopped(
+                    graph, config, foreground=foreground, reservation=info["reservation"],
+                )
                 self.store.finish_turn(identifier, pending=False)
         except ChatError as error:
             if error.code != "session_busy":
                 raise
-            # An active owner observes this flag before the next model/tool node.
+            # The active owner's provider poll or next graph boundary observes the flag.
             return {"session_id": identifier, "status": "stopping", "pending": True}
         return self.view(identifier)

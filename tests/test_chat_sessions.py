@@ -189,7 +189,7 @@ def test_cloud_context_consent_is_session_scoped_and_rechecked_before_tools(tmp_
         service.send(identifier, f"inspect {URL} --provisional")
     assert error.value.code == "cloud_consent_required"
     # A decision returned after revocation never reaches the tool checkpoint.
-    assert service.view(identifier)["pending"] == ["model"]
+    assert service.view(identifier)["pending"] == []
     assert not any(m["type"] == "tool" for m in service.view(identifier)["messages"])
     fresh = service.create()["session_id"]
     assert not service.store.get(fresh)["cloud_consent"]

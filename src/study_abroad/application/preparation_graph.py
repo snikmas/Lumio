@@ -28,6 +28,7 @@ from study_abroad.application.preparation_inspection import (
 from study_abroad.application.preparation_stages import STAGES, StageArtifact, content_hash
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.programme_inspection import ResearchFailure
+from study_abroad.infrastructure.providers.execution import provider_execution
 from study_abroad.infrastructure.sources.live_programme import ExtractedCandidate, SourceManifest
 
 _execution = ContextVar("preparation_execution", default=None)
@@ -292,7 +293,7 @@ class PreparationGraph:
                     "stage_artifact_unavailable", "Checkpoint references missing preserved work."
                 )
         try:
-            with tracing_context(enabled=False):
+            with tracing_context(enabled=False), provider_execution(self.guard):
                 state = compiled.invoke(
                     {
                         "chat_id": str(self.workflow.chat_id),

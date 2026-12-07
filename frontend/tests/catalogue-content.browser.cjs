@@ -98,7 +98,7 @@ for (const width of [1440, 390]) test(`sourced campus gallery, award details and
     await page.locator('#explore-matching-programmes').waitFor()
     await page.locator('[aria-labelledby="explore-matching-programmes"]').getByText(programme.admissions_note, {exact: true}).waitFor()
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
-    await page.getByRole('tab', {name: 'Scholarships', exact: true}).click()
+    await page.getByRole('navigation', {name: 'Explore sections', exact: true}).getByRole('button', {name: 'Scholarships', exact: true}).click()
     const awardTitle = page.getByRole('button', {name: award.title, exact: true})
     await awardTitle.waitFor()
     await awardTitle.click()

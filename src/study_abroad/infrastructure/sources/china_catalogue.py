@@ -24,6 +24,11 @@ from study_abroad.domain.workflow import Opportunity
 
 DATA = Path(__file__).with_name("data")
 CHECKED_AT = "2026-12-01T00:00:00+08:00"
+# The existing official homepage announces www.xzu.edu.cn and retirement of
+# the old domain on 2029-07-01. Keep both identities during the transition.
+OFFICIAL_DOMAIN_MIGRATIONS = {
+    "cn-tibet": ("xzu.edu.cn", "https://www.utibet.edu.cn/", "2026-12-05T00:00:00+08:00"),
+}
 
 
 def identity(key):
@@ -127,9 +132,22 @@ def china_universities(path=DATA / "china_universities.json"):
                     snapshot.checked_at,
                 )
             )
+        migration = OFFICIAL_DOMAIN_MIGRATIONS.get(row.key)
+        if migration:
+            new_domain, announcement, checked_at = migration
+            sources.append(SourceEvidence(
+                evidence_id=identity(f"evidence:china:{row.key}:domain-migration:2026-12-05"),
+                url=announcement,
+                excerpt="The university's existing homepage announces www.xzu.edu.cn "
+                "as its new domain and retirement of the old domain on 2029-07-01.",
+                applicable_scope="Institution website identity only; no admissions conclusion",
+                checked_at=checked_at,
+                source_version="official-public-source-review:2026-12-05",
+                mode="live",
+            ))
         gaps = [
-            "Programme listings, teaching languages, intakes and international admission "
-            "requirements have not been indexed for this institution."
+            "Programme directory coverage is reported separately. Teaching languages, "
+            "intakes and international admission requirements need a route-specific check."
         ]
         # City lookup provenance is retained in the maintained snapshot, separate
         # from the official-only admissions evidence trust boundary.
@@ -161,14 +179,15 @@ def china_universities(path=DATA / "china_universities.json"):
                 country="China",
                 city=row.city,
                 official_url=row.official_url,
-                official_domains=[row.official_domain],
+                official_domains=[row.official_domain, *([new_domain] if migration else [])],
                 designations=row.designations,
                 checked_at=snapshot.checked_at,
                 evidence=sources,
                 coverage_status="institution_directory",
                 funding_coverage="unassessed",
-                coverage_note="Institution identity and historical 985/211 designation only. "
-                "No degree programme or applicant eligibility is established. "
+                coverage_note="Institution identity and historical 985/211 designation. "
+                "Separate directory listings, where available, do not establish a "
+                "programme intake or applicant eligibility. "
                 "Scholarships, where listed separately, have their own conditions.",
                 gaps=gaps,
             )

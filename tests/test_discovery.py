@@ -99,7 +99,12 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
         assert manchester["programme_ids"] == [str(PROGRAMME_ID)]
         assert manchester["award_ids"] == [str(AWARD_ID)]
         university = c.get(f"/api/catalogue/universities/{UNIVERSITY_ID}").json()["data"]
-        assert {key: value for key, value in university.items() if key != "entries"} == manchester
+        assert {
+            key: value for key, value in university.items()
+            if key not in {"entries", "enrichment", "enrichment_status"}
+        } == manchester
+        assert university["enrichment_status"] == "available"
+        assert university["enrichment"]["key"] == "manchester"
         assert {item["opportunity_id"] for item in university["entries"]} == {
             str(PROGRAMME_ID),
             str(AWARD_ID),

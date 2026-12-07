@@ -20,10 +20,12 @@ from study_abroad.infrastructure.sources.programme_directory import (
     read_academic_units,
     read_programme_directory,
 )
+from study_abroad.infrastructure.sources.scholarship_details import read_scholarship_details
 from study_abroad.infrastructure.sources.scholarship_directory import (
     read_scholarship_directory,
     scholarship_directory_counts,
 )
+from study_abroad.infrastructure.sources.university_enrichment import read_university_enrichment
 
 
 class SaveInput(BaseModel):
@@ -183,6 +185,14 @@ def create_discovery_router(runtime):
             )
         profile = service.university_profiles.get(university_id)
         counts = programme_directory_counts([profile]) if profile else {}
+        try:
+            enrichment = read_university_enrichment(university_id)
+            enrichment_status = "available" if enrichment else "not_indexed"
+        except (OSError, ValueError):
+            # Optional public enrichment must not hide the core university record.
+            # The dedicated endpoint still reports unavailability.
+            enrichment = None
+            enrichment_status = "unavailable"
         return {
             "ok": True,
             "data": {
@@ -192,7 +202,29 @@ def create_discovery_router(runtime):
                     university_id
                 ) if profile else None,
                 "entries": service.listing(university_id=university_id)["entries"],
+                "enrichment": enrichment.model_dump(mode="json") if enrichment else None,
+                "enrichment_status": enrichment_status,
             },
+        }
+
+    @router.get("/api/catalogue/universities/{university_id}/enrichment")
+    def university_enrichment(university_id: UUID):
+        if university_id not in service.university_profiles:
+            return result_response(safe_failure(
+                ChatError("opportunity_not_found", "University is not in the covered catalogue.")
+            ))
+        try:
+            enrichment = read_university_enrichment(university_id)
+        except (OSError, ValueError):
+            return JSONResponse(
+                safe_failure(ChatError(
+                    "enrichment_unavailable", "University enrichment is temporarily unavailable."
+                )),
+                status_code=503,
+            )
+        return {
+            "ok": True,
+            "data": enrichment.model_dump(mode="json") if enrichment else None,
         }
 
     @router.get("/api/catalogue/universities/{university_id}/scholarship-directory")
@@ -203,10 +235,21 @@ def create_discovery_router(runtime):
                 ChatError("opportunity_not_found", "University is not in the covered catalogue.")
             ))
         directory = read_scholarship_directory(profile)
+        try:
+            details = read_scholarship_details(profile)
+            details_status = "available" if details else "not_indexed"
+        except (OSError, ValueError):
+            details = []
+            details_status = "unavailable"
+        data = directory.model_dump(mode="json") if directory else {
+            "sources": [], "awards": [], "checked_on": None,
+        }
         return {
             "ok": True,
-            "data": directory.model_dump(mode="json") if directory else {
-                "sources": [], "awards": [], "checked_on": None,
+            "data": {
+                **data,
+                "details": [row.model_dump(mode="json") for row in details],
+                "details_status": details_status,
             },
         }
 

@@ -22,7 +22,11 @@ from study_abroad.infrastructure.sources.catalogue_names import (
 DATA_PATH = Path(__file__).with_name("data") / "programme_directory"
 ACADEMIC_UNIT_DATA_PATH = Path(__file__).with_name("data") / "academic_units"
 # ETH names the joint Life Science Zurich Graduate School on ethz.ch/en/doktorat/programme.html.
-PROGRAMME_SOURCE_HOSTS = {"eth-zurich": frozenset({"www.lifescience-graduateschool.uzh.ch"})}
+PROGRAMME_SOURCE_HOSTS = {
+    "eth-zurich": frozenset({"www.lifescience-graduateschool.uzh.ch"}),
+    # https://www.tsinghua.edu.cn/en/Contact.htm identifies this undergraduate site.
+    "cn-tsinghua": frozenset({"international.join-tsinghua.edu.cn"}),
+}
 # IU Bloomington's Luddy School publishes its structure on the university's iu.edu domain.
 ACADEMIC_UNIT_SOURCE_HOSTS = {"indiana": frozenset({"luddy.iu.edu"})}
 
@@ -51,6 +55,7 @@ DegreeLevel = Literal["bachelor", "master", "phd", "other"]
 
 class DirectoryProgramme(DomainModel):
     applicant_scope: Literal["domestic_only", "not_listed_for_international"] | None = None
+    # Preserve dated source notes such as a suspended intake without implying current eligibility.
     admissions_note: NonEmptyText | None = None
     name: NonEmptyText
     name_en: NonEmptyText | None = None
@@ -178,7 +183,8 @@ def directory_files(directory: Path):
     return {identity(f"university:{path.stem}"): path for path in directory.glob("*.json")}
 
 
-@lru_cache(maxsize=100)
+# Retain all 165 institutions, including count and translated-display revisions.
+@lru_cache(maxsize=512)
 def _read_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int, _names=None):
     snapshot = DirectorySnapshot.model_validate_json(path.read_bytes())
     if path.stem != snapshot.key:
@@ -206,7 +212,7 @@ def _read_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int
     )
 
 
-@lru_cache(maxsize=100)
+@lru_cache(maxsize=256)
 def _read_academic_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int):
     snapshot = AcademicUnitSnapshot.model_validate_json(path.read_bytes())
     if path.stem != snapshot.key:

@@ -185,9 +185,13 @@ def test_foreground_tool_stop_preserves_completed_stages(tmp_path, blocked_codex
         pass
 
 
-@pytest.mark.parametrize("control", ["cancel", "stop", "revoke", "shutdown"])
+@pytest.mark.parametrize(
+    "control,permission_first",
+    [("cancel", False), ("stop", False), ("stop", True),
+     ("revoke", False), ("revoke", True), ("shutdown", False)],
+)
 def test_background_control_reaps_child_releases_worker_and_never_redispatches(
-    tmp_path, blocked_codex, control,
+    tmp_path, blocked_codex, control, permission_first, monkeypatch,
 ):
     configuration = ResearchConfiguration(
         provider="codex-subscription-sol", source_hosts=["example.edu"], policy="pending"
@@ -209,6 +213,17 @@ def test_background_control_reaps_child_releases_worker_and_never_redispatches(
         pending = pool.submit(jobs.run_once)
         try:
             assert blocked_codex.entered.wait(5)
+            if permission_first:
+                cancel = rt._cancel_research_jobs
+
+                def cancel_after_permission_failure(identifier, **kwargs):
+                    stopped = pending.result(timeout=5)["data"]
+                    assert (stopped["state"], stopped["error_code"]) == (
+                        "failed", "cloud_consent_required",
+                    )
+                    cancel(identifier, **kwargs)
+
+                monkeypatch.setattr(rt, "_cancel_research_jobs", cancel_after_permission_failure)
             if control == "cancel":
                 assert jobs.perform("cancel", job_id=job["job_id"], action_id="cancel")["ok"]
             elif control == "stop":
@@ -222,9 +237,15 @@ def test_background_control_reaps_child_releases_worker_and_never_redispatches(
             if not pending.done():
                 jobs.cancel_origin(UUID(chat))
                 blocked_codex.kill_children()
-    assert result["state"] == ("failed" if control == "shutdown" else "cancelled")
-    if control == "revoke":
-        assert result["error_code"] == "cloud_consent_revoked"
+    if control in {"stop", "revoke"}:
+        # Both controls revoke permission before cancelling active job records.
+        # The worker can commit that permission failure first; it still stops.
+        assert (result["state"], result["error_code"]) in {
+            ("cancelled", "stopped" if control == "stop" else "cloud_consent_revoked"),
+            ("failed", "cloud_consent_required"),
+        }
+    else:
+        assert result["state"] == ("failed" if control == "shutdown" else "cancelled")
     assert blocked_codex.children[0].poll() is not None
     assert len(blocked_codex.children) == 1
     assert result["last_committed_stage"] == "gather_sources"

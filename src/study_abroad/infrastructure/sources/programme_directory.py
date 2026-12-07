@@ -51,6 +51,7 @@ DegreeLevel = Literal["bachelor", "master", "phd", "other"]
 
 class DirectoryProgramme(DomainModel):
     applicant_scope: Literal["domestic_only", "not_listed_for_international"] | None = None
+    admissions_note: NonEmptyText | None = None
     name: NonEmptyText
     name_en: NonEmptyText | None = None
     name_zh: NonEmptyText | None = None

@@ -2,8 +2,7 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {institution, degree, second, award, checkedAt, workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
-const manifest = require('../public/universities/attributions.json')
-const {universityMedia} = require('../lib/university-media.ts')
+const {universityMedia, universityPhotoCredits} = require('../lib/university-media.ts')
 
 // API calls are intercepted; campus images are existing public local assets.
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
@@ -110,7 +109,7 @@ async function assertFullBleed(frame, minimumHeight) {
 async function assertCredit(scope, page) {
   await page.getByRole('button', {name: '图片署名', exact: true}).click()
   const credit = page.getByRole('dialog', {name: '图片署名'})
-  assert.equal(await credit.getByRole('listitem').count(), manifest.length)
+  assert.equal(await credit.getByRole('listitem').count(), universityPhotoCredits.length)
   const entry = credit.getByRole('listitem').filter({hasText: campus.name}).filter({hasText: media.credit})
   assert.equal(await entry.getByRole('link', {name: media.credit, exact: true}).getAttribute('href'), media.creatorUrl || media.sourceUrl)
   assert.equal(await entry.getByRole('link', {name: media.license, exact: true}).getAttribute('href'), media.licenseUrl)

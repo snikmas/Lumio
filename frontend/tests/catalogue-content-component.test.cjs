@@ -1,0 +1,172 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const {chromium} = require('playwright')
+const {browserBundle} = require('./component-loader.cjs')
+const {enrichment, detail, award, listingAward, exploreAward} = require('./catalogue-content-fixture.cjs')
+const {universityPhotoCredits} = require('../lib/university-media.ts')
+const bundle = browserBundle(`
+  const React = require('react')
+  const {createRoot} = require('react-dom/client')
+  const {UniversityContent} = require('../components/university-content.tsx')
+  const {UniversityScholarshipDirectory} = require('../components/university-scholarship-directory.tsx')
+  const {UniversityProgrammeDirectory} = require('../components/university-programme-directory.tsx')
+  const {DirectoryAwardDetail} = require('../components/directory-award-detail.tsx')
+  const PhotoCredits = require('../components/photo-credits.tsx').default
+  const root = createRoot(document.getElementById('root'))
+  window.showUniversity = id => root.render(React.createElement(React.Fragment, null,
+    React.createElement(UniversityContent, {universityId: id, fallbackHero: React.createElement('p', null, 'Original campus fallback')},
+      ({hero, overview}) => React.createElement('section', null, hero, React.createElement('h1', null, id), overview)),
+    React.createElement(UniversityProgrammeDirectory, {universityId: id, opportunities: [], onOpen() {}}),
+    React.createElement(UniversityScholarshipDirectory, {universityId: id, opportunities: [], onOpen() {}})))
+  window.showUniversity('first')
+  window.showAward = item => root.render(React.createElement(DirectoryAwardDetail, {item}))
+  window.showCredits = () => root.render(React.createElement(PhotoCredits))
+`, path.join(__dirname, 'catalogue-content-component-entry.cjs'))
+
+async function inBrowser(run) {
+  const browser = await chromium.launch({headless: true})
+  const state = {status: 'available', fail: false, gate: null, broken: false, detailsUnavailable: false}
+  const requests = [], errors = []
+  try {
+    const page = await browser.newPage({viewport: {width: 390, height: 844}})
+    page.setDefaultTimeout(4000)
+    page.on('pageerror', error => errors.push(error.message))
+    await page.route('**/*', async route => {
+      const url = new URL(route.request().url())
+      requests.push(url.pathname)
+      const ok = data => route.fulfill({json: {ok: true, data}})
+      if (url.pathname === '/') return route.fulfill({contentType: 'text/html', body: '<!doctype html><html lang="en"><head></head><body><div id="root"></div></body></html>'})
+      if (url.pathname === '/api/bootstrap') return ok({csrf: 'fixture-only', mode: 'fixture'})
+      if (url.pathname.endsWith('/scholarship-directory')) return ok({sources: [], checked_on: '2026-12-01', awards: [listingAward], details: state.detailsUnavailable ? [] : [detail], details_status: state.detailsUnavailable ? 'unavailable' : 'available'})
+      if (url.pathname.endsWith('/programme-directory')) return ok({sources: [{key: 'source', label: 'Official programme list', url: 'https://example.edu/courses', checked_on: '2026-12-05', coverage: 'partial', scope: '2026 list only', audience: 'general'}],
+        programmes: [{name: 'Restricted course', level: 'master', unit: null, languages: [], url: 'https://example.edu/course', source_key: 'source', applicant_scope: 'not_listed_for_international', admissions_note: 'Intake suspended in 2027.'}]})
+      if (url.pathname.startsWith('/api/catalogue/universities/')) {
+        const status = state.status, fail = state.fail
+        if (state.gate) await state.gate
+        if (fail) return route.fulfill({status: 503, json: {ok: false, error: {code: 'unavailable', message: 'Synthetic failure'}}})
+        return ok({university_id: url.pathname.split('/').at(-1), enrichment: status === 'available' ? enrichment : null, enrichment_status: status})
+      }
+      if (url.pathname.startsWith('/universities/gallery/')) {
+        if (state.broken) return route.abort('failed')
+        return route.fulfill({path: path.join(__dirname, '../public/universities/oxford.jpg'), contentType: 'image/jpeg'})
+      }
+      throw new Error('Unexpected fixture request: ' + url.href)
+    })
+    await page.goto('https://catalogue-content.example.invalid/')
+    await page.addStyleTag({content: ':root {--border:#ddd;--muted-foreground:#555;--muted:#eee} body {max-width:800px;margin:16px;font:16px sans-serif} ' + bundle.css})
+    await run({page, state, requests, mount: () => page.addScriptTag({content: bundle.script})})
+    assert.deepEqual(errors, [])
+  } finally {await browser.close()}
+}
+
+test('real components render gallery, attribution, scholarship disclosures and restricted programme notes responsively', {timeout: 30000}, async () => {
+  await inBrowser(async ({page, requests, mount}) => {
+    await mount()
+    await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
+    await page.getByRole('img', {name: 'Synthetic campus courtyard 1'}).evaluate(image => image.decode())
+    const credits = page.locator('summary').filter({hasText: 'Photo credit and licence'})
+    await credits.first().focus(); await credits.first().press('Enter')
+    await page.getByText('Fixture photographer 1', {exact: false}).waitFor()
+    assert.equal(await page.getByRole('link', {name: 'CC BY-SA 4.0', exact: true}).first().getAttribute('href'), enrichment.photos[0].license_url)
+    await page.getByText('Intake suspended in 2027.', {exact: true}).waitFor()
+    await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
+    await page.locator('summary').filter({hasText: 'Benefits, eligibility and application details'}).press('Enter')
+    await page.getByText('GBP', {exact: true}).waitFor()
+    await page.getByText('Not a whole-programme award.', {exact: true}).waitFor()
+    await page.getByRole('link', {name: /Official photo source/}).waitFor()
+    assert(!requests.some(request => request.includes('never-hotlink')))
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({width, height: 900})
+      if (process.env.JINGDONG_CONTENT_SCREENSHOTS) await page.screenshot({path: path.join(process.env.JINGDONG_CONTENT_SCREENSHOTS, `component-${width}.png`), fullPage: true})
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
+    }
+  })
+})
+
+test('real optional reads keep core UI through loading, failure, retry, unavailable, not-indexed, broken photos and late navigation', {timeout: 30000}, async () => {
+  await inBrowser(async ({page, state, mount}) => {
+    let release
+    state.fail = true
+    state.detailsUnavailable = true
+    state.gate = new Promise(resolve => {release = resolve})
+    await mount()
+    await page.getByText('Loading university background and photos…', {exact: true}).waitFor()
+    await page.getByText('Intake suspended in 2027.', {exact: true}).waitFor()
+    release(); state.gate = null
+    const retry = page.getByRole('button', {name: 'Retry university information', exact: true})
+    await retry.waitFor()
+    state.fail = false; state.status = 'unavailable'
+    await retry.click()
+    await page.getByText(/University background and photos could not be refreshed/).waitFor()
+    state.status = 'available'; state.broken = true
+    await retry.click()
+    await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
+    await page.getByText('Original campus fallback', {exact: true}).waitFor()
+    await page.getByText('Photo unavailable. The source and licence are below.', {exact: true}).waitFor()
+    await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
+    await page.getByText(listingAward.scope_note, {exact: true}).waitFor()
+    await page.getByText('Listing checked: 2026-12-06', {exact: true}).waitFor()
+    await page.getByText('External study destination: China', {exact: true}).waitFor()
+    assert.equal(await page.getByText('Directory checked 2026-12-01', {exact: false}).count(), 0)
+    state.detailsUnavailable = false
+    await page.locator('[aria-labelledby="scholarships-title"]').getByRole('button', {name: 'Retry', exact: true}).click()
+    await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
+    state.gate = new Promise(resolve => {release = resolve})
+    const delayedRequest = page.waitForRequest(request => request.url().endsWith('/delayed'))
+    await page.evaluate(() => window.showUniversity('delayed'))
+    await page.getByText('Loading university background and photos…', {exact: true}).waitFor()
+    await delayedRequest
+    state.gate = null; state.status = 'not_indexed'
+    await page.evaluate(() => window.showUniversity('next'))
+    await page.getByText(/University background and photos have not yet been added/).waitFor()
+    const delayedResponse = page.waitForResponse(response => response.url().endsWith('/delayed'))
+    release()
+    await delayedResponse
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    await page.getByRole('heading', {name: 'next', exact: true}).waitFor()
+    assert.equal(await page.getByText('原文の学校紹介。', {exact: true}).count(), 0)
+    assert.equal(await page.getByRole('img', {name: 'Synthetic campus courtyard 1'}).count(), 0)
+  })
+})
+
+test('shared discovery details expose rich facts and survive unavailable sidecars without inventing a destination', {timeout: 30000}, async () => {
+  await inBrowser(async ({page, mount}) => {
+    await mount()
+    await page.evaluate(item => window.showAward(item), exploreAward)
+    await page.getByText('External study destination: China', {exact: true}).waitFor()
+    await page.getByText('Listed by: Synthetic Listing University · New Zealand', {exact: true}).waitFor()
+    await page.getByText(listingAward.scope_note, {exact: true}).waitFor()
+    await page.locator('summary').filter({hasText: 'Benefits, eligibility and application details'}).press('Enter')
+    await page.getByText('Tuition only; not living costs.', {exact: true}).waitFor()
+    for (const details_status of ['not_indexed', 'unavailable']) {
+      await page.evaluate(item => window.showAward(item), {...exploreAward, details: null, details_status, country: null})
+      await page.getByText('External study destination: Not verified', {exact: true}).waitFor()
+      await page.getByText('Listed by: Synthetic Listing University · New Zealand', {exact: true}).waitFor()
+      await page.getByText(listingAward.scope_note, {exact: true}).waitFor()
+      await page.getByText('Listing checked: 2026-12-06', {exact: true}).waitFor()
+      await page.getByText('Source status: Historical closed call', {exact: true}).waitFor()
+      assert.equal(await page.getByText('5000', {exact: true}).count(), 0)
+    }
+  })
+})
+
+test('cover attribution dialog is keyboard-accessible including expanded institutions and closes to its trigger', {timeout: 30000}, async () => {
+  await inBrowser(async ({page, mount}) => {
+    await mount()
+    await page.evaluate(() => window.showCredits())
+    const trigger = page.getByRole('button', {name: 'Photo credits', exact: true})
+    await trigger.focus()
+    await trigger.press('Enter')
+    const dialog = page.getByRole('dialog', {name: 'Photo credits', exact: true})
+    await dialog.waitFor()
+    assert.equal(await dialog.locator('li').count(), universityPhotoCredits.length)
+    const expanded = universityPhotoCredits.find(credit => credit.image.startsWith('/universities/gallery/'))
+    const row = dialog.locator('li').filter({has: page.getByText(expanded.university, {exact: true})})
+    assert.equal(await row.getByRole('link', {name: expanded.license, exact: true}).getAttribute('href'), expanded.licenseUrl)
+    await row.getByText(expanded.localEdits, {exact: true}).waitFor()
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({state: 'hidden'})
+    assert.equal(await trigger.evaluate(button => button === document.activeElement), true)
+  })
+})

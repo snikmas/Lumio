@@ -8,6 +8,7 @@ import {publicName, publicNameSearch} from '@/lib/public-names'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
+import {contentText} from '../lib/catalogue-content'
 import styles from './university-programme-directory.module.css'
 
 type DirectoryReference = {
@@ -26,6 +27,7 @@ type DirectorySource = DirectoryReference & {
 
 type DirectoryProgramme = {
   applicant_scope?: 'domestic_only' | 'not_listed_for_international' | null
+  admissions_note?: string | null
   name: string
   name_en?: string | null
   name_zh?: string | null
@@ -267,6 +269,12 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
           <OriginalPublicName record={row}/>
           {row.campus && <p>{t('校区 · {0}', row.campus)}</p>}
           {row.applicant_scope && <p><strong>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</strong></p>}
+          {row.admissions_note && <p>{row.admissions_note}</p>}
+          {source && <details><summary>{contentText('Programme source and coverage', '项目来源与范围')}</summary>
+            <a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
+            <p>{t('核对日期')} {source.checked_on} · {coverageLabels[source.coverage]}</p>
+            <p>{source.scope}</p>
+          </details>}
           <p>{row.degreeLevels.map(level => levels[level]).join(' / ')} · {row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</p>
           {source?.audience !== 'international' && !source?.international_admissions && !row.applicant_scope && <p>{t('国际申请资格待核实')}</p>}
         </li>

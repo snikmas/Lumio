@@ -2,18 +2,13 @@
 
 import {useRef} from 'react'
 import {t} from '@/lib/language'
-import campusAttributions from '../public/universities/attributions.json'
+import {universityPhotoCredits} from '../lib/university-media'
 import styles from './photo-credits.module.css'
 
-/**
- * The attribution entry point for a surface that shows a campus photograph.
- * The manifest covers 50 photos: 40 CC BY-SA, 4 CC BY, 5 CC0 and 1 public
- * domain, so the creator, source and licence links must stay reachable
- * wherever those images appear.
- */
+/** Keyboard-accessible attribution for every selected local campus cover. */
 export default function PhotoCredits() {
   const dialog = useRef<HTMLDialogElement>(null)
-  const credits = campusAttributions
+  const credits = universityPhotoCredits
   if (!credits.length) return null
   const title = t('图片署名')
   return <div className={styles.creditsNote}>

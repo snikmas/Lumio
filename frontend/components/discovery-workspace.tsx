@@ -25,6 +25,9 @@ import {FundingPreparationPanel} from './funding-preparation-panel'
 import {ResearchJobsPanel} from './research-jobs'
 import {UniversityScholarshipDirectory} from './university-scholarship-directory'
 import {UniversityProgrammeDirectory} from './university-programme-directory'
+import {UniversityContent} from './university-content'
+import {AwardDestination, ScholarshipSummary} from './scholarship-content'
+import {DirectoryAwardDetail} from './directory-award-detail'
 import {ExploreControls, exploreText} from './explore-controls'
 import PhotoCredits from './photo-credits'
 import type {ExploreProgramme, ExploreResponse, ExploreScholarship, ExploreUniversity} from '@/lib/explore-catalogue'
@@ -234,6 +237,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onBookm
                   <h2><button type="button" id={`explore-award-${item.id}`} className={styles.titleButton}
                     onClick={event => openOpportunity(id, event.currentTarget)}><PublicName record={item}/></button></h2>
                   <AwardDestination item={item}/>
+                  <ScholarshipSummary context={item} closesOn={item.closes_on}/>
                 </article>
               })}
             </div>}
@@ -284,27 +288,6 @@ function ScholarshipSheet({active,onClose,children}:{active:boolean;onClose:()=>
   return <dialog ref={dialog} className={styles.scholarshipSheet} aria-label="Scholarship details" onCancel={event=>{event.preventDefault();onClose()}}><button className="outline-button" autoFocus onClick={onClose}>Close scholarship details</button>{children}</dialog>
 }
 
-function AwardDestination({item}: {item: ExploreScholarship}) {
-  if (!item.university_name && !item.country) return null
-  return <p>{item.university_name && <AcademicName value={item.university_name}/>}
-    {item.university_name && item.country && ' · '}{item.country && countryLabel(item.country)}</p>
-}
-
-function DirectoryAwardDetail({item}: {item: ExploreScholarship}) {
-  const source = item.url || item.source_url
-  return <article className="opportunity-detail">
-    <h1 data-catalogue-title tabIndex={-1}><PublicName record={item}/></h1>
-    <OriginalPublicName record={item}/>
-    <AwardDestination item={item}/>
-    {item.applicant_scope === 'domestic_only' && <p>{t('仅限本地申请者')}</p>}
-    {item.applicant_scope === 'uk_home_fee_status' && <p>{t('仅限符合英国本地学费标准的申请者')}</p>}
-    {item.closes_on && <p>{exploreText('Recorded closing date', '记录的截止日期')} · {item.closes_on}</p>}
-    {item.not_expected_for_new_entrants_in && <p>{exploreText('Not expected for new entrants in', '预计不面向该批次新生')} {item.not_expected_for_new_entrants_in}</p>}
-    {item.checked_on && <p>{t("核对日期")} {checkDate(item.checked_on)}</p>}
-    <p>{exploreText('Check the official listing for eligibility and current availability.', '请查看官方目录，确认资格与当前开放情况。')}</p>
-    {source && <a href={source} target="_blank" rel="noreferrer">{exploreText('Official scholarship source', '官方奖学金来源')} <ExternalLink aria-hidden size={15}/></a>}
-  </article>
-}
 
 function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity}: {
   programme: ExploreProgramme
@@ -318,7 +301,13 @@ function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity}: {
     onClick={event => openOpportunity(id, event.currentTarget)}><PublicName record={programme}/></button>
     : source ? <a href={source} target="_blank" rel="noreferrer"><PublicName record={programme}/> <ExternalLink aria-hidden size={15}/></a>
       : <PublicName record={programme}/>
-  return <>{link}<OriginalPublicName record={programme}/>{scope && <p><strong>{scope}</strong></p>}</>
+  return <>{link}<OriginalPublicName record={programme}/>{scope && <p><strong>{scope}</strong></p>}
+    {programme.admissions_note && <p>{programme.admissions_note}</p>}
+    {programme.source_url && <details><summary>{copy('Programme source and coverage', '项目来源与范围')}</summary>
+      <p><a href={programme.source_url} target="_blank" rel="noreferrer">{copy('Official source', '官方来源')}</a>{programme.checked_on && ` · ${copy('Checked', '核对日期')} ${programme.checked_on}`}</p>
+      {programme.source_scope && <p>{programme.source_scope}</p>}
+    </details>}
+  </>
 }
 
 function programmeRestriction(scope?: string | null) {
@@ -613,9 +602,10 @@ function UniversityDetail({university, model, matching, active = true, workspace
   const label = useAcademicLabel()
   const links = universityResourceLinks(university)
   return <>
+    <UniversityContent universityId={university.university_id} fallbackHero={<UniversityVisual key={university.university_id} university={university} eager/>}>{({hero, overview}) =>
     <section className={`university-profile ${styles.universityProfile}`}>
       <div className={styles.campusHero}>
-        <UniversityVisual key={university.university_id} university={university} eager/>
+        {hero}
         <div className={styles.campusHeroBody}>
           <p className={styles.campusLocation}><MapPin aria-hidden size={16}/>{universityLocation(university)}</p>
           <h1 tabIndex={-1} data-catalogue-title>{(currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))}</h1>
@@ -634,6 +624,7 @@ function UniversityDetail({university, model, matching, active = true, workspace
           </details>
           <button ref={prepareButton} type="button" className="outline-button" aria-expanded={preparing} onClick={()=>setPreparing(true)}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>
         </div>}
+        {overview}
         <div className="action-row" aria-label={t("浏览本校目录")}>
           <button type="button" className="outline-button" aria-pressed={section === 'programmes'} aria-controls="campus-programmes"
             onClick={() => setSection('programmes')}>{copy('Programmes', '项目')}</button>
@@ -647,6 +638,7 @@ function UniversityDetail({university, model, matching, active = true, workspace
         </div>}
       </div>
     </section>
+    }</UniversityContent>
     {active&&preparing&&<div>
       <PreparationPanel key={university.university_id} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant} institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
       <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{copy('Cancel programme-link entry','取消输入项目链接')}</button>

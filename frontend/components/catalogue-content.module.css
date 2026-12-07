@@ -1,0 +1,21 @@
+.content { flex: 1 1 100%; min-inline-size: 0; }
+.content h2 { margin-block: 12px; }
+.note, .sources, .credit, .scholarship small { color: var(--muted-foreground); font-size: 13px; }
+.facts, .reviewed { margin: 0; }
+.fact, .reviewed > div { padding-block: 12px; border-block-end: 1px solid var(--border); }
+.fact dt, .reviewed dt { font-weight: 600; }
+.fact dd, .reviewed dd { margin: 6px 0 0; min-inline-size: 0; }
+.fact p, .scholarship p { margin-block: 6px; }
+.content a, .scholarship a, .credit a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.content p, .scholarship, .credit { overflow-wrap: anywhere; line-height: 1.6; }
+.content summary, .scholarship summary, .credit summary { cursor: pointer; min-block-size: 44px; align-content: center; }
+.content summary:focus-visible, .scholarship summary:focus-visible, .credit summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hero, .photo { margin: 0; min-inline-size: 0; }
+.hero > img { display: block; inline-size: 100%; block-size: clamp(220px, 30cqi, 320px); object-fit: cover; border-radius: 9px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.photo > img { display: block; inline-size: 100%; block-size: 180px; object-fit: cover; border-radius: 9px; }
+.photo > p { min-block-size: 140px; padding: 16px; background: var(--muted); border-radius: 9px; }
+.credit { padding-inline: 4px; }
+.reviewed ul { padding-inline-start: 20px; }
+.reviewed li { margin-block: 6px; }
+.reviewed dl > div { margin-block: 8px; }

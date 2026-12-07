@@ -5,6 +5,41 @@
       "url": "https://www.mcgill.ca/studentawards/sites/studentawards/files/2026-11/schl-2627-revisions-upload-copy_nov2026_2.pdf",
       "coverage": "partial",
       "note": "Named award headings across the entire 216-page 2026–27 Undergraduate Scholarships and Awards calendar, published November 2026. Loan-fund section and general section headings excluded; identical award names deduplicated. Includes entrance, in-course, bursary, activity, athletic, prize and external awards. Graduate fellowships and awards have a separate calendar and remain outside this source."
+    },
+    {
+      "url": "https://www.mcgill.ca/servicepoint/quebec-perspective-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.mcgill.ca/music/students/competitions-awards/hnatyshyn-decker-fellowship",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.mcgill.ca/cdsi/funding-support/bmo-responsible-ai-awards-program/masters-phd-fellowships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.mcgill.ca/medhealthsci-gradstudies/funding-opportunities/graduate-students/tomlinson",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.mcgill.ca/servicepoint/quebec-students-priority-fields",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.mcgill.ca/desautels/programs/mba/admissions/tuition/scholarship",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -9782,6 +9817,196 @@
       "title": "“SPIRIT OF THE WARRIOR QUEEN” ATHLETIC AWARD",
       "url": "https://www.mcgill.ca/studentawards/sites/studentawards/files/2026-11/schl-2627-revisions-upload-copy_nov2026_2.pdf#page=214",
       "source_url": "https://www.mcgill.ca/studentawards/sites/studentawards/files/2026-11/schl-2627-revisions-upload-copy_nov2026_2.pdf"
+    },
+    {
+      "title": "Quebec Perspective Scholarship Program (PBPQ)",
+      "url": "https://www.mcgill.ca/servicepoint/quebec-perspective-scholarships",
+      "source_url": "https://www.mcgill.ca/servicepoint/quebec-perspective-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "ProgrammeclosedtonewentrantsafterWinter2025;eligiblegrandfatheredstudentsmaycontinue,notageneralnew-admissionsaward.",
+      "call_status": "closed_to_new_entrants_continuing_students_only",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Eleanor Stubley Recording Prize",
+      "url": "https://www.mcgill.ca/music/students/competitions-awards/eleanor-stubley-recording",
+      "source_url": "https://www.mcgill.ca/music/students/competitions-awards/hnatyshyn-decker-fellowship",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Hnatyshyn Foundation Christa and Franz-Paul Decker Fellowship in Conducting",
+      "url": "https://www.mcgill.ca/music/students/competitions-awards/hnatyshyn-decker-fellowship",
+      "source_url": "https://www.mcgill.ca/music/students/competitions-awards/hnatyshyn-decker-fellowship",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "BMO Responsible AI Fellowships",
+      "url": "https://www.mcgill.ca/cdsi/funding-and-support/bmo-responsible-ai-awards-program/masters-phd-fellowships",
+      "source_url": "https://www.mcgill.ca/cdsi/funding-support/bmo-responsible-ai-awards-program/masters-phd-fellowships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CAE Award in Engineering Excellence",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Dr. Robert G.H. Lee Fellowship",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Engineering Class of 1936 Award",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Heller Family Fellowship in Engineering",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "J.M. Bishop and Family TISED Fellowship",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Joseph S. Stauffer Fellowship",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Lars and Alberta Firing Graduate Fellowships in Engineering",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Lorne Trottier Engineering Graduate Fellowships",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Ron Rice Memorial Award",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "SR Telecom Awards",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Werner Graupe International Fellowships in Engineering",
+      "url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "source_url": "https://www.mcgill.ca/internalawards/faculty/engineering",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Cole Foundation Fellowships",
+      "url": "https://www.mcgill.ca/medhealthsci-gradstudies/funding-opportunities/graduate-students/cole",
+      "source_url": "https://www.mcgill.ca/medhealthsci-gradstudies/funding-opportunities/graduate-students/tomlinson",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Canada Award",
+      "url": "https://www.mcgill.ca/servicepoint/canada-award",
+      "source_url": "https://www.mcgill.ca/servicepoint/quebec-students-priority-fields",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Dr. Peter Briant Award for Entrepreneurship",
+      "url": "https://www.mcgill.ca/desautels/programs/mba/admissions/tuition/scholarship",
+      "source_url": "https://www.mcgill.ca/desautels/programs/mba/admissions/tuition/scholarship",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Edward Ballon Award in Management",
+      "url": "https://www.mcgill.ca/desautels/programs/mba/admissions/tuition/scholarship",
+      "source_url": "https://www.mcgill.ca/desautels/programs/mba/admissions/tuition/scholarship",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

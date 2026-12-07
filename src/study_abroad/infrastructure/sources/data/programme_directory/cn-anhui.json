@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "key": "cn-anhui",
+  "sources": [
+    {
+      "key": "directory-73581ab674a7",
+      "label": "Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 安徽大学外国留学生本科招生专业目录及CSCA测试科目",
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 82 accepted listings. Original source title: Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 安徽大学外国留学生本科招生专业目录及CSCA测试科目. Table/section headings: Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 安徽大学外国留学生本科招生专业目录及CSCA测试科目; Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 1. 我校本科专业均为中文授课，请务必选择CSCA测试科目中文语种试卷，不可选择英文语种试卷；. Source link labels: Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied.. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "量子信息科学",
+      "name_zh": "量子信息科学",
+      "level": "bachelor",
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）、化学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学与医学工程学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）、化学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "生物制药",
+      "name_zh": "生物制药",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "资源与环境工程学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）、化学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "电气工程与自动化学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "新能源汽车工程",
+      "name_zh": "新能源汽车工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "院经济学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "人力资理源管理",
+      "name_zh": "人力资理源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "图书馆学",
+      "name_zh": "图书馆学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "知识产权",
+      "name_zh": "知识产权",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "社会与政治学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外语学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "哲学学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "历史学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 文科中文、数学（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "编辑出版学",
+      "name_zh": "编辑出版学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": "互联网学院",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "互联网金融",
+      "name_zh": "互联网金融",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": "材料科",
+      "languages": [],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）、化学",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "功能材料",
+      "name_zh": "功能材料",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": "集成电路学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "电子封装技术",
+      "name_zh": "电子封装技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "大数据与统计学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "人工智能学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "admissions_note": "Undated source table, checked 2026-12-05: 来华留学本科入学学业水平测试科目 /CSCA Test Subjects: 理科中文、数学（中文）、物理（中文）",
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "source_key": "directory-73581ab674a7"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "key": "cn-shandong",
+  "sources": [
+    {
+      "key": "directory-67b940b5a4e4",
+      "label": "Official2026-2027internationalUGEnglish-taughtlist; observedpage2. — 山东大学 2026-2027 学年国际学生本科生 招生专业一览表（中文授课） 学费 —",
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 16 accepted listings. Original source title: Official2026-2027internationalUGEnglish-taughtlist; observedpage2. — 山东大学 2026-2027 学年国际学生本科生 招生专业一览表（中文授课） 学费 —. Table/section headings: Official2026-2027internationalUGEnglish-taughtlist; observedpage2. — 山东大学 2026-2027 学年国际学生本科生 招生专业一览表（中文授课） 学费 —. Source link labels: Official2026-2027internationalUGEnglish-taughtlist; observedpage2.. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "基础医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "护理与康复学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "国际教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "新闻传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "机械工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "齐鲁交通学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "政治学与公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "计算机科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "口腔医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-67b940b5a4e4"
+    }
+  ]
+}

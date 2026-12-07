@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-political-science-law",
+  "sources": [
+    {
+      "key": "gap-reader-cupl",
+      "label": "CUPL official Brief Introduction—explicitly named undergraduate programmes",
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official English institutional overview retrieved through the read tool's jina reader after direct requests returned browser-challenge HTML. Only its explicit undergraduate programme-name enumeration is captured: the overview says27programmes but names26, so the unnamed27th is not fabricated. No programme-to-school mapping, campus, teaching language, intake cycle or international eligibility is inferred. Separate doctoral/master authorisation claims are excluded as they do not establish open offerings. Scope is partial and undated; this is an official university overview, not an admissions catalogue.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Law",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Law",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Science of Investigation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Science of Investigation",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Political Science and Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Political Science and Administration",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Administration Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Administration Management",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "International Politics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "International Politics",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Public Service Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Public Service Administration",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Business Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Business Administration",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Economics",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "International Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "International Business",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Financial Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Financial Engineering",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Philosophy",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Chinese Linguistic and Literature",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Chinese Linguistic and Literature",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Chinese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Chinese",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Education in Ideology and Politics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Education in Ideology and Politics",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Sociology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Sociology",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Social Work",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Social Work",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Applied Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Applied Psychology",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "English Language and Literature",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "English Language and Literature",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "German Language and Literature",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "German Language and Literature",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "French Language and Literature",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "French Language and Literature",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Translation and Interpreting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Translation and Interpreting",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Journalism",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Journalism",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Networks and New Media",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Networks and New Media",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Mathematics and Applied Mathematics",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Information Management and Information Systems (Rule of Law Information Management)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Information Management and Information Systems (Rule of Law Information Management)",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "Information and Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.cupl.edu.cn/About/Brief_Introduction.htm",
+      "source_key": "gap-reader-cupl",
+      "name_en": "Information and Computer Science",
+      "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    }
+  ]
+}

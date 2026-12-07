@@ -30,6 +30,46 @@
       "url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=5",
       "coverage": "complete",
       "note": "Public directory page 6 of 6; all result links extracted. Scope is this central directory, not proof of every faculty/private award."
+    },
+    {
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/killam-awards-fellowships?page=2",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sppga.ubc.ca/about/opportunities/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/deputy-vice-chancellor-dvc-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/prospective-undergraduate-students/rick-and-yasmin-thorpe-and-friends-entrance-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/the-finch-family-undergraduate-award/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/prospective-undergraduate-students/okanagan-university-college-legacy-entrance-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-entrance-scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -732,6 +772,106 @@
       "title": "Zonta International Amelia Earhart Fellowship",
       "url": "https://www.grad.ubc.ca/awards/zonta-international-amelia-earhart-fellowship",
       "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=4"
+    },
+    {
+      "title": "Izaak Walton Killam Memorial Doctoral Scholarships",
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/killam-awards-fellowships?page=2",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/killam-awards-fellowships?page=2",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Killam Graduate Teaching Assistant Award",
+      "url": "https://www.grad.ubc.ca/scholarships-awards-funding/killam-awards-fellowships?page=2",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/killam-awards-fellowships?page=2",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CARE Scholarship (French Citizen)",
+      "url": "https://sppga.ubc.ca/about/opportunities/care-scholarship-french-citizen/",
+      "source_url": "https://sppga.ubc.ca/about/opportunities/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Deputy Vice-Chancellor (DVC) Scholarship",
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/deputy-vice-chancellor-dvc-scholarship/",
+      "source_url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/deputy-vice-chancellor-dvc-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Rick and Yasmin Thorpe and Friends Entrance Scholarship",
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/prospective-undergraduate-students/rick-and-yasmin-thorpe-and-friends-entrance-scholarship/",
+      "source_url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/prospective-undergraduate-students/rick-and-yasmin-thorpe-and-friends-entrance-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The Finch Family Undergraduate Award",
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/the-finch-family-undergraduate-award/",
+      "source_url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/the-finch-family-undergraduate-award/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "UBC Okanagan Students’ Union Service Award",
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/",
+      "source_url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Students’ Union of UBC Okanagan Diversity and Inclusion Scholarship for Undergraduates",
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/",
+      "source_url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/undergraduate-students/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Okanagan University College Legacy Entrance Scholarship",
+      "url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/prospective-undergraduate-students/okanagan-university-college-legacy-entrance-scholarship/",
+      "source_url": "https://students.ok.ubc.ca/courses-money-enrolment/finances/financial-support/awards-scholarships-and-prizes/prospective-undergraduate-students/okanagan-university-college-legacy-entrance-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Outstanding International Student Award",
+      "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-entrance-scholarships/",
+      "source_url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-entrance-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

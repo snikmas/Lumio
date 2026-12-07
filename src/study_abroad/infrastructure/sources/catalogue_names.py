@@ -73,6 +73,10 @@ def labels(record):
 
 def enrich(item, record, field="name"):
     translated = labels(record)
+    # Fresh directory fields are source data, not cached machine translations.
+    # Saved opportunities have separate binding invalidation below.
+    if not translated:
+        return item.model_copy()
     return item.model_copy(update={
         f"{field}_{locale}": translated.get(locale) for locale in ("en", "zh")
     })

@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "key": "cn-ustc",
+  "sources": [
+    {
+      "key": "directory-33c55206615b",
+      "label": "中国科学技术大学院系及本科专业设置一览表 (从2026年开始执行)",
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 46 accepted listings. Original source title: 中国科学技术大学院系及本科专业设置一览表 (从2026年开始执行). Table/section headings: 中国科学技术大学院系及本科专业设置一览表 (从2026年开始执行). Source link labels: 中国科学技术大学院系及本科专业设置一览表 (从2026年开始执行). Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Only the latest live table (2026) is represented: 45 distinct majors, 46 programme/school combinations, two explicitly stopped majors. Applied Physics is listed under two schools. Older 2024/37/45-major tables are not merged into this edition.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "商业人工智能",
+      "name_zh": "商业人工智能",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "admissions_note": "2026年开始执行的本科专业表：已停止招生；不推断后续年度招生状态。",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "管理科学",
+      "name_zh": "管理科学",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": "化学与材料科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "level": "bachelor",
+      "unit": "地球和空间科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": "bachelor",
+      "unit": "地球和空间科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "空间科学与技术",
+      "name_zh": "空间科学与技术",
+      "level": "bachelor",
+      "unit": "地球和空间科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "地球化学",
+      "name_zh": "地球化学",
+      "level": "bachelor",
+      "unit": "地球和空间科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "行星科学",
+      "name_zh": "行星科学",
+      "level": "bachelor",
+      "unit": "地球和空间科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "理论与应用力学",
+      "name_zh": "理论与应用力学",
+      "level": "bachelor",
+      "unit": "工程科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "工程科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "admissions_note": "2026年开始执行的本科专业表：已停止招生；不推断后续年度招生状态。",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "工程科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "工程科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "工程科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": "bachelor",
+      "unit": "工程科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": "bachelor",
+      "unit": "核科学技术学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "工程物理",
+      "name_zh": "工程物理",
+      "level": "bachelor",
+      "unit": "核科学技术学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "核科学技术学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "量子信息科学",
+      "name_zh": "量子信息科学",
+      "level": "bachelor",
+      "unit": "未来技术学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "临床医学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "集成电路学院(国家示范性微电子学院)",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": "集成电路学院(国家示范性微电子学院)",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "网络空间安全学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": "网络空间安全学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "人工智能与数据科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "人工智能与数据科学学院",
+      "languages": [],
+      "url": "https://www.teach.ustc.edu.cn/education/239.html",
+      "source_key": "directory-33c55206615b"
+    }
+  ]
+}

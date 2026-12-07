@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "key": "cn-wuhan",
+  "sources": [
+    {
+      "key": "directory-01d79907bdc7",
+      "label": "武汉大学“丝绸之路”中国政府奖学金项目招生简章（Type B 2026）-武汉大学国际教育学院",
+      "url": "https://sie.whu.edu.cn/info/1251/21381.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 5 accepted listings. Original source title: 武汉大学“丝绸之路”中国政府奖学金项目招生简章（Type B 2026）-武汉大学国际教育学院. Table/section headings: 武汉大学“丝绸之路”中国政府奖学金项目招生简章（Type B 2026）. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "计算机 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-01d79907bdc7"
+    }
+  ]
+}

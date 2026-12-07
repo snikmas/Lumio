@@ -1,0 +1,53 @@
+{
+  "university_id": "cn-hohai",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ie.hhu.edu.cn/_upload/article/files/5f/06/1674774e4f4aa1005e30606bd4d8/d1902cc0-ea2d-41f4-8d84-394e62c726da.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://cie.hhu.edu.cn/2022/0119/c16111a233709/pagem.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://ie.hhu.edu.cn/_t291/2025/1030/c7339a309297/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://ie.hhu.edu.cn/_upload/article/files/5f/06/1674774e4f4aa1005e30606bd4d8/d1902cc0-ea2d-41f4-8d84-394e62c726da.pdf",
+      "source_url": "https://ie.hhu.edu.cn/_upload/article/files/5f/06/1674774e4f4aa1005e30606bd4d8/d1902cc0-ea2d-41f4-8d84-394e62c726da.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027–2028 international undergraduate brochure; bilateral TypeA via diplomatic mission; English text additionally describes TypeB university programme.",
+      "call_status": "2027_brochure_listing",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "留学江苏政府奖学金",
+      "url": "https://ie.hhu.edu.cn/_upload/article/files/5f/06/1674774e4f4aa1005e30606bd4d8/d1902cc0-ea2d-41f4-8d84-394e62c726da.pdf",
+      "source_url": "https://ie.hhu.edu.cn/_upload/article/files/5f/06/1674774e4f4aa1005e30606bd4d8/d1902cc0-ea2d-41f4-8d84-394e62c726da.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027–2028 brochure, Agreement Programme; degree students from Belt-and-Road countries or friendly provinces/states/regions.",
+      "call_status": "2027_brochure_listing",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "河海大学奖学金",
+      "url": "https://ie.hhu.edu.cn/_upload/article/files/5f/06/1674774e4f4aa1005e30606bd4d8/d1902cc0-ea2d-41f4-8d84-394e62c726da.pdf",
+      "source_url": "https://ie.hhu.edu.cn/_upload/article/files/5f/06/1674774e4f4aa1005e30606bd4d8/d1902cc0-ea2d-41f4-8d84-394e62c726da.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027–2028 international undergraduate brochure; full/partial institutional scholarship for outstanding foreign degree students, annual dynamic review.",
+      "call_status": "2027_brochure_conflicting_deadlines",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

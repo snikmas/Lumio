@@ -1,0 +1,149 @@
+{
+  "university_id": "cn-south-china-normal",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://english.scnu.edu.cn/a/20251119/1574.html",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://statics.scnu.edu.cn/pics/io/2018/1105/1541408582473822.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "本科生国家奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-06-30policy and appendices in graduate handbook, pages109–128; actual defined award/aid scheme, not handbook/policy titles.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "本科生国家励志奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-06-30policy and appendices in graduate handbook, pages109–128; actual defined award/aid scheme, not handbook/policy titles.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "本科生国家助学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-06-30policy and appendices in graduate handbook, pages109–128; actual defined award/aid scheme, not handbook/policy titles.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生国家奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-06-30policy and appendices in graduate handbook, pages109–128; actual defined award/aid scheme, not handbook/policy titles.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生学业奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-06-30policy and appendices in graduate handbook, pages109–128; actual defined award/aid scheme, not handbook/policy titles.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生国家助学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "applicant_scope": "domestic_only",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025-06-30policy and appendices in graduate handbook, pages109–128; actual defined award/aid scheme, not handbook/policy titles.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "本科生优秀学生奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025policy expressly establishes school awards; source overview does not establish detailed snow-lotus eligibility/amount. Not evidence of general international eligibility.",
+      "call_status": "2025_policy_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "雪莲奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025policy expressly establishes school awards; source overview does not establish detailed snow-lotus eligibility/amount. Not evidence of general international eligibility.",
+      "call_status": "2025_policy_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "雪莲助学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025policy expressly establishes school awards; source overview does not establish detailed snow-lotus eligibility/amount. Not evidence of general international eligibility.",
+      "call_status": "2025_policy_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "港澳及华侨学生奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025policy appendix2: full-time HK/Macao bachelor/master/doctorate and overseas-Chinese undergraduates, not every foreign applicant.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "台湾学生奖学金",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2025policy appendix2: full-time Taiwan undergraduate/master/doctoral students, not all foreign nationalities.",
+      "call_status": "2025_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "南粤扶残助学工程",
+      "url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "source_url": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named provincial aid programme: Guangdong-registered disabled students newly admitted that year; not general incoming scholarship.",
+      "call_status": "2025_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

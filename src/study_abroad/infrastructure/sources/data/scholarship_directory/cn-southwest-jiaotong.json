@@ -1,0 +1,48 @@
+{
+  "university_id": "cn-southwest-jiaotong",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://sie.swjtu.edu.cn/info/1014/3472.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sie.swjtu.edu.cn/info/1014/3522.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://en.swjtu.edu.cn/ADMISSION/Cost_and_Aid/CSC__Scholarship.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://en.swjtu.edu.cn/ADMISSION/FEES_AND_FUNDINGS/CSC__Scholarship.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://sie.swjtu.edu.cn/info/1014/3472.htm",
+      "source_url": "https://sie.swjtu.edu.cn/info/1014/3472.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027–2028call: TypeA pre-admission only; TypeB master/doctorate only.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Presidential Scholarship for International Students",
+      "url": "https://sie.swjtu.edu.cn/info/1014/3522.htm",
+      "source_url": "https://sie.swjtu.edu.cn/info/1014/3522.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2027–2028named scholarship admissions guide, undergraduate/master/doctorate; benefits not specified in retrieved text.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

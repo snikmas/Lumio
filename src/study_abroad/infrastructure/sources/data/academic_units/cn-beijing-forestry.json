@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-forestry",
+  "sources": [
+    {
+      "key": "directory-65c263405df4",
+      "label": "BFU International College Official Website",
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 75 accepted listings. Original source title: BFU International College Official Website. Table/section headings: as published. Source link labels: · Master's Degree Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-895f5b983c35",
+      "label": "北京林业大学教务处→专业培养",
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 69 accepted listings. Original source title: 北京林业大学教务处→专业培养. Table/section headings: as published. Source link labels: 北京林业大学本科专业设置一览表（2022年）按学院. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "林学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "园林学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "水保学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "经管学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "生物学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "材料学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "外语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "保护学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "艺术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "草学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "生态与自然保护学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "水土保持学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "草业与草原学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "材料科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "环境科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "人文社会科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "生物科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "信息科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "艺术设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-65c263405df4"
+    }
+  ]
+}

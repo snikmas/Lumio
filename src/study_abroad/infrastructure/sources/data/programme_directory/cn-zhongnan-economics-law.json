@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "key": "cn-zhongnan-economics-law",
+  "sources": [
+    {
+      "key": "gap-c2b3a48a648da6acf1646e91",
+      "label": "ZUEL 2026 international admissions brochure—degree programme tables",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Agent-reviewed school/major tables on PDF pages4–7, with section-specific degree level and teaching language. Printed 2026 brochure, not proof of a currently open application window. Academic programmes only: language courses, scholarship schemes, document requirements and statistics are excluded. School associations were reviewed across vertically merged cells rather than forward-filled from centred text.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+        "scope": "Agent-reviewed school/major tables on PDF pages4–7, with section-specific degree level and teaching language. Printed 2026 brochure, not proof of a currently open application window. Academic programmes only: language courses, scholarship schemes, document requirements and statistics are excluded. School associations were reviewed across vertically merged cells rather than forward-filled from centred text."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "International Politics",
+      "level": "bachelor",
+      "unit": "School of Philosophy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Politics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": "School of Economics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Economics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Business",
+      "level": "bachelor",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Business",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Economy and Trade",
+      "level": "bachelor",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Economy and Trade",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Law",
+      "level": "bachelor",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Chinese Language and Literature",
+      "level": "bachelor",
+      "unit": "School of Journalism and Culture Communication",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Chinese Language and Literature",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Tourism Management",
+      "level": "bachelor",
+      "unit": "School of Business Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Tourism Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Business Administration",
+      "level": "bachelor",
+      "unit": "School of Business Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Business Administration",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Marketing",
+      "level": "bachelor",
+      "unit": "School of Business Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Marketing",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Accounting",
+      "level": "bachelor",
+      "unit": "School of Accounting",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Accounting",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Finance",
+      "level": "bachelor",
+      "unit": "School of Public Finance and Taxation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Business Administration",
+      "level": "bachelor",
+      "unit": "School of Business Administration",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Business Administration",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Law",
+      "level": "bachelor",
+      "unit": "School of International Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Relations",
+      "level": "master",
+      "unit": "School of Philosophy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Relations",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "World Economy",
+      "level": "master",
+      "unit": "School of Economics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "World Economy",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Finance",
+      "level": "master",
+      "unit": "School of Public Finance and Taxation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Constitutional Law and Administrative Law",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Constitutional Law and Administrative Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Civil Law",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Civil Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Economical Law",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Economical Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Criminal Jurisprudence",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Criminal Jurisprudence",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Law",
+      "level": "master",
+      "unit": "School of International Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Linguistics and Applied Linguistics",
+      "level": "master",
+      "unit": "School of Journalism and Culture Communication",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Linguistics and Applied Linguistics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Chinese Language Education",
+      "level": "master",
+      "unit": "School of Journalism and Culture Communication",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Chinese Language Education",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Finance",
+      "level": "master",
+      "unit": "School of Finance",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Applied Statistics",
+      "level": "master",
+      "unit": "School of Statistics and Mathematics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Applied Statistics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Business",
+      "level": "master",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Business",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Regional Economics",
+      "level": "master",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Regional Economics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Administrative Management",
+      "level": "master",
+      "unit": "School of Public Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Administrative Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Land Resource Management",
+      "level": "master",
+      "unit": "School of Public Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Land Resource Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Organization and Human Resource Management",
+      "level": "master",
+      "unit": "School of Public Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Organization and Human Resource Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Policy",
+      "level": "master",
+      "unit": "School of Public Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Policy",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Finance",
+      "level": "master",
+      "unit": "School of Finance",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Chinese Law",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Chinese Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Environmental and Resources Protection Law",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Environmental and Resources Protection Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Law",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Law",
+      "level": "master",
+      "unit": "School of International Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Management Science and Engineering",
+      "level": "master",
+      "unit": "School of Information Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Management Science and Engineering",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Computer Science and Technology",
+      "level": "master",
+      "unit": "School of Information Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Computer Science and Technology",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Intellectual Property Law",
+      "level": "master",
+      "unit": "School of Intellectual Property",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Intellectual Property Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Business Administration",
+      "level": "master",
+      "unit": "School of Business Administration",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Business Administration",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Business",
+      "level": "master",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Business",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Organization and Human Resource Management",
+      "level": "master",
+      "unit": "School of Public Administration",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Organization and Human Resource Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Finance",
+      "level": "phd",
+      "unit": "School of Public Finance and Taxation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Civil Law",
+      "level": "phd",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Civil Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Criminal Jurisprudence",
+      "level": "phd",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Criminal Jurisprudence",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Law",
+      "level": "phd",
+      "unit": "School of International Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Finance",
+      "level": "phd",
+      "unit": "School of Finance",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Mathematical Statistics",
+      "level": "phd",
+      "unit": "School of Statistics and Mathematics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Mathematical Statistics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Trade",
+      "level": "phd",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Trade",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Administrative Management",
+      "level": "phd",
+      "unit": "School of Public Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Administrative Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Land Resource Management",
+      "level": "phd",
+      "unit": "School of Public Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Land Resource Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Policy",
+      "level": "phd",
+      "unit": "School of Public Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Policy",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Public Finance",
+      "level": "phd",
+      "unit": "School of Public Finance and Taxation",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Public Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "World Economy",
+      "level": "phd",
+      "unit": "School of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "World Economy",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Finance",
+      "level": "phd",
+      "unit": "School of Finance",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Finance",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Legal History",
+      "level": "phd",
+      "unit": "Law School",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Legal History",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Environmental and Resources Protection Law",
+      "level": "phd",
+      "unit": "Law School",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Environmental and Resources Protection Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Law",
+      "level": "phd",
+      "unit": "School of International Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Law",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Enterprise Management",
+      "level": "phd",
+      "unit": "School of Business Administration",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Enterprise Management",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "International Trade",
+      "level": "phd",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "International Trade",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Regional Economics",
+      "level": "phd",
+      "unit": "School of Economics and Trade",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Regional Economics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Accounting",
+      "level": "phd",
+      "unit": "School of Accounting",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Accounting",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    },
+    {
+      "name": "Mathematical Statistics",
+      "level": "phd",
+      "unit": "School of Statistics and Mathematics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "name_en": "Mathematical Statistics",
+      "admissions_note": "2026 international brochure; dated listing, not a currently open intake assertion."
+    }
+  ]
+}

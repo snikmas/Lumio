@@ -1,0 +1,2393 @@
+{
+  "schema_version": 1,
+  "key": "cn-nanchang",
+  "sources": [
+    {
+      "key": "directory-8f4701013efc",
+      "label": "南昌大学2027年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 16 accepted listings. Original source title: 南昌大学2027年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2027年硕士研究生招生简章. Source link labels: 南昌大学2027年硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9a9e219cdea6",
+      "label": "南昌大学2026年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 11 accepted listings. Original source title: 南昌大学2026年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2026年硕士研究生招生简章. Source link labels: 硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-48cbe4a238a8",
+      "label": "南昌大学2026年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1181/22376.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 南昌大学2026年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2026年硕士研究生招生简章. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-3c1596a0f4c3",
+      "label": "南昌大学2025年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22146.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 南昌大学2025年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2025年硕士研究生招生简章. Source link labels: 南昌大学2025年硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-1a8ad1993759",
+      "label": "南昌大学2024年硕士研究生招生简章-南昌大学研究生院",
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 7 accepted listings. Original source title: 南昌大学2024年硕士研究生招生简章-南昌大学研究生院. Table/section headings: 南昌大学2024年硕士研究生招生简章. Source link labels: 南昌大学2024年硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-95cac83f11af",
+      "label": "专业列表-南昌大学",
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 132 accepted listings. Original source title: 专业列表-南昌大学. Table/section headings: 学院与学科. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-54af73565894",
+      "label": "本科专业-南昌大学",
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 85 accepted listings. Original source title: 本科专业-南昌大学. Table/section headings: 人才培养. Source link labels: 本科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "工商管理（综合管理）（非全日制）",
+      "name_zh": "工商管理（综合管理）（非全日制）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "工商管理（大健康与科创管理）（非全日制）",
+      "name_zh": "工商管理（大健康与科创管理）（非全日制）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "电子信息（非全日制）",
+      "name_zh": "电子信息（非全日制）",
+      "level": "master",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "土木水利（非全日制）",
+      "name_zh": "土木水利（非全日制）",
+      "level": "master",
+      "unit": "工程建设 学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "公共管理（非全日制）",
+      "name_zh": "公共管理（非全日制）",
+      "level": "master",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "工程管理（非全日制）",
+      "name_zh": "工程管理（非全日制）",
+      "level": "master",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "旅游管理（非全日制）",
+      "name_zh": "旅游管理（非全日制）",
+      "level": "master",
+      "unit": "旅游学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "教育（非全日制）",
+      "name_zh": "教育（非全日制）",
+      "level": "master",
+      "unit": "教育发展研究院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "法律（非法学）（非全日制）",
+      "name_zh": "法律（非法学）（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "法律（法学）（非全日制）",
+      "name_zh": "法律（法学）（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "体育（非全日制）",
+      "name_zh": "体育（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "应用心理（非全日制）",
+      "name_zh": "应用心理（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "图书情报（非全日制）",
+      "name_zh": "图书情报（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "新闻与传播（非全日制）",
+      "name_zh": "新闻与传播（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "护理（非全日制）",
+      "name_zh": "护理（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "公共卫生（非全日制）",
+      "name_zh": "公共卫生（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心（培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/47816.htm",
+      "source_key": "directory-8f4701013efc"
+    },
+    {
+      "name": "工商管理（综合管理方向）",
+      "name_zh": "工商管理（综合管理方向）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "（非全日制）",
+      "name_zh": "（非全日制）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "工商管理（大健康管理方向）",
+      "name_zh": "工商管理（大健康管理方向）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "图书情报(非全日制)",
+      "name_zh": "图书情报(非全日制)",
+      "level": "master",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "法律（非法学）(非全日制)",
+      "name_zh": "法律（非法学）(非全日制)",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "法律（法学）(非全日制)",
+      "name_zh": "法律（法学）(非全日制)",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "体育（非全日制）",
+      "name_zh": "体育（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "软件工程（非全日制）",
+      "name_zh": "软件工程（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "新闻与传播（非全日制）",
+      "name_zh": "新闻与传播（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "护理（非全日制）",
+      "name_zh": "护理（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "公共卫生（非全日制）",
+      "name_zh": "公共卫生（非全日制）",
+      "level": "master",
+      "unit": "专业学位研究生教育发展中心 （培养仍依托相关学院开展）",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22166.htm",
+      "source_key": "directory-9a9e219cdea6"
+    },
+    {
+      "name": "工商管理（综合管理方向）（非全日制）",
+      "name_zh": "工商管理（综合管理方向）（非全日制）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1181/22376.htm",
+      "source_key": "directory-48cbe4a238a8"
+    },
+    {
+      "name": "工商管理（大健康管理方向）（非全日制）",
+      "name_zh": "工商管理（大健康管理方向）（非全日制）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1181/22376.htm",
+      "source_key": "directory-48cbe4a238a8"
+    },
+    {
+      "name": "法律（非法学）(非全日制)",
+      "name_zh": "法律（非法学）(非全日制)",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22146.htm",
+      "source_key": "directory-3c1596a0f4c3"
+    },
+    {
+      "name": "法律（法学）(非全日制)",
+      "name_zh": "法律（法学）(非全日制)",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22146.htm",
+      "source_key": "directory-3c1596a0f4c3"
+    },
+    {
+      "name": "工商管理（其他研究方向）",
+      "name_zh": "工商管理（其他研究方向）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22146.htm",
+      "source_key": "directory-3c1596a0f4c3"
+    },
+    {
+      "name": "体育（非全日制）",
+      "name_zh": "体育（非全日制）",
+      "level": "master",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22146.htm",
+      "source_key": "directory-3c1596a0f4c3"
+    },
+    {
+      "name": "电气工程（非全日制）",
+      "name_zh": "电气工程（非全日制）",
+      "level": "master",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22146.htm",
+      "source_key": "directory-3c1596a0f4c3"
+    },
+    {
+      "name": "工商管理（非全日制）",
+      "name_zh": "工商管理（非全日制）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "会计（非全日制）",
+      "name_zh": "会计（非全日制）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "机械工程（非全日制）",
+      "name_zh": "机械工程（非全日制）",
+      "level": "master",
+      "unit": "先进制造 学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "动力工程（非全日制）",
+      "name_zh": "动力工程（非全日制）",
+      "level": "master",
+      "unit": "先进制造 学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "环境工程（非全日制）",
+      "name_zh": "环境工程（非全日制）",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "能源动力（非全日制）",
+      "name_zh": "能源动力（非全日制）",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "教育管理（非全日制）",
+      "name_zh": "教育管理（非全日制）",
+      "level": "master",
+      "unit": "教育发展研究院",
+      "languages": [],
+      "url": "https://yjsy.ncu.edu.cn/info/1171/22116.htm",
+      "source_key": "directory-1a8ad1993759"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": null,
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": null,
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": null,
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": null,
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "表演",
+      "name_zh": "表演",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "知识产权",
+      "name_zh": "知识产权",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "公共关系学",
+      "name_zh": "公共关系学",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "管理科学",
+      "name_zh": "管理科学",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": null,
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": null,
+      "unit": "旅游学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "文化产业管理",
+      "name_zh": "文化产业管理",
+      "level": null,
+      "unit": "旅游学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "会展经济与管理",
+      "name_zh": "会展经济与管理",
+      "level": null,
+      "unit": "旅游学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "金融数学",
+      "name_zh": "金融数学",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "水产养殖学",
+      "name_zh": "水产养殖学",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "食品营养与健康",
+      "name_zh": "食品营养与健康",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": null,
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": null,
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": null,
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": null,
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": null,
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": null,
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": null,
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "资源循环科学与工程",
+      "name_zh": "资源循环科学与工程",
+      "level": null,
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": null,
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": null,
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": null,
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": null,
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": null,
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": null,
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": null,
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": null,
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": null,
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": null,
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": null,
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": null,
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": null,
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "数字媒体技术",
+      "name_zh": "数字媒体技术",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": null,
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "服装与服饰设计",
+      "name_zh": "服装与服饰设计",
+      "level": null,
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": null,
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": null,
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": null,
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "医学影像学",
+      "name_zh": "医学影像学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "眼视光医学",
+      "name_zh": "眼视光医学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "医学检验技术",
+      "name_zh": "医学检验技术",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "眼视光学",
+      "name_zh": "眼视光学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "卫生检验与检疫",
+      "name_zh": "卫生检验与检疫",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "康复治疗学",
+      "name_zh": "康复治疗学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "临床医学(精准医学)",
+      "name_zh": "临床医学(精准医学)",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "生物医药数据科学",
+      "name_zh": "生物医药数据科学",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "老年医学与健康",
+      "name_zh": "老年医学与健康",
+      "level": null,
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/xyyxk/zysz/zylb.htm",
+      "source_key": "directory-95cac83f11af"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "管理科学",
+      "name_zh": "管理科学",
+      "level": "bachelor",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "旅游学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": "bachelor",
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": "bachelor",
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "医学检验技术",
+      "name_zh": "医学检验技术",
+      "level": "bachelor",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": "bachelor",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": "护理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "bachelor",
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "康复治疗学",
+      "name_zh": "康复治疗学",
+      "level": "bachelor",
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "表演",
+      "name_zh": "表演",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "知识产权",
+      "name_zh": "知识产权",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": "公共政策与管理学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "物理与材料学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "数学与计算机学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "水产养殖学",
+      "name_zh": "水产养殖学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "bachelor",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "工程建设学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    },
+    {
+      "name": "医学影像学",
+      "name_zh": "医学影像学",
+      "level": "bachelor",
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy/bkzy.htm",
+      "source_key": "directory-54af73565894"
+    }
+  ]
+}

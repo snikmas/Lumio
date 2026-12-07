@@ -1,0 +1,2603 @@
+{
+  "schema_version": 1,
+  "key": "cn-guangxi",
+  "sources": [
+    {
+      "key": "directory-46bfd891c1d8",
+      "label": "广西大学2027年本科招生专业（类）选考科目汇总表-广西大学招生信息网",
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 66 accepted listings. Original source title: 广西大学2027年本科招生专业（类）选考科目汇总表-广西大学招生信息网. Table/section headings:  印象西大. Source link labels: 广西大学2027年本科招生专业（类）选考科目汇总表 2026-11-30. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-3bec3eab396f",
+      "label": "广西大学2026年广西区内普通类招生专业组设置表-广西大学招生信息网",
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 60 accepted listings. Original source title: 广西大学2026年广西区内普通类招生专业组设置表-广西大学招生信息网. Table/section headings:  印象西大. Source link labels: 广西大学2026年广西区内普通类招生专业组设置表 2026-06-09. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-cc05bd3511de",
+      "label": "广西大学2025年招生专业选考科目要求-广西大学招生信息网",
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 63 accepted listings. Original source title: 广西大学2025年招生专业选考科目要求-广西大学招生信息网. Table/section headings:  印象西大. Source link labels: 广西大学2025年招生专业选考科目要求 2025-06-12. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-94810f952f7e",
+      "label": "广西大学2025年广西区内普通类招生专业组设置表-广西大学招生信息网",
+      "url": "https://zs.gxu.edu.cn/info/1221/2058.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 广西大学2025年广西区内普通类招生专业组设置表-广西大学招生信息网. Table/section headings:  印象西大. Source link labels: 广西大学2025年广西区内普通类招生专业组设置表 2025-05-29. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-c790cbe3ba50",
+      "label": "2024年广西大学硕士研究生招生考试同等学力加试科目及参考书目.pdf — 2024年广西大学硕士研究生招生考试同等学力加试科目及参考书目 类型 专 业 代 招生专业名 —",
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 78 accepted listings. Original source title: 2024年广西大学硕士研究生招生考试同等学力加试科目及参考书目.pdf — 2024年广西大学硕士研究生招生考试同等学力加试科目及参考书目 类型 专 业 代 招生专业名 —. Table/section headings: 2024年广西大学硕士研究生招生考试同等学力加试科目及参考书目.pdf — 2024年广西大学硕士研究生招生考试同等学力加试科目及参考书目 类型 专 业 代 招生专业名 —. Source link labels: 2024年广西大学硕士研究生招生考试同等学力加试科目及参考书目.pdf. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "数据计算及应用",
+      "name_zh": "数据计算及应用",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理科学与工程技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "物理科学与工程技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": "物理科学与工程技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": "bachelor",
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": "bachelor",
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "化学类",
+      "name_zh": "化学类",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "矿物资源工程",
+      "name_zh": "矿物资源工程",
+      "level": "bachelor",
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "bachelor",
+      "unit": "海洋学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "轻工类",
+      "name_zh": "轻工类",
+      "level": "bachelor",
+      "unit": "轻工与食品工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": "轻工与食品工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 3 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 3 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "植物生产类",
+      "name_zh": "植物生产类",
+      "level": "bachelor",
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": "bachelor",
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": "bachelor",
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": "bachelor",
+      "unit": "动物科学技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": "bachelor",
+      "unit": "动物科学技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "木材科学与工程",
+      "name_zh": "木材科学与工程",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 3 门科目考生均须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "中国—东盟经济学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "中国—东盟经济学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "中国—东盟经济学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 1 门科目考生须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 1 门科目考生须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 1 门科目考生须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "工商管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 1 门科目考生须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 1 门科目考生须选考方可报考",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "泰语",
+      "name_zh": "泰语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "越南语",
+      "name_zh": "越南语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "美术学",
+      "name_zh": "美术学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "admissions_note": "2027 published table: 考试科目要求: 不提科目要求",
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "矿物资源工程",
+      "name_zh": "矿物资源工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "轻工类",
+      "name_zh": "轻工类",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "木材科学与工程",
+      "name_zh": "木材科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "数据计算及应用",
+      "name_zh": "数据计算及应用",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "化学类",
+      "name_zh": "化学类",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "植物生产类",
+      "name_zh": "植物生产类",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "越南语",
+      "name_zh": "越南语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "泰语",
+      "name_zh": "泰语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2221.htm",
+      "source_key": "directory-3bec3eab396f"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": "数学与信息科学学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "数据计算及应用",
+      "name_zh": "数据计算及应用",
+      "level": null,
+      "unit": "数学与信息科学学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": null,
+      "unit": "物理科学与工程技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": null,
+      "unit": "物理科学与工程技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": null,
+      "unit": "物理科学与工程技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": null,
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": null,
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": null,
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": null,
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": null,
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": null,
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": null,
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": null,
+      "unit": "土木建筑工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "化学类",
+      "name_zh": "化学类",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": null,
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "木材科学与工程",
+      "name_zh": "木材科学与工程",
+      "level": null,
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "矿物资源工程",
+      "name_zh": "矿物资源工程",
+      "level": null,
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": "资源环境与材料学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": null,
+      "unit": "海洋学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": null,
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": null,
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": null,
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": null,
+      "unit": "计算机与电子信息学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "轻工类",
+      "name_zh": "轻工类",
+      "level": null,
+      "unit": "轻工与食品工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "食品科学与工程类",
+      "name_zh": "食品科学与工程类",
+      "level": null,
+      "unit": "轻工与食品工程学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": null,
+      "unit": "生命科学与技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 3 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": null,
+      "unit": "生命科学与技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 3 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "植物生产类",
+      "name_zh": "植物生产类",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": null,
+      "unit": "动物科学技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": null,
+      "unit": "动物科学技术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 2 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 3 门科目考生均须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": null,
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": null,
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "新闻传播学类",
+      "name_zh": "新闻传播学类",
+      "level": null,
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": null,
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": "中国 — 东盟经济学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": null,
+      "unit": "中国 — 东盟经济学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": null,
+      "unit": "中国 — 东盟经济学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": "工商管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": "工商管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": null,
+      "unit": "工商管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": null,
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": null,
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": null,
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 1 门科目考生必须选考方可报考",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "外国语言文学类",
+      "name_zh": "外国语言文学类",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "泰语",
+      "name_zh": "泰语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "越南语",
+      "name_zh": "越南语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "美术学",
+      "name_zh": "美术学",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "admissions_note": "2025 published table: 选考科目要求: 不提科目要求",
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "外国语言文学类",
+      "name_zh": "外国语言文学类",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2058.htm",
+      "source_key": "directory-94810f952f7e"
+    },
+    {
+      "name": "新闻传播学类",
+      "name_zh": "新闻传播学类",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.gxu.edu.cn/info/1221/2058.htm",
+      "source_key": "directory-94810f952f7e"
+    },
+    {
+      "name": "公共管理学\\公共管理",
+      "name_zh": "公共管理学\\公共管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "法律（非法学）",
+      "name_zh": "法律（非法学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "法律（法学）",
+      "name_zh": "法律（法学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "中国语言文学（汉语言文字学）",
+      "name_zh": "中国语言文学（汉语言文字学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "中国语言文学（文艺学）",
+      "name_zh": "中国语言文学（文艺学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "中国语言文学（中国古代文学与文献学）",
+      "name_zh": "中国语言文学（中国古代文学与文献学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "中国语言文学（中国现当代文学）",
+      "name_zh": "中国语言文学（中国现当代文学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "外国语言文学（外国语言学及应用语言学）",
+      "name_zh": "外国语言文学（外国语言学及应用语言学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "外国语言文学（英语语言文学）",
+      "name_zh": "外国语言文学（英语语言文学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "外国语言文学（翻译学）",
+      "name_zh": "外国语言文学（翻译学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "外国语言文学（日语语言文学）",
+      "name_zh": "外国语言文学（日语语言文学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "英语笔译",
+      "name_zh": "英语笔译",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "英语口译",
+      "name_zh": "英语口译",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "日语笔译",
+      "name_zh": "日语笔译",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "越南语笔译",
+      "name_zh": "越南语笔译",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "生物技术与工程",
+      "name_zh": "生物技术与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "林业",
+      "name_zh": "林业",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "水利工程",
+      "name_zh": "水利工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "动力工程",
+      "name_zh": "动力工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "控制工程",
+      "name_zh": "控制工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "新一代电子信息技术(含量子技术等)",
+      "name_zh": "新一代电子信息技术(含量子技术等)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "通信工程(含宽带网络、移动通信等)",
+      "name_zh": "通信工程(含宽带网络、移动通信等)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "计算机技术",
+      "name_zh": "计算机技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "化学工程",
+      "name_zh": "化学工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "材料工程",
+      "name_zh": "材料工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "林业工程",
+      "name_zh": "林业工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "矿业工程",
+      "name_zh": "矿业工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "轻工技术与工程",
+      "name_zh": "轻工技术与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "轻化工程（含皮革、纸张、织物加工等）",
+      "name_zh": "轻化工程（含皮革、纸张、织物加工等）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "食品工程",
+      "name_zh": "食品工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "发酵工程",
+      "name_zh": "发酵工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "食品加工与安全",
+      "name_zh": "食品加工与安全",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "作物学",
+      "name_zh": "作物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "园艺学",
+      "name_zh": "园艺学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "农艺与种业",
+      "name_zh": "农艺与种业",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "资源利用与植物保护",
+      "name_zh": "资源利用与植物保护",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "农村发展",
+      "name_zh": "农村发展",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "畜牧学",
+      "name_zh": "畜牧学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "兽医学",
+      "name_zh": "兽医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "水产",
+      "name_zh": "水产",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "畜牧",
+      "name_zh": "畜牧",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "渔业发展",
+      "name_zh": "渔业发展",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "兽医",
+      "name_zh": "兽医",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "新闻与传播",
+      "name_zh": "新闻与传播",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "戏剧与影视",
+      "name_zh": "戏剧与影视",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "体育（专业硕士）",
+      "name_zh": "体育（专业硕士）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "会计",
+      "name_zh": "会计",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "金融（全日制）",
+      "name_zh": "金融（全日制）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "保险",
+      "name_zh": "保险",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    },
+    {
+      "name": "金融（非全）",
+      "name_zh": "金融（非全）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=12088964",
+      "source_key": "directory-c790cbe3ba50"
+    }
+  ]
+}

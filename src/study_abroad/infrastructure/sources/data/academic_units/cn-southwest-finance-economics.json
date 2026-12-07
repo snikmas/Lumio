@@ -1,0 +1,135 @@
+{
+  "sources": [
+    {
+      "key": "gap-ab0cf2d16d1f522e42837fa5",
+      "label": "西南财经大学2026年招生专业目录 / SWUFE2026Academic Program List",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "All seven pages of the international-school programme list, with bachelor/master/PhD sections and explicit language cells. Source programme qualifiers are retained as printed within the major cell, not created from a separate research-direction column. One two-year International Business master row incorrectly repeats duration in the language column; its language remains unknown. Source English line-overflow errors are omitted rather than published as incorrect translations. Dated2026 snapshot, not a current eligibility guarantee. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "经济与管理研究院",
+      "kind": "institute",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "国际商学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "工商管理学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "金融学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "经济学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "会计学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "财政税务学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "统计与数据科学学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "计算机与人工智能学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "法学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "外国语学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "数学学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "人文与艺术学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "管理科学与工程学院",
+      "kind": "school",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "社会发展研究院",
+      "kind": "institute",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    },
+    {
+      "name": "中国西部经济研究院",
+      "kind": "institute",
+      "url": "https://international.swufe.edu.cn/__local/D/0F/F5/DA14112857B840FDD92E8F78580_533380A0_5575A.pdf",
+      "source_key": "gap-ab0cf2d16d1f522e42837fa5",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-southwest-finance-economics"
+}

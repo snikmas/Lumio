@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "key": "cn-anhui",
+  "sources": [
+    {
+      "key": "directory-73581ab674a7",
+      "label": "Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 安徽大学外国留学生本科招生专业目录及CSCA测试科目",
+      "url": "https://en.ahu.edu.cn/_upload/article/files/8d/a9/667fe9764fe883ca52dbe35ab7dc/d1cdd76d-909c-492a-beb8-05bfe5e1b505.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 82 accepted listings. Original source title: Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 安徽大学外国留学生本科招生专业目录及CSCA测试科目. Table/section headings: Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 安徽大学外国留学生本科招生专业目录及CSCA测试科目; Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied. — 安徽大学外国留学生本科招生专业目录及CSCA测试科目 UndergraduateProgramsforInternationalStudents atAnhuiUniversity&CSCATestRequirements — 1. 我校本科专业均为中文授课，请务必选择CSCA测试科目中文语种试卷，不可选择英文语种试卷；. Source link labels: Official international undergraduate programme + CSCA requirements PDF, numberedmajor bilingualtable; separate from older brochure already supplied.. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes. Original Chinese programme labels only; parallel English translation rows in the same bilingual CSCA table are not counted as additional degree programmes."
+    }
+  ],
+  "units": [
+    {
+      "name": "数学科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "物理与光电工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "化学化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "生命科学与医学工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "资源与环境工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "电子信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "电气工程与自动化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "院经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "社会与政治学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "外语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "哲学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "历史学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "新闻传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "互联网学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "集成电路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "大数据与统计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-73581ab674a7"
+    }
+  ]
+}

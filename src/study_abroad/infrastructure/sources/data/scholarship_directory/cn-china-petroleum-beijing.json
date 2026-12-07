@@ -1,0 +1,48 @@
+{
+  "university_id": "cn-china-petroleum-beijing",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.cup.edu.cn/overseas/admission/xm/yjssq/index.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.cup.edu.cn/overseas/Admission/MP2/cf4bf68a090a4e71a02d798aa896f4b8.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "CUPB University Scholarship for International Students",
+      "url": "https://www.cup.edu.cn/overseas/admission/xm/yjssq/index.htm",
+      "source_url": "https://www.cup.edu.cn/overseas/admission/xm/yjssq/index.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual internal scholarship named in2027–2028graduate-admissions funding card; not a second Chinese/English award.",
+      "call_status": "2027_brochure_named_award",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "China University of Petroleum (Beijing) - Beijing Government Foreign Students Scholarship",
+      "url": "https://www.cup.edu.cn/overseas/Admission/Scholarships/CUPS/index.htm",
+      "source_url": "https://www.cup.edu.cn/overseas/Admission/MP2/cf4bf68a090a4e71a02d798aa896f4b8.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Language Teachers (Confucius Institute) Scholarship",
+      "url": "https://www.cup.edu.cn/overseas/Admission/Scholarships/LTCIS/index.htm",
+      "source_url": "https://www.cup.edu.cn/overseas/Admission/MP2/cf4bf68a090a4e71a02d798aa896f4b8.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "key": "cn-nanjing-aeronautics",
+  "sources": [
+    {
+      "key": "directory-7b125e0fbfe2",
+      "label": "2027年招收推荐免试硕士生专业目录",
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 91 accepted listings. Original source title: 2027年招收推荐免试硕士生专业目录. Table/section headings: 2027年招收推荐免试硕士生专业目录. Source link labels: 2027年招收推荐免试硕士生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "航空学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "能源与动力学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "自动化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "电子信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机电学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "材料科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "民航学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "数学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "经济与管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "人文与社会科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "艺术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航天学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "计算机科学与技术学院/软件学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "通用航空与飞行学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "物理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "集成电路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "国际前沿科学研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空航天交叉研究中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "直升机动力学全国重点实验室/直升机研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-7b125e0fbfe2"
+    }
+  ]
+}

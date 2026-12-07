@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "key": "cn-shandong",
+  "sources": [
+    {
+      "key": "directory-67b940b5a4e4",
+      "label": "Official2026-2027internationalUGEnglish-taughtlist; observedpage2. — 山东大学 2026-2027 学年国际学生本科生 招生专业一览表（中文授课） 学费 —",
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 16 accepted listings. Original source title: Official2026-2027internationalUGEnglish-taughtlist; observedpage2. — 山东大学 2026-2027 学年国际学生本科生 招生专业一览表（中文授课） 学费 —. Table/section headings: Official2026-2027internationalUGEnglish-taughtlist; observedpage2. — 山东大学 2026-2027 学年国际学生本科生 招生专业一览表（中文授课） 学费 —. Source link labels: Official2026-2027internationalUGEnglish-taughtlist; observedpage2.. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "趵突泉校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": "护理与康复学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "趵突泉校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "趵突泉校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": "国际教育学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "中心校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "中心校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "中心校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "兴隆山校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "城市地下空间工程",
+      "name_zh": "城市地下空间工程",
+      "level": "bachelor",
+      "unit": "齐鲁交通学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "兴隆山校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "智能建造与智慧交通",
+      "name_zh": "智能建造与智慧交通",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "政治学与公共管理学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "青岛校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "青岛校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "趵突泉校区",
+      "source_key": "directory-67b940b5a4e4"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.istudy.sdu.edu.cn/__local/B/17/9A/4DD48AE87E591B6B29EA1578BFD_74473F92_11B60.pdf",
+      "campus": "中心校区",
+      "source_key": "directory-67b940b5a4e4"
+    }
+  ]
+}

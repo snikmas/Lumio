@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-north-china-electric-power",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://yjsy.ncepu.edu.cn/tzgg/cb528b455e744f61995f82532c87d67d.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://studyatncepu.ncepu.edu.cn/Admissions/Scholarship/",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "source_url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026brochure: master/doctorate only; bilateral and Chinese-University routes, not undergraduate support.",
+      "call_status": "2026_brochure_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beijing Government Scholarship",
+      "url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "source_url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026brochure: bachelor students only.",
+      "call_status": "2026_brochure_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Education Institute Scholarship",
+      "url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "source_url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026brochure: bachelor students only.",
+      "call_status": "2026_brochure_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Confucius Institute Scholarship",
+      "url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "source_url": "https://xxgk.ncepu.edu.cn/dwjlyhzxx/48lhlxsgl/8a900bebdcee49398bbfb227bd3a1620.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026brochure: recommended Chinese-language students only;4weeks/semester/year; deadline depends on recommending Confucius Institute.",
+      "call_status": "2026_brochure_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "研究生海外访学奖学金",
+      "url": "https://yjsy.ncepu.edu.cn/tzgg/cb528b455e744f61995f82532c87d67d.htm",
+      "source_url": "https://yjsy.ncepu.edu.cn/tzgg/cb528b455e744f61995f82532c87d67d.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "40participants,4projects of10;7/10day visits inOct/Nov2026 to stated overseas universities; not general foreign university admission scholarships.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": true,
+      "destination_country": null
+    }
+  ]
+}

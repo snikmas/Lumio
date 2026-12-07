@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "key": "cn-hunan-normal",
+  "sources": [
+    {
+      "key": "directory-e30d4ca05bc4",
+      "label": "湖南师范大学国际学生招生专业目录（未标年度）",
+      "url": "https://oiec.hunnu.edu.cn/__local/5/8D/75/964167567F42144F4D90712DA01_59BF8423_490D5.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 313 accepted listings. Original source title: 湖南师范大学国际学生招生专业目录（未标年度）. Table/section headings: 原文按本科、硕士、博士及院系分列. Source link labels: 未标年度国际学生目录：原始中英文两栏，中文名称为主. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. All named Chinese left-column entries under explicit level and unit headings were retained across the complete 13 printed pages. English-only undergraduate teaching is stated for Computer Science and Tourism Management; Clinical Medicine is explicitly Chinese/English bilingual. Other instruction languages are unspecified. Undated historical unit/major labels do not establish a current intake."
+    }
+  ],
+  "units": [
+    {
+      "name": "信息科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "旅游学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "国际汉语文化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "化学化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "教育科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "历史文化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "美术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "生命科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "数学与统计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "物理与电子科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "新闻与传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "音乐学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "工程与设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "地理科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "物理与电子信息科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    },
+    {
+      "name": "语言与文化研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-e30d4ca05bc4"
+    }
+  ]
+}

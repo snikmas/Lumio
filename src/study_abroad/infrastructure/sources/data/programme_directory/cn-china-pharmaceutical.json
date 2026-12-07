@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-pharmaceutical",
+  "sources": [
+    {
+      "key": "gap-2286fb0751011368269ff3e5",
+      "label": "2027 CPU Chinese-taught undergraduate programme catalogue",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "All24 programme rows in the PDF linked from https://international.cpu.edu.cn/bb/12/c396a244498/page.htm (title explicitly2027Chinese-taught undergraduate programmes). Degree follows the bachelor-award column; schools follow real merged cells. The accompanying2027brochure separately lists4English-taught majors, including International Economics and Trade absent from this Chinese catalogue; these editions/counts are preserved, not silently reconciled. Other levels/routes remain partial.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://international.cpu.edu.cn/bb/12/c396a244498/page.htm",
+        "scope": "All24 programme rows in the PDF linked from https://international.cpu.edu.cn/bb/12/c396a244498/page.htm (title explicitly2027Chinese-taught undergraduate programmes). Degree follows the bachelor-award column; schools follow real merged cells. The accompanying2027brochure separately lists4English-taught majors, including International Economics and Trade absent from this Chinese catalogue; these editions/counts are preserved, not silently reconciled. Other levels/routes remain partial."
+      }
+    },
+    {
+      "key": "gap-3f01842e17d1658084823c67",
+      "label": "2027中文授课本科招生专业目录",
+      "url": "https://international.cpu.edu.cn/bb/12/c396a244498/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "audience": "international",
+      "scope": "Context page for gap-2286fb0751011368269ff3e5: establishes the attachment/linking, programme-title or admissions-route context; names remain attributed to the primary listing source. No additional programme rows asserted from this supporting page."
+    },
+    {
+      "key": "gap-4baf162a58dfa7179a6f0393",
+      "label": "中国药科大学2027年国际学生本科生招生简章—英文授课专业",
+      "url": "https://gjc.cpu.edu.cn/_upload/article/files/56/8d/32d93f8a46dfa4f1c237676a9192/b2b2dfb2-b1d5-4b8e-b738-80e5c62fcc91.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "PDF p2 explicitly names4English-taught undergraduate majors. No school association or English translation is inferred where this brochure does not supply one. Brochure total24majors and linked Chinese catalogue are not silently reconciled into a claimed unique offering count.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://gjc.cpu.edu.cn/_upload/article/files/56/8d/32d93f8a46dfa4f1c237676a9192/b2b2dfb2-b1d5-4b8e-b738-80e5c62fcc91.pdf",
+        "scope": "PDF p2 explicitly names4English-taught undergraduate majors. No school association or English translation is inferred where this brochure does not supply one. Brochure total24majors and linked Chinese catalogue are not silently reconciled into a claimed unique offering count."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "药学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "药学",
+      "name_en": "Pharmacy",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "药物制剂",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "药物制剂",
+      "name_en": "Pharmaceutical Preparation",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "药物分析",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "药物分析",
+      "name_en": "Pharmaceutical Analysis",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "药物化学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "药物化学",
+      "name_en": "Medicinal Chemistry",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "中药学",
+      "level": "bachelor",
+      "unit": "中药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "中药学",
+      "name_en": "Traditional Chinese Pharmacy",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "中药制药",
+      "level": "bachelor",
+      "unit": "中药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "中药制药",
+      "name_en": "Pharmaceutics of TCM",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "中药资源与开发",
+      "level": "bachelor",
+      "unit": "中药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "中药资源与开发",
+      "name_en": "Resources and Development of TCM",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "化妆品科学与技术",
+      "level": "bachelor",
+      "unit": "中药学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "化妆品科学与技术",
+      "name_en": "Cosmetic Science and Technology",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "生物技术",
+      "name_en": "Biotechnology",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "海洋药学",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "海洋药学",
+      "name_en": "Marine Pharmacy",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "生物制药",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "生物制药",
+      "name_en": "Biological Pharmacy",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "工商管理",
+      "level": "bachelor",
+      "unit": "国际医药商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "工商管理",
+      "name_en": "Business Administration",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "药物经济与管理",
+      "level": "bachelor",
+      "unit": "国际医药商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "药物经济与管理",
+      "name_en": "Pharmaceutical Economics and Management",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "健康服务与管理",
+      "level": "bachelor",
+      "unit": "国际医药商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "健康服务与管理",
+      "name_en": "Health Service and Management",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "药事管理",
+      "level": "bachelor",
+      "unit": "国际医药商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "药事管理",
+      "name_en": "Pharmaceutical Administration",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "医疗产品管理",
+      "level": "bachelor",
+      "unit": "国际医药商学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "医疗产品管理",
+      "name_en": "Medical Product Management",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "生物医药数据科学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "生物医药数据科学",
+      "name_en": "Biomedical Data Science",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "生物统计学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "生物统计学",
+      "name_en": "Biostatistics",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "制药工程",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "制药工程",
+      "name_en": "Pharmaceutical Engineering",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "食品营养与健康",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "食品营养与健康",
+      "name_en": "Food Nutrition and Health",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "食品质量与安全",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "食品质量与安全",
+      "name_en": "Food Quality and Safety",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "环境科学",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "环境科学",
+      "name_en": "Environmental Science",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "生物医学工程",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "生物医学工程",
+      "name_en": "Biomedical Engineering",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "临床药学(5年)",
+      "level": "bachelor",
+      "unit": "基础医学与临床药学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "name_zh": "临床药学(5年)",
+      "name_en": "Clinical Pharmacy (5 Years)",
+      "admissions_note": "2027 Chinese-taught international undergraduate catalogue; clinical-pharmacy five-year qualifier retained as printed."
+    },
+    {
+      "name": "药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://gjc.cpu.edu.cn/_upload/article/files/56/8d/32d93f8a46dfa4f1c237676a9192/b2b2dfb2-b1d5-4b8e-b738-80e5c62fcc91.pdf",
+      "source_key": "gap-4baf162a58dfa7179a6f0393",
+      "name_zh": "药学",
+      "admissions_note": "2027 international undergraduate brochure explicitly permits English instruction; 临床药学 is five years, other listed majors generally four."
+    },
+    {
+      "name": "临床药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://gjc.cpu.edu.cn/_upload/article/files/56/8d/32d93f8a46dfa4f1c237676a9192/b2b2dfb2-b1d5-4b8e-b738-80e5c62fcc91.pdf",
+      "source_key": "gap-4baf162a58dfa7179a6f0393",
+      "name_zh": "临床药学",
+      "admissions_note": "2027 international undergraduate brochure explicitly permits English instruction; 临床药学 is five years, other listed majors generally four."
+    },
+    {
+      "name": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://gjc.cpu.edu.cn/_upload/article/files/56/8d/32d93f8a46dfa4f1c237676a9192/b2b2dfb2-b1d5-4b8e-b738-80e5c62fcc91.pdf",
+      "source_key": "gap-4baf162a58dfa7179a6f0393",
+      "name_zh": "国际经济与贸易",
+      "admissions_note": "2027 international undergraduate brochure explicitly permits English instruction; 临床药学 is five years, other listed majors generally four."
+    },
+    {
+      "name": "化妆品科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://gjc.cpu.edu.cn/_upload/article/files/56/8d/32d93f8a46dfa4f1c237676a9192/b2b2dfb2-b1d5-4b8e-b738-80e5c62fcc91.pdf",
+      "source_key": "gap-4baf162a58dfa7179a6f0393",
+      "name_zh": "化妆品科学与技术",
+      "admissions_note": "2027 international undergraduate brochure explicitly permits English instruction; 临床药学 is five years, other listed majors generally four."
+    }
+  ]
+}

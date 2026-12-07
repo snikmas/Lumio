@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "key": "cn-hohai",
+  "sources": [
+    {
+      "key": "directory-690701e54d68",
+      "label": "河海大学2026年足球运动专业招生简章 - 河海大学招生信息网",
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/1032.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 河海大学2026年足球运动专业招生简章 - 河海大学招生信息网. Table/section headings: as published. Source link labels: 河海大学2026年足球运动专业招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9b09f9e4d79f",
+      "label": "河海大学2026年运动训练专业招生简章 - 河海大学招生信息网",
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/1031.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 河海大学2026年运动训练专业招生简章 - 河海大学招生信息网. Table/section headings: as published. Source link labels: 河海大学2026年运动训练专业招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-fde749dc8707",
+      "label": "河海大学2025年运动训练专业、足球运动专业招生简章 - 河海大学招生信息网",
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/1014.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 河海大学2025年运动训练专业、足球运动专业招生简章 - 河海大学招生信息网. Table/section headings: as published. Source link labels: 河海大学2025年运动训练专业、足球运动专业招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-c6f5763f8393",
+      "label": "河海大学2024年高校专项计划招生简章 - 河海大学招生信息网",
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/998.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 河海大学2024年高校专项计划招生简章 - 河海大学招生信息网. Table/section headings: as published. Source link labels: 河海大学2024年高校专项计划招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-2492961f66d6",
+      "label": "河海大学普通本科招生专业目录 - 河海大学招生信息网",
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 58 accepted listings. Original source title: 河海大学普通本科招生专业目录 - 河海大学招生信息网. Table/section headings: as published. Source link labels: 普通本科招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "足球运动",
+      "name_zh": "足球运动",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/1032.html",
+      "admissions_note": "2026 published table: 运动技术等级要求: 一级运动员及以上; 体育专项成绩要求: 85 分（含）以上; 备注: 对文化成绩和体育专项成绩均达到我校最低录取控制线的考生，按守门员、非守门员分别排序择优录取；若守门员达标人数少于计划数，剩余计划调整至非守门员项目；若非守门员达标人数少于计划数，剩余计划不调整。; 运动技术等级要求: 一级运动员 及 以上; 体育专项成绩要求: 90 分（含）以上",
+      "source_key": "directory-690701e54d68"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/1031.html",
+      "admissions_note": "2026 published table: 运动技术等级要求: 二级运动员及以上; 体育专项成绩要求: 80 分（含）以上; 运动技术等级要求: 一级运动员及以上; 体育专项成绩要求: 87 分（含）以上; 体育专项成绩要求: 91 分（含）以上; 体育专项成绩要求: 70 分（含）以上; 运动技术等级要求: 运动健将及以上; 体育专项成绩要求: 85 分（含）以上",
+      "source_key": "directory-9b09f9e4d79f"
+    },
+    {
+      "name": "足球运动",
+      "name_zh": "足球运动",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/1014.html",
+      "admissions_note": "2025 published table: 运动技术等级要求: 国家一级运动员（含）以上; 体育专项成绩要求: 84 分（含）以上; 备注: 如达到我校文化和体育专项成绩最低录取控制线的足球守门员人数少于计划数，则剩余计划调整至足球非守门员。; 体育专项成绩要求: 87 分（含）以上",
+      "source_key": "directory-fde749dc8707"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/1014.html",
+      "admissions_note": "2025 published table: 运动技术等级要求: 国家一级运动员（含）以上; 体育专项成绩要求: 80 分（含）以上; 运动技术等级要求: 国家二级运动员（含）以上; 体育专项成绩要求: 88 分（含）以上; 体育专项成绩要求: 75 分（含）以上; 体育专项成绩要求: 90 分（含）以上; 体育专项成绩要求: 85 分（含）以上",
+      "source_key": "directory-fde749dc8707"
+    },
+    {
+      "name": "市场营销、人力资源管理、国际经济与贸易、劳动与社会保障、土地资源管理、法学、思想政治教育、英语",
+      "name_zh": "市场营销、人力资源管理、国际经济与贸易、劳动与社会保障、土地资源管理、法学、思想政治教育、英语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/zhaoshengjianzhang/998.html",
+      "source_key": "directory-c6f5763f8393"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": "水文水资源学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": "水文水资源学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "水务工程",
+      "name_zh": "水务工程",
+      "level": "bachelor",
+      "unit": "水文水资源学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": "bachelor",
+      "unit": "水利水电学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "农业水利工程",
+      "name_zh": "农业水利工程",
+      "level": "bachelor",
+      "unit": "水利水电学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "港口航道与海岸工程",
+      "name_zh": "港口航道与海岸工程",
+      "level": "bachelor",
+      "unit": "港口海岸与近海工程学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "bachelor",
+      "unit": "海洋学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": "土木与交通学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "环境生态工程",
+      "name_zh": "环境生态工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "环境科学(中外合作办学)",
+      "name_zh": "环境科学(中外合作办学)",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "能源与电气学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "能源与电气学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "能源与电气学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": "bachelor",
+      "unit": "能源与电气学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机与信息学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "计算机与信息学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "计算机与信息学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "力学与材料学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "力学与材料学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": "地球科学与工程学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": "地球科学与工程学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "地球科学与工程学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "数学类(数学与应用数学、信息与计算科学)",
+      "name_zh": "数学类(数学与应用数学、信息与计算科学)",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "水利类(大禹强化班)",
+      "name_zh": "水利类(大禹强化班)",
+      "level": "bachelor",
+      "unit": "大禹院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "工程力学(大禹徐芝纶班)",
+      "name_zh": "工程力学(大禹徐芝纶班)",
+      "level": "bachelor",
+      "unit": "大禹院",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": "机电工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "机电工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "金属材料工程",
+      "name_zh": "金属材料工程",
+      "level": "bachelor",
+      "unit": "机电工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "机电工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "物联网工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "物联网工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "物联网工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "物联网工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": "物联网工程学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "企业管理学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "企业管理学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "企业管理学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "企业管理学院(常州)",
+      "languages": [],
+      "url": "https://zsw.hhu.edu.cn/lnqk/58.html",
+      "source_key": "directory-2492961f66d6"
+    }
+  ]
+}

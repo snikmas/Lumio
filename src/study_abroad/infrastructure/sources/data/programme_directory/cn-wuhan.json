@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "key": "cn-wuhan",
+  "sources": [
+    {
+      "key": "directory-f149af258c93",
+      "label": "武汉大学2026年艺术类专业招生简章-武汉大学本科招生网",
+      "url": "https://aoff.whu.edu.cn/info/1067/26882.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 武汉大学2026年艺术类专业招生简章-武汉大学本科招生网. Table/section headings: 武汉大学2026年艺术类专业招生简章. Source link labels: 03.03 2026 武汉大学2026年艺术类专业招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-01d79907bdc7",
+      "label": "武汉大学“丝绸之路”中国政府奖学金项目招生简章（Type B 2026）-武汉大学国际教育学院",
+      "url": "https://sie.whu.edu.cn/info/1251/21381.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 武汉大学“丝绸之路”中国政府奖学金项目招生简章（Type B 2026）-武汉大学国际教育学院. Table/section headings: 武汉大学“丝绸之路”中国政府奖学金项目招生简章（Type B 2026）. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "计划数（人）",
+      "name_zh": "计划数（人）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://aoff.whu.edu.cn/info/1067/26882.htm",
+      "source_key": "directory-f149af258c93"
+    },
+    {
+      "name": "地图制图学与地理",
+      "name_zh": "地图制图学与地理",
+      "level": null,
+      "unit": "测绘遥感信息工程 国家重点实验室",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.whu.edu.cn/info/1251/21381.htm",
+      "source_key": "directory-01d79907bdc7"
+    },
+    {
+      "name": "信息工程",
+      "name_zh": "信息工程",
+      "level": null,
+      "unit": "测绘遥感信息工程 国家重点实验室",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.whu.edu.cn/info/1251/21381.htm",
+      "source_key": "directory-01d79907bdc7"
+    },
+    {
+      "name": "大地测量与测量工程",
+      "name_zh": "大地测量与测量工程",
+      "level": null,
+      "unit": "测绘遥感信息工程 国家重点实验室",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.whu.edu.cn/info/1251/21381.htm",
+      "source_key": "directory-01d79907bdc7"
+    },
+    {
+      "name": "地图学与地理信息系统",
+      "name_zh": "地图学与地理信息系统",
+      "level": null,
+      "unit": "测绘遥感信息工程 国家重点实验室",
+      "languages": [
+        "英文"
+      ],
+      "url": "https://sie.whu.edu.cn/info/1251/21381.htm",
+      "source_key": "directory-01d79907bdc7"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": null,
+      "unit": "计算机 学院",
+      "languages": [
+        "中文 /英文"
+      ],
+      "url": "https://sie.whu.edu.cn/info/1251/21381.htm",
+      "source_key": "directory-01d79907bdc7"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-nanjing-science-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://admission.njust.edu.cn/html/article_content/202611/4667D4F446414C99B17DEE61DD4C2121.shtml",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.njust.edu.cn/html/article_content/202611/BA950423F68C45B0A4AB9C959BC00903.shtml",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://xxgk.njust.edu.cn/_upload/article/files/d1/4c/22b685c5431d8ab4357dcb1eafb3/ab6036e9-d6fa-4779-9cc8-ec83f82c829f.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://zj.njust.edu.cn/rwysh/2026/0527/c7972a113470/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://scxg.njust.edu.cn/_upload/article/files/d1/4c/22b685c5431d8ab4357dcb1eafb3/ab6036e9-d6fa-4779-9cc8-ec83f82c829f.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://study.njust.edu.cn/b7/80/c4403a374656/page.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 202; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://study.njust.edu.cn/b7/52/c4403a374610/page.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 202; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Lanshan Scholarship",
+      "url": "https://admission.njust.edu.cn/html/article_content/202611/4667D4F446414C99B17DEE61DD4C2121.shtml",
+      "source_url": "https://admission.njust.edu.cn/html/article_content/202611/4667D4F446414C99B17DEE61DD4C2121.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Official admissions platform publishes2027Lanshan scholarship programme guide and links Chinese/English details. Linked English body returnedHTTP202; no fabricated benefits/eligibility.",
+      "call_status": "2027_named_guide_detail_partially_blocked",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://admission.njust.edu.cn/html/article_content/202611/BA950423F68C45B0A4AB9C959BC00903.shtml",
+      "source_url": "https://admission.njust.edu.cn/html/article_content/202611/BA950423F68C45B0A4AB9C959BC00903.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027High-Level Postgraduate named admissions-guide entry on university platform; linked detailHTTP202, no invented deadline.",
+      "call_status": "2027_named_guide_detail_partially_blocked",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Jiangsu Provincial Scholarship",
+      "url": "https://xxgk.njust.edu.cn/_upload/article/files/d1/4c/22b685c5431d8ab4357dcb1eafb3/ab6036e9-d6fa-4779-9cc8-ec83f82c829f.pdf",
+      "source_url": "https://xxgk.njust.edu.cn/_upload/article/files/d1/4c/22b685c5431d8ab4357dcb1eafb3/ab6036e9-d6fa-4779-9cc8-ec83f82c829f.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "International-admission brochure scholarship section names this programme; font encoding corrupts surrounding conditions. Award name readable; current eligibility/amount/cycle not established.",
+      "call_status": "undated_brochure_partial_text",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

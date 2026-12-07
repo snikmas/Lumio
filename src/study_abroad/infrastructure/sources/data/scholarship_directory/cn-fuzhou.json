@@ -1,0 +1,43 @@
+{
+  "university_id": "cn-fuzhou",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://oce.fzu.edu.cn/__local/6/BB/46/83B432E35F98A581A04AA6567C7_4BA1E91C_33DC91.pdf?e=.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://xwgk.fzu.edu.cn/info/1003/1390.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://oce.fzu.edu.cn/info/1025/4394.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "福州大学外国留学生奖学金",
+      "url": "https://oce.fzu.edu.cn/__local/6/BB/46/83B432E35F98A581A04AA6567C7_4BA1E91C_33DC91.pdf?e=.pdf",
+      "source_url": "https://oce.fzu.edu.cn/__local/6/BB/46/83B432E35F98A581A04AA6567C7_4BA1E91C_33DC91.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual image-only2021management policy, not a2027admissions brochure. Agent visually read pages1–6 and8; scheme name, benefit and eligibility directly visible.",
+      "call_status": "2021_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "福建省政府外国留学生奖学金",
+      "url": "https://oce.fzu.edu.cn/__local/6/BB/46/83B432E35F98A581A04AA6567C7_4BA1E91C_33DC91.pdf?e=.pdf",
+      "source_url": "https://oce.fzu.edu.cn/__local/6/BB/46/83B432E35F98A581A04AA6567C7_4BA1E91C_33DC91.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2021host policyArticle20 explicitly governs application/review/financial handling of this provincial scheme by reference. Not inferred from a no-stacking exclusion.",
+      "call_status": "2021_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

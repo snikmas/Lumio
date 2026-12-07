@@ -1,0 +1,23 @@
+{
+  "university_id": "cn-northeast-normal",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://iso.nenu.edu.cn/Scholarship1/NENU_Scholarships_for_Outstanding_Self_Financed_In.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "NENU Scholarships for Outstanding Self-Financed International Students",
+      "url": "https://iso.nenu.edu.cn/Scholarship1/NENU_Scholarships_for_Outstanding_Self_Financed_In.htm",
+      "source_url": "https://iso.nenu.edu.cn/Scholarship1/NENU_Scholarships_for_Outstanding_Self_Financed_In.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual standing institutional award for current self-financed internationalstudents,notincominggeneraldegreefunding.",
+      "call_status": "undated_detail_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

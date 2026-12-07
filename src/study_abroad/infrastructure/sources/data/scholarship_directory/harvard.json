@@ -50,6 +50,26 @@
       "url": "https://scholarships.harvard.edu/",
       "coverage": "blocked",
       "note": "CGS main website returned502 in web open and failed the ordinary public HTTPS request with a proxy/remote-disconnection error. GSAS and GSD institutional pages independently verify the retained named schemes; the CGS restricted/international catalogues were not exhaustively enumerated. Direct requests to GSAS pages returned403 while the official public web snapshots were readable. No bypass attempted."
+    },
+    {
+      "url": "https://scholarships.harvard.edu/traveling-fellowships/the-michel-david-weill-scholarship-for-study-at-sciences-po/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://scholarships.harvard.edu/other-programs/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gsd.harvard.edu/architecture/fellowships-prizes-and-travel-programs/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gsd.harvard.edu/urban-planning-design/fellowships-prizes-and-travel-programs/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -523,6 +543,56 @@
       "title": "Wolk Israel Graduate Fellowship",
       "url": "https://www.hks.harvard.edu/centers/cpl/fellowships/wolk-israel-graduate-fellowship",
       "source_url": "https://www.hks.harvard.edu/admissions-aid/funding-your-education/funding-your-masters-education/scholarships-fellowships"
+    },
+    {
+      "title": "The Michel David-Weill Scholarship",
+      "url": "https://scholarships.harvard.edu/traveling-fellowships/the-michel-david-weill-scholarship-for-study-at-sciences-po/",
+      "source_url": "https://scholarships.harvard.edu/traveling-fellowships/the-michel-david-weill-scholarship-for-study-at-sciences-po/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND Harvard nomination for a master at Sciences Po, Paris; not a Harvard-degree scholarship.",
+      "call_status": "historical_closed_nomination",
+      "destination_is_external": true,
+      "destination_country": "France"
+    },
+    {
+      "title": "The Dolores Zohrab Liebmann Fellowship",
+      "url": "https://scholarships.harvard.edu/other-programs/",
+      "source_url": "https://scholarships.harvard.edu/other-programs/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current full-time Harvard graduate fellowship; not an incoming unrestricted international scholarship.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Plimpton-Poorvu Design Prize",
+      "url": "https://www.gsd.harvard.edu/architecture/fellowships-prizes-and-travel-programs/plimpton-poorvu-design-prize/",
+      "source_url": "https://www.gsd.harvard.edu/architecture/fellowships-prizes-and-travel-programs/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "KPF Traveling Fellowship",
+      "url": "https://www.gsd.harvard.edu/architecture/fellowships-prizes-and-travel-programs/kpf-fellowship/",
+      "source_url": "https://www.gsd.harvard.edu/architecture/fellowships-prizes-and-travel-programs/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Pollman Fellowship in Real Estate and Urban Development",
+      "url": "https://www.gsd.harvard.edu/urban-planning-design/fellowships-prizes-and-travel-programs/pollman-fellowship-in-real-estate-and-urban-development/",
+      "source_url": "https://www.gsd.harvard.edu/urban-planning-design/fellowships-prizes-and-travel-programs/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

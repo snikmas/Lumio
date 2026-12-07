@@ -40,6 +40,46 @@
       "url": "https://www.bu.edu/finaid/how-aid-works/types-of-aid/scholarships-grants/merit-based/methodist-clergy-scholarship/",
       "coverage": "partial",
       "note": "Specific scholarship page linked from central Financial Assistance navigation."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/st-andrews-society-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/yenching-academy-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/mccall-macbain-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/beinecke-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/truman-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/soros-fellowship-for-new-americans/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/udall-undergraduate-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/bu-scholarships-for-undergraduates/merit-scholarships-for-juniors/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -387,6 +427,86 @@
       "title": "WSIA Education Foundation Scholarships",
       "url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/wsia-education-foundation-scholarships/",
       "source_url": "https://www.bu.edu/met/admissions/financial-aid/scholarships/"
+    },
+    {
+      "title": "St. Andrew’s Society Scholarship",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/st-andrews-society-scholarship/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/st-andrews-society-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "EXTERNAL Scotland postgraduate study opportunity listed byBU;notBU-degree funding.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "United Kingdom"
+    },
+    {
+      "title": "Yenching Academy Scholarship",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/yenching-academy-scholarship/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/yenching-academy-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND Peking University ChinaStudies master programme,notBU-degree scholarship.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "China"
+    },
+    {
+      "title": "McCall MacBain Scholarship",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/mccall-macbain-scholarship/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/mccall-macbain-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND McGill master/professional degree opportunity,notBU funding.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "Canada"
+    },
+    {
+      "title": "Beinecke Scholarship",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/beinecke-scholarship/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/beinecke-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "External nationally competitive graduate award;BU nomination/studenteligibilitydoesnotmeanreservedBUgraduatefunding.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Truman Scholarship",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/truman-scholarship/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/truman-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "External public-service graduate award,notunrestrictedBUadmissionfunding.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Soros Fellowship for New Americans",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/soros-fellowship-for-new-americans/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/soros-fellowship-for-new-americans/",
+      "checked_on": "2026-12-05",
+      "scope_note": "External USgraduatefellowship forspecifiedimmigrant/child-of-immigrantstatuses,notBU-onlyorall-internationalfunding.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Udall Undergraduate Scholarship",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/udall-undergraduate-scholarship/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/national-fellowships-scholarships-for-undergraduates/udall-undergraduate-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "External nationally competitive undergraduate award,notgeneralBU-entryfunding.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "BU Merit Scholarships for Juniors",
+      "url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/bu-scholarships-for-undergraduates/merit-scholarships-for-juniors/",
+      "source_url": "https://www.bu.edu/advising/fellowships-scholarships/opportunities/bu-scholarships-for-undergraduates/merit-scholarships-for-juniors/",
+      "checked_on": "2026-12-05",
+      "scope_note": "CURRENT BU junior merit award,notincomingundergraduateaid.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

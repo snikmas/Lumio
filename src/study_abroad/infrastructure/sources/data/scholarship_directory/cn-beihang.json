@@ -1,0 +1,78 @@
+{
+  "university_id": "cn-beihang",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://is.buaa.edu.cn/en/info/1416/3091.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://is.buaa.edu.cn/fujian1-2026beihangyouxiuwaiguoliuxueshengjiangxuejinzaixianshenqingcaozuozhinan-zhongyingwenban-xuesheng.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://is.buaa.edu.cn/2026nianbeihangguojixueshengbenkexiangmujiangxuejinshenqingbiaomobanheji.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://is.buaa.edu.cn/en/info/1416/3091.htm",
+      "source_url": "https://is.buaa.edu.cn/en/info/1416/3091.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 High-Level Postgraduate programme; Beihang explicitly identifies itself as a host. Master/doctoral only.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Outstanding Talents Scholarship of Beihang University (Freshman)",
+      "url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international undergraduate named funding-table entry, not the forms collection.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Program and Cooperation Foreign Students Scholarship of Beihang University",
+      "url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international undergraduate named funding-table entry, not the forms collection.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beijing Government Scholarship",
+      "url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international undergraduate named funding-table entry, not the forms collection.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beihang University Scholarship for International Students (Freshmen)",
+      "url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international undergraduate named funding-table entry, not the forms collection.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

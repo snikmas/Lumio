@@ -1,0 +1,895 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-petroleum-beijing",
+  "sources": [
+    {
+      "key": "gap-a929cb6f6887da1954319c4e",
+      "label": "CUPB undergraduate programmes PDF linked as UG-Programs-2027",
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "The official international bachelor page https://cup.edu.cn/overseas/admission/xm/bkxm/index.htm labels this link UG-Programs-2027 and academic year2026–27; the PDF itself is undated. All23Chinese-taught and4English-taught names are captured from the two explicit language columns. No school associations or single-cycle reconciliation is inferred.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://cup.edu.cn/overseas/admission/xm/bkxm/index.htm",
+        "scope": "The official international bachelor page https://cup.edu.cn/overseas/admission/xm/bkxm/index.htm labels this link UG-Programs-2027 and academic year2026–27; the PDF itself is undated. All23Chinese-taught and4English-taught names are captured from the two explicit language columns. No school associations or single-cycle reconciliation is inferred."
+      }
+    },
+    {
+      "key": "gap-4d237f3d78de13438a93c5f9",
+      "label": "Bachelor's Program-China University of Petroleum (Beijing) International Student Admissions Website",
+      "url": "https://cup.edu.cn/overseas/admission/xm/bkxm/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "audience": "international",
+      "scope": "Context page for gap-a929cb6f6887da1954319c4e: establishes the attachment/linking, programme-title or admissions-route context; names remain attributed to the primary listing source. No additional programme rows asserted from this supporting page."
+    },
+    {
+      "key": "gap-5c37a91d55d29dc3cc6013b3",
+      "label": "CUPB招生专业列表—研究生项目",
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Only master/doctoral rows of the undated official overseas programme PDF under a2025-10 upload path. Do not infer an admission cycle from that path. Undergraduate rows are omitted in favour of the newer linked undergraduate PDF. Languages are explicit table cells; four qualified oil/gas-AI programmes retain the exact printed wording. No current intake or comprehensive institutional offering claim.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+        "scope": "Only master/doctoral rows of the undated official overseas programme PDF under a2025-10 upload path. Do not infer an admission cycle from that path. Undergraduate rows are omitted in favour of the newer linked undergraduate PDF. Languages are explicit table cells; four qualified oil/gas-AI programmes retain the exact printed wording. No current intake or comprehensive institutional offering claim."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Resource Exploration Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Resource Exploration Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Petroleum Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Petroleum Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Petroleum Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Petroleum Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Chemical Engineering and Technics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Chemical Engineering and Technics",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Oil-Gas Storage and Transportation Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Oil-Gas Storage and Transportation Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "International Economy and Trade",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "International Economy and Trade",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Offshore Oil and Gas Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Offshore Oil and Gas Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "English",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Chemical Engineering and Technics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Chemical Engineering and Technics",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Mechanical Design, Manufacturing and Automation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Mechanical Design, Manufacturing and Automation",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Security Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Security Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Materials Science and Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "New Energy Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "New Energy Science and Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Energy Storage Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Energy Storage Science and Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Energy and Power Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Energy and Power Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Process Equipment and Control Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Process Equipment and Control Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Computer Science and Technology",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Electronic and Information Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Electronic and Information Engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Applied Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Applied Chemistry",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Mathematics and Applied Mathematics",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Energy Economy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Energy Economy",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Financial Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Financial Management",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Accounting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Accounting",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Finance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Finance",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Information Management and Information System",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Information Management and Information System",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "English",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "Carbon storage science and engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://cup.edu.cn/overseas/admission/docs/2026-10/46adf045dbb84802a3c548e6463658fd.pdf",
+      "source_key": "gap-a929cb6f6887da1954319c4e",
+      "name_en": "Carbon storage science and engineering",
+      "admissions_note": "Linked page uses UG-Programs-2027 / academic year2026–27; PDF itself undated."
+    },
+    {
+      "name": "油气人工智能-智慧油气工程（授课型）",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "油气人工智能-智慧油气工程（授课型）",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "油气人工智能-智慧油气工程（学位型）",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "油气人工智能-智慧油气工程（学位型）",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "油气人工智能-智慧勘查工程（授课型）",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "油气人工智能-智慧勘查工程（授课型）",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "油气人工智能-智慧勘察工程（学位型）",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "油气人工智能-智慧勘察工程（学位型）",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质资源与地质工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质资源与地质工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "石油与天然气工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "石油与天然气工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "化学工程与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "化学工程与技术",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地球物理学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地球物理学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "外国语言文学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "外国语言文学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "金融学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "金融学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "企业管理",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "企业管理",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "产业经济学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "产业经济学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "管理科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "管理科学与工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "马克思主义理论",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "马克思主义理论",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "国际中文教育",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "国际中文教育",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质资源与地质工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质资源与地质工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "石油与天然气工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "石油与天然气工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "化学工程与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "化学工程与技术",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "环境科学与工程（工学）",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "环境科学与工程（工学）",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地球物理学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地球物理学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "信息与通信工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "信息与通信工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "控制科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "控制科学与工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "计算机科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "计算机科学与技术",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "化学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "化学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "数学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "数学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "物理学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "物理学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质资源与地质工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质资源与地质工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "石油与天然气工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "石油与天然气工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "化学工程与技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "化学工程与技术",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地球物理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地球物理学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地质资源与地质工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地质资源与地质工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "力学（工学）",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "力学（工学）",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "石油与天然气工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "石油与天然气工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "化学工程与技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "化学工程与技术",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "地球物理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "地球物理学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "安全科学与工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "安全科学与工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "油气人工智能",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "油气人工智能",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "化学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "化学",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "管理科学与工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "管理科学与工程",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    },
+    {
+      "name": "马克思主义理论",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://www.cup.edu.cn/overseas/cn/docs/2025-10/8b71409241c54822ba5ec46389f5d273.pdf",
+      "source_key": "gap-5c37a91d55d29dc3cc6013b3",
+      "name_zh": "马克思主义理论",
+      "admissions_note": "Undated older official PG programme list (upload path2025-10); no intake cycle inferred."
+    }
+  ]
+}

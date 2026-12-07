@@ -1,0 +1,428 @@
+{
+  "university_id": "cn-ustc",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ic.ustc.edu.cn/?page_id=726",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ic.ustc.edu.cn/?abroad=ustc%e6%9c%ac%e7%a7%91%e7%95%99%e5%ad%a6%e9%a1%b9%e7%9b%ae%e5%a5%96%e5%ad%a6%e9%87%91",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ic.ustc.edu.cn/en/v7list.php?id=101",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.ustc.edu.cn/__local/2/95/62/236BCADF495A954A1588E621635_F32FD842_15673C.pdf?e=.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "郭沫若奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家励志奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家助学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "苏州育才奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "阳光助学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "三星奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "丰田助学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "华为奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "天凤奖助学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CASC奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "曾宪梓助学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "陈国良院士奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "喜来健助学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "张宗植科技奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "何多慧院士奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "地奥奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "光华奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "奋进奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "唐仲英德育奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "优秀学生奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "中科院院长奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "求是研究生奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "唐立新奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit university-established award/aid table on School of Engineering Science student-affairs page. Undated, potentially legacy rates; no current call or international eligibility established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "合志奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "859寸草心奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "9813校友薪火奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "9713火热青春奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "吴仲华英才班奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "新能源英才奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "广州能源研究所奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "四维动力奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "新源聚能奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "书逸致远奖学金",
+      "url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "source_url": "https://ses.ustc.edu.cn/_t1596/1649/listm.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-of-Engineering-Science-established named scholarship table, not university-wide or incoming-degree eligibility. Undated list; current availability/rates not established.",
+      "call_status": "undated_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CAS-ANSO Scholarship",
+      "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+      "source_url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international doctoral fellowship page, TypeA. USTC explicitly accepts applications; not inferred from a national scheme name.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+      "source_url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international doctoral fellowship page, TypeB; not general undergraduate eligibility.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "USTC Scholarship",
+      "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+      "source_url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international doctoral fellowship page, TypeC; levels are funding variants of one scholarship, not separate award families.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "本科留学项目奖学金",
+      "url": "https://ic.ustc.edu.cn/?abroad=ustc%e6%9c%ac%e7%a7%91%e7%95%99%e5%ad%a6%e9%a1%b9%e7%9b%ae%e5%a5%96%e5%ad%a6%e9%87%91",
+      "source_url": "https://ic.ustc.edu.cn/?page_id=726",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "USTC非学历项目奖学金",
+      "url": "https://ic.ustc.edu.cn/?abroad=353",
+      "source_url": "https://ic.ustc.edu.cn/?abroad=ustc%e6%9c%ac%e7%a7%91%e7%95%99%e5%ad%a6%e9%a1%b9%e7%9b%ae%e5%a5%96%e5%ad%a6%e9%87%91",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "key": "cn-central-finance-economics",
+  "sources": [
+    {
+      "key": "directory-a0ac41e223f2",
+      "label": "中央财经大学2026年国际学生硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 7 accepted listings. Original source title: 中央财经大学2026年国际学生硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 中央财经大学2026年国际学生硕士研究生招生专业目录. Source link labels: 中央财经大学2026年国际学生硕士研究生招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-91bea5173027",
+      "label": "2027年中央财经大学来华留学硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 36 accepted listings. Original source title: 2027年中央财经大学来华留学硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 2027年中央财经大学来华留学硕士研究生招生专业目录. Source link labels: 04 2026.12 2027年中央财经大学来华留学硕士研究生招生专业目录 2027年中央财经大学来华留学硕士研究生招生专业目录学院专业学制（年）学费（RMB/人/年）中文授课英文授课创新发展学院金融*2/48,000财政学3/38,000区域经济学3/38,000国民经济学3/36,000劳动经济学3/36,000管理科学与工程学院投资学2/36,000工程与项目管理230,000/法学院国际法学3/50,000法律硕士（法学）*230,000/法律硕士（非法学）*230,000/国家财经战略研究院区域经济学（中国经济）340,00060,000财政税务学院税务*230,000.... Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-58e3f713d073",
+      "label": "中央财经大学2026年国际学生博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3430.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 4 accepted listings. Original source title: 中央财经大学2026年国际学生博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 中央财经大学2026年国际学生博士研究生招生专业目录. Source link labels: 中央财经大学2026年国际学生博士研究生招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-6129c5520938",
+      "label": "2027年中央财经大学来华留学博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 7 accepted listings. Original source title: 2027年中央财经大学来华留学博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 2027年中央财经大学来华留学博士研究生招生专业目录. Source link labels: 04 2026.12 2027年中央财经大学来华留学博士研究生招生专业目录 2027年中央财经大学来华留学博士研究生招生专业目录 学院专业学制（年）学费（RMB/人/年）中文授课英文授课创新发展学院财政学4/50,000国民经济学4/41,000保险学院保险学435,000/商学院企业管理435,000/信息学院财经智能科学与技术435,000/国家财经战略研究院区域经济学（中国经济）480,000100,000中国财政发展协同创新中心财政学（基础理论与财税政策）435,000. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "创新发展学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "保险学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "国家财经战略研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "中国财政发展协同创新中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "管理科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "财政税务学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "金融学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "会计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "国际经济与贸易学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "体育经济与管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "政府管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "社会与心理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "文化与传媒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "统计与数学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "国际文化交流学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "创新发展学院-中国金融发展研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "创新发展学院- 中国公共财政与政策研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "创新发展学院- 人力资本与劳动经济研究中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "创新发展学院-中国公共财政与政策研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-58e3f713d073"
+    }
+  ]
+}

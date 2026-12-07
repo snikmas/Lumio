@@ -1,0 +1,38 @@
+{
+  "university_id": "cn-zhejiang",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://iczu.zju.edu.cn/admissionsen/2026/1110/c95571a3225398/page.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://iczu.zju.edu.cn/admissions/2026/1110/c95613a3225266/page.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship-Type B",
+      "url": "https://iczu.zju.edu.cn/admissionsen/2026/1110/c95571a3225398/page.htm",
+      "source_url": "https://iczu.zju.edu.cn/admissionsen/2026/1110/c95571a3225398/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "published_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "浙江大学光电科学与工程学院国际博士生奖学金",
+      "url": "https://iczu.zju.edu.cn/admissions/2026/1110/c95613a3225266/page.htm",
+      "source_url": "https://iczu.zju.edu.cn/admissions/2026/1110/c95613a3225266/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "ActualCOSEinternationalPhDaward;Chinese/Englishpagesaresamefamily,nottwoawards.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

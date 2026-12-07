@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "key": "cn-guizhou",
+  "sources": [
+    {
+      "key": "directory-2400dc24878d",
+      "label": "贵州大学2025年第二学士学位招生简章",
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 22 accepted listings. Original source title: 贵州大学2025年第二学士学位招生简章. Table/section headings: 贵州大学2025年第二学士学位招生简章. Source link labels: 贵州大学2025年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "哲学学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "历史与民族文化学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "大数据与信息工程学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学与化工学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "酿酒工程",
+      "name_zh": "酿酒工程",
+      "level": "bachelor",
+      "unit": "酿酒与食品工程学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": "bachelor",
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    },
+    {
+      "name": "烟草",
+      "name_zh": "烟草",
+      "level": "bachelor",
+      "unit": "烟草学院",
+      "languages": [],
+      "url": "https://rso.gzu.edu.cn/2025/0530/c23587a277614/page.htm",
+      "source_key": "directory-2400dc24878d"
+    }
+  ]
+}

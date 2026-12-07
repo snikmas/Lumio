@@ -1,0 +1,53 @@
+{
+  "university_id": "cn-shaanxi-normal",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://study.snnu.edu.cn/en/info/1090/2026.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://study.snnu.edu.cn/en/info/1090/1886.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://study.snnu.edu.cn/en/info/1090/2046.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "SNNU 2027/2028 CSC High-Level Postgraduate Scholarship Program",
+      "url": "https://study.snnu.edu.cn/en/info/1090/2026.htm",
+      "source_url": "https://study.snnu.edu.cn/en/info/1090/2026.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual source-named2027–2028CSC High-Level Postgraduate call; same CGS family, not another award in addition to generic中国政府奖学金.",
+      "call_status": "2027_2028_named_postgraduate_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "2026 SNNU Xi\"an Municipal \"Belt & Road\" Scholarship Program for International Students",
+      "url": "https://study.snnu.edu.cn/en/info/1090/1886.htm",
+      "source_url": "https://study.snnu.edu.cn/en/info/1090/1886.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "2026 SNNU \"Five Central Asian Countries\" International Student Education and Training Program Scholarship",
+      "url": "https://study.snnu.edu.cn/en/info/1090/2046.htm",
+      "source_url": "https://study.snnu.edu.cn/en/info/1090/2046.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

@@ -5,6 +5,16 @@
       "url": "https://www.scholarships.unsw.edu.au/scholarships/search",
       "coverage": "complete",
       "note": "Unfiltered public search returned all 112 scholarship result cards, including current and closed rounds, with no pagination; cards can represent bundled awards. Research scholarships outside this undergraduate/coursework search are not covered."
+    },
+    {
+      "url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.unsw.edu.au/engineering/study-with-us/scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -567,6 +577,66 @@
       "title": "Yiu-Cheung Medical Scholarship",
       "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1840",
       "source_url": "https://www.scholarships.unsw.edu.au/scholarships/search"
+    },
+    {
+      "title": "Societal Impact Award",
+      "url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "source_url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named engineering student-society prize; organisation-only recipient scope retained.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Mental Health and Wellbeing Award",
+      "url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "source_url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named engineering student-society prize; organisation-only recipient scope retained.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Community Outreach Award",
+      "url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "source_url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named engineering student-society prize; organisation-only recipient scope retained.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Industry Collaboration Award",
+      "url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "source_url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named engineering student-society prize; organisation-only recipient scope retained.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Student Belonging Award",
+      "url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "source_url": "https://www.unsw.edu.au/engineering/student-life/student-societies/engineering-student-society-awards-nominations-open",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named engineering student-society prize; organisation-only recipient scope retained.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Engineering HDR Sanctuary Scholarship",
+      "url": "https://www.unsw.edu.au/engineering/study-with-us/scholarships",
+      "source_url": "https://www.unsw.edu.au/engineering/study-with-us/scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

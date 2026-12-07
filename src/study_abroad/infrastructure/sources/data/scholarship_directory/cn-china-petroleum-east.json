@@ -1,0 +1,23 @@
+{
+  "university_id": "cn-china-petroleum-east",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://cie.upc.edu.cn/admission_cn/xysh1/zxsjxj1/zgzfjxj.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金优秀来华留学生奖学金项目",
+      "url": "https://cie.upc.edu.cn/admission_cn/xysh1/zxsjxj1/zgzfjxj.htm",
+      "source_url": "https://cie.upc.edu.cn/admission_cn/xysh1/zxsjxj1/zgzfjxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current-student one-time merit TOP-UP,notthestandardincomingCSCscholarship;2019ratesexplicitlylabelledhistorical.",
+      "call_status": "standing_detail_with_historical_2019_rates",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

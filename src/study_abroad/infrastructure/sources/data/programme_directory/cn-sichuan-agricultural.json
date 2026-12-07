@@ -1,0 +1,1096 @@
+{
+  "schema_version": 1,
+  "key": "cn-sichuan-agricultural",
+  "sources": [
+    {
+      "key": "directory-99b7670f6452",
+      "label": "辅修学位招生简章",
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 15 accepted listings. Original source title: 辅修学位招生简章. Table/section headings: as published. Source link labels: 【2021年招生简章】. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-f27690bcf4a2",
+      "label": "专业设置-四川农业大学",
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 84 accepted listings. Original source title: 专业设置-四川农业大学. Table/section headings: as published. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-41f2310c1873",
+      "label": "川农大教务处",
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 7 accepted listings. Original source title: 川农大教务处. Table/section headings: as published. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-165da1de24bc",
+      "label": "辅修学位招生简章",
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz.asp",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 辅修学位招生简章. Table/section headings: as published. Source link labels: 辅修招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-d723773259a4",
+      "label": "微专业招生简章",
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 9 accepted listings. Original source title: 微专业招生简章. Table/section headings: as published. Source link labels: 微专业招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "level": null,
+      "unit": "风景园林学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": null,
+      "unit": "风景园林学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": null,
+      "unit": "动物医学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": null,
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "审计学",
+      "name_zh": "审计学",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz_old.asp",
+      "source_key": "directory-99b7670f6452"
+    },
+    {
+      "name": "农学",
+      "name_zh": "农学",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "植物科学与技术",
+      "name_zh": "植物科学与技术",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "种子科学与工程",
+      "name_zh": "种子科学与工程",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "烟草",
+      "name_zh": "烟草",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "中草药栽培与鉴定",
+      "name_zh": "中草药栽培与鉴定",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": null,
+      "unit": "动物科技学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "水产养殖学",
+      "name_zh": "水产养殖学",
+      "level": null,
+      "unit": "动物科技学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "草业科学",
+      "name_zh": "草业科学",
+      "level": null,
+      "unit": "草业科技学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "草坪科学与工程",
+      "name_zh": "草坪科学与工程",
+      "level": null,
+      "unit": "草业科技学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": "动物医学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "药物制剂",
+      "name_zh": "药物制剂",
+      "level": null,
+      "unit": "动物医学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "动植物检疫",
+      "name_zh": "动植物检疫",
+      "level": null,
+      "unit": "动物医学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "木材科学与工程",
+      "name_zh": "木材科学与工程",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "水土保持与荒漠化防治",
+      "name_zh": "水土保持与荒漠化防治",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "森林保护",
+      "name_zh": "森林保护",
+      "level": null,
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "园艺",
+      "name_zh": "园艺",
+      "level": null,
+      "unit": "园艺学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "设施农业科学与工程",
+      "name_zh": "设施农业科学与工程",
+      "level": null,
+      "unit": "园艺学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "茶学",
+      "name_zh": "茶学",
+      "level": null,
+      "unit": "园艺学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": null,
+      "unit": "风景园林学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": null,
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "人文地理与城乡规划",
+      "name_zh": "人文地理与城乡规划",
+      "level": null,
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": null,
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": null,
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "土地科学与技术",
+      "name_zh": "土地科学与技术",
+      "level": null,
+      "unit": "资源学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": null,
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "环境生态工程",
+      "name_zh": "环境生态工程",
+      "level": null,
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": null,
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "投资学",
+      "name_zh": "投资学",
+      "level": null,
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": null,
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": null,
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": null,
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "化学生物学",
+      "name_zh": "化学生物学",
+      "level": null,
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": null,
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": null,
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "农业工程",
+      "name_zh": "农业工程",
+      "level": null,
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "农业机械化及其自动化",
+      "name_zh": "农业机械化及其自动化",
+      "level": null,
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "包装工程",
+      "name_zh": "包装工程",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "食品营养与健康",
+      "name_zh": "食品营养与健康",
+      "level": null,
+      "unit": "食品学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": "水利水电学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": null,
+      "unit": "水利水电学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "农业水利工程",
+      "name_zh": "农业水利工程",
+      "level": null,
+      "unit": "水利水电学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "文化产业管理",
+      "name_zh": "文化产业管理",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": null,
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": null,
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "农村区域发展",
+      "name_zh": "农村区域发展",
+      "level": null,
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": null,
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "社会体育指导与管理",
+      "name_zh": "社会体育指导与管理",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "休闲体育",
+      "name_zh": "休闲体育",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": null,
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": null,
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": null,
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": null,
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": null,
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": null,
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": null,
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "工程造价",
+      "name_zh": "工程造价",
+      "level": null,
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": null,
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "道路桥梁与渡河工程",
+      "name_zh": "道路桥梁与渡河工程",
+      "level": null,
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "审计学",
+      "name_zh": "审计学",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "资产评估",
+      "name_zh": "资产评估",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "酒店管理",
+      "name_zh": "酒店管理",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "会展经济与管理",
+      "name_zh": "会展经济与管理",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": null,
+      "unit": "商旅学院",
+      "languages": [],
+      "url": "https://www.sicau.edu.cn/jyjx/bksjy/zysz.htm",
+      "source_key": "directory-f27690bcf4a2"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": null,
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "水产养殖学",
+      "name_zh": "水产养殖学",
+      "level": null,
+      "unit": "水产学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "农业机械化及其自动化",
+      "name_zh": "农业机械化及其自动化",
+      "level": null,
+      "unit": "农业工程学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "农业工程",
+      "name_zh": "农业工程",
+      "level": null,
+      "unit": "农业工程学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": null,
+      "unit": "农业工程学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": null,
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": null,
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/web/web/web/profession/profession.asp",
+      "source_key": "directory-41f2310c1873"
+    },
+    {
+      "name": "法学专业",
+      "name_zh": "法学专业",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/fuxiu/zsjz.asp",
+      "source_key": "directory-165da1de24bc"
+    },
+    {
+      "name": "智慧乡村规划技术与管理",
+      "name_zh": "智慧乡村规划技术与管理",
+      "level": null,
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "花卉创意与健康人居",
+      "name_zh": "花卉创意与健康人居",
+      "level": null,
+      "unit": "风景园林学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "婚姻家事法",
+      "name_zh": "婚姻家事法",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "伴侣动物医学",
+      "name_zh": "伴侣动物医学",
+      "level": null,
+      "unit": "动物医学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": null,
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "公务员素养与能力",
+      "name_zh": "公务员素养与能力",
+      "level": null,
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "智慧农业技术与应用",
+      "name_zh": "智慧农业技术与应用",
+      "level": null,
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "短视频与数字文化传播",
+      "name_zh": "短视频与数字文化传播",
+      "level": null,
+      "unit": "艺术与传媒学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    },
+    {
+      "name": "未来乡村CEO",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://jiaowu.sicau.edu.cn/jiaoshi/wzy/zsjz.asp",
+      "source_key": "directory-d723773259a4"
+    }
+  ]
+}

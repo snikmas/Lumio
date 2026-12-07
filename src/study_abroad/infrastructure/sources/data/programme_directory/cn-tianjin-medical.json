@@ -1,0 +1,3549 @@
+{
+  "schema_version": 1,
+  "key": "cn-tianjin-medical",
+  "sources": [
+    {
+      "key": "directory-7dce2430a257",
+      "label": "附件1：天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录.pdf — 天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录 专业代码 专业名称 研究方向代码 研究方向名称 初试科目 105101 内科学 01 心血管病 Z001综合能力（一） — 天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 18 accepted listings. Original source title: 附件1：天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录.pdf — 天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录 专业代码 专业名称 研究方向代码 研究方向名称 初试科目 105101 内科学 01 心血管病 Z001综合能力（一） — 天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录. Table/section headings: 附件1：天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录.pdf — 天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录 专业代码 专业名称 研究方向代码 研究方向名称 初试科目 105101 内科学 01 心血管病 Z001综合能力（一） — 天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录. Source link labels: 附件1：天津医科大学2027年招收港澳台学生攻读硕士研究生专业目录.pdf. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-df5f51baf6fa",
+      "label": "附件2：天津医科大学2027年招收港澳台学生攻读博士研究生专业目录.pdf — 天津医科大学2027年招收港澳台学生攻读博士研究生专业目录 专业代码 专业名称 研究方向代码 研究方向名称 初试科目 105101 内科学 00 不区分研究方向 Z001综合能力（一） — 天津医科大学2027年招收港澳台学生攻读博士研究生专业目录",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 18 accepted listings. Original source title: 附件2：天津医科大学2027年招收港澳台学生攻读博士研究生专业目录.pdf — 天津医科大学2027年招收港澳台学生攻读博士研究生专业目录 专业代码 专业名称 研究方向代码 研究方向名称 初试科目 105101 内科学 00 不区分研究方向 Z001综合能力（一） — 天津医科大学2027年招收港澳台学生攻读博士研究生专业目录. Table/section headings: 附件2：天津医科大学2027年招收港澳台学生攻读博士研究生专业目录.pdf — 天津医科大学2027年招收港澳台学生攻读博士研究生专业目录 专业代码 专业名称 研究方向代码 研究方向名称 初试科目 105101 内科学 00 不区分研究方向 Z001综合能力（一） — 天津医科大学2027年招收港澳台学生攻读博士研究生专业目录. Source link labels: 附件2：天津医科大学2027年招收港澳台学生攻读博士研究生专业目录.pdf. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-d08fd661b6e7",
+      "label": "天津医科大学2027年硕士研究生招生专业目录.pdf — 天津医科大学 年硕士研究生招生专业目录 2027 注：我校所有专业只招收全日制硕士研究生。各专业公布的为拟招生人数，实际招生人数以国家下达招生计划为准；各专业拟招收人数包含招收推免生人数和统考生人数；接收 — 天津医科大学 年硕士研究生招生专业目录",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 59 accepted listings. Original source title: 天津医科大学2027年硕士研究生招生专业目录.pdf — 天津医科大学 年硕士研究生招生专业目录 2027 注：我校所有专业只招收全日制硕士研究生。各专业公布的为拟招生人数，实际招生人数以国家下达招生计划为准；各专业拟招收人数包含招收推免生人数和统考生人数；接收 — 天津医科大学 年硕士研究生招生专业目录. Table/section headings: 天津医科大学2027年硕士研究生招生专业目录.pdf — 天津医科大学 年硕士研究生招生专业目录 2027 注：我校所有专业只招收全日制硕士研究生。各专业公布的为拟招生人数，实际招生人数以国家下达招生计划为准；各专业拟招收人数包含招收推免生人数和统考生人数；接收 — 天津医科大学 年硕士研究生招生专业目录. Source link labels: 天津医科大学2027年硕士研究生招生专业目录.pdf. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-da56e2255fa0",
+      "label": "天津医科大学2021年度研究生教育发展质量报告 — 目 录 一、总体概况…………………………………………………………………..1 二、研究生党建与思想政治教育工作………………………………….24 — 硕士研究生 1817 人，占 49.9%；专业学位硕士研究生 1824 人，占",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 224 accepted listings. Original source title: 天津医科大学2021年度研究生教育发展质量报告 — 目 录 一、总体概况…………………………………………………………………..1 二、研究生党建与思想政治教育工作………………………………….24 — 硕士研究生 1817 人，占 49.9%；专业学位硕士研究生 1824 人，占. Table/section headings: 天津医科大学2021年度研究生教育发展质量报告 — 目 录 一、总体概况…………………………………………………………………..1 二、研究生党建与思想政治教育工作………………………………….24 — 硕士研究生 1817 人，占 49.9%；专业学位硕士研究生 1824 人，占; 天津医科大学2021年度研究生教育发展质量报告 — 目 录 一、总体概况…………………………………………………………………..1 二、研究生党建与思想政治教育工作………………………………….24 — 专业名称 硕士 博士 专业名称 硕士 博士; 天津医科大学2021年度研究生教育发展质量报告 — 目 录 一、总体概况…………………………………………………………………..1 二、研究生党建与思想政治教育工作………………………………….24 — 28.1%。硕士生导师中，学术型导师 273 人，占比 31.4%；专业型导; 天津医科大学2021年度研究生教育发展质量报告 — 目 录 一、总体概况…………………………………………………………………..1 二、研究生党建与思想政治教育工作………………………………….24 — 年，上报并纳入国家规培库硕士专业学位研究生信息 602 人。; 天津医科大学2021年度研究生教育发展质量报告 — 目 录 一、总体概况…………………………………………………………………..1 二、研究生党建与思想政治教育工作………………………………….24 — 杜娟 硕士 神经病学（专业学位） 优秀研究生干部标兵. Source link labels: 天津医科大学2021年度研究生教育发展质量报告. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-c94345effdf2",
+      "label": "天津医科大学2020年度研究生教育发展质量报告 — 附件 3 研究生教育发展质量年度报告 名称：天津医科大学 — 硕士研究生 1723 人，占 49.8%；专业学位硕士研究生 1735 人，占",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 62 accepted listings. Original source title: 天津医科大学2020年度研究生教育发展质量报告 — 附件 3 研究生教育发展质量年度报告 名称：天津医科大学 — 硕士研究生 1723 人，占 49.8%；专业学位硕士研究生 1735 人，占. Table/section headings: 天津医科大学2020年度研究生教育发展质量报告 — 附件 3 研究生教育发展质量年度报告 名称：天津医科大学 — 硕士研究生 1723 人，占 49.8%；专业学位硕士研究生 1735 人，占; 天津医科大学2020年度研究生教育发展质量报告 — 附件 3 研究生教育发展质量年度报告 名称：天津医科大学 — 专业名称 硕士 博士 专业名称 硕士 博士; 天津医科大学2020年度研究生教育发展质量报告 — 附件 3 研究生教育发展质量年度报告 名称：天津医科大学 — 27.6%。硕士生导师中，学术型导师 290 人，占比 33.4%；专业型导; 天津医科大学2020年度研究生教育发展质量报告 — 附件 3 研究生教育发展质量年度报告 名称：天津医科大学 — 年，上报并纳入国家规培库硕士专业学位研究生信息 559 人次。; 天津医科大学2020年度研究生教育发展质量报告 — 附件 3 研究生教育发展质量年度报告 名称：天津医科大学 — 王超宇 硕士 外科学（专业学位） 优秀研究生干部标兵. Source link labels: 天津医科大学2020年度研究生教育发展质量报告. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-0a7b44336c4b",
+      "label": "附件3：临床医学博士专业学位招生专业对应住院医师规培专业要求.pdf — 临床医学博士专业学位招生专业对应住院医师规培专业要求 招生专业代码 招生专业 可招收住院医师规培专业 105101 内科学 内科 — 临床医学博士专业学位招生专业对应住院医师规培专业要求",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/60f6e6b7-1f88-4c52-a6c5-7420c7a6aba4.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 附件3：临床医学博士专业学位招生专业对应住院医师规培专业要求.pdf — 临床医学博士专业学位招生专业对应住院医师规培专业要求 招生专业代码 招生专业 可招收住院医师规培专业 105101 内科学 内科 — 临床医学博士专业学位招生专业对应住院医师规培专业要求. Table/section headings: 附件3：临床医学博士专业学位招生专业对应住院医师规培专业要求.pdf — 临床医学博士专业学位招生专业对应住院医师规培专业要求 招生专业代码 招生专业 可招收住院医师规培专业 105101 内科学 内科 — 临床医学博士专业学位招生专业对应住院医师规培专业要求. Source link labels: 附件3：临床医学博士专业学位招生专业对应住院医师规培专业要求.pdf. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-dffba55ed53f",
+      "label": "2.临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求.pdf — 临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求 招生专业代码 招生专业 对应规培专业 可接受报考硕士所学专业 100200 临床医学 — 临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求",
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/ef/27/b56cded64815ae6e5fa2cd5a3e03/70d48fb7-3200-4de6-b1e0-33ed37af7c2c.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 3 accepted listings. Original source title: 2.临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求.pdf — 临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求 招生专业代码 招生专业 对应规培专业 可接受报考硕士所学专业 100200 临床医学 — 临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求. Table/section headings: 2.临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求.pdf — 临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求 招生专业代码 招生专业 对应规培专业 可接受报考硕士所学专业 100200 临床医学 — 临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求. Source link labels: 2.临床医学博士专业学位招生专业对应硕士专业或住院医师规培专业要求.pdf. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "重症医学",
+      "name_zh": "重症医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "全科医学",
+      "name_zh": "全科医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "name_zh": "耳鼻咽喉科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "放射肿瘤学",
+      "name_zh": "放射肿瘤学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "超声医学",
+      "name_zh": "超声医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "核医学",
+      "name_zh": "核医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/76bb769c-3590-4c31-8a4a-33b7afe6d3d1.pdf",
+      "source_key": "directory-7dce2430a257"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "精神病与精神卫生学",
+      "name_zh": "精神病与精神卫生学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "重症医学",
+      "name_zh": "重症医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "儿外科学",
+      "name_zh": "儿外科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "放射肿瘤学",
+      "name_zh": "放射肿瘤学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "核医学",
+      "name_zh": "核医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/57fb2eb4-4e9a-4493-ba72-97ba27d25021.pdf",
+      "source_key": "directory-df5f51baf6fa"
+    },
+    {
+      "name": "应用心理",
+      "name_zh": "应用心理",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "病原生物学",
+      "name_zh": "病原生物学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "转化医学",
+      "name_zh": "转化医学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "医学细胞生物学",
+      "name_zh": "医学细胞生物学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "医学生物化学与分子生物学",
+      "name_zh": "医学生物化学与分子生物学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "医学生理学",
+      "name_zh": "医学生理学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "医学遗传学",
+      "name_zh": "医学遗传学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "精神病与精神卫生学",
+      "name_zh": "精神病与精神卫生学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": "护理学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": "护理学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "admissions_note": "2027 published table: 备注: 招生人数中含我校口腔医学（5+3）转入49人",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "儿少卫生与妇幼保健学",
+      "name_zh": "儿少卫生与妇幼保健学",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "卫生毒理学",
+      "name_zh": "卫生毒理学",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": "生物医学工程与技术学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": "生物医学工程与技术学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "医学技术学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": "master",
+      "unit": "医学技术学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": "master",
+      "unit": "医学技术学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "超声医学",
+      "name_zh": "超声医学",
+      "level": "master",
+      "unit": "医学技术学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "医学技术",
+      "name_zh": "医学技术",
+      "level": "master",
+      "unit": "医学技术学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "医学生物化学与分子生物学",
+      "name_zh": "医学生物化学与分子生物学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "name_zh": "耳鼻咽喉科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "中西医结合基础",
+      "name_zh": "中西医结合基础",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "admissions_note": "2027 published table: 备注: 本代码仅用于接收我校临床医学（5+3）学生转入，不接受其他考生报考",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "admissions_note": "2027 published table: 备注: 招生人数中含我校儿科学（5+3）转入23人",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "重症医学",
+      "name_zh": "重症医学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "全科医学",
+      "name_zh": "全科医学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "儿外科学",
+      "name_zh": "儿外科学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "admissions_note": "2027 published table: 备注: 招生人数中含我校儿科学（5+3）转入5人",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "临床病理",
+      "name_zh": "临床病理",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "放射肿瘤学",
+      "name_zh": "放射肿瘤学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "核医学",
+      "name_zh": "核医学",
+      "level": "master",
+      "unit": "临床医学部",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": "细胞生态海河实验室",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/25/d6/8e54fa584316a539562f6ea38b64/6634f725-d1aa-4b69-bc90-71e9f41b23e8.pdf",
+      "source_key": "directory-d08fd661b6e7"
+    },
+    {
+      "name": "外国哲学",
+      "name_zh": "外国哲学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学技术",
+      "name_zh": "医学技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "伦理学",
+      "name_zh": "伦理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "应用统计",
+      "name_zh": "应用统计",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "卫生事业管理学",
+      "name_zh": "卫生事业管理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "应用心理",
+      "name_zh": "应用心理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中西医结合",
+      "name_zh": "中西医结合",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学(7年制转\"5+3\"一体化)",
+      "name_zh": "内科学(7年制转\"5+3\"一体化)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学(\"5+3\"一体化)",
+      "name_zh": "内科学(\"5+3\"一体化)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿科学(7年制转\"5+3\"一体化)",
+      "name_zh": "儿科学(7年制转\"5+3\"一体化)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "人体解剖与组",
+      "name_zh": "人体解剖与组",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿科学(\"5+3\"一体化)",
+      "name_zh": "儿科学(\"5+3\"一体化)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "病原生物学",
+      "name_zh": "病原生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "神经病学(7年制转\"5+3\"一体化)",
+      "name_zh": "神经病学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学细胞生物学",
+      "name_zh": "医学细胞生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "神经病学(\"5+3\"一体化)",
+      "name_zh": "神经病学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学生物化学与分子生物学",
+      "name_zh": "医学生物化学与分子生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "精神病与精神卫生学",
+      "name_zh": "精神病与精神卫生学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学生理学",
+      "name_zh": "医学生理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "精神病与精神卫生学(7年制转\"5+3\"一体化)",
+      "name_zh": "精神病与精神卫生学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学遗传学",
+      "name_zh": "医学遗传学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "精神病与精神卫生学(\"5+3\"一体化)",
+      "name_zh": "精神病与精神卫生学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "皮肤病与性病学(7年制转\"5+3\"一体化)",
+      "name_zh": "皮肤病与性病学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "皮肤病与性病学(\"5+3\"一体化)",
+      "name_zh": "皮肤病与性病学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学(7年制转\"5+3\"一体化)",
+      "name_zh": "影像医学与核医学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "急诊医学（\"5+3\"一体化）",
+      "name_zh": "急诊医学（\"5+3\"一体化）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学(7年制转\"5+3\"一体化)",
+      "name_zh": "外科学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学(\"5+3\"一体化)",
+      "name_zh": "外科学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "name_zh": "耳鼻咽喉科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "全科医学",
+      "name_zh": "全科医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "妇产科学(7年制转\"5+3\"一体化)",
+      "name_zh": "妇产科学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "妇产科学(\"5+3\"一体化)",
+      "name_zh": "妇产科学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼视光学",
+      "name_zh": "眼视光学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学(7年制转\"5+3\"一体化)",
+      "name_zh": "眼科学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学(\"5+3\"一体化)",
+      "name_zh": "眼科学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿少卫生与妇幼保健学",
+      "name_zh": "儿少卫生与妇幼保健学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "卫生毒理学",
+      "name_zh": "卫生毒理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "耳鼻咽喉科学(7年制转\"5+3\"一体化)",
+      "name_zh": "耳鼻咽喉科学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中西医结合基础",
+      "name_zh": "中西医结合基础",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿外科学",
+      "name_zh": "儿外科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿外科学(\"5+3\"一体化)",
+      "name_zh": "儿外科学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "耳鼻咽喉科学(\"5+3\"一体化)",
+      "name_zh": "耳鼻咽喉科学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "肿瘤学(7年制转\"5+3\"一体化)",
+      "name_zh": "肿瘤学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "肿瘤学(\"5+3\"一体化)",
+      "name_zh": "肿瘤学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "放射肿瘤学",
+      "name_zh": "放射肿瘤学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "放射肿瘤学(\"5+3\"一体化)",
+      "name_zh": "放射肿瘤学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "超声医学",
+      "name_zh": "超声医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "麻醉学(7年制转\"5+3\"一体化)",
+      "name_zh": "麻醉学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "核医学",
+      "name_zh": "核医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "麻醉学(\"5+3\"一体化)",
+      "name_zh": "麻醉学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "全科医学(不授博士学位)",
+      "name_zh": "全科医学(不授博士学位)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "临床病理学(不授博士学位)",
+      "name_zh": "临床病理学(不授博士学位)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学(7年制转\"5+3\"一体化)",
+      "name_zh": "口腔医学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学(\"5+3\"一体化)",
+      "name_zh": "口腔医学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "临床病理",
+      "name_zh": "临床病理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中国哲学",
+      "name_zh": "中国哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外国哲学",
+      "name_zh": "外国哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "伦理学",
+      "name_zh": "伦理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "运动医学",
+      "name_zh": "运动医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔基础医学",
+      "name_zh": "口腔基础医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔临床医学",
+      "name_zh": "口腔临床医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "公共卫生与预防医学",
+      "name_zh": "公共卫生与预防医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "卫生事业管理学",
+      "name_zh": "卫生事业管理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中西医结合",
+      "name_zh": "中西医结合",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药剂学",
+      "name_zh": "药剂学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药物分析学",
+      "name_zh": "药物分析学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "应用统计",
+      "name_zh": "应用统计",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "应用心理",
+      "name_zh": "应用心理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "公共卫生与预防医学",
+      "name_zh": "公共卫生与预防医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "公共管理",
+      "name_zh": "公共管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "phd",
+      "unit": "天津市环湖医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "phd",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "phd",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "卫生事业管理学",
+      "name_zh": "卫生事业管理学",
+      "level": "phd",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "phd",
+      "unit": "天津市眼科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "phd",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "phd",
+      "unit": "朱宪彝纪念医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "phd",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "phd",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "phd",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "phd",
+      "unit": "生物医学工程与技术学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "phd",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "phd",
+      "unit": "口腔医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "phd",
+      "unit": "天津市第三中心医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "天津泰达国际心血管病医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "天津市天津医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": "天津市儿童医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "天津市环湖医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学技术",
+      "name_zh": "医学技术",
+      "level": "master",
+      "unit": "天津市第一中心医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": "天津市口腔医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": "天津市眼科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": "天津市南开医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": "天津市中心妇产科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "天津市第一中心医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（泌尿外）",
+      "name_zh": "外科学（泌尿外）",
+      "level": "master",
+      "unit": "天津医科大学第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "医学影像学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": "天津医科大学肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "天津医科大学肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（心血管病）",
+      "name_zh": "内科学（心血管病）",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（骨外）",
+      "name_zh": "外科学（骨外）",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学(普外)",
+      "name_zh": "外科学(普外)",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（神外）",
+      "name_zh": "外科学（神外）",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（消化系病）",
+      "name_zh": "内科学（消化系病）",
+      "level": "master",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": "天津医科大学口腔医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学技术",
+      "name_zh": "医学技术",
+      "level": "master",
+      "unit": "天津医科大学眼科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": "天津医科大学眼科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": "天津医科大学朱宪彝纪念医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学生理学",
+      "name_zh": "医学生理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（专业学位）",
+      "name_zh": "内科学（专业学位）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（专业学位）",
+      "name_zh": "外科学（专业学位）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学（专业学位）",
+      "name_zh": "眼科学（专业学位）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "神经病学（专业学位）",
+      "name_zh": "神经病学（专业学位）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "卫生事业管理学",
+      "name_zh": "卫生事业管理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "肿瘤学（专业学位）",
+      "name_zh": "肿瘤学（专业学位）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学（专业学位）",
+      "name_zh": "影像医学与核医学（专业学位）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（专业学位）",
+      "name_zh": "外科学（专业学位）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": "phd",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学细胞生物学",
+      "name_zh": "医学细胞生物学",
+      "level": "phd",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学生物化学与分子生物学",
+      "name_zh": "医学生物化学与分子生物学",
+      "level": "phd",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学生理学",
+      "name_zh": "医学生理学",
+      "level": "phd",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "phd",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（神外）",
+      "name_zh": "外科学（神外）",
+      "level": "phd",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "phd",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（内分泌与代谢病）",
+      "name_zh": "内科学（内分泌与代谢病）",
+      "level": "phd",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "phd",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（泌尿外）",
+      "name_zh": "外科学（泌尿外）",
+      "level": "phd",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（内分泌与代谢病）",
+      "name_zh": "内科学（内分泌与代谢病）",
+      "level": "phd",
+      "unit": "朱宪彝纪念医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "phd",
+      "unit": "眼科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药物分析学",
+      "name_zh": "药物分析学",
+      "level": "master",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": "master",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": "master",
+      "unit": "医学检验学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（胸心外）",
+      "name_zh": "外科学（胸心外）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（血液病）",
+      "name_zh": "内科学（血液病）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（消化系病）",
+      "name_zh": "内科学（消化系病）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（普外）",
+      "name_zh": "外科学（普外）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（骨外）",
+      "name_zh": "外科学（骨外）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（泌尿外）",
+      "name_zh": "外科学（泌尿外）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "医学生物化学与分子生物学",
+      "name_zh": "医学生物化学与分子生物学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（泌尿外）",
+      "name_zh": "外科学（泌尿外）",
+      "level": "master",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（心血管病）",
+      "name_zh": "内科学（心血管病）",
+      "level": "master",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（内分泌与代谢病）",
+      "name_zh": "内科学（内分泌与代谢病）",
+      "level": "master",
+      "unit": "朱宪彝纪念医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔临床医学",
+      "name_zh": "口腔临床医学",
+      "level": "master",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼视光学",
+      "name_zh": "眼视光学",
+      "level": "master",
+      "unit": "眼科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（血液病）",
+      "name_zh": "内科学（血液病）",
+      "level": "master",
+      "unit": "天津医科大学一中心临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "天津医科大学三中心临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（心血管病）",
+      "name_zh": "内科学（心血管病）",
+      "level": "master",
+      "unit": "天津医科大学胸科临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": "天津医科大学中心妇产科临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "天津医科大学人民医院临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": "天津医科大学口腔临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": "天津医科大学神经内外科及神经康复临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": "天津医科大学眼科临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "外科学（神外）",
+      "name_zh": "外科学（神外）",
+      "level": "master",
+      "unit": "天津医科大学骨科临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": "天津医科大学南开临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "内科学（传染病）",
+      "name_zh": "内科学（传染病）",
+      "level": "master",
+      "unit": "天津医科大学第二人民医院临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": "天津医科大学儿童临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/4d/cc/694d59ef4cb5a705f1cdda0fe91c/6b3bf22a-47f8-4146-b7ca-096ea6f9d40e.pdf",
+      "source_key": "directory-da56e2255fa0"
+    },
+    {
+      "name": "中国哲学",
+      "name_zh": "中国哲学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "儿科学(\"5+3\"一体化)",
+      "name_zh": "儿科学(\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "老年医学(7年制转\"5+3\"一体化)",
+      "name_zh": "老年医学(7年制转\"5+3\"一体化)",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "临床医学（七年制）",
+      "name_zh": "临床医学（七年制）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "临床病理学",
+      "name_zh": "临床病理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（神经外科）",
+      "name_zh": "外科学（神经外科）",
+      "level": "phd",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "phd",
+      "unit": "天津医科大学护理学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "phd",
+      "unit": "天津医科大学基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（普外）",
+      "name_zh": "外科学（普外）",
+      "level": "phd",
+      "unit": "天津医科大学总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": "phd",
+      "unit": "天津医科大学康复医学系",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "医学生理学",
+      "name_zh": "医学生理学",
+      "level": "phd",
+      "unit": "天津医科大学基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "phd",
+      "unit": "天津医科大学药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "phd",
+      "unit": "天津医科大学肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "phd",
+      "unit": "天津医科大学药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "phd",
+      "unit": "天津医科大学公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "卫生事业管理学",
+      "name_zh": "卫生事业管理学",
+      "level": "phd",
+      "unit": "天津医科大学公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": "phd",
+      "unit": "天津医科大学公共卫生学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "phd",
+      "unit": "天津医科大学基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "医学生物化学与分子生物学",
+      "name_zh": "医学生物化学与分子生物学",
+      "level": "phd",
+      "unit": "天津医科大学基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "医学细胞生物学",
+      "name_zh": "医学细胞生物学",
+      "level": "phd",
+      "unit": "天津医科大学基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "临床病理学",
+      "name_zh": "临床病理学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "临床医学七年制",
+      "name_zh": "临床医学七年制",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（泌尿）",
+      "name_zh": "外科学（泌尿）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "内科学（血液学）",
+      "name_zh": "内科学（血液学）",
+      "level": "master",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "master",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "master",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "口腔临床医学",
+      "name_zh": "口腔临床医学",
+      "level": "master",
+      "unit": "天津医科大学口腔医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "眼视光学",
+      "name_zh": "眼视光学",
+      "level": "master",
+      "unit": "天津医科大学眼科医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "内分泌与代谢病",
+      "name_zh": "内分泌与代谢病",
+      "level": "master",
+      "unit": "天津医科大学朱宪彝纪念医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": "天津医科大学朱宪彝纪念医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（骨外）",
+      "name_zh": "外科学（骨外）",
+      "level": "master",
+      "unit": "天津医科大学骨科临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "内科学（肾病）",
+      "name_zh": "内科学（肾病）",
+      "level": "master",
+      "unit": "天津医科大学骨科临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "天津医科大学第三临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "内科学（血液病）",
+      "name_zh": "内科学（血液病）",
+      "level": "master",
+      "unit": "天津医科大学一中心临床医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "内科学（专业学位）",
+      "name_zh": "内科学（专业学位）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "phd",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "phd",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "内科学（消化系病）",
+      "name_zh": "内科学（消化系病）",
+      "level": "phd",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "phd",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "master",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "伦理学",
+      "name_zh": "伦理学",
+      "level": "master",
+      "unit": "医学人文学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（神外）",
+      "name_zh": "外科学（神外）",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": "总医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": "肿瘤医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "第二医院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "口腔基础医学",
+      "name_zh": "口腔基础医学",
+      "level": "master",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "master",
+      "unit": "天津医科大学一中心临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "天津医科大学一中心临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（胸心外）",
+      "name_zh": "外科学（胸心外）",
+      "level": "master",
+      "unit": "天津医科大学三中心临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（神外）",
+      "name_zh": "外科学（神外）",
+      "level": "master",
+      "unit": "天津医科大学神经内外科及神经康复临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "中西医结合基础",
+      "name_zh": "中西医结合基础",
+      "level": "master",
+      "unit": "天津医科大学南开临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "天津医科大学心血管病临床学院",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "外科学（烧伤）",
+      "name_zh": "外科学（烧伤）",
+      "level": "master",
+      "unit": "中国人民解放军总医院第四医学中心",
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/9f/f5/d08877f64c2d8fde19e149989cfb/ba0590a7-002d-4058-abc3-0a2a8faad0e2.pdf",
+      "source_key": "directory-c94345effdf2"
+    },
+    {
+      "name": "肿瘤学（内科方向）",
+      "name_zh": "肿瘤学（内科方向）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/60f6e6b7-1f88-4c52-a6c5-7420c7a6aba4.pdf",
+      "source_key": "directory-0a7b44336c4b"
+    },
+    {
+      "name": "肿瘤学（外科方向）",
+      "name_zh": "肿瘤学（外科方向）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/61/9d/7f4ac439428eacd3b374fb0d4fcd/60f6e6b7-1f88-4c52-a6c5-7420c7a6aba4.pdf",
+      "source_key": "directory-0a7b44336c4b"
+    },
+    {
+      "name": "重症医学",
+      "name_zh": "重症医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/ef/27/b56cded64815ae6e5fa2cd5a3e03/70d48fb7-3200-4de6-b1e0-33ed37af7c2c.pdf",
+      "source_key": "directory-dffba55ed53f"
+    },
+    {
+      "name": "肿瘤学（内科方向）",
+      "name_zh": "肿瘤学（内科方向）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/ef/27/b56cded64815ae6e5fa2cd5a3e03/70d48fb7-3200-4de6-b1e0-33ed37af7c2c.pdf",
+      "source_key": "directory-dffba55ed53f"
+    },
+    {
+      "name": "肿瘤学（外科方向）",
+      "name_zh": "肿瘤学（外科方向）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gs.tmu.edu.cn/_upload/article/files/ef/27/b56cded64815ae6e5fa2cd5a3e03/70d48fb7-3200-4de6-b1e0-33ed37af7c2c.pdf",
+      "source_key": "directory-dffba55ed53f"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "university_id": "cn-minzu",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://cie.muc.edu.cn/info/1111/6489.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://cie.muc.edu.cn/info/1111/2031.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国际中文教师奖学金",
+      "url": "https://cie.muc.edu.cn/info/1111/6489.htm",
+      "source_url": "https://cie.muc.edu.cn/info/1111/6489.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Minzu host evidence for the 2018/2024 editions of one teacher-training scholarship family; historical, not an open round.",
+      "call_status": "historical_closed_editions",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

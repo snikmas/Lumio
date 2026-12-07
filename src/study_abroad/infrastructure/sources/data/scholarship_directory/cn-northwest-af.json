@@ -1,0 +1,53 @@
+{
+  "university_id": "cn-northwest-af",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://gjs.nwsuaf.edu.cn/en/Scholarships/21325d1add6241829baeda5ddcae3d81.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://is.nwsuaf.edu.cn/home/Admissions/Scholarships/index.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://is.nwsuaf.edu.cn/home/Admissions/Scholarships/aff3944ebb78438b9d1e17db97b94cee.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Northwest A&F University International Student Scholarship",
+      "url": "https://gjs.nwsuaf.edu.cn/en/Scholarships/21325d1add6241829baeda5ddcae3d81.htm",
+      "source_url": "https://gjs.nwsuaf.edu.cn/en/Scholarships/21325d1add6241829baeda5ddcae3d81.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Host-specific institutional degree award published2026-10-20; full/partial levels are one family.",
+      "call_status": "standing_detail_deadline_year_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://is.nwsuaf.edu.cn/home/Admissions/Scholarships/index.htm",
+      "source_url": "https://is.nwsuaf.edu.cn/home/Admissions/Scholarships/index.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual historical2025TypeA/TypeB High-Level/SilkRoad scholarship call list at NWAFU, not national-scheme participation guessed.",
+      "call_status": "historical_2025_call_index",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "“Five Central Asian Countries” International Student Education and Training Program Scholarship of Xi’an",
+      "url": "https://is.nwsuaf.edu.cn/home/Admissions/Scholarships/index.htm",
+      "source_url": "https://is.nwsuaf.edu.cn/home/Admissions/Scholarships/index.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2025 undergraduate-specific named municipal scholarship call; five-Central-Asian-country scope in title, not all nationalities.",
+      "call_status": "historical_2025_call_index",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

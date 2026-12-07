@@ -40,6 +40,46 @@
       "url": "https://awardexplorer.utoronto.ca/undergrad",
       "coverage": "complete",
       "note": "All 4,547 published entries in this public undergraduate award table were read in page order. Repeated award names are shown once. Some schemes have closed or are awarded after enrolment. Check the official entry for terms."
+    },
+    {
+      "url": "https://registrar.utoronto.ca/finances-and-funding/awards-scholarships-bursaries-grants/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://rotmancommerce.utoronto.ca/future-students/scholarships-and-financial-assistance/u-of-t-international-scholar-award/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.utm.utoronto.ca/future-students/finances/entrance-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/specialized-grants-bursaries/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://music.utoronto.ca/scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.vic.utoronto.ca/current-students/finances/victoria-college-academic-scholarships-and-awards/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://music.utoronto.ca/student-resources/undergraduate/scholarships-financial-aid",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -28217,6 +28257,146 @@
       "title": "Zoology Sesquicentennial Graduate Award",
       "url": "https://awardexplorer.utoronto.ca/grad",
       "source_url": "https://awardexplorer.utoronto.ca/grad"
+    },
+    {
+      "title": "Government of Ontario Indigenous Student Bursary",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/government-of-ontario-indigenous-student-bursary/",
+      "source_url": "https://registrar.utoronto.ca/finances-and-funding/awards-scholarships-bursaries-grants/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "President’s Award for the Outstanding Indigenous Student of the Year",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/presidents-award-outstanding-indigenous-student/",
+      "source_url": "https://registrar.utoronto.ca/finances-and-funding/awards-scholarships-bursaries-grants/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "U of T International Scholar Award",
+      "url": "https://rotmancommerce.utoronto.ca/future-students/scholarships-and-awards/u-of-t-international-scholar-award-2/",
+      "source_url": "https://rotmancommerce.utoronto.ca/future-students/scholarships-and-financial-assistance/u-of-t-international-scholar-award/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "U of T Mississauga Humanities Entrance Scholarship",
+      "url": "https://www.utm.utoronto.ca/future-students/finances/entrance-scholarships",
+      "source_url": "https://www.utm.utoronto.ca/future-students/finances/entrance-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Grant for Individuals in Extended Society Care",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/specialized-grants-bursaries/",
+      "source_url": "https://www.registrar.utoronto.ca/financial-aid-awards/specialized-grants-bursaries/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Carolyn and Robert Lake Graduating Award",
+      "url": "https://music.utoronto.ca/scholarships",
+      "source_url": "https://music.utoronto.ca/scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Accenture Scholarship",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "source_url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "E.J. Pratt Award in Poetry",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "source_url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The Hungarian Hilcon Award",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "source_url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "University of Toronto Student Union (UTSU) Undergraduate Award",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "source_url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Women’s Association of the Mining Industry of Canada (WAMIC) Edith Tyrrell Award and Medal",
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "source_url": "https://www.registrar.utoronto.ca/financial-aid-awards/awards-scholarships/in-course-awards/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Hoeniger Book Collection Prize",
+      "url": "https://www.vic.utoronto.ca/current-students/finances/victoria-college-academic-scholarships-and-awards",
+      "source_url": "https://www.vic.utoronto.ca/current-students/finances/victoria-college-academic-scholarships-and-awards/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Collaborative Pianist Grant",
+      "url": "https://music.utoronto.ca/student-resources/undergraduate/scholarships-financial-aid",
+      "source_url": "https://music.utoronto.ca/student-resources/undergraduate/scholarships-financial-aid",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Darren Hamilton Scholarship for Black Music Students",
+      "url": "https://music.utoronto.ca/student-resources/undergraduate/scholarships-financial-aid",
+      "source_url": "https://music.utoronto.ca/student-resources/undergraduate/scholarships-financial-aid",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

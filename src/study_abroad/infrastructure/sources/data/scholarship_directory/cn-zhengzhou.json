@@ -1,0 +1,78 @@
+{
+  "university_id": "cn-zhengzhou",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www5.zzu.edu.cn/sie/info/1149/1224.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www5.zzu.edu.cn/sie/info/1149/1225.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www5.zzu.edu.cn/sie/lxzd/jxj.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://edf.v.zzu.edu.cn/tzgg/17310.jhtml",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://www5.zzu.edu.cn/sie/info/1149/1224.htm",
+      "source_url": "https://www5.zzu.edu.cn/sie/info/1149/1224.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Host-specific page published2024-10-13contains an already-past2024TypeBdeadline; no current opening inferred.",
+      "call_status": "historical_mixed_date_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "河南省政府奖学金",
+      "url": "https://www5.zzu.edu.cn/sie/info/1149/1225.htm",
+      "source_url": "https://www5.zzu.edu.cn/sie/info/1149/1225.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2024host-specific guidance includes explicit application submission to Zhengzhou, not assumed province participation.",
+      "call_status": "2024_standing_guidance_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "郑州大学国际博士生奖学金",
+      "url": "https://www5.zzu.edu.cn/sie/lxzd/jxj.htm",
+      "source_url": "https://www5.zzu.edu.cn/sie/lxzd/jxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2024-10-13named programme-information entry in international scholarship list; doctoral-only title, no benefits/current deadline established.",
+      "call_status": "historical_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "孔子学院奖学金",
+      "url": "https://www5.zzu.edu.cn/sie/lxzd/jxj.htm",
+      "source_url": "https://www5.zzu.edu.cn/sie/lxzd/jxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2024programme call entry, not menu-only; recommending/language eligibility require detailed call.",
+      "call_status": "historical_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "信诚创新奖学金",
+      "url": "https://edf.v.zzu.edu.cn/tzgg/17310.jhtml",
+      "source_url": "https://edf.v.zzu.edu.cn/tzgg/17310.jhtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2026selection call on university foundation site, not a donation-category page. Full-time third-year undergraduates in named schools/majors only.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

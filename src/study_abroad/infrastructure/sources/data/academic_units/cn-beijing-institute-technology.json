@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "key": "gap-96c34f73d7335ba7285d651f",
+      "label": "北京理工大学2027国际学生本科生招生简章—专业设置",
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "PDF page3 Beijing/Zhuhai undergraduate major-direction tables. Actual named undergraduate majors/tracks are retained, not graduate research directions. School cells covering several schools are not assigned to individual majors. Instruction language is populated only where explicitly marked 中/英文、中、英; unmarked entries remain unknown. Each major requires at least15 applicants to run. Broader levels and eligibility conditions remain outside this listing. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "机械与车辆学院",
+      "kind": "school",
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "parent": null
+    },
+    {
+      "name": "设计与艺术学院",
+      "kind": "school",
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-beijing-institute-technology"
+}

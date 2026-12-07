@@ -90,6 +90,66 @@
       "url": "https://uwaterloo.ca/awards-directory",
       "coverage": "blocked",
       "note": "Official entry page loads and links its public Quest guest finder. Ordinary Chromium guest navigation remained at “Please wait for the initialization to finish” after 40 seconds. No award results loaded; no bypass attempted. Public faculty example lists above do not exhaust this finder."
+    },
+    {
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/rhodes-scholarship",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/math/future-undergraduates/scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/elizabeth-breithaupt-bursary",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/beacon-award",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/kccf-indigenous-award",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/town-gown-society-award",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/maycourt-club-k-w-bursary",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/minnie-mae-hanselman-bursary",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/judy-t-winterburn-bursary",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/william-laing-memorial-award",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/bursaries-and-loans",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -690,6 +750,316 @@
       "title": "Waterloo Institute for Nanotechnology (WIN) NanoFellowships",
       "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards",
       "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/internal-waterloo-awards"
+    },
+    {
+      "title": "Rhodes Scholarship",
+      "url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/rhodes-scholarship",
+      "source_url": "https://uwaterloo.ca/current-graduate-students/awards-and-funding/rhodes-scholarship",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND Oxford study opportunity, not funding to enrol at Waterloo.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "United Kingdom"
+    },
+    {
+      "title": "Black and Indigenous Scholarships",
+      "url": "https://uwaterloo.ca/math/undergraduate-studies/applying/scholarships",
+      "source_url": "https://uwaterloo.ca/math/future-undergraduates/scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Elizabeth Breithaupt Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/elizabeth-breithaupt-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/elizabeth-breithaupt-bursary",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beacon Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/beacon-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/beacon-award",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "KCCF Indigenous Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/kccf-indigenous-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/kccf-indigenous-award",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Town & Gown Society Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/town-gown-society-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/town-gown-society-award",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Maycourt Club of K-W Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/maycourt-club-k-w-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/maycourt-club-k-w-bursary",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Minnie Mae Hanselman Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/minnie-mae-hanselman-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/minnie-mae-hanselman-bursary",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Judy T. Winterburn Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/judy-t-winterburn-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/judy-t-winterburn-bursary",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "William Laing Memorial Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/william-laing-memorial-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/william-laing-memorial-award",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Bachelor of Social Work Endowment Fund Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/bachelor-social-work-endowment-fund-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Bishop Arthur Brown Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/bishop-arthur-brown-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Bishop H.F.G. Appleyard Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/bishop-hfg-appleyard-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Bishop Morse Robinson Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/bishop-morse-robinson-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Cuthbert Family International Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/cuthbert-family-international-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Eva Leflar Foundation Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/eva-leflar-foundation-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Faculty Endowment Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/faculty-endowment-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Florence Li Tim-Oi Memorial Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/florence-li-tim-oi-memorial-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Hsiao Family Scholarship",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/hsiao-family-scholarship",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Indigenous Student Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/indigenous-student-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Irene Kathleen Weatherhead Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/irene-kathleen-weatherhead-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "John Budden Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/john-budden-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Luke Winterburn Memorial Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/luke-winterburn-memorial-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Meghan Reid Memorial Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/meghan-reid-memorial-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Norma Brown Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/norma-brown-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Order of St. Lazarus Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/order-st-lazarus-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Paul Jeffrey Mesbur Memorial Award",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/paul-jeffrey-mesbur-memorial-award",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "RASC Bursary",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/rasc-bursary",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Social Development Studies (SDS) Equity and Diversity Scholarship",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/social-development-studies-sds-equity-and-diversity",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The WalterFedy Scholarship",
+      "url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries/walterfedy-scholarship",
+      "source_url": "https://uwaterloo.ca/renison/catalogs/scholarships-awards-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Graduate Student Parental Leave Bursary",
+      "url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/bursaries-and-loans",
+      "source_url": "https://uwaterloo.ca/engineering/graduate-students/funding-scholarships-and-awards/bursaries-and-loans",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "key": "cn-southwest-jiaotong",
+  "sources": [
+    {
+      "key": "directory-1360f04c7ca0",
+      "label": "本科专业-西南交通大学国际教育学院",
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 36 accepted listings. Original source title: 本科专业-西南交通大学国际教育学院. Table/section headings: as published. Source link labels: 本科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "土木工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "建筑与设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "地球科学与环境工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "机械工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "电气工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "交通运输与物流学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "信息科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "材料科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "力学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "公共管理与政法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "数学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "电气学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "生命科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1360f04c7ca0"
+    }
+  ]
+}

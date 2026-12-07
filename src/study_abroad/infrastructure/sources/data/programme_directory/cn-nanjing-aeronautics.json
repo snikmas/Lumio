@@ -1,0 +1,1446 @@
+{
+  "schema_version": 1,
+  "key": "cn-nanjing-aeronautics",
+  "sources": [
+    {
+      "key": "directory-7b125e0fbfe2",
+      "label": "2027年招收推荐免试硕士生专业目录",
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 91 accepted listings. Original source title: 2027年招收推荐免试硕士生专业目录. Table/section headings: 2027年招收推荐免试硕士生专业目录. Source link labels: 2027年招收推荐免试硕士生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-2eff65426022",
+      "label": "2027年招收推荐免试直博生专业目录",
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 56 accepted listings. Original source title: 2027年招收推荐免试直博生专业目录. Table/section headings: 2027年招收推荐免试直博生专业目录. Source link labels: 2027年招收推荐免试直博生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-83cd0c673a3c",
+      "label": "2022年南京航空航天大学国际学生【本科生】招生简章",
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 8 accepted listings. Original source title: 2022年南京航空航天大学国际学生【本科生】招生简章. Table/section headings: 2022年南京航空航天大学国际学生【本科生】招生简章. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": "master",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "master",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "master",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空工程",
+      "name_zh": "航空工程",
+      "level": "master",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "master",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "master",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "能源动力",
+      "name_zh": "能源动力",
+      "level": "master",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "master",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": "master",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "master",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "兵器科学与技术",
+      "name_zh": "兵器科学与技术",
+      "level": "master",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "控制工程",
+      "name_zh": "控制工程",
+      "level": "master",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "仪器仪表工程",
+      "name_zh": "仪器仪表工程",
+      "level": "master",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "master",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "master",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航天仿生科学与技术",
+      "name_zh": "航天仿生科学与技术",
+      "level": "master",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "微细制造及微机电系统",
+      "name_zh": "微细制造及微机电系统",
+      "level": "master",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "master",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "核科学与技术",
+      "name_zh": "核科学与技术",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "能源动力",
+      "name_zh": "能源动力",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "master",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "交通运输工程",
+      "name_zh": "交通运输工程",
+      "level": "master",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "低空技术与工程",
+      "name_zh": "低空技术与工程",
+      "level": "master",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "土木水利",
+      "name_zh": "土木水利",
+      "level": "master",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "master",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "应用统计",
+      "name_zh": "应用统计",
+      "level": "master",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "master",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "金融",
+      "name_zh": "金融",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "系统工程",
+      "name_zh": "系统工程",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "技术经济及管理",
+      "name_zh": "技术经济及管理",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "master",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "法律（非法学）",
+      "name_zh": "法律（非法学）",
+      "level": "master",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "法律（法学）",
+      "name_zh": "法律（法学）",
+      "level": "master",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "master",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "课程与教学论",
+      "name_zh": "课程与教学论",
+      "level": "master",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "高等教育学",
+      "name_zh": "高等教育学",
+      "level": "master",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "公共管理学",
+      "name_zh": "公共管理学",
+      "level": "master",
+      "unit": "人文与社会科学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "新闻与传播",
+      "name_zh": "新闻与传播",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "艺术学",
+      "name_zh": "艺术学",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "美术与书法",
+      "name_zh": "美术与书法",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "课程与教学论",
+      "name_zh": "课程与教学论",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "英语笔译",
+      "name_zh": "英语笔译",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "日语笔译",
+      "name_zh": "日语笔译",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": "master",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "master",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "master",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "master",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "master",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "master",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "计算机技术",
+      "name_zh": "计算机技术",
+      "level": "master",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "网络与信息安全",
+      "name_zh": "网络与信息安全",
+      "level": "master",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "交通运输工程",
+      "name_zh": "交通运输工程",
+      "level": "master",
+      "unit": "通用航空与飞行学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "master",
+      "unit": "通用航空与飞行学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "master",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": "集成电路学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "集成电路科学与工程",
+      "name_zh": "集成电路科学与工程",
+      "level": "master",
+      "unit": "集成电路学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "人工智能学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "master",
+      "unit": "人工智能学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "能源动力",
+      "name_zh": "能源动力",
+      "level": "master",
+      "unit": "江苏省航空动力系统重点实验室",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": "master",
+      "unit": "国际前沿科学研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": "国际前沿科学研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空工程",
+      "name_zh": "航空工程",
+      "level": "master",
+      "unit": "国际前沿科学研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": "master",
+      "unit": "国际前沿科学研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "图书情报",
+      "name_zh": "图书情报",
+      "level": "master",
+      "unit": "科技信息研究所",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空工程",
+      "name_zh": "航空工程",
+      "level": "master",
+      "unit": "航空航天交叉研究中心",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "master",
+      "unit": "直升机动力学全国重点实验室/直升机研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "航空工程",
+      "name_zh": "航空工程",
+      "level": "master",
+      "unit": "直升机动力学全国重点实验室/直升机研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410574/page.htm",
+      "source_key": "directory-7b125e0fbfe2"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": "phd",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "phd",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "phd",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "phd",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "phd",
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "phd",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "phd",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "phd",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "phd",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "能源动力",
+      "name_zh": "能源动力",
+      "level": "phd",
+      "unit": "能源与动力学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "phd",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "生物医学信息与仪器",
+      "name_zh": "生物医学信息与仪器",
+      "level": "phd",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": "phd",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "phd",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "能源动力",
+      "name_zh": "能源动力",
+      "level": "phd",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "phd",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "集成电路设计",
+      "name_zh": "集成电路设计",
+      "level": "phd",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "phd",
+      "unit": "电子信息工程学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "phd",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "航天仿生科学与技术",
+      "name_zh": "航天仿生科学与技术",
+      "level": "phd",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "微细制造及微机电系统",
+      "name_zh": "微细制造及微机电系统",
+      "level": "phd",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "phd",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "phd",
+      "unit": "机电学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "能源动力",
+      "name_zh": "能源动力",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "材料与化工",
+      "name_zh": "材料与化工",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "核科学与技术",
+      "name_zh": "核科学与技术",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "交通运输工程",
+      "name_zh": "交通运输工程",
+      "level": "phd",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "phd",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "低空技术与工程",
+      "name_zh": "低空技术与工程",
+      "level": "phd",
+      "unit": "民航学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "phd",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "phd",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": "phd",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "phd",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": "phd",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "phd",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "phd",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "phd",
+      "unit": "航天学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "phd",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "phd",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "计算机科学与技术学院/软件学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "phd",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "集成电路科学与工程",
+      "name_zh": "集成电路科学与工程",
+      "level": "phd",
+      "unit": "集成电路学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "集成电路学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": "人工智能学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "phd",
+      "unit": "人工智能学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "智能技术与应用",
+      "name_zh": "智能技术与应用",
+      "level": "phd",
+      "unit": "人工智能学院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "phd",
+      "unit": "直升机动力学全国重点实验室/直升机研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "phd",
+      "unit": "直升机动力学全国重点实验室/直升机研究院",
+      "languages": [],
+      "url": "https://www.graduate.nuaa.edu.cn/2026/0915/c13502a410575/page.htm",
+      "source_key": "directory-2eff65426022"
+    },
+    {
+      "name": "电气",
+      "name_zh": "电气",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    },
+    {
+      "name": "工程",
+      "name_zh": "工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    },
+    {
+      "name": "航空工程",
+      "name_zh": "航空工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    },
+    {
+      "name": "民航",
+      "name_zh": "民航",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    },
+    {
+      "name": "维修",
+      "name_zh": "维修",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "英语"
+      ],
+      "url": "https://cie.nuaa.edu.cn/2022/0104/c16499a278707/page.htm",
+      "source_key": "directory-83cd0c673a3c"
+    }
+  ]
+}

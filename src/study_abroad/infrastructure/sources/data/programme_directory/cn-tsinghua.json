@@ -1,0 +1,2519 @@
+{
+  "schema_version": 1,
+  "key": "cn-tsinghua",
+  "sources": [
+    {
+      "key": "directory-98e2a3bef852",
+      "label": "本科专业-清华大学",
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 157 accepted listings. Original source title: 本科专业-清华大学. Table/section headings: 2026年清华大学本科专业设置; 双学士学位项目; 2026年本科辅修学位专业. Source link labels: 2026年清华大学本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-f79a0c621b84",
+      "label": "Programs in English-Tsinghua University",
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 38 accepted listings. Original source title: Programs in English-Tsinghua University. Table/section headings: Programs in English. Source link labels: Programs in English. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-65a26a19044f",
+      "label": "Joint Programs-Tsinghua University",
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 43 accepted listings. Original source title: Joint Programs-Tsinghua University. Table/section headings: Joint Programs. Source link labels: Joint Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-599d5624a36b",
+      "label": "Overview",
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 37 accepted listings. Original source title: Overview. Table/section headings: Overview. Source link labels: Graduate Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑学院 、 紫荆书院 、 秀钟书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑学院 、 紫荆书院 、 秀钟书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "建筑学院 、 紫荆书院 、 秀钟书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "自强书院 、 未央书院 、 建筑学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木水利学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "水木书院 、 土木水利学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": "水木书院 、 紫荆书院 、 土木水利学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": "bachelor",
+      "unit": "土木水利学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "水利科学与工程",
+      "name_zh": "水利科学与工程",
+      "level": "bachelor",
+      "unit": "土木水利学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "土木、水利与海洋工程",
+      "name_zh": "土木、水利与海洋工程",
+      "level": "bachelor",
+      "unit": "水木书院 、 未央书院 、 行健书院 、 紫荆书院 、 土木水利学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "秀钟书院 、 未央书院 、 探微书院 、 环境学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": "秀钟书院 、 探微书院 、 环境学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": "机械工程学院机械工程系 、 未央书院 、 紫荆书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "为先书院 、 未央书院 、 紫荆书院 、 机械工程学院精密仪器系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "微机电系统工程",
+      "name_zh": "微机电系统工程",
+      "level": "bachelor",
+      "unit": "机械工程学院精密仪器系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "自强书院 、 笃实书院 、 未央书院、 行健书院 、 机械工程学院能源与动力工程系 、 航天航空学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "机械工程学院车辆与运载学院 、 行健书院 、 紫荆书院 、 自强书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": "笃实书院 、 水木书院 、 未央书院 、 机械工程学院工业工程系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "自强书院 、 紫荆书院 、 未央书院 、 电机工程与应用电子技术系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学技术学院电子工程系 、 紫荆书院 、 水木书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息科学技术学院电子工程系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学技术学院电子工程系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": "未央书院 、 信息科学技术学院集成电路学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学技术学院计算机科学与技术系 、 交叉信息研究院 、 经济管理学院（双学位）",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "信息科学技术学院自动化系 、 秀钟书院 、 求真书院（数学与人工智能实验班）",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "笃实书院 、 未央书院 、 水木书院 、 信息科学技术学院软件学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "无穹书院 、 交叉信息研究院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "笃实书院 、 航天航空学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "航空航天工程",
+      "name_zh": "航空航天工程",
+      "level": "bachelor",
+      "unit": "笃实书院 、 行健书院 、 航天航空学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工程物理",
+      "name_zh": "工程物理",
+      "level": "bachelor",
+      "unit": "工程物理系 、 未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": "bachelor",
+      "unit": "工程物理系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": "化学工程系 、 探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学工程与工业生物工程",
+      "name_zh": "化学工程与工业生物工程",
+      "level": "bachelor",
+      "unit": "化学工程系 、 探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "为先书院 、 未央书院 、 材料学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "理学院数学科学系 、 致理书院 、 求真书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "致理书院 、 理学院数学科学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "理学院物理系 、 致理书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学",
+      "name_zh": "数理基础科学",
+      "level": "bachelor",
+      "unit": "理学院物理系 、 致理书院 、 未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "理学院物理系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "理学院化学系 、 致理书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学生物学",
+      "name_zh": "化学生物学",
+      "level": "bachelor",
+      "unit": "理学院化学系 、 致理书院 、 探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "bachelor",
+      "unit": "理学院天文系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学学院 、 致理书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "地球系统科学",
+      "name_zh": "地球系统科学",
+      "level": "bachelor",
+      "unit": "理学院地球系统科学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济与金融",
+      "name_zh": "经济与金融",
+      "level": "bachelor",
+      "unit": "经济管理学院 、 计算机科学与技术系（双学位）",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济管理学院 、 至善学院 、 秀钟书院 、 社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "至善学院 、 社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "至善学院 、 社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "至善学院 、 社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "心理学",
+      "name_zh": "心理学",
+      "level": "bachelor",
+      "unit": "社会科学学院 、 心理与认知科学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "日新书院 、 人文学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "日新书院 、 人文学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "日新书院 、 人文学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "科学史",
+      "name_zh": "科学史",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "日新书院 、 外国语言文学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "日新书院 、 外国语言文学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": "日新书院 、 马克思主义学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": "bachelor",
+      "unit": "经济管理学院（双学位） 、 体育部",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "艺术史论",
+      "name_zh": "艺术史论",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "雕塑",
+      "name_zh": "雕塑",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "摄影",
+      "name_zh": "摄影",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "中国画",
+      "name_zh": "中国画",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "服装与服饰设计",
+      "name_zh": "服装与服饰设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "公共艺术",
+      "name_zh": "公共艺术",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工艺美术",
+      "name_zh": "工艺美术",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "艺术与科技",
+      "name_zh": "艺术与科技",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "陶瓷艺术设计",
+      "name_zh": "陶瓷艺术设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "统计与数据科学系 、 至善书院 、 秀钟书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": "bachelor",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": "医学院药学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": "探微书院 、 为先书院 、 医学院生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "医学院 、北京协和医学院－清华大学医学部",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "政治学、经济学与哲学",
+      "name_zh": "政治学、经济学与哲学",
+      "level": "bachelor",
+      "unit": "新雅书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "智能工程与创意设计",
+      "name_zh": "智能工程与创意设计",
+      "level": "bachelor",
+      "unit": "新雅书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理论与应用力学",
+      "name_zh": "理论与应用力学",
+      "level": "bachelor",
+      "unit": "行健书院 、 航天航空学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "交叉工程",
+      "name_zh": "交叉工程",
+      "level": "bachelor",
+      "unit": "为先书院 、 秀钟书院 、 笃实书院 、 未央书院 、 探微书院 、 行健书院 、 紫荆书院 、 自强书院 、 水木书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "心理、脑与认知科学",
+      "name_zh": "心理、脑与认知科学",
+      "level": "bachelor",
+      "unit": "新雅书院 、 心理与认知科学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "计算机与金融",
+      "name_zh": "计算机与金融",
+      "level": "bachelor",
+      "unit": "计算机科学与技术系 ， 经济管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+建筑环境与能源应用工程",
+      "name_zh": "数理基础科学+建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+土木水利与海洋工程",
+      "name_zh": "数理基础科学+土木水利与海洋工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+环境工程",
+      "name_zh": "数理基础科学+环境工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+机械工程",
+      "name_zh": "数理基础科学+机械工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+测控技术与仪器",
+      "name_zh": "数理基础科学+测控技术与仪器",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+能源与动力工程",
+      "name_zh": "数理基础科学+能源与动力工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+工业工程",
+      "name_zh": "数理基础科学+工业工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+电气工程及其自动化",
+      "name_zh": "数理基础科学+电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+微电子科学与工程",
+      "name_zh": "数理基础科学+微电子科学与工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+工程物理",
+      "name_zh": "数理基础科学+工程物理",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+材料科学与工程",
+      "name_zh": "数理基础科学+材料科学与工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+软件工程",
+      "name_zh": "数理基础科学+软件工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数理基础科学+交叉工程",
+      "name_zh": "数理基础科学+交叉工程",
+      "level": "bachelor",
+      "unit": "未央书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学生物学+环境工程",
+      "name_zh": "化学生物学+环境工程",
+      "level": "bachelor",
+      "unit": "探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学生物学+给排水科学与工程",
+      "name_zh": "化学生物学+给排水科学与工程",
+      "level": "bachelor",
+      "unit": "探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学生物学+化学工程与工业生物工程",
+      "name_zh": "化学生物学+化学工程与工业生物工程",
+      "level": "bachelor",
+      "unit": "探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学生物学+高分子材料与工程",
+      "name_zh": "化学生物学+高分子材料与工程",
+      "level": "bachelor",
+      "unit": "探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学生物学+生医工程",
+      "name_zh": "化学生物学+生医工程",
+      "level": "bachelor",
+      "unit": "探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学生物学+交叉工程",
+      "name_zh": "化学生物学+交叉工程",
+      "level": "bachelor",
+      "unit": "探微书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理论与应用力学+土木水利与海洋工程",
+      "name_zh": "理论与应用力学+土木水利与海洋工程",
+      "level": "bachelor",
+      "unit": "行健书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理论与应用力学+车辆工程",
+      "name_zh": "理论与应用力学+车辆工程",
+      "level": "bachelor",
+      "unit": "行健书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理论与应用力学+航空航天工程",
+      "name_zh": "理论与应用力学+航空航天工程",
+      "level": "bachelor",
+      "unit": "行健书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理论与应用力学+能源与动力工程",
+      "name_zh": "理论与应用力学+能源与动力工程",
+      "level": "bachelor",
+      "unit": "行健书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理论与应用力学+交叉工程",
+      "name_zh": "理论与应用力学+交叉工程",
+      "level": "bachelor",
+      "unit": "行健书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "历史学+英语",
+      "name_zh": "历史学+英语",
+      "level": "bachelor",
+      "unit": "日新书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "哲学+英语",
+      "name_zh": "哲学+英语",
+      "level": "bachelor",
+      "unit": "日新书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "体育教育+工商管理",
+      "name_zh": "体育教育+工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "土木、水利与海洋工程",
+      "name_zh": "土木、水利与海洋工程",
+      "level": "bachelor",
+      "unit": "土木水利学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": "机械工程系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "精密仪器系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "能源与动力工程系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "车辆与运载学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": "工业工程系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "自动化系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": "集成电路学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "航空航天工程",
+      "name_zh": "航空航天工程",
+      "level": "bachelor",
+      "unit": "航天航空学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学科学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "地球系统科学",
+      "name_zh": "地球系统科学",
+      "level": "bachelor",
+      "unit": "地球系统科学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济与金融",
+      "name_zh": "经济与金融",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语言文学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "社会科学学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "统计与数据科学系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "bachelor",
+      "unit": "天文系",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": "生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "心理、脑与认知科学",
+      "name_zh": "心理、脑与认知科学",
+      "level": "bachelor",
+      "unit": "新雅书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "无穹书院",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "Global MBA Program",
+      "name_en": "Global MBA Program",
+      "level": null,
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://gmba.sem.tsinghua.edu.cn/",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master's Program in Chinese Law",
+      "name_en": "Master's Program in Chinese Law",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master Program in Vehicle and Mobility",
+      "name_en": "Master Program in Vehicle and Mobility",
+      "level": "master",
+      "unit": "School of Vehicle and Mobility",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master of Public Administration in International Development",
+      "name_en": "Master of Public Administration in International Development",
+      "level": "master",
+      "unit": "School of Public Policy and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Global Business Journalism",
+      "name_en": "Master’s Program in Global Business Journalism",
+      "level": "master",
+      "unit": "School of Journalism and Communication",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "International Master of Public Administration",
+      "name_en": "International Master of Public Administration",
+      "level": "master",
+      "unit": "School of Public Policy and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Architecture",
+      "name_en": "Master’s Program in Architecture",
+      "level": "master",
+      "unit": "School of Architecture",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master's Program in Global Manufacturing and Analytics",
+      "name_en": "Master's Program in Global Manufacturing and Analytics",
+      "level": "master",
+      "unit": "Department of Industrial Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Environmental Engineering and Management",
+      "name_en": "Master’s Program in Environmental Engineering and Management",
+      "level": "master",
+      "unit": "School of Environment",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Advanced Computing",
+      "name_en": "Master’s Program in Advanced Computing",
+      "level": "master",
+      "unit": "Department of Computer Science and Technology",
+      "languages": [],
+      "url": "https://ac.cs.tsinghua.edu.cn/",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Chinese Politics, Foreign Policy and International Relations",
+      "name_en": "Master’s Program in Chinese Politics, Foreign Policy and International Relations",
+      "level": "master",
+      "unit": "School of Social Sciences",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in International Construction and Project Management",
+      "name_en": "Master’s Program in International Construction and Project Management",
+      "level": "master",
+      "unit": "Department of Civil Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "International Master of Public Health Program",
+      "name_en": "International Master of Public Health Program",
+      "level": "master",
+      "unit": "Vanke School of Public Health",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Environmental Science and New Energy Technology",
+      "name_en": "Doctoral Program in Environmental Science and New Energy Technology",
+      "level": "phd",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Data Science and Information Technology",
+      "name_en": "Doctoral Program in Data Science and Information Technology",
+      "level": "phd",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Precision Medicine and Healthcare",
+      "name_en": "Doctoral Program in Precision Medicine and Healthcare",
+      "level": "phd",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Schwarzman Scholars Program",
+      "name_en": "Schwarzman Scholars Program",
+      "level": null,
+      "unit": "Schwarzman College",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Environmental Science and Technology",
+      "name_en": "Doctoral Program in Environmental Science and Technology",
+      "level": "phd",
+      "unit": "School of Environment",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "International Master Program in Nuclear Engineering and Management",
+      "name_en": "International Master Program in Nuclear Engineering and Management",
+      "level": "master",
+      "unit": "Department of Engineering Physics",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "International Master of Engineering Management Program",
+      "name_en": "International Master of Engineering Management Program",
+      "level": "master",
+      "unit": "MEM Education Center",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Computer Science and Technology",
+      "name_en": "Doctoral Program in Computer Science and Technology",
+      "level": "phd",
+      "unit": "Department of Computer Science and Technology",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Mathematics",
+      "name_en": "Doctoral Program in Mathematics",
+      "level": "phd",
+      "unit": "Qiuzhen College",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Materials Science and Engineering",
+      "name_en": "Master’s Program in Materials Science and Engineering",
+      "level": "master",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "International Master of Applied Psychology",
+      "name_en": "International Master of Applied Psychology",
+      "level": "master",
+      "unit": "Department of Psychological and Cognitive Sciences",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "International Master's Program in Green Environmental Infrastructure",
+      "name_en": "International Master's Program in Green Environmental Infrastructure",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master's Program in Environmental Science and New Energy Technology",
+      "name_en": "Master's Program in Environmental Science and New Energy Technology",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master's Program in Bioengineering and Translational Medicine",
+      "name_en": "Master's Program in Bioengineering and Translational Medicine",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master of International Affairs in Global Governance",
+      "name_en": "Master of International Affairs in Global Governance",
+      "level": "master",
+      "unit": "School of Social Sciences",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master's Program in General Medicine",
+      "name_en": "Master's Program in General Medicine",
+      "level": "master",
+      "unit": "School of Medicine",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master's Program in Smart Logistics",
+      "name_en": "Master's Program in Smart Logistics",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master of Urban Systems in Human Habitats",
+      "name_en": "Master of Urban Systems in Human Habitats",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Data Science and Information Technology",
+      "name_en": "Master’s Program in Data Science and Information Technology",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctor's Program in Materials Science and Engineering",
+      "name_en": "Doctor's Program in Materials Science and Engineering",
+      "level": "phd",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master of Global Industrial Innovation Program",
+      "name_en": "Master of Global Industrial Innovation Program",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Communication and Global Development",
+      "name_en": "Doctoral Program in Communication and Global Development",
+      "level": "phd",
+      "unit": "School of Journalism and Communication",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master’s Program in Future Science & Technology and Industry",
+      "name_en": "Master’s Program in Future Science & Technology and Industry",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Doctoral Program in Global Health",
+      "name_en": "Doctoral Program in Global Health",
+      "level": "phd",
+      "unit": "Vanke School of Public Health",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Master of Engineering in Electronic Information",
+      "name_en": "Master of Engineering in Electronic Information",
+      "level": "master",
+      "unit": "Department of Electronic Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+      "source_key": "directory-f79a0c621b84"
+    },
+    {
+      "name": "Tsinghua University-RWTH Aachen University Joint Master’s Program",
+      "name_en": "Tsinghua University-RWTH Aachen University Joint Master’s Program",
+      "level": "master",
+      "unit": "School of Mechanical Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University- Institute of Science Tokyo Joint Graduate Program",
+      "name_en": "Tsinghua University- Institute of Science Tokyo Joint Graduate Program",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-HEC Paris Joint MBA Program",
+      "name_en": "Tsinghua University-HEC Paris Joint MBA Program",
+      "level": null,
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University -European Institute of Business Administration Joint EMBA Program",
+      "name_en": "Tsinghua University -European Institute of Business Administration Joint EMBA Program",
+      "level": null,
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University MBA-Massachusetts Institute of Technology Master of Management Dual Degree Program",
+      "name_en": "Tsinghua University MBA-Massachusetts Institute of Technology Master of Management Dual Degree Program",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Chiba University Joint Master’s Program",
+      "name_en": "Tsinghua University-Chiba University Joint Master’s Program",
+      "level": "master",
+      "unit": "School of Architecture",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Tsing Hua University Joint Master’s Program",
+      "name_en": "Tsinghua University-Tsing Hua University Joint Master’s Program",
+      "level": "master",
+      "unit": "Department of Industrial Engineering School of Aerospace Engineering etc.",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Politecnico di Milano Joint Master’s Program",
+      "name_en": "Tsinghua University-Politecnico di Milano Joint Master’s Program",
+      "level": "master",
+      "unit": "Academy of Arts and Design",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University- University of California at Berkeley Joint Master’s Program in Financial Engineering",
+      "name_en": "Tsinghua University- University of California at Berkeley Joint Master’s Program in Financial Engineering",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-HEC Paris Joint Master’s Program in Management",
+      "name_en": "Tsinghua University-HEC Paris Joint Master’s Program in Management",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-HEC Paris Joint Master’s Program in International Finance",
+      "name_en": "Tsinghua University-HEC Paris Joint Master’s Program in International Finance",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Technical University of Berlin Joint Master’s Program",
+      "name_en": "Tsinghua University-Technical University of Berlin Joint Master’s Program",
+      "level": "master",
+      "unit": "Department of Mechanical Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-KTH Royal Institute of Technology Joint Master’s Program",
+      "name_en": "Tsinghua University-KTH Royal Institute of Technology Joint Master’s Program",
+      "level": "master",
+      "unit": "Institute of Nuclear and New Energy Technology Department of Engineering Physics",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University - Johns Hopkins University Dual Master Degree Program (in Global Politics and Economics)",
+      "name_en": "Tsinghua University - Johns Hopkins University Dual Master Degree Program (in Global Politics and Economics)",
+      "level": "master",
+      "unit": "School of Social Sciences",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Technical University of Berlin Joint Master’s Program in Architecture",
+      "name_en": "Tsinghua University-Technical University of Berlin Joint Master’s Program in Architecture",
+      "level": "master",
+      "unit": "School of Architecture",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Politecnico Di Torino Joint Master’s Program",
+      "name_en": "Tsinghua University-Politecnico Di Torino Joint Master’s Program",
+      "level": "master",
+      "unit": "School of Architecture",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Cornell University Joint MBA Program",
+      "name_en": "Tsinghua University-Cornell University Joint MBA Program",
+      "level": null,
+      "unit": "PBC School of Finance",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Columbia University Joint Master’s Program",
+      "name_en": "Tsinghua University-Columbia University Joint Master’s Program",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Yale University Joint Master’s Program",
+      "name_en": "Tsinghua University-Yale University Joint Master’s Program",
+      "level": "master",
+      "unit": "School of Environment",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-École Nationale Supérieure de Techniques Avancées Joint Master’s Program",
+      "name_en": "Tsinghua University-École Nationale Supérieure de Techniques Avancées Joint Master’s Program",
+      "level": "master",
+      "unit": "School of Vehicle and Mobility",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Center for Research and Interdisciplinarity Joint Master’s Program",
+      "name_en": "Tsinghua University-Center for Research and Interdisciplinarity Joint Master’s Program",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-University of Washington Joint Master’s Program in Connected Devices",
+      "name_en": "Tsinghua University-University of Washington Joint Master’s Program in Connected Devices",
+      "level": "master",
+      "unit": "Global Innovation Exchange Institute Academy of Arts and Design School of Architecture",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Politecnico di Milano Joint Degree Program",
+      "name_en": "Tsinghua University-Politecnico di Milano Joint Degree Program",
+      "level": null,
+      "unit": "Department of Industrial Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Ecole des Ponts Paris Tech Joint Master’s Program",
+      "name_en": "Tsinghua University-Ecole des Ponts Paris Tech Joint Master’s Program",
+      "level": "master",
+      "unit": "School of Environment",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Politecnico di Torino Jointly-awarded PhD Program",
+      "name_en": "Tsinghua University-Politecnico di Torino Jointly-awarded PhD Program",
+      "level": "phd",
+      "unit": "School of Architecture",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Johns Hopkins University Dual Master Program",
+      "name_en": "Tsinghua University-Johns Hopkins University Dual Master Program",
+      "level": "master",
+      "unit": "Department of Electronic Engineering School of Biomedical Engineering",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-City University of Hong Kong MPA-EMBA Dual Degree Program",
+      "name_en": "Tsinghua-City University of Hong Kong MPA-EMBA Dual Degree Program",
+      "level": null,
+      "unit": "School of Public Policy and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-UNIGE Dual Master of Public Policy for Sustainable Development Goals",
+      "name_en": "Tsinghua-UNIGE Dual Master of Public Policy for Sustainable Development Goals",
+      "level": "master",
+      "unit": "School of Public Policy and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-Kyoto University Double Master Program",
+      "name_en": "Tsinghua-Kyoto University Double Master Program",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-University of Manchester Jointly Awarded PhD Dual Degree Program",
+      "name_en": "Tsinghua-University of Manchester Jointly Awarded PhD Dual Degree Program",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-Universita degli Studi di Padova Double Master’s Degree Program",
+      "name_en": "Tsinghua-Universita degli Studi di Padova Double Master’s Degree Program",
+      "level": "master",
+      "unit": "School of Environment",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-Waseda University Dual Master’s Program",
+      "name_en": "Tsinghua-Waseda University Dual Master’s Program",
+      "level": "master",
+      "unit": "School of Social Sciences Department of Psychological and Cognitive Sciences",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-Politecnico di Milano Double Degree Program of Master in Architecture",
+      "name_en": "Tsinghua-Politecnico di Milano Double Degree Program of Master in Architecture",
+      "level": "master",
+      "unit": "School of Architecture",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-USC Communication Data Science Dual Degree Program",
+      "name_en": "Tsinghua-USC Communication Data Science Dual Degree Program",
+      "level": null,
+      "unit": "School of Journalism and Communication",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua Master of Finance & London Business School Masters in Financial Analysis Dual Masters Degree Program",
+      "name_en": "Tsinghua Master of Finance & London Business School Masters in Financial Analysis Dual Masters Degree Program",
+      "level": "master",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Yale University MA-MPH Double Degree Program in Health Care Management",
+      "name_en": "Tsinghua University-Yale University MA-MPH Double Degree Program in Health Care Management",
+      "level": null,
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Leibniz University Hannover Dual Master's Degree Program in Resources and Environment",
+      "name_en": "Tsinghua University-Leibniz University Hannover Dual Master's Degree Program in Resources and Environment",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Kanazawa University Double Master's Degree Program in Resources and Environment",
+      "name_en": "Tsinghua University-Kanazawa University Double Master's Degree Program in Resources and Environment",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-London School of Economics and Political Science Dual Master's Program in Health Policy",
+      "name_en": "Tsinghua University-London School of Economics and Political Science Dual Master's Program in Health Policy",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Universiti Malaya Dual Degree Master’s Program in Environmental Engineering",
+      "name_en": "Tsinghua University-Universiti Malaya Dual Degree Master’s Program in Environmental Engineering",
+      "level": "master",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua-NTU Global Science Communication Dual Degree Master's Program",
+      "name_en": "Tsinghua-NTU Global Science Communication Dual Degree Master's Program",
+      "level": "master",
+      "unit": "School of Journalism and Communication",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University-Yonsei University Double MBA Program",
+      "name_en": "Tsinghua University-Yonsei University Double MBA Program",
+      "level": null,
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Tsinghua University- Khalifa University Jointly-awarded PhD Program",
+      "name_en": "Tsinghua University- Khalifa University Jointly-awarded PhD Program",
+      "level": "phd",
+      "unit": "Shenzhen International Graduate School",
+      "languages": [],
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Joint_Programs.htm",
+      "source_key": "directory-65a26a19044f"
+    },
+    {
+      "name": "Applied Economics",
+      "name_en": "Applied Economics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Biology",
+      "name_en": "Biology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Instrument Science and Technology",
+      "name_en": "Instrument Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Electrical Engineering",
+      "name_en": "Electrical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Electronic Science and Technology",
+      "name_en": "Electronic Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Information and Communication Engineering",
+      "name_en": "Information and Communication Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Control Science and Engineering",
+      "name_en": "Control Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Data Science and Information Technology",
+      "name_en": "Data Science and Information Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Architecture",
+      "name_en": "Architecture",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Civil Engineering",
+      "name_en": "Civil Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Hydraulic Engineering",
+      "name_en": "Hydraulic Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Chemical Engineering and Technology",
+      "name_en": "Chemical Engineering and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Environmental Science and Engineering",
+      "name_en": "Environmental Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Environment Science and New Energy Technology",
+      "name_en": "Environment Science and New Energy Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "name_en": "Biomedical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Precision Medicine and Healthcare",
+      "name_en": "Precision Medicine and Healthcare",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Management Science and Engineering",
+      "name_en": "Management Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Master of Finance",
+      "name_en": "Master of Finance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Urban and Rural Planning",
+      "name_en": "Urban and Rural Planning",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Electronic and Information Engineering",
+      "name_en": "Electronic and Information Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Computer Technology",
+      "name_en": "Computer Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Big Data Technology and Engineering",
+      "name_en": "Big Data Technology and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Materials and Chemical Engineering",
+      "name_en": "Materials and Chemical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Resources and Environmental Engineering",
+      "name_en": "Resources and Environmental Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Civil and Hydraulic Engineering",
+      "name_en": "Civil and Hydraulic Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Biological and Pharmaceutical Engineering",
+      "name_en": "Biological and Pharmaceutical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Public Administration",
+      "name_en": "Public Administration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Logistics Engineering and Management",
+      "name_en": "Logistics Engineering and Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Design",
+      "name_en": "Design",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Healthcare Administration",
+      "name_en": "Healthcare Administration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Master of Business Administration",
+      "name_en": "Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    },
+    {
+      "name": "Master of Accounting",
+      "name_en": "Master of Accounting",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.sigs.tsinghua.edu.cn/en/7404/list.psp",
+      "source_key": "directory-599d5624a36b"
+    }
+  ]
+}

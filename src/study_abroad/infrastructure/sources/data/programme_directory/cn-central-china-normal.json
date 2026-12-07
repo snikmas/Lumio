@@ -1,0 +1,1127 @@
+{
+  "schema_version": 1,
+  "key": "cn-central-china-normal",
+  "sources": [
+    {
+      "key": "gap-c7887d8fddda8027878f542d",
+      "label": "华中师范大学本科招生网—专业巡礼",
+      "url": "https://zs.ccnu.edu.cn/zyxl11.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Agent-reviewed actual programme-card lists grouped by23academic units, excluding repeated faculty/navigation links. Major-group members are separated using balanced source parentheses; named experimental/public-funded-teacher tracks retain their qualifiers. Two malformed source brackets are resolved using their visible named items. General undergraduate admissions material, not international eligibility evidence; no intake cycle is stated.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "教育技术学（公费师范）",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "教育技术学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "科学教育（公费师范）",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "科学教育（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "教育技术学（未来卓越教师实验班、非公费师范）",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "教育技术学（未来卓越教师实验班、非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "教育技术学（智能教育实验班）",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "教育技术学（智能教育实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "人工智能（数智实验班）",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "人工智能（数智实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "人工智能",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "人工智能",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数据科学与大数据技术",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "数字媒体技术",
+      "level": "bachelor",
+      "unit": "人工智能教育学部",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1078/5867.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数字媒体技术",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "特殊教育（公费师范）",
+      "level": "bachelor",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1084/5884.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "特殊教育（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "学前教育（公费师范）",
+      "level": "bachelor",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1084/5884.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "学前教育（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "教育学（创新实验班）",
+      "level": "bachelor",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1084/5884.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "教育学（创新实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "教育学",
+      "level": "bachelor",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1084/5884.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "教育学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "融合教育（非公费师范）",
+      "level": "bachelor",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1084/5884.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "融合教育（非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "特殊教育（非公费师范）",
+      "level": "bachelor",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1084/5884.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "特殊教育（非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "心理学（公费师范）",
+      "level": "bachelor",
+      "unit": "心理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1096/5882.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "心理学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "心理学（双学士学位项目）",
+      "level": "bachelor",
+      "unit": "心理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1096/5882.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "心理学（双学士学位项目）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "心理学",
+      "level": "bachelor",
+      "unit": "心理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1096/5882.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "心理学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "应用心理学",
+      "level": "bachelor",
+      "unit": "心理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1096/5882.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "应用心理学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "汉语言文学（公费师范）",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1094/5875.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "汉语言文学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "汉语言文学（优师计划）",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1094/5875.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "汉语言文学（优师计划）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels 优师计划."
+    },
+    {
+      "name": "汉语言文学（国家拔尖学生培养基地班）",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1094/5875.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "汉语言文学（国家拔尖学生培养基地班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "汉语言文学（未来卓越教师实验班、非公费师范）",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1094/5875.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "汉语言文学（未来卓越教师实验班、非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "汉语言（语言信息处理）",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1094/5875.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "汉语言（语言信息处理）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "汉语言文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1094/5875.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "汉语言文学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "新闻学（国际新闻传播实验班）",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1097/7570.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "新闻学（国际新闻传播实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1097/7570.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "新闻学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "网络与新媒体",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1097/7570.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "网络与新媒体",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": "新闻传播学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1097/7570.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "播音与主持艺术",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "历史学（公费师范）",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1086/7562.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "历史学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "历史学（优师计划）",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1086/7562.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "历史学（优师计划）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels 优师计划."
+    },
+    {
+      "name": "历史学（“开沅”国家拔尖学生培养基地班）",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1086/7562.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "历史学（“开沅”国家拔尖学生培养基地班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "历史学（未来卓越教师实验班、非公费师范）",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1086/7562.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "历史学（未来卓越教师实验班、非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "历史学（区域国别实验班）",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1086/7562.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "历史学（区域国别实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "历史学（考古与文遗）",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1086/7562.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "历史学（考古与文遗）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "思想政治教育（公费师范）",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1087/7482.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "思想政治教育（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "思想政治教育（智能思政）",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1087/7482.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "思想政治教育（智能思政）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "马克思主义理论",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1087/7482.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "马克思主义理论",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "经济学（经济学、数学双学士学位项目）",
+      "level": "bachelor",
+      "unit": "经济与工商管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1085/5881.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "经济学（经济学、数学双学士学位项目）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "经济学",
+      "level": "bachelor",
+      "unit": "经济与工商管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1085/5881.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "经济学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "财务会计教育（智能会计与数据分析）",
+      "level": "bachelor",
+      "unit": "经济与工商管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1085/5881.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "财务会计教育（智能会计与数据分析）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "人力资源管理",
+      "level": "bachelor",
+      "unit": "经济与工商管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1085/5881.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "人力资源管理",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "金融工程（数智金融实验班）",
+      "level": "bachelor",
+      "unit": "经济与工商管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1085/5881.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "金融工程（数智金融实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "数字经济",
+      "level": "bachelor",
+      "unit": "经济与工商管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1085/5881.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数字经济",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "行政管理（国家治理实验班）",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1081/8328.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "行政管理（国家治理实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "土地资源管理（数智国土治理实验班）",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1081/8328.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "土地资源管理（数智国土治理实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1081/8328.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "行政管理",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "体育教育（公费师范）",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1092/12063.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "体育教育（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "体育教育（非公费师范）",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1092/12063.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "体育教育（非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "运动训练",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1092/12063.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "运动训练",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "信息资源管理（含“数据基座”基地班）",
+      "level": "bachelor",
+      "unit": "信息管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1098/12043.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "信息资源管理（含“数据基座”基地班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "电子商务",
+      "level": "bachelor",
+      "unit": "信息管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1098/12043.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "电子商务",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": "信息管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1098/12043.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "大数据管理与应用",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "信息管理学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1098/12043.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "信息管理与信息系统",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "法学（涉外法治人才实验班）",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1080/12033.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "法学（涉外法治人才实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "法学-经济学交叉班",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1080/12033.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "法学-经济学交叉班",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1080/12033.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "法学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "社会学（计算社会科学实验班）",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1089/5872.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "社会学（计算社会科学实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "社会学",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1089/5872.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "社会学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "社会工作",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1089/5872.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "社会工作",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "英语（公费师范）",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1093/5877.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "英语（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "英语（优师计划）",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1093/5877.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "英语（优师计划）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels 优师计划."
+    },
+    {
+      "name": "英语（翻译与国际传播实验班、语言与大数据实验班）",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1093/5877.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "英语（翻译与国际传播实验班、语言与大数据实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1093/5877.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "日语",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "法语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1093/5877.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "法语",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1093/5877.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "俄语",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "西班牙语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1093/5877.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "西班牙语",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "音乐学（公费师范）",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1099/5878.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "音乐学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "音乐学（非公费师范）",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1099/5878.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "音乐学（非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "舞蹈学（公费师范）",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1099/5878.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "舞蹈学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "舞蹈学",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1099/5878.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "舞蹈学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "美术学（公费师范）",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1088/5871.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "美术学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "绘画",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1088/5871.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "绘画",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1088/5871.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "视觉传达设计",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "数学与应用数学（公费师范）",
+      "level": "bachelor",
+      "unit": "数学与统计学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1091/5888.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数学与应用数学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "数学与应用数学（优师计划）",
+      "level": "bachelor",
+      "unit": "数学与统计学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1091/5888.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数学与应用数学（优师计划）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels 优师计划."
+    },
+    {
+      "name": "数学与应用数学（英才班）",
+      "level": "bachelor",
+      "unit": "数学与统计学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1091/5888.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数学与应用数学（英才班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "数学与应用数学（未来卓越教师实验班、非公费师范）",
+      "level": "bachelor",
+      "unit": "数学与统计学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1091/5888.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数学与应用数学（未来卓越教师实验班、非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "数据计算及其应用",
+      "level": "bachelor",
+      "unit": "数学与统计学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1091/5888.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数据计算及其应用",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "数学与应用数学（非公费师范）",
+      "level": "bachelor",
+      "unit": "数学与统计学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1091/5888.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "数学与应用数学（非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "统计学",
+      "level": "bachelor",
+      "unit": "数学与统计学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1091/5888.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "统计学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "物理学（公费师范）",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "物理学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "物理学（优师计划）",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "物理学（优师计划）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels 优师计划."
+    },
+    {
+      "name": "物理学（国家拔尖学生培养基地班）",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "物理学（国家拔尖学生培养基地班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "物理学（含未来卓越教师实验班、非公费师范）",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "物理学（含未来卓越教师实验班、非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "智能装备与系统",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "智能装备与系统",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "集成电路设计与集成系统",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "电子信息科学与技术",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "通信工程",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1095/5874.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "通信工程",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "化学（公费师范）",
+      "level": "bachelor",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1082/5886.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "化学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "化学（英才班）",
+      "level": "bachelor",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1082/5886.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "化学（英才班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "化学（未来卓越教师实验班、非公费师范）",
+      "level": "bachelor",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1082/5886.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "化学（未来卓越教师实验班、非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "化学（智能化学）",
+      "level": "bachelor",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1082/5886.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "化学（智能化学）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "生物科学（公费师范）",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1090/5889.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "生物科学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "生物科学（英才班）",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1090/5889.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "生物科学（英才班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "生物科学（未来卓越教师实验班、非公费师范）",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1090/5889.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "生物科学（未来卓越教师实验班、非公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "化学-生物学交叉班",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1090/5889.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "化学-生物学交叉班",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1090/5889.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "生物科学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1090/5889.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "生物技术",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "计算机科学与技术（智能基座基地班）",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1083/6435.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "计算机科学与技术（智能基座基地班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1083/6435.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "计算机科学与技术",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "软件工程",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1083/6435.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "软件工程",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "信息安全",
+      "level": "bachelor",
+      "unit": "计算机学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1083/6435.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "信息安全",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "地理科学（公费师范）",
+      "level": "bachelor",
+      "unit": "城市与环境科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1079/5883.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "地理科学（公费师范）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established. Source explicitly labels a public-funded teacher-training route."
+    },
+    {
+      "name": "地理科学（英才班）",
+      "level": "bachelor",
+      "unit": "城市与环境科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1079/5883.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "地理科学（英才班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "地理科学",
+      "level": "bachelor",
+      "unit": "城市与环境科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1079/5883.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "地理科学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "地理信息科学",
+      "level": "bachelor",
+      "unit": "城市与环境科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1079/5883.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "地理信息科学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "遥感科学与技术",
+      "level": "bachelor",
+      "unit": "城市与环境科学学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1079/5883.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "遥感科学与技术",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "政治学与行政学（计算政治实验班）",
+      "level": "bachelor",
+      "unit": "政治与国际关系学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1100/5880.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "政治学与行政学（计算政治实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "国际政治（国际组织和全球治理实验班）",
+      "level": "bachelor",
+      "unit": "政治与国际关系学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1100/5880.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "国际政治（国际组织和全球治理实验班）",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "政治与国际关系学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1100/5880.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "政治学与行政学",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    },
+    {
+      "name": "国际政治",
+      "level": "bachelor",
+      "unit": "政治与国际关系学院",
+      "languages": [],
+      "url": "https://zs.ccnu.edu.cn/info/1100/5880.htm",
+      "source_key": "gap-c7887d8fddda8027878f542d",
+      "name_zh": "国际政治",
+      "admissions_note": "General undergraduate programme-card listing; intake year and international eligibility not established."
+    }
+  ]
+}

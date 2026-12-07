@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "key": "cn-tongji",
+  "sources": [
+    {
+      "key": "international-undergraduate-chinese-2027",
+      "label": "同济大学2027年国际学生本科中文授课招生专业一览",
+      "url": "https://study.tongji.edu.cn/__local/8/63/96/DD4E379BCCBE2D82590B5E5E34B_B21F934E_3187E7.png",
+      "checked_on": "2026-12-05",
+      "coverage": "complete",
+      "audience": "international",
+      "scope": "All 69 named majors and 27 represented schools in this exact 2027 Chinese-taught international undergraduate image, including unit-specific and row-specific colour-vision/CSCA restrictions. Three five-year degrees and 66 four-year degrees are distinguished in admissions_note. This completes this image only, not all Tongji programmes, levels, campuses or eligibility checks; the official admissions brochure remains controlling."
+    },
+    {
+      "key": "blocked-2027-master",
+      "label": "2027 international master programme catalogue (CAPTCHA blocked)",
+      "url": "https://study.tongji.edu.cn/system/_content/download.jsp?owner=2082465424&urltype=news.DownloadAttachUrl&wbfileid=18668214",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "audience": "international",
+      "scope": "2027 international master catalogue attachment returns a CAPTCHA download form; no workbook rows collected, no bypass attempted."
+    },
+    {
+      "key": "blocked-2027-phd",
+      "label": "2027 international phd programme catalogue (CAPTCHA blocked)",
+      "url": "https://study.tongji.edu.cn/system/_content/download.jsp?owner=2082465424&urltype=news.DownloadAttachUrl&wbfileid=18668216",
+      "checked_on": "2026-12-05",
+      "coverage": "linked",
+      "audience": "international",
+      "scope": "2027 international doctoral catalogue attachment returns a CAPTCHA download form; no workbook rows collected, no bypass attempted."
+    }
+  ],
+  "programmes": [
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": "测绘与地理信息学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": "电子与信息工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：单色不能识别者不录取。"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "电子与信息工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：单色不能识别者不录取。"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "电子与信息工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：单色不能识别者不录取。"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "电子与信息工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：单色不能识别者不录取。"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "电子与信息工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：单色不能识别者不录取。"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": "体育部（国际足球学院）",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "海洋科学与技术",
+      "name_zh": "海洋科学与技术",
+      "level": "bachelor",
+      "unit": "海洋与地球科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "level": "bachelor",
+      "unit": "海洋与地球科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "航空航天与力学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "飞行器制造工程",
+      "name_zh": "飞行器制造工程",
+      "level": "bachelor",
+      "unit": "航空航天与力学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "化学科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": "环境科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "环境科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "环境科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机械工程与机器人学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理、化学。"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": "机械工程与机器人学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理、化学。"
+    },
+    {
+      "name": "未来机器人",
+      "name_zh": "未来机器人",
+      "level": "bachelor",
+      "unit": "机械工程与机器人学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理、化学。"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制5年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "历史建筑保护工程",
+      "name_zh": "历史建筑保护工程",
+      "level": "bachelor",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "城市设计",
+      "name_zh": "城市设计",
+      "level": "bachelor",
+      "unit": "建筑与城市规划学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": "口腔医学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制5年；CSCA科目：理科中文、数学、化学。"
+    },
+    {
+      "name": "车辆工程（汽车）",
+      "name_zh": "车辆工程（汽车）",
+      "level": "bachelor",
+      "unit": "汽车与能源学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理、化学。"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "汽车与能源学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理、化学。"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "文化产业管理",
+      "name_zh": "文化产业管理",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "设计创意学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": "bachelor",
+      "unit": "设计创意学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": "生命科学与技术学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "物理科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": "物理科学与工程学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、物理。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制5年；CSCA科目：理科中文、数学、化学。"
+    },
+    {
+      "name": "康复物理治疗",
+      "name_zh": "康复物理治疗",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：理科中文、数学、化学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "传播学",
+      "name_zh": "传播学",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "表演",
+      "name_zh": "表演",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "广播电视编导",
+      "name_zh": "广播电视编导",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": "艺术与传媒学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。 2027源图标记的限制：色盲、色弱者不录取。"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "政治与国际关系学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "汉语言（国际教育）",
+      "name_zh": "汉语言（国际教育）",
+      "level": "bachelor",
+      "unit": "国际文化交流学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    },
+    {
+      "name": "汉语言（经贸方向）",
+      "name_zh": "汉语言（经贸方向）",
+      "level": "bachelor",
+      "unit": "国际文化交流学院",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://study.tongji.edu.cn/info/1013/1183.htm",
+      "source_key": "international-undergraduate-chinese-2027",
+      "admissions_note": "2027国际学生中文授课本科目录：学制4年；CSCA科目：文科中文、数学。"
+    }
+  ]
+}

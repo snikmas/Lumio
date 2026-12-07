@@ -10,6 +10,46 @@
       "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/",
       "coverage": "blocked",
       "note": "General scholarships search requires JavaScript. Its public client identifies a Cludo search service; unauthenticated public query returned 401. No credentials or private material accessed. General directory remains unenumerated."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/nicholls-arts-bursary/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/standalone-bursary/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/uob-bursary/terms/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/zutshi-smith/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/bristol-masters-scholarship/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/vertical-aerospace-black-engineering/terms",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.bristol.ac.uk/arts-law-social-sciences/postgraduate-research/bristol-postgraduate-research-scholarships-arts/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -162,6 +202,166 @@
       "title": "University of Bristol India Excellence Scholarship",
       "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
       "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+    },
+    {
+      "title": "Sanctuary Scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/sanctuary-scholarship/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Futures scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/futures-scholarship/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Black Futures scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/black-futures-scholarship/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The Geraldine Keefe Women in Engineering Futures scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/geraldine-keefe/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Cratchley scholarship in History",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/cratchley-scholarship-in-history/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Lady Ryder Medical scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/lady-ryder-medical-scholarships/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Anne and Peggy Sleigh bursaries",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/anne-sleigh-bursary/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Nicholls Arts Bursary",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/nicholls-arts-bursary/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/nicholls-arts-bursary/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Eileen Drummond and Sheila Anderson Law bursary",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/edsa/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Christopher Frederick Edwards Bursary",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/christopher-frederick-edwards/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/additional-funding/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Bristol Standalone Bursary",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/standalone-bursary/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/standalone-bursary/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "University of Bristol Bursary",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/uob-bursary/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/uob-bursary/terms/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Zutshi-Smith Scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/zutshi-smith/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/zutshi-smith/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Bristol Master's Scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/bristol-masters-scholarship/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/bristol-masters-scholarship/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Vertical Aerospace Black Engineering Scholarship",
+      "url": "https://www.bristol.ac.uk/students/support/finances/scholarships/vertical-aerospace-black-engineering/",
+      "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/vertical-aerospace-black-engineering/terms",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Doctoral Landscape Awards",
+      "url": "https://www.bristol.ac.uk/arts-law-social-sciences/postgraduate-research/landscape/",
+      "source_url": "https://www.bristol.ac.uk/arts-law-social-sciences/postgraduate-research/bristol-postgraduate-research-scholarships-arts/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

@@ -1,0 +1,98 @@
+{
+  "university_id": "cn-renmin",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://chinastudies.ruc.edu.cn/Application/FeesScholarships/index.htm",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [Errno -2] Name or service not known"
+    },
+    {
+      "url": "https://sis.ruc.edu.cn/en/degreePrograms/english/master/FeesandScholarship/index.htm",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010)"
+    },
+    {
+      "url": "https://iso.ruc.edu.cn/sqlx/bkszwsk/index.htm",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.ruc.edu.cn/liaojierenda1924369275691372546.html",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.ruc.edu.cn/yanjiushengpeiyang.html",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://iso.ruc.edu.cn/ENGLISH/Scholarship/RUCAwardforInternationalStudents/index.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://sis.ruc.edu.cn/file/DM%20Application%20Handbook%20-%202025.pdf",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://sis.ruc.edu.cn/en/degreePrograms/english/masterdouble/feesscholarships/index.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://iso.ruc.edu.cn/Korean/Scholarships/Scholarships3/index.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "coverage": "partial",
+      "note": "Named funding text agent-reviewed from primary-page reader evidence checked2026-12-07. Historical/undated routes retained; not exhaustive institutional coverage. Reader-text fingerprint is not a raw response-body hash."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "source_url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "2025 CPRC international MA at RUC; historical programme-specific guidance, not an open round.",
+      "call_status": "historical_2025_programme_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Confucian Association Scholarship",
+      "url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "source_url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "2025 CPRC international MA at RUC; historical programme-specific guidance, not an open round.",
+      "call_status": "historical_2025_programme_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beijing International Students Scholarship",
+      "url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "source_url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "2025 CPRC international MA at RUC; historical programme-specific guidance, not an open round.",
+      "call_status": "historical_2025_programme_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "RUC International student’s scholarship",
+      "url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "source_url": "https://phi.ruc.edu.cn/Home/International/InternationalStudentsProgram/1a5ee737329546eabda1056df98ce88f.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "2025 CPRC international MA at RUC; historical programme-specific guidance, not an open round.",
+      "call_status": "historical_2025_programme_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

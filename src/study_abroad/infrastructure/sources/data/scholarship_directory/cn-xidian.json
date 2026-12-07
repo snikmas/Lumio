@@ -1,0 +1,88 @@
+{
+  "university_id": "cn-xidian",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/xadzkjdxhsjxj.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/zgzfjxj.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/gjzwjsjxj.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/sxssqwglxsjxj.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://oice.xidian.edu.cn/info/1011/19865.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "西安电子科技大学华山奖学金",
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/xadzkjdxhsjxj.htm",
+      "source_url": "https://sie.xidian.edu.cn/rxsq/jxj/xadzkjdxhsjxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual incoming international-student degree scholarship detail, not menu-only evidence.",
+      "call_status": "undated_detail_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "中国政府奖学金",
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/zgzfjxj.htm",
+      "source_url": "https://sie.xidian.edu.cn/rxsq/jxj/zgzfjxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2018Chinese-University postgraduate programme guide; updated navigation does not refresh the historical call.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "孔子学院奖学金",
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/gjzwjsjxj.htm",
+      "source_url": "https://sie.xidian.edu.cn/rxsq/jxj/gjzwjsjxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2019Confucius Institute call inside a page currently headed International Chinese Language Teachers Scholarship. Do not relabel the old call ascurrent.",
+      "call_status": "historical_2019_2020_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "陕西省三秦外国留学生奖学金",
+      "url": "https://sie.xidian.edu.cn/rxsq/jxj/sxssqwglxsjxj.htm",
+      "source_url": "https://sie.xidian.edu.cn/rxsq/jxj/sxssqwglxsjxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current enrolled Xidian foreign degree students, not incoming general scholarship.",
+      "call_status": "undated_detail_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "优秀本科毕业生赴国（境）外深造奖学金",
+      "url": "https://oice.xidian.edu.cn/info/1011/19865.htm",
+      "source_url": "https://oice.xidian.edu.cn/info/1011/19865.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND2026award for Xidian graduating undergraduates with confirmed overseas master/doctoral admission, not incoming Xidian degree funding.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": true,
+      "destination_country": null
+    }
+  ]
+}

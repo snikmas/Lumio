@@ -45,6 +45,21 @@
       "url": "https://www.stx.ox.ac.uk/scholarships",
       "coverage": "partial",
       "note": "Public scholarship landing page fetched but no named scholarship entries exposed in server HTML. Dynamic listing not exhausted; no names inferred from recipient news."
+    },
+    {
+      "url": "https://www.humanities.ox.ac.uk/british-academy-wolfson-fellowships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.sant.ox.ac.uk/study-here/fees-and-scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -882,6 +897,166 @@
       "title": "Wolfson Postgraduate Scholarships in the Humanities",
       "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
       "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "British Academy/Wolfson Fellowships",
+      "url": "https://www.humanities.ox.ac.uk/british-academy-wolfson-fellowships",
+      "source_url": "https://www.humanities.ox.ac.uk/british-academy-wolfson-fellowships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Employed early-career researcher fellowship, NOT incoming student funding. Personal research/teaching-buyout award, not a finance category.",
+      "call_status": "dated_2026_2027_researcher_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Eni-Oxford African Scholarships at St Antony's College",
+      "url": "https://www.sant.ox.ac.uk/study-here/fees-and-scholarships/",
+      "source_url": "https://www.sant.ox.ac.uk/study-here/fees-and-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Austin Farrer – Woodruffe Scholarship in Theology",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "John Pattisson Graduate Scholarship in Economics or Politics",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Max Beloff Graduate Scholarship in History",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Mrs McKeown Graduate Scholarship",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Cecil Lubbock Graduate Scholarship in Philosophy",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Dame Hilary Boulding Graduate Scholarship in Music",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Elizabeth Murphy Graduate Scholarship",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Pearson Graduate Scholarship in Classics",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Trinity College Graduate Scholarship in the Humanities",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Whitehead Graduate Scholarship in MPLS",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Michael and Judith Beloff Scholarship for the BCL",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford - Wordsworth Scholarship in Humanities",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Richard Hillary Graduate Scholarship in English or Modern Languages (French or Spanish)",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Sir Roger Fry Scholarship in the Social Sciences",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

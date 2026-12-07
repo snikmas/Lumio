@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "key": "gap-d69ad2929ecca49e04975437",
+      "label": "云南大学2026年本科招生政策宣讲——云南马来亚学院",
+      "url": "https://zsb.ynu.edu.cn/info/1064/3403.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "2026 undergraduate admissions article explicitly names three programmes at the Yunnan-Malaya Institute. This is a China–Malaysia cooperative institution with the stated 4+0 model, not an international-applicant eligibility list. Only main/core courses are described as English taught, so an all-programme instruction language is not inferred. Other Yunnan programmes remain uncovered by this bounded source. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "云南大学云南马来亚学院",
+      "kind": "school",
+      "url": "https://zsb.ynu.edu.cn/info/1064/3403.htm",
+      "source_key": "gap-d69ad2929ecca49e04975437",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-yunnan"
+}

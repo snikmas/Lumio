@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "key": "cn-communication-china",
+  "sources": [
+    {
+      "key": "directory-ed67a2df9cf0",
+      "label": "中国传媒大学2027年博士学位研究生招生简章",
+      "url": "https://yz.cuc.edu.cn/2026/1130/c8549a276854/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 中国传媒大学2027年博士学位研究生招生简章. Table/section headings: as published. Source link labels: 中国传媒大学2027年博士学位研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-59d5e6426140",
+      "label": "2026年博士研究生硕博连读招生专业目录",
+      "url": "https://yz.cuc.edu.cn/2026/0515/c8550a270402/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: 2026年博士研究生硕博连读招生专业目录. Table/section headings: as published. Source link labels: 2026年博士研究生硕博连读招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "出版（代码055300）",
+      "name_zh": "出版（代码055300）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://yz.cuc.edu.cn/2026/1130/c8549a276854/page.htm",
+      "source_key": "directory-ed67a2df9cf0"
+    },
+    {
+      "name": "音乐（代码135200）、戏剧与影视（代码135400）、美术与书法（代码135600）",
+      "name_zh": "音乐（代码135200）、戏剧与影视（代码135400）、美术与书法（代码135600）",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://yz.cuc.edu.cn/2026/1130/c8549a276854/page.htm",
+      "source_key": "directory-ed67a2df9cf0"
+    },
+    {
+      "name": "电磁场与微波技术",
+      "name_zh": "电磁场与微波技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://yz.cuc.edu.cn/2026/0515/c8550a270402/page.htm",
+      "source_key": "directory-59d5e6426140"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://yz.cuc.edu.cn/2026/0515/c8550a270402/page.htm",
+      "source_key": "directory-59d5e6426140"
+    },
+    {
+      "name": "信息计算技术",
+      "name_zh": "信息计算技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://yz.cuc.edu.cn/2026/0515/c8550a270402/page.htm",
+      "source_key": "directory-59d5e6426140"
+    },
+    {
+      "name": "互联网信息",
+      "name_zh": "互联网信息",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://yz.cuc.edu.cn/2026/0515/c8550a270402/page.htm",
+      "source_key": "directory-59d5e6426140"
+    }
+  ]
+}

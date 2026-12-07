@@ -1,0 +1,23 @@
+{
+  "university_id": "cn-hunan",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://gra.hnu.edu.cn/pygc/xsjz/gjjxj.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家奖学金",
+      "url": "https://gra.hnu.edu.cn/pygc/xsjz/gjjxj.htm",
+      "source_url": "https://gra.hnu.edu.cn/pygc/xsjz/gjjxj.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Graduate-schoolactual2020/2017assessment-callentries;recipient-resultentriesarenotnewawards. Currentgraduateaward,nogeneralinternational/incomingeligibilityestablished.",
+      "call_status": "historical_assessment_call_list",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

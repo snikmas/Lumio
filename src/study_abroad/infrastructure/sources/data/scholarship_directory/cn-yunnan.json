@@ -1,0 +1,63 @@
+{
+  "university_id": "cn-yunnan",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.sie.ynu.edu.cn/",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.ynu.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://english.ynu.edu.cn/ynuadmissions.html",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'english.ynu.edu.cn'. (_ssl.c:1010)"
+    },
+    {
+      "url": "https://zsb.ynu.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://zsfz.ynu.edu.cn/zsw/lqcx.html",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://english.ynu.edu.cn/ynuscholarships.html",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'english.ynu.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://english.ynu.edu.cn/admissionscholarship.html",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'english.ynu.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://english.ynu.edu.cn/scholarships.html",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'english.ynu.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.swugs.ynu.edu.cn/news/notice/post/D7X5Kg1F6I",
+      "coverage": "partial",
+      "note": "Named funding text agent-reviewed from primary-page reader evidence checked2026-12-07. Historical/undated routes retained; not exhaustive institutional coverage. Reader-text fingerprint is not a raw response-body hash."
+    }
+  ],
+  "awards": [
+    {
+      "title": "云南大学国际学生奖学金",
+      "url": "https://www.swugs.ynu.edu.cn/news/notice/post/D7X5Kg1F6I",
+      "source_url": "https://www.swugs.ynu.edu.cn/news/notice/post/D7X5Kg1F6I",
+      "checked_on": "2026-12-07",
+      "scope_note": "2026 SWUGS international programme at Yunnan; historical, programme-specific, not all-university eligibility.",
+      "call_status": "historical_closed_programme_guide",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

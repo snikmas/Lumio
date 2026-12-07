@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-nanjing-aeronautics",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ciee.nuaa.edu.cn/admissions",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ciee.nuaa.edu.cn/academics/scholarships-fees",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://cie.nuaa.edu.cn/2022/0330/c16513a278892/page.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "NUAA Merit Scholarship",
+      "url": "https://ciee.nuaa.edu.cn/admissions",
+      "source_url": "https://ciee.nuaa.edu.cn/admissions",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Provincial Government Scholarship",
+      "url": "https://ciee.nuaa.edu.cn/admissions",
+      "source_url": "https://ciee.nuaa.edu.cn/admissions",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "NUAA Fly-High Scholarship",
+      "url": "https://ciee.nuaa.edu.cn/academics/scholarships-fees",
+      "source_url": "https://ciee.nuaa.edu.cn/academics/scholarships-fees",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "NUAA Freshman Scholarship",
+      "url": "https://ciee.nuaa.edu.cn/academics/scholarships-fees",
+      "source_url": "https://ciee.nuaa.edu.cn/academics/scholarships-fees",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Blue Dream-Special Scholarship for Postgraduate Program",
+      "url": "https://cie.nuaa.edu.cn/2022/0330/c16513a278892/page.htm",
+      "source_url": "https://cie.nuaa.edu.cn/2022/0330/c16513a278892/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

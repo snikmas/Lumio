@@ -1,0 +1,65 @@
+{
+  "sources": [
+    {
+      "key": "gap-2286fb0751011368269ff3e5",
+      "label": "2027 CPU Chinese-taught undergraduate programme catalogue",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "All24 programme rows in the PDF linked from https://international.cpu.edu.cn/bb/12/c396a244498/page.htm (title explicitly2027Chinese-taught undergraduate programmes). Degree follows the bachelor-award column; schools follow real merged cells. The accompanying2027brochure separately lists4English-taught majors, including International Economics and Trade absent from this Chinese catalogue; these editions/counts are preserved, not silently reconciled. Other levels/routes remain partial. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "药学院",
+      "kind": "school",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "parent": null
+    },
+    {
+      "name": "中药学院",
+      "kind": "school",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "parent": null
+    },
+    {
+      "name": "生命科学与技术学院",
+      "kind": "school",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "parent": null
+    },
+    {
+      "name": "国际医药商学院",
+      "kind": "school",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "parent": null
+    },
+    {
+      "name": "理学院",
+      "kind": "school",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "parent": null
+    },
+    {
+      "name": "工学院",
+      "kind": "school",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "parent": null
+    },
+    {
+      "name": "基础医学与临床药学学院",
+      "kind": "school",
+      "url": "https://international.cpu.edu.cn/_upload/article/files/2c/f7/34eba5c74901b25753940fefd458/7a6af69d-ff7f-4ce3-8364-d92e3b64c370.pdf",
+      "source_key": "gap-2286fb0751011368269ff3e5",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-china-pharmaceutical"
+}

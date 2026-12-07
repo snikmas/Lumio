@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "key": "cn-ocean-china",
+  "sources": [
+    {
+      "key": "directory-8a6567223247",
+      "label": "中国海洋大学2026年中外合作办学专业介绍",
+      "url": "https://bkzs.ouc.edu.cn/2021/0520/c7210a531608/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: 中国海洋大学2026年中外合作办学专业介绍. Table/section headings: as published. Source link labels: 06-04 2026 中国海洋大学2026年中外合作办学专业介绍. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Transposed joint-programme table: actual programme names are the first-row column headers; training objectives, partners and other first-column labels are not majors. Source is the dated 2021 presentation, not a current eligibility guarantee.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": null,
+      "unit": "海洋与大气学院",
+      "languages": [],
+      "url": "https://bkzs.ouc.edu.cn/2021/0520/c7210a531608/page.htm",
+      "source_key": "directory-8a6567223247"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://bkzs.ouc.edu.cn/2021/0520/c7210a531608/page.htm",
+      "source_key": "directory-8a6567223247"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": "信息科学与工程学部",
+      "languages": [],
+      "url": "https://bkzs.ouc.edu.cn/2021/0520/c7210a531608/page.htm",
+      "source_key": "directory-8a6567223247"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": null,
+      "unit": "信息科学与工程学部",
+      "languages": [],
+      "url": "https://bkzs.ouc.edu.cn/2021/0520/c7210a531608/page.htm",
+      "source_key": "directory-8a6567223247"
+    }
+  ]
+}

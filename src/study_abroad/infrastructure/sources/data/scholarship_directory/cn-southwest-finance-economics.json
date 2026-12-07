@@ -1,0 +1,63 @@
+{
+  "university_id": "cn-southwest-finance-economics",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://international.swufe.edu.cn/info/1131/1633.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship/Scholarships_for_prospective_students.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://international.swufe.edu.cn/info/1131/1633.htm",
+      "source_url": "https://international.swufe.edu.cn/info/1131/1633.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027TypeA call, explicitly SWUFE pre-admission route; permitted level depends on home-country allocation.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "SWUFE “The Belt and Road” Scholarship",
+      "url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship/Scholarships_for_prospective_students.htm",
+      "source_url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship/Scholarships_for_prospective_students.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2026application-notice entry in prospective-student scholarship list; specific eligibility/benefits and current round not established.",
+      "call_status": "2026_named_call_index",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Chinese Language Teachers Scholarship",
+      "url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship/Scholarships_for_prospective_students.htm",
+      "source_url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship/Scholarships_for_prospective_students.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual prospective-student programme list, not menu metadata; programme-specific conditions not established by list.",
+      "call_status": "named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship -China Link",
+      "url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship/Scholarships_for_prospective_students.htm",
+      "source_url": "https://international.swufe.edu.cn/EN/Admissions/Scholarship/Scholarships_for_prospective_students.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual named prospective-student list programme; non-degree/exchange conditions require detailed call, not universal degree support.",
+      "call_status": "named_list_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

@@ -5,6 +5,11 @@
       "url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/find-a-scholarship.html",
       "coverage": "complete",
       "note": "All 729 distinct named award links in the public unfiltered Find a scholarship page, including scholarships, prizes and awards. No pagination present. Eligibility and current availability vary. Complete for this published directory snapshot."
+    },
+    {
+      "url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/postgraduate-scholarships/other-funding-options.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -3652,6 +3657,16 @@
       "title": "Zachary Gravatt Memorial Scholarship",
       "url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/find-a-scholarship/zachary-gravatt-memorial-scholarship-598-fmhs.html",
       "source_url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/find-a-scholarship.html"
+    },
+    {
+      "title": "Yenching Academy Scholarships",
+      "url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/postgraduate-scholarships/other-funding-options.html",
+      "source_url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/postgraduate-scholarships/other-funding-options.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND/external opportunity listed by Auckland: Master in China Studies at Peking University, NOT funding for an Auckland degree.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "China"
     }
   ],
   "checked_on": "2026-11-24"

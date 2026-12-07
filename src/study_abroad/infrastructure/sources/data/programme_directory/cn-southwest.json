@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "key": "cn-southwest",
+  "sources": [
+    {
+      "key": "directory-82bda96d47fa",
+      "label": "西南大学2026年艺术类本科专业招生简章-本科招生网",
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 10 accepted listings. Original source title: 西南大学2026年艺术类本科专业招生简章-本科招生网. Table/section headings: 西南大学2026年艺术类本科专业招生简章. Source link labels: 西南大学2026年艺术类本科专业招生简章 2026/05/28. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: ——",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "广播电视编导",
+      "name_zh": "广播电视编导",
+      "level": "bachelor",
+      "unit": "新闻传媒学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: ——",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": "新闻传媒学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: ——",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "美术学（本研衔接公费师范）、视觉传达设计、绘画、雕塑",
+      "name_zh": "美术学（本研衔接公费师范）、视觉传达设计、绘画、雕塑",
+      "level": "bachelor",
+      "unit": "美术学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: ——",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "音乐学（本研衔接公费师范）、音乐学",
+      "name_zh": "音乐学（本研衔接公费师范）、音乐学",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: ——",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: 仅限美声、民族唱法考生报考; 备注: 仅限钢琴考生报考; 备注: 不同省份不同乐种要求，详见附件1",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "（声乐方向）",
+      "name_zh": "（声乐方向）",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: 仅限美声、民族唱法考生报考",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "（钢琴方向）",
+      "name_zh": "（钢琴方向）",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: 仅限钢琴考生报考",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "（器乐方向）",
+      "name_zh": "（器乐方向）",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: 不同省份不同乐种要求，详见附件1",
+      "source_key": "directory-82bda96d47fa"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": "bachelor",
+      "unit": "音乐学院",
+      "languages": [],
+      "url": "https://bkzsw.swu.edu.cn/info/1047/2008.htm",
+      "admissions_note": "2026 published table: 备注: 仅限中国舞、现代舞考生报考",
+      "source_key": "directory-82bda96d47fa"
+    }
+  ]
+}

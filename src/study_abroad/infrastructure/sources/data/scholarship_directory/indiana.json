@@ -25,6 +25,36 @@
       "url": "https://iu.academicworks.com/opportunities",
       "coverage": "partial",
       "note": "Ordinary browser pagination read all 25 public pages, 1206 rows. Campus labels used to retain IUB, shared IUB/IUI or IUB/IUS, and Any Campus entries, excluding other-campus-only awards. Selected named scholarships/awards/grants/fellowships and explicitly described scholarship/award funds; generic applications, archived entries, provider-only and uncertain funding rows excluded. Added 304 names after baseline/public-sorter deduplication. Complete scan of public pages, partial award coverage because excluded ambiguous entries and private matches are not read."
+    },
+    {
+      "url": "https://hamiltonlugar.indiana.edu/admissions/scholarships-financial-aid/internship-scholarships.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://graduate.indiana.edu/funding-professional-dev/funding/fellowships/internal/dolores-zohrab-liebmann.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://iu.academicworks.com/opportunities/151449",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://graduate.indiana.edu/funding-professional-dev/funding/fellowships/internal/edwards-fellowship.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://education.indiana.edu/admissions/cost/scholarships/other.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
     }
   ],
   "awards": [
@@ -2172,6 +2202,136 @@
       "title": "Ziegler Family Scholarship",
       "url": "https://scholarships.indiana.edu/future-scholars/iu-scholarships/index.html#ziegler-family-scholarship",
       "source_url": "https://scholarships.indiana.edu/future-scholars/iu-scholarships/index.html"
+    },
+    {
+      "title": "Dean’s Scholarship",
+      "url": "https://hamiltonlugar.indiana.edu/admissions/scholarships-financial-aid/internship-scholarships.html",
+      "source_url": "https://hamiltonlugar.indiana.edu/admissions/scholarships-financial-aid/internship-scholarships.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Hamilton Lugar undergraduate/graduate majors with an accepted internship; domestic or overseas placements, not incoming-degree funding.",
+      "call_status": "undated_internship_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "College of Arts + Sciences Dissertation Completion Fellowship",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "McCormick Science Grants",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Alexander M. Doty Graduate Fellowship",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Sanders-Weber Fellowships",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Dr. William Slaymaker Graduate Fellowship",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Victor Liu, Ph.D., Graduate Fellowship",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "John and Meta Dennis Fellowship",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current Indiana College of Arts and Sciences graduate students; mixed online, domestic and overseas language learning, not incoming-degree funding.",
+      "call_status": "next_competition_tba",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Forrest E. and Frances H. Ellis Fellowships",
+      "url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "source_url": "https://college.indiana.edu/student-portal/graduate-students/financial-support/fellowship-and-awards/index.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Dolores Zohrab Liebmann Fellowships",
+      "url": "https://graduate.indiana.edu/funding-professional-dev/funding/fellowships/internal/dolores-zohrab-liebmann.html",
+      "source_url": "https://graduate.indiana.edu/funding-professional-dev/funding/fellowships/internal/dolores-zohrab-liebmann.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Any Campus-Elsa M. Iverson International Travel Scholarship (Social Work)",
+      "url": "https://iu.academicworks.com/opportunities/151449",
+      "source_url": "https://iu.academicworks.com/opportunities/151449",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current IU Social Work students in good standing enrolled in South Korea, Croatia or Ghana study-abroad experiences; not an entrance award.",
+      "call_status": "dated_2026_call",
+      "destination_is_external": true,
+      "destination_country": null
+    },
+    {
+      "title": "John H Edwards Fellowship",
+      "url": "https://graduate.indiana.edu/funding-professional-dev/funding/fellowships/internal/edwards-fellowship.html",
+      "source_url": "https://graduate.indiana.edu/funding-professional-dev/funding/fellowships/internal/edwards-fellowship.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "ISTA Aspiring Educators Scholarship",
+      "url": "https://education.indiana.edu/admissions/cost/scholarships/other.html",
+      "source_url": "https://education.indiana.edu/admissions/cost/scholarships/other.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
     }
   ],
   "checked_on": "2026-11-24"

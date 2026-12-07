@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-sport",
+  "sources": [
+    {
+      "key": "directory-1b34db9dd518",
+      "label": "本科教学质量报告（2025年12月发布） — 表1 本科专业设置情况 学科门类 专业类 专业 专业代码 体育教育 040201 — 表1 本科专业设置情况",
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 39 accepted listings. Original source title: 本科教学质量报告（2025年12月发布） — 表1 本科专业设置情况 学科门类 专业类 专业 专业代码 体育教育 040201 — 表1 本科专业设置情况. Table/section headings: 本科教学质量报告（2025年12月发布） — 表1 本科专业设置情况 学科门类 专业类 专业 专业代码 体育教育 040201 — 表1 本科专业设置情况; 本科教学质量报告（2025年12月发布） — 表1 本科专业设置情况 学科门类 专业类 专业 专业代码 体育教育 040201 — 表2 本科第二学士学位专业设置情况. Source link labels: 本科教学质量报告（2025年12月发布）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "社会体育指导与管理",
+      "name_zh": "社会体育指导与管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "武术与民族传统体育",
+      "name_zh": "武术与民族传统体育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "运动人体科学",
+      "name_zh": "运动人体科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "运动康复",
+      "name_zh": "运动康复",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "休闲体育",
+      "name_zh": "休闲体育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "体能训练",
+      "name_zh": "体能训练",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "冰雪运动",
+      "name_zh": "冰雪运动",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "智能体育工程",
+      "name_zh": "智能体育工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "体育旅游",
+      "name_zh": "体育旅游",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "匈牙利语",
+      "name_zh": "匈牙利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "波兰语",
+      "name_zh": "波兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "捷克语",
+      "name_zh": "捷克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "葡萄牙语",
+      "name_zh": "葡萄牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "塞尔维亚语",
+      "name_zh": "塞尔维亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "克罗地亚语",
+      "name_zh": "克罗地亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "康复物理治疗",
+      "name_zh": "康复物理治疗",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "体育经济与管理",
+      "name_zh": "体育经济与管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "舞蹈表演",
+      "name_zh": "舞蹈表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bsu.edu.cn/docs/2025-12/7ab24e4619af4d1cabd488e0a04a5a38.pdf",
+      "source_key": "directory-1b34db9dd518"
+    }
+  ]
+}

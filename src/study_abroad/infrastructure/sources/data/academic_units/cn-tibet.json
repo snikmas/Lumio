@@ -1,0 +1,100 @@
+{
+  "sources": [
+    {
+      "key": "gap-e7b95fdc164e9a7954975b48",
+      "label": "西藏大学2022年硕士研究生招生计划表",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Full three-page2022 master admissions-plan table. These are actual dated programme/track rows, not a national taxonomy or graduation statistics. Full-time/part-time and academic/professional categories are retained in notes. Does not establish2026/2027 availability or international eligibility; newer undergraduate and whole-university sources remain blocked. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "文学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "艺术学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "理学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "工学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "医学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "经济与管理学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "政法学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "教育学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "财经学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "信息科学技术学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    },
+    {
+      "name": "旅游与外语学院",
+      "kind": "school",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-tibet"
+}

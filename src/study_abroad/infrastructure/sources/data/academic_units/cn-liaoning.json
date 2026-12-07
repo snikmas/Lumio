@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "key": "cn-liaoning",
+  "sources": [
+    {
+      "key": "directory-1e0479841480",
+      "label": "辽宁大学2023年第二学士学位招生简章-辽宁大学招生与就业处",
+      "url": "https://zs.lnu.edu.cn/info/14354/71222.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 6 accepted listings. Original source title: 辽宁大学2023年第二学士学位招生简章-辽宁大学招生与就业处. Table/section headings: as published. Source link labels: 辽宁大学2023年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    }
+  ],
+  "units": [
+    {
+      "name": "公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1e0479841480"
+    },
+    {
+      "name": "外国语学院（辽阳校区）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-1e0479841480"
+    }
+  ]
+}

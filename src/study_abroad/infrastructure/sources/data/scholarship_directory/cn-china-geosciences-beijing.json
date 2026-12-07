@@ -1,0 +1,43 @@
+{
+  "university_id": "cn-china-geosciences-beijing",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://en.cugb.edu.cn/ChineseGovSchlr",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://bm.cugb.edu.cn/gjhzyjl-en/upload/resources/file/2025/11/14/293708.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://bm.cugb.edu.cn/gjhzyjl-en/study-in-cugb/scholarships-/",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://en.cugb.edu.cn/ChineseGovSchlr",
+      "source_url": "https://en.cugb.edu.cn/ChineseGovSchlr",
+      "checked_on": "2026-12-05",
+      "scope_note": "Undated CUGB award detail with explicit TypeB host application instructions, not a generic CSC participation assumption.",
+      "call_status": "undated_detail_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beijing Scholarship for Foreign Students",
+      "url": "https://bm.cugb.edu.cn/gjhzyjl-en/upload/resources/file/2025/11/14/293708.pdf",
+      "source_url": "https://bm.cugb.edu.cn/gjhzyjl-en/upload/resources/file/2025/11/14/293708.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "November2025 CUGB international-student brochure; explicit scholarship for Chinese-training applicants before arrival, offset against tuition at registration.",
+      "call_status": "2025_brochure_current_round_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

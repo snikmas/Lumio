@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "key": "cn-yunnan",
+  "sources": [
+    {
+      "key": "gap-d69ad2929ecca49e04975437",
+      "label": "云南大学2026年本科招生政策宣讲——云南马来亚学院",
+      "url": "https://zsb.ynu.edu.cn/info/1064/3403.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "2026 undergraduate admissions article explicitly names three programmes at the Yunnan-Malaya Institute. This is a China–Malaysia cooperative institution with the stated 4+0 model, not an international-applicant eligibility list. Only main/core courses are described as English taught, so an all-programme instruction language is not inferred. Other Yunnan programmes remain uncovered by this bounded source.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "人工智能",
+      "level": "bachelor",
+      "unit": "云南大学云南马来亚学院",
+      "languages": [],
+      "url": "https://zsb.ynu.edu.cn/info/1064/3403.htm",
+      "source_key": "gap-d69ad2929ecca49e04975437",
+      "name_zh": "人工智能",
+      "admissions_note": "2026中外合作办学本科项目，4+0培养；主要/核心课程全英文，不据此推断所有课程的授课语言或国际申请资格。"
+    },
+    {
+      "name": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "云南大学云南马来亚学院",
+      "languages": [],
+      "url": "https://zsb.ynu.edu.cn/info/1064/3403.htm",
+      "source_key": "gap-d69ad2929ecca49e04975437",
+      "name_zh": "化学工程与工艺",
+      "admissions_note": "2026中外合作办学本科项目，4+0培养；主要/核心课程全英文，不据此推断所有课程的授课语言或国际申请资格。"
+    },
+    {
+      "name": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "云南大学云南马来亚学院",
+      "languages": [],
+      "url": "https://zsb.ynu.edu.cn/info/1064/3403.htm",
+      "source_key": "gap-d69ad2929ecca49e04975437",
+      "name_zh": "材料科学与工程",
+      "admissions_note": "2026中外合作办学本科项目，4+0培养；主要/核心课程全英文，不据此推断所有课程的授课语言或国际申请资格。"
+    }
+  ]
+}

@@ -27,6 +27,8 @@ DATA_PATH = Path(__file__).with_name("data") / "scholarship_directory"
 # Alberta links its portal from the entrance scholarships page; Wisconsin's
 # scholarships.wisc.edu redirects to WiSH. Ottawa links its general directory.
 DIRECTORY_HOSTS = {
+    # https://www.tsinghua.edu.cn/en/Contact.htm identifies this undergraduate site.
+    "cn-tsinghua": frozenset({"international.join-tsinghua.edu.cn"}),
     "alberta": frozenset({"alberta.academicworks.ca"}),
     # Linked by undergraduate.study.cam.ac.uk/international-students/financial-support.
     "cambridge": frozenset({"www.cambridgetrust.org"}),
@@ -44,6 +46,12 @@ class ScholarshipSource(DomainModel):
 
 
 class ListedScholarship(DomainModel):
+    # Keep discovery-critical context on the listing, even if optional details fail.
+    checked_on: date | None = None
+    scope_note: NonEmptyText | None = None
+    call_status: NonEmptyText | None = None
+    destination_is_external: bool = False
+    destination_country: NonEmptyText | None = None
     applicant_scope: Literal["domestic_only", "uk_home_fee_status"] | None = None
     not_expected_for_new_entrants_in: str | None = Field(
         default=None, pattern=r"^[0-9]{4}/[0-9]{2}$"
@@ -75,7 +83,8 @@ class ScholarshipDirectory(DomainModel):
         return self
 
 
-@lru_cache(maxsize=100)
+# Retain all 165 institutions, including count and translated-display revisions.
+@lru_cache(maxsize=512)
 def _snapshot(path: Path, domains: tuple[str, ...], _mtime_ns: int, _names=None):
     snapshot = ScholarshipDirectory.model_validate_json(path.read_bytes())
     if snapshot.university_id != path.stem:

@@ -19,6 +19,10 @@ from study_abroad.infrastructure.sources.programme_directory import (
     ProgrammeDirectory,
     read_programme_directory,
 )
+from study_abroad.infrastructure.sources.scholarship_details import (
+    ScholarshipDetail,
+    read_scholarship_details,
+)
 from study_abroad.infrastructure.sources.scholarship_directory import (
     ListedScholarship,
     ScholarshipDirectory,
@@ -107,7 +111,7 @@ class _SnapshotKey:
         return self.directory is other.directory
 
 
-@lru_cache(maxsize=100)
+@lru_cache(maxsize=256)
 def _programme_rows(snapshot):
     directory = snapshot.directory
     sources = {source.key: source for source in directory.sources}
@@ -129,6 +133,7 @@ def _programme_rows(snapshot):
                     "source_key": source.key,
                     "source_url": str(source.url),
                     "applicant_scope": row.applicant_scope,
+                    "admissions_note": row.admissions_note,
                     "opportunity_id": None,
                 },
                 _directory_subject(row.name),
@@ -151,6 +156,7 @@ def _curated_programme(item):
             "source_key": None,
             "source_url": str(target.candidate_url),
             "applicant_scope": None,
+            "admissions_note": None,
             "opportunity_id": str(item.opportunity_id),
         },
         _display_subject(subject) if subject else None,
@@ -312,6 +318,9 @@ class _AwardMatch(NamedTuple):
     opportunity_id: str | None = None
     title_en: str | None = None
     title_zh: str | None = None
+    detail: ScholarshipDetail | None = None
+    details_status: str = "not_indexed"
+    listing_country: str | None = None
 
     def result(self, key):
         return {
@@ -324,6 +333,12 @@ class _AwardMatch(NamedTuple):
             "university_id": self.university_id,
             "university_name": self.university_name,
             "country": self.country,
+            "listing_country": self.listing_country or self.country,
+            "scope_note": self.listing.scope_note if self.listing else None,
+            "call_status": self.listing.call_status if self.listing else None,
+            "destination_is_external": (
+                self.listing.destination_is_external if self.listing else False
+            ),
             "applicant_scope": self.listing.applicant_scope if self.listing else None,
             "not_expected_for_new_entrants_in": (
                 self.listing.not_expected_for_new_entrants_in if self.listing else None
@@ -335,10 +350,12 @@ class _AwardMatch(NamedTuple):
             ),
             "opportunity_id": self.opportunity_id,
             "checked_on": self.checked_on,
+            "details": self.detail.model_dump(mode="json") if self.detail else None,
+            "details_status": self.details_status,
         }
 
 
-@lru_cache(maxsize=100)
+@lru_cache(maxsize=256)
 def _scholarship_rows(snapshot, university_id, university_name, country):
     directory = snapshot.directory
     checked_on = directory.checked_on.isoformat()
@@ -354,11 +371,12 @@ def _scholarship_rows(snapshot, university_id, university_name, country):
                     url,
                     university_id,
                     university_name,
-                    country,
-                    checked_on,
+                    listing.destination_country if listing.destination_is_external else country,
+                    listing.checked_on.isoformat() if listing.checked_on else checked_on,
                     listing,
                     title_en=listing.title_en,
                     title_zh=listing.title_zh,
+                    listing_country=country,
                 ),
             )
         )
@@ -367,30 +385,42 @@ def _scholarship_rows(snapshot, university_id, university_name, country):
 
 def _scholarship_results(service, query, country):
     awards = {}
+    directory_awards = {}
     translations = academic_names()
     for profile in service.university_profiles.values():
-        if country and country != country_key(profile.country):
-            continue
         directory = read_scholarship_directory(profile)
         if directory is None:
             continue
+        try:
+            details = {
+                (row.title, str(row.url), str(row.source_url)): row
+                for row in read_scholarship_details(profile)
+            }
+            missing_status = "not_indexed"
+        except (OSError, ValueError):
+            details = {}
+            missing_status = "unavailable"
         rows = _scholarship_rows(
             _SnapshotKey(directory), str(profile.university_id), profile.name, profile.country
         )
-        if query:
-            awards.update(
-                (key, award)
-                for key, award in rows
-                if _text_matches(
-                    query,
-                    award.title,
-                    award.title_en,
-                    award.title_zh,
-                    translations.get(award.title),
+        for key, award in rows:
+            detail = details.get((award.title, award.url, str(award.listing.source_url)))
+            if detail:
+                award = award._replace(
+                    detail=detail,
+                    details_status="available",
                 )
-            )
-        else:
-            awards.update(rows)
+            elif missing_status == "unavailable":
+                award = award._replace(details_status=missing_status)
+            directory_awards[key] = award
+            if country and country != country_key(award.country):
+                continue
+            if query and not _text_matches(
+                query, award.title, award.title_en, award.title_zh,
+                translations.get(award.title),
+            ):
+                continue
+            awards[key] = award
     for item in service.catalogue.values():
         if item.kind != "scholarship" or (
             query
@@ -400,16 +430,19 @@ def _scholarship_results(service, query, country):
         ):
             continue
         profile = service.university_profiles.get(item.university_id)
+        university_id = str(item.university_id) if item.university_id else None
+        url = str(item.target.candidate_url)
+        key = (_search_value(item.name), url.rstrip("/"), university_id or "")
+        record = directory_awards.get(key)
         # "Multiple countries" is an unstructured scope label.
-        destination = profile.country if profile else item.target.country
+        destination = (
+            record.country if record is not None
+            else profile.country if profile else item.target.country
+        )
         if not profile and country_key(destination) not in COUNTRIES:
             destination = None
         if country and country != country_key(destination):
             continue
-        university_id = str(item.university_id) if item.university_id else None
-        url = str(item.target.candidate_url)
-        key = (_search_value(item.name), url.rstrip("/"), university_id or "")
-        record = awards.get(key)
         if record is None:
             name = profile.name if profile else item.target.institution if university_id else None
             checked_on = item.catalogue.checked_at.date().isoformat() if item.catalogue else None

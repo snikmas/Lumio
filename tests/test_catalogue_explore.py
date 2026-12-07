@@ -42,7 +42,8 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
     }
     rows = [
         DirectoryProgramme(
-            name="Computer Science", level="bachelor", applicant_scope="domestic_only", **programme
+            name="Computer Science", level="bachelor", applicant_scope="domestic_only",
+            admissions_note="The 2026 directory marks this major as not recruiting.", **programme
         ),
         DirectoryProgramme(name="History", level="master", **programme),
         DirectoryProgramme(
@@ -87,6 +88,7 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
             "source_url": "https://example.edu/programmes",
             "source_key": "courses",
             "applicant_scope": "domestic_only",
+            "admissions_note": "The 2026 directory marks this major as not recruiting.",
             "opportunity_id": None,
         }
     ]

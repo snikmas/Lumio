@@ -130,7 +130,7 @@ export function GmailSettings() {
     {status?.local_removal==='failed' && <p>The saved connection could not be removed. Unlock the password keyring and retry disconnecting before reconnecting.</p>}
     {status?.revocation==='revoked' && <p>Google confirmed project access was revoked.</p>}
     {status?.revocation==='failed' && <p>Google revocation was not confirmed. Local removal is shown separately; review Google Account permissions if needed.</p>}
-    <label>Expected Gmail address<input type="email" value={account} onChange={event=>{setAccount(event.target.value);if(authorization)void cancelConnection()}} autoComplete="off"/></label>
+    <label>Expected Gmail address<input type="email" disabled={busy} value={account} onChange={event=>{setAccount(event.target.value);if(authorization)void cancelConnection()}} autoComplete="off"/></label>
     <div className={styles.actions}>
       <button className="primary-button" disabled={busy||!account||status?.state==='connected'} onClick={()=>void action('connect')}>{status?.account?'Reconnect Gmail':'Connect Gmail'}</button>
       <button className="outline-button" disabled={busy} onClick={()=>void refresh()}>Refresh connection</button>

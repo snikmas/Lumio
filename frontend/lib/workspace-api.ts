@@ -25,12 +25,14 @@ export type Detail = { journey?: ApplicationJourney; manual_reviews?: ManualRevi
 export type Workflow = { workflow_id: string; workflow_revision: number; label: string; phase: string; result_application_id: string | null; pending_clarification: { question_revision: number; clarification: { question: string } } | null; progress?: { allowed_actions: string[]; current_stage: string; execution_state: string; error_code: string | null } }
 export type Preparation = { ok: boolean; kind?: string; error?: {code: string; message: string}; data?: { draft?: Draft; application?: Application; application_id?: string; historical_preview?: {draft: Draft}; workflow?: Workflow } }
 export type ActionReceipt<T = unknown> = {id: string; operation: string; state: string; created_at: string; result: {ok: true; data: T} | {ok: false; error: {code: string; message: string}} | null}
+export type PortalReviewReference = {application_id:string; application_version:number; preparation_revision:number; package_id:string|null}
 type ChatMessage = {
   id: string; role: string; text: string; created_at?: string; display_text?: string; name?: string
   citations?: AnswerCitation[]
   preference_reply?: 'proposal' | 'cancelled' | 'forgotten' | 'saved'
   preference_review_status?: 'pending' | 'confirmed' | 'dismissed' | 'expired'
   research_job_id?: string
+  portal_review?: PortalReviewReference
 }
 export type TurnProgress = {
   current_human_message_id: string | null

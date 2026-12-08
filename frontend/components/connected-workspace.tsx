@@ -5,6 +5,7 @@ import {ChineseText} from '@/lib/chinese-display'
 import {catalogueText, intakeLabel} from '../lib/catalogue-display'
 import {useApplicationLabel, useWorkflowLabel, AcademicName, OriginalAcademicNames, useAcademicLabel} from '@/lib/academic-names'
 import {ManualReviewHistory} from './manual-source-review'
+import {GmailApplication} from './gmail-pilot'
 
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
@@ -12,6 +13,7 @@ import {applicationKindLabel, selectedAwardName} from '@/lib/application-label'
 import {applicationIssues, applicationStatusText, preparationStateText} from '@/lib/application-status-text'
 import type {ApplicationFocus} from '@/lib/use-workspace-navigation'
 import type {useHomeJourney} from '@/lib/home-journey'
+import {PortalPreparationLauncher, PortalPreparationPanel} from './portal-preparation'
 import ApplicationJourneyUpdate from './application-journey-update'
 import type {Workspace} from '@/lib/use-workspace'
 import {SOURCE_STATUS_REFRESH_MS, useCatalogueRead} from '@/lib/use-catalogue'
@@ -289,6 +291,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   </section>
   return <div className="page-content">
     <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
+    <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
     <details className="manual-research" open={preparing} onToggle={event => {
       setPreparing(event.currentTarget.open)
       if (event.currentTarget.open) setStartedPreparation(true)
@@ -348,6 +351,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
         <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label={t("申请要求与来源")}>
           <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>
           <ManualReviewHistory reviews={detail.manual_reviews || []}/>
+          <GmailApplication key={application.application_id} detail={detail}/>
           <DraftDetails draft={application.draft} savedRecord />
           <details className={styles.reviews}>
             <summary>{t("人工核对与待处理事项")}</summary>
@@ -378,6 +382,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
         </aside>
       </div>
       <ProfileSnapshot workspace={w} />
+      <PortalPreparationPanel key={application.application_id} application={application} documents={detail.documents} onUpdated={() => void w.refresh()} reviewReference={focus?.kind==='portal_review'?focus.reference:undefined} />
     </>}
   </div>
 }

@@ -11,6 +11,7 @@ import {ASSISTANT_NAME} from '@/lib/branding'
 import {ASSISTANT_AVATARS, DEFAULT_AVATAR} from '@/lib/assistant-avatars'
 import type {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import CompanionArt from './companion-art'
+import {GmailSettings} from './gmail-pilot'
 
 export default function WorkspaceSettings({appearance, workspace: w, motion, onMotionChange, onResetLayout, layoutStorageUnavailable = false, onDirtyChange, onOpenAssistant, section='general',language='en',onLanguageChange,timezone}: {
   language?:Language
@@ -90,6 +91,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       <p>{section==='agent'?'Shape how your assistant supports your applications.':'Manage your account and the way your workspace looks.'}</p>
     </header>
 
+    {section==='general'&&<GmailSettings/>}
     {section==='general'&&<div className="source-settings-form"><section><h2>Account</h2><p>Your application profile is managed separately in Profile.</p><div className="source-setting-row"><div><h3>Account details</h3><p>This installation uses a local workspace.</p></div><span>No hosted account connected</span></div></section><section><h2>Workspace</h2><p>Choose the defaults that feel right for you.</p><div className="source-setting-row"><div><h3>Appearance</h3><p>Choose how your workspace looks.</p></div><span>Light</span></div><div className="source-setting-row"><div><h3>Language</h3><p>Used for navigation and interface text.</p></div><select aria-label="Workspace language" value={language} onChange={e=>onLanguageChange?.(e.target.value as Language)}><option value="en">English</option><option value="zh-CN">简体中文</option></select></div><div className="source-setting-row"><div><h3>Time zone</h3><p>Deadlines and reminders use this time zone.</p></div><span>{timezone||'Not available'}</span></div></section><section><h2>Privacy & data</h2><div className="source-setting-row"><div><h3>Export your data</h3><p>Individual documents and drafts can be downloaded from their workspaces.</p></div><span>Full workspace export is not connected</span></div><div className="source-setting-row"><div><h3>Delete account</h3><p>This local workspace has no hosted account.</p></div><span>Not available</span></div></section></div>}
     {section==='agent'&&<section className="source-settings-form source-conversation"><h2>Conversation</h2><p>Preferences apply to new conversations. Existing chats retain their model and consent.</p><div className="source-setting-row"><div><h3>Response style</h3><p>Ask for the level of detail you need in your message.</p></div><span>Follows your message</span></div><div className="source-setting-row"><div><h3>Preferred language</h3><p>The assistant can follow the language of your message.</p></div><span>{language==='en'?'English':'简体中文'}</span></div></section>}
     <div className="settings-grid">

@@ -322,6 +322,8 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "get_application",
         "list_applications",
         "get_application_status",
+        "get_portal_review",
+        "prepare_inquiry_draft",
         "list_application_documents",
         "get_document_metadata",
         "attach_application_document",
@@ -338,6 +340,9 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "update_preferences",
         "forget_preferences",
     }
+    observed = next(item["data"] for item in done["messages"] if item["type"] == "tool")
+    assert observed["name"] == "inspect_programme"
+    assert service.applications.list() == []
     assert client.calls[1]["payload"]["messages"][-1]["role"] == "tool"
     assert done["messages"][-1]["data"]["content"] == "Initial requirements retrieved; not saved."
 

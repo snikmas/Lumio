@@ -41,6 +41,27 @@ function modelResponse(url: URL, request: Request, headers: Headers): Promise<Re
   })
 }
 
+function gmailRoute(method:string, path:string[]) {
+  if(path[0]==='gmail') {
+    if(path.length===1) return method==='GET'
+    if(path.length===2) return path[1]==='notifications' ? method==='GET' :
+      ['connect','cancel','disconnect','check'].includes(path[1]) && method==='POST'
+    return path.length===4 && path[1]==='notifications' && /^[a-f0-9]{64}$/.test(path[2]) &&
+      path[3]==='read' && method==='POST'
+  }
+  if(path[0]!=='applications'||path[2]!=='gmail') return true
+  const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i
+  if(!uuid.test(path[1])) return false
+  if(path.length===3) return method==='GET'
+  if(path.length===4) return ['drafts','threads'].includes(path[3]) && method==='POST'
+  if(path[3]==='threads') return path.length===5 && (
+    (path[4]==='correct' && method==='POST') ||
+    (/^[a-zA-Z0-9_-]{1,128}$/.test(path[4]) && method==='DELETE'))
+  if(path[3]!=='drafts'||!uuid.test(path[4]||'')) return false
+  return path.length===5 ? method==='PUT' : path.length===6 &&
+    ['review','approve','revoke','send','reconcile'].includes(path[5]) && method==='POST'
+}
+
 async function proxy(request: Request, context: {params:Promise<{path:string[]}>}) {
   const port=process.env.JINGDONG_BACKEND_PORT||'8769'
   if(!/^\d+$/.test(port)||Number(port)<1024||Number(port)>65535) {
@@ -50,6 +71,10 @@ async function proxy(request: Request, context: {params:Promise<{path:string[]}>
   // Re-encode each segment: user-controlled paths can never select another host.
   if(path.some(segment=>segment==='.'||segment==='..'||segment.includes('/')||segment.includes('\\'))) {
     return Response.json({ok:false,error:{code:'invalid_request',message:'无效的本地 API 路径。'}},{status:400})
+  }
+  // OAuth returns directly to the existing API port, never through Next.
+  if(!gmailRoute(request.method,path)) {
+    return Response.json({ok:false,error:{code:'invalid_request',message:'Use the direct API OAuth callback.'}},{status:400,headers:{'cache-control':'no-store','referrer-policy':'no-referrer'}})
   }
   const url=new URL(`/api/${path.map(encodeURIComponent).join('/')}`,`http://127.0.0.1:${port}`)
   url.search=new URL(request.url).search

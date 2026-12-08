@@ -272,7 +272,9 @@ class WorkspacePreparationRepository:
         with self.applications._open(initialize=write) as applications:
             with SQLiteWorkflowRepository(applications.engine).transaction(write=write) as tx:
                 try:
-                    yield PreparationTransaction(tx.session)
+                    yield PreparationTransaction(
+                        tx.session, gmail_gates=tx.gmail_gates, workspace=tx.workspace
+                    )
                 except ValidationError:
                     raise PreparationWorkflowError(
                         "workflow_corrupt", "Stored task data is invalid; no action was performed."

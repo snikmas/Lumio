@@ -45,7 +45,9 @@ def prepared(tmp_path, draft):
         access = SavedPreparationAccess(
             service,
             source_mode="fixture",
-            context_transaction=lambda tx: PreparationTransaction(tx.session),
+            context_transaction=lambda tx: PreparationTransaction(
+                tx.session, gmail_gates=tx.gmail_gates, workspace=tx.workspace
+            ),
         )
         yield service, access, application_id, other, document
 

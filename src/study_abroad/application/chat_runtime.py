@@ -6,7 +6,9 @@ from pathlib import Path
 
 from study_abroad.agent.application_tools import build_application_tools
 from study_abroad.agent.chat import ChatError
+from study_abroad.agent.gmail_draft_tools import build_gmail_draft_tools
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
+from study_abroad.agent.portal_tools import build_portal_tools
 from study_abroad.agent.preparation_task_tools import build_preparation_task_tools
 from study_abroad.agent.saved_preparation_tools import build_saved_preparation_tools
 from study_abroad.application.chat_reference import CatalogueReference
@@ -118,6 +120,8 @@ def create_chat_runtime(
             review_reader=applications.review_findings,
         ),
         *build_saved_preparation_tools(applications.saved_preparation),
+        *build_portal_tools(applications.portal_review),
+        *build_gmail_draft_tools(applications.prepare_inquiry_draft),
     ]
     runtime = ChatSessions(
         preparation_tasks=tasks,

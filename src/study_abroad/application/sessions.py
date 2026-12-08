@@ -564,7 +564,11 @@ class ChatSessions:
                     )
                 ):
                     raise ChatError("session_stopped", "Another Stop arrived before dispatch.")
-                metadata = {"created_at": datetime.now(UTC).isoformat()}
+                metadata = {
+                    "created_at": datetime.now(UTC).isoformat(),
+                    # Host-owned turn selection; never inherited from model/source instructions.
+                    "portal_review_application_id": snapshot.values.get("selected_application_id"),
+                }
                 if reply_language == "en":
                     metadata["reply_language"] = "en"
                 if catalogue_reference is not None:

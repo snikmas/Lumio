@@ -174,8 +174,14 @@ class RecordedLifecycleText(DomainModel):
     recorded_at: AwareDatetime
 
 
+AwardPhase = Literal["unknown", "inactive", "applying", "accepting", "holding"]
+
+
 class ApplicationLifecycle(DomainModel):
     applicant_reported_at: AwareDatetime | None = None
+    submission_unknown_at: AwareDatetime | None = None
+    award_phase: AwardPhase = "unknown"
+    award_phase_recorded_at: AwareDatetime | None = None
     institution_receipt: RecordedLifecycleText | None = None
     follow_up_at: date | None = None
     result: RecordedLifecycleText | None = None
@@ -198,6 +204,8 @@ class ApplicationJourneyStatus(DomainModel):
     submission: JourneySubmission | None
     follow_up_at: date | None
     result: RecordedLifecycleText | None
+    award_phase: AwardPhase = "unknown"
+    award_phase_recorded_at: AwareDatetime | None = None
 
 
 class PreparationRecord(DomainModel):
@@ -334,6 +342,7 @@ class SubmissionStatus(DomainModel):
     application_id: UUID
     submissions: list[Submission]
     state: Literal[
-        "not_submitted", "simulated_success", "failed", "outcome_unknown", "human_handoff"
+        "not_submitted", "simulated_success", "failed", "outcome_unknown", "human_handoff",
+        "applicant_reported", "institution_acknowledged",
     ]
     verified_live_submission: Literal[False] = False

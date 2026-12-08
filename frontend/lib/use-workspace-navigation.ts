@@ -2,12 +2,13 @@
 
 import {localizedLabels} from './language'
 import {useCallback, useEffect, useRef, useState, type FocusEvent} from 'react'
+import type {PortalReviewReference} from './workspace-api'
 
 export type WorkspacePage = '首页' | '探索' | '收藏' | '申请' | '我的资料' | '文档' | '写作' | '指南' | '设置' | '审阅'
 export type ApplicationTab = 'records' | 'plan'
 export type OpenApplication = (tab: ApplicationTab, applicationId?: string) => void
 
-export type ApplicationFocus = {kind: 'ongoing'} | {kind: 'acknowledgement'} | {kind: 'requirement'; id: string}
+export type ApplicationFocus = {kind: 'ongoing'} | {kind: 'acknowledgement'} | {kind: 'requirement'; id: string} | {kind:'portal_review'; reference:PortalReviewReference}
 type EditablePage = '我的资料' | '写作' | '设置'
 export type WorkspaceDestination = {applicationTab?: ApplicationTab; applicationId?: string | null; draftId?: string | null; applicationFocus?: ApplicationFocus}
 type EditorSelection =
@@ -38,7 +39,7 @@ const home: Location = {page: '首页', tab: 'records', record: null}
 const recordId = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i
 
 function readLocation(): Location {
-  const [path, section, id, focus, requirement] = window.location.hash.slice(1).split('/')
+  const [path, section, id, focus, requirement, version, revision] = window.location.hash.slice(1).split('/')
   const page = (Object.keys(pagePaths) as WorkspacePage[]).find(key => pagePaths[key] === path) ?? '首页'
   if (page === '申请') {
     const tab = section === 'plan' ? 'plan' : 'records'
@@ -47,6 +48,15 @@ function readLocation(): Location {
     if (tab === 'records' && record && focus === 'acknowledgement') return {page, tab, record, focus: {kind: focus}}
     if (tab === 'records' && record && focus === 'requirement' && requirement) {
       try { return {page, tab, record, focus: {kind: focus, id: decodeURIComponent(requirement)}} } catch {}
+    }
+    if (tab === 'records' && record && focus === 'portal_review'
+      && (requirement === 'none' || recordId.test(requirement || ''))
+      && /^[1-9]\d*$/.test(version || '') && /^[1-9]\d*$/.test(revision || '')
+      && Number.isSafeInteger(Number(version)) && Number.isSafeInteger(Number(revision))) {
+      return {page, tab, record, focus:{kind:'portal_review', reference:{
+        application_id:record, package_id:requirement==='none'?null:requirement,
+        application_version:Number(version), preparation_revision:Number(revision),
+      }}}
     }
     return {page, tab, record}
   }
@@ -60,6 +70,10 @@ function locationUrl(location: Location) {
   if (location.focus) {
     parts.push(location.focus.kind)
     if (location.focus.kind === 'requirement') parts.push(encodeURIComponent(location.focus.id))
+    if (location.focus.kind === 'portal_review') {
+      const reference=location.focus.reference
+      parts.push(reference.package_id??'none',String(reference.application_version),String(reference.preparation_revision))
+    }
   }
   // Local fragments keep applicant record identifiers out of HTTP requests.
   return window.location.pathname + window.location.search + (parts[0] ? '#' + parts.join('/') : '')

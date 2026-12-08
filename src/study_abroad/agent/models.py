@@ -492,6 +492,8 @@ class FixtureChatModel(BaseChatModel):
                     )
             elif verb == "list":
                 call = ("list_applications", {})
+            elif verb == "portal-review":
+                call = ("get_portal_review", {})
             elif verb in {"get", "status"}:
                 identifier = rest.strip()
                 if not identifier and verb == "status":

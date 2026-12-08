@@ -4,6 +4,7 @@ from uuid import UUID
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.domain.models import DomainModel
+from study_abroad.domain.portal_pilot import PortalPreparation
 from study_abroad.domain.workflow import (
     ApplicationJourneyStatus,
     JourneySubmission,
@@ -35,6 +36,12 @@ def journey_status(tx, app, state, *, unresolved_target, ready_for_review):
             provenance="applicant_report",
             recorded_at=lifecycle.applicant_reported_at,
         )
+    elif lifecycle.submission_unknown_at:
+        submission = JourneySubmission(
+            state="outcome_unknown",
+            provenance="applicant_report",
+            recorded_at=lifecycle.submission_unknown_at,
+        )
     else:
         fixture = max(
             tx.list("submission", Submission, app.application_id),
@@ -51,7 +58,10 @@ def journey_status(tx, app, state, *, unresolved_target, ready_for_review):
 
     if lifecycle.result:
         stage = "result"
-    elif lifecycle.institution_receipt or lifecycle.applicant_reported_at:
+    elif (
+        lifecycle.institution_receipt or lifecycle.applicant_reported_at
+        or lifecycle.submission_unknown_at
+    ):
         stage = "waiting"
     elif unresolved_target:
         stage = "choose"
@@ -65,6 +75,8 @@ def journey_status(tx, app, state, *, unresolved_target, ready_for_review):
         submission=submission,
         follow_up_at=lifecycle.follow_up_at,
         result=lifecycle.result,
+        award_phase=lifecycle.award_phase,
+        award_phase_recorded_at=lifecycle.award_phase_recorded_at,
     )
 
 
@@ -139,6 +151,11 @@ def application_journey(service, tx, app, state=None, *, integrity=None):
                 "text": "Review the application before submitting",
             }
         ]
+    if lifecycle.submission_unknown_at and not lifecycle.applicant_reported_at:
+        tasks = [{
+            "kind": "submission_review", "requirement_id": None,
+            "text": "Reconcile the uncertain portal submission before retrying",
+        }]
     if progress.closed:
         tasks = []
 
@@ -181,14 +198,34 @@ def update_lifecycle(
         before = lifecycle.model_dump()
         now = service.clock()
         if operation == "applicant_reported":
+            if not value and lifecycle.applicant_reported_at and tx.maybe(
+                "portal_preparation", identifier, PortalPreparation
+            ):
+                raise ChatError(
+                    "application_conflict",
+                    "A recorded portal submission cannot be cleared to permit a retry.",
+                )
             lifecycle.applicant_reported_at = (
                 (lifecycle.applicant_reported_at or now) if value else None
             )
         elif operation == "institution_acknowledged":
+            if not value and lifecycle.institution_receipt and tx.maybe(
+                "portal_preparation", identifier, PortalPreparation
+            ):
+                lifecycle.applicant_reported_at = (
+                    lifecycle.applicant_reported_at or lifecycle.institution_receipt.recorded_at
+                )
             if lifecycle.institution_receipt is None or lifecycle.institution_receipt.text != value:
                 lifecycle.institution_receipt = (
                     RecordedLifecycleText(text=value, recorded_at=now) if value else None
                 )
+        elif operation == "award_phase":
+            if app.draft.application_kind != "scholarship" or value not in {
+                "unknown", "inactive", "applying", "accepting", "holding"
+            }:
+                raise ChatError("application_conflict", "Select a valid scholarship phase.")
+            lifecycle.award_phase = value
+            lifecycle.award_phase_recorded_at = now
         elif operation == "follow_up":
             if value and not (lifecycle.applicant_reported_at or lifecycle.institution_receipt):
                 raise ChatError(
